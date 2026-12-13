@@ -607,6 +607,10 @@ class RepositoryIdentity(unittest.TestCase):
         self.assertEqual(got["refs"], [1756], "masking foreign anchors must not mask our own work item")
         self.assertEqual(got["external"], [])
 
+    def test_a_github_url_with_a_numeric_fragment_keeps_our_item(self):
+        got = rec.parse_refs("专题", "依据 https://github.com/lean-cn-law/lean-cn-law/pull/1756#1757 补正")
+        self.assertIn(1756, got["refs"], "the github exemption must not hide our own work item")
+
     def test_the_own_repository_still_resolves(self):
         node = card(8, "DraftIssue", title="本仓专题",
                     linked=[(1756, "https://github.com/lean-cn-law/lean-cn-law/pull/1756")])
