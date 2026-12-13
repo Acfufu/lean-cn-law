@@ -42,7 +42,7 @@ Please pull the latest `main` branch of https://github.com/lean-cn-law/lean-cn-l
 ## 三、外部法学检索 MCP 与本地资料兼容 / Legal MCP & Local Reference Compatibility
 
 - **本地资料自动探测（`local_refs/`，已被 `.gitignore` 隔离）**：法学复核与建模技能会自动探测本地是否存在 `local_refs/public_domain/`（官方公有领域法律、两高司法解释与指导性案例）及 `local_refs/commercial_books_local_only/`（仅限线下排除假阳性参考）。
-- **用户自有法学 MCP 无缝衔接**：若本地无 `local_refs/`，技能会自动调用用户环境已配置的法律检索 MCP（如聚法、北大法宝等）或国家法律法规数据库、最高法/最高检官网公开文本。
+- **用户环境已配置的法学检索 MCP 无缝衔接**：若本地无 `local_refs/`，技能会自动调用用户环境已配置的法学检索 MCP（如北大法宝、聚法、元典等）或国家法律法规数据库、最高法/最高检官网公开文本；调用前按技能内附实测笔记核对计费与数据面陷阱。
 - **版权红线不可逾越**：依据 [`AGENTS.md`](../../AGENTS.md) 与 [`NOTICE`](../../NOTICE)，**严禁将任何受著作权保护的商业专著、出版《理解与适用》文本或商业数据库抓取片段提交至 Git 仓库、Issue 或 PR**；所有公开引文必须锚定公有领域官方规范文本。
 
 ---
