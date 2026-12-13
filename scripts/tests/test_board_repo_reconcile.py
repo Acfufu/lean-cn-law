@@ -230,16 +230,42 @@ class FetchGuards(unittest.TestCase):
         def boom(method, url, token, payload=None):
             raise ConnectionResetError(54, "reset")
 
-        original = (rec._gh_request, rec._resolve_github_token)
+        def anchored(repo_dir, base):
+            return "HEAD", "0" * 40
+
+        original = (rec._gh_request, rec._resolve_github_token, rec.resolve_base, rec._git)
         rec._gh_request, rec._resolve_github_token = boom, lambda: "t"
+        # A CI checkout may hold no main-like ref at all, which refuses earlier than the board read.
+        # Pinning the anchor here keeps this case about the transport refusal instead of git state.
+        rec.resolve_base, rec._git = anchored, lambda *args, **kwargs: ""
         captured = io.StringIO()
         try:
             with contextlib.redirect_stderr(captured):
                 rc = rec.main(["--repo-dir", str(ROOT)])
         finally:
-            rec._gh_request, rec._resolve_github_token = original
+            rec._gh_request, rec._resolve_github_token = original[0], original[1]
+            rec.resolve_base, rec._git = original[2], original[3]
         self.assertEqual(rc, 2)
         self.assertIn("Board read failed", captured.getvalue())
+
+    def test_a_run_without_an_anchor_ref_refuses_before_reading_the_board(self):
+        def no_base(repo_dir, base):
+            raise ValueError("no base ref among ('upstream/main', 'origin/main', 'main'); fetch first")
+
+        def never(method, url, token, payload=None):
+            raise AssertionError("an unresolvable anchor must not reach the network")
+
+        original = (rec._gh_request, rec._resolve_github_token, rec.resolve_base)
+        rec._gh_request, rec._resolve_github_token, rec.resolve_base = never, lambda: "t", no_base
+        captured = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(captured):
+                rc = rec.main(["--repo-dir", str(ROOT)])
+        finally:
+            rec._gh_request, rec._resolve_github_token, rec.resolve_base = original
+        self.assertEqual(rc, 2)
+        self.assertIn("no base ref", captured.getvalue())
+        self.assertNotIn("Board read failed", captured.getvalue(), "the anchor refusal comes first")
 
 
 class ReconcileFailClosed(unittest.TestCase):
