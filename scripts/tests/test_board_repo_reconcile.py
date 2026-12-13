@@ -545,6 +545,68 @@ class RepositoryIdentity(unittest.TestCase):
         node = card(7, "DraftIssue", title="专题", body="上游 https://github.com/other/road/pull/42")
         self.assertIn("external_reference", one(node, {})["why"])
 
+    def test_the_shorthand_for_a_sibling_repository_is_not_our_number(self):
+        got = rec.parse_refs("语料专题", "对照 cn-law-files#231 的语料快照")
+        self.assertEqual(got["refs"], [], "cn-law-files#231 is not this repository's #231")
+        self.assertEqual(got["external"], ["lean-cn-law/cn-law-files#231"])
+        node = card(9, "DraftIssue", title="语料专题", body="对照 cn-law-files#231")
+        row = one(node, {231: pull(231)})
+        self.assertEqual(row["referenced_prs"], [])
+        self.assertEqual(row["merged_in_main"], "external_reference")
+        self.assertIn("sibling_repo_reference", row["why"])
+        self.assertNotIn("external_reference", row["why"], "the org sibling is named, not called foreign")
+        self.assertEqual(row["recommended_action"], "manual_review")
+        self.assertEqual(rec.wanted_pulls([node]), [], "the sibling number is not even fetched here")
+
+    def test_an_owner_qualified_shorthand_keeps_the_local_citation(self):
+        got = rec.parse_refs("专题", "依据 lean-cn-law/cn-law-files#231，本仓见 #1756")
+        self.assertEqual(got["refs"], [1756], "masking the sibling must not swallow the local number")
+        self.assertEqual(got["external"], ["lean-cn-law/cn-law-files#231"])
+
+    def test_our_own_repository_named_in_shorthand_is_still_local(self):
+        got = rec.parse_refs("专题", "见 lean-cn-law/lean-cn-law#1756")
+        self.assertEqual(got["refs"], [1756])
+        self.assertEqual(got["external"], [])
+
+    def test_a_word_before_a_number_is_not_read_as_a_repository(self):
+        for prose in ("PR#1756 已落地", "Fixes#1756", "scripts/x.py#1756", "README.md#1756",
+                      "登记入 docs/STATUS.md#1756"):
+            with self.subTest(prose=prose):
+                got = rec.parse_refs("专题", prose)
+                self.assertEqual(got["refs"], [1756], "a citation is never dropped by the shorthand guard")
+                self.assertEqual(got["external"], [])
+
+    def test_a_fork_owner_shorthand_is_not_this_repository(self):
+        got = rec.parse_refs("专题", "对照 Acfufu/lean-cn-law#1756 的分支")
+        self.assertEqual(got["refs"], [], "an uppercase owner is still another repository")
+        self.assertEqual(got["external"], ["acfufu/lean-cn-law#1756"])
+        node = card(10, "DraftIssue", title="专题", body="对照 Acfufu/lean-cn-law#1756")
+        row = one(node, {1756: pull(1756)})
+        self.assertIn("external_reference", row["why"], "a fork is not an organization sibling")
+        self.assertEqual(rec.wanted_pulls([node]), [])
+
+    def test_prose_or_anchor_before_a_number_stays_a_local_citation(self):
+        for prose in ("见仓库#1756", "详见 docs/x.md#1756", "子任务-#1756", "参见 说明#1756"):
+            with self.subTest(prose=prose):
+                got = rec.parse_refs("专题", prose)
+                self.assertEqual(got["refs"], [1756])
+                self.assertEqual(got["external"], [])
+
+    def test_a_page_anchor_on_another_site_is_not_a_citation(self):
+        got = rec.parse_refs("专题", "条文原文见 https://example.gov.cn/detail#1756")
+        self.assertEqual(got["refs"], [], "a fragment inside someone else's page is not our PR number")
+        self.assertEqual(got["external"], [])
+        node = card(11, "DraftIssue", title="专题", body="条文原文见 https://example.gov.cn/detail#1756")
+        row = one(node, {1756: pull(1756)})
+        self.assertEqual(row["referenced_prs"], [])
+        self.assertEqual(row["merged_in_main"], "no_pr_reference")
+
+    def test_a_github_url_fragment_still_resolves_locally(self):
+        got = rec.parse_refs("专题", "依据 https://github.com/lean-cn-law/lean-cn-law/pull/1756"
+                                    "#issuecomment-99999 的结论")
+        self.assertEqual(got["refs"], [1756], "masking foreign anchors must not mask our own work item")
+        self.assertEqual(got["external"], [])
+
     def test_the_own_repository_still_resolves(self):
         node = card(8, "DraftIssue", title="本仓专题",
                     linked=[(1756, "https://github.com/lean-cn-law/lean-cn-law/pull/1756")])

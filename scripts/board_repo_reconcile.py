@@ -57,6 +57,21 @@ _REF_RE = re.compile(r"(?:lean-cn-law/lean-cn-law/(?:pull|issues)/|#)(\d{2,5})")
 # Any github.com work-item URL, used only to prove which repository the citation belongs to.
 _GH_URL_RE = re.compile(r"github\.com/([\w.-]+)/([\w.-]+)/(?:pull|issues)/(\d+)", re.IGNORECASE)
 _SELF = "/".join(x.lower() for x in DEFAULT_REPO.split("/", 1))
+_ORG_OWNER = _SELF.split("/")[0]
+# GitHub also renders a work item in another repository as `owner/repo#123`, or `repo#123` when the
+# owner is the current organization. Neither form contains a URL, so `_REF_RE`'s bare `#123` branch
+# would read the number as a citation of *this* repository and prove landing from the wrong object.
+# ASCII-only tokens keep Chinese prose and `file.md#123` anchors out of the match; the owner part
+# stays case-tolerant because a fork reference (`Someone/lean-cn-law#123`) must not read as local.
+_XREF_RE = re.compile(r"(?<![\w./#-])(?:github\.com/)?"
+                      r"(?:(?P<owner>[A-Za-z0-9][A-Za-z0-9._-]{0,38})/)?"
+                      r"(?P<repo>[A-Za-z0-9][A-Za-z0-9_-]{1,38})#(?P<num>\d{2,5})")
+# The bare `repo#N` form only holds for an ASCII token that is a plausible repository name.
+_XREF_NOT_A_REPO = {"pr", "prs", "pull", "pulls", "issue", "issues", "fix", "fixes", "fixed", "close",
+                    "closes", "closed", "see", "ref", "refs", "todo", "vs", "e.g", "i.e", "etc"}
+# A fragment on a non-GitHub page (a statute text, a doc section) is a location inside that page, not
+# a work item here; left unmasked it can turn an unrelated card into a false "landed" suggestion.
+_PAGE_ANCHOR_RE = re.compile(r"(?P<u>https?://[^\s()<>\"]+)#(?P<num>\d{2,5})")
 
 # Keys are live Project #1 option texts. The board writes 宪法及宪法相关法 where
 # sync_registry.MAPPING_DEPARTMENTS writes 宪法与宪法相关法, so this is not that table.
@@ -148,6 +163,20 @@ def _foreign(slug: str) -> bool:
     return bool(slug) and slug.lower() != _SELF
 
 
+def _sibling(entry: str) -> bool:
+    """True for a repository inside the same organization, which still is not where this board lands."""
+    return entry.lower().startswith(_ORG_OWNER + "/")
+
+
+def _mask(text: str, spans: list[tuple[int, int]]) -> str:
+    """Blank claimed spans so a cross-repository number cannot also be read as a citation of ours."""
+    chars = list(text)
+    for start, end in spans:
+        for i in range(start, end):
+            chars[i] = " "
+    return "".join(chars)
+
+
 def _names(node: dict[str, Any], key: str) -> list[str]:
     """Read one aliased board field, tolerating an unset or unsupported selection."""
     value = node.get(key) or {}
@@ -186,11 +215,29 @@ def _one(node: dict[str, Any], key: str) -> str | None:
 def parse_refs(title: str, body: str, *, pr_number: int | None = None) -> dict[str, Any]:
     """Collect cited pull requests and flag every ambiguity so a card cannot pass by accident."""
     text = f"{title or ''}\n{body or ''}"
-    found = {int(x) for x in _REF_RE.findall(text) if int(x) >= MIN_REF_NUMBER}
-    # A work-item URL that names another repository is never resolved here: issues and pull requests
-    # share a numbering sequence per repository, so this repository's same-number PR is a different object.
-    external = sorted({f"{m.group(1)}/{m.group(2)}#{m.group(3)}" for m in _GH_URL_RE.finditer(text)
-                       if int(m.group(3)) >= MIN_REF_NUMBER and _foreign(f"{m.group(1)}/{m.group(2)}")})
+    # A citation that names another repository — as a work-item URL or as `repo#N` shorthand — is
+    # never resolved here: numbering is per repository, so this repository's same-number PR is a
+    # different object. Shorthand is claimed first, before the bare `#N` branch can steal the number.
+    external, claimed, local_shorthand = set(), [], set()
+    for m in _GH_URL_RE.finditer(text):
+        if int(m.group(3)) >= MIN_REF_NUMBER:
+            slug = f"{m.group(1)}/{m.group(2)}".lower()
+            if _foreign(slug):
+                external.add(f"{slug}#{m.group(3)}")
+    for m in _XREF_RE.finditer(text):
+        number, repo = int(m.group("num")), m.group("repo").lower()
+        if number < MIN_REF_NUMBER or (m.group("owner") is None and repo in _XREF_NOT_A_REPO):
+            continue
+        owner = (m.group("owner") or _ORG_OWNER).lower()
+        claimed.append(m.span())
+        if f"{owner}/{repo}" == _SELF:
+            local_shorthand.add(number)
+        else:
+            external.add(f"{owner}/{repo}#{number}")
+    found = {int(x) for x in _REF_RE.findall(
+        _mask(text, claimed + [m.span() for m in _PAGE_ANCHOR_RE.finditer(text)
+                               if "github.com" not in m.group("u").lower()])) if int(x) >= MIN_REF_NUMBER}
+    found |= local_shorthand
     if pr_number is not None:
         found.add(pr_number)
     prefix = _TITLE_PR_RE.match(title or "")
@@ -202,7 +249,7 @@ def parse_refs(title: str, body: str, *, pr_number: int | None = None) -> dict[s
         issues.append("prefix_absent" if found or external else "no_pr_reference")
     elif found and declared not in found:
         issues.append("prefix_conflicts_with_body")
-    return {"declared": declared, "refs": sorted(found), "issues": issues, "external": external}
+    return {"declared": declared, "refs": sorted(found), "issues": issues, "external": sorted(external)}
 
 
 def fetch_board(token: str, *, owner: str = DEFAULT_REPO.split("/")[0],
@@ -388,7 +435,7 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
             refs["external"] = sorted(set(refs["external"]) | {f"{native_slug or 'unknown'}#{own}"})
         linked = [(n, slug) for n, slug in _linked(node) if n >= MIN_REF_NUMBER]
         external = list(refs["external"]) + [
-            slug or f"unknown#{n}" for n, slug in linked if _foreign(slug) or not slug]
+            f"{slug or 'unknown'}#{n}" for n, slug in linked if _foreign(slug) or not slug]
         cited = set(refs["refs"]) | {n for n, slug in linked if slug.lower() == _SELF}
         if card_type == "ISSUE" and own is not None:
             cited.discard(own)  # a card citing its own issue number is not citing a pull request
@@ -459,7 +506,10 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
 
         why: list[str] = []
         if view["external"]:
-            why.append("external_reference")
+            # A sibling repository of the same organization is an expected citation whose landing just
+            # has to be checked somewhere else; an unknown owner is a different kind of surprise.
+            why.append("sibling_repo_reference" if any(_sibling(x) for x in view["external"])
+                       else "external_reference")
         # An unlanded sibling is a known fact and only matters once the card claims completion, but an
         # unreadable one is an unknown: its labels were never seen, so it cannot clear the card either.
         if any(n != target and not (state.get(n) or {}).get("resolved") for n in candidates):
@@ -594,8 +644,9 @@ def wanted_pulls(nodes: list[dict[str, Any]]) -> list[int]:
         slug = _repo_slug(content.get("repository"))
         if content["__typename"] == "PullRequest" and number and slug and not _foreign(slug):
             numbers.add(int(number))
-        numbers |= {int(x) for x in _REF_RE.findall(
-            f"{content.get('title') or ''}\n{content.get('body') or ''}") if int(x) >= MIN_REF_NUMBER}
+        # One definition of "cites this repository": the same claim order `reconcile` uses, so a
+        # `repo#N` shorthand never causes a fetch of this repository's unrelated same-number PR.
+        numbers |= set(parse_refs(content.get("title") or "", content.get("body") or "")["refs"])
         numbers |= {n for n, linked_slug in _linked(node) if linked_slug.lower() == _SELF}
     return sorted(numbers)
 
