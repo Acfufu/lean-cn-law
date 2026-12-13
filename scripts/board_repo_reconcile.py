@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from http.client import HTTPException
 import json
 import re
 import subprocess
@@ -41,13 +42,21 @@ STATUS_LEGAL = "Legal Review / 待法学复核"
 CARD_TYPE = {"Issue": "ISSUE", "DraftIssue": "DRAFT_ISSUE", "PullRequest": "PULL_REQUEST"}
 ACTIONS = ("suggest_done", "manual_review", "no_action")
 AXIS_PREFIXES = ("dept:", "track:")
-UNKNOWN_COMMIT = ("not_resolved", "not_fetched", "absent_locally", "no", "no_sha", "mixed")
+UNKNOWN_COMMIT = ("not_resolved", "not_fetched", "absent_locally", "no", "no_sha", "mixed",
+                  "external_reference")
+# `repo_rsi_digest._gh_request` only converts HTTPError and URLError into RuntimeError, so a socket
+# timeout or a truncated body raised while the response is being read arrives as something else.
+# Every one of those has to become an unreadable row rather than abort the reconciliation.
+TRANSPORT_ERRORS = (RuntimeError, OSError, HTTPException, json.JSONDecodeError)
 
 # Board cards cite issues and pull requests from the repository's shared numbering
 # sequence; 1 and a stray "#12" in prose are treated as text, not as a citable work item.
 MIN_REF_NUMBER = 2
 _TITLE_PR_RE = re.compile(r"^\[PR #(\d+)\]")
 _REF_RE = re.compile(r"(?:lean-cn-law/lean-cn-law/(?:pull|issues)/|#)(\d{2,5})")
+# Any github.com work-item URL, used only to prove which repository the citation belongs to.
+_GH_URL_RE = re.compile(r"github\.com/([\w.-]+)/([\w.-]+)/(?:pull|issues)/(\d+)", re.IGNORECASE)
+_SELF = "/".join(x.lower() for x in DEFAULT_REPO.split("/", 1))
 
 # Keys are live Project #1 option texts. The board writes 宪法及宪法相关法 where
 # sync_registry.MAPPING_DEPARTMENTS writes 宪法与宪法相关法, so this is not that table.
@@ -93,10 +102,12 @@ _QUERY = """query($owner:String!, $board:Int!, $cursor:String) {
           } }
           content {
             __typename
-            ... on Issue { number title body state labels(first: 20) { nodes { name } } }
+            ... on Issue { number title body state labels(first: 20) { nodes { name } }
+              repository { owner { login } name } }
             ... on DraftIssue { title body }
             ... on PullRequest { number title state isDraft merged headRefOid
-              mergeCommit { oid } labels(first: 20) { nodes { name } } }
+              mergeCommit { oid } labels(first: 20) { nodes { name } }
+              repository { owner { login } name } }
           }
         }
       }
@@ -112,15 +123,59 @@ def _label_names(raw: Any) -> list[str]:
     return [str(x["name"]) for x in raw or [] if isinstance(x, dict) and x.get("name")]
 
 
+def _norm_state(value: Any) -> str:
+    """Upper-case a state so GraphQL's `OPEN`/`CLOSED`/`MERGED` and REST's lowercase agree."""
+    return str(value or "").strip().upper()
+
+
+def _repo_slug(raw: Any) -> str:
+    """Read an `owner/name` out of a GraphQL `repository` object, or say it is unknown."""
+    if not isinstance(raw, dict):
+        return ""
+    owner = (raw.get("owner") or {}).get("login") if isinstance(raw.get("owner"), dict) else ""
+    name = raw.get("name") or ""
+    return f"{owner}/{name}" if owner and name else ""
+
+
+def _repo_of_url(url: Any) -> str:
+    """`owner/repo` from a github.com work-item URL, or `""` when no URL was given."""
+    found = _GH_URL_RE.search(str(url or ""))
+    return f"{found.group(1)}/{found.group(2)}" if found else (str(url) if url else "")
+
+
+def _foreign(slug: str) -> bool:
+    """True when a repository slug is known not to be the repository being audited."""
+    return bool(slug) and slug.lower() != _SELF
+
+
 def _names(node: dict[str, Any], key: str) -> list[str]:
     """Read one aliased board field, tolerating an unset or unsupported selection."""
     value = node.get(key) or {}
     if key == "boardLabels":
         return _label_names(value.get("labels"))
     if key == "linkedPullRequests":
-        return [str(x["number"]) for x in (value.get("pullRequests") or {}).get("nodes") or [] if x.get("number")]
+        return [str(number) for number, _url in _linked(node)]
     name = value.get("name")
     return [str(name)] if name else []
+
+
+def _linked(node: dict[str, Any]) -> list[tuple[int, str]]:
+    """The board's Linked pull requests field as `(number, repository slug)` pairs.
+
+    The URL is the only evidence of which repository a linked number lives in, and the shared
+    numbering sequence makes a same-number hit in this repository look like proof of landing.
+    """
+    out: list[tuple[int, str]] = []
+    nodes = ((node.get("linkedPullRequests") or {}).get("pullRequests") or {}).get("nodes") or []
+    for item in nodes:
+        if not isinstance(item, dict) or not item.get("number"):
+            continue
+        try:
+            number = int(item["number"])
+        except (TypeError, ValueError):
+            continue
+        out.append((number, _repo_of_url(item.get("url"))))
+    return out
 
 
 def _one(node: dict[str, Any], key: str) -> str | None:
@@ -132,6 +187,10 @@ def parse_refs(title: str, body: str, *, pr_number: int | None = None) -> dict[s
     """Collect cited pull requests and flag every ambiguity so a card cannot pass by accident."""
     text = f"{title or ''}\n{body or ''}"
     found = {int(x) for x in _REF_RE.findall(text) if int(x) >= MIN_REF_NUMBER}
+    # A work-item URL that names another repository is never resolved here: issues and pull requests
+    # share a numbering sequence per repository, so this repository's same-number PR is a different object.
+    external = sorted({f"{m.group(1)}/{m.group(2)}#{m.group(3)}" for m in _GH_URL_RE.finditer(text)
+                       if int(m.group(3)) >= MIN_REF_NUMBER and _foreign(f"{m.group(1)}/{m.group(2)}")})
     if pr_number is not None:
         found.add(pr_number)
     prefix = _TITLE_PR_RE.match(title or "")
@@ -140,10 +199,10 @@ def parse_refs(title: str, body: str, *, pr_number: int | None = None) -> dict[s
     if len(found) > 1:
         issues.append("multi_pr")
     if declared is None:
-        issues.append("prefix_absent" if found else "no_pr_reference")
+        issues.append("prefix_absent" if found or external else "no_pr_reference")
     elif found and declared not in found:
         issues.append("prefix_conflicts_with_body")
-    return {"declared": declared, "refs": sorted(found), "issues": issues}
+    return {"declared": declared, "refs": sorted(found), "issues": issues, "external": external}
 
 
 def fetch_board(token: str, *, owner: str = DEFAULT_REPO.split("/")[0],
@@ -178,7 +237,7 @@ def _pull_state(number: int, data: dict[str, Any]) -> dict[str, Any]:
     """Normalize a REST pull request or the GraphQL `content` of a pull-request card."""
     return {
         "number": number, "resolved": True, "pull_request": True, "merged": bool(data.get("merged")),
-        "state": str(data.get("state") or ""), "draft": bool(data.get("draft") or data.get("isDraft")),
+        "state": _norm_state(data.get("state")), "draft": bool(data.get("draft") or data.get("isDraft")),
         "head_sha": str((data.get("head") or {}).get("sha") or data.get("headRefOid") or ""),
         "merge_sha": str(data.get("merge_commit_sha") or (data.get("mergeCommit") or {}).get("oid") or ""),
         "labels": _label_names(data.get("labels")),
@@ -205,12 +264,12 @@ def _status_of(exc: BaseException) -> int:
 
 
 def fetch_pulls(numbers: list[int], token: str) -> dict[int, dict[str, Any]]:
-    """GET each cited number once; a read failure stays fail-closed instead of becoming a verdict."""
+    """GET each cited number once; no read failure may become a verdict, whatever it raises."""
     out: dict[int, dict[str, Any]] = {}
     for number in sorted(set(numbers)):
         try:
             data, _ = _gh_request("GET", f"{API_BASE}/repos/{DEFAULT_REPO}/pulls/{number}", token)
-        except RuntimeError as exc:
+        except TRANSPORT_ERRORS as exc:
             out[number] = _not_a_pull_request(number) if _status_of(exc) == 404 else _unreadable(number)
             continue
         out[number] = _pull_state(number, data) if isinstance(data, dict) and data.get("number") \
@@ -316,15 +375,25 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
         card_type = CARD_TYPE[content["__typename"]]
         number = content.get("number")
         own = int(number) if number and card_type != "DRAFT_ISSUE" else None
-        if card_type == "PULL_REQUEST" and own is not None:
+        # Nothing about a card from another repository can be proven by this repository's same number,
+        # and a missing `repository` selection is just as unprovable as a foreign one.
+        native_slug = _repo_slug(content.get("repository"))
+        foreign_card = card_type != "DRAFT_ISSUE" and own is not None and (
+            _foreign(native_slug) or not native_slug)
+        if card_type == "PULL_REQUEST" and own is not None and not foreign_card:
             state.setdefault(own, _pull_state(own, content))
         refs = parse_refs(str(content.get("title") or ""), str(content.get("body") or ""),
-                          pr_number=own if card_type == "PULL_REQUEST" else None)
-        linked = {int(x) for x in _names(node, "linkedPullRequests") if int(x) >= MIN_REF_NUMBER}
-        cited = set(refs["refs"]) | linked
+                          pr_number=own if card_type == "PULL_REQUEST" and not foreign_card else None)
+        if foreign_card:
+            refs["external"] = sorted(set(refs["external"]) | {f"{native_slug or 'unknown'}#{own}"})
+        linked = [(n, slug) for n, slug in _linked(node) if n >= MIN_REF_NUMBER]
+        external = list(refs["external"]) + [
+            slug or f"unknown#{n}" for n, slug in linked if _foreign(slug) or not slug]
+        cited = set(refs["refs"]) | {n for n, slug in linked if slug.lower() == _SELF}
         if card_type == "ISSUE" and own is not None:
             cited.discard(own)  # a card citing its own issue number is not citing a pull request
         views.append({"node": node, "card_type": card_type, "own": own, "refs": refs,
+                      "external": sorted(set(external)), "foreign_card": foreign_card,
                       "cited": sorted(cited)})
 
     # A batch merge (see #1737) gives dozens of pull requests the same merge commit, so a
@@ -346,7 +415,7 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
         # own `[PR #N]` declaration is the claim under test, and a card that declares nothing is
         # only resolved when exactly one pull request is cited.
         declared = refs["declared"]
-        if card_type == "PULL_REQUEST" and own is not None:
+        if card_type == "PULL_REQUEST" and own is not None and not view["foreign_card"]:
             target = own
         elif declared in candidates:
             target = declared
@@ -354,17 +423,20 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
             target = candidates[0] if len(candidates) == 1 else None
         pr = state.get(target) if target is not None else None
         from_pull = bool(pr and pr.get("pull_request") and pr.get("resolved"))
-        # The axis counterpart is always a repository label: the resolved pull request first, because
-        # that is where the triage bot writes dept:/track:, then the card's own issue or pull-request
-        # labels. A DraftIssue fetches no labels and the board Labels field is deliberately excluded
-        # (it is reported as `mirrored_labels`), so no card can ever agree with itself.
+        # Two questions, two label sources. Axis agreement needs one authoritative repository label per
+        # axis, so the resolved pull request comes first (that is where the triage bot writes dept:/track:)
+        # and the card's own labels only stand in when the pull request carries none.
         own_labels = _label_names(content.get("labels")) if content["__typename"] in ("Issue", "PullRequest") else []
         repo_labels = (list(pr.get("labels") or []) if from_pull else []) or own_labels  # type: ignore[union-attr]
         board_labels = [str(x) for x in _names(node, "boardLabels")]
+        # A legal review hold is the opposite: the union of every marker the completion claim rests on,
+        # because a department label on the pull request says nothing about the card's own issue still
+        # awaiting review, and a card cleared by several citations is only done when none of them is open.
+        cited_labels = [lbl for n in candidates for lbl in ((state.get(n) or {}).get("labels") or [])]
         all_landed = bool(candidates) and {verdicts[n][0] for n in candidates} == {"yes"}
 
         if not candidates:
-            in_main, proof = "no_pr_reference", ""
+            in_main, proof = ("external_reference", "") if view["external"] else ("no_pr_reference", "")
         elif target is not None:
             in_main, proof = verdicts[target]
         elif all_landed:
@@ -376,10 +448,22 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
         holds: list[str] = []
         if status == STATUS_LEGAL:
             holds.append("card_status_legal_review")
-        if LABEL_LEGAL_REVIEW in repo_labels:
+        if LABEL_LEGAL_REVIEW in own_labels:
             holds.append("label_needs_legal_review")
+        if LABEL_LEGAL_REVIEW in cited_labels:
+            holds.append("cited_pr_needs_legal_review")
+        if LABEL_LEGAL_REVIEW in board_labels:
+            # Deliberately a hold and not an axis counterpart: a stale mirror can only ever add
+            # a human look, whereas agreeing with a mirror would prove nothing.
+            holds.append("board_mirror_needs_legal_review")
 
         why: list[str] = []
+        if view["external"]:
+            why.append("external_reference")
+        # An unlanded sibling is a known fact and only matters once the card claims completion, but an
+        # unreadable one is an unknown: its labels were never seen, so it cannot clear the card either.
+        if any(n != target and not (state.get(n) or {}).get("resolved") for n in candidates):
+            why.append("cited_pr_unreadable")
         if "prefix_conflicts_with_body" in refs["issues"]:
             why.append("prefix_conflicts_with_body")
         if declared in issues_cited:
@@ -400,7 +484,8 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
             why.append("multi_pr_unproven")
         if len(candidates) > 1 and status == STATUS_DONE and not all_landed and "multi_pr_unproven" not in why:
             why.append("multi_pr_unproven")  # the card claims completion while a sibling citation is open
-        if card_type == "ISSUE" and status == STATUS_DONE and str(content.get("state") or "") != "closed":
+        if card_type == "ISSUE" and status == STATUS_DONE and _norm_state(content.get("state")) != "CLOSED":
+            # GraphQL's IssueState is `OPEN`/`CLOSED`/`PENDING`; anything but CLOSED stays with a human.
             why.append("issue_still_open")
         if status == STATUS_DONE and not landed:
             why.append("done_without_landed_commit")
@@ -422,6 +507,7 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
             "title": title,
             "referenced_prs": candidates,
             "issue_citations": issues_cited,
+            "external_refs": view["external"],
             "citation_verdicts": {str(num): verdict for num, (verdict, _) in verdicts.items() if verdict != "yes"},
             "declared_pr": target,
             "claimed_pr": refs["declared"],
@@ -444,7 +530,8 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
     return rows
 
 
-def report(rows: list[dict[str, Any]], *, show_all: bool = False, base_anchor: str = "") -> str:
+def report(rows: list[dict[str, Any]], *, show_all: bool = False, base_anchor: str = "",
+           pulls_read: tuple[int, int] | None = None) -> str:
     actions = Counter(row["recommended_action"] for row in rows)
     cards = Counter(row["card_type"] for row in rows)
     unprovable = sum(1 for row in rows if row["merged_in_main"] in UNKNOWN_COMMIT)
@@ -452,12 +539,17 @@ def report(rows: list[dict[str, Any]], *, show_all: bool = False, base_anchor: s
     proofs = Counter(row["landed_proof"] or "none" for row in rows if row["merged_in_main"] == "yes")
     held = sum(1 for row in rows if row["legal_review_open"])
     mirrored = sum(1 for row in rows if row["mirrored_labels"])
+    external = sum(1 for row in rows if row["external_refs"])
     lines = [
         f"ancestry base: {base_anchor or 'not resolved'}",
         f"cards reconciled: {len(rows)} ({', '.join(f'{k} {v}' for k, v in sorted(cards.items()))})",
         f"actions: {', '.join(f'{k}={actions.get(k, 0)}' for k in ACTIONS)}",
         f"landed proofs: {', '.join(f'{k}={v}' for k, v in sorted(proofs.items())) or 'none'}",
         f"legal holds: {held} | commits this tool could not prove: {unprovable}",
+        # A card cleared on a citation whose labels were never read is not a clean pass, so a
+        # truncated run has to say so on the same line as its counts.
+        f"pull requests read: {f'{pulls_read[0]}/{pulls_read[1]}' if pulls_read else 'all cited'}"
+        f" | cards citing another repository: {external}",
         f"ref citations: prefix_absent={prefixes.get('prefix_absent', 0)}"
         f" no_pr_reference={prefixes.get('no_pr_reference', 0)}"
         f" multi_pr={prefixes.get('multi_pr', 0)}"
@@ -482,6 +574,8 @@ def report(rows: list[dict[str, Any]], *, show_all: bool = False, base_anchor: s
             marks += f" via {row['landed_proof']}"
         if row["issue_citations"]:
             marks += " | cites issues " + ",".join(f"#{n}" for n in row["issue_citations"])
+        if row["external_refs"]:
+            marks += " | outside this repository " + ",".join(row["external_refs"][:3])
         axis = " | " + "; ".join(row["axis_conflicts"]) if row["axis_conflicts"] else ""
         lines.append(f"  [{row['recommended_action']}] {row['card_type']} {pr} {row['status'] or '-'}"
                      f" | {marks} | {','.join(row['why']) or '-'}{axis}"
@@ -492,16 +586,17 @@ def report(rows: list[dict[str, Any]], *, show_all: bool = False, base_anchor: s
 
 
 def wanted_pulls(nodes: list[dict[str, Any]]) -> list[int]:
-    """Every pull request the board cites, for the read-only REST pass."""
+    """Every pull request the board cites inside this repository, for the read-only REST pass."""
     numbers: set[int] = set()
     for node in nodes:
         content = node["content"]
         number = content.get("number")
-        if content["__typename"] == "PullRequest" and number:
+        slug = _repo_slug(content.get("repository"))
+        if content["__typename"] == "PullRequest" and number and slug and not _foreign(slug):
             numbers.add(int(number))
         numbers |= {int(x) for x in _REF_RE.findall(
             f"{content.get('title') or ''}\n{content.get('body') or ''}") if int(x) >= MIN_REF_NUMBER}
-        numbers |= {int(x) for x in _names(node, "linkedPullRequests")}
+        numbers |= {n for n, linked_slug in _linked(node) if linked_slug.lower() == _SELF}
     return sorted(numbers)
 
 
@@ -534,14 +629,15 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         nodes = fetch_board(token)
-    except (RuntimeError, ValueError) as exc:
+    except TRANSPORT_ERRORS + (ValueError,) as exc:
         print(f"Board read failed: {exc}", file=sys.stderr)
         return 2
 
     numbers = wanted_pulls(nodes)
-    pulls = fetch_pulls(numbers[:args.limit] if args.limit else numbers, token)
+    fetched = numbers[:args.limit] if args.limit else numbers
+    pulls = fetch_pulls(fetched, token)
     rows = reconcile(nodes, pulls, ancestry_checker(base, args.repo_dir))
-    print(report(rows, show_all=args.all, base_anchor=anchor))
+    print(report(rows, show_all=args.all, base_anchor=anchor, pulls_read=(len(pulls), len(numbers))))
     if args.json_out:
         with open(args.json_out, "w", encoding="utf-8", newline="\n") as handle:
             json.dump(rows, handle, ensure_ascii=False, indent=1)

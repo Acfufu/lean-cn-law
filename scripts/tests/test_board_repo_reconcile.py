@@ -2,6 +2,10 @@
 """Offline tests for the read-only board/repository reconciliation (#1463 stage 2)."""
 from __future__ import annotations
 
+from http.client import IncompleteRead
+import contextlib
+import io
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -12,19 +16,38 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import board_repo_reconcile as rec  # noqa: E402
 
 
+SELF = "lean-cn-law/lean-cn-law"
+
+
+def _linked_entry(item):
+    """A linked pull request is either a bare in-repo number or an explicit `(number, url)` pair."""
+    if isinstance(item, tuple):
+        return {"number": item[0], "url": item[1]}
+    return {"number": item, "url": f"https://github.com/{SELF}/pull/{item}"}
+
+
 def card(item_id, typename, *, title="", body="", number=None, status=rec.STATUS_PROGRESS,
          labels=(), board_labels=(), dept=None, track=None, linked=(), state=None,
-         merged=None, head="", merge="", is_draft=False, archived=False):
-    """Build one board node exactly as the GraphQL selection returns it."""
+         merged=None, head="", merge="", is_draft=False, archived=False, repo=SELF):
+    """Build one board node exactly as the GraphQL selection returns it.
+
+    Field shapes and enum spellings follow the live API, not what the code happens to compare:
+    `state` is GraphQL `IssueState`/`PullRequestState` (uppercase) and a linked pull request
+    carries a browsable URL, which is the only evidence of the repository its number lives in.
+    """
     content = {"__typename": typename, "title": title, "body": body,
                "labels": {"nodes": [{"name": name} for name in labels]}}
     if number is not None:
         content["number"] = number
+    if typename != "DraftIssue":
+        owner, name = repo.split("/")
+        content["repository"] = {"owner": {"login": owner}, "name": name}
     if typename == "Issue":
-        content["state"] = state or "open"
+        content["state"] = state or "OPEN"
     if typename == "PullRequest":
-        content.update({"state": state or "open", "isDraft": is_draft, "merged": bool(merged),
+        content.update({"state": state or "OPEN", "isDraft": is_draft, "merged": bool(merged),
                         "headRefOid": head, "mergeCommit": {"oid": merge} if merge else None})
+    linked_nodes = [_linked_entry(item) for item in linked]
     node = {
         "fullDatabaseId": str(item_id),
         "isArchived": archived,
@@ -33,7 +56,7 @@ def card(item_id, typename, *, title="", body="", number=None, status=rec.STATUS
         "department": {"name": dept} if dept else {},
         "skillTrack": {"name": track} if track else {},
         "boardLabels": {"labels": {"nodes": [{"name": name} for name in board_labels]}},
-        "linkedPullRequests": {"pullRequests": {"nodes": [{"number": n, "url": f"u{n}"} for n in linked]}},
+        "linkedPullRequests": {"pullRequests": {"nodes": linked_nodes}},
         "content": content,
     }
     return node
@@ -183,6 +206,42 @@ class FetchGuards(unittest.TestCase):
             rec._gh_request = original
 
 
+    def test_a_transport_error_degrades_instead_of_aborting_the_run(self):
+        # `repo_rsi_digest._gh_request` only converts HTTPError and URLError, so a timeout raised
+        # while the body is read reaches fetch_pulls as something that is not a RuntimeError.
+        for exc in (TimeoutError("The read operation timed out"), ConnectionResetError(54, "reset"),
+                    IncompleteRead(b"partial"), json.JSONDecodeError("Expecting value", "<html>", 0)):
+            original = rec._gh_request
+
+            def boom(method, url, token, payload=None):
+                raise exc
+
+            rec._gh_request = boom
+            try:
+                got = rec.fetch_pulls([1756], "t")
+            finally:
+                rec._gh_request = original
+            self.assertFalse(got[1756]["resolved"], type(exc).__name__)
+            row = one(card(1, "DraftIssue", title="[PR #1756] x", body=""), got)
+            self.assertIn("pr_not_resolved", row["why"], type(exc).__name__)
+            self.assertEqual(row["recommended_action"], "manual_review", "unreadable is never suggest_done")
+
+    def test_an_unreadable_board_is_a_refused_run_not_an_empty_one(self):
+        def boom(method, url, token, payload=None):
+            raise ConnectionResetError(54, "reset")
+
+        original = (rec._gh_request, rec._resolve_github_token)
+        rec._gh_request, rec._resolve_github_token = boom, lambda: "t"
+        captured = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(captured):
+                rc = rec.main(["--repo-dir", str(ROOT)])
+        finally:
+            rec._gh_request, rec._resolve_github_token = original
+        self.assertEqual(rc, 2)
+        self.assertIn("Board read failed", captured.getvalue())
+
+
 class ReconcileFailClosed(unittest.TestCase):
     def test_landed_pull_request_in_progress_suggests_done(self):
         row = one(card(1, "DraftIssue", title="[PR #1756] 复核", body=""), {1756: pull(1756)})
@@ -255,7 +314,7 @@ class ReconcileFailClosed(unittest.TestCase):
     def test_needs_legal_review_label_holds_even_if_the_card_moved(self):
         node = card(1, "DraftIssue", title="[PR #1756] 复核", body="", status=rec.STATUS_PROGRESS)
         row = one(node, {1756: pull(1756, labels=[rec.LABEL_LEGAL_REVIEW])})
-        self.assertIn("label_needs_legal_review", row["hold_reason"])
+        self.assertIn("cited_pr_needs_legal_review", row["hold_reason"])
         self.assertEqual(row["recommended_action"], "no_action")
 
     def test_a_broken_citation_still_reaches_a_human_despite_a_hold(self):
@@ -291,14 +350,14 @@ class ReconcileFailClosed(unittest.TestCase):
         self.assertEqual(row["reviewed_commit_sha"], "d" * 40)
 
     def test_unmerged_native_card_stays_quiet(self):
-        node = card(1, "PullRequest", title="专题", number=1756, merged=False, state="open")
+        node = card(1, "PullRequest", title="专题", number=1756, merged=False, state="OPEN")
         row = one(node, {1756: pull(1756, merged=False, state="open")})
         self.assertEqual(row["recommended_action"], "no_action")
         self.assertEqual(row["merged_in_main"], "not_merged")
 
     def test_issue_number_is_never_read_as_a_pull_request(self):
         node = card(1, "Issue", title="复核请求", body="由 #1779 完成", number=1778, status=rec.STATUS_DONE,
-                    state="closed")
+                    state="CLOSED")
         row = one(node, {1779: pull(1779)})
         self.assertEqual(row["declared_pr"], 1779)
         self.assertEqual(row["referenced_prs"], [1779])
@@ -306,7 +365,7 @@ class ReconcileFailClosed(unittest.TestCase):
 
     def test_closed_card_on_an_open_issue_needs_a_human(self):
         node = card(1, "Issue", title="复核请求", body="由 #1779 完成", number=1778, status=rec.STATUS_DONE,
-                    state="open")
+                    state="OPEN")
         row = one(node, {1779: pull(1779)})
         self.assertIn("issue_still_open", row["why"])
         self.assertEqual(row["recommended_action"], "manual_review")
@@ -361,6 +420,16 @@ class ReconcileFailClosed(unittest.TestCase):
         self.assertIn("multi_pr_unproven", done["why"])
         self.assertEqual(done["citation_verdicts"], {"1684": "not_merged"})
 
+    def test_an_unreadable_sibling_citation_never_clears_the_card(self):
+        # Control: `test_declared_prefix_stays_the_claim_under_test` shows an unlanded sibling (a known
+        # fact) still suggests done, so only a sibling whose labels were never read has to stay open.
+        node = card(11, "DraftIssue", title="[PR #1756] 统一入口", body="背景见 #1684")
+        row = one(node, {1756: pull(1756), 1684: pull(1684, resolved=False)})
+        self.assertIn("cited_pr_unreadable", row["why"])
+        self.assertEqual(row["merged_in_main"], "yes", "the declared pull request did land")
+        self.assertEqual(row["recommended_action"], "manual_review")
+        self.assertEqual(row["citation_verdicts"], {"1684": "not_resolved"})
+
     def test_a_prefix_naming_an_issue_cannot_be_cleared_by_a_sibling_citation(self):
         # Issues and pull requests share one numbering sequence, so `[PR #N]` may name an issue.
         # Checking the one sibling pull request instead is still useful, but never a clean pass.
@@ -407,6 +476,104 @@ class ReconcileFailClosed(unittest.TestCase):
         finally:
             rec._gh_request, rec.subprocess = original
         self.assertEqual(rows_out[0]["recommended_action"], "suggest_done")
+
+
+class LegalHoldSources(unittest.TestCase):
+    """A department label must never outrank a marker that the work is still under review."""
+
+    def test_a_department_label_cannot_shadow_the_cards_own_marker(self):
+        node = card(1, "Issue", title="[PR #1756] 刑修复核", body="", number=1490, dept="刑法",
+                    labels=(rec.LABEL_LEGAL_REVIEW,), linked=(1756,))
+        shadowed = one(node, {1756: pull(1756, labels=["dept:criminal"])})
+        self.assertTrue(shadowed["legal_review_open"], "the pull request's labels do not outrank the card")
+        self.assertIn("label_needs_legal_review", shadowed["hold_reason"])
+        self.assertEqual(shadowed["recommended_action"], "no_action")
+        self.assertEqual(shadowed["department_agrees"], "agree", "the axis still reads the pull request")
+        bare = one(node, {1756: pull(1756)})
+        self.assertEqual(bare["hold_reason"], shadowed["hold_reason"])
+
+    def test_a_sibling_citation_under_review_blocks_the_suggestion(self):
+        # Control: `test_several_citations_only_need_a_human_when_they_disagree` shows the same
+        # card without the marker does reach suggest_done, so this assertion can not pass by luck.
+        node = card(2, "DraftIssue", title="专题合批", body="见 #1756 与 #1684")
+        row = one(node, {1756: pull(1756, labels=[rec.LABEL_LEGAL_REVIEW]), 1684: pull(1684)})
+        self.assertEqual(row["landed_proof"], "all_citations", "both citations justify the completion claim")
+        self.assertIn("cited_pr_needs_legal_review", row["hold_reason"])
+        self.assertEqual(row["recommended_action"], "no_action")
+
+    def test_the_board_mirror_can_hold_a_card_but_never_clear_one(self):
+        node = card(3, "DraftIssue", title="[PR #1756] x", body="", board_labels=[rec.LABEL_LEGAL_REVIEW])
+        row = one(node, {1756: pull(1756)})
+        self.assertIn("board_mirror_needs_legal_review", row["hold_reason"])
+        self.assertEqual(row["recommended_action"], "no_action")
+        self.assertEqual(row["mirrored_labels"], [], "the mirror is not a dept:/track: label")
+
+
+class RepositoryIdentity(unittest.TestCase):
+    """Issues and pull requests share a numbering sequence per repository, not across repositories."""
+
+    def test_a_linked_pull_request_elsewhere_is_not_resolved_here(self):
+        node = card(4, "DraftIssue", title="外部专题",
+                    linked=[(231, "https://github.com/other/pull-test/pull/231")])
+        row = one(node, {231: pull(231)})
+        self.assertEqual(row["referenced_prs"], [], "this repository's #231 is a different object")
+        self.assertEqual(row["merged_in_main"], "external_reference")
+        self.assertIn("external_reference", row["why"])
+        self.assertEqual(row["recommended_action"], "manual_review")
+        self.assertEqual(rec.wanted_pulls([node]), [], "the foreign number is not even fetched")
+
+    def test_a_native_card_elsewhere_is_not_read_as_this_repository(self):
+        node = card(5, "PullRequest", title="fork 专题", number=1756, merged=True, head="d" * 40,
+                    merge="e" * 40, repo="Acfufu/lean-cn-law")
+        row = one(node, {1756: pull(1756)})
+        self.assertIn("external_reference", row["why"])
+        self.assertIsNone(row["declared_pr"], "a fork pull request is not proof of anything here")
+        self.assertEqual(row["reviewed_commit_sha"], "")
+        self.assertEqual(rec.wanted_pulls([node]), [])
+
+    def test_an_unreadable_repository_is_not_assumed_to_be_ours(self):
+        node = card(6, "Issue", title="[PR #1756] x", body="", number=1490)
+        del node["content"]["repository"]
+        row = one(node, {1756: pull(1756)})
+        self.assertIn("external_reference", row["why"])
+        self.assertEqual(row["recommended_action"], "manual_review")
+
+    def test_a_foreign_url_in_prose_is_never_a_local_citation(self):
+        got = rec.parse_refs("专题", "上游改动见 https://github.com/other/road/pull/42")
+        self.assertEqual(got["refs"], [])
+        self.assertEqual(got["external"], ["other/road#42"])
+        node = card(7, "DraftIssue", title="专题", body="上游 https://github.com/other/road/pull/42")
+        self.assertIn("external_reference", one(node, {})["why"])
+
+    def test_the_own_repository_still_resolves(self):
+        node = card(8, "DraftIssue", title="本仓专题",
+                    linked=[(1756, "https://github.com/lean-cn-law/lean-cn-law/pull/1756")])
+        row = one(node, {1756: pull(1756)})
+        self.assertEqual(row["referenced_prs"], [1756])
+        self.assertEqual(row["recommended_action"], "suggest_done")
+
+
+class StateSpelling(unittest.TestCase):
+    """GraphQL answers `OPEN`/`CLOSED`/`PENDING` and REST answers lowercase; both are read."""
+
+    def test_the_graphql_enum_closes_a_done_card(self):
+        node = card(9, "Issue", title="[PR #1756] x", body="", number=1490, state="CLOSED",
+                    status=rec.STATUS_DONE)
+        row = one(node, {1756: pull(1756)})
+        self.assertEqual(row["why"], [], "a closed issue is not still open")
+        self.assertEqual(row["recommended_action"], "no_action")
+
+    def test_every_other_state_stays_with_a_human(self):
+        for value in ("OPEN", "PENDING"):
+            node = card(10, "Issue", title="[PR #1756] x", body="", number=1490, state=value,
+                        status=rec.STATUS_DONE)
+            row = one(node, {1756: pull(1756)})
+            self.assertIn("issue_still_open", row["why"], value)
+            self.assertEqual(row["recommended_action"], "manual_review", value)
+
+    def test_rest_lowercase_is_normalised_at_the_same_boundary(self):
+        self.assertEqual(rec._pull_state(1, {"number": 1, "state": "closed"})["state"], "CLOSED")
+        self.assertEqual(rec._pull_state(1, {"number": 1, "state": "MERGED"})["state"], "MERGED")
 
 
 class AxisMirror(unittest.TestCase):
