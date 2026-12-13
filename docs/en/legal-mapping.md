@@ -6870,6 +6870,101 @@ Related [project task](https://github.com/orgs/lean-cn-law/projects/1/views/1?pa
 
 ---
 
+## Estate Partition Methods and Disposition Rights of a Remarried Surviving Spouse
+
+### Legal Sources
+
+- Civil Code of the People's Republic of China, Article 1156, paragraphs 1 and 2, and Article 1157, effective January 1, 2021. [Official text](https://ipc.court.gov.cn/zh-cn/news/view-371.html)
+- Supreme People's Court Interpretation (I) on the Application of the Succession Book of the Civil Code, Fa Shi [2020] No. 23, Article 42, effective January 1, 2021. [Official text](https://www.court.gov.cn/zixun/xiangqing/282091.html)
+- Repository corpus: `corpus/civil_code_succession.md` and `corpus/civil_code_succession_interp1.md`.
+- Lean module: `CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionMethods.lean`.
+- Namespace: `CnLaw.Semantics.EstatePartitionMethods`.
+
+### Factual Preconditions and Evidence Semantics
+
+Inputs represent partition proposals after the estate has been identified, property classifications, relevant actors, and externally assessed facts. The model does not redetermine ownership.
+
+`Evidence` distinguishes confirmed affirmation, confirmed negation, pending verification, and conflicting evidence. Aggregation of requirements prioritizes conflicts, then confirmed failures, then pending verification. Aggregation of applicability conditions excludes the provision when any necessary condition is conclusively absent. These are modeling conventions rather than statutory rules of evidentiary priority.
+
+In `Option Evidence`, `none` denotes inapplicability of the modeled provision, not the absence of rights under other legal grounds.
+
+### Article 1156, Paragraph 1: General Partition Requirements
+
+The general requirements concern production and living needs and preservation of the estate's utility. Judicial involvement is not a prerequisite.
+
+`generalReview` receives an overall assessment of production and living needs and an assessment of preservation of utility. No specific weighting of interests is prescribed.
+
+### Article 1156, Paragraph 2: Property Unsuitable for Partition
+
+`methodRoute` distinguishes valuation-based settlement, compensation, co-ownership, and other methods.
+
+Where unsuitability for partition is confirmed, valuation-based settlement, co-ownership, and compensation confirmed to be appropriate qualify as expressly enumerated candidate methods.
+
+Candidate status does not mandate selection or establish overall legality. Unenumerated methods remain unresolved: omission from the enumeration implies neither prohibition nor permission. Appropriateness of compensation is externally assessed; no amount is calculated.
+
+### Succession Interpretation (I), Article 42: Judicial Partition of Special Property
+
+`courtScope` covers partition by a people's court of houses, means of production, or property required for a particular occupation.
+
+Property classifications are externally established applicability labels. The categories may overlap in reality; confirmed membership in any one category suffices. The `other` label denotes confirmed exclusion from all three categories.
+
+`courtReview` separately assesses whether the handling is based on beneficial utilization of the property and the heirs' actual needs, and whether the interests of all heirs are taken into account.
+
+Nonjudicial partition falls outside this specific provision but remains subject to the general requirements of Article 1156. The model establishes no priority among methods and does not automatically select a recipient.
+
+### Article 1157: Disposition Rights and Noninterference
+
+`spouseScope` separately verifies the death of a spouse, remarriage of the surviving spouse after that death, and whether the property has already been inherited by the surviving spouse.
+
+`dispositionRight` represents the specific statutory protection of disposition rights. `nonInterferenceDuty` represents the prohibition against interference by organizations or individuals. `interferenceReview` separately evaluates the factual occurrence of interference.
+
+Absence of remarriage or of the inherited-property condition only excludes this particular protection route. It does not imply the absence of disposition rights.
+
+### Theorem Mapping
+
+All theorems below belong to the namespace identified above.
+
+| Lean theorem | Legal basis and formalized conclusion |
+|---|---|
+| `meet_yes_iff` | Aggregation of two requirements is affirmatively satisfied if and only if both requirements are affirmatively satisfied. |
+| `meet_conflict_iff` | Aggregation of two requirements reports conflicting evidence if and only if at least one requirement has conflicting evidence. |
+| `scope_meet_yes_iff` | Aggregation of two applicability conditions is affirmative if and only if both conditions are confirmed. |
+| `all_three_yes_iff` | Aggregation of three requirements is affirmatively satisfied if and only if all three are affirmatively satisfied. |
+| `general_review_iff` | Article 1156(1): the general requirements are affirmatively satisfied if and only if benefit to production and living needs and preservation of estate utility are both confirmed. |
+| `method_named_iff` | Article 1156(2): enumerated candidate status holds if and only if unsuitability for partition is confirmed and the method is valuation-based settlement, co-ownership, or compensation confirmed to be appropriate. |
+| `method_outside_iff` | The special-method route is inapplicable if and only if unsuitability for partition is conclusively absent. |
+| `method_open_iff` | The method remains openly unresolved if and only if unsuitability for partition is confirmed and the method is unenumerated. |
+| `method_evidence_boundaries` | For every method and compensation assessment, pending or conflicting evidence of unsuitability produces the corresponding pending or conflicting result. |
+| `compensation_evidence_boundaries` | With unsuitability confirmed, inappropriate compensation, pending appropriateness, and conflicting evidence of appropriateness produce their respective results. |
+| `named_method_not_general_compliance` | Co-ownership can qualify as an enumerated candidate while impairment of utility fails the general requirements; pending and conflicting evidence are not silently converted into satisfaction. |
+| `scoped_review_yes_iff` | A scoped review returns affirmative satisfaction if and only if both applicability and affirmative satisfaction of the underlying assessment are confirmed. |
+| `special_asset_iff` | Confirmed membership in the categories enumerated by Article 42 holds if and only if the label denotes a house, means of production, or property required for a particular occupation. |
+| `court_scope_iff` | Article 42 applies if and only if judicial partition is confirmed and the property belongs to one of the three categories. |
+| `court_review_iff` | Article 42 requirements are affirmatively satisfied if and only if applicability, the utilization basis, the actual-needs basis, and consideration of all heirs' interests are confirmed. |
+| `court_nonjudicial` | Confirmed nonjudicial partition falls outside the special Article 42 route regardless of property classification or the three assessments. |
+| `court_other_asset` | Confirmed exclusion from all three categories places the property outside the special Article 42 route. |
+| `court_interests_omission` | Where Article 42 applies and the first two requirements are satisfied, confirmed omission, pending verification, or conflicting evidence regarding consideration of all heirs' interests produces failure, pending verification, or conflict, respectively. |
+| `court_scope_boundaries` | Pending judicial involvement and conflicting classification retain their respective statuses; each of the three property categories passes the Article 42 review when judicial partition and all requirements are confirmed. |
+| `spouse_scope_iff` | Article 1157 applies if and only if the spouse's death, subsequent remarriage, and inherited-property status are all confirmed. |
+| `disposition_right_iff` | The specific disposition-right protection under Article 1157 is confirmed if and only if all three applicability conditions are confirmed. |
+| `noninterference_duty_iff` | For every organization or individual, the Article 1157 noninterference requirement is confirmed if and only if all three applicability conditions are confirmed. |
+| `interference_prohibited_iff` | For every organization or individual, interference prohibited by this article is confirmed if and only if applicability and the interference itself are confirmed. |
+| `no_remarriage_outside` | For every death assessment, inherited-property assessment, and actor, confirmed absence of remarriage after the spouse's death excludes both specific protection routes. |
+| `protected_without_interference` | When all applicability conditions are confirmed, disposition-right protection and the noninterference requirement remain established even if actual interference is absent, pending, or disputed; the interference review preserves those respective statuses. |
+| `inherited_property_boundaries` | With death and subsequent remarriage confirmed, negative, pending, or conflicting inherited-property evidence respectively produces inapplicability, pending verification, or conflict for the disposition-right route. Actual interference cannot substitute for inherited-property status; confirmed interference with all applicability conditions established produces the prohibited-interference result. |
+
+### Modeling Boundaries
+
+The open enumeration in Article 1156 and the judicial discretion preserved by Article 42 are areas of normative evaluation, not automatically classified as legislative defects.
+
+The module does not determine the legality of particular unenumerated methods, automatically select a partition proposal, assign weights to utility or interests, calculate valuations, compensation amounts or inheritance shares, determine ownership or disposition validity, or resolve liability and remedies for interference.
+
+Prior separation of property under Article 1153 is addressed by `EstatePartitionFirst.lean` and is not duplicated here.
+
+The formalized conclusions concern logical relationships between the specified inputs and rule outputs. They do not substitute for factual findings or adjudication of individual cases.
+
+---
+
 ## Bankruptcy expenses first, with pro rata payments within each class
 
 [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (adopted in 2006, effective 1 June 2007), Articles 41–43. [EstateProRata](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/EstateProRata.lean) uses the first two classes of the existing `liquidate` function. The available assets and all items due at the same time are verified in fen. Items arose after acceptance of the bankruptcy petition and have been classified under Articles 41 and 42.
@@ -10770,7 +10865,7 @@ Covering all **182** surviving semantic-audit candidates across **Economic Law, 
 |---|---|---|---|
 | Economic Law (`CnLaw.Findings.NationalAudit.Economic.*`) | *Highway Law* Art. 74 (Z3 `ec46f3daec35`), *Anti-Money Laundering Law* Art. 55, *Export Control Law* Arts. 34 & 36, *Vessel Tonnage Tax Law* Arts. 4 & 9, *Tariff Law* Art. 14 | Proves zero-gain RMB 20k vs. RMB 1-gain RMB 3 inversion over `(0, 20000/3)`; +RMB 1.5M minimum-fine cliff and overlap band `[10M, 50M)` at Art. 55; +RMB 2M / +RMB 200k export-control cliffs; infinite zero-tax renewal band for `4–23` net-ton vessels; and in-quota vs. out-of-quota tariff inversion with monotone patches. | `highway_art74_inversion_band`, `aml_art55_cliff_and_overlap_witness`, `exportControl_art34_cliff_witness`, `tonnageTax_art4_art9_exemption_arbitrage_band`, `tariff_art14_universal_inversion_and_patch` |
 | Economic Law (`CnLaw.Findings.NationalAudit.Economic.*`) | *Resource Tax Law* Arts. 3/4/6/16, *Individual Income Tax Law* Arts. 2/3/12/13, *Budget Law* Arts. 77/82, *Data Security Law* Arts. 45/48, 8 repealed-law references & 6 zero-base fine collapses | Proves price-reversal non-comparability between ad-valorem and specific tax rates; SI dimension vector proof that statutory `mPa/s` `(1,-1,-3)` mismatches dynamic viscosity `mPa·s` `(1,-1,-1)`; non-resident 4-category rate vacuum & 91-day foreign-business filing clash; missing township standing committee under Budget Law Art. 82; individual fine-tier inversion; and 6 zero-base proportional fine collapses. | `resourceTax_art4_advalorem_vs_specific_incomparable`, `resourceTax_art16_viscosity_dimension_mismatch`, `pit_art2_art3_nonresident_four_categories_rate_vacuum`, `budget_art82_township_reapproval_empty`, `zero_base_proportional_fine_collapses`, `economic_stale_external_refs_all_inactive` |
-| Social Law (`CnLaw.Findings.NationalAudit.Social.*`) | *Work Safety Law* Art. 92, *Overseas NGO Management Law* Art. 31, *Labor Contract Law* Art. 97, *Anti-Domestic Violence Law* Arts. 30–32, *Mine Safety Law* Art. 37, *Charity Law* Art. 58 | Proves +RMB 100k minimum-fine cliff at RMB 100k; integer unsat of Art. 31 filing when supervisory opinion arrives after March 31; pre-2008 employee double-wage window falling entirely before effective date; protection-order 5-day reconsideration expiring before late service; mutually exclusive investigators for fatal general mine accidents; and Charity Law Art. 58 De Morgan conflict. | `workSafety_art92_min_fine_cliff_witness`, `ngo_art31_late_opinion_unsat`, `laborContract_art97_legacy_employee_sanction_vacuum`, `domesticViolence_art30_art31_art32_expired_before_service`, `mineSafety_art37_clashes_with_reg_art19_when_casualties`, `charity_art58_or_de_morgan_conflict_and_patch` |
+| Social Law (`CnLaw.Findings.NationalAudit.Social.*`) | *Work Safety Law* Art. 92, *Overseas NGO Management Law* Art. 31, *Labor Contract Law* Art. 97, *Anti-Domestic Violence Law* Arts. 30–32, *Mine Safety Law* Art. 37, *Charity Law* Art. 58 | Proves +RMB 100k minimum-fine cliff at RMB 100k; integer unsat of Art. 31 filing when supervisory opinion arrives after March 31; the modeled Art. 82 window ends before the effective month exactly for starts through January 2007, with the one-year mark in the effective month for January 2007 starts; protection-order 5-day reconsideration expiring before late service; mutually exclusive investigators for fatal general mine accidents; and Charity Law Art. 58 De Morgan conflict. | `workSafety_art92_min_fine_cliff_witness`, `ngo_art31_late_opinion_unsat`, `laborContract_art97_legacy_employee_sanction_vacuum`, `laborContract_art97_month_boundary`, `domesticViolence_art30_art31_art32_expired_before_service`, `mineSafety_art37_clashes_with_reg_art19_when_casualties`, `charity_art58_or_de_morgan_conflict_and_patch` |
 | Ecological Law (`CnLaw.Findings.NationalAudit.Ecological.*`) | *Grassland Law* Arts. 66–69 (Z3 `c1a663a83fa4`, `42d2947c0492`, `4b325d8ddf50`), *Forest Law* Art. 77 (Z3 `39900e7dd2bd`), *Soil & Water Conservation Law* Arts. 20/23/51 (Z3 `506df5d98e5d`), *Qinghai-Tibet Plateau Law* Art. 56, *Ecological Environment Code* Arts. 92/93/1174/1183/1226 | Proves all 5 residual ecological Z3 zero-fallback inversions plus Grassland Law Art. 69 parametric output-vs-gain inversion (RMB 1.2M vs. RMB 2); +RMB 900k minimum-fine cliff; 25-degree slope boundary overlap; carbon-quota unit-vs-total fine divergence; zero-base collapses; and matrix/branch omissions across island, wildlife, land, forest, and ecological code rules. | `grassland_art66_art67_inversion_witness_and_band`, `grassland_art69_witness_and_universal_band`, `forest_art77_inversion_witness_and_band`, `soilWater_art51_inversion_witness_and_band`, `qinghaiTibet_art56_min_fine_cliff_witness`, `ecoCode_art1226_unit_vs_total_divergence`, `soilWater_art20_art23_overlap_at_25_and_patch` |
 | Criminal Law (`CnLaw.Findings.NationalAudit.CriminalProcedural.*`) | *Criminal Law* Arts. 37-1, 69, 145–148, 165, 205/206/208, *Counter-Espionage Law* Art. 62, *Anti-Organized Crime Law* Arts. 36/37 | Proves imprisonment absorbing detention strictly reduces total incarceration across `6 ≤ im < det ≤ 12` (12 mo → 6 mo); buying forged VAT invoices (5 yr) exceeds forging/selling (3 yr) and adding false issuance drops ceiling to 3 yr; zero-sales proportional fine collapse for Arts. 145–148; empty probation start date under Art. 37-1; loss-vs-gain mismatch in Art. 165; and unique uncovered state in the 16-state Art. 62 truth table. | `criminal_art69_universal_inversion_and_patch`, `criminal_art208_double_sentencing_inversion`, `criminal_art145_to_148_zero_sales_no_positive_fine`, `criminal_art37_1_probation_start_date_empty`, `criminal_art165_para2_guilty_without_para1_tier`, `counterEspionage_art62_non_confiscable_related_property_gap` |
 | Procedural Law (`CnLaw.Findings.NationalAudit.CriminalProcedural.*`) | *Special Maritime Procedure Law* Arts. 86 & 108, *Extradition Law* Arts. 18 & 25 (Z3 `241d186f57b0`), *Arbitration Law* Arts. 47/51/67/82, *Criminal Procedure Law* Arts. 40/96/156/160/172/175/193/236/268, *Civil Procedure Law* Arts. 37–39/200, *Rural Land Arbitration Law* Arts. 24/25/31/34/35 | Proves Art. 86 De Morgan contradiction (`(A ∨ B)` vs. `(¬A ∨ ¬B)`); Art. 25 7-day submission vs. 10-day objection conflict window (`days 8–10`); impossible institutional seal for ad-hoc awards; 5-workday hearing notice cutting off 10-day defense period; counterclaim claimant-default deadlock; empty Art. 200 representative pool; private-prosecution lawyer file-access inversion; and Art. 108 double-interest / indeterminate guarantee divergence. | `maritimeProcedure_art86_de_morgan_contradiction_and_patch`, `extradition_art25_premature_approval_witness_and_window`, `arbitration_art67_art82_adhoc_seal_impossible`, `ruralLandArb_art25_art31_hearing_cuts_defense_period`, `civilProc_art200_empty_representative_pool`, `maritimeProcedure_art108_guarantee_double_interest_or_indeterminate` |

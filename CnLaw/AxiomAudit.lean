@@ -5844,6 +5844,33 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_marital_fen_conserved
 #print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_marital_none_default_half
 #print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_pre_partition_precedes_distribution
+-- CnLaw.Semantics.CivilCommercial.Succession.EstatePartitionMethods
+#print axioms CnLaw.Semantics.EstatePartitionMethods.all_three_yes_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.compensation_evidence_boundaries
+#print axioms CnLaw.Semantics.EstatePartitionMethods.court_interests_omission
+#print axioms CnLaw.Semantics.EstatePartitionMethods.court_nonjudicial
+#print axioms CnLaw.Semantics.EstatePartitionMethods.court_other_asset
+#print axioms CnLaw.Semantics.EstatePartitionMethods.court_review_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.court_scope_boundaries
+#print axioms CnLaw.Semantics.EstatePartitionMethods.court_scope_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.disposition_right_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.general_review_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.inherited_property_boundaries
+#print axioms CnLaw.Semantics.EstatePartitionMethods.interference_prohibited_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.meet_conflict_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.meet_yes_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.method_evidence_boundaries
+#print axioms CnLaw.Semantics.EstatePartitionMethods.method_named_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.method_open_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.method_outside_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.named_method_not_general_compliance
+#print axioms CnLaw.Semantics.EstatePartitionMethods.no_remarriage_outside
+#print axioms CnLaw.Semantics.EstatePartitionMethods.noninterference_duty_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.protected_without_interference
+#print axioms CnLaw.Semantics.EstatePartitionMethods.scope_meet_yes_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.scoped_review_yes_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.special_asset_iff
+#print axioms CnLaw.Semantics.EstatePartitionMethods.spouse_scope_iff
 -- CnLaw.Semantics.CivilCommercial.Succession.FetalShareDestination
 #print axioms CnLaw.Semantics.FetalShareDestination.absent_from_start_iff
 #print axioms CnLaw.Semantics.FetalShareDestination.capacity_evidence_iff
@@ -11852,6 +11879,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Findings.NationalAudit.Social.hazchem_art71_self_produced_transport_missing_doc
 #print axioms CnLaw.Findings.NationalAudit.Social.juvenilePrevention_art45_art46_correctional_exit_gap
 #print axioms CnLaw.Findings.NationalAudit.Social.laborContract_art97_legacy_employee_sanction_vacuum
+#print axioms CnLaw.Findings.NationalAudit.Social.laborContract_art97_month_boundary
 #print axioms CnLaw.Findings.NationalAudit.Social.laborContract_art97_patched_restores_post_effective_window
 #print axioms CnLaw.Findings.NationalAudit.Social.legalAid_art65_zero_gain_no_positive_fine
 #print axioms CnLaw.Findings.NationalAudit.Social.maternalHealth_art10_stale_marriage_law_ref

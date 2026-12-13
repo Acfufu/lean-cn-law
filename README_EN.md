@@ -19,7 +19,7 @@ Following the completed Phase-1 pilot (`v0.1`) and Stage II (`v0.2`: all 1,260 a
 | Public Question | Progress | Live Verified Ledger (Auto-Synced on Merge) |
 |---|---|---|
 | **300 National Laws: Baseline Formalization** | `██████████` **100%** | All **300 / 300** active national laws completed baseline formalization and full-network sweeps (**23,256** substantive articles, **48,546** verbatim-verified rules across static, dual-model semantic, and Z3 audits), plus a static audit baseline across **584** active State Council administrative regulations |
-| **Article-by-Article Deep Formalization (Lean 4)** | `█░░░░░░░░░` **5.3%** (national laws) | Covering all **8 legal departments**: **106** laws & regulations, **4,973** articles, and **11,099** verified rule logic checks (**16 / 300** national laws, **36** judicial interpretations, **16** administrative regulations, and **38** departmental & local rules) |
+| **Article-by-Article Deep Formalization (Lean 4)** | `█░░░░░░░░░` **5.3%** (national laws) | Covering all **8 legal departments**: **106** laws & regulations, **4,973** articles, and **11,126** verified rule logic checks (**16 / 300** national laws, **36** judicial interpretations, **16** administrative regulations, and **38** departmental & local rules) |
 | **Defect Discovery & Human Legal Review** | `█░░░░░░░░░` **2.9%** | **16** confirmed by human review · **534** machine-screened candidates awaiting human legal review (**333** backed by Lean 4 mathematical proofs) — [**Progress Dashboard**](https://lean-cn-law.com/en/docs/dashboard.html) · [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) |
 <!-- status-summary:end -->
 

@@ -6824,6 +6824,99 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 遗产分割方法与再婚配偶处分权
+
+### 规范来源
+
+- 《中华人民共和国民法典》第1156条第1、2款、第1157条，2021年1月1日起施行。[官方文本](https://ipc.court.gov.cn/zh-cn/news/view-371.html)
+- 《最高人民法院关于适用〈中华人民共和国民法典〉继承编的解释（一）》（法释〔2020〕23号）第42条，2021年1月1日起施行。[官方文本](https://www.court.gov.cn/zixun/xiangqing/282091.html)
+- 仓库语料：`corpus/civil_code_succession.md`、`corpus/civil_code_succession_interp1.md`。
+- Lean 模块：`CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionMethods.lean`。
+- 命名空间：`CnLaw.Semantics.EstatePartitionMethods`。
+
+### 事实前提与证据语义
+
+输入为遗产范围确定后的分割方案、财产类别、处理主体及相关外部事实评价，不重新认定遗产权属。
+
+`Evidence` 区分确认成立、确认不成立、待核及证据冲突。要求合取优先保留冲突，其次为明确不满足，再其次为待核；适用域合取中，任一必要条件已确认不成立即排除该条适用。这是模型的证据汇总约定，不是法定证据采信顺序。
+
+`Option Evidence` 的 `none` 仅表示本条不适用，不表示其他法律依据下的权利不存在。
+
+### 第1156条第1款：遗产分割的一般要求
+
+一般要求同时涉及生产和生活需要、遗产效用保护，不以人民法院介入为前提。
+
+`generalReview` 接受对生产和生活需要的整体评价及遗产效用是否得到保护的评价。模型不设定具体利益权重。
+
+### 第1156条第2款：不宜分割遗产的处理
+
+`methodRoute` 区分折价、补偿、共有及其他方法。不宜分割已经确认时，折价、共有及经确认适当的补偿属于本款列举的候选方法。
+
+候选方法并非必选方案，也不代表整体合法性已经确认。其他方法保持开放待定，不因未列举而禁止或许可。补偿是否适当由外部评价，不计算金额。
+
+### 继承编解释（一）第42条：法院分割特殊财产
+
+`courtScope` 限定于人民法院分割遗产中的房屋、生产资料或特定职业所需要的财产。
+
+类别为外部认定的适用域标签，允许现实类别交叉；确认属于其中任一类别即可。其他类别表示确认不属于三类。
+
+`courtReview` 分别核验是否以有利于发挥使用效益、继承人实际需要为依据，以及是否兼顾各继承人的利益。
+
+非诉分割不直接适用本条特别要求，但仍受第1156条一般要求约束。本条不预设方法优先级，不自动选择财产取得人。
+
+### 第1157条：再婚配偶处分权与禁止干涉
+
+`spouseScope` 分别核验配偶死亡、生存配偶在死亡后再婚、标的属于其已经继承的财产。
+
+`dispositionRight` 输出本条处分权保障，`nonInterferenceDuty` 输出组织或个人不得干涉的规范要求，`interferenceReview` 单独核验干涉事实。
+
+未再婚或标的不属于已经继承的财产，只排除本条对应的保护路径，不反推当事人没有处分权。
+
+### 定理映射
+
+以下定理均位于上述命名空间。
+
+| Lean 定理 | 规范依据与形式化结论 |
+|---|---|
+| `meet_yes_iff` | 两项要求汇总为确认满足，当且仅当两项均确认满足。 |
+| `meet_conflict_iff` | 两项要求汇总为冲突，当且仅当至少一项存在证据冲突。 |
+| `scope_meet_yes_iff` | 两项适用条件汇总为成立，当且仅当两项均确认成立。 |
+| `all_three_yes_iff` | 三项要求汇总为确认满足，当且仅当三项均确认满足。 |
+| `general_review_iff` | 第1156条第1款：一般要求确认满足，当且仅当有利于生产和生活需要且不损害遗产效用均已确认。 |
+| `method_named_iff` | 第1156条第2款：属于列举候选方法，当且仅当已确认不宜分割，并采用折价、共有或经确认适当的补偿。 |
+| `method_outside_iff` | 不宜分割条件确认不成立，当且仅当退出本款特别方法路径。 |
+| `method_open_iff` | 已确认不宜分割且采用其他方法，当且仅当输出开放待定。 |
+| `method_evidence_boundaries` | 对任意方法及补偿评价，不宜分割事实待核或冲突时，分别输出待核或冲突。 |
+| `compensation_evidence_boundaries` | 已确认不宜分割时，补偿明确不适当、适当性待核或冲突分别输出对应状态。 |
+| `named_method_not_general_compliance` | 共有可以是列举候选方法，但效用损害使一般要求不满足；一般要求中的待核和冲突不被静默转换为满足。 |
+| `scoped_review_yes_iff` | 有适用域的评价输出确认满足，当且仅当适用域成立且评价结果确认满足。 |
+| `special_asset_iff` | 确认属于第42条列举类别，当且仅当标签为房屋、生产资料或特定职业所需要的财产。 |
+| `court_scope_iff` | 第42条适用域成立，当且仅当确认由法院分割且属于三类财产之一。 |
+| `court_review_iff` | 第42条要求确认满足，当且仅当适用域成立且使用效益依据、实际需要依据、各继承人利益兼顾均确认满足。 |
+| `court_nonjudicial` | 确认非由法院分割时，不论财产类别和各项评价如何，第42条特别路径均不适用。 |
+| `court_other_asset` | 确认不属于三类财产时，第42条特别路径不适用。 |
+| `court_interests_omission` | 第42条适用且前两项满足时，继承人利益兼顾明确缺失、待核或冲突分别产生不满足、待核或冲突。 |
+| `court_scope_boundaries` | 法院处理事实待核、类别冲突分别保留相应状态；三类财产在法院处理且全部要求满足时均通过本条评价。 |
+| `spouse_scope_iff` | 第1157条适用域成立，当且仅当配偶死亡、死亡后再婚、标的为已继承财产均已确认。 |
+| `disposition_right_iff` | 第1157条处分权保障确认成立，当且仅当上述三项适用条件均确认成立。 |
+| `noninterference_duty_iff` | 对任意组织或个人，第1157条禁止干涉要求确认成立，当且仅当上述三项适用条件均确认成立。 |
+| `interference_prohibited_iff` | 对任意组织或个人，确认存在本条禁止的干涉，当且仅当适用域成立且干涉事实确认成立。 |
+| `no_remarriage_outside` | 对任意死亡事实、已继承财产事实及主体，确认未在配偶死亡后再婚时，两项特别保护路径均不适用。 |
+| `protected_without_interference` | 三项适用条件成立时，处分权保障与禁止干涉要求成立，不因实际干涉不存在、待核或冲突而消失；干涉评价分别保留对应状态。 |
+| `inherited_property_boundaries` | 死亡及再婚确认时，标的非已继承财产、待核或冲突分别导致处分权特别路径不适用、待核或冲突；实际干涉不能替代已继承财产条件，条件全部满足且确认干涉时才输出本条禁止的干涉。 |
+
+### 建模边界
+
+第1156条列举方法的开放性及第42条的司法裁量属于规范保留的评价空间，不直接认定为立法缺陷。
+
+本模块不规定未列举方法的具体合法性，不自动确定分割方案，不设定效用或利益评价权重，不计算估价、补偿金额及继承份额，不认定财产所有权、处分行为效力、干涉责任或救济。
+
+第1153条先行析产由 `EstatePartitionFirst.lean` 负责，本模块不重复建模。
+
+形式化结论仅限所列输入事实与规则输出之间的逻辑关系，不能替代事实认定或个案裁判。
+
+---
+
 ## 破产费用优先，破产费用和共益债务各自组内按比例清偿
 
 [企业破产法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年通过，2007 年 6 月 1 日起施行）第 41–43 条。[EstateProRata](../CnLaw/Semantics/CivilCommercial/Bankruptcy/EstateProRata.lean) 复用同目录 `Basic.lean` 中 `liquidate` 的清偿顺序，只取前两组。法院受理后发生、依第 41 条或第 42 条归类且同时待清偿的各笔金额与可用财产均已核定，单位为分。
@@ -10587,7 +10680,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 |---|---|---|---|
 | 经济法（`CnLaw.Findings.NationalAudit.Economic.*`） | 《公路法》第 74 条（Z3 `ec46f3daec35`）、《反洗钱法》第 55 条、《出口管制法》第 34/36 条、《船舶吨税法》第 4/9 条、《关税法》第 14 条 | 证成零所得 2 万元 vs 1 元所得 3 元倒挂及 `(0, 20000/3)` 区间；1,000 万元临界点 +150 万元断崖与重叠带；出口管制 +200 万/+20 万断崖；4–23 净吨 30 日执照永久免税套利；配额内暂定税率倒挂及单调修法补丁。 | `highway_art74_inversion_band`、`aml_art55_cliff_and_overlap_witness`、`exportControl_art34_cliff_witness`、`tonnageTax_art4_art9_exemption_arbitrage_band`、`tariff_art14_universal_inversion_and_patch` |
 | 经济法（`CnLaw.Findings.NationalAudit.Economic.*`） | 《资源税法》第 3/4/6/16 条、《个人所得税法》第 2/3/12/13 条、《预算法》第 77/82 条、《数据安全法》第 45/48 条、8 处失效旧法援引与 6 处零基数比例罚 | 证成跨从价/从量“从高适用税率”无单价无关全序；SI 量纲指数证明“每秒五十毫帕”`(1,-1,-3) ≠ (1,-1,-1)`；非居民前四项税率真空及 91 日境外经营申报冲突；乡镇无常委会致第 82 条落空；第 45/48 条个人档倒挂；价格/广告/质检/反垄断/商检/种子法零基数坍缩与 8 处失效旧法引用。 | `resourceTax_art4_advalorem_vs_specific_incomparable`、`resourceTax_art16_viscosity_dimension_mismatch`、`pit_art2_art3_nonresident_four_categories_rate_vacuum`、`budget_art82_township_reapproval_empty`、`zero_base_proportional_fine_collapses`、`economic_stale_external_refs_all_inactive` |
-| 社会法（`CnLaw.Findings.NationalAudit.Social.*`） | 《安全生产法》第 92 条、《境外非政府组织境内活动管理法》第 31 条、《劳动合同法》第 97 条、《反家庭暴力法》第 30–32 条、《矿山安全法》第 37 条、《慈善法》第 58 条 | 证成 10 万元临界点 +10 万元最低罚断崖；3 月 31 日后出意见致报送无自然数解；2008 年前老员工补签制裁区间全落于施行前；送达晚于第 5 日致保护令复议期先于知悉届满；伤亡一般矿山事故调查主体互斥；第 58 条“或者”德摩根冲突与补丁。 | `workSafety_art92_min_fine_cliff_witness`、`ngo_art31_late_opinion_unsat`、`laborContract_art97_legacy_employee_sanction_vacuum`、`domesticViolence_art30_art31_art32_expired_before_service`、`mineSafety_art37_clashes_with_reg_art19_when_casualties`、`charity_art58_or_de_morgan_conflict_and_patch` |
+| 社会法（`CnLaw.Findings.NationalAudit.Social.*`） | 《安全生产法》第 92 条、《境外非政府组织境内活动管理法》第 31 条、《劳动合同法》第 97 条、《反家庭暴力法》第 30–32 条、《矿山安全法》第 37 条、《慈善法》第 58 条 | 证成 10 万元临界点 +10 万元最低罚断崖；3 月 31 日后出意见致报送无自然数解；按月模型中，第 82 条窗口整体早于施行月当且仅当用工始于 2007 年 1 月或更早，该月入职的满一年节点恰在施行月；送达晚于第 5 日致保护令复议期先于知悉届满；伤亡一般矿山事故调查主体互斥；第 58 条“或者”德摩根冲突与补丁。 | `workSafety_art92_min_fine_cliff_witness`、`ngo_art31_late_opinion_unsat`、`laborContract_art97_legacy_employee_sanction_vacuum`、`laborContract_art97_month_boundary`、`domesticViolence_art30_art31_art32_expired_before_service`、`mineSafety_art37_clashes_with_reg_art19_when_casualties`、`charity_art58_or_de_morgan_conflict_and_patch` |
 | 生态环境法（`CnLaw.Findings.NationalAudit.Ecological.*`） | 《草原法》第 66–69 条（Z3 `c1a663a83fa4`/`42d2947c0492`/`4b325d8ddf50`）、《森林法》第 77 条（Z3 `39900e7dd2bd`）、《水土保持法》第 20/23/51 条（Z3 `506df5d98e5d`）、《青藏高原生态保护法》第 56 条、《生态环境法典》第 92/93/1174/1183/1226 条 | 证成全部 5 项生态领域 Z3 零所得倒挂及第 69 条双参数产值倒挂（120 万 vs 2 元）；10 万元临界 +90 万元断崖；25 度临界坡度重叠；碳配额逾期罚款未乘数量之双读法分歧；能源/野保/可再生能源/法典零基数坍缩及海岛/循环经济/法典/野保/土地/森林矩阵缺口。 | `grassland_art66_art67_inversion_witness_and_band`、`grassland_art69_witness_and_universal_band`、`forest_art77_inversion_witness_and_band`、`soilWater_art51_inversion_witness_and_band`、`qinghaiTibet_art56_min_fine_cliff_witness`、`ecoCode_art1226_unit_vs_total_divergence`、`soilWater_art20_art23_overlap_at_25_and_patch` |
 | 刑法（`CnLaw.Findings.NationalAudit.CriminalProcedural.*`） | 《刑法》第 37 条之一、第 69 条、第 145–148 条、第 165 条、第 205/206/208 条、《反间谍法》第 62 条、《反有组织犯罪法》第 36/37 条 | 证成有期徒刑吸收拘役在 `6 ≤ im < det ≤ 12` 全区间加罪反减刑（12 月→6 月）；购买伪造发票（5 年）重于伪造出售及增虚开反降为 3 年；第 145–148 条未销售零基数罚金坍缩；缓刑期满职业禁止起算为空；第 165 条以损入罪与按利量刑失配；第 62 条 16 状态真值表唯一漏项。 | `criminal_art69_universal_inversion_and_patch`、`criminal_art208_double_sentencing_inversion`、`criminal_art145_to_148_zero_sales_no_positive_fine`、`criminal_art37_1_probation_start_date_empty`、`criminal_art165_para2_guilty_without_para1_tier`、`counterEspionage_art62_non_confiscable_related_property_gap` |
 | 诉讼与非诉讼程序法（`CnLaw.Findings.NationalAudit.CriminalProcedural.*`） | 《海事诉讼特别程序法》第 86/108 条、《引渡法》第 18/25 条（Z3 `241d186f57b0`）、《仲裁法》第 47/51/67/82 条、《刑事诉讼法》第 40/96/156/160/172/175/193/236/268 条、《民事诉讼法》第 37–39/200 条、《农村土地承包经营纠纷调解仲裁法》第 24/25/31/34/35 条 | 证成第 86 条“或/或”德摩根直接抵触；第 25 条 7 日报请与 10 日意见期倒挂（第 8–10 日冲突窗口）；临时仲裁机构盖章不能；5 工作日开庭通知压缩 10 日答辩期；反请求申请人缺席死锁；第 200 条法定代理人候选池空集；自诉律师阅卷权倒挂；第 108 条重复计息或无终点分歧。 | `maritimeProcedure_art86_de_morgan_contradiction_and_patch`、`extradition_art25_premature_approval_witness_and_window`、`arbitration_art67_art82_adhoc_seal_impossible`、`ruralLandArb_art25_art31_hearing_cuts_defense_period`、`civilProc_art200_empty_representative_pool`、`maritimeProcedure_art108_guarantee_double_interest_or_indeterminate` |

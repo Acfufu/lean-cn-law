@@ -85,7 +85,7 @@
             <div class="dashboard-fact-label">已复核 / 去重后总数<br>待复核 534 项，其中 333 项附证明</div>
           </div>
           <div>
-            <div class="dashboard-fact-value">13,256</div>
+            <div class="dashboard-fact-value">13,283</div>
             <div class="dashboard-fact-label">通过公理审计的定理<br>0 sorry · 0 自定义公理 · 0 Mathlib</div>
           </div>
         </div>
@@ -107,7 +107,7 @@
                 <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-teal" style="width:5.3%"></span></div>
                 <span class="progress-ledger-pct">5.3%（全国法律）</span>
               </div>
-              <p class="progress-ledger-detail">覆盖全部 8 大法律部门，深度建模 106 部法律法规（16 / 300 部全国性法律、36 件司法解释、16 部行政法规、38 件部门规章与地方细则）、4,973 条法条与 11,099 项纯内核逻辑验证。</p>
+              <p class="progress-ledger-detail">覆盖全部 8 大法律部门，深度建模 106 部法律法规（16 / 300 部全国性法律、36 件司法解释、16 部行政法规、38 件部门规章与地方细则）、4,973 条法条与 11,126 项纯内核逻辑验证。</p>
             </div>
           </div>
           <div class="progress-ledger-row">
@@ -130,7 +130,7 @@
         </p>
         <div class="dashboard-table layers"><table><thead><tr><th scope="col">层次</th><th scope="col">核心目标</th><th scope="col">实时核验覆盖规模</th><th scope="col">输出形态</th></tr></thead>
 <tbody><tr><th scope="row">基础形式化与全网体检</th><td><span class="cell-label" aria-hidden="true">核心目标</span><span class="cell-value">全国现行法律 100% 广度体检、跨法失效引用扫描、双模型盲审与 Z3 数值求解</span></td><td><span class="cell-label" aria-hidden="true">实时核验覆盖规模</span><span class="cell-value"><strong>300 / 300 部</strong>全国法律（23,256 条实质条文、48,546 条原文核验规则、6,937 条数值/罚则目录）+ <strong>584 部</strong>国务院行政法规（22,155 条、534 处静态线索）</span></td><td><span class="cell-label" aria-hidden="true">输出形态</span><span class="cell-value">独立骨架库、原文核验规范集、静态与 Z3 缺陷清单</span></td></tr>
-<tr><th scope="row">逐条深度形式化（Lean 4 语义建模）</th><td><span class="cell-label" aria-hidden="true">核心目标</span><span class="cell-value">针对重点法规与司法解释编写无浮点、多解释、恪守法律术语相对性的可执行语义模型与反例/补丁定理</span></td><td><span class="cell-label" aria-hidden="true">实时核验覆盖规模</span><span class="cell-value"><strong>106 部</strong>法律法规（132 份现行语料 + 2 个历史版本）、<strong>4,973 条</strong>条文、<strong>1,217 处</strong>库内互引闭合、<strong>11,099 条</strong>纯内核证明</span></td><td><span class="cell-label" aria-hidden="true">输出形态</span><span class="cell-value">可执行 Lean 4 语义模块、反例与全称补丁定理、双语映射与公众/研究报告</span></td></tr>
+<tr><th scope="row">逐条深度形式化（Lean 4 语义建模）</th><td><span class="cell-label" aria-hidden="true">核心目标</span><span class="cell-value">针对重点法规与司法解释编写无浮点、多解释、恪守法律术语相对性的可执行语义模型与反例/补丁定理</span></td><td><span class="cell-label" aria-hidden="true">实时核验覆盖规模</span><span class="cell-value"><strong>106 部</strong>法律法规（132 份现行语料 + 2 个历史版本）、<strong>4,973 条</strong>条文、<strong>1,217 处</strong>库内互引闭合、<strong>11,126 条</strong>纯内核证明</span></td><td><span class="cell-label" aria-hidden="true">输出形态</span><span class="cell-value">可执行 Lean 4 语义模块、反例与全称补丁定理、双语映射与公众/研究报告</span></td></tr>
 </tbody></table></div>
       </section>
 
@@ -193,9 +193,9 @@
           仓库全部形式化证明严格运行于锁定的纯 <strong>Lean 4.36.0</strong> 环境，不引入 Mathlib 等庞大外部数学库，杜绝 <code>sorry</code>、<code>admit</code>、<code>native_decide</code>、自定义 <code>axiom</code> 及模块顶层放宽递归上限。每次合并均经原生定理清单对账与全量公理依赖审计。
         </p>
         <div class="dashboard-table audit"><table><thead><tr><th scope="col">验证库</th><th scope="col" class="num">Lean 源文件</th><th scope="col" class="num">公理审计公开定理</th><th scope="col">公理依赖红线</th></tr></thead>
-<tbody><tr><th scope="row">精证核心库（<code>CnLaw</code>）</th><td class="num"><span class="cell-label" aria-hidden="true">Lean 源文件</span><span class="cell-value">955</span></td><td class="num"><span class="cell-label" aria-hidden="true">公理审计公开定理</span><span class="cell-value">11,099</span></td><td><span class="cell-label" aria-hidden="true">公理依赖红线</span><span class="cell-value">严格限定于标准逻辑公理 <code>&#123;propext, Classical.choice, Quot.sound&#125;</code></span></td></tr>
+<tbody><tr><th scope="row">精证核心库（<code>CnLaw</code>）</th><td class="num"><span class="cell-label" aria-hidden="true">Lean 源文件</span><span class="cell-value">956</span></td><td class="num"><span class="cell-label" aria-hidden="true">公理审计公开定理</span><span class="cell-value">11,126</span></td><td><span class="cell-label" aria-hidden="true">公理依赖红线</span><span class="cell-value">严格限定于标准逻辑公理 <code>&#123;propext, Classical.choice, Quot.sound&#125;</code></span></td></tr>
 <tr><th scope="row">300 部全国法律库（<code>CnLawNational</code>）</th><td class="num"><span class="cell-label" aria-hidden="true">Lean 源文件</span><span class="cell-value">919</span></td><td class="num"><span class="cell-label" aria-hidden="true">公理审计公开定理</span><span class="cell-value">2,157</span></td><td><span class="cell-label" aria-hidden="true">公理依赖红线</span><span class="cell-value">骨架 1,235 条 + 原文规范 922 条，全部零 <code>sorry</code> 零自定义公理</span></td></tr>
-<tr><th scope="row">全仓合计</th><td class="num"><span class="cell-label" aria-hidden="true">Lean 源文件</span><span class="cell-value"><strong>1,874</strong></span></td><td class="num"><span class="cell-label" aria-hidden="true">公理审计公开定理</span><span class="cell-value"><strong>13,256</strong></span></td><td><span class="cell-label" aria-hidden="true">公理依赖红线</span><span class="cell-value"><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/AxiomAudit.lean" target="_blank" rel="noopener">查看核心公理审计清单 ↗</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLawNational/AxiomAudit.lean" target="_blank" rel="noopener">查看全国库审计清单 ↗</a></span></td></tr>
+<tr><th scope="row">全仓合计</th><td class="num"><span class="cell-label" aria-hidden="true">Lean 源文件</span><span class="cell-value"><strong>1,875</strong></span></td><td class="num"><span class="cell-label" aria-hidden="true">公理审计公开定理</span><span class="cell-value"><strong>13,283</strong></span></td><td><span class="cell-label" aria-hidden="true">公理依赖红线</span><span class="cell-value"><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/AxiomAudit.lean" target="_blank" rel="noopener">查看核心公理审计清单 ↗</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLawNational/AxiomAudit.lean" target="_blank" rel="noopener">查看全国库审计清单 ↗</a></span></td></tr>
 </tbody></table></div>
       </section>
         
