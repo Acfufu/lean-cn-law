@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import io
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -15,7 +17,7 @@ import sync_contributors as sc  # noqa: E402
 
 
 class SyncContributorsTests(unittest.TestCase):
-    def test_rest_all_sources_including_coauthors_and_reviews_fallback(self) -> None:
+    def test_rest_sources_including_coauthors_and_commit_comments(self) -> None:
         api = "https://api.github.com/repos/example/law"
         pages = {
             f"{api}/contributors?per_page=100": [{"login": "Committer", "id": 1}],
@@ -38,11 +40,8 @@ class SyncContributorsTests(unittest.TestCase):
                     },
                 },
             ],
-            f"{api}/pulls?state=all&per_page=100": [
-                {"number": 42, "user": {"login": "PrAuthor", "id": 3}},
-            ],
-            f"{api}/pulls/42/reviews?per_page=100": [
-                {"user": {"login": "PrReviewer", "id": 4}},
+            f"{api}/comments?per_page=100": [
+                {"user": {"login": "CommitCommenter", "id": 4}, "body": "@mentions are not authors"},
                 {"user": {"login": "review-bot[bot]", "type": "Bot"}},
             ],
             f"{api}/issues?state=all&per_page=100": [{"user": {"login": "IssueAuthor", "id": 5}}],
@@ -57,8 +56,15 @@ class SyncContributorsTests(unittest.TestCase):
                 {"user": {"login": "codex"}},
             ],
         }
-        with patch.object(sc, "fetch_paginated_api", side_effect=lambda url, token: pages[url]):
-            users = sc.fetch_all_github_users("example/law", None)
+        with (
+            patch.object(sc, "fetch_paginated_api", side_effect=lambda url, token: pages[url]),
+            patch.object(sc, "fetch_pr_users_graphql", return_value=[]),
+            patch.object(sc, "fetch_discussion_users_graphql", return_value=[]),
+            patch.object(sc, "fetch_user_profile", side_effect=lambda login, token: {
+                "login": login, "id": {"CoAuthorId": 101, "CoAuthorPlain": 102, "AtHandleAuthor": 103}[login]
+            }),
+        ):
+            users = sc.fetch_all_github_users("example/law", "token")
         people = sc.merge_and_sort_contributors(users, sc.DEFAULT_EXCLUDE)
         self.assertEqual(
             [p["login"] for p in people],
@@ -68,17 +74,38 @@ class SyncContributorsTests(unittest.TestCase):
                 "CoAuthorPlain",
                 "CodeReviewer",
                 "CommitAuthor",
+                "CommitCommenter",
                 "Committer",
                 "DiscussionReader",
                 "IssueAuthor",
-                "PrAuthor",
-                "PrReviewer",
             ],
         )
         by_login = {p["login"]: p for p in people}
         self.assertEqual(by_login["CoAuthorId"]["id"], 101)
         self.assertIn("avatars.githubusercontent.com/u/101", by_login["CoAuthorId"]["avatar_url"])
         self.assertEqual(by_login["DiscussionReader"]["id"], 6)
+
+    def test_current_identity_wins_over_renamed_or_forged_trailers_in_same_sync(self) -> None:
+        message = (
+            "Co-authored-by: Old Name <56+OldName@users.noreply.github.com>\n"
+            "Co-authored-by: Forged <56+Imposter@users.noreply.github.com>\n"
+            "Co-authored-by: Wrong ID <999+NewName@users.noreply.github.com>\n"
+            "Co-authored-by: Wrong prefix <99+Mismatch@users.noreply.github.com>\n"
+        )
+
+        def rest(url: str, token: str) -> list:
+            return [{"commit": {"message": message}}] if "/commits?" in url else []
+
+        with (
+            patch.object(sc, "fetch_paginated_api", side_effect=rest),
+            patch.object(sc, "fetch_pr_users_graphql", return_value=[{"login": "NewName", "id": 56}]),
+            patch.object(sc, "fetch_discussion_users_graphql", return_value=[]),
+            patch.object(sc, "fetch_user_profile", return_value={"login": "Mismatch", "id": 100}) as lookup,
+        ):
+            users = sc.fetch_all_github_users("example/law", "token")
+        lookup.assert_called_once_with("Mismatch", "token")
+        self.assertEqual(users, [{"login": "NewName", "id": 56}])
+        self.assertEqual(sc.merge_and_sort_contributors(users, ["newname"]), [])
 
     def test_authenticated_graphql_reviews_discussions_and_profile_hydration(self) -> None:
         api = "https://api.github.com/repos/example/law"
@@ -93,7 +120,7 @@ class SyncContributorsTests(unittest.TestCase):
                     },
                 }
             ],
-            f"{api}/pulls?state=all&per_page=100": [{"number": 7, "user": {"login": "PrAuthor", "id": 2}}],
+            f"{api}/comments?per_page=100": [],
             f"{api}/issues?state=all&per_page=100": [{"user": {"login": "IssueAuthor", "id": 3}}],
             f"{api}/issues/comments?per_page=100": [{"user": {"login": "IssueCommenter", "id": 4}}],
             f"{api}/pulls/comments?per_page=100": [{"user": {"login": "InlineReviewer", "id": 5}}],
@@ -101,81 +128,42 @@ class SyncContributorsTests(unittest.TestCase):
 
         def fake_graphql(query: str, variables: dict, token: str) -> dict:
             self.assertEqual(token, "tok-123")
-            if query == sc.PR_REVIEWS_QUERY:
+
+            def page(nodes: list, next_cursor: str | None = None) -> dict:
+                return {"pageInfo": {"hasNextPage": bool(next_cursor), "endCursor": next_cursor}, "nodes": nodes}
+
+            if query == sc.PR_QUERY:
                 if variables["cursor"] is None:
-                    return {
-                        "repository": {
-                            "pullRequests": {
-                                "pageInfo": {"hasNextPage": True, "endCursor": "pr-p1"},
-                                "nodes": [
-                                    {
-                                        "number": 7,
-                                        "reviews": {
-                                            "pageInfo": {"hasNextPage": True, "endCursor": "rev-p1"},
-                                            "nodes": [
-                                                {
-                                                    "author": {
-                                                        "__typename": "User",
-                                                        "login": "GraphQLReviewer1",
-                                                        "databaseId": 11,
-                                                        "avatarUrl": "https://avatars.githubusercontent.com/u/11?v=4",
-                                                        "url": "https://github.com/GraphQLReviewer1",
-                                                    }
-                                                }
-                                            ],
-                                        },
-                                    }
-                                ],
-                            }
-                        }
+                    pr = {
+                        "id": "PR7",
+                        "author": {"login": "PrAuthor", "databaseId": 2},
+                        "reviews": page([{"author": {"login": "GraphQLReviewer1", "databaseId": 11}}], "rev-p1"),
+                        "commits": page([{"commit": {
+                            "id": "C1",
+                            "committer": {"user": {"login": "PrCommitter", "databaseId": 31}},
+                            "authors": page([{"user": {"login": "PrCommitAuthor", "databaseId": 32}}], "authors-p1"),
+                        }}], "commits-p1"),
                     }
-                return {
-                    "repository": {
-                        "pullRequests": {
-                            "pageInfo": {"hasNextPage": False, "endCursor": None},
-                            "nodes": [
-                                {
-                                    "number": 8,
-                                    "reviews": {
-                                        "pageInfo": {"hasNextPage": False, "endCursor": None},
-                                        "nodes": [
-                                            {
-                                                "author": {
-                                                    "__typename": "Bot",
-                                                    "login": "ci-bot",
-                                                    "avatarUrl": "",
-                                                    "url": "https://github.com/apps/ci-bot",
-                                                }
-                                            }
-                                        ],
-                                    },
-                                }
-                            ],
-                        }
-                    }
+                    return {"repository": {"pullRequests": page([pr], "pr-p1")}}
+                self.assertEqual(variables["cursor"], "pr-p1")
+                pr = {
+                    "id": "PR8", "author": None, "commits": page([]),
+                    "reviews": page([{"author": {"__typename": "Bot", "login": "ci-bot"}}]),
                 }
+                return {"repository": {"pullRequests": page([pr])}}
             if query == sc.PR_REVIEWS_MORE_QUERY:
-                self.assertEqual(variables["number"], 7)
-                return {
-                    "repository": {
-                        "pullRequest": {
-                            "reviews": {
-                                "pageInfo": {"hasNextPage": False, "endCursor": None},
-                                "nodes": [
-                                    {
-                                        "author": {
-                                            "__typename": "User",
-                                            "login": "GraphQLReviewer2",
-                                            "databaseId": 12,
-                                            "avatarUrl": "https://avatars.githubusercontent.com/u/12?v=4",
-                                            "url": "https://github.com/GraphQLReviewer2",
-                                        }
-                                    }
-                                ],
-                            }
-                        }
-                    }
+                self.assertEqual(variables, {"id": "PR7", "cursor": "rev-p1"})
+                return {"node": {"reviews": page([{"author": {"login": "GraphQLReviewer2", "databaseId": 12}}])}}
+            if query == sc.PR_COMMITS_MORE_QUERY:
+                self.assertEqual(variables, {"id": "PR7", "cursor": "commits-p1"})
+                commit = {
+                    "id": "C2", "committer": None,
+                    "authors": page([{"user": None}, {"user": {"login": "PrOverflow", "databaseId": 33}}]),
                 }
+                return {"node": {"commits": page([{"commit": commit}])}}
+            if query == sc.COMMIT_AUTHORS_MORE_QUERY:
+                self.assertEqual(variables, {"id": "C1", "cursor": "authors-p1"})
+                return {"node": {"authors": page([{"user": {"login": "PrCoAuthor", "databaseId": 34}}])}}
             if query == sc.DISCUSSIONS_QUERY:
                 return {
                     "repository": {
@@ -311,10 +299,75 @@ class SyncContributorsTests(unittest.TestCase):
                 "IssueAuthor",
                 "IssueCommenter",
                 "PrAuthor",
+                "PrCoAuthor",
+                "PrCommitAuthor",
+                "PrCommitter",
+                "PrOverflow",
             ],
         )
         carol = next(p for p in people if p["login"] == "CarolHandle")
         self.assertEqual(carol["id"], 99)
+
+    def test_public_project_credits_card_creators_and_draft_authors(self) -> None:
+        items = [
+            {"content_type": "DraftIssue", "creator": {"login": "CardCreator"},
+             "content": {"user": {"login": "DraftAuthor"}, "assignees": [{"login": "Assigned"}]}},
+            {"content_type": "Issue", "creator": {"login": "Coordinator"},
+             "content": {"html_url": f"https://github.com/{sc.DEFAULT_REPO}/issues/123"}},
+            {"content_type": "Issue", "creator": {"login": "Unrelated"},
+             "content": {"html_url": "https://github.com/example/other/issues/123"}},
+            {"content_type": "Redacted", "creator": {"login": "Hidden"}, "content": None},
+        ]
+        with patch.object(sc, "fetch_paginated_api", return_value=items) as api:
+            users = sc.fetch_project_users()
+        api.assert_called_once_with("https://api.github.com/orgs/lean-cn-law/projectsV2/1/items?per_page=100", None)
+        self.assertEqual([u["login"] for u in users], ["DraftAuthor", "CardCreator", "Coordinator"])
+
+    def test_live_sync_preserves_history_on_project_failure_but_respects_renames_and_exclusions(self) -> None:
+        cfg = sc.build_payload(sc.DEFAULT_REPO, ["excluded"], [
+            {"login": "Historical", "id": 1}, {"login": "Old", "id": 2}, {"login": "Excluded", "id": 3},
+        ])
+        with (
+            patch.object(sc, "load_config", return_value=cfg),
+            patch.object(sc, "resolve_github_token", return_value="token"),
+            patch.object(sc, "fetch_paginated_api", return_value=[]),
+            patch.object(sc, "fetch_pr_users_graphql", return_value=[{"login": "New", "id": 2}]),
+            patch.object(sc, "fetch_discussion_users_graphql", return_value=[]),
+            patch.object(sc, "fetch_project_users", side_effect=RuntimeError("unavailable")),
+            patch.object(sc, "write_lf", return_value=False) as write,
+            patch.object(sys, "stderr", new_callable=io.StringIO) as errors,
+            patch.object(sys, "stdout", new_callable=io.StringIO),
+        ):
+            self.assertEqual(sc.main([]), 0)
+        self.assertIn("Project #1 unavailable", errors.getvalue())
+        self.assertEqual(write.call_args_list[0].args[0], sc.DATA_PATH)
+        people = json.loads(write.call_args_list[0].args[1])["contributors"]
+        self.assertEqual([p["login"] for p in people], ["Historical", "New"])
+
+    def test_unauthenticated_live_sync_never_writes_a_partial_wall(self) -> None:
+        with (
+            patch.object(sc, "resolve_github_token", return_value=None),
+            patch.object(sc, "fetch_all_github_users") as fetch,
+            patch.object(sc, "write_lf") as write,
+            patch.object(sys, "stderr", new_callable=io.StringIO) as errors,
+            self.assertRaises(SystemExit),
+        ):
+            sc.main([])
+        fetch.assert_not_called()
+        write.assert_not_called()
+        self.assertIn("--check", errors.getvalue())
+
+    def test_from_json_renders_without_network_or_authentication(self) -> None:
+        with (
+            patch.object(sc, "resolve_github_token") as auth,
+            patch.object(sc, "fetch_all_github_users") as fetch,
+            patch.object(sc, "write_lf", return_value=False) as write,
+            patch.object(sys, "stdout", new_callable=io.StringIO),
+        ):
+            self.assertEqual(sc.main(["--from-json"]), 0)
+        auth.assert_not_called()
+        fetch.assert_not_called()
+        self.assertEqual([call.args[0] for call in write.call_args_list], [sc.DATA_PATH, *sc.README_PATHS])
 
     def test_disabled_discussions_returns_empty(self) -> None:
         with patch.object(

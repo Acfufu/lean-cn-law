@@ -277,6 +277,12 @@
 
     // Dynamic equal contributor wall (renders from site/assets/contributors.json)
     var contributorBoxes = document.querySelectorAll(".footer-contributors[data-contributors-root]");
+    var wallUrl = "https://github.com/lean-cn-law/lean-cn-law/blob/main/" +
+      (isEn ? "README_EN.md" : "README.md") + "#contributors";
+    Array.prototype.forEach.call(contributorBoxes, function (box) {
+      var link = box.querySelector(".contributor-all");
+      if (link) link.href = wallUrl;
+    });
     if (contributorBoxes.length > 0 && typeof window.fetch === "function") {
       var contributorsRoot = contributorBoxes[0].getAttribute("data-contributors-root") || "";
       window
@@ -327,11 +333,11 @@
             } else {
               allLink = document.createElement("a");
               allLink.className = "contributor-all";
-              allLink.href = "https://github.com/lean-cn-law/lean-cn-law/graphs/contributors";
               allLink.target = "_blank";
               allLink.rel = "noopener";
               allLink.textContent = isEn ? "All contributors →" : "全部贡献者 →";
             }
+            allLink.href = wallUrl;
             frag.appendChild(allLink);
 
             while (box.firstChild) {

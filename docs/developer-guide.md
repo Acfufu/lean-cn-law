@@ -134,7 +134,7 @@ UTF-8 JSON 输出含查询日期 `as_of` 和稳定排序的 `candidates`。每�
 ## 二、开发环境与一键校验流水线
 
 - **锁定 Lean 工具链**：参见根目录 [`lean-toolchain`](../lean-toolchain)（纯 Lean 4 `v4.36.0`，无 Mathlib 外部包依赖；必须保持 UTF-8 无 BOM + LF `\n` 换行）。
-- **Python 环境**：Python 3.10+（所有核心脚本仅依赖 Python 标准库，零第三方依赖）。
+- **Python 环境**：Python 3.10+（CI 使用 3.12）。边界搜索依赖用 `python -m pip install -r scripts/search-requirements.txt` 安装。
 - **Windows / WSL 环境注意**：在 Windows 开发机上，Lean 工具链位于 WSL（`~/.elan/bin`），请通过 `python scripts/verify.py` 统一调用，**切勿并发启动多个 `lake build` 进程**以免触发 Lake 文件锁冲突。
 
 每次提交或提请审查前，请在仓库根目录依次运行：
@@ -142,9 +142,13 @@ UTF-8 JSON 输出含查询日期 `as_of` 和稳定排序的 `candidates`。每�
 ```sh
 python scripts/build_skeleton.py --check
 python scripts/sync_registry.py --check-topic
+python scripts/build_defect_ledger.py --check-topic
 python scripts/build_site.py --check-topic
 python scripts/sync_contributors.py --check
+python scripts/search_boundaries.py --check
+python scripts/check_department_builds.py
 python scripts/verify.py
+python scripts/verify_national.py
 ```
 
 `scripts/verify.py` 会按序执行 8 项核验：
@@ -218,7 +222,7 @@ python scripts/verify.py
    - 新增研究发现与修法建议分别置于 `docs/findings-for-public.md`、`docs/amendment-proposals.md` 及英文版的 `<!-- phase:v0.3 -->` 分区；一、二期归档报告以 `v0.2.0` 标签为基准不可修改。
    - 不要在开发 PR 中混入 `site/public/` 图文公众报告；
    - 如修改了站点渲染的文档页面（`ROADMAP.md`、`CONTRIBUTING.md`、`developer-guide.md`、`maintainer-playbook.md`、`audit-log.md` 等），运行 `python scripts/build_site.py --exclude-phase3` 刷新对应 HTML；
-   - 依次跑通 `build_skeleton.py --check`、`sync_registry.py --check-topic`、`build_site.py --check-topic`、`sync_contributors.py --check` 与 `verify.py`。
+   - 按第二节依次跑完全套核验。
 
 ### 路径 B：第三阶段批量流水线开发约束（M3.1–M3.6）
 
@@ -394,10 +398,19 @@ python3 scripts/run_norm_llm_batch.py --corpora income_tax_law --out-jsonl rows.
 
 ### 1. 官方 Agent Skills 套件（`.agents/skills/`）
 
-仓库根目录 [`.agents/skills/`](../.agents/skills/README.md) 提供 6 个标准 `SKILL.md` 模块（`lean-cn-law-start`、`lean-cn-law-legal-review`、`lean-cn-law-formalize`、`lean-cn-law-domain-lead`、`lean-cn-law-pr-review`、`lean-cn-law-governance-rsi`），将本地校验命令、Project #1 查重与认领规范、零冲突专题 PR 边界与三维审查清单直接编入 AI 可执行的标准流程：
+通过[三句话提示词](../CONTRIBUTING.md)或[入口技能](../.agents/skills/lean-cn-law-start/SKILL.md)启动。命令、路径或协作约定变化时同步相关技能，并按[技能试用表](../.agents/skills/README.md)复测。
 
-- 贡献者向 Claude Code、Codex、Cursor、Antigravity、OpenCode、WorkBuddy、千问等工具粘贴 [`CONTRIBUTING.md`](../CONTRIBUTING.md) 中的三句话提示词即可启动分流；
-- 改动仓库目录结构、校验脚本或协作约定时，须同步更新受影响的 `.agents/skills/*/SKILL.md`，防止文档与 AI 实际执行漂移。
+- `python scripts/contribution_brief.py` 离线读取路线图里未完成的里程碑任务，复用按问题复核页面的去重数据。每类选一部法律，给出至多三个样本。跳过已复核、已认领且未重开的条目，优先回看异议。可加 `--focus 劳动` 按部门、标题或编号过滤本地样本。同一份输入用输出中的 `--seed` 重放同优先级选题。
+- 加 `--live` 后用已有 GitHub 凭据只读查询开放 Issue、含 Draft 的 PR、Discussion 和 Project #1。每个来源分别报告扫描量和活跃条目或 `unavailable`。离线、缺权限或结果不全时认领状态未知。选题摘要不写入看板。认领前查原帖与回复、卡片正文、在审差异及近期合入情况。
+- 把问题转成测试。前提争议对照两组假设，条文配对核对主体、触发条件和例外，金额检验等号和两侧，引用核对来源与目标版本。法源与模型分别核查，已有相关 PR 或讨论时优先沿原处推进。
+- `--focus` 同时按标题筛选显示的 GitHub 条目。加 `--json` 可取全部活跃条目和元数据。历史改动请求可能已经解决。查重也要看已合入 PR 的评审，例如 `gh pr view 1730 -R lean-cn-law/lean-cn-law --json reviews,comments,files`。
+
+[批量法学备料](review/README.md)复用同一问题队列。在以下两条命令之间，让已授权的法学 AI、MCP 或知识库按题目返回含 `id`、`key`、`assessment`、`reason`、`sources` 的 JSONL。用[复核试点](https://lean-cn-law.com/pilot.html)导入生成的 `notes.json`，逐题核对。工具备料与本人判断分开保存。
+
+```sh
+python scripts/review_exchange.py export --focus 劳动合同法 --limit 3 -o build/questions.jsonl
+python scripts/review_exchange.py import build/questions.jsonl build/results.jsonl --tool "示例工具 2026-12-13" -o build/notes.json
+```
 
 ### 2. 反隐藏冲突铁律（The No-Hiding Rule）
 
@@ -537,7 +550,7 @@ gh project item-edit --id "$draft" --title "[PR #$pr] $original" --body "$(cat u
 check_card
 ```
 
-跟进时重查 PR 和卡片，核对编号、双向链接与最新提交。进入法学复核阶段可执行 `set_choice Status 'Legal Review / 待法学复核'`，其余审阅期间保持 `In Progress / 进行中`。合入后执行 `set_choice Status 'Done / 已完成'` 并调用 `check_card` 回读；关闭未合入时先核实原因。
+跟进时重查 PR 和卡片，核对编号、双向链接与最新提交。进入法学复核阶段可执行 `set_choice Status 'Legal Review / 待法学复核'`，其余审阅期间保持 `In Progress / 进行中`。合入后仍有法学问题时保留待复核。只有代码已合入且验收和复核事项都已处理，才执行 `set_choice Status 'Done / 已完成'` 并调用 `check_card` 回读；关闭未合入时先核实原因。
 
 ### 精确有理数、按比例分配与多顺位清偿瀑布内核（Issue #1313）
 

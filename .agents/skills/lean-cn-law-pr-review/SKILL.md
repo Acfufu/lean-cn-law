@@ -9,6 +9,8 @@ description: "Independent read-only 3-track PR audit workflow for lean-cn-law/le
 
 ## 一、审前边界与安全预检（Read-Only）
 
+没有指定 PR 时，用 `python scripts/repo_rsi_digest.py --hours 168` 识别需要独立审查或修订后复核的 Ready PR，结合个人专长与积压时间选一项。读关联 Issue、Discussion 的实质异议及未解决的 review thread，指出本次变更如何处理原问题。先记下 base、head 和已有批准指向的提交，给结论前重查 head。材料不足时只交付已核范围、阻塞项与所需证据。单项专业意见可以独立提交，完整结论须覆盖全部差异。仅在有授权时对外发布。
+
 1. **只读独立原则**：审查者不得参与该 PR 的代码编写；本技能执行期间**严禁修改仓库文件、提交代码或推送分支**。
 2. **尊重 `Draft` PR**：若目标 PR 仍为 `Draft`，严禁合入、关闭或接管；仅可在评论区一次性给出清晰建议并等待作者转为 `Ready for review`。
 3. **外部 Fork CI 安全审查**：若 PR 来自外部 Fork 且工作流处于 `action_required`，必须先完整通读 diff，确认无恶意 `.github/workflows/` 改动、无越权脚本或隐藏外连，再建议维护者放行 CI。

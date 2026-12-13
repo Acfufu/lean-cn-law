@@ -3,8 +3,8 @@
 
 Collects ALL forms of open-source contribution equally:
   - Commit authors, committers, and `Co-authored-by:` trailers
-  - Pull request authors
-  - Pull request reviewers (via GraphQL with REST `pulls/{n}/reviews` fallback)
+  - Pull request authors, reviewers and GitHub-linked commit participants (including unmerged PRs)
+  - Commit comment authors, public Project #1 card creators and draft authors
   - Issue authors
   - Issue & PR conversation comment authors (`issues/comments`)
   - Inline PR review comment authors (`pulls/comments`)
@@ -28,6 +28,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -56,51 +57,84 @@ NOREPLY_GITHUB_RE = re.compile(
 )
 AT_HANDLE_RE = re.compile(r"^@([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)$")
 
-PR_REVIEWS_QUERY = """
+PR_ACTOR = """
+fragment ActorFields on Actor {
+  __typename login avatarUrl url
+  ... on User { databaseId }
+}
+"""
+
+PR_COMMIT = """
+fragment CommitFields on Commit {
+  id
+  committer { user { ...ActorFields } }
+  authors(first: 5) {
+    pageInfo { hasNextPage endCursor }
+    nodes { user { ...ActorFields } }
+  }
+}
+"""
+
+PR_QUERY = """
 query($owner: String!, $name: String!, $cursor: String) {
   repository(owner: $owner, name: $name) {
     pullRequests(first: 100, after: $cursor) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        number
+        id
+        author { ...ActorFields }
         reviews(first: 100) {
           pageInfo { hasNextPage endCursor }
-          nodes {
-            author {
-              __typename
-              login
-              avatarUrl
-              url
-              ... on User { databaseId }
-            }
-          }
+          nodes { author { ...ActorFields } }
+        }
+        commits(first: 10) {
+          pageInfo { hasNextPage endCursor }
+          nodes { commit { ...CommitFields } }
         }
       }
     }
   }
 }
-"""
+""" + PR_ACTOR + PR_COMMIT
 
 PR_REVIEWS_MORE_QUERY = """
-query($owner: String!, $name: String!, $number: Int!, $cursor: String) {
-  repository(owner: $owner, name: $name) {
-    pullRequest(number: $number) {
+query($id: ID!, $cursor: String!) {
+  node(id: $id) {
+    ... on PullRequest {
       reviews(first: 100, after: $cursor) {
         pageInfo { hasNextPage endCursor }
-        nodes {
-          author {
-            __typename
-            login
-            avatarUrl
-            url
-            ... on User { databaseId }
-          }
-        }
+        nodes { author { ...ActorFields } }
       }
     }
   }
 }
-"""
+""" + PR_ACTOR
+
+PR_COMMITS_MORE_QUERY = """
+query($id: ID!, $cursor: String!) {
+  node(id: $id) {
+    ... on PullRequest {
+      commits(first: 100, after: $cursor) {
+        pageInfo { hasNextPage endCursor }
+        nodes { commit { ...CommitFields } }
+      }
+    }
+  }
+}
+""" + PR_ACTOR + PR_COMMIT
+
+COMMIT_AUTHORS_MORE_QUERY = """
+query($id: ID!, $cursor: String!) {
+  node(id: $id) {
+    ... on Commit {
+      authors(first: 100, after: $cursor) {
+        pageInfo { hasNextPage endCursor }
+        nodes { user { ...ActorFields } }
+      }
+    }
+  }
+}
+""" + PR_ACTOR
 
 DISCUSSIONS_QUERY = """
 query($owner: String!, $name: String!, $cursor: String) {
@@ -461,49 +495,46 @@ def parse_coauthored_by_trailers(
     return found
 
 
-def fetch_pr_review_users_graphql(repo: str, token: str) -> list[dict[str, Any]]:
-    """Collect all PR review authors via paginated GraphQL queries."""
+def _connection_nodes(
+    node: dict[str, Any], field: str, query: str, token: str,
+) -> Iterator[dict[str, Any]]:
+    """Read the embedded first page and fetch only overflow pages by node ID."""
+    page = node[field]
+    while True:
+        yield from page["nodes"]
+        info = page["pageInfo"]
+        if not info["hasNextPage"]:
+            return
+        variables = {"id": node["id"], "cursor": info["endCursor"]}
+        page = fetch_graphql(query, variables, token)["node"][field]
+
+
+def fetch_pr_users_graphql(repo: str, token: str) -> list[dict[str, Any]]:
+    """Batch all PR states, including commits absent from main after squash or closure."""
     owner, name = repo.split("/", 1)
     collected: list[dict[str, Any]] = []
     cursor: str | None = None
 
+    def add(actor: dict[str, Any] | None) -> None:
+        user = graphql_actor_to_user(actor)
+        if user:
+            collected.append(user)
+
     while True:
-        data = fetch_graphql(
-            PR_REVIEWS_QUERY,
-            {"owner": owner, "name": name, "cursor": cursor},
-            token,
-        )
-        prs = (data.get("repository") or {}).get("pullRequests") or {}
-        for pr in prs.get("nodes") or []:
-            if not isinstance(pr, dict):
-                continue
-            reviews = pr.get("reviews") or {}
-            for review in reviews.get("nodes") or []:
-                user = graphql_actor_to_user((review or {}).get("author"))
-                if user:
-                    collected.append(user)
-            rev_page = reviews.get("pageInfo") or {}
-            rev_cursor = rev_page.get("endCursor") if rev_page.get("hasNextPage") else None
-            while rev_cursor:
-                more = fetch_graphql(
-                    PR_REVIEWS_MORE_QUERY,
-                    {"owner": owner, "name": name, "number": int(pr["number"]), "cursor": rev_cursor},
-                    token,
-                )
-                more_reviews = ((more.get("repository") or {}).get("pullRequest") or {}).get("reviews") or {}
-                for review in more_reviews.get("nodes") or []:
-                    user = graphql_actor_to_user((review or {}).get("author"))
-                    if user:
-                        collected.append(user)
-                mp = more_reviews.get("pageInfo") or {}
-                rev_cursor = mp.get("endCursor") if mp.get("hasNextPage") else None
-
-        page_info = prs.get("pageInfo") or {}
-        if not page_info.get("hasNextPage"):
-            break
-        cursor = page_info.get("endCursor")
-
-    return collected
+        data = fetch_graphql(PR_QUERY, {"owner": owner, "name": name, "cursor": cursor}, token)
+        prs = data["repository"]["pullRequests"]
+        for pr in prs["nodes"]:
+            add(pr.get("author"))
+            for review in _connection_nodes(pr, "reviews", PR_REVIEWS_MORE_QUERY, token):
+                add(review.get("author"))
+            for entry in _connection_nodes(pr, "commits", PR_COMMITS_MORE_QUERY, token):
+                commit = entry["commit"]
+                add((commit.get("committer") or {}).get("user"))
+                for author in _connection_nodes(commit, "authors", COMMIT_AUTHORS_MORE_QUERY, token):
+                    add(author.get("user"))
+        if not prs["pageInfo"]["hasNextPage"]:
+            return collected
+        cursor = prs["pageInfo"]["endCursor"]
 
 
 def _collect_discussion_comment_node(
@@ -589,7 +620,23 @@ def fetch_discussion_users_graphql(repo: str, token: str) -> list[dict[str, Any]
     return collected
 
 
-def fetch_all_github_users(repo: str, token: str | None) -> list[dict[str, Any]]:
+def fetch_project_users() -> list[dict[str, Any]]:
+    """Use the public feed only, even when the local account can read private cards."""
+    url = "https://api.github.com/orgs/lean-cn-law/projectsV2/1/items?per_page=100"
+    users = []
+    for item in fetch_paginated_api(url, None):
+        content = item.get("content")
+        if not content:
+            continue
+        if item.get("content_type") == "DraftIssue":
+            users.append(content.get("user"))
+        elif not str(content.get("html_url", "")).startswith(f"https://github.com/{DEFAULT_REPO}/"):
+            continue
+        users.append(item.get("creator"))
+    return [user for user in users if isinstance(user, dict)]
+
+
+def fetch_all_github_users(repo: str, token: str) -> list[dict[str, Any]]:
     """Collect all human contribution forms equally across commits, PRs, reviews, issues, comments, and Discussions."""
     api_base = f"https://api.github.com/repos/{repo}"
     collected: list[dict[str, Any]] = []
@@ -611,36 +658,21 @@ def fetch_all_github_users(repo: str, token: str | None) -> list[dict[str, Any]]
                 email = str(meta_actor.get("email") or "").strip().lower()
                 if email:
                     email_to_user.setdefault(email, gh_user)
+    trailers = []
     for rec in commits:
         commit_meta = rec.get("commit") if isinstance(rec.get("commit"), dict) else {}
         message = str(commit_meta.get("message") or "")
-        collected.extend(parse_coauthored_by_trailers(message, email_to_user))
+        trailers.extend(parse_coauthored_by_trailers(message, email_to_user))
 
-    # 3. Pull requests
-    pulls = fetch_paginated_api(f"{api_base}/pulls?state=all&per_page=100", token)
-    for record in pulls:
-        user = record.get("user")
-        if isinstance(user, dict):
-            collected.append(user)
+    # 3. PR authors, reviewers and commit participants
+    collected.extend(fetch_pr_users_graphql(repo, token))
 
-    # 4. Pull request reviews (GraphQL when authenticated; REST pulls/{n}/reviews fallback)
-    if token:
-        collected.extend(fetch_pr_review_users_graphql(repo, token))
-    else:
-        for pr in pulls:
-            pr_num = pr.get("number")
-            if pr_num is None:
-                continue
-            for review in fetch_paginated_api(f"{api_base}/pulls/{int(pr_num)}/reviews?per_page=100", token):
-                user = review.get("user")
-                if isinstance(user, dict):
-                    collected.append(user)
-
-    # 5. Issues, issue/PR conversation comments, and inline PR review comments
+    # 4. Issues, issue/PR conversation comments, inline reviews and commit comments
     endpoints = (
         "issues?state=all&per_page=100",
         "issues/comments?per_page=100",
         "pulls/comments?per_page=100",
+        "comments?per_page=100",
     )
     for endpoint in endpoints:
         for record in fetch_paginated_api(f"{api_base}/{endpoint}", token):
@@ -648,31 +680,37 @@ def fetch_all_github_users(repo: str, token: str | None) -> list[dict[str, Any]]
             if isinstance(user, dict):
                 collected.append(user)
 
-    # 6. GitHub Discussions (authors + comments + replies via GraphQL)
-    if token:
-        collected.extend(fetch_discussion_users_graphql(repo, token))
+    # 5. GitHub Discussions and the public organization board
+    collected.extend(fetch_discussion_users_graphql(repo, token))
+    if repo.lower() == DEFAULT_REPO:
+        try:
+            collected.extend(fetch_project_users())
+        except (OSError, RuntimeError, ValueError):
+            print("Warning: public Project #1 unavailable. Retaining previous credits.", file=sys.stderr)
 
-    # 7. Hydrate profile metadata (id / canonical avatar_url) for trailer-only logins when authenticated
-    if token:
-        have_id = {
-            str(u.get("login", "")).strip().lower()
-            for u in collected
-            if isinstance(u, dict) and u.get("login") and u.get("id") is not None
-        }
-        seen_lookups: set[str] = set()
-        for u in list(collected):
-            if is_excluded_user(u, set()):
-                continue
-            assert isinstance(u, dict)
-            login = str(u.get("login") or "").strip()
-            lower = login.lower()
-            if not login or lower in have_id or lower in seen_lookups:
-                continue
-            seen_lookups.add(lower)
-            profile = fetch_user_profile(login, token)
-            if profile:
-                collected.append(profile)
-                have_id.add(lower)
+    # 6. A trailer is user-supplied text. Prefer the current GitHub account for
+    # an ID even if a historical email still contains its pre-rename handle.
+    github_ids = {u["id"] for u in collected if u.get("id") is not None}
+    known_logins = {u["login"].lower() for u in collected if u.get("login")}
+    profiles = {}
+    for trailer in trailers:
+        uid = trailer.get("id")
+        if uid in github_ids or is_excluded_user(trailer, set()):
+            continue
+        login = trailer["login"]
+        key = login.lower()
+        if key in known_logins:
+            continue
+        if key not in profiles:
+            profiles[key] = fetch_user_profile(login, token)
+        profile = profiles[key]
+        # Never let an invented numeric prefix replace another person's credit.
+        if not profile or (uid is not None and uid != profile.get("id")):
+            continue
+        if profile["id"] not in github_ids:
+            collected.append(profile)
+            github_ids.add(profile["id"])
+        known_logins.add(key)
 
     return collected
 
@@ -746,7 +784,17 @@ def main(argv: list[str] | None = None) -> int:
         contributors = merge_and_sort_contributors(raw_contributors, exclude)
     else:
         token = resolve_github_token()
+        if not token:
+            parser.error(
+                "Live sync needs GitHub authentication for PRs and Discussions. "
+                "Use gh auth login, GITHUB_TOKEN or GH_TOKEN. For offline use, pass --check or --from-json."
+            )
         raw_users = fetch_all_github_users(repo, token)
+        if repo.lower() == str(cfg.get("repo", "")).lower():
+            # A removed card or unavailable source must not erase past contributions.
+            # Prefer current logins for renamed accounts and keep respecting exclusions.
+            current_ids = {u["id"] for u in raw_users if u.get("id") is not None}
+            raw_users.extend(u for u in cfg["contributors"] if u.get("id") not in current_ids)
         contributors = merge_and_sort_contributors(raw_users, exclude)
 
     payload = build_payload(repo, exclude, contributors)

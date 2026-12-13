@@ -333,24 +333,24 @@
 | [9](06_social.md?plain=1#L122) | `6add42b40190` | 矿山安全法第37条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L195) |  |
 | [10](06_social.md?plain=1#L134) | `569fad88239f` | 境外非政府组织境内活动管理法第31条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L213) |  |
 | [11](06_social.md?plain=1#L146) | `50a1196575c1` | 特种设备安全法第95条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L149) |  |
-| [12](06_social.md?plain=1#L158) | `896a74238945` | 劳动合同法第97条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L243) |  |
-| [13](06_social.md?plain=1#L172) | `824098bb3ad3` | 反家庭暴力法第30条、第31条、第32条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L273) |  |
-| [14](06_social.md?plain=1#L184) | `cf4b47b5b2ac` | 工会法第16条、第17条、第18条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L306) |  |
+| [12](06_social.md?plain=1#L158) | `896a74238945` | 劳动合同法第97条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L254) |  |
+| [13](06_social.md?plain=1#L172) | `824098bb3ad3` | 反家庭暴力法第30条、第31条、第32条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L293) |  |
+| [14](06_social.md?plain=1#L184) | `cf4b47b5b2ac` | 工会法第16条、第17条、第18条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L326) |  |
 | [15](06_social.md?plain=1#L196) | `8ad6198150ae` | 特种设备安全法第5条、第23条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L173) |  |
 | [16](06_social.md?plain=1#L208) | `e80891bfa68a` | 科学技术普及法第55条 | 单列法学判断 |  |
-| [17](06_social.md?plain=1#L220) | `623195326e6d` | 工会法第3条、第23条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L328) |  |
-| [18](06_social.md?plain=1#L232) | `0eb60b433639` | 法律援助法第65条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L338) |  |
-| [19](06_social.md?plain=1#L244) | `f6789060b5f0` | 危险化学品安全法第71条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L358) |  |
+| [17](06_social.md?plain=1#L220) | `623195326e6d` | 工会法第3条、第23条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L348) |  |
+| [18](06_social.md?plain=1#L232) | `0eb60b433639` | 法律援助法第65条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L358) |  |
+| [19](06_social.md?plain=1#L244) | `f6789060b5f0` | 危险化学品安全法第71条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L378) |  |
 | [20](06_social.md?plain=1#L256) | `14ab1fc4f0e8` | 境外非政府组织境内活动管理法第31条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L213) |  |
 | [21](06_social.md?plain=1#L268) | `e7129b60f5b0` | 慈善法第18条 | 单列法学判断 |  |
 | [22](06_social.md?plain=1#L280) | `2cf832569d27` | 慈善法第41条 | 单列法学判断 |  |
 | [23](06_social.md?plain=1#L292) | `ae8231661021` | 社会保险法第56条 | 单列法学判断 |  |
-| [24](06_social.md?plain=1#L304) | `5ae682b033f3` | 预防未成年人犯罪法第45条、第46条、第59条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L375) |  |
+| [24](06_social.md?plain=1#L304) | `5ae682b033f3` | 预防未成年人犯罪法第45条、第46条、第59条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L395) |  |
 | [25](06_social.md?plain=1#L316) | `c05f17aae3df` | 危险化学品安全法第124条 | 单列法学判断 |  |
-| [26](06_social.md?plain=1#L328) | `ef5a6e5e51ca` | 慈善法第58条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L392) |  |
-| [27](06_social.md?plain=1#L340) | `e861aa7bfbed` | 军人保险法第39条、第43条、第45条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L415) |  |
+| [26](06_social.md?plain=1#L328) | `ef5a6e5e51ca` | 慈善法第58条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L412) |  |
+| [27](06_social.md?plain=1#L340) | `e861aa7bfbed` | 军人保险法第39条、第43条、第45条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L435) |  |
 | [28](06_social.md?plain=1#L352) | `720893a206ab` | 境外非政府组织境内活动管理法第17条 | 单列法学判断 |  |
-| [29](06_social.md?plain=1#L364) | `0eeff64a2626` | 慈善法第16条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L436) |  |
+| [29](06_social.md?plain=1#L364) | `0eeff64a2626` | 慈善法第16条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L456) |  |
 
 ## 生态环境法 · [讨论 #447](https://github.com/lean-cn-law/lean-cn-law/issues/447)
 

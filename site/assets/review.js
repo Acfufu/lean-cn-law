@@ -133,8 +133,8 @@
       ? '<p class="rv-scope-note"><strong>Counting note:</strong> These numbers track review tasks grouped by question type, not statutory defect counts. “Do these two provisions conflict?” lists <strong>'+fmt(pairTotal)+' supplementary provision pairs, including pairs within one article</strong>, and “Are names and citations accurate?” also includes '+fmt(adminTotal)+' administrative-regulation static checks. For the authoritative '+fmt(ledgerTotal)+'-item deduplicated defect ledger, visit the <a href="'+esc(data.reviewCenter)+'">Defect Review Center →</a></p>'
       : '<p class="rv-scope-note"><strong>口径说明：</strong>上方数字代表按问题归类的待核对任务数，不等同于已认定或疑似法律漏洞总数。「两条规定冲突吗？」中的 <strong>'+fmt(pairTotal)+' 组条文配对</strong>属于补充的规范配对核对任务（含同条不同款），「名称和引用对吗？」另含 '+fmt(adminTotal)+' 项行政法规静态检查；权威的 '+fmt(ledgerTotal)+' 项五通道去重缺陷台账，请见 <a href="'+esc(data.reviewCenter)+'">《疑似漏洞复核中心》→</a></p>';
     root.innerHTML=heading(t("按问题复核法条","Review Provisions by Question"),t("抽三题试试","Try 3 questions"),"pilot.html")+
-      '<p class="rv-lead">'+t("挑一个您熟悉的法律问题，核对官方原文与适用前提并留下法学判断。个人笔记仅保存在本地浏览器，公开意见由您自行粘贴到对应 GitHub 讨论区。",
-        "Choose a legal question in your practice area, read the official text side by side, and record your doctrinal view. Draft notes stay locally in your browser until you export or share them on GitHub.")+'</p>'+
+      '<p class="rv-lead">'+t("点「进入核对」，写一句您发现的问题即可。您可以复制给协作者，也可以自行在 GitHub 留言。草稿留在当前页面，离开前可导出。",
+        "Open an item and write even one sentence. Copy it for a collaborator or post on GitHub yourself. Export drafts before leaving this page.")+'</p>'+
       '<nav class="rv-tabs" aria-label="'+t("问题分类","Question categories")+'">'+questions.map((q,i)=>'<button><strong>'+q+'</strong><small class="rv-tab-sub">'+tabSubs[i]+'</small><span></span></button>').join("")+'</nav>'+
       scopeNote+'<p class="rv-tab-hint" id="tabHint"></p>'+
       '<div class="rv-bar rv-search"><input id="q" type="search" aria-label="'+t("搜索","Search")+
@@ -170,7 +170,7 @@
         const label=kinds[r.status] || (claimed(r)?kinds.claim:"") || (done.has(r.key)?t("我已记录","Done by me"):fresh(r)?t("新发现","New"):"");
         return '<details class="rv-entry" id="r-'+esc(r.id)+'"><summary><span><strong>'+esc(r.title)+'</strong>'+
           '<span class="rv-desc">'+esc(title(r))+'</span></span><span class="rv-label">'+esc(label)+'</span></summary>'+
-          '<div class="rv-content">'+(r.date?'<p>'+t("施行日期　","Effective ")+esc(r.date)+'</p>':"")+detail(r)+
+          '<div class="rv-content">'+(r.date?'<p>'+t("所列版本施行日　","Listed edition effective ")+esc(r.date)+'</p>':"")+detail(r)+
           '<div class="rv-links">'+(pending(r)?'<a class="action-primary" href="pilot.html#'+esc(r.id)+'">'+
           t("进入核对","Review this item")+' →</a>':"")+feedback(r)+'</div></div></details>';
       }).join("") || '<p>'+t("当前筛选条件下暂无待核对的问题，可点「重置筛选」或切换其他状态查看。","No matching questions under the current filters—reset filters or switch status to view more.")+'</p>';
@@ -226,17 +226,27 @@
     const pool=first ? data.groups[groupOf(first)].filter(pending) : data.pilot.map(id=>ids.get(id)).filter(pending);
     const drafts=new Map();
     const version="review-2/"+data.edition;
-    let batch=[], i=0, dirty=false;
+    // The preparation file can grow when the reviewer adds an answer and exports
+    // citations. Each UTF-16 unit needs at most six bytes as a JSON escape.
+    const noteLimit=10000;
+    const maxImportBytes=5000000+records.length*(2*noteLimit*6+10000);
+    let batch=[], i=0, dirty=false, imported=false;
     root.innerHTML=heading(t("三题一轮 · 法条复核试点","Three-Question Review Pilot"),t("返回问题列表","All questions"),"review.html")+
-      '<p class="rv-lead">'+t("每次专注核对三道题：先读条文原文与适用前提，选一个判断并写清依据，点击「记下这一题」点亮一枚进度印记。个人草稿仅保存在本地浏览器，不自动上传。",
-        "Focus on three questions at a time: check the official text and assumptions, choose your assessment with a brief statutory basis, and save each answer locally in your browser—nothing is uploaded automatically.")+'</p>'+
-      '<div class="rv-bar rv-travel">'+filters(pool)+'<button id="prev">'+t("上一题","Previous")+'</button>'+
+      '<p class="rv-lead">'+t("只说一句也可以。写下您注意到的条件、例外或疑问，点「复制给协作者」即可自行转交，无需 GitHub。是否公开、如何署名由您决定。草稿仅留在当前页面，离开前请导出。",
+        "One sentence is enough. Note a condition, exception or question, then copy it for a collaborator. You choose whom to send it to, whether to publish and how to be credited. No GitHub account needed. Export drafts before leaving this page.")+'</p>'+
+      '<div class="rv-bar rv-travel">'+filters(pool)+'<span id="position"></span><button id="resume" hidden>'+t("返回抽题","Back to sampling")+'</button>'+
+      '<button id="prev">'+t("上一题","Previous")+'</button>'+
       '<button id="next">'+t("换一题","Skip")+'</button><div id="done" role="status"></div></div>'+
       '<section id="task"><div id="case"></div><div class="rv-form">'+
+      '<div id="materials" hidden><h3>'+t("AI 备料 · 待你核对","AI notes for you to verify")+'</h3><p id="preparation"></p></div>'+
       '<fieldset id="decision"></fieldset><textarea id="why" rows="3" maxlength="10000" aria-label="'+
-      t("判断依据","Reasons")+'" placeholder="'+t("哪一句规定支持你的判断？写下条号、版本和理由。","Which words support your view? Cite the article, edition and reasons.")+'"></textarea>'+
-      '<div class="rv-bar"><button class="action-primary" id="finish">'+t("记下这一题","Save this answer")+'</button>'+
-      '<button id="copy">'+t("复制意见","Copy my comment")+'</button><span id="post"></span></div></div></section>'+
+      t("你的意见或疑问","Your comment or question")+'" placeholder="'+t("哪一句规定影响判断？可先写一句。记录完整判断时请注明依据和版本。","Which wording matters? One sentence is enough. For a full assessment, include the provision and edition.")+'"></textarea>'+
+      '<div class="rv-bar"><button class="action-primary" id="handoff">'+t("复制给协作者","Copy for a collaborator")+'</button>'+
+      '<button id="prepare">'+t("复制给 AI 备料","Copy question for AI research")+'</button></div>'+
+      '<p class="rv-lead">'+t("给 AI 的材料只含公开题目和依据。选择判断并写明理由后，还可记下完整答案或复制意见。","The AI prompt includes only public material. Choose an assessment and add reasons to save or copy a full answer.")+'</p>'+
+      '<div class="rv-bar"><button id="finish">'+t("记下这一题","Save this answer")+'</button>'+
+      '<button id="copy">'+t("复制意见","Copy my comment")+'</button><span id="post"></span></div>'+
+      '<p id="copyStatus" role="status"></p><textarea id="manualCopy" rows="7" readonly hidden aria-labelledby="copyStatus"></textarea></div></section>'+
       '<div id="end" hidden></div><div class="rv-bar rv-files">'+
       '<button id="save">'+t("导出我的记录","Export notes")+'</button><button id="load">'+t("导入记录","Import notes")+
       '</button><input id="file" type="file" accept=".json" hidden><select id="history" aria-label="'+t("查看记录","My notes")+
@@ -248,36 +258,45 @@
       $("done").innerHTML='<span>'+t("已记录 ","Recorded ")+count+t(" 题","")+'</span>'+
         [1,2,3].map(k=>'<i aria-hidden="true" class="'+(lit>=k?"filled":"")+'"></i>').join("")+
         (lit===3 ? '<b>'+t("一轮完成！","Round complete!")+'</b>' : "");
-      $("history").innerHTML=options([["",t("回看我的答案","Revisit answers")],...[...drafts.keys()].map((id,k)=>[id,(k+1)+" · "+ids.get(id).title])]);
+      $("history").innerHTML=options([["",t("回看我的记录","Revisit notes")],...[...drafts.keys()].map((id,k)=>[id,(k+1)+" · "+ids.get(id).title])]);
       $("history").hidden=$("save").disabled=!drafts.size;
     }
     function controls(){
       const draft=drafts.get(batch[i].id);
+      $("handoff").disabled=!draft?.reason.trim();
       $("finish").disabled=$("copy").disabled=!valid(draft);
       $("finish").textContent=draft?.finished ? t("继续下一题 →","Continue →") : t("记下这一题","Save this answer");
     }
     function show(){
       const r=batch[i];
+      clearCopy();
+      $("dep").hidden=imported;
+      $("resume").hidden=!imported;
+      $("position").textContent=imported && r ? t("导入 ","Imported ")+(i+1)+" / "+batch.length : "";
       $("task").hidden=!r;
       $("end").hidden=!!r;
       $("prev").disabled=i===0;
-      $("next").textContent=drafts.get(r?.id)?.finished?t("下一题 →","Next →"):t("换一题","Skip");
-      $("next").disabled=!r || (batch.length<2 && !drafts.get(r.id)?.finished);
+      $("next").textContent=imported || drafts.get(r?.id)?.finished?t("下一题 →","Next →"):t("换一题","Skip");
+      $("next").disabled=!r || (imported ? i===batch.length-1 : batch.length<2 && !drafts.get(r.id)?.finished);
       progress();
       if(!r){
-        $("end").textContent=t("这一批题目已全部核对完毕，可切换其他法律部门或返回问题列表继续。","You’ve completed this set—switch fields or return to all questions to keep going.");
+        $("end").textContent=imported ? t("已到导入记录末尾，可回看或导出。","End of imported notes. Revisit or export them below.") :
+          t("这一批题目已全部核对完毕，可切换其他法律部门或返回问题列表继续。","You’ve completed this set—switch fields or return to all questions to keep going.");
         return;
       }
       const draft=drafts.get(r.id);
       $("case").innerHTML='<h2 tabindex="-1">'+(r.sides?t("两条规定能同时遵守吗？","Can both rules be followed?"):questions[groupOf(r)])+'</h2><h3>'+esc(r.title)+'</h3>'+
-        '<p>'+esc(r.sides ? r.actor : r.headline)+(r.date?'　·　'+t("施行日期 ","Effective ")+esc(r.date):"")+'</p>'+detail(r);
+        '<p>'+esc(r.sides ? r.actor : r.headline)+(r.date?'　·　'+t("所列版本施行日 ","Listed edition effective ")+esc(r.date):"")+'</p>'+detail(r);
       $("post").innerHTML=feedback(r);
+      $("materials").hidden=!draft?.preparation;
+      $("preparation").textContent=draft?.preparation || "";
       $("decision").innerHTML='<legend>'+t("你的判断","Your assessment")+'</legend>'+choices(r).map(([v,s])=>
         '<label><input type="radio" name="decision" value="'+v+'"'+(draft?.choice===v?" checked":"")+'><span>'+s+'</span></label>').join("");
       $("why").value=draft?.reason || "";
       controls();
     }
     function start(target){
+      imported=false;
       batch=pool.filter(r=>!$("dep").value || r.dep===$("dep").value).filter(r=>todo(r)&&!drafts.get(r.id)?.finished);
       for(let k=batch.length-1;k>0;k--){
         const j=Math.floor(Math.random()*(k+1));
@@ -289,12 +308,14 @@
     }
     function edit(){
       const row=batch[i], id=row.id, choice=$("decision").querySelector(":checked")?.value || "", reason=$("why").value;
+      clearCopy();
       if(drafts.get(id)?.finished || done.has(row.key)) remember(row,false);
-      if(choice || reason) drafts.set(id,{id,key:row.key,choice,reason,finished:false});
+      if(choice || reason || drafts.get(id)?.preparation) drafts.set(id,{...drafts.get(id),id,key:row.key,choice,reason,finished:false});
       else drafts.delete(id);
       dirty=true; $("message").textContent=t("尚未导出","Not exported"); progress(); controls();
     }
     function advance(){
+      if(imported){i++;show();window.scrollTo(0,0);return;}
       const next=batch.findIndex((x,k)=>k>i && !drafts.get(x.id)?.finished && todo(x));
       const wrap=batch.findIndex(x=>!drafts.get(x.id)?.finished && todo(x));
       i=next>=0?next:wrap>=0?wrap:batch.length;
@@ -302,11 +323,15 @@
     }
     $("decision").onchange=$("why").oninput=edit;
     $("dep").onchange=()=>start();
+    $("resume").onclick=()=>start();
     $("next").onclick=advance;
     $("prev").onclick=()=>{i--;show();};
     $("history").onchange=()=>{
       const r=ids.get($("history").value);
-      if(r){$("dep").value="";start(r);}
+      if(!r)return;
+      if(imported){i=batch.indexOf(r);show();}
+      else {$("dep").value="";start(r);}
+      window.scrollTo(0,0);
     };
     $("finish").onclick=()=>{
       const row=batch[i],draft=drafts.get(row.id);
@@ -318,16 +343,52 @@
       $("done").classList.add("celebrate");
       window.scrollTo(0,0);
       $("message").textContent=t("尚未导出","Not exported");
-      $("next").disabled=false;
+      $("next").disabled=imported && i===batch.length-1;
       $("next").textContent=t("下一题 →","Next →");
     };
-    $("copy").onclick=async()=>{
-      const r=batch[i], x=drafts.get(r.id);
-      const comment=[r.title,title(r),r.id,choices(r).find(c=>c[0]===x.choice)[1],x.reason].join("\n");
+    function clearCopy(){
+      $("copyStatus").textContent=$("manualCopy").value="";
+      $("manualCopy").hidden=true;
+    }
+    async function copyText(text){
+      const row=batch[i];
+      clearCopy();
       try {
-        await navigator.clipboard.writeText(comment);
-        $("message").textContent=t("已复制，可到社区粘贴","Copied for posting");
-      } catch {window.prompt(t("请复制意见","Copy your note"),comment);}
+        await navigator.clipboard.writeText(text);
+        if(batch[i]===row) $("copyStatus").textContent=t("已复制，尚未发送。","Copied. Nothing has been sent.");
+      } catch {
+        if(batch[i]!==row)return;
+        $("copyStatus").textContent=t("请手动复制以下全文。","Please copy the full text below.");
+        const box=$("manualCopy");
+        box.hidden=false; box.value=text; box.focus(); box.select();
+      }
+    }
+    function context(r){
+      const links=(r.sides || parts(r)).flatMap(x=>[
+        x.url, x.proof && data.repo+"blob/main/"+x.proof+(x.line?"#L"+x.line:"")
+      ]).filter(Boolean);
+      return [r.title,questions[groupOf(r)],title(r),t("编号 ","ID ")+r.id,
+        "https://lean-cn-law.com/"+(en?"en/":"")+"review.html#"+r.id,
+        r.date && t("所列版本施行日 ","Listed edition effective ")+r.date,
+        t("语料版本 ","Corpus revision ")+r.edition,
+        t("核对材料","Source material"),...new Set(links)].filter(Boolean);
+    }
+    $("prepare").onclick=()=>{
+      const r=batch[i];
+      return copyText([t("请核对官方原文、有效版本、例外和相关司法解释，附出处与链接，标出未核实处。只向我提一个会改变判断的具体问题，结论由我作出，暂不发布。",
+        "Check official texts, applicable editions, exceptions and judicial interpretations. Cite sources and flag uncertainties. Ask me one question that could change the outcome. Leave the judgment to me and keep it private."),
+        ...context(r),...(r.sides ? r.sides.map(s=>s.label+" "+s.quote) : [r.quote,r.example,r.objection,r.summary])
+      ].filter(Boolean).join("\n"));
+    };
+    $("handoff").onclick=()=>{
+      const r=batch[i], x=drafts.get(r.id);
+      return copyText([t("请先和我确认是否转交、公开以及如何署名。","Check with me before forwarding, publishing or crediting me."),
+        ...context(r),choices(r).find(c=>c[0]===x.choice)?.[1],t("我的原话","My own words"),x.reason
+      ].filter(Boolean).join("\n"));
+    };
+    $("copy").onclick=()=>{
+      const r=batch[i], x=drafts.get(r.id);
+      return copyText([...context(r),choices(r).find(c=>c[0]===x.choice)[1],x.reason].join("\n"));
     };
     $("save").onclick=()=>{
       const payload={version,records:[...drafts.values()].map(x=>{
@@ -344,7 +405,7 @@
     $("file").onchange=async()=>{
       const file=$("file").files[0];if(!file)return;
       try {
-        if(file.size>5000000)throw Error();
+        if(file.size>maxImportBytes)throw Error();
         const p=JSON.parse(await file.text());
         if(p.version!==version || !Array.isArray(p.records))throw Error();
         const next=new Map();
@@ -353,14 +414,16 @@
           const r=ids.get(x.id);
           if(!r || r.id!==x.id || r.key!==x.key || closed(r)){skipped++;continue;}
           if(next.has(x.id) || (x.choice!=="" && !choices(r).some(c=>c[0]===x.choice)) ||
-            typeof x.reason!=="string" || x.reason.length>10000 || typeof x.finished!=="boolean" ||
+            typeof x.reason!=="string" || x.reason.length>noteLimit || typeof x.finished!=="boolean" ||
+            (x.preparation!==undefined && (typeof x.preparation!=="string" || x.preparation.length>noteLimit)) ||
             (x.finished && !valid(x))) throw Error();
-          next.set(x.id,{id:x.id,key:x.key,choice:x.choice,reason:x.reason,finished:x.finished});
+          next.set(x.id,{id:x.id,key:x.key,choice:x.choice,reason:x.reason,finished:x.finished,preparation:x.preparation});
         }
         if(next.size){
           if(dirty && !confirm(t("用导入的记录替换尚未导出的内容？","Replace unexported notes?")))return;
           drafts.clear(); next.forEach((x,k)=>drafts.set(k,x));
-          dirty=false; $("dep").value=""; start(ids.get(next.keys().next().value));
+          dirty=false; $("dep").value="";
+          imported=true; batch=[...next.keys()].map(id=>ids.get(id)); i=0; show(); window.scrollTo(0,0);
         }
         $("message").textContent=t("已导入 ","Imported ")+next.size+(skipped?t(" 题（另有已复核或材料更新，已跳过 "," items (skipped ")+skipped+t(" 题）"," closed or updated)") : t(" 题"," items"));
       } catch {

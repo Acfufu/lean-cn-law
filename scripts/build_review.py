@@ -104,6 +104,16 @@ def is_open(row):
     return row.get("status") not in {"confirmed", "independent", "adopted", "decision"}
 
 
+GROUP_NAMES = ("premises", "pairs", "arithmetic", "references")
+
+
+def available(row, focus=""):
+    """Select unclaimed questions using the same status rules as the public queue."""
+    if not is_open(row) or (row.get("claimed") and row.get("status") != "reopened"):
+        return False
+    return not focus or any(focus in field for field in (row["dep"], row["title"], row["id"], *row.get("aliases", [])))
+
+
 def sample(pairs):
     buckets = defaultdict(list)
     for row in pairs:
@@ -177,7 +187,7 @@ def semantic_records(root, edition):
     result = []
     for x in candidates:
         p = proof[x["id"]]
-        title = x["refined_title"] or x["headline"]
+        title = p.get("scope_title") or x["refined_title"] or x["headline"]
         for zid in p.get("z3_finding_ids", []) + ([p["z3_finding_id"]] if p.get("z3_finding_id") else []):
             zlinks[zid].append(x["id"])
         name, line, num = p["location"]

@@ -30,6 +30,29 @@ def unique(rows, key):
     return result
 
 
+def apply_proof_scopes(root, index):
+    """Clarify what the linked proof shows without rewriting the original screening run."""
+    from sync_registry import scan_public_theorems_in_source
+
+    path = root / "docs/review/proof-scope.jsonl"
+    if not path.exists():
+        return
+    scopes = unique(read_lines(path), "id")
+    for cid, note in scopes.items():
+        if (set(note) != {"id", "theorem", "proof", "title", "summary"}
+                or not all(isinstance(v, str) and v.strip() for v in note.values())
+                or note["theorem"] not in index.get(cid, {}).get("theorems", [])):
+            raise ValueError(f"Check proof scope and theorem for {cid}")
+        item = index[cid]
+        file = item["lean_file"]
+        proof = note["proof"]
+        if (not file.startswith("CnLaw/") or ".." in Path(file).parts
+                or proof not in scan_public_theorems_in_source((root / file).read_text(encoding="utf-8"))):
+            raise ValueError(f"Unknown supporting theorem for {cid}")
+        item.update(scope_title=note["title"], summary_zh=note["summary"],
+                    theorems=[proof, *(t for t in item["theorems"] if t != proof)])
+
+
 def candidates():
     original = unique(read_lines(REPORT / "survived_candidates.jsonl"), "id")
     indexed = []
@@ -48,6 +71,7 @@ def candidates():
     if original.keys() != index.keys():
         raise ValueError(f"Proof index differs from candidates: {original.keys() ^ index.keys()}")
 
+    apply_proof_scopes(ROOT, index)
     headings = {}
     for path in sorted(REPORT.glob("[0-9][0-9]_*.md")):
         lines = path.read_text(encoding="utf-8").splitlines()

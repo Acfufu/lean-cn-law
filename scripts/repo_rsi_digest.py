@@ -13,6 +13,7 @@ Two primary modes:
    Examples:
      python3 scripts/repo_rsi_digest.py --repo lean-cn-law/lean-cn-law --hours 24
      python3 scripts/repo_rsi_digest.py --input-json snapshot.json --output digest.md
+     python3 scripts/repo_rsi_digest.py --baseline previous.json --json-out current.json
 
 2. GitHub Event Auto-Triage (`--triage-event` / `--triage-item`):
    Used by `.github/workflows/triage-and-label.yml` with built-in GITHUB_TOKEN.
@@ -519,7 +520,7 @@ def _extract_label_names(item: dict[str, Any]) -> list[str]:
 
 
 def _parse_iso_dt(value: str | None) -> datetime | None:
-    if not value:
+    if not isinstance(value, str) or not value:
         return None
     try:
         return datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -553,6 +554,77 @@ class RSIMetrics:
     review_queue: dict[str, list[int]] = field(default_factory=dict)
     open_prs_mergeability_unknown: int = 0
     recommendations: list[str] = field(default_factory=list)
+    queue_changes: dict[str, Any] = field(default_factory=dict)
+
+
+def _validate_open_items(prs: Any, issues: Any) -> None:
+    """Validate queue evidence before any bool/int coercion or label filtering."""
+    seen: set[int] = set()
+    for kind, rows in (("PR", prs), ("Issue", issues)):
+        if not isinstance(rows, list):
+            raise ValueError("expected open_prs and open_issues lists")
+        for row in rows:
+            number = row.get("number") if isinstance(row, dict) else None
+            if type(number) is not int or number <= 0 or number in seen:
+                raise ValueError("expected unique positive numbers across open PRs and Issues")
+            seen.add(number)
+            if "isDraft" in row or (kind == "PR" and type(row.get("draft")) is not bool):
+                raise ValueError(f"expected a boolean draft field on PRs only (#{number})")
+            if kind == "Issue" and ("draft" in row or "pull_request" in row):
+                raise ValueError(f"unexpected PR fields on Issue #{number}")
+            labels = row.get("labels")
+            if not isinstance(labels, list):
+                raise ValueError(f"expected a labels list on #{number}")
+            for label in labels:
+                name = label.get("name") if isinstance(label, dict) else label
+                if not isinstance(name, str) or not name.strip():
+                    raise ValueError(f"invalid label on #{number}")
+
+
+def _queue_ids(data: dict[str, Any]) -> dict[str, set[int]]:
+    """Issues and PRs share one number space within a GitHub repository."""
+    def checked(numbers: list[int]) -> set[int]:
+        if any(type(n) is not int or n <= 0 for n in numbers) or len(set(numbers)) != len(numbers):
+            raise ValueError("expected unique positive GitHub numbers per queue")
+        return set(numbers)
+
+    queues = {}
+    for key, field_name in (("owner_decisions", "owner_decision_items"), ("legal_review", "legal_review_items")):
+        rows = data.get(field_name)
+        if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+            raise ValueError(f"expected {field_name} from --json-out")
+        queues[key] = checked([row.get("number") for row in rows])
+
+    # Older digests have only Ready/Draft counts. Never infer membership from counts.
+    if "review_queue" in data:
+        stages = data["review_queue"]
+        if not isinstance(stages, dict) or not all(isinstance(ids, list) for ids in stages.values()):
+            raise ValueError("invalid review_queue")
+        ready = checked([n for stage, ids in stages.items() if stage != "Draft" for n in ids])
+        drafts = checked(stages.get("Draft", []))
+        if ready & drafts or len(ready) != data.get("open_prs_ready") or len(drafts) != data.get("open_prs_draft"):
+            raise ValueError("inconsistent Ready or Draft PR identifiers")
+        queues["ready_prs"] = ready
+    return queues
+
+
+def compare_queues(metrics: RSIMetrics, previous: dict[str, Any]) -> dict[str, Any]:
+    """Compare membership at two instants, independently of merge lookback windows."""
+    if not isinstance(previous, dict) or previous.get("repo") != metrics.repo:
+        raise ValueError("expected --json-out for the same repository")
+    stamp = previous.get("generated_at")
+    before = _parse_iso_dt(stamp)
+    after = _parse_iso_dt(metrics.generated_at)
+    if before is None or before.tzinfo is None or after is None or after.tzinfo is None or before >= after:
+        raise ValueError("expected an earlier --json-out timestamp with timezone")
+    if type(previous.get("window_hours")) is not int:
+        raise ValueError("expected window_hours from --json-out")
+    current = _queue_ids(vars(metrics))
+    queues = {}
+    for name, old in _queue_ids(previous).items():
+        new = current[name]
+        queues[name] = {"entered": sorted(new - old), "both": sorted(old & new), "left": sorted(old - new)}
+    return {"generated_at": stamp, "window_hours": previous["window_hours"], "queues": queues}
 
 
 def review_stage(pr: dict[str, Any]) -> str:
@@ -588,6 +660,8 @@ def compute_rsi_metrics(
 ) -> RSIMetrics:
     """Compute deterministic RSI governance metrics from a repo snapshot dict."""
     ref_now = now or _parse_iso_dt(snapshot.get("generated_at")) or datetime.now(timezone.utc)
+    if ref_now.tzinfo is not None:
+        ref_now = ref_now.astimezone(timezone.utc)
     ref_now = ref_now.replace(microsecond=0)
     cutoff = ref_now - timedelta(hours=window_hours)
 
@@ -807,6 +881,28 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
     for stage, numbers in sorted(metrics.review_queue.items()):
         links = [f"[#{n}](https://github.com/{metrics.repo}/pull/{n})" for n in sorted(numbers)]
         lines.append(f"- **{stage} ({len(numbers)})** " + ", ".join(links))
+    if changes := metrics.queue_changes:
+        lines.extend([
+            "", f"## Queue changes since `{changes['generated_at']}`", "",
+            "Two observations only. Items in both may have progressed. Leaving a queue does not prove resolution.",
+            "Ready covers all non-draft PRs. Label queues include Issues and PRs, including standing review threads.",
+        ])
+        if changes["window_hours"] != metrics.window_hours:
+            lines.append(f"Merge windows differ ({changes['window_hours']}h vs {metrics.window_hours}h). Throughput is excluded.")
+        if "ready_prs" not in changes["queues"]:
+            lines.append("Ready PR comparison unavailable. The baseline lacks review queue identifiers.")
+        lines.extend(["", "| Queue | Entered | In both | Left |", "| --- | --- | --- | --- |"])
+        names = {"owner_decisions": "Owner decisions", "legal_review": "Legal review", "ready_prs": "Ready PRs"}
+        for name, delta in changes["queues"].items():
+            cells = [names[name]]
+            path = "pull" if name == "ready_prs" else "issues"
+            for key in ("entered", "both", "left"):
+                ids = delta[key]
+                links = [f"[#{n}](https://github.com/{metrics.repo}/{path}/{n})" for n in ids[:5]]
+                if len(ids) > len(links):
+                    links.append("…")
+                cells.append(f"{len(ids)} {', '.join(links)}".rstrip())
+            lines.append("| " + " | ".join(cells) + " |")
     lines.append("")
     return "\n".join(lines)
 
@@ -1098,6 +1194,7 @@ def fetch_live_snapshot(
     *,
     window_hours: int = 24,
     max_pr_file_fetches: int = 40,
+    validate_queues: bool = False,
 ) -> dict[str, Any]:
     """Fetch live open PRs, open Issues, and recently merged PRs from GitHub REST API."""
     now = datetime.now(timezone.utc).replace(microsecond=0)
@@ -1112,6 +1209,8 @@ def fetch_live_snapshot(
         token,
     )
     raw_open_issues = [item for item in raw_open_issues_all if "pull_request" not in item]
+    if validate_queues:
+        _validate_open_items(raw_open_prs, raw_open_issues)
 
     raw_closed_prs = _gh_paginate(
         f"{API_BASE}/repos/{repo}/pulls?{urlencode({'state': 'closed', 'sort': 'updated', 'direction': 'desc', 'per_page': 100})}",
@@ -1193,6 +1292,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--input-json", type=Path, help="Read snapshot JSON offline instead of calling GitHub API")
     parser.add_argument("--output", type=Path, help="Write Markdown digest to path (defaults to stdout)")
     parser.add_argument("--json-out", type=Path, help="Optionally write structured metrics JSON")
+    parser.add_argument("--baseline", type=Path, help="Compare queues with an earlier --json-out for the same repository")
     parser.add_argument("--max-pr-file-fetches", type=int, default=40, help="Cap live PR file-list API fetches")
     parser.add_argument("--triage-event", type=Path, help="Run GitHub Actions event triage from GITHUB_EVENT_PATH")
     parser.add_argument("--event-name", default="", help="GitHub Actions event name (issues / workflow_run / schedule)")
@@ -1205,6 +1305,17 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_arg_parser()
     args = parser.parse_args(argv)
 
+    if args.baseline:
+        if args.triage_event is not None or args.triage_item is not None:
+            parser.error("--baseline is for digest mode only")
+        try:
+            for output in (args.output, args.json_out):
+                if output and output.exists() and output.samefile(args.baseline):
+                    parser.error("write --output and --json-out separately from --baseline")
+            previous = json.loads(args.baseline.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            parser.error(f"--baseline: {error}")
+
     if args.triage_event is not None:
         token = _resolve_github_token()
         event_name = args.event_name or os.environ.get("GITHUB_EVENT_NAME", "")
@@ -1216,18 +1327,39 @@ def main(argv: list[str] | None = None) -> int:
         run_triage_item(args.repo, args.triage_item, token, dry_run=args.dry_run)
         return 0
 
+    # A first --json-out becomes the baseline for the next observation.
+    validate_queues = bool(args.baseline or args.json_out)
     if args.input_json is not None:
         snapshot = json.loads(args.input_json.read_text(encoding="utf-8"))
+        if not isinstance(snapshot, dict) or ("open_prs_total" in snapshot and "open_prs" not in snapshot):
+            parser.error("--input-json needs a raw snapshot. Pass prior --json-out metrics to --baseline")
+        if validate_queues:
+            current = _parse_iso_dt(snapshot.get("generated_at"))
+            if current is None or current.tzinfo is None:
+                parser.error("queue snapshot needs generated_at with timezone")
+            try:
+                _validate_open_items(snapshot.get("open_prs"), snapshot.get("open_issues"))
+            except ValueError as error:
+                parser.error(f"--input-json: {error}")
     else:
         token = _resolve_github_token()
-        snapshot = fetch_live_snapshot(
-            args.repo,
-            token,
-            window_hours=args.hours,
-            max_pr_file_fetches=args.max_pr_file_fetches,
-        )
+        try:
+            snapshot = fetch_live_snapshot(
+                args.repo,
+                token,
+                window_hours=args.hours,
+                max_pr_file_fetches=args.max_pr_file_fetches,
+                validate_queues=validate_queues,
+            )
+        except ValueError as error:
+            parser.error(f"GitHub snapshot: {error}")
 
     metrics = compute_rsi_metrics(snapshot, window_hours=args.hours)
+    if args.baseline:
+        try:
+            metrics.queue_changes = compare_queues(metrics, previous)
+        except ValueError as error:
+            parser.error(f"--baseline: {error}")
     markdown = render_rsi_markdown(metrics)
 
     if args.output is not None:

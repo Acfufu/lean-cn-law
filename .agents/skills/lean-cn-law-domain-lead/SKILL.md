@@ -21,7 +21,9 @@ description: "Department and single-statute lead coordination workflow for lean-
 
 ## 二、工作流 A：本部门盘点、拆解与 Project #1 主动派单
 
-AI 自动完成全量盘点并协助负责人开展统筹调度：
+先用 `python scripts/contribution_brief.py --live` 找关联线索。单次帮忙跟进讨论的人可以直接交付一份核查结果，无须承担长期职责。按[入口](../lean-cn-law-start/SKILL.md)确认其意愿，再按兴趣和可用时间安排协作。对外发布、改看板和指派按已有授权与本人意愿执行。
+
+先逐张数出眼前可见的卡片及各状态数量，再与历史描述核对。过去的数量不能当作当前积压。即使只看到部分卡片，也直接把这几张的核对结果写成原帖回复。逐卡列出 **卡片链接、关联 PR 与版本、已核事实、未决问题、建议状态**。区分曾经发生的问题和现在仍存在的差异。标题里的 PR 编号只是线索，查正文、仓库、合入记录和实际主干差异。草稿卡与原生 PR 卡分别核对。保留待法学复核卡，遇到多 PR、状态矛盾或缺失证据就列明原因。缺写权限时把结果整理成原帖回复草稿。
 
 1. **拉取本部门现存线索与进度**：
    - 核查本部门语义扫雷分册（[`reports/national_300_semantic_audit/`](../../../reports/national_300_semantic_audit/README.md) 对应 `01`–`09` 文件）、Z3 求解报告（[`reports/national_300_z3_audit.md`](../../../reports/national_300_z3_audit.md)）、零大模型静态体检（[`reports/national_310_static_audit.md`](../../../reports/national_310_static_audit.md)）与定义评审包（[`reports/expert_review_packets/`](../../../reports/expert_review_packets/)）；
@@ -30,7 +32,7 @@ AI 自动完成全量盘点并协助负责人开展统筹调度：
    - 将零散条文聚合为有清晰法理边界的**整章、整法、司法解释联动或同类缺陷合批卡片**（单张卡片覆盖 1 个连贯专题或 3–6 条关联高优线索），避免诱发单条微 PR；
    - 在 Project #1 为每张卡片补全 `Department`、`Track`、`Skill Track`（`Legal Review` / `Lean Engineering` / `Cross-Disciplinary` / `Domain Lead`）与清晰的验收边界，并主动配置 `Assignees`（命令行参考 [`docs/developer-guide.md`](../../../docs/developer-guide.md)「GitHub Projects CLI」）。
 3. **周期跟进与防卡顿**：
-   - 每周巡检本部门 `In Progress / 进行中` 卡片：对超过 7–14 天无提交或无评论的卡片，先礼貌询问进展，如贡献者无暇继续则及时释放 `Assignees` 回退为 `Todo / 待认领`，绝不强行接管仍在推进的 `Draft` PR；待法学复核的卡片切换为 `Legal Review / 待法学复核`，合入完成后更新为 `Done / 已完成`；
+   - 每周巡检本部门 `In Progress / 进行中` 卡片：对超过 7–14 天无提交或无评论的卡片，先礼貌询问进展，经贡献者确认无暇继续并获授权后释放 `Assignees` 回退为 `Todo / 待认领`，绝不强行接管仍在推进的 `Draft` PR；待法学复核的卡片切换为 `Legal Review / 待法学复核`，合入完成且验收与待决事项均已处理后更新为 `Done / 已完成`；
    - 将需要法学把关的条目贴上 `needs-legal-review`，仅将影响公开定性或路线方向的事项贴上 `needs-owner-decision`。
 4. **月度轮换与无损交接**：
    - 负责人如需轮换或休假，由 AI 一键生成 1 页《部门月度交接备忘》（含：已完成专题与合并 PR、在审 PR 与阻塞点、待复核 Top 10 高优线索、下一月优先拆解清单），发至本部门 Discussion 或部门复核置顶回复完成平滑交接。
@@ -74,5 +76,5 @@ AI 自动完成全量盘点并协助负责人开展统筹调度：
 ```
 
 ### 4. 顾问反馈回流闭环
-- 收到资深顾问的书面批注或口头反馈后，AI 负责将其整理为规范的中文复核记录（经顾问许可署名致谢，未获许可则作匿名专家意见留痕），回写至对应部门复核 Issue（`#442`–`#449`）；
+- 收到资深顾问的书面批注或口头反馈后，AI 负责将其整理为规范的中文复核记录，取得公开许可并确认署名方式后回写至对应部门复核 Issue（`#442`–`#449`）；
 - 若顾问意见推翻或修正了既有公开定性，立即交由维护者按 [`docs/maintainer-playbook.md`](../../../docs/maintainer-playbook.md) 登记入 [`docs/decisions.md`](../../../docs/decisions.md) 并派发模型纠偏任务。

@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "spc_guiding_case_calibration",
+  "source_boundary": "Strictly public-domain official Supreme People's Court (SPC) Guiding Cases; zero overlap with existing Guiding Cases #18 and #183 in scripts/judgments/guiding_cases_labor_and_time_effect.lean.",
+  "summary": {
+    "total_cases": 12,
+    "total_replay_files": 3,
+    "total_lean_theorems": 37,
+    "distinct_semantics_modules": 15,
+    "outcomes": {
+      "model_confirmed": 5,
+      "scope_refined": 3,
+      "discretion_boundary_confirmed": 3,
+      "statutory_tension_evidenced": 1
+    },
+    "domains": {
+      "civil_commercial": 5,
+      "labor_social": 3,
+      "administrative": 2,
+      "criminal_procedural": 2
+    }
+  },
+  "replays": [
+    {
+      "case_number": 1,
+      "case_id": "SPC-GC-001",
+      "title_zh": "上海中原物业顾问有限公司诉陶德华居间合同纠纷案",
+      "title_en": "Shanghai Zhongyuan Property Consultancy Co., Ltd. v. Tao Dehua (Brokerage Jump-Clause Dispute)",
+      "official_batch": "2011 年第 1 批（之一）",
+      "docket_number": "(2009)沪二中民二(民)终字第1508号",
+      "judgment_date": "2009-09-04",
+      "domain": "civil_commercial",
+      "subdomain": "contracts",
+      "linked_statutes": [
+        "《中华人民共和国合同法》第 424 条（历史适用）",
+        "《中华人民共和国民法典》第 965 条、第 963 条第 1 款（现行成文化）"
+      ],
+      "lean_semantics_modules": [
+        "CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean"
+      ],
+      "replay_file": "scripts/judgments/guiding_cases_civil_commercial_calibration.lean",
+      "calibration_outcome": "discretion_boundary_confirmed",
+      "lean_theorems": [
+        "gc001_multi_broker_no_jump_clause",
+        "gc001_counterfactual_trading_opportunity_triggers",
+        "gc001_causal_pivot_only_contribution"
+      ],
+      "calibration_summary_zh": "房屋经多家中介公开挂牌、买方另择报价更低中介以 138 万元成交时，输入未利用原中介交易机会（contributionUsed = .neither）精确复现二审驳回跳单索赔；仅翻转该单一因果输入即复现被撤销的一审 1.38 万元判赔，印证“是否利用原中介信息/机会”属开放性事实裁量边界。",
+      "calibration_summary_en": "When a property is publicly listed across multiple brokers and the buyer closes through a lower-fee broker at RMB 1.38M, setting contributionUsed = .neither reproduces the appellate dismissal, while flipping only that causal field reproduces the reversed RMB 13,800 trial award—confirming multi-broker causality is an honest open-texture boundary.",
+      "open_texture_or_false_positive_guard": "Guards against treating any prior property viewing as automatic 'use of trading opportunity' when the seller publicly multi-listed the home."
+    },
+    {
+      "case_number": 15,
+      "case_id": "SPC-GC-015",
+      "title_zh": "徐工集团工程机械股份有限公司诉成都川交工贸有限责任公司等买卖合同纠纷案",
+      "title_en": "Xugong Group Construction Machinery Co., Ltd. v. Chengdu Chuanjiao Trade Co., Ltd. et al. (Horizontal Veil Piercing)",
+      "official_batch": "2013 年第 4 批（之三）",
+      "docket_number": "(2011)苏商终字第0107号",
+      "judgment_date": "2011-10-19",
+      "domain": "civil_commercial",
+      "subdomain": "company",
+      "linked_statutes": [
+        "《中华人民共和国公司法》（2005 修订）第 3 条第 1 款、第 20 条第 3 款（历史适用）",
+        "《中华人民共和国公司法》（2023 修订）第 23 条第 2 款（现行成文化）"
+      ],
+      "lean_semantics_modules": [
+        "CnLaw/Semantics/CivilCommercial/Company/CompanyVeil.lean"
+      ],
+      "replay_file": "scripts/judgments/guiding_cases_civil_commercial_calibration.lean",
+      "calibration_outcome": "model_confirmed",
+      "lean_theorems": [
+        "gc015_horizontal_affiliates_jointly_liable",
+        "gc015_uninvolved_controlled_subsidiary_not_liable",
+        "gc015_without_personality_abuse_no_horizontal_liability",
+        "gc015_local_harm_does_not_fabricate_vertical_on_other_affiliate"
+      ],
+      "calibration_summary_zh": "实际控制人操控三家关联公司在人员、业务、财务上严重混同时，CompanyLaw.Veil.horizontal 精确导出两家关联公司对 10,511,710.71 元欠款的横向连带责任；同时证明单纯共同控制但未参与混同的第四家子公司以及欠缺滥用行为时均不触发连带责任。",
+      "calibration_summary_en": "Replaying the three commingled affiliates under common control through CompanyLaw.Veil.horizontal reproduces joint liability for the RMB 10,511,710.71 debt, while proving that an uninvolved controlled subsidiary or absence of personality abuse yields false—matching 2023 Company Law Art. 23(2).",
+      "open_texture_or_false_positive_guard": "Guards against equating ordinary corporate group control with horizontal veil piercing absent actual commingling and debt evasion."
+    },
+    {
+      "case_number": 54,
+      "case_id": "SPC-GC-054",
+      "title_zh": "中国农业发展银行安徽省分行诉张大标、安徽长江融资担保集团有限公司执行异议之诉纠纷案",
+      "title_en": "ADBC Anhui Branch v. Zhang Dabiao & Anhui Changjiang Financing Guarantee Group (Security Deposit Pledge)",
+      "official_batch": "2015 年第 11 批（之二）",
+      "docket_number": "(2013)皖民二终字第00261号 / (2014)民申字第1239号",
+      "judgment_date": "2013-11-19",
+      "domain": "civil_commercial",
+      "subdomain": "security",
+      "linked_statutes": [
+        "《中华人民共和国物权法》第 212 条、《担保法司法解释》第 85 条（历史适用）",
+        "《最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释》（法释〔2020〕28 号）第 70 条（现行成文化）"
+      ],
+      "lean_semantics_modules": [
+        "CnLaw/Semantics/CivilCommercial/Property/SecurityDeposit.lean"
+      ],
+      "replay_file": "scripts/judgments/guiding_cases_civil_commercial_calibration.lean",
+      "calibration_outcome": "model_confirmed",
+      "lean_theorems": [
+        "gc054_fluctuating_dedicated_account_valid_pledge",
+        "gc054_losing_creditor_control_defeats_pledge",
+        "gc054_any_fluctuating_balance_within_debt_supported"
+      ],
+      "calibration_summary_zh": "担保保证金专户在 107 笔业务中余额由 14,957,852 元浮动至 13,383,132.57 元，但由贷款行实际控制；SecurityDeposit 精确确认质权有效、驳回仅以资金浮动否认特定化的异议，并证明失去债权人控制即翻转至不予支持。",
+      "calibration_summary_en": "For a lender-controlled dedicated guarantee account whose balance fluctuated across 107 entries from RMB 14,957,852 to RMB 13,383,132.57, SecurityDeposit confirms valid pledge priority, rejects fluctuation-alone objections, and proves loss of creditor control flips the result to denied.",
+      "open_texture_or_false_positive_guard": "Guards against both invalidating dedicated fluctuating guarantee accounts and falsely upholding accounts where the debtor retains unrestricted withdrawal control."
+    },
+    {
+      "case_number": 73,
+      "case_id": "SPC-GC-073",
+      "title_zh": "通州建总集团有限公司诉安徽天宇化工有限公司别除权纠纷案",
+      "title_en": "Tongzhou Construction Group Co., Ltd. v. Anhui Tianyu Chemical Co., Ltd. (Bankruptcy Deemed Termination & Construction Priority Clock)",
+      "official_batch": "2017 年第 15 批（之四）",
+      "docket_number": "(2014)皖民一终字第00054号",
+      "judgment_date": "2014-07-14",
+      "domain": "civil_commercial",
+      "subdomain": "bankruptcy_construction",
+      "linked_statutes": [
+        "《中华人民共和国企业破产法》第 18 条",
+        "《中华人民共和国合同法》第 286 条 → 《中华人民共和国民法典》第 807 条",
+        "《建设工程施工合同司法解释（一）》第 41 条"
+      ],
+      "lean_semantics_modules": [
+        "CnLaw/Semantics/CivilCommercial/Bankruptcy/Contracts.lean",
+        "CnLaw/Semantics/CivilCommercial/Contracts/ConstructionPricePriority.lean"
+      ],
+      "replay_file": "scripts/judgments/guiding_cases_civil_commercial_calibration.lean",
+      "calibration_outcome": "statutory_tension_evidenced",
+      "lean_theorems": [
+        "gc073_bankruptcy_art18_deemed_termination_at_two_months",
+        "gc073_literal_planned_completion_clock_denies_both_regimes",
+        "gc073_termination_clock_supports_both_regimes",
+        "gc073_pre_lapse_filing_exposes_model_order_guard"
+      ],
+      "calibration_summary_zh": "跨模块联合回放破产法第 18 条与建工价款优先受偿权期限：证明管理人二个月沉默触发视为解除，按发包人主张的原约定竣工日（2007-03-01）起算在 6 个月与 18 个月口径下均逾期，按破产解除基准起算则支持；同时暴露了“破产受理后第 45 日提前申报优先权早于第 61 日法定默示解除日”触发模型 `exDay < payDay` 守卫的真实跨法时序边界。",
+      "calibration_summary_en": "Cross-module replay of Enterprise Bankruptcy Law Art. 18 and ConstructionPricePriority proves administrator two-month silence triggers .deemedBySilence, exposes how measuring from the original 2007-03-01 completion date wrongly expires the claim under both 6- and 18-month rules whereas measuring from bankruptcy termination supports it, and uncovers the pre-lapse filing guard (day 45 claim vs. day 61 statutory lapse).",
+      "open_texture_or_false_positive_guard": "Evidences genuine cross-statute accrual tension between Bankruptcy Law Art. 18 deemed termination and construction-priority exercise deadlines, plus pre-lapse bankruptcy claim filings."
+    },
+    {
+      "case_number": 219,
+      "case_id": "SPC-GC-219",
+      "title_zh": "广州天某高新材料股份有限公司、九江天某高新材料有限公司诉安徽纽某精细化工有限公司等侵害技术秘密纠纷案",
+      "title_en": "Guangzhou TianXX New Materials Co., Ltd. et al. v. Anhui NiuXX Fine Chemicals Co., Ltd. et al. (5x Trade Secret Punitive Damages)",
+      "official_batch": "2023 年第 39 批（之三）",
+      "docket_number": "(2019)最高法知民终562号",
+      "judgment_date": "2020-11-24",
+      "domain": "civil_commercial",
+      "subdomain": "intellectual_property",
+      "linked_statutes": [
+        "《中华人民共和国反不正当竞争法》（2019 修正）第 17 条第 3 款",
+        "《最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释》（法释〔2026〕7 号）第 5、7、8、11、12 条"
+      ],
+      "lean_semantics_modules": [
+        "CnLaw/Semantics/CivilCommercial/IntellectualProperty/IpPunitiveDamages.lean"
+      ],
+      "replay_file": "scripts/judgments/guiding_cases_civil_commercial_calibration.lean",
+      "calibration_outcome": "model_confirmed",
+      "lean_theorems": [
+        "gc219_substantive_gate_and_base_match",
+        "gc219_exact_fivefold_award_and_separate_expenses",
+        "gc219_additive_sixfold_capped_to_fivefold_total",
+        "gc219_folding_expenses_into_base_inflates_by_1_6m_yuan"
+      ],
+      "calibration_summary_zh": "针对“以侵害知识产权为业”的技术秘密侵权案，以查明侵权获利 600 万元（50% 技术贡献率后）为基数、顶格 5 倍赔偿加 40 万元合理开支，IpPunitiveDamages 精确复现最高法 3,000 万元赔偿额与 3,040 万元判赔总额（精确到分），并证成旧“1+5=6 倍”截断及误把合理开支混入基数将虚增 160 万元。",
+      "calibration_summary_en": "For a trade-secret infringer operating infringement as its main business, IpPunitiveDamages reproduces the SPC's exact RMB 30,000,000 award (5x RMB 6,000,000 profit base) plus RMB 400,000 separate enforcement expenses (RMB 30,400,000 total) to the exact fen, while proving that additive 1+5=6x caps back to 5x and folding expenses into the base inflates damages by RMB 1.6M.",
+      "open_texture_or_false_positive_guard": "Guards against both the 1+5=6x over-award error and folding enforcement expenses into the punitive multiplier base, while keeping the 50% technical contribution ratio as an external judicial finding."
+    },
+    {
+      "case_number": 40,
+      "case_id": "SPC-GC-040",
+      "title_zh": "孙立兴诉天津新技术产业园区劳动人事局工伤认定案",
+      "title_en": "Sun Lixing v. Tianjin High-Tech Industrial Park Labor & Personnel Bureau (Work Injury Between Duty Sites)",
+      "official_batch": "2014 年第 9 批（之三）",
+      "docket_number": "(2005)津高行终字第0034号",
+      "judgment_date": "2005-07-11",
+      "domain": "labor_social",
+      "subdomain": "work_injury",
+      "linked_statutes": [
+        "《工伤保险条例》第 14 条第 1 项、第 16 条",
+        "《最高人民法院关于审理工伤保险行政案件若干问题的规定》（法释〔2014〕9 号）第 4 条第 3 项（现行成文化）"
+      ],
+      "lean_semantics_modules": [
+        "CnLaw/Semantics/Social/WorkInjury/WorkActivity.lean"
+      ],
+      "replay_file": "scripts/judgments/guiding_cases_labor_social_calibration.lean",
+      "calibration_outcome": "model_confirmed",
+      "lean_theorems": [
+        "gc040_between_duty_sites_supported",
+        "gc040_outside_reasonable_area_or_non_work_not_shown",
+        "gc040_independent_of_nonwork_evidence_status"
+      ],
+      "calibration_summary_zh": "员工在工作时间从八楼办公室下楼至院内停车处取公车途中摔伤，WorkActivity 通过第 4 条第 3 项“来往于多个工作场所之间的合理区域”独立路径精确导出 .supported，即使主办公场所标为 false 亦不受影响，并证明移除合理区域或因工关联即降为 .notShown。",
+      "calibration_summary_en": "When an employee falls on stairs walking from an 8th-floor office to a courtyard work car during work hours, WorkActivity outputs .supported through the independent between-duty-sites reasonable-area path even with atWorkplace = false, while toggling reasonableArea or dueToWork drops to .notShown.",
+      "open_texture_or_false_positive_guard": "Guards against narrowly excluding inter-site reasonable transit zones or treating ordinary employee negligence as a statutory Art. 16 exclusion."
+    },
+    {
+      "case_number": 179,
+      "case_id": "SPC-GC-179",
+      "title_zh": "聂美兰诉北京林氏兄弟文化有限公司确认劳动关系案",
+      "title_en": "Nie Meilan v. Beijing Linshi Brothers Cultural Co., Ltd. (Substantive Written Contract & Double-Wage Guard)",
+      "official_batch": "2022 年第 32 批（之一）",
+      "docket_number": "(2018)京01民终5911号 / (2019)京民申986号",
+      "judgment_date": "2018-09-26",
+      "domain": "labor_social",
+      "subdomain": "labor_contract",
+      "linked_statutes": [
+        "《中华人民共和国劳动合同法》第 10 条、第 17 条、第 82 条"
+      ],
+      "lean_semantics_modules": [
+        "CnLaw/Semantics/Social/LaborContract/FirstHireDoubleWage.lean"
+      ],
+      "replay_file": "scripts/judgments/guiding_cases_labor_social_calibration.lean",
+      "calibration_outcome": "scope_refined",
+      "lean_theorems": [
+        "gc179_calendar_and_facts_valid",
+        "gc179_calibrated_written_agreement_zero_double_wage",
+        "gc179_naive_formalist_omission_reproduces_reversed_first_instance"
+      ],
+      "calibration_summary_zh": "入职当日（2016-04-08）签订的书面《合作协议》已实质载明岗位与月薪 1 万元等劳动合同核心要素；若机械按标题排除书面合同（signedOn = none），FirstHireDoubleWage 会精准复现被二审撤销的一审 11 个月二倍工资假阳性；依指导性案例 179 号完成实质合同定性后输入 signedOn = some 736062，模型即输出 .noPeriod（0 个月二倍工资）。",
+      "calibration_summary_en": "When a written 'cooperation agreement' signed on hire day (2016-04-08) contains core labor-contract terms, naively passing signedOn = none reproduces the reversed 11-month double-wage award, whereas calibrating signedOn = some 736062 per GC #179 yields .noPeriod—refining the model's substance-over-form input boundary.",
+      "open_texture_or_false_positive_guard": "Guards against false-positive 11-month double-wage liability caused by judging 'written labor contract' solely by document title rather than Art. 17 substantive terms."
+    },
+    {
+      "case_number": 190,
+      "case_id": "SPC-GC-190",
+      "title_zh": "王山诉万得信息技术股份有限公司竞业限制纠纷案",
+      "title_en": "Wang Shan v. Wind Information Technology Co., Ltd. (Substantive Competition Review in Non-Compete Disputes)",
+      "official_batch": "2022 年第 34 批（之二）",
+      "docket_number": "(2021)沪01民终12282号",
+      "judgment_date": "2022-01-26",
+      "domain": "labor_social",
+      "subdomain": "noncompete",
+      "linked_statutes": [
+        "《中华人民共和国劳动合同法》第 23 条、第 24 条",
+        "《劳动争议司法解释（一）》第 36 条、《劳动争议司法解释（二）》第 13 条"
+      ],
+      "lean_semantics_modules": [
+        "CnLaw/Semantics/Social/LaborContract/Noncompete.lean",
+        "CnLaw/Semantics/Social/LaborContract/NoncompeteCompensation.lean"
+      ],
+      "replay_file": "scripts/judgments/guiding_cases_labor_social_calibration.lean",
+      "calibration_outcome": "discretion_boundary_confirmed",
+      "lean_theorems": [
+        "gc190_exposed_employee_clause_not_void_in_toto",
+        "gc190_overbroad_license_overlap_scope_vs_substantive_scope",
+        "gc190_compensation_fallback_vs_agreed_rate"
+      ],
+      "calibration_summary_zh": "原单位（金融数据终端）与新单位（文化社区视频平台）仅营业执照经营范围字面重合；LaborNoncompete 证明接触保密事项员工的协议整体并非不生效（对应二审维持协议继续履行），但经司法实质审查超出合理比例的扩张范围无效（.invalidityOfExcess），同时 NoncompeteCompensation 精确核对年薪 24 万元的 30% 全国兜底月补 6,000 元并与实质竞争认定严格解耦。",
+      "calibration_summary_en": "Where a financial-data provider and a video-community platform overlap only in generic business-license wording, LaborNoncompete confirms an exposed employee's covenant is not void in toto while overbroad scope triggers .invalidityOfExcess, and NoncompeteCompensation computes the exact RMB 6,000/month 30% fallback while honestly leaving substantive market competition to judicial fact-finding.",
+      "open_texture_or_false_positive_guard": "Guards against mechanical business-license keyword matching in non-compete breach determinations while keeping proportional scope review explicit."
+    },
+    {
+      "case_number": 5,
+      "case_id": "SPC-GC-005",
+      "title_zh": "鲁潍(福建)盐业进出口有限公司苏州分公司诉江苏省苏州市盐务管理局盐业行政处罚案",
+      "title_en": "Luwei (Fujian) Salt Import & Export Suzhou Branch v. Suzhou Salt Administration Bureau (Ultra Vires Local Government Rule)",
+      "official_batch": "2012 年第 2 批（之一）",
+      "docket_number": "(2009)金行初字第0027号",
+      "judgment_date": "2011-04-29",
+      "domain": "administrative",
+      "subdomain": "legislation_admin",
+      "linked_statutes": [
+        "《中华人民共和国立法法》第 79 条 → 2023 修正第 98、99 条、第 93 条第 6 款",
+        "《中华人民共和国行政许可法》第 15 条第 1 款、第 16 条第 2、3 款",
+        "《中华人民共和国行政处罚法》第 13 条"
+      ],
+      "lean_semantics_modules": [
+        "CnLaw/Semantics/Constitutional/Legislation/Conflict.lean",
+        "CnLaw/Semantics/Constitutional/Legislation/Rules.lean"
+      ],
+      "replay_file": "scripts/judgments/guiding_cases_admin_criminal_calibration.lean",
+      "calibration_outcome": "model_confirmed",
+      "lean_theorems": [
+        "gc005_upper_law_strictly_outranks_local_government_rule",
+        "gc005_local_rule_adding_obligations_without_basis_forbidden"
+      ],
+      "calibration_summary_zh": "省级地方政府规章在法律与国务院行政法规之外增设工业盐准运证许可及批发处罚；联合回放 Legislation.higher 与 Legislation.Rules.localEffectAllowed 严格证明法律与行政法规位阶恒高于地方政府规章，且无上位法依据减损权利或增加义务的地方政府规章不被允许。",
+      "calibration_summary_en": "Where a provincial government rule invented an industrial-salt transport permit and wholesale penalty absent from national law and State Council regulations, Legislation.higher and Legislation.Rules.localEffectAllowed prove upper-law supremacy and reject unauthorized obligation-adding local rules.",
+      "open_texture_or_false_positive_guard": "Confirms strict statutory hierarchy and blocks deferring to ultra vires local government rules during administrative adjudication."
+    },
+    {
+      "case_number": 6,
+      "case_id": "SPC-GC-006",
+      "title_zh": "黄泽富、何伯琼、何熠诉四川省成都市金堂工商行政管理局行政处罚案",
+      "title_en": "Huang Zefu, He Boqiong & He Yi v. Chengdu Jintang AIC (Hearing Right for High-Value Property Confiscation)",
+      "official_batch": "2012 年第 2 批（之二）",
+      "docket_number": "(2006)成行终字第228号",
+      "judgment_date": "2006-09-28",
+      "domain": "administrative",
+      "subdomain": "admin_penalty",
+      "linked_statutes": [
+        "《中华人民共和国行政处罚法》（1996）第 42 条（历史适用）",
+        "《中华人民共和国行政处罚法》（2021 修订）第 63 条第 1 款第 2 项、第 64 条（现行成文化）"
+      ],
+      "lean_semantics_modules": [
+        "CnLaw/Semantics/Administrative/AdministrativePenalty/Hearing.lean"
+      ],
+      "replay_file": "scripts/judgments/guiding_cases_admin_criminal_calibration.lean",
+      "calibration_outcome": "scope_refined",
+      "lean_theorems": [
+        "gc006_high_value_confiscation_requires_hearing_notice",
+        "gc006_hearing_request_five_workday_boundary",
+        "gc006_non_high_value_confiscation_drops_outside_art63"
+      ],
+      "calibration_summary_zh": "1996 年行政处罚法第 42 条仅明示“较大数额罚款”，指导性案例 6 号将没收 32 台电脑主机等较大数额财产纳入“等”字听证范围，2021 年修法第 63 条正式成文化；PenaltyHearing 精准核验未告知听证权停留在 .informParty（构成程序违法）及 5 个工作日申请断崖，同时显式保留“较大数额”的地方标准外部接口。",
+      "calibration_summary_en": "Whereas 1996 APL Art. 42 expressly listed only large fines, GC #6 extended mandatory hearing notice to confiscating 32 high-value computer hosts—later codified in 2021 APL Art. 63(1)(2). PenaltyHearing confirms .informParty is mandatory and verifies the 5-workday request cliff while keeping local 'high-value' thresholds explicit external inputs.",
+      "open_texture_or_false_positive_guard": "Captures how SPC case law expanded literal statutory text into 2021 codification while preserving local monetary calibration of 'high value'."
+    },
+    {
+      "case_number": 28,
+      "case_id": "SPC-GC-028",
+      "title_zh": "胡克金拒不支付劳动报酬案",
+      "title_en": "Hu Kejin (Refusal to Pay Labor Remuneration & Pre-Filing Third-Party Wage Advancement)",
+      "official_batch": "2014 年第 7 批（之二）",
+      "docket_number": "(2011)双流刑初字第544号",
+      "judgment_date": "2011-12-29",
+      "domain": "criminal_procedural",
+      "subdomain": "criminal_wage",
+      "linked_statutes": [
+        "《中华人民共和国刑法》第 276 条之一第 1 款、第 67 条、第 37 条",
+        "《最高人民法院关于审理拒不支付劳动报酬刑事案件适用法律若干问题的解释》（法释〔2013〕3 号）第 6 条"
+      ],
+      "lean_semantics_modules": [
+        "CnLaw/Semantics/Criminal/WageOffences/UnpaidWagesSentencing.lean"
+      ],
+      "replay_file": "scripts/judgments/guiding_cases_admin_criminal_calibration.lean",
+      "calibration_outcome": "scope_refined",
+      "lean_theorems": [
+        "gc028_third_party_advance_misclassification_false_positive_exposed",
+        "gc028_pre_2013_judgment_date_respects_temporal_gate",
+        "gc028_arrested_no_surrender_bars_art67_and_art37"
+      ],
+      "calibration_summary_zh": "包工头逃匿后、刑事立案前由工程总包方代垫 12 万余元民工工资；回放暴露若将第三方垫付误填为行为人立案前补发（.beforeCriminalFiling），UnpaidWagesSentencing 会误输出 .mayTreatAsNotCrime（典型假阳性）；依指导性案例 28 号限定为行为人本人清偿口径后，输出严格收敛为 .unavailable，并核验 2011 判决时际门控与无自首排除。",
+      "calibration_summary_en": "After a subcontractor absconded, the general contractor advanced >RMB 120,000 in unpaid wages before police filing. Replaying this through UnpaidWagesSentencing exposes a sharp false positive if third-party advancement is misclassified as .beforeCriminalFiling (yielding .mayTreatAsNotCrime); calibrating cureStage strictly to the defendant's own payment produces .unavailable and verifies both the 2013 temporal gate and non-surrender bars.",
+      "open_texture_or_false_positive_guard": "Critical false-positive guard: third-party wage advancement before criminal filing never satisfies the defendant's own pre-filing cure condition."
+    },
+    {
+      "case_number": 63,
+      "case_id": "SPC-GC-063",
+      "title_zh": "徐加富强制医疗案",
+      "title_en": "Xu Jiafu (Compulsory Medical Treatment & Judicial Assessment of Future Danger)",
+      "official_batch": "2016 年第 13 批（之三）",
+      "docket_number": "(2013)武侯刑强初字第1号",
+      "judgment_date": "2013-01-24",
+      "domain": "criminal_procedural",
+      "subdomain": "criminal_procedure",
+      "linked_statutes": [
+        "《中华人民共和国刑法》第 18 条第 1 款",
+        "《中华人民共和国刑事诉讼法》（2012）第 284 条 → 2018 修正第 302–305 条",
+        "《最高人民法院关于适用〈中华人民共和国刑事诉讼法〉的解释》（法释〔2021〕1 号）第 630 条"
+      ],
+      "lean_semantics_modules": [
+        "CnLaw/Semantics/Procedural/CriminalProcedure/CompulsoryMedical.lean"
+      ],
+      "replay_file": "scripts/judgments/guiding_cases_admin_criminal_calibration.lean",
+      "calibration_outcome": "discretion_boundary_confirmed",
+      "lean_theorems": [
+        "gc063_three_valued_future_danger_boundary",
+        "gc063_court_duty_established_iff_future_danger_established"
+      ],
+      "calibration_summary_zh": "被申请人经法定鉴定患幻觉妄想型精神分裂症并实施致命暴力，但无医疗机构出具的“继续危害社会可能性”专门评估；CompulsoryMedical 的三值逻辑精准刻画法院综合认定 .established（触发 1 个月决定强制医疗义务）、未决 .undetermined（返回 none）与监护看管充足 .negated（返回 none）三态边界，印证该要件专归法院综合裁量。",
+      "calibration_summary_en": "Where statutory forensic appraisal confirmed paranoid schizophrenia and non-liability for fatal violence but no clinic issued a risk-prediction report, CompulsoryMedical's three-valued FactStatus captures all three postures—court-found .established (ordering commitment within 1 month), defense-argued .undetermined (none), and counterfactual .negated (none)—confirming future-danger assessment belongs to judicial discretion.",
+      "open_texture_or_false_positive_guard": "Preserves the three-valued epistemic distinction between court-established future danger, unassessed risk, and negated risk when guardians can supervise."
+    }
+  ]
+}

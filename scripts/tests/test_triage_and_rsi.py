@@ -250,6 +250,107 @@ class IssueAndPrTriageLogicTests(unittest.TestCase):
         self.assertEqual(wide_added, [rsi.TRACK_CROSS])
 
 
+class RSIComparisonTests(unittest.TestCase):
+    def setUp(self):
+        self.previous = {
+            "generated_at": "2026-12-12T08:00:00+08:00",
+            "open_prs": [{"number": 8, "draft": False, "labels": []},
+                         {"number": 4, "draft": True, "labels": []},
+                         {"number": 3, "draft": False, "labels": []}],
+            "open_issues": [{"number": 11, "labels": ["needs-owner-decision"]},
+                            {"number": 1, "labels": ["legal-review"]}],
+        }
+        self.current = {
+            "generated_at": "2026-12-12T01:00:00Z",
+            "open_prs": [{"number": 8, "draft": True, "labels": []}, {"number": 4, "draft": False, "labels": []},
+                         {"number": 3, "draft": False, "mergeable": "CONFLICTING", "labels": ["needs-owner-decision"]}],
+            "open_issues": [{"number": 11, "labels": [{"name": "needs-legal-review"}]},
+                            {"number": 1, "labels": ["legal-review", "needs-legal-review"]}],
+        }
+
+    def test_cli_compares_membership_including_draft_and_label_changes(self):
+        with TemporaryDirectory() as tmp:
+            raw, md, first, second = [Path(tmp) / name for name in ("raw.json", "digest.md", "a.json", "b.json")]
+            args = ["--input-json", str(raw), "--output", str(md)]
+            raw.write_text(json.dumps(self.previous), encoding="utf-8")
+            rsi.main(args + ["--json-out", str(first)])
+            raw.write_text(json.dumps(self.current), encoding="utf-8")
+            rsi.main(args + ["--hours", "168", "--baseline", str(first), "--json-out", str(second)])
+            changes = json.loads(second.read_text(encoding="utf-8"))["queue_changes"]
+            self.assertEqual(changes["generated_at"], "2026-12-12T00:00:00Z")
+            self.assertEqual(changes["queues"], {
+                "ready_prs": {"entered": [4], "both": [3], "left": [8]},
+                "owner_decisions": {"entered": [3], "both": [], "left": [11]},
+                "legal_review": {"entered": [11], "both": [1], "left": []},
+            })
+            report = md.read_text(encoding="utf-8")
+            self.assertIn("Merge windows differ (24h vs 168h)", report)
+            self.assertIn("does not prove resolution", report)
+            self.assertIn(f"[#8](https://github.com/{rsi.DEFAULT_REPO}/pull/8)", report)
+            with patch("sys.stderr"), self.assertRaises(SystemExit):
+                rsi.main(["--input-json", str(second), "--baseline", str(first)])
+
+    def test_first_json_export_validates_offline_and_live_before_recording_ready(self):
+        bad = {"number": 1, "isDraft": True, "labels": []}
+        with TemporaryDirectory() as tmp, patch("sys.stderr"):
+            raw, md, first = [Path(tmp) / name for name in ("raw.json", "digest.md", "first.json")]
+            raw.write_text(json.dumps(dict(self.previous, open_prs=[bad], open_issues=[])), encoding="utf-8")
+            args = ["--input-json", str(raw), "--output", str(md)]
+            with self.assertRaises(SystemExit):
+                rsi.main(args + ["--json-out", str(first)])
+            with patch.object(rsi, "_resolve_github_token", return_value="token"), patch.object(
+                rsi, "_gh_paginate", side_effect=[[bad], []]
+            ), self.assertRaises(SystemExit):
+                rsi.main(["--json-out", str(first)])
+            self.assertFalse(first.exists())
+            self.assertFalse(md.exists())
+            self.assertEqual(rsi.main(args), 0)  # Legacy display-only snapshots still work.
+
+    def test_comparison_refuses_bad_raw_items_and_preserves_baseline(self):
+        with TemporaryDirectory() as tmp, patch("sys.stderr"):
+            raw, baseline, out = [Path(tmp) / name for name in ("raw.json", "old.json", "new.md")]
+            original = json.dumps(vars(rsi.compute_rsi_metrics(self.previous)))
+            baseline.write_text(original, encoding="utf-8")
+            args = ["--input-json", str(raw), "--baseline", str(baseline)]
+            pr = {"number": 9, "draft": False, "labels": []}
+            for override in ({"open_prs": [dict(pr, number=True)]}, {"open_prs": [pr, pr]},
+                             {"open_prs": [dict(pr, number=11)]}, {"open_prs": [dict(pr, draft="false")]},
+                             {"open_prs": [{"number": 9, "labels": [], "isDraft": True}]},
+                             {"open_issues": [{"number": 1}]}, {"open_issues": [{"number": 1, "labels": [{}]}]}):
+                raw.write_text(json.dumps(self.current | override), encoding="utf-8")
+                with self.subTest(override=override), self.assertRaises(SystemExit):
+                    rsi.main(args + ["--output", str(out)])
+                self.assertFalse(out.exists())
+            raw.write_text(json.dumps(self.current), encoding="utf-8")
+            for flag in ("--output", "--json-out"):
+                with self.subTest(flag=flag), self.assertRaises(SystemExit):
+                    rsi.main(args + [flag, str(baseline)])
+                self.assertEqual(baseline.read_text(encoding="utf-8"), original)
+
+    def test_live_comparison_checks_fields_before_normalization(self):
+        with patch.object(rsi, "_gh_paginate", side_effect=[[{"number": 9, "draft": False}], []]):
+            with self.assertRaisesRegex(ValueError, "labels"):
+                rsi.fetch_live_snapshot(rsi.DEFAULT_REPO, "token", validate_queues=True)
+
+    def test_legacy_digest_omits_unavailable_ready_ids(self):
+        previous = vars(rsi.compute_rsi_metrics(self.previous))
+        del previous["review_queue"]
+        current = rsi.compute_rsi_metrics(self.current)
+        current.queue_changes = rsi.compare_queues(current, previous)
+        self.assertEqual(set(current.queue_changes["queues"]), {"owner_decisions", "legal_review"})
+        self.assertIn("Ready PR comparison unavailable", rsi.render_rsi_markdown(current))
+
+    def test_reject_unrelated_future_or_incomplete_baselines(self):
+        previous = vars(rsi.compute_rsi_metrics(self.previous))
+        current = rsi.compute_rsi_metrics(self.current)
+        for override in ({"repo": "other/repo"}, {"generated_at": current.generated_at},
+                         {"generated_at": "2026-12-14T00:00:00Z"}, {"generated_at": "invalid"},
+                         {"review_queue": {}}, {"owner_decision_items": [{"number": True}]},
+                         {"legal_review_items": None}):
+            with self.subTest(override=override), self.assertRaises(ValueError):
+                rsi.compare_queues(current, previous | override)
+
+
 class RSIDigestTests(unittest.TestCase):
     @staticmethod
     def _graphql_page(nodes, cursor=None):

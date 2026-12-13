@@ -117,10 +117,10 @@ On success, standard output contains a UTF-8 JSON object with the review date, t
 
 ## 5. Automated Contributor Wall & Scalable Tooling Governance
 
-1. **Equal & Dynamic Contributor Wall**:
-   - [`scripts/sync_contributors.py`](../../scripts/sync_contributors.py) collects the authors of commits, issues, and PRs, along with commenters in issue and PR conversations and inline code reviews. It reads each comment’s author field, filters bots and accounts listed in `exclude` in [`site/assets/contributors.json`](../../site/assets/contributors.json), sorts by `@handle` (case-insensitive), and updates [`README.md`](../../README.md) and [`README_EN.md`](../../README_EN.md).
-   - New conversation comments trigger a refresh. Inline review comments on PRs from forks are picked up on the next push to `main` or the daily refresh.
-   - Content pages in `site/` load contributors dynamically via [`site/assets/app.js`](../../site/assets/app.js) from `site/assets/contributors.json`, eliminating manual edits across HTML files.
+1. **Equal recognition**
+   - [Contributor sync](../../scripts/sync_contributors.py) includes identifiable main and PR commit authors, co-authors and committers, even for unmerged PRs. Issues, PRs, formal reviews, commit comments, conversation and inline comments, Discussion posts, comments and replies all count. Public Project #1 card creators and draft authors count too. Assignment alone does not identify a contributor.
+   - A live refresh uses GitHub authentication and reads only public board data anonymously. On a board outage, keep previous credits and retry on the next refresh. A push to main or the daily run catches events without a direct trigger. Offline `--check` verifies the two README tables against [contributors.json](../../site/assets/contributors.json).
+   - The site footer uses the same list. Each account appears once in alphabetical order, excluding bots and explicit exclusions. Test with `python -m unittest discover -s scripts/tests -p test_sync_contributors.py`.
 2. **Live Metrics & Issue Closure**:
    - Phase-2 research report counts in `scripts/build_site.py` are computed dynamically via `compute_repo_metrics()` from `reports/skeleton_audit.json` and `CnLaw/AxiomAudit.lean`. When adding new formal modules, update the module narrative, homepage card summary, and [`docs/en/audit-log.md`](audit-log.md).
    - Before closing an associated Issue, verify that all promised articles and theorems are landed on `main`, and post a concise thank-you summary in the Issue thread.
@@ -142,15 +142,17 @@ On success, standard output contains a UTF-8 JSON object with the review date, t
      - **`good-first-review`**: Highlights self-contained review items suited for newcomers.
 
 3. **Recursive Self-Improvement (RSI) Governance Cycle**
-   - Owners and lead maintainers periodically (recommended weekly or at milestone transitions) run [`.agents/skills/lean-cn-law-governance-rsi/SKILL.md`](../../.agents/skills/lean-cn-law-governance-rsi/SKILL.md) together with `python3 scripts/repo_rsi_digest.py --repo lean-cn-law/lean-cn-law --hours 168`.
-   - **Diagnose → Root-Cause Fix**: Measure high-value throughput vs. low-value busywork (single-article PR spam, duplicate claims, hotspot merge churn), flag PR/Issue pileups and real milestone bottlenecks, and convert any pain point occurring twice into a permanent structural upgrade (script/CI, workflow/label, official Agent Skill, template/Project schema, or `docs/decisions.md`) rather than repetitive manual heroics.
-   - **3-Minute Owner Digest**: Surface only the **2–3 highest-leverage strategic decisions** for human Owners, log confirmed choices in [`docs/decisions.md`](../decisions.md), and re-verify metrics in the next cycle.
+   - Follow the [governance skill](../../.agents/skills/lean-cn-law-governance-rsi/SKILL.md). Start with `python scripts/repo_rsi_digest.py --hours 168 --json-out build/first.json`. Next cycle use `--baseline build/first.json --json-out build/second.json` with the same command and window. Keep dated files locally. Only raw input snapshots belong in `--input-json`.
+   - Check new, shared and departed IDs against actual threads and commits. Leaving a queue may mean relabeling or a return to draft. Use `python scripts/contribution_brief.py --live` and `python scripts/review_ledger.py --pending` to follow up on public feedback.
+   - Fix a recurring bottleneck, replay a previous case and a new one, and leave results and next checks on the original PR or card. Ask for up to three decisions only when needed. Record confirmed decisions in [the decision log](../decisions.md).
 
 4. **Public Report & Editorial Visual Restraint**:
    - **Book-editorial restraint**: Follow the portal's `Noto Serif SC` + `Cormorant Garamond` aesthetic; avoid AIGC-style promo stat cards, never bake titles inside SVG graphics (place titles in `<figcaption>`), and avoid dense fine-print explanatory manuals inside figures or prose (match [`site/figures/labor-severance-cliff.svg`](../../site/figures/labor-severance-cliff.svg)).
    - **Accessible, confident narrative**: Public reports serve general readers with no codebase context—explain background clearly, avoid internal code jargon and strained analogies, showcase only Lean-4-proved solid conclusions, and omit repetitive defensive boilerplate.
 
 ## Legal review ledger
+
+For a forwarded note, confirm the exact publishable wording and attribution with the reviewer. Return the public link and eventual outcome. Retain private messages and machine notes outside the ledger. Follow the [review rules](../review/README.md) for an independent decision. For suspected false positives, trace the shared assumption, replay the original and a valid case, and report all affected IDs, unchanged controls and outstanding objections.
 
 Use the [ledger](../../reports/national_300_semantic_audit/review-ledger.md) to look up a candidate, its model and comments. Run `python scripts/review_ledger.py --pending` with GitHub access to list unlinked comments on #442–449. Verify the cited department and candidate ID before recording a link and a brief paraphrase in `results/national_300_semantic_audit/review_events.jsonl`. Keep earlier events. Use `claim`, `opinion`, `objection`, `revision` or `decision`. The last two require a reviewed PR reference. Include the changed premise and disposition in the note. A link to a claim or proof alone leaves the legal classification open. Regenerate with `python scripts/review_ledger.py`, then run it with `--check`.
 

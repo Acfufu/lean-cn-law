@@ -25,6 +25,27 @@ class ReviewLedgerTests(unittest.TestCase):
         self.assertTrue(self.index[key]["theorems"])
         self.assertIn("objection", {e["kind"] for e in grouped[key]})
 
+    def test_proof_scope_is_bound_to_one_candidate_and_theorem(self):
+        from tempfile import TemporaryDirectory
+        import json
+
+        cid = "896a74238945"
+        note = ledger.read_lines(ledger.ROOT / "docs/review/proof-scope.jsonl")
+        scope = next(row for row in note if row["id"] == cid)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            file = root / "docs/review/proof-scope.jsonl"
+            file.parent.mkdir(parents=True)
+            model = root / self.index[cid]["lean_file"]
+            model.parent.mkdir(parents=True)
+            model.write_text("", encoding="utf-8")
+            for rows in ([scope], [scope, scope], [dict(scope, theorem="other")],
+                         [dict(scope, id="000000000000")], [dict(scope, summary=" ")],
+                         [dict(scope, status="confirmed")]):
+                file.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    ledger.apply_proof_scopes(root, self.index)
+
     def test_invalid_event_is_rejected(self):
         event = self.events[0]
         for changes in ({"issue": 1}, {"kind": "closed"}, {"note": ""}, {"ids": []}):

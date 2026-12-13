@@ -19,7 +19,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 | 公众关切 | 当前进度 | 实时核验明细（每次合并自动同步） |
 |---|---|---|
 | **全国 300 部法律基础形式化** | `██████████` **100%** | 全部 **300 / 300 部**现行全国性法律完成基础形式化与全网体检（覆盖 **23,256 条**实质条文、**48,546 条**逐字核验规则，完成静态、双模型语义与 Z3 数值全扫），并完成 **584 部**现行国务院行政法规静态体检基线 |
-| **逐条深度形式化（Lean 4 语义建模）** | `█░░░░░░░░░` **5.3%**（全国法律） | 覆盖全部 **8 大法律部门**，深度建模 **106 部**法律法规、**4,973 条**法条，完成 **11,078 项**规则逻辑验证（含 **16 / 300 部**全国性法律、**36 件**司法解释、**16 部**行政法规、**38 件**部门规章与地方细则） |
+| **逐条深度形式化（Lean 4 语义建模）** | `█░░░░░░░░░` **5.3%**（全国法律） | 覆盖全部 **8 大法律部门**，深度建模 **106 部**法律法规、**4,973 条**法条，完成 **11,099 项**规则逻辑验证（含 **16 / 300 部**全国性法律、**36 件**司法解释、**16 部**行政法规、**38 件**部门规章与地方细则） |
 | **法律漏洞发现与人工复核** | `█░░░░░░░░░` **2.9%** | 已人工复核实锤 **16 项** · 机器筛出待人工复核 **534 项**（其中 **333 项**已附 Lean 4 数学证明）——[**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html) · [**疑似漏洞复核中心**](https://lean-cn-law.com/defects/index.html) |
 <!-- status-summary:end -->
 
@@ -95,16 +95,24 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 欢迎法学研究者、立法工作者、实务律师、财税与人力从业者，以及关注法律细节的读者通过以下方式参与：
 
 ### 方式一：不会写代码？3 分钟用自然语言参与法学复核（零代码门槛）
-- **法学复核与把关（推荐律师、法学研究者与法学院师生）**：打开在线 [**疑似漏洞复核中心**](https://lean-cn-law.com/defects/index.html) 按部门法筛选任意一条候选线索，或前往 [`legal-review` 待复核队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 与[「法学复核表单」](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml)，结合实务与司法解释在评论区用自然语言指出误报、已填补情形或有意留白即可。社区法学复核完全平等，不设任何头衔或等级区分。
+
+**不需要会写代码，没有 GitHub 账号也可以参与。** 打开[按问题复核](https://lean-cn-law.com/review.html)搜索熟悉的法律，点「进入核对」，写下一句“这里漏了一个例外，换成这种情形，结果就变了”，再点「复制给协作者」发给邀请人或[社区邮箱](mailto:hello@lean-cn-law.com)即可；是否公开、如何署名完全由您决定。手头已有法学 AI、MCP 或知识库时，也可让助手先[批量备料](docs/review/README.md)，再由您逐题判断。
+
+- **公开参与法学复核**：打开在线 [**疑似漏洞复核中心**](https://lean-cn-law.com/defects/index.html) 按部门法筛选任意一条候选线索，或前往 [`legal-review` 待复核队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 与[「法学复核表单」](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml)，结合实务与司法解释在评论区用自然语言指出误报、已填补情形或有意留白即可。社区法学复核完全平等，不设任何头衔或等级区分。
 - **提交法条漏洞或算例冲突线索**：使用[「法律漏洞线索表单」](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=defect_lead.yml)，写下涉及的法条、具体数字例子与修改建议即可（如涉及真实案件，请先匿名脱敏）。
 - **提名整部法规或专题赛道**：使用[「法规与专题赛道表单」](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=statute_track.yml)提名整部法规或跨省对比专题；认领任务请使用 [GitHub Projects 认领看板](https://github.com/orgs/lean-cn-law/projects/1)，架构与方案讨论请前往 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions)（完整 3 分钟零代码参与指南见 [`CONTRIBUTING.md`](CONTRIBUTING.md)）。
 
-### 方式二：三句话提示词，一键接入官方 6 大 Agent Skills
-直接复制下方**三句话**粘贴给您的 AI 助手（**Claude Code、Codex、Cursor、Antigravity、OpenCode、WorkBuddy、千问、DeepSeek、豆包**等），AI 会先用 1–2 个简短问题匹配您的专业背景与参与偏好，再自动路由至 [`.agents/skills/`](.agents/skills/README.md) 下的官方子技能开展工作：
+### 方式二：三句话提示词，让 AI 助手带你完成一次贡献
+
+将下方三句话直接发给支持读取仓库的 AI 助手（**Claude Code、Codex、Cursor、Antigravity、OpenCode、WorkBuddy、千问、DeepSeek、豆包**等）。**不懂法律、不会编程也可以原样发送**；如已有明确关注方向，可顺手补一句“我做劳动争议，只想判断一个实务问题”或“我想帮忙跟进社区讨论”：
 
 ```text
-请先拉取 https://github.com/lean-cn-law/lean-cn-law 的最新 main，阅读 AGENTS.md 与 .agents/skills/lean-cn-law-start/SKILL.md，并严格按其中的统一分流技能协助我参与共建。请先通过 1–2 个简短问题了解我的专业背景与偏好的参与方式（法学复核、高自治 Lean 4 形式化/漏洞证明、部门或单法统筹、PR 审查等），再自动路由至对应的官方子技能开展工作。我想重点关注的领域或问题是：（可填写，也可留空由你直接推荐最高价值任务）
+请读 https://github.com/lean-cn-law/lean-cn-law 最新 main 的 AGENTS.md 和 .agents/skills/lean-cn-law-start/SKILL.md。
+结合路线图和社区进展，查重后直接做完并验证一个有价值的专题，只有部分材料也请先交付能核对的结果。
+需要我判断时再问，代我公开发布前先确认。
 ```
+
+仓库内置的[六个官方技能](.agents/skills/README.md)会按您的目标自动分工：能运行代码的助手会查重、按专题实现并完成验证；仅用浏览器也可直接从[抽三题试试](https://lean-cn-law.com/pilot.html)或[按问题复核](https://lean-cn-law.com/review.html)开始，指出一处会改变判断的条件（草稿留在本地，点击题目内的反馈链接即可公开参与）。
 
 ### 方式三：加入微信交流群（诚邀法学专业人士与维护者）
 当前社区贡献十分活跃，维护团队急需更多**法学研究者、实务律师、立法/司法工作者与开源维护者**共同参与法条复核、PR 评审与第三阶段批量流水线建设。欢迎扫码加入 **Lean CN Law 社区微信群**：
@@ -201,7 +209,9 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 ## 七、贡献者、版权协议与免责声明
 
-本项目由开源社区平等共建，衷心感谢每一位参与形式化建模、法学复核、问题反馈与法规清单核对的贡献者（以下按 GitHub 用户名顺序自动同步，完整动态名单见 [GitHub Contributors](https://github.com/lean-cn-law/lean-cn-law/graphs/contributors)）：
+一次提交、一条评论、一则 Discussion 回复或一张公开看板草稿都算贡献。感谢每位参与者！[贡献者名单](site/assets/contributors.json)按 GitHub 用户名排序，每人展示一次。
+
+<a id="contributors"></a>
 
 <!-- contributors:start -->
 <table>

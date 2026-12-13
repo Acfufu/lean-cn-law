@@ -870,7 +870,10 @@ def _make_entry(inc: dict[str, Any]) -> dict[str, Any]:
 
 def build_ledger(root: Path = ROOT) -> dict[str, Any]:
     """Build the complete deduplicated 2-bucket defect ledger deterministically."""
+    from review_ledger import apply_proof_scopes
+
     proof_by_cand, z3_resolved_a = _load_proof_indices(root)
+    apply_proof_scopes(root, proof_by_cand)
 
     # Raw channel counters for funnel transparency
     channel_raw_counts: dict[str, int] = {ch: 0 for ch in CHANNEL_ORDER}
@@ -955,6 +958,8 @@ def build_ledger(root: Path = ROOT) -> dict[str, Any]:
             tcls = map_topic_class(str(row.get("category", "")))
             title_zh = str(row.get("refined_title") or row.get("headline") or citation_zh).strip()
             summary_zh = str(row.get("analysis") or row.get("skeptic_reason") or title_zh).strip()
+            if "scope_title" in pinfo:
+                title_zh, summary_zh = pinfo["scope_title"], pinfo["summary_zh"]
             priority = "high" if str(row.get("severity", "")).lower() == "high" or str(pinfo.get("priority", "")).lower() == "high" else "standard"
 
             inc = {

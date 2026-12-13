@@ -477,6 +477,7 @@ import CnLaw.Semantics.CivilCommercial.Succession.EstateDebts
 import CnLaw.Semantics.CivilCommercial.Succession.EstateDestination
 import CnLaw.Semantics.CivilCommercial.Succession.EstateNoticeCustody
 import CnLaw.Semantics.CivilCommercial.Succession.EstatePartitionFirst
+import CnLaw.Semantics.CivilCommercial.Succession.FetalShareDestination
 import CnLaw.Semantics.CivilCommercial.Succession.HeirRenunciation
 import CnLaw.Semantics.CivilCommercial.Succession.LegacyAcceptance
 import CnLaw.Semantics.CivilCommercial.Succession.PrintedWillWitnesses

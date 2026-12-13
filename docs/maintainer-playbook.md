@@ -116,11 +116,10 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
 
 ## 五、贡献者墙自动化治理与规模化基建
 
-1. **单一数据源与平等动态展示**：
-   - [`scripts/sync_contributors.py`](../scripts/sync_contributors.py) 汇总提交、Issue、PR 的作者，以及 Issue 或 PR 讨论区和 PR 逐行审查评论的作者。脚本从评论的作者字段读取账号，统一过滤机器人，再按 `@handle` 不区分大小写排序。
-   - 新建讨论评论会触发同步。来自 Fork 的 PR 逐行审查评论在下次推送到 `main` 或每日同步时收录。
-   - 自动写入 [`site/assets/contributors.json`](../site/assets/contributors.json) 并刷新 [`README.md`](../README.md) 与 [`README_EN.md`](../README_EN.md) 的 `<!-- contributors:start --> ... <!-- contributors:end -->` 区域；网站所有内容页通过 [`site/assets/app.js`](../site/assets/app.js) 在前端动态渲染页脚，统一展示贡献者名单。
-   - 若需屏蔽特定自动化代理账号（例如 GitHub 上 `type == "User"` 的 `codex`、`claude`、`copilot` 等），只需在 `site/assets/contributors.json` 的 `exclude` 数组中登记即可（不收录非人类账号）。
+1. **平等署名**
+   - [同步脚本](../scripts/sync_contributors.py)采集主干和全部 PR 提交中能识别的作者、共同作者与提交者，包括未合入 PR。Issue、PR、正式评审、提交评论、会话评论、逐行评论、Discussion 发帖、评论和回复都计入。公开 Project #1 的卡片创建者和草稿作者也计入。仅被指派不代表本人参与。
+   - 实时同步使用已登录 GitHub 凭据，看板仅匿名读取公开数据。看板不可用时保留历史署名，下一轮重试。没有直接触发同步的活动可在主干推送或每日运行时收录。离线 `--check` 核对双语 README 与[贡献者数据](../site/assets/contributors.json)是否一致。
+   - 站点页脚读取同一名单，过滤机器人和明确排除的账号，按用户名排序，每位展示一次。回归测试用 `python -m unittest discover -s scripts/tests -p test_sync_contributors.py`。
 2. **跨会话无缝交接**：
    - 如需关闭已解决的关联 Issue，先核对合入提交与所有承诺条文/定理已全部在 `main` 落地，并在 Issue 中用通俗准确的中文总结贡献者成果后关闭。
    - 站点研究报告与首页的覆盖统计由 `scripts/build_site.py` 中的 `compute_repo_metrics()` 直接从 `reports/skeleton_audit.json` 与 `CnLaw/AxiomAudit.lean` 实时聚合；增补新模块时，只需同步更新相关模块说明与 [`docs/audit-log.md`](audit-log.md)。
@@ -142,15 +141,17 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
      - **`good-first-review`**：标记边界清晰、适合新加入法学或工程贡献者首次练手的复核条目。
 
 3. **递归自我改进（RSI）周期治理闭环**
-   - 仓库 Owner 与核心维护者按周期（建议每周一次或里程碑节点）运行 [`.agents/skills/lean-cn-law-governance-rsi/SKILL.md`](../.agents/skills/lean-cn-law-governance-rsi/SKILL.md) 与确定性体检脚本 `python3 scripts/repo_rsi_digest.py --repo lean-cn-law/lean-cn-law --hours 168`；
-   - **五维诊断 → 结构性根治**：评估高价值产出与低效内耗（单条微 PR、热点冲突、重复认领）的占比，定位队列积压与里程碑真瓶颈；凡重复出现两次以上的协作痛点，优先通过**脚本/CI、工作流/标签、官方 Agent Skills、模板/看板或决策规范**作结构性根治，而非反复人工救火；
-   - **3 分钟高杠杆决策呈报**：每轮 RSI 体检仅向人类 Owner 呈报 2–3 项最高杠杆战略决策，拍板后立即沉淀至 [`docs/decisions.md`](decisions.md) 并在下一周期复测成效。
+   - 依照[治理技能](../.agents/skills/lean-cn-law-governance-rsi/SKILL.md)运行 `python scripts/repo_rsi_digest.py --hours 168 --json-out build/first.json`。下轮同一命令、同一时间窗，输出参数换成 `--baseline build/first.json --json-out build/second.json`。本地按日期分开保存。只有原始输入快照用 `--input-json`。
+   - 对新增、两次均在、离开队列的编号查原帖和实际提交。离队也可能是换标签、转 Draft。用 `python scripts/contribution_brief.py --live` 和 `python scripts/review_ledger.py --pending` 追查社区反馈。
+   - 修正重复出现的瓶颈，复测上轮用例及新样本，在原卡或 PR 留下结果与下轮检查条件。确需人类决定时最多列三项，拍板后按惯例写入[决策记录](decisions.md)。
 
 4. **公众报告与在线配图审美标准（严格对齐原站点书卷风格）**：
    - **视觉克制**：沿用 `Noto Serif SC` + `Cormorant Garamond` 书卷排版，禁止堆砌 AIGC 式大字宣传卡片；图表严禁把标题画进图片内部（标题置于正文 `<figcaption>`），严禁在图片或正文中塞入大段小字说明书（参考 [`site/figures/labor-severance-cliff.svg`](../site/figures/labor-severance-cliff.svg)）。
    - **读者友好与自信表达**：公众报告面向从未读过仓库代码的外部读者，完整讲清前因后果、不用内部代码黑话、少打牵强比喻；只展示经 Lean 4 证明且法理稳固的硬核成果，自信克制地呈现价值，不堆砌多余的防御性免责套话。
 
 ## 法学复核追踪
+
+收到转交意见，先与本人确认可公开的文字和署名方式。把公开链接、处置理由和后续修订回传给本人。私下交流和工具备料留在台账之外，独立意见和正式采纳按[复核规范](review/README.md)核实。疑似误报要追查共享前提，复跑原例和正例，列出受影响编号、应保持不变的对照组及未决异议。
 
 从[追踪表](../reports/national_300_semantic_audit/review-ledger.md)查候选、模型和意见。有 GitHub 访问权限时运行 `python scripts/review_ledger.py --pending`，列出 #442–449 尚未关联的评论。核对部门、条目和候选编号后，在 `results/national_300_semantic_audit/review_events.jsonl` 追加链接信息与意见摘要，保留既往记录。类型可用 `claim`（认领）、`opinion`（意见）、`objection`（异议）、`revision`（模型修订）、`decision`（复核处置）。后两者须关联经审查的 PR，并写明改变的前提和处理结果。认领或证明链接本身不决定法学定性。运行 `python scripts/review_ledger.py` 生成表格，再加 `--check` 校验。
 

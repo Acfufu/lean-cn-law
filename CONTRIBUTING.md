@@ -1,12 +1,14 @@
 # 参与贡献指南（Contributing to LEAN-CHINA-LAW）
 
-欢迎法学研究者、立法工作者、法官、律师、法学院师生、财税与人力从业者、Lean 4 / 软件工程师，以及关注公共法学的读者共同参与 LEAN-CHINA-LAW 的建设。本项目由开源社区**平等共建**。提交 Commit、发起 Pull Request 或 Issue、在 Issue 或 PR 下参与讨论、在代码行上留下审查意见的贡献者，都会按账号字母顺序列入中英 [`README`](README.md) 与在线门户页脚的贡献者墙。
+欢迎法学研究者、立法工作者、法官、律师、法学院师生、财税与人力从业者、Lean 4 / 软件工程师以及关注公共法学的读者共同参与。项目由社区**平等共建**——用 GitHub 账号留一条评论、回复一则讨论、创建公开任务卡、提交代码或参与评审，都同等计入[贡献者墙](README.md#contributors)（按账号去重并按字母排序，详见[同步范围](docs/maintainer-playbook.md)）。
 
 ---
 
 ## 一、如何参与法学复核与线索提交
 
-**您完全不需要会写 Lean 4 或任何编程语言。** 法律形式化最稀缺的是律师、法官、法学研究者与法学院师生的**法教义学判断与实务把关**——技术实现可以完全交给 AI 助手或工程协作者完成。
+**不需要会写代码，没有 GitHub 账号也可以参与。** 法律形式化最稀缺的是法教义学判断与实务把关：打开[按问题复核](https://lean-cn-law.com/review.html)搜索熟悉的法律，点「进入核对」，写下一句“这里漏了一个例外，换成这种情形，结果就变了”，再点「复制给协作者」发给邀请人或[社区邮箱](mailto:hello@lean-cn-law.com)即可。是否公开、如何署名完全由您决定；如果手头已有法学 AI、MCP 或知识库，也可以让助手先[批量备料](docs/review/README.md)，再由您逐题判断。
+
+也可以直接对助手口述：“我做劳动争议。给我一个场景和相关原文，只问一个值得我判断的点；我口述后，请复述我的意见会怎样改变结论。”协作者可按您确认的范围代为转述，并把公开链接与后续处理结果带回给您（私下交流不会自动出现在 GitHub 贡献者墙）。
 
 ### 提交法学复核意见
 
@@ -15,22 +17,26 @@
 - **复查已有结论**：审阅 [`docs/findings-for-public.md`](docs/findings-for-public.md) 与 [`docs/amendment-proposals.md`](docs/amendment-proposals.md)，对已定性结论作对抗复核，检查是否遗漏新近生效的司法解释、部门规章或指导性案例；
 - **核对机器初筛的线索**：直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按八大法律部门与“是否已附 Lean 4 数学证明”一键筛选，或前往长期维护的 [**`legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 与 [**`needs-legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review)（含 [全国 300 部法律语义扫雷分册总览](reports/national_300_semantic_audit/README.md) 与 [全网 Z3 数值求解报告](reports/national_300_z3_audit.md)）。
 
-挑选任意一条您熟悉的部门法线索，像写备忘录一样在评论区用**纯中文自然语言**核对三件事：
+下面任意一点都值得单独反馈。
 1. **语境与解释核查**：是否已有现行司法解释、行政法规、部门规章、登记规范或指导性案例填补或澄清该情形？
 2. **三类性质判断**：这条线索属于真正的**立法技术瑕疵**（`legislativeDefect`）、**待补解释空白**（`interpretiveGap`），还是立法者有意保留给法官衡平的**有意留白**（`constructiveLeave`）？
 3. **修法建议把关**：若已有修法建议草案，是否符合我国立法技术规范、是否存在实务副作用？
 
-您的每一条有效法学评论都会被直接用于校准 Lean 4 证明模型，并自动计入项目贡献者墙！
+如果发现模型漏掉了条件，直接在原帖写下“原来的前提、我补充的依据、结论会怎样变”。附上题目编号或链接，方便后续核对[处理进展](https://lean-cn-law.com/review.html)。
 
 ### 使用 AI 助手参与共建
 
-仓库内置 6 个模块化官方 Agent Skills（详见 [`.agents/skills/README.md`](.agents/skills/README.md)），覆盖**统一入口分流、法学复核、高自治 Lean 4 形式化与漏洞证明（适合工程开发者与暂无具体选题、愿捐算力的贡献者）、部门/单法负责人统筹、维护者三维 PR 审查与 RSI 治理**。
-
-只需将下方**三句话**粘贴到任意 AI 协作工具（**Claude Code、Codex、Cursor、Antigravity、OpenCode、WorkBuddy、千问、DeepSeek、豆包**等），AI 会先用 1–2 个简短问题匹配您的专业背景与参与偏好，再自动加载对应的官方子技能直接开工：
+将下方三句话直接发给支持读取仓库的 AI 助手（如 **Claude Code、Codex、Cursor、Antigravity、OpenCode、WorkBuddy、千问、DeepSeek、豆包** 等）即可开工。**不懂法律、不会编程也可以原样发送**；如已有明确方向，可顺手补充一句“我做劳动争议，只想判断一个实务问题”或“我想帮忙跟进社区讨论”：
 
 ```text
-请先拉取 https://github.com/lean-cn-law/lean-cn-law 的最新 main，阅读 AGENTS.md 与 .agents/skills/lean-cn-law-start/SKILL.md，并严格按其中的统一分流技能协助我参与共建。请先通过 1–2 个简短问题了解我的专业背景与偏好的参与方式（法学复核、高自治 Lean 4 形式化/漏洞证明、部门或单法统筹、PR 审查等），再自动路由至对应的官方子技能开展工作。我想重点关注的领域或问题是：（可填写，也可留空由你直接推荐最高价值任务）
+请读 https://github.com/lean-cn-law/lean-cn-law 最新 main 的 AGENTS.md 和 .agents/skills/lean-cn-law-start/SKILL.md。
+结合路线图和社区进展，查重后直接做完并验证一个有价值的专题，只有部分材料也请先交付能核对的结果。
+需要我判断时再问，代我公开发布前先确认。
 ```
+
+仓库内置的[六个官方技能](.agents/skills/README.md)会按您的目标自动分工：能运行代码的助手会查重、按专题实现并完成本地核验；仅用浏览器也可直接从[抽三题试试](https://lean-cn-law.com/pilot.html)或[按问题复核](https://lean-cn-law.com/review.html)入手，指出一处会改变判断的条件（浏览器草稿保存在本地，点题目里的反馈链接即可公开留言）。
+
+如果您关注某条[社区讨论](https://github.com/lean-cn-law/lean-cn-law/discussions)，直接贴上链接即可：助手会核对原帖回复、[看板卡片](https://github.com/orgs/lean-cn-law/projects/1)与关联 PR，补齐缺失证据并整理复现结果或可直接发布的回复草稿，无需先认领整个部门。
 
 ### 网页表单快速提交线索
 
@@ -74,7 +80,7 @@
    - **法律术语相对性（Legal Term Relativity）**：同一中文法律术语（如善意、占有、亲属、重大损失等）在不同部门法与具体法律中可能具有不同外延；除非制定法明文转致，须按所属法律与条文限定作用域，禁止合并为单一全局共享类型。
    - **纯内核零妥协**：严禁出现 `sorry`、`admit`、`native_decide`、自定义 `axiom` 或模块顶层 `set_option maxRecDepth`。
 2. **自动生成与本地核验（全仓保持 UTF-8 无 BOM + LF 换行）**
-   - 确保已安装与 [`lean-toolchain`](lean-toolchain) 一致的 Lean `v4.36.0` 与 Python 3.10+。
+   - 确保已安装与 [`lean-toolchain`](lean-toolchain) 一致的 Lean `v4.36.0` 与 Python 3.10+。运行 `python -m pip install -r scripts/search-requirements.txt` 安装边界求解器。
    - `CnLaw/Generated/`、`reports/`、`results/` 与自动生成的站点 HTML 页面只通过脚本更新；若修改了由 `build_site.py` 渲染的文档页面（如 `ROADMAP.md`、`CONTRIBUTING.md`、`developer-guide.md`、`maintainer-playbook.md`、`audit-log.md`），请运行 `python scripts/build_site.py --exclude-phase3` 同步对应 HTML。
    - 若 CI 提示生成文件未同步，可从运行摘要下载 `generated-files-patch`，在 PR 分支根目录用 `git apply` 应用并提交。
    - 在提交审查或由 `Draft` 转为 `Ready for review` 前，请在仓库根目录依次跑通：
@@ -84,7 +90,10 @@
      python scripts/build_defect_ledger.py --check-topic
      python scripts/build_site.py --check-topic
      python scripts/sync_contributors.py --check
+     python scripts/search_boundaries.py --check
+     python scripts/check_department_builds.py
      python scripts/verify.py
+     python scripts/verify_national.py
      ```
    - 判例回放放在 `scripts/judgments/` 目录直属的 `.lean` 文件中，注明裁判来源与核对争点，提供 `main : IO UInt32`（非零退出码表示核对失败）。回放可用匿名 `example` 或私有定理；可复用的公开定理放在 `CnLaw/`。单独复测时执行 `lake build` 后运行 `lake env lean --run scripts/judgments/<文件名>.lean`。
 3. **独立审查与文档索引**

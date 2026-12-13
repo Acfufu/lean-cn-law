@@ -227,19 +227,19 @@ theorem ngo_art31_patched_always_solvable (opinionDay : Nat) :
   unfold ngoArt31PatchedFeasible
   omega
 
-/-! ## 6. 劳动合同法第97条第2款 × 第14条第3款、第82条第1款、第98条：老员工补签义务制裁落空（高优先级 #12） -/
+/-! ## 6. 劳动合同法第97条第2款 × 第14条第3款、第82条第1款、第98条：施行前用工的月份边界（待复核 #12） -/
 
 /-- 以“年份 * 12 + 月份”作为精确月序：`2008 年 1 月`（第98条施行月）= `24097`。
 第82条第1款二倍工资窗口为 `[hireMonth + 1, hireMonth + 12)`，第14条第3款视为无固定期限节点为 `hireMonth + 12`；
-依不溯及既往原则，仅 `m ≥ effectiveMonth` 的月份产生法定二倍工资支付义务。 -/
+这里仅比较月份，不推定具体日期、过渡规则的适用或给付责任。 -/
 def laborLawEffectiveMonth : Nat := 2008 * 12 + 1
 
 def inArt82DoubleWageWindow (hireMonth m : Nat) : Prop :=
   hireMonth + 1 ≤ m ∧ m < hireMonth + 12
 
-/-- 全称落空定理：对任何在 2007 年 1 月及之前入职（`hireMonth + 12 ≤ laborLawEffectiveMonth`）且未签书面合同的老员工，
-其第82条二倍工资窗口中的全部月份均严格早于施行日（不溯及下应付二倍工资月数为 0），
-且第14条第3款满一年节点亦早已落在施行日之前（见证：2005 年 1 月入职）。 -/
+/-- 按上述月序，2007 年 1 月及以前开始用工时，窗口内每个月均严格早于施行月。
+满一年节点只保证不晚于施行月。2005 年 1 月开始用工时该节点在施行前，
+2007 年 1 月开始用工时该节点恰在施行月。 -/
 theorem laborContract_art97_legacy_employee_sanction_vacuum (hireMonth : Nat)
     (hLegacy : hireMonth + 12 ≤ laborLawEffectiveMonth) :
     (∀ m : Nat, inArt82DoubleWageWindow hireMonth m → m < laborLawEffectiveMonth) ∧
@@ -250,8 +250,28 @@ theorem laborContract_art97_legacy_employee_sanction_vacuum (hireMonth : Nat)
     omega
   · exact hLegacy
 
-/-- 对比修法/实施条例补丁：将施行前已用工未签合同者的起算基点重置为 `max hireMonth laborLawEffectiveMonth` 后，
-老员工同样完整享有 11 个施行后的二倍工资月份（`[effective + 1, effective + 12)`）。 -/
+/-- 给定任意起始月，分别刻画半开窗口和满一年节点相对施行月的界限。 -/
+theorem laborContract_art97_month_boundary (hireMonth : Nat) :
+    ((∀ m : Nat, inArt82DoubleWageWindow hireMonth m → m < laborLawEffectiveMonth) ↔
+      hireMonth ≤ 2007 * 12 + 1) ∧
+    (hireMonth + 12 < laborLawEffectiveMonth ↔ hireMonth < 2007 * 12 + 1) ∧
+    (hireMonth + 12 = laborLawEffectiveMonth ↔ hireMonth = 2007 * 12 + 1) := by
+  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
+  · intro h
+    have last := h (hireMonth + 11) (by unfold inArt82DoubleWageWindow; omega)
+    unfold laborLawEffectiveMonth at last
+    omega
+  · intro h m hm
+    unfold inArt82DoubleWageWindow at hm
+    unfold laborLawEffectiveMonth
+    omega
+  · unfold laborLawEffectiveMonth
+    omega
+  · unfold laborLawEffectiveMonth
+    omega
+
+/-- 假设把起算点改为 `max hireMonth laborLawEffectiveMonth`，
+其后第 1 至 11 个月均不早于施行月。这是对照模型。 -/
 def patchedDoubleWageStart (hireMonth : Nat) : Nat :=
   max hireMonth laborLawEffectiveMonth
 
