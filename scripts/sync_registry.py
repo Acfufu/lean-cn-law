@@ -296,7 +296,12 @@ def validate_semantics_reachability(
 
 # Search spans in C. Delimiters are interpreted only in the current lexical
 # state, so e.g. a quote in a comment never consumes a later declaration.
-_LEAN_OPEN = re.compile(r'--[^\n]*|/-|"')
+# A character literal such as '"' must not open a string either, or the rest
+# of the file is lexed as string content and every later token disappears.
+_LEAN_CHAR_LITERAL = re.compile(
+    r"'(?:\\u\{[0-9A-Fa-f]+\}|\\x[0-9A-Fa-f]{2}|\\u[0-9A-Fa-f]{4}|\\.|[^\\'\n])'"
+)
+_LEAN_OPEN = re.compile(rf'--[^\n]*|/-|"|{_LEAN_CHAR_LITERAL.pattern}')
 _LEAN_BLOCK = re.compile(r'/-|-/')
 _LEAN_STRING = re.compile(r'\\.|"', re.DOTALL)
 
@@ -321,6 +326,9 @@ def strip_lean_comments_and_strings(
         pos = opener.end()
         if text[opener.start()] == "-":
             continue  # The trailing newline belongs to the next code span.
+        if text[opener.start()] == "'":
+            out.append(" ")  # A character literal is code, not a string opener.
+            continue
 
         start = pos
         closed = False

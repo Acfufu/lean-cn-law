@@ -23,3 +23,6 @@ local_refs/
 /site/cross-review.html
 /site/en/cross-review.html
 /site/cross-review-index.json
+
+# Local planning drafts (never committed)
+plans/
