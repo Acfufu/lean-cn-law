@@ -553,6 +553,10 @@ def markdown_to_html(
         joined = "<br>".join(render_inline(x, src_path, lang, in_research_page) for x in para_lines)
         out.append(f"<p>{joined}</p>")
 
+    if copy_next:
+        print(f"build_site: {src_path}: copy-line-prompt marker has no fenced block "
+              "after it; copy button skipped", file=sys.stderr)
+
     return h1_title, "\n".join(out), toc
 
 

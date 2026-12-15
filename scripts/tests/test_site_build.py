@@ -187,6 +187,8 @@ class CopyLinePromptTests(unittest.TestCase):
             "heading": "<!-- copy-line-prompt -->\n\n## 标题\n\n```bash\npython3 x.py\n```\n",
             "thematic_break": "<!-- copy-line-prompt -->\n\n---\n\n```bash\npython3 x.py\n```\n",
             "no_fence": "文字\n\n<!-- copy-line-prompt -->\n\n结尾段落。\n",
+            "eof_marker": "文字\n\n<!-- copy-line-prompt -->\n",
+            "eof_blank": "文字\n\n<!-- copy-line-prompt -->\n\n",
         }
         for name, md in malformed.items():
             err = io.StringIO()
@@ -195,12 +197,17 @@ class CopyLinePromptTests(unittest.TestCase):
             with self.subTest(case=name):
                 self.assertNotIn("data-copy-line", body)
                 self.assertIn("copy-line-prompt marker", err.getvalue())
-        adjacent = "<!-- copy-line-prompt -->\n\n```text\nA。\nB。\n```\n"
-        err = io.StringIO()
-        with redirect_stderr(err):
-            _title, body, _toc = build_site.markdown_to_html(adjacent, Path("CONTRIBUTING.md"), "zh")
-        self.assertIn('data-copy-line="A。B。"', body)
-        self.assertNotIn("copy-line-prompt marker", err.getvalue())
+        for name, md in {
+            "adjacent": "<!-- copy-line-prompt -->\n\n```text\nA。\nB。\n```\n",
+            "comment_between": "<!-- copy-line-prompt -->\n\n<!-- 分隔 -->\n\n```text\nA。\nB。\n```\n",
+            "blank_runs": "<!-- copy-line-prompt -->\n\n\n<!-- 分隔 -->\n\n\n```text\nA。\nB。\n```\n",
+        }.items():
+            err = io.StringIO()
+            with redirect_stderr(err):
+                _title, body, _toc = build_site.markdown_to_html(md, Path("CONTRIBUTING.md"), "zh")
+            with self.subTest(case=name):
+                self.assertIn('data-copy-line="A。B。"', body)
+                self.assertNotIn("copy-line-prompt marker", err.getvalue())
 
 
 class SiteOutputTests(unittest.TestCase):

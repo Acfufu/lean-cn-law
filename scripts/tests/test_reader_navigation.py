@@ -295,21 +295,20 @@ class ReaderNavigationTests(unittest.TestCase):
             self.assertEqual(hero.count("<a "), 2)
             main = home.split("<main", 1)[1].split("</main>", 1)[0]
             for target, count in {"docs/about-lean.html": 1, "public/index.html": 1, "research/index.html": 1,
-                                  "docs/dashboard.html": 1, "defects/index.html": 2,
+                                  "docs/dashboard.html": 1, "defects/index.html": 1,
                                   "docs/contributing.html": 1}.items():
                 self.assertEqual(main.count(f'href="{target}"'), count, target)
+            self.assertEqual(main.count('href="defects/index.html?bucket=candidate_to_review"'), 1)
             stats = main.split('<details class="reading-stats">')[1].split("</details>")[0]
             self.assertIn("<!-- portal-progress:start -->", stats)
             self.assertIn("<!-- portal-progress:end -->", stats)
             self.assertNotIn('class="entry-list"', main)
             join = main.split('id="join"', 1)[1].split('id="project"', 1)[0]
-            for target in ("defects/index.html", "review.html", "pilot.html", "docs/contributing.html"):
+            for target in ("defects/index.html?bucket=candidate_to_review", "review.html",
+                           "pilot.html", "docs/contributing.html"):
                 self.assertIn(f'href="{target}"', join)
             self.assertEqual(join.count('data-copy-line="'), 1)
             prompt_visible = "<pre>" in join
-            promises_line = "下面这一行" in join or "line below" in join
-            self.assertFalse(promises_line and not prompt_visible,
-                             "the card promises a visible prompt line it never renders")
             self.assertTrue(prompt_visible or "<noscript>" in join,
                             "no fallback path for readers without JavaScript")
 
@@ -325,6 +324,10 @@ class ReaderNavigationTests(unittest.TestCase):
             guide = (root / "docs/contributing.html").read_text(encoding="utf-8")
             self.assertEqual(join.split('data-copy-line="', 1)[1].split('"', 1)[0],
                              guide.split('data-copy-line="', 1)[1].split('"', 1)[0])
+            if not prompt_visible:
+                # The card itself renders no prompt text, so the no-JS reader can only be served here.
+                self.assertIn("<noscript>", join)
+                self.assertIn("<pre><code>", guide)
             for template in ("defect_lead", "legal_review", "statute_track"):
                 self.assertIn(f"issues/new?template={template}.yml", guide)
             self.assertIn(".agents/skills/lean-cn-law-start/SKILL.md", guide)
