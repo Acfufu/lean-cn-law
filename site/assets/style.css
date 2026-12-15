@@ -1414,7 +1414,12 @@ html[lang="en"] .nav-tools .theme-toggle {
   font-size: 13.5px;
 }
 .prompt-copy-status:empty {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .prompt-copy-manual {
   width: 100%;

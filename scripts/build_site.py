@@ -396,6 +396,12 @@ def markdown_to_html(
             i += 1
             continue
 
+        if copy_next and not stripped.startswith("```"):
+            print(f"build_site: {src_path}: copy-line-prompt marker is not "
+                  "immediately followed by a fenced block; copy button skipped",
+                  file=sys.stderr)
+            copy_next = False
+
         if re.fullmatch(r"-{3,}", stripped):
             out.append("<hr>")
             i += 1

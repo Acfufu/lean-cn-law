@@ -230,6 +230,10 @@ class ReaderNavigationTests(unittest.TestCase):
                     const btn = document.querySelector(".prompt-copy-btn");
                     const status = document.querySelector(".prompt-copy-status");
                     if (!btn || !status) throw Error("missing controls");
+                    const emptyStyle = getComputedStyle(status);
+                    if (emptyStyle.display === "none" || emptyStyle.visibility === "hidden"
+                        || status.getClientRects().length === 0)
+                      throw Error("live region removed from the a11y tree");
                     btn.click();
                     await new Promise(r => setTimeout(r, 0));
                     if (window.copied !== window.expected || window.copied.includes("\\n"))

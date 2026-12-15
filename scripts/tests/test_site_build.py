@@ -171,6 +171,38 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(sorted(order, key=workflow.index), order)
 
 
+class CopyLinePromptTests(unittest.TestCase):
+    def test_one_line_prompt_join_rules(self):
+        join = build_site._one_line_prompt
+        self.assertEqual(join(["请读 A。", "结合 B。", "需要我判断时再问。"]),
+                         "请读 A。结合 B。需要我判断时再问。")
+        self.assertEqual(join(["Read A.", "Check B.", "Ask me."]), "Read A. Check B. Ask me.")
+        self.assertEqual(join(["第一行！", "第二行？", "第三行"]), "第一行！第二行？第三行")
+        self.assertEqual(join(["A。", "", "   ", "B。"]), "A。B。")
+        self.assertEqual(join(["末项无标点", "第二行"]), "末项无标点 第二行")
+
+    def test_marker_only_binds_the_adjacent_fence(self):
+        malformed = {
+            "prose": "请复制：\n\n<!-- copy-line-prompt -->\n\n段落文字。\n\n```bash\npython3 x.py\n```\n",
+            "heading": "<!-- copy-line-prompt -->\n\n## 标题\n\n```bash\npython3 x.py\n```\n",
+            "thematic_break": "<!-- copy-line-prompt -->\n\n---\n\n```bash\npython3 x.py\n```\n",
+            "no_fence": "文字\n\n<!-- copy-line-prompt -->\n\n结尾段落。\n",
+        }
+        for name, md in malformed.items():
+            err = io.StringIO()
+            with redirect_stderr(err):
+                _title, body, _toc = build_site.markdown_to_html(md, Path("CONTRIBUTING.md"), "zh")
+            with self.subTest(case=name):
+                self.assertNotIn("data-copy-line", body)
+                self.assertIn("copy-line-prompt marker", err.getvalue())
+        adjacent = "<!-- copy-line-prompt -->\n\n```text\nA。\nB。\n```\n"
+        err = io.StringIO()
+        with redirect_stderr(err):
+            _title, body, _toc = build_site.markdown_to_html(adjacent, Path("CONTRIBUTING.md"), "zh")
+        self.assertIn('data-copy-line="A。B。"', body)
+        self.assertNotIn("copy-line-prompt marker", err.getvalue())
+
+
 class SiteOutputTests(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
