@@ -105,8 +105,9 @@ jobs:
             scripts/tests/test_judicial_links.py scripts/tests/test_legislation_coverage.py \
             scripts/tests/test_reader_navigation.py scripts/tests/test_repo_infra.py \
             scripts/tests/test_review_ledger.py scripts/tests/test_review_pages.py \
-            scripts/tests/test_site_build.py scripts/tests/test_sync_contributors.py \
-            scripts/tests/test_triage_and_rsi.py scripts/tests/test_contribution_brief.py
+            scripts/tests/test_rsi_review_evidence.py scripts/tests/test_site_build.py \
+            scripts/tests/test_sync_contributors.py scripts/tests/test_triage_and_rsi.py \
+            scripts/tests/test_contribution_brief.py
 
       - name: Cache elan & pinned Lean toolchain
         if: needs.scope.outputs.docs_only != 'true'

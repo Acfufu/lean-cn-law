@@ -21,7 +21,7 @@ body:
         - "生态环境法（Ecological）"
         - "刑法（Criminal）"
         - "诉讼与非诉讼程序法（Procedural）"
-        - "跨省市地方性法规对照（M3.6 Cross-Province）"
+        - "跨省市地方性法规对照（Cross-Province Local Rules）"
     validations:
       required: true
   - type: textarea
@@ -34,8 +34,8 @@ body:
   - type: textarea
     id: batch_plan
     attributes:
-      label: "合批建模与验收计划 / Batching & Acceptance Plan"
-      description: "说明如何按章或按主题合并为 1 个专题 PR 或 Stacked PR 链，并列出核心拟验证的规则、算式、顺位或跨法衔接点。"
+      label: "重点核验场景与协作规划 / Key Scenarios & Collaboration Plan"
+      description: "列出您希望重点核验的规则、算式、顺位或跨法衔接点；如您具备工程协作计划，也欢迎补充按章或按专题的分批推进思路（非编程法律人无需填写工程拆解）。"
     validations:
       required: true
   - type: checkboxes

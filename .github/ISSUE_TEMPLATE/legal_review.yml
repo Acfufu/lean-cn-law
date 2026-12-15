@@ -7,12 +7,12 @@ body:
     attributes:
       value: |
         欢迎律师、法官、法学研究者与法学院师生用纯自然语言对仓库结论把关！您完全不需要懂 Lean 4 或编程。
-        如需对全网 300 部法律扫雷队列逐条评论，也可直接前往 [`legal-review` 队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review)。
+        如需对全国 300 部法律条文复核队列逐条评论，也可直接前往 [`legal-review` 队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 或在线 [《疑似漏洞复核中心》](https://lean-cn-law.com/defects/index.html)。
   - type: input
     id: target
     attributes:
-      label: "涉及的文件路径、发现编号或定理名 / Target File, Finding ID, or Theorem"
-      placeholder: "例如：docs/findings-for-public.md 或 CnLaw/Semantics/CivilCommercial/Succession/Basic.lean"
+      label: "涉及的法律名称与条号、网页链接或条目标题（可选填仓库路径或编号）/ Law & Article, Page URL, or Entry Title (Repo Path Optional)"
+      placeholder: "例如：《公司法》第252条、复核中心条目链接，或 docs/findings-for-public.md"
     validations:
       required: true
   - type: dropdown
@@ -21,10 +21,10 @@ body:
       label: "您判断该问题的性质 / Doctrinal Assessment"
       options:
         - "现行司法解释 / 行政法规 / 部门规章已明确填补或澄清"
-        - "属于立法者有意保留给法官衡平的有意留白（constructiveLeave）"
-        - "确属待补司法解释或实施细则的规范空白（interpretiveGap）"
-        - "确属立法技术瑕疵、算术断崖或逻辑矛盾（legislativeDefect）"
-        - "Lean 模型翻译遗漏法定但书、前提或条文版本过时"
+        - "属于立法者有意保留给法官衡平的有意留白（Intentional Legislative Discretion）"
+        - "确属待补司法解释或实施细则的规范空白（Interpretive Gap）"
+        - "确属立法技术瑕疵、算术断崖或逻辑矛盾（Legislative Drafting Defect）"
+        - "形式化模型遗漏法定但书、前提或所引条文版本过时"
         - "修法建议草案存在立法技术或实务副作用问题"
     validations:
       required: true

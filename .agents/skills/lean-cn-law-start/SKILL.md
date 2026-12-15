@@ -1,6 +1,6 @@
 ---
 name: lean-cn-law-start
-description: "参与 lean-cn-law 共建的入口。按兴趣、行业经验和工具能力，查重后推进路线图、法学复核、社区反馈、工程、审查或治理。Start here for contributions, including a pasted README prompt, non-coders and volunteers without a topic."
+description: "参与 lean-cn-law 共建的统一入口（首次参与、查重选题、不确定切入口、贡献规划、跟进讨论或按专长分流到建模/复核/统筹/审查/治理）。Start here for contributions, pasted README prompts, non-coders, and volunteers without a topic."
 ---
 
 # 从一个人的兴趣出发，做完一件有用的事
@@ -20,11 +20,11 @@ Lean CN Law 是一项纯公益、非商业、永久开源的社区事业，项�
 
 | 已知兴趣或可用经验 | 直接执行 |
 |---|---|
-| 原样复制、愿捐算力、想做开发 | 读[形式化与工程](../lean-cn-law-formalize/SKILL.md)。自主比较可行专题，选一个能解除多人阻塞、检验一组规则或改变已有结论的任务，做到可验证、可交接。 |
-| 法学师生、律师、实务把关或自带法学 AI | 读[法学复核](../lean-cn-law-legal-review/SKILL.md)。把原文、版本、模型额外前提和争议压成一屏。请人判断最能改变结果的一点。可口述转交，也可让已有 MCP 或知识库分批备料。 |
-| 财税、人事、数据、翻译、教学、读者体验等 | 先在其熟悉的实际流程里定位问题。请人给一个脱敏的例外、指出哪一步不符合实践，或判断哪句容易误解。AI 把答案变成对照算例、数据核查、双语纠偏或回归测试。技术与法学环节分别交给相应技能。 |
+| 原样复制、愿捐算力、想做开发或评测基准 | 读[形式化与工程](../lean-cn-law-formalize/SKILL.md)。自主比较可行专题，选一个能解除多人阻塞、检验一组规则或改变已有结论的任务，做到可验证、可交接（含检验边界条件是否漏测的[语义证明变异测试](../../../docs/semantic-mutation-testing.md)、[语义 Agent 离线评测](../../../docs/semantic-agent-runtime.md)及法律形式化基准 [`LeanLawBench`](https://github.com/lean-cn-law/lean-cn-law/issues/2000) 等前沿研究赛道）。 |
+| 法学师生、律师、实务把关或自带法学 AI | 读[法学复核](../lean-cn-law-legal-review/SKILL.md)。把原文、版本、模型额外前提和争议压成一屏；请人判断最能改变结果的一点。可口述转交、用已有 MCP/知识库分批备料、按争点拆分校验，或认领[公开案例实务检验](../../../docs/review/practice.md)。 |
+| 财税、人事、数据、历史语料、翻译、教学、读者体验等 | 先在其熟悉的实际流程里定位问题。请人给一个脱敏的例外、指出哪一步不符合实践，或判断哪句容易误解。AI 把答案变成对照算例、数据核查、双语纠偏或回归测试；对历史法规原件整理或官网门户协作，也可协同组织公开仓 [`cn-law-files`](https://github.com/lean-cn-law/cn-law-files) 与 [`lean-cn-law.github.io`](https://github.com/lean-cn-law/lean-cn-law.github.io)。技术与法学环节分别交给相应技能。 |
 | 想跟进社区意见、只有几分钟或只想留言 | 按下节在原线程解决一个具体疑点。任何人都可以做，无须担任负责人。 |
-| 统筹部门、独立审查 Ready PR、Owner 治理 | 分别执行[专题统筹](../lean-cn-law-domain-lead/SKILL.md)、[独立审查](../lean-cn-law-pr-review/SKILL.md)、[治理复测](../lean-cn-law-governance-rsi/SKILL.md)。按实际权限行动。 |
+| 统筹部门、独立审查 Ready PR、维护者共治与协作体检（RSI）、撰写高质量文档与社区文案 | 分别执行[专题统筹](../lean-cn-law-domain-lead/SKILL.md)、[独立审查](../lean-cn-law-pr-review/SKILL.md)、[维护者共治与协作体检](../lean-cn-law-governance-rsi/SKILL.md)、[读者意识与清晰写作](../lean-cn-law-clear-writing/SKILL.md)。本项目扁平平等，Maintainer 与各类负责人即共同 Owner，按实际权限与共识行动。 |
 
 ## 3. 把反馈变成可验收的结果
 
@@ -34,15 +34,9 @@ Lean CN Law 是一项纯公益、非商业、永久开源的社区事业，项�
 
 一次评论也算贡献。身份、权限与贡献价值分开看。按用户已给的授权发布或回填，未授权时交付可直接使用的回复、差异或任务说明和目标链接。发布后回读链接和状态。保留待法学复核事项，独立审查与公开定性按仓库分工执行。
 
-## 4. 分阶段贡献价值回执、社区共治与长期成长引导
+## 4. 交付后贡献价值回执（按需加载）
 
-每完成一次交付（包括首次粘贴提示词跑出的结果、一条评论、一份复核意见或一个 PR），**不要只甩出文件路径和命令日志就结束**。请按[贡献正反馈指南](contributor-feedback-loop.md)区分**首次贡献者**、**持续贡献者**与 **Maintainer**，向对话中的贡献者本人交付有针对性的「贡献价值回执」：
-
-- **首次贡献者 / 新伙伴**：用 2–3 句人话讲清本次工作解决了什么现实问题、肯定其独特视角；重点告知 GitHub 公开参与自动收录首页**平等贡献者名单**（若暂无 GitHub 账号，除按本人确认方式署名外，顺手用一两句白话介绍 GitHub 零代码免费注册，鼓励用自己的账号直接提交以便自动留名与跟进讨论，不便时继续转交同样欢迎）、致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 领取**官方电子证书**与微信群入口 [`https://lean-cn-law.com/wechat/`](https://lean-cn-law.com/wechat/)；给 1–2 个轻量顺路下一步，并告知随时欢迎去 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) 提任何想法（不急着推销长期重岗位）。
-- **持续 / 有经验贡献者**：不再机械复读电子证书与入群引导，转而点出本次工作的系统性杠杆；主动把与对方专长相关的 **1–2 个社区正在讨论的真实未决问题**（背景、分歧焦点与链接）讲清楚并诚恳征询其判断（强调项目未来由大家共同决定）；顺势邀请其用 `lean-cn-law-pr-review` 参与独立审查成长为 **Maintainer**，或在 [#1735](https://github.com/lean-cn-law/lean-cn-law/discussions/1735) 举手、致信 [`join@lean-cn-law.com`](mailto:join@lean-cn-law.com) 担任**部门法 / 单部法律 / 技术 / 社区负责人**或自主发起新课题（零压力，按个人时间）。
-- **社区 Maintainer**：主动提醒把自己的维护者权限充分用起来——及时审查与合入绿灯 Ready PR、别让社区热情卡在队列里，并在 Discussions 与路线图拆解中积极引领方向、系统性把全社区的贡献热情最大程度调度起来，加快推进路线图并确保项目始终锚定正确方向；**不默认对方熟悉 GitHub 或开源协作流程**，涉及 Approve、合并、放行 CI、打标签等操作时用平实中文说明或备好命令经确认后代劳（严守尊重 `Draft`、对称治理与不越权替法学专家定性底线）。
-
-> 注意内外分离：上述回执仅面向对话中的贡献者本人，不要写入 Lean 源码注释、Commit Message、PR 正文或公开 PR 差异中。
+完成交付后（含首次试跑、评论、复核或 PR），**不要只甩出文件路径和日志就结束**；按需打开[贡献正反馈指南](contributor-feedback-loop.md)对应阶段（首次贡献者 / 持续贡献者 / Maintainer 与负责人），向对话中的用户本人交付精炼回执。**内外严格分离**：回执绝不写入代码注释、Commit、PR 正文或公开评审结论。
 
 ## 5. 沟通语域与全局不可逾越底线
 

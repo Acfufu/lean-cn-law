@@ -12,17 +12,17 @@
 |---|---|
 | [`AGENTS.md`](../AGENTS.md) | **仓库最高宪法与红线**：法条忠实度、纯内核零 `sorry`、公理审计、批量 PR 粒度、热点隔离、归档纯度与独立审查原则 |
 | [`GOVERNANCE.md`](../GOVERNANCE.md) | **开源治理与合规规范**：角色分工、零冲突专题 PR、Stacked PR 协作、版权与 DMCA 防火墙（`local_refs/` 隔离规则） |
-| [`docs/decisions.md`](decisions.md) | **项目决策日志**：历次由人类维护者确认的架构、三层使命、定性、版本与兼容性决策 |
+| [`docs/decisions.md`](decisions.md) | **项目决策日志（全体维护者共治）**：平等提炼并记录各位 Maintainer 与负责人确立的架构、三层使命、定性、版本与兼容性决策 |
 
 ## 二、贡献者与工程操作手册（长期稳定）
 
 | 文档 | 定位 |
 |---|---|
 | [`CONTRIBUTING.md`](../CONTRIBUTING.md) | **3 分钟零代码律师/法学生参与指南（Human-in-the-Loop）**、社区协作规范与 Lean 4 / Python PR 核验流程 |
-| [`.agents/skills/README.md`](../.agents/skills/README.md) | **官方 6 模块 Agent Skills 套件与三句话入口**：覆盖统一分流、法学复核、高自治 Lean 4 建模、部门/单法负责人统筹、三维 PR 审查与 RSI 治理 |
+| [`.agents/skills/README.md`](../.agents/skills/README.md) | **官方 Agent Skills 套件与三句话入口**：覆盖统一分流、法学复核、高自治 Lean 4 建模、部门/单法负责人统筹、渐进式独立 PR 审查、RSI 治理与读者意识清晰写作 |
 | [`docs/architecture.md`](architecture.md) | 形式化内核、按部门分层目录（`CnLaw/Semantics/<Dept>/`）与多解释/权限/时空效力架构总览 |
 | [`docs/developer-guide.md`](developer-guide.md) | 环境配置、全量校验流水线、分片构建、离线引用反查与新增法规操作指南 |
-| [`docs/maintainer-playbook.md`](maintainer-playbook.md) | 维护者实操手册：PR 分流、三向独立审查、Fork CI 核准、CODEOWNERS 分工、RSI 治理（[`scripts/repo_rsi_digest.py`](../scripts/repo_rsi_digest.py)）与发版规范 |
+| [`docs/maintainer-playbook.md`](maintainer-playbook.md) | 维护者概览手册：扁平平等共治、PR 分流、渐进式独立审查入口、Fork CI 核准、CODEOWNERS 分工、维护者与负责人 RSI 治理（[`scripts/repo_rsi_digest.py`](../scripts/repo_rsi_digest.py)）与发版规范 |
 | [`docs/external-identifiers.md`](external-identifiers.md) | 跨法域法条标识（`/cn/...`）与 `lexifina/awesome-formal-law` 互操作字段说明 |
 
 ## 三、演进路线图、实时进度与交互式复核中心（动态更新）

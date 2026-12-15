@@ -44,7 +44,8 @@
 
 1. **平等开源社区**：所有参与法学复核、形式化建模、问题反馈与工程建设的贡献者一律平等；贡献者署名由自动化机制客观维护，不设等级叙事。
 2. **批量粒度、看板协作与职责分离**：同一部法律或同一专题的规则建模应按章、节或专题合批提交（单个专题 PR 或 Stacked PR），除证成独立缺陷或定向修复外避免单条微 PR 碎片化；任务认领与方案讨论统一通过 GitHub Projects 与 GitHub Discussions 协调，禁止开设单条认领 Issue。不擅自接管或合入仍处于 `Draft` 状态的 PR；工程与形式化开发 PR 保持聚焦，不与面向公众的图文科普报告混杂；对外部 Fork 贡献须始终坚持“先完整审阅差异，再核准 CI 运行”的安全原则。
-3. **独立审查、专业分工与项目决策**：除微调错别字外，实质性变更合入前由一名未参与撰写的独立审查者只读核查法定原文忠实度、形式化与工程严谨性、立法技术与双语表达；作者修订后由审查者复核，实质问题解决后给出 `VERDICT: CONVERGED`。实质性法学口径争议交由具备法学背景的维护者与法学专家裁断；涉及项目方向、公开结论或兼容性承诺的取舍，由人类维护者决定并在仓库留存理由。
+3. **渐进式独立审查、专业分工与项目决策**：除微调错别字外，实质性变更合入前须由一名未参与撰写的独立审查者按**真实差异范围**执行只读审查——必查意图对齐、全系统对齐与安全底线，并按需核查命中的专项（法律语义、Lean 内核、工程数据、对外出版、治理协作）及高影响基建约束；作者修订后由审查者复核，实质问题解决后按最新 40 位提交哈希给出 `VERDICT: CONVERGED`（平台 Ruleset 强制要求 `verify`、`verify-national` 与未解决评审线程清零，与社区独立审查各自独立记账）。实质性法学口径争议交由具备法学背景的维护者与法学专家裁断；涉及项目方向、公开结论或兼容性承诺的取舍，由维护者与负责人团队平等共决并在 [`docs/decisions.md`](docs/decisions.md) 留存理由。
+4. **读者意识与上下文工程**：一切对外文档、官网页面、PR 文案、Issue、Discussion、公开评论、Agent Skills 以及与人类用户的直接交流，动笔前须先明确“写给谁看、对方此刻拥有什么上下文”——绝不把作者脑中的隐性历史（未解释的内部暗语、临时版本号或裸 PR 编号）当作读者常识；面向人类做到立足读者视角、讲清来龙去脉与可读易懂，面向 Agent 做到入口短小、按需渐进式披露（详见 [`.agents/skills/lean-cn-law-clear-writing/SKILL.md`](.agents/skills/lean-cn-law-clear-writing/SKILL.md)）。
 
 ---
 
@@ -55,13 +56,23 @@
 
 ---
 
-## 第六条：普通文档系统指引（按需查阅）
+## 第六条：按需查阅与渐进式任务路由（零重复）
 
-本文件仅规定最高准则；具体工程架构、工具链命令、新增法律流程与日常维护实操，请按需查阅普通文档系统：
+本文件仅规定最高准则。为管理上下文长度并消除重复，**执行步骤只放在 `.agents/skills/`，架构参考与人类概览放在 `docs/`，具体约束以代码与测试为准**——请按当前任务直接打开对应入口，**不要一次性通读无关长文档**：
 
-- **官方 AI 协作技能套件（Agent Skills）**：[`.agents/skills/README.md`](.agents/skills/README.md)（统一入口 [`.agents/skills/lean-cn-law-start/SKILL.md`](.agents/skills/lean-cn-law-start/SKILL.md)，覆盖法学复核、高自治形式化与漏洞证明、部门/单法负责人统筹、维护者三维审查与 RSI 治理）
+| 当前任务 | 直接打开（按需加载） |
+|---|---|
+| 首次参与、查重选题、不确定切入口 | [`.agents/skills/lean-cn-law-start/SKILL.md`](.agents/skills/lean-cn-law-start/SKILL.md) |
+| 法学复核、误报纠偏、实务案例检验 | [`.agents/skills/lean-cn-law-legal-review/SKILL.md`](.agents/skills/lean-cn-law-legal-review/SKILL.md) |
+| Lean 4 建模、漏洞证明、脚本与测试开发 | [`.agents/skills/lean-cn-law-formalize/SKILL.md`](.agents/skills/lean-cn-law-formalize/SKILL.md) |
+| 部门 / 单部法律统筹、看板派单、顾问简报 | [`.agents/skills/lean-cn-law-domain-lead/SKILL.md`](.agents/skills/lean-cn-law-domain-lead/SKILL.md) |
+| 独立审查 PR、放行 Fork CI、高影响基建把关 | [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](.agents/skills/lean-cn-law-pr-review/SKILL.md) |
+| 维护者共治巡检、RSI 自进化、提炼决策日志 | [`.agents/skills/lean-cn-law-governance-rsi/SKILL.md`](.agents/skills/lean-cn-law-governance-rsi/SKILL.md) |
+| 撰写或润色文档、官网、PR/Issue/Discussion/评论与 Skill | [`.agents/skills/lean-cn-law-clear-writing/SKILL.md`](.agents/skills/lean-cn-law-clear-writing/SKILL.md) |
+
+- **技能总览与回放检验**：[`.agents/skills/README.md`](.agents/skills/README.md)
 - **架构、目录与开发指南**：[`docs/developer-guide.md`](docs/developer-guide.md)（English: [`docs/en/developer-guide.md`](docs/en/developer-guide.md)）
-- **维护者实操手册与审查清单**：[`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)（English: [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md)）
-- **阶段状态与项目决策**：[`docs/STATUS.md`](docs/STATUS.md)（[English](docs/en/STATUS.md)） / [`docs/decisions.md`](docs/decisions.md)
+- **维护者概览手册与发布运维**：[`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)（English: [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md)）
+- **阶段状态与中文决策记录**：[`docs/STATUS.md`](docs/STATUS.md)（[English](docs/en/STATUS.md)） / [`docs/decisions.md`](docs/decisions.md)
 - **社区参与与贡献方式**：[`CONTRIBUTING.md`](CONTRIBUTING.md) / [`CONTRIBUTING_EN.md`](CONTRIBUTING_EN.md)
 - **演进路线与历次审查归档**：[`docs/ROADMAP.md`](docs/ROADMAP.md) / [`docs/audit-log.md`](docs/audit-log.md)

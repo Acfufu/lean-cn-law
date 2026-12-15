@@ -1,6 +1,6 @@
 # Contributing to LEAN-CHINA-LAW
 
-We warmly welcome legal scholars, lawmakers, judges, practicing lawyers, law students, tax and HR practitioners, Lean 4 and software engineers, and public readers. Every contribution counts equally on the [contributor wall](README_EN.md#contributors)—a single comment, Discussion reply, public task card, commit, or code review from your GitHub account qualifies (deduplicated alphabetically by handle; see [sync rules](docs/en/maintainer-playbook.md)). After completing a substantive contribution, you may also email [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) to request an official electronic certificate (please include your contribution link or GitHub handle and **specify the exact name you want printed on the certificate**—real name, bilingual name, or handle).
+We warmly welcome legal scholars, lawmakers, judges, practicing lawyers, law students, tax and HR practitioners, Lean 4 and software engineers, and public readers. Every contribution counts equally on the [contributor wall](README_EN.md#contributors)—a single comment, Discussion reply, public task card, commit, or code review from your GitHub account qualifies (deduplicated alphabetically by handle; see [sync rules](docs/en/maintainer-playbook.md)). After completing a substantive contribution, you may also email [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) to request an official electronic certificate (please include your contribution link or GitHub handle and **specify the exact name you want printed on the certificate**—real name, bilingual name, or handle). If you have not starred the repository yet, consider starring [`lean-cn-law/lean-cn-law`](https://github.com/lean-cn-law/lean-cn-law) and joining the [community WeChat group](https://lean-cn-law.com/wechat/) or [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) to stay connected.
 
 ---
 
@@ -17,11 +17,11 @@ You can ask your agent to [claim a case research task](docs/en/review/practice.m
 Community legal review is **completely equal, with zero artificial rank tiers or titles**—every comment is evaluated strictly on statutory authority and doctrinal reasoning. All deduplicated findings and leads flow through the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) (live breakdown on the [**Progress Dashboard**](https://lean-cn-law.com/en/docs/dashboard.html)), grouped by review status:
 
 - **Revisit reviewed findings**: Inspect [`docs/en/findings-for-public.md`](docs/en/findings-for-public.md) and [`docs/en/amendment-proposals.md`](docs/en/amendment-proposals.md) for overlooked judicial interpretations, departmental rules, or Guiding Cases.
-- **Check machine-screened candidates**: Filter directly in the interactive [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) by legal department and Lean 4 proof status, or open the durable [**`legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) and [**`needs-legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review) (backed by the 8-department [300-Statute Semantic Audit Dossiers](reports/national_300_semantic_audit/README.md) and [National Z3 Audit Report](reports/national_300_z3_audit.md)).
+- **Check machine-screened candidates**: Filter directly in the interactive [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) by legal department and Lean 4 proof status, or open the durable [**`legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) and [**`needs-legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review) (backed by the 8-department [300-Statute Semantic Screening Dossiers](reports/national_300_semantic_audit/README.md) and [National Numeric & Boundary Audit Report](reports/national_300_z3_audit.md)).
 
 One observation on any of these questions helps.
 1. **Statutory & regulatory context**: Has an active judicial interpretation, administrative regulation, ministerial rule, registration specification, or Guiding Case already resolved or clarified this edge case?
-2. **Three-way classification**: Is the issue a genuine **technical legislative defect** (`legislativeDefect`), an **interpretive gap** needing clarification (`interpretiveGap`), or intentional **legislative discretion** (`constructiveLeave`)?
+2. **Three-way classification**: Is the issue a genuine **legislative drafting defect** (such as a penalty inversion, arithmetic cliff, or procedural deadlock), an **interpretive gap** needing judicial or administrative clarification, or **intentional legislative discretion** left for case-by-case judgment?
 3. **Drafting quality**: If a candidate amendment is proposed, does it align with PRC legislative drafting norms and avoid unintended side effects?
 
 If the model missed a condition, reply in the original thread with the premise, your evidence and how it changes the outcome. Include the question ID or link to help others [follow the review](https://lean-cn-law.com/en/review.html).
@@ -37,7 +37,7 @@ Check the roadmap and community work for overlap, then complete and verify one s
 Ask when you need my judgment and confirm before publishing on my behalf.
 ```
 
-The [six official skills](.agents/skills/README.md) adapt automatically to your goal: a coding agent checks for overlap, implements a thematic batch, and runs verification, while browser-only contributors can [try three questions](https://lean-cn-law.com/en/pilot.html) or [review an issue](https://lean-cn-law.com/en/review.html) and flag a condition that changes the outcome (notes stay local until shared through the question’s feedback link).
+The [official Agent Skills suite](.agents/skills/README.md) adapts automatically to your goal: a coding agent checks for overlap, implements a thematic batch, and runs verification, while browser-only contributors can [try three questions](https://lean-cn-law.com/en/pilot.html) or [review an issue](https://lean-cn-law.com/en/review.html) and flag a condition that changes the outcome (notes stay local until shared through the question’s feedback link).
 
 Interested in an active [Discussion](https://github.com/lean-cn-law/lean-cn-law/discussions)? Paste its link, and your assistant will check replies, [project cards](https://github.com/orgs/lean-cn-law/projects/1), and related PRs, identify missing evidence, and draft a reproducible check or reply—no department lead commitment required.
 
@@ -94,14 +94,18 @@ Each law counts once. Extending an existing model to cover exceptions, interacti
    - Install the pinned Lean toolchain (`v4.36.0` in [`lean-toolchain`](lean-toolchain)) and Python 3.10+. Install the boundary solver with `python -m pip install -r scripts/search-requirements.txt`.
    - Update `CnLaw/Generated/`, `reports/`, `results/`, and generated site HTML pages only via scripts. If you edit site-rendered doc pages (`ROADMAP.md`, `CONTRIBUTING_EN.md`, `developer-guide.md`, `maintainer-playbook.md`, `audit-log.md`), run `python scripts/build_site.py --exclude-phase3` to refresh their HTML pages.
    - If CI reports out-of-date generated files, download `generated-files-patch` from the run summary, apply `generated-files.patch` with `git apply`, and commit.
-   - Before requesting review or moving a PR from `Draft` to `Ready for review`, run full verification from the repository root. Replace `<base-ref>` with the local commit or ref you want to compare the PR against.
+   - On a topic branch, run full verification and the incremental semantics conformance gate from the repository root in **two stages**—before committing and after committing changes to local `HEAD` before marking the PR `Ready for review` (replace `<base-ref>` with the local commit or ref you want to compare against):
      ```sh
+     # 1) Before committing (or after editing the working tree): run full local verification
      python scripts/verify_all.py --base "<base-ref>"
+     # 2) After committing changes to local HEAD and before marking Ready: run the incremental semantics gate
+     #    (inspects only committed base..HEAD changes; re-run after amending or adding commits)
+     python scripts/check_semantics_conformance.py --base "<base-ref>"
      ```
-     For verification on `main` without a comparison base, run `python scripts/verify_all.py --no-base`.
-   - Place judgment replays directly under `scripts/judgments/` as `.lean` files citing the decision and issue checked, exporting `main : IO UInt32` (nonzero on disagreement). Use anonymous `example` declarations or private theorems in replays; place reusable public theorems under `CnLaw/`. To run a single replay, run `lake build` followed by `lake env lean --run scripts/judgments/<filename>.lean`.
+     For verification on `main` without a comparison base, run `python scripts/verify_all.py --no-base` and `python scripts/sync_registry.py --check-semantics-imports` (`check_semantics_conformance.py` is an incremental diff gate and does not accept `--no-base`; use `--inventory` for a repository-wide inventory).
+   - Place new judgment calibration proofs inside the owning `CnLaw/Semantics/`, `CnLaw/Examples/`, or `CnLawNormVerify/` module. Legacy `scripts/judgments/*.lean` files remain for existing regression coverage on a deletion-only migration basis (CI blocks new or rewritten `.lean` files under `scripts/`; see [`scripts/README.md`](scripts/README.md)). To re-run an existing legacy replay, run `lake build` followed by `lake env lean --run scripts/judgments/<filename>.lean`.
 3. **Independent Audit & Documentation Map**
-   - Once ready, one independent reviewer audits all three dimensions (statutory fidelity, formal/engineering rigor, legislative technique & bilingual parity) and records `VERDICT: CONVERGED`; maintainers inspect the full external fork diff before approving CI.
+   - Once ready, one independent non-author reviewer audits the diff progressively following [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](.agents/skills/lean-cn-law-pr-review/SKILL.md) (mandatory Intent/System/Safety core plus only the tracks actually touched by the diff and High-Impact rules where applicable) and records `VERDICT: CONVERGED`; maintainers inspect the full external fork diff before approving CI.
    - Key manuals: [`AGENTS.md`](AGENTS.md) · [`GOVERNANCE.md`](GOVERNANCE.md) · [`docs/en/developer-guide.md`](docs/en/developer-guide.md) · [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md) · [`docs/en/STATUS.md`](docs/en/STATUS.md) · [`docs/decisions.md`](docs/decisions.md) · [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md).
 
 ### Build the Pilot Modules by Legal Department
@@ -121,4 +125,14 @@ Run the isolated department build check used by CI:
 python scripts/check_department_builds.py
 ```
 
-Still run the full local check sequence above before submitting.
+Complete full local verification before committing, then run the incremental semantics conformance gate after committing changes to local `HEAD` and before requesting review.
+
+---
+
+## 4. After Your Contribution: Star the Repo, Join the Community & Grow With Us
+
+Every doctrinal review, discussion reply, or pull request moves this public-interest infrastructure forward. After contributing, we invite you to stay involved:
+
+1. **Star the repository (if you haven't yet)**: If you have not yet starred [`lean-cn-law/lean-cn-law`](https://github.com/lean-cn-law/lean-cn-law), clicking ★ at the top right of the repository page helps more legal scholars, practitioners, lawmakers, and engineers discover and join this open-source effort.
+2. **Join the community and keep the conversation going**: Join the **Lean CN Law Community WeChat Group** via the live portal at [`https://lean-cn-law.com/wechat/`](https://lean-cn-law.com/wechat/), and drop into [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) anytime to share doctrinal observations, engineering ideas, or dissenting views—every participant helps shape where this project goes next.
+3. **Claim an electronic certificate & step into deeper stewardship**: Email [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) with your contribution link or GitHub handle and your preferred display name to receive an official electronic certificate. When you want to help guide the project further, try reviewing Ready PRs with [`lean-cn-law-pr-review`](.agents/skills/lean-cn-law-pr-review/SKILL.md) to grow into a **Maintainer** (see the [Maintainer Playbook](docs/en/maintainer-playbook.md) for active stewardship guidance), or raise your hand in [Discussion #1735](https://github.com/lean-cn-law/lean-cn-law/discussions/1735) / email [`join@lean-cn-law.com`](mailto:join@lean-cn-law.com) to coordinate a statute, legal department, engineering subsystem, or community track.

@@ -139,6 +139,7 @@ class RepoInfraTests(unittest.TestCase):
             "lean-cn-law-domain-lead",
             "lean-cn-law-pr-review",
             "lean-cn-law-governance-rsi",
+            "lean-cn-law-clear-writing",
         )
         readme = (ROOT / ".agents" / "skills" / "README.md").read_text(encoding="utf-8")
         for skill in expected_skills:

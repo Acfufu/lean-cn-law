@@ -6,21 +6,21 @@ For our technical and academic red lines (pure Lean kernel, statutory fidelity, 
 
 ---
 
-## 1. Community Roles
+## 1. Community Roles (Flat & Equal Co-Ownership)
 
-All contributors are equal members of the open-source community; role titles reflect operational stewardship rather than hierarchy:
+**LEAN-CHINA-LAW** operates as a **flat, equal community**. Role titles reflect operational focus rather than hierarchy—in particular, **every Maintainer and Domain / Statute / Technical / Community Lead holds co-ownership standing equal to Organization Owners** in steering the project, running recursive self-improvement (RSI), and making substantive decisions:
 
 - **Contributors**: Anyone submitting statutory corpora, Lean 4 models, compiler tooling, doctrinal reviews, bug reports, or documentation improvements under the [Apache License 2.0](LICENSE).
-- **Domain Reviewers**: Legal scholars, practitioners, and formal-methods contributors who review pull requests within specific legal departments or kernel subsystems (routed via [`.github/CODEOWNERS`](.github/CODEOWNERS)).
-- **Maintainers**: Trusted active contributors with triage, review, and merge permissions on `lean-cn-law/lean-cn-law`, responsible for enforcing CI gates, independent review convergence (`VERDICT: CONVERGED`), and release hygiene.
-- **Organization Owners**: Stewards of the `lean-cn-law` GitHub organization responsible for long-term repository continuity, licensing integrity, and strategic decisions recorded in [`docs/decisions.md`](docs/decisions.md).
+- **Domain, Statute, Technical & Community Leads / Reviewers**: Equal co-stewards who coordinate legal departments, individual statutes, engineering subsystems, or community workflows (routed via [`.github/CODEOWNERS`](.github/CODEOWNERS)), voice strategic insights, and co-decide domain direction.
+- **Maintainers**: Equal co-owners of `lean-cn-law/lean-cn-law` holding triage, review, and merge permissions. Rather than using these permissions solely for their own changes—or escalating routine governance and direction choices up to a single Owner—Maintainers proactively review, unblock, and merge **other contributors' PRs**, enforce CI gates and independent review convergence (`VERDICT: CONVERGED`), run repository RSI governance (including with their AI agents via [`.agents/skills/lean-cn-law-governance-rsi/SKILL.md`](.agents/skills/lean-cn-law-governance-rsi/SKILL.md)), make binding architectural/doctrinal/process decisions collaboratively, distill and curate all Maintainers' key decisions in [`docs/decisions.md`](docs/decisions.md), and systematically mobilize community contributors' enthusiasm along the roadmap.
+- **Organization Owners**: Equal community members serving as administrative custodians of GitHub organization-level infrastructure (billing, domain DNS, organization settings, licensing integrity, and long-term continuity)—**not** a centralized decision bottleneck for technical, doctrinal, or governance choices that Maintainers and Leads decide directly.
 
 ---
 
-## 2. Decision-Making & Public Record
+## 2. Decision-Making & Shared Public Record
 
-- **Routine technical & doctrinal PRs**: Reviewed by at least one independent reviewer (or consolidated 3-track audit) and merged once CI (`verify`) and all statutory/kernel checks pass.
-- **Strategic, architectural, or taxonomy decisions**: Changes affecting repository architecture, defect taxonomy boundaries (`legislativeDefect` / `interpretiveGap` / `constructiveLeave`), release tags, or external standard interoperability are decided collaboratively by human maintainers and permanently recorded in [`docs/decisions.md`](docs/decisions.md).
+- **Routine technical & doctrinal PRs**: Reviewed read-only by at least one independent non-author reviewer using the diff-driven progressive review workflow ([`.agents/skills/lean-cn-law-pr-review/SKILL.md`](.agents/skills/lean-cn-law-pr-review/SKILL.md)—mandatory Intent/System/Safety core plus only the tracks actually touched by the diff, plus High-Impact checks where applicable) until `VERDICT: CONVERGED`, and merged once required CI checks (`verify` and `verify-national`) pass and review threads are resolved. Community independent review convergence, GitHub `APPROVED` reviews, CI status checks, and unresolved objections are tracked separately (GitHub branch rules enforce `verify`, `verify-national`, and review-thread resolution).
+- **Strategic, architectural, doctrinal, or workflow decisions**: Changes affecting repository architecture, defect taxonomy boundaries (`legislativeDefect` / `interpretiveGap` / `constructiveLeave`), CI/review workflows, release tags, or external standard interoperability are **decided directly and collaboratively by Maintainers and Leads** (treating every Maintainer and Lead as an equal co-owner—never funneling every decision to one Owner). All binding decisions made by **any** Maintainer or Lead are distilled concisely into [`docs/decisions.md`](docs/decisions.md) alongside periodic pruning of superseded or redundant entries. Note: the legacy GitHub label `needs-owner-decision` is retained solely for automation compatibility and represents the **shared Maintainer & Lead decision queue**.
 
 ---
 

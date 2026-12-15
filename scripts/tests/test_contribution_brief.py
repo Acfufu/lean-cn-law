@@ -2,13 +2,83 @@
 from pathlib import Path
 import re
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import contribution_brief as brief
+
+
+def _gfm_heading_slugs(markdown_text: str) -> set[str]:
+    """Compute GitHub-style heading anchor slugs (with duplicate -1/-2 suffixes)."""
+    cleaned = re.sub(r"```[\s\S]*?```", "", markdown_text)
+    slugs: set[str] = set()
+    counts: dict[str, int] = {}
+    for line in cleaned.splitlines():
+        m = re.match(r"^ {0,3}#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$", line)
+        if not m:
+            continue
+        title = re.sub(r"`([^`]*)`", r"\1", m.group(1))
+        title = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", title)
+        title = title.strip().lower()
+        # Keep word chars (Unicode letters/digits), spaces, and hyphens; drop punctuation.
+        slug = re.sub(r"[^\w\s-]", "", title)
+        slug = re.sub(r"[ \t]+", "-", slug)
+        idx = counts.get(slug, 0)
+        counts[slug] = idx + 1
+        slugs.add(slug if idx == 0 else f"{slug}-{idx}")
+    return slugs
+
+
+_SELF_REPO_BLOB_PREFIX = "https://github.com/lean-cn-law/lean-cn-law/blob/main/"
+
+
+def _validate_markdown_hygiene_and_links(doc: Path, root: Path) -> list[str]:
+    """Return a list of encoding, line-ending, or repo-relative / self-repo link errors."""
+    errors: list[str] = []
+    raw = doc.read_bytes()
+    label = doc.relative_to(root).as_posix()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        errors.append(f"{label}: unexpected UTF-8 BOM")
+    if b"\r" in raw:
+        errors.append(f"{label}: unexpected CR byte")
+    text = re.sub(r"```[\s\S]*?```", "", raw.decode("utf-8"))
+
+    # Collect inline links ](target "optional title") and reference definitions [id]: target "optional title".
+    targets: list[str] = []
+    for m in re.finditer(r"\]\(\s*(?:<([^>\n]+)>|([^\s)\n]+))(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?\s*\)", text):
+        targets.append(m.group(1) or m.group(2))
+    for m in re.finditer(r"(?m)^ {0,3}\[[^\]]+\]:[ \t]*(?:<([^>\n]+)>|([^\s\n]+))", text):
+        targets.append(m.group(1) or m.group(2))
+
+    slug_cache: dict[Path, set[str]] = {}
+    for target in targets:
+        if target.startswith(_SELF_REPO_BLOB_PREFIX):
+            repo_rel = target.removeprefix(_SELF_REPO_BLOB_PREFIX)
+            rel_part, has_hash, anchor = repo_rel.partition("#")
+            resolved = (root / rel_part).resolve()
+        elif target.startswith(("http://", "https://", "mailto:")):
+            continue
+        else:
+            rel_part, has_hash, anchor = target.partition("#")
+            resolved = doc.resolve() if not rel_part else (doc.parent / rel_part).resolve()
+        if not resolved.exists() or root.resolve() not in (resolved, *resolved.parents):
+            errors.append(f"{label}: broken link target {target!r}")
+            continue
+        if has_hash and anchor and resolved.is_file() and resolved.suffix.lower() == ".md":
+            # GitHub line links (#L10 or #L10-L20) are not heading anchors.
+            if re.fullmatch(r"L\d+(?:-L\d+)?", anchor):
+                continue
+            if resolved not in slug_cache:
+                slug_cache[resolved] = _gfm_heading_slugs(resolved.read_text(encoding="utf-8"))
+            decoded_anchor = unquote(anchor).lower()
+            if decoded_anchor not in slug_cache[resolved]:
+                errors.append(f"{label}: broken anchor {target!r}")
+    return errors
 
 
 class EntryTests(unittest.TestCase):
@@ -28,8 +98,55 @@ class EntryTests(unittest.TestCase):
         for path in skills.glob("lean-cn-law-*/SKILL.md"):
             if path.parent.name != "lean-cn-law-start":
                 self.assertIn(f"../{path.parent.name}/SKILL.md", entry)
-            for link in re.findall(r"\]\((\.\./[^)#]+)", path.read_text(encoding="utf-8")):
-                self.assertTrue((path.parent / link).exists(), (path.name, link))
+        # Validate every repo-relative Markdown link, anchor, and byte hygiene across skills & PR template.
+        skill_docs = sorted(skills.rglob("*.md"))
+        self.assertGreaterEqual(len(skill_docs), 14)
+        checked_docs = [*skill_docs, ROOT / ".github/PULL_REQUEST_TEMPLATE.md"]
+        errors = []
+        for doc in checked_docs:
+            errors.extend(_validate_markdown_hygiene_and_links(doc, ROOT))
+        self.assertEqual(errors, [])
+
+    def test_markdown_link_validator_negative_controls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "target.md"
+            target.write_text("# Valid Heading\n\nBody.\n", encoding="utf-8", newline="\n")
+            good = root / "good.md"
+            good.write_text(
+                '[ok](target.md#valid-heading "title")\n\n[ref]: target.md "ref title"\n',
+                encoding="utf-8",
+                newline="\n",
+            )
+            self.assertEqual(_validate_markdown_hygiene_and_links(good, root), [])
+
+            broken_link = root / "broken_link.md"
+            broken_link.write_text("[missing](nope.md)\n", encoding="utf-8", newline="\n")
+            self.assertTrue(_validate_markdown_hygiene_and_links(broken_link, root))
+
+            broken_anchor = root / "broken_anchor.md"
+            broken_anchor.write_text("[bad](target.md#no-such-heading)\n", encoding="utf-8", newline="\n")
+            self.assertTrue(_validate_markdown_hygiene_and_links(broken_anchor, root))
+
+            bare_cr = root / "bare_cr.md"
+            bare_cr.write_bytes(b"line1\rline2\n")
+            self.assertTrue(_validate_markdown_hygiene_and_links(bare_cr, root))
+
+            bad_blob = root / "bad_blob.md"
+            bad_blob.write_text(
+                f"[broken blob]({_SELF_REPO_BLOB_PREFIX}missing/file.md)\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            self.assertTrue(_validate_markdown_hygiene_and_links(bad_blob, root))
+
+            good_blob = root / "good_blob.md"
+            good_blob.write_text(
+                f"[ok blob]({_SELF_REPO_BLOB_PREFIX}target.md#valid-heading)\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            self.assertEqual(_validate_markdown_hygiene_and_links(good_blob, root), [])
 
     def test_roadmap_uses_open_tasks_only_and_resets_scope(self):
         text = (

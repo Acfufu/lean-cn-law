@@ -108,9 +108,9 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 需要我判断时再问，代我公开发布前先确认。
 ```
 
-仓库内置的[六个官方技能](.agents/skills/README.md)会自动按你的目标分工：有代码环境的助手负责查重、建模与验证，仅用浏览器也可直接参与法学复核。
+仓库内置的[官方 Agent Skills 套件](.agents/skills/README.md)会自动按你的目标分工：有代码环境的助手负责查重、建模与验证，仅用浏览器也可直接参与法学复核。
 
-### 方式三：加入社区微信群
+### 方式三：加入社区微信群与交流互动
 
 诚邀法学专业人士、立法与司法实务工作者及开源维护者扫码入群交流（若二维码过期，点击图片即可获取最新群码）：
 
@@ -118,7 +118,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   <a href="https://lean-cn-law.com/wechat/"><img src="site/assets/wechat-group-qr.png" width="200" alt="Lean CN Law 社区微信群二维码"></a>
 </p>
 
-公众交流与法学复核请联系 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com)，机构科研合作请联系 [`partners@lean-cn-law.com`](mailto:partners@lean-cn-law.com)。
+参与过社区贡献或觉得项目有价值时，如果还没给本仓库点过 Star，欢迎顺手在页面右上角点亮一颗 ★，帮更多法律人与开发者看见这项公益工程，也欢迎常来社区微信群与 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) 多多交流。公众交流与电子证书申领请联系 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com)，报名 Maintainer 或领域负责人请联系 [`join@lean-cn-law.com`](mailto:join@lean-cn-law.com)，机构科研合作请联系 [`partners@lean-cn-law.com`](mailto:partners@lean-cn-law.com)。
 
 ---
 

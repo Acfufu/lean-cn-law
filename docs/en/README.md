@@ -9,14 +9,14 @@ Central navigation map for the `lean-cn-law` documentation system, strictly sepa
 ## 1. Constitution & Governance (Timeless)
 - [`AGENTS.md`](../../AGENTS.md) — Supreme constitution: statutory fidelity, pure-kernel rules, axiom audit, batch PR granularity, hotspot isolation, archive immutability, and independent review.
 - [`GOVERNANCE.md`](../../GOVERNANCE.md) — Open-source governance roles, zero-conflict topic PRs, Stacked PR workflow, copyright/DMCA firewall (`local_refs/`), and pure-core vs. derivative sub-repo boundary.
-- [`docs/decisions.md`](../decisions.md) — Human-maintainer decision log (including three-tier mission metrics, Layer-2 closure, and collaboration upgrades).
+- [`docs/decisions.md`](../decisions.md) — Shared Maintainer & Lead decision log (Chinese-only; maintained primarily for AI agents and internal maintainers, distilling binding architectural, doctrinal, workflow, and compatibility decisions from all maintainers).
 
 ## 2. Engineering & Contributor Manuals (Timeless)
 - [`CONTRIBUTING_EN.md`](../../CONTRIBUTING_EN.md) — **3-Minute No-Code Lawyer/Student Guide (Human-in-the-Loop)**, collaboration rules, and Lean 4 / Python PR verification.
-- [`.agents/skills/README.md`](../../.agents/skills/README.md) — **Official 6-Module Agent Skills Suite & 3-Sentence Prompt**: unified triage, legal review, high-autonomy Lean 4 formalization, domain/statute lead coordination, 3-track PR audit, and RSI governance.
+- [`.agents/skills/README.md`](../../.agents/skills/README.md) — **Official Agent Skills Suite & 3-Sentence Prompt**: unified triage, legal review, high-autonomy Lean 4 formalization, domain/statute lead coordination, progressive diff-driven PR audit, RSI governance, and reader-aware clear writing.
 - [`docs/architecture.md`](../architecture.md) — Formal kernel, departmental layout (`CnLaw/Semantics/<Dept>/`), multi-interpretation, interpretive authority, and spatiotemporal validity overview.
 - [`developer-guide.md`](developer-guide.md) — Toolchain setup, verification pipeline, sharded builds, offline citation index, and statute onboarding.
-- [`maintainer-playbook.md`](maintainer-playbook.md) — PR triage, consolidated 3-track audit, fork CI approval, CODEOWNERS routing, Owner RSI governance ([`scripts/repo_rsi_digest.py`](../../scripts/repo_rsi_digest.py)), and release management.
+- [`maintainer-playbook.md`](maintainer-playbook.md) — Flat co-ownership & active stewardship, PR triage, progressive diff-driven PR review overview, fork CI approval, CODEOWNERS routing, Maintainer & Lead RSI governance ([`scripts/repo_rsi_digest.py`](../../scripts/repo_rsi_digest.py)), and release management.
 - [`docs/external-identifiers.md`](../external-identifiers.md) — Cross-jurisdiction identifiers (`/cn/...`) and `awesome-formal-law` schema alignment.
 
 ## 3. Roadmap, Live Dashboard & Interactive Review Center (Dynamic)

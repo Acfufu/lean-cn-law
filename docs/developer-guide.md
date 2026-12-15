@@ -11,7 +11,7 @@ lean-cn-law/
 ├── .agents/skills/         # 官方 6 模块 Agent Skills 套件与索引（面向所有兼容 AI 助手）
 ├── corpus/                 # 官方规范性文本逐字原文 + manifest.json（仅通过 fetch_corpus.py 更新）
 ├── CnLaw/
-│   ├── Kernel/             # 手写核心原语（Basic, Fault, Norm, Index, Interpretation, InterpretiveAuthority, Organization）
+│   ├── Kernel/             # 手写核心原语（Basic, Fault, Norm, Index, Edition, TemporalValidity, LawSource, LegalModel, TextPosition, TimePeriod, StatutoryHolidayCalendar, Allocation, VotingThreshold, RulePair, ThresholdChange, Organization, Interpretation, InterpretiveAuthority 等）
 │   ├── Generated/          # scripts/build_skeleton.py 自动生成（按法律部门分目录），严禁手改！
 │   ├── Semantics/          # 手写深度语义建模与修法补丁定理（按 8 大目录 CnLaw/Semantics/<Dept>/ 维护）
 │   ├── Findings/           # 全网扫描与深度证成的机器证明汇总模块
@@ -32,9 +32,9 @@ lean-cn-law/
 │   ├── repo_rsi_digest.py  # Owner RSI 治理健康度摘要与高信噪比 Issue/PR 标签分流引擎
 │   ├── sync_contributors.py # 汇总提交、PR、Issue 及讨论与逐行审查评论的作者，刷新网站与双语 README 贡献者墙
 │   ├── test_labor_corpus.py # 官网抓取范围及局部废止回归测试
-│   ├── tests/              # 官网正文抽取、民事语料防篡改、贡献者同步与仓库基建单元测试
-│   ├── lean_inventory.lean # 用 Lean 原生解析器及编译后声明元数据核对公开定理与审计清单
-│   ├── verify.py           # 核心核验套件（语料、测试、Lean 构建与公理审计）
+│   ├── tests/              # 官网正文抽取、民事语料防篡改、贡献者同步与仓库基建单元测试（目录布局见 scripts/README.md，含 generation/、verification/、reporting/）
+│   ├── check_semantics_conformance.py # Semantics 架构、法源、版别与 scripts/**/*.lean 边界的增量门禁（驱动 CnLawNormVerify/Conformance.lean）
+│   ├── verify.py           # 核心核验套件（语料、测试、Lean 构建、CnLawNormVerify/Inventory.lean 清单与公理审计）
 │   └── verify_all.py       # 本地全量验收入口，复用 CI 核验阶段
 ├── reports/                # 骨架审计统计 JSON（自动生成）
 ├── results/                # 对齐 lexifina/lean-us-law SCHEMA.md 的结构化缺陷表（自动生成）
@@ -151,14 +151,17 @@ UTF-8 JSON 输出含查询日期 `as_of` 和稳定排序的 `candidates`。每�
 - **Python 环境**：Python 3.10+（CI 使用 3.12）。
 - **Windows / WSL 环境注意**：在 Windows 开发机上，Lean 工具链位于 WSL（`~/.elan/bin`），请按下文顺序运行全量核验，**切勿并发启动多个 `lake build` 进程**以免触发 Lake 文件锁冲突。
 
-在专题分支上提交或提请审查前，请在仓库根目录安装固定版本的 Z3 依赖并运行全量验收。将 `<base-ref>` 替换为本次变更要比较的本地基线提交或引用。
+在专题分支上开发与提请审查时，请在仓库根目录安装固定版本的 Z3 依赖，并按**提交前**与**提交进入本地 `HEAD` 后**两阶段运行验收（`<base-ref>` 替换为本次变更要比较的本地基线提交或引用）：
 
 ```sh
 python -m pip install -r scripts/search-requirements.txt
+# 1) 提交前（或每次更新工作区后）：运行全量本地核验
 python scripts/verify_all.py --base "<base-ref>"
+# 2) 变更进入本地 HEAD 后、提请审查（Ready）前：运行增量语义架构门禁（仅检查 base..HEAD 已提交改动；追加或 amend 提交后须重跑）
+python scripts/check_semantics_conformance.py --base "<base-ref>"
 ```
 
-在 `main` 上执行无基线核验时，安装相同依赖后运行 `python scripts/verify_all.py --no-base`。PR 的 CI 核验使用实际检出的合并提交的第一父提交 `HEAD^1`。
+在 `main` 上执行无基线核验时，安装相同依赖后运行 `python scripts/verify_all.py --no-base` 与 `python scripts/sync_registry.py --check-semantics-imports`（`check_semantics_conformance.py` 为增量差异门禁，不接受 `--no-base`；全仓盘点请使用 `--inventory`）。PR 的 CI 核验使用实际检出的合并提交的第一父提交 `HEAD^1`。
 
 `scripts/verify_all.py` 是全量验收入口，覆盖注册表、缺陷台账、站点、Z3 边界反例、贡献者墙、部门隔离冷构建、核心库与全国库。其中 `scripts/verify.py` 是核心核验套件，主要包括以下 8 项：
 1. 现行及历史语料整文件 SHA-256 核验（对比 `corpus/manifest.json`），逐一核对逐条语料目录中的所有文件；对 `fetch_corpus.SPECS` 中配置官方来源的文本，另行核对固定正文指纹及来源、版本元数据，并保留民事司法解释专项检查；
@@ -466,7 +469,7 @@ M3.5 推进两高司法解释深度可执行建模与指导性案例回放校准
    - 在 `scripts/fetch_corpus.py` 或 `scripts/civil_source_specs.json` 登记来源元数据与官方正文指纹（`expected_text_sha256`），运行 `fetch_corpus.py` 与 `build_skeleton.py` 锁定 `corpus/manifest.json` 的 SHA-256。
 3. **可执行建模与判例回放校验**：
    - 将核心规则写入 `CnLaw/Semantics/<Dept>/<Topic>/` 并与主法条文联动验证（直接检出“主法留白但解释已填补”或“跨解释口径冲突”）；
-   - 将指导性案例的核心事实与裁判要旨转化为 `scripts/judgments/<name>.lean` 可执行回放（含 `main : IO UInt32`），用于反向校准法条模型与佐证实务分歧，绝不将其改造成个案裁判打分器。
+   - 将指导性案例的核心事实与裁判要旨转化为所属 `CnLaw/Semantics/`、`CnLaw/Examples/` 或 `CnLawNormVerify/` 模块中的可执行校准与回归证明（历史 `scripts/judgments/*.lean` 仅保留既有回归并允许删除式迁出，CI 增量门禁拒绝在 `scripts/` 下新增或改写 `.lean` 文件，详见 [`scripts/README.md`](../scripts/README.md)），用于反向校准法条模型与佐证实务分歧，绝不将其改造成个案裁判打分器。
 4. **严禁商业出版物污染公开仓库（绝对红线）**：
    - `local_refs/commercial_books_local_only/` 中的商业出版社专著（如出版《理解与适用》丛书、年度案例汇编、学者评析）仅可作为研究者**线下排除模型假阳性**的辅助参考；
    - **严禁**将任何受著作权保护的商业专著文件、OCR 文本或摘录片段提交至 `corpus/`、Lean 注释、Markdown 文档、Issue 评论或 PR 正文（详见 [`NOTICE`](../NOTICE) 与 [`GOVERNANCE.md`](../GOVERNANCE.md)）。
@@ -630,7 +633,7 @@ check_card
 
 文件头列法条范围、版本及导航；按款组织类型、模型、首次使用处的法源及解释关联、回归证明。只使用一次的原文或解释可内联，复用时直接引用既有声明，不集中抄录所有法源或让作者维护平行的核验清单。不同版本同一法律模式优先共用计算，分别保留版本证据与实际适用范围。 复用 `Kernel.Edition.Version`、`Selection`、`lookup` 和 `Event`：法律统一管理版别；专题限定已核对范围。按日唯一记录仅表明文本在记录中生效，个案过渡适用另查；缺失或冲突不默认现行版。沿革用正文摘要及结构路径关联真实前后条文；法典化中的终止版别和仍有效但提供来源的规范分开登记，未记录与明确新增/删除区分。使用充分且可读的中文注释，讲清法律含义、前提、计量单位、已证性质与适用边界。
 
-区分法条明文、配套规范、有权解释、建模假设及外部事实；解释依据不是被采纳的法律结论。缺证或有竞争解释时不得静默固定结果，使用既有 Interpretation/Candidate 与 InterpretiveAuthority 机制。 审阅投票采用独立的 `CnLaw.Interpretation.ReviewVote`（模块 `CnLaw.Kernel.InterpretationReview`），以精确版别法源、具体解释及内容版本、可选候选标识、审阅轮次、出处和既有投票计数记录精确支持比例；普通 Reading 无需虚构 Candidate。NormVerify 的具体覆盖缺口与结构化分歧、缺证等原始输入诊断可通过同一 ReviewTarget 独立进入复核，不把发现当作法律解释。即便全数支持，未核验解释仍不得进入现行规则集；有权机关的法定表决必须另有法源与权限、程序证据。不得从同名术语推定跨法适用，也不得为通过证明改变真实法律前提。普通 Semantics 不导入全国抽取 Norm 或 NormVerify；独立核验侧通过已审核法源快照和实际模型做定位、条件及结果比较。执行 `python3 scripts/build_norm_verify.py --check`、`lake build CnLaw.Generated.NormVerify CnLawNormVerify` 及全仓核验。真实样本、合成反例与历史无结构化数据分别记录，定位成功并非法律一致；缺少 Norm 或独立比较作为待核验状态而非自动阻断新模型。已声明的类型化枚举及组织主体投影若能解析到唯一审核快照，新增或修改文件的这些确定性对照必须通过 `python3 scripts/build_norm_verify.py --required-base <base>`，失败阻塞 CI；其余未覆盖方面、历史文本和缺证仍单独报告。门禁从编译声明和已审核版本装配临时驱动，不将全部 advisory 核验变成必过。 `--report --coverage-base <base>` 对新增/修改主条法源列出实际抽取记录的覆盖范围：结构化枚举、仅主体、仅引文、无证、未读、空抽取。覆盖记录不等于原文完整或所有法律判断均获确认；辅引不自动扩大形式化范围。已生成投影基线以精确法源、类型和方面检查，重命名保留同一范围，不能静默删除已审投影。新增或修改的整个 Semantics 文件（包括 Shared）必须通过架构门禁：实质定义与表示类型关联完整解释和法源，纯辅助定义以 `@[legal_auxiliary "具体理由"]` 分类，普通模型不得依赖抽取或核验模块。未改动的历史文件分部门迁移。运行 `python3 scripts/check_semantics_conformance.py --base <base-commit>`。NormVerify 与结构门禁分离；上述确定性投影以外的核验仍作为审阅提示，独立审阅者必须明确处理差异和缺证。
+区分法条明文、配套规范、有权解释、建模假设及外部事实；解释依据不是被采纳的法律结论。缺证或有竞争解释时不得静默固定结果，使用既有 Interpretation/Candidate 与 InterpretiveAuthority 机制。 审阅投票采用独立的 `CnLaw.Interpretation.ReviewVote`（模块 `CnLaw.Kernel.InterpretationReview`），以精确版别法源、具体解释及内容版本、可选候选标识、审阅轮次、出处和既有投票计数记录精确支持比例；普通 Reading 无需虚构 Candidate。NormVerify 的具体覆盖缺口与结构化分歧、缺证等原始输入诊断可通过同一 ReviewTarget 独立进入复核，不把发现当作法律解释。即便全数支持，未核验解释仍不得进入现行规则集；有权机关的法定表决必须另有法源与权限、程序证据。不得从同名术语推定跨法适用，也不得为通过证明改变真实法律前提。普通 Semantics 不导入全国抽取 Norm 或 NormVerify；独立核验侧通过已审核法源快照和实际模型做定位、条件及结果比较。变更进入本地 `HEAD` 后执行只读检查 `python3 scripts/build_norm_verify.py --check`、`--required-base <base>`、`--require-complete-base <base>` 与 `norm_verify_advisory.py`；当修改 `@[norm_projection]`、NormVerify 登记、已纳入生成基线的词义映射或其他生成输入（或 `--check` 报告生成物过期）时，先运行 `python3 scripts/build_norm_verify.py` 重新生成并执行 `lake build CnLaw.Generated.NormVerify CnLawNormVerify`，再重跑只读检查与全仓核验。真实样本、合成反例与历史无结构化数据分别记录，定位成功并非法律一致；缺少 Norm 或独立比较作为待核验状态而非自动阻断新模型。已声明的类型化枚举及组织主体投影若能解析到唯一审核快照，新增或修改文件的这些确定性对照必须通过 `python3 scripts/build_norm_verify.py --required-base <base>`，失败阻塞 CI；其余未覆盖方面、历史文本和缺证仍单独报告。门禁从编译声明和已审核版本装配临时驱动，不将全部 advisory 核验变成必过。 `--report --coverage-base <base>` 对新增/修改主条法源列出实际抽取记录的覆盖范围：结构化枚举、仅主体、仅引文、无证、未读、空抽取。覆盖记录不等于原文完整或所有法律判断均获确认；辅引不自动扩大形式化范围。已生成投影基线以精确法源、类型和方面检查，重命名保留同一范围，不能静默删除已审投影。新增或修改的整个 Semantics 文件（包括 Shared）必须通过架构门禁：实质定义与表示类型关联完整解释和法源，纯辅助定义以 `@[legal_auxiliary "具体理由"]` 分类，普通模型不得依赖抽取或核验模块。未改动的历史文件分部门迁移。运行 `python3 scripts/check_semantics_conformance.py --base <base-commit>`。NormVerify 与结构门禁分离；上述确定性投影以外的核验仍作为审阅提示，独立审阅者必须明确处理差异和缺证。
 
 新增或修改 Semantics 中以 `LegalModel (List α)` 表示的明列范围，必须关联同一专题、同一实际模型的 `LegalModel.EnumerationMapping`：Lean 证明词组非空且不重复、映射值恰好覆盖明列对象，工具验证词组出现在版本原文中（同法同版的明确配套子款亦可提供词项）。非递归、无类型参数及索引的法律 `inductive` 构造子类别（含带载荷的和类型，不含纯记录）也受门禁：每一构造子须被至少一份实际版别映射覆盖，非明列的范围外或技术状态须说明理由，不能同时标作明列值。各版明列范围可小于类型全集；带载荷构造子的法定参数范围须在明确的类型化名单中核验，不以构造子头覆盖推定所有参数。组合值（如职务与人数）映射完整配对，门禁识别实际组合值中的嵌套构造子，不以两个边缘名单代替关联关系。需注入真实抽取的 `EnumerationProjection` 在本专题用 `@[norm_projection]` 专用核验描述（不当作法律模型或法律辅助），生成器从实际绑定自动发现，通用核验才读取抽取数据；不为每部法律新增核验手写文件。定理的命题须依赖已绑定法律模型；纯辅助证明声明理由，不重复绑定法源。纯模型反例采用匿名 example 和局部 let，不标法律属性；legal_auxiliary 仅用于非法律判断的计算辅助定义，通用回归复用并以有限必要为准，不将证明等同于法律解释正确。工程 Lean 驱动已归入 `CnLawNormVerify` 中独立的工具模块，普通 Semantics 不得依赖核验库，且其根入口不导入工程工具模块；核心 Python 实现按 `scripts/generation`、`scripts/verification`、`scripts/reporting` 归类，原命令只保留薄入口。历史 scripts 手写 Lean 仅允许删除式迁移，不增添新的法律专用代码。
 

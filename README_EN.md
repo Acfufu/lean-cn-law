@@ -108,17 +108,17 @@ Check the roadmap and community work for overlap, then complete and verify one s
 Ask when you need my judgment and confirm before publishing on my behalf.
 ```
 
-The repository's [six official skills](.agents/skills/README.md) adapt automatically to your setup: coding agents check for overlap, implement, and verify, while browser-only readers can review legal questions directly.
+The repository's [official Agent Skills suite](.agents/skills/README.md) adapts automatically to your setup: coding agents check for overlap, implement, and verify, while browser-only readers can review legal questions directly.
 
-### Option 3: Join the Community WeChat Group
+### Option 3: Join the Community WeChat Group & Discussions
 
-Legal specialists, practitioners, and open-source maintainers are warmly invited to scan the QR code below (click the image if it has expired to view the latest live QR code):
+Legal specialists, practitioners, and open-source maintainers are warmly invited to scan the QR code below to join the community WeChat group (click the image if it has expired to view the latest live QR code):
 
 <p>
   <a href="https://lean-cn-law.com/wechat/"><img src="site/assets/wechat-group-qr.png" width="200" alt="Lean CN Law Community WeChat Group QR Code"></a>
 </p>
 
-For general inquiries and doctrinal review, email [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com); for institutional partnerships, email [`partners@lean-cn-law.com`](mailto:partners@lean-cn-law.com).
+If you have contributed to the community or find this project valuable and haven't starred it yet, clicking ★ at the top right helps more legal scholars, practitioners, and engineers discover this open-source effort—and we welcome you to exchange ideas anytime in the WeChat group and [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions). For general inquiries and electronic certificates, email [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com); to join as a Maintainer or domain lead, email [`join@lean-cn-law.com`](mailto:join@lean-cn-law.com); for institutional partnerships, email [`partners@lean-cn-law.com`](mailto:partners@lean-cn-law.com).
 
 ---
 

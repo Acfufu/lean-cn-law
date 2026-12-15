@@ -1,6 +1,6 @@
 # 参与贡献指南（Contributing to LEAN-CHINA-LAW）
 
-欢迎法学研究者、立法工作者、法官、律师、法学院师生、财税与人力从业者、Lean 4 / 软件工程师以及关注公共法学的读者共同参与。项目由社区**平等共建**——用 GitHub 账号留一条评论、回复一则讨论、创建公开任务卡、提交代码或参与评审，都同等计入[贡献者墙](README.md#contributors)（按账号去重并按字母排序，详见[同步范围](docs/maintainer-playbook.md)）。完成有效贡献后，也可致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 申领官方电子证书（来信请附上贡献链接或 GitHub 账号，并**写明希望印在证书上的署名**——真实姓名、中英文名或常用网名均可）。
+欢迎法学研究者、立法工作者、法官、律师、法学院师生、财税与人力从业者、Lean 4 / 软件工程师以及关注公共法学的读者共同参与。项目由社区**平等共建**——用 GitHub 账号留一条评论、回复一则讨论、创建公开任务卡、提交代码或参与评审，都同等计入[贡献者墙](README.md#contributors)（按账号去重并按字母排序，详见[同步范围](docs/maintainer-playbook.md)）。完成有效贡献后，也可致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 申领官方电子证书（来信请附上贡献链接或 GitHub 账号，并**写明希望印在证书上的署名**——真实姓名、中英文名或常用网名均可）；如果还没给仓库点过 Star，也欢迎顺手为 [`lean-cn-law/lean-cn-law`](https://github.com/lean-cn-law/lean-cn-law) 点亮一颗 ★ 并加入[社区微信群](https://lean-cn-law.com/wechat/)或 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) 与大家多多交流。
 
 ---
 
@@ -17,11 +17,11 @@
 社区法学复核**完全平等，不设任何人工等级或头衔区分**，一律以官方规范依据与法理说理为准。所有去重后的漏洞与线索统一归口于在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html)（实时覆盖矩阵见 [**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html)），按复核进度分为两类：
 
 - **复查已有结论**：审阅 [`docs/findings-for-public.md`](docs/findings-for-public.md) 与 [`docs/amendment-proposals.md`](docs/amendment-proposals.md)，对已定性结论作对抗复核，检查是否遗漏新近生效的司法解释、部门规章或指导性案例；
-- **核对机器初筛的线索**：直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按八大法律部门与“是否已附 Lean 4 数学证明”一键筛选，或前往长期维护的 [**`legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 与 [**`needs-legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review)（含 [全国 300 部法律语义扫雷分册总览](reports/national_300_semantic_audit/README.md) 与 [全网 Z3 数值求解报告](reports/national_300_z3_audit.md)）。
+- **核对机器初筛的线索**：直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按八大法律部门与“是否已附 Lean 4 数学证明”一键筛选，或前往长期维护的 [**`legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 与 [**`needs-legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review)（含 [全国 300 部法律条文语义初筛分册总览](reports/national_300_semantic_audit/README.md) 与 [全国法律数值与边界自动排查报告](reports/national_300_z3_audit.md)）。
 
 下面任意一点都值得单独反馈。
 1. **语境与解释核查**：是否已有现行司法解释、行政法规、部门规章、登记规范或指导性案例填补或澄清该情形？
-2. **三类性质判断**：这条线索属于真正的**立法技术瑕疵**（`legislativeDefect`）、**待补解释空白**（`interpretiveGap`），还是立法者有意保留给法官衡平的**有意留白**（`constructiveLeave`）？
+2. **三类性质判断**：这条线索属于真正的**立法技术瑕疵**（如罚则倒挂、数值断崖、程序死锁）、**待补解释空白**（有待司法或行政解释明确），还是立法者有意保留给法官衡平的**立法有意留白**？
 3. **修法建议把关**：若已有修法建议草案，是否符合我国立法技术规范、是否存在实务副作用？
 
 如果发现模型漏掉了条件，直接在原帖写下“原来的前提、我补充的依据、结论会怎样变”。附上题目编号或链接，方便后续核对[处理进展](https://lean-cn-law.com/review.html)。
@@ -37,7 +37,7 @@
 需要我判断时再问，代我公开发布前先确认。
 ```
 
-仓库内置的[六个官方技能](.agents/skills/README.md)会按您的目标自动分工：能运行代码的助手会查重、按专题实现并完成本地核验；仅用浏览器也可直接从[抽三题试试](https://lean-cn-law.com/pilot.html)或[按问题复核](https://lean-cn-law.com/review.html)入手，指出一处会改变判断的条件（浏览器草稿保存在本地，点题目里的反馈链接即可公开留言）。
+仓库内置的[官方 Agent Skills 套件](.agents/skills/README.md)会按您的目标自动分工：能运行代码的助手会查重、按专题实现并完成本地核验；仅用浏览器也可直接从[抽三题试试](https://lean-cn-law.com/pilot.html)或[按问题复核](https://lean-cn-law.com/review.html)入手，指出一处会改变判断的条件（浏览器草稿保存在本地，点题目里的反馈链接即可公开留言）。
 
 如果您关注某条[社区讨论](https://github.com/lean-cn-law/lean-cn-law/discussions)，直接贴上链接即可：助手会核对原帖回复、[看板卡片](https://github.com/orgs/lean-cn-law/projects/1)与关联 PR，补齐缺失证据并整理复现结果或可直接发布的回复草稿，无需先认领整个部门。
 
@@ -94,14 +94,17 @@
    - 确保已安装与 [`lean-toolchain`](lean-toolchain) 一致的 Lean `v4.36.0` 与 Python 3.10+。运行 `python -m pip install -r scripts/search-requirements.txt` 安装边界求解器。
    - `CnLaw/Generated/`、`reports/`、`results/` 与自动生成的站点 HTML 页面只通过脚本更新；若修改了由 `build_site.py` 渲染的文档页面（如 `ROADMAP.md`、`CONTRIBUTING.md`、`developer-guide.md`、`maintainer-playbook.md`、`audit-log.md`），请运行 `python scripts/build_site.py --exclude-phase3` 同步对应 HTML。
    - 若 CI 提示生成文件未同步，可从运行摘要下载 `generated-files-patch`，在 PR 分支根目录用 `git apply` 应用并提交。
-   - 在提交审查或由 `Draft` 转为 `Ready for review` 前，在仓库根目录运行全量核验。将 `<base-ref>` 替换为本次 PR 要比较的本地基线提交或引用。
+   - 在专题分支上分**提交前**与**变更进入本地 `HEAD` 后、提请审查（Ready）前**两阶段在仓库根目录运行全量核验与增量语义架构门禁（`<base-ref>` 替换为本次 PR 要比较的本地基线提交或引用）：
      ```sh
+     # 1) 提交前（或每次更新工作区后）：运行全量本地核验
      python scripts/verify_all.py --base "<base-ref>"
+     # 2) 变更进入本地 HEAD 后、提请审查（Ready）前：运行增量语义架构门禁（仅检查 base..HEAD 已提交改动；追加或 amend 提交后须重跑）
+     python scripts/check_semantics_conformance.py --base "<base-ref>"
      ```
-     在 `main` 上执行无基线核验时，改用 `python scripts/verify_all.py --no-base`。
-   - 判例回放放在 `scripts/judgments/` 目录直属的 `.lean` 文件中，注明裁判来源与核对争点，提供 `main : IO UInt32`（非零退出码表示核对失败）。回放可用匿名 `example` 或私有定理；可复用的公开定理放在 `CnLaw/`。单独复测时执行 `lake build` 后运行 `lake env lean --run scripts/judgments/<文件名>.lean`。
+     在 `main` 上执行无基线核验时，改用 `python scripts/verify_all.py --no-base` 与 `python scripts/sync_registry.py --check-semantics-imports`（`check_semantics_conformance.py` 为增量差异门禁，不接受 `--no-base`；全仓盘点请使用 `--inventory`）。
+   - 新的判例校准或回归证明应直接置于所属 `CnLaw/Semantics/`、`CnLaw/Examples/` 或 `CnLawNormVerify/` 模块；历史 `scripts/judgments/*.lean` 仅作存量回归保留（支持删除式迁出，CI 增量门禁拒绝在 `scripts/` 下新增或改写 `.lean` 文件，详见 [`scripts/README.md`](scripts/README.md)）。单独复测存量回放可执行 `lake build` 后运行 `lake env lean --run scripts/judgments/<文件名>.lean`。
 3. **独立审查与文档索引**
-   - PR 就绪后，由一名未参与撰写的独立审查者同步覆盖法条忠实度、形式化与工程严谨性、立法技术与双语表达三个维度，实质问题解决后给出 `VERDICT: CONVERGED`；外部 Fork PR 由维护者完整审阅差异后核准 CI。
+   - PR 就绪后，由一名未参与撰写的独立审查者按 [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](.agents/skills/lean-cn-law-pr-review/SKILL.md) 执行渐进式审查（必查意图对齐、全系统对齐与安全底线，并按 diff 仅加载命中的专项与高影响清单），实质问题解决后给出 `VERDICT: CONVERGED`；外部 Fork PR 由维护者完整审阅差异后核准 CI。
    - 更多文档见：最高准则 [`AGENTS.md`](AGENTS.md) · 开源治理 [`GOVERNANCE.md`](GOVERNANCE.md) · 开发者指南 [`docs/developer-guide.md`](docs/developer-guide.md) · 维护者手册 [`docs/maintainer-playbook.md`](docs/maintainer-playbook.md) · 实时状态 [`docs/STATUS.md`](docs/STATUS.md) · 决策记录 [`docs/decisions.md`](docs/decisions.md) · PR 清单 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)。
 
 ### 按法律部门构建试点模块
@@ -121,4 +124,14 @@
 python scripts/check_department_builds.py
 ```
 
-提交前仍须完整通过上述全部核验命令。
+提交前完成全量本地核验；变更进入本地 `HEAD` 后、提请审查前完成增量语义架构门禁。
+
+---
+
+## 四、完成贡献之后：点亮 Star、加入社区交流与持续共治
+
+每一次复核、讨论回复或 PR 都是推动这项公益基础设施向前一步的真实力量。完成参与之后，欢迎继续与社区同行：
+
+1. **顺手点亮仓库 Star**（如果还没点过）：若您还没有给 [`lean-cn-law/lean-cn-law`](https://github.com/lean-cn-law/lean-cn-law) 点过 Star，欢迎顺手在仓库页面右上角点亮一颗 ★——每一颗 Star 都能让更多法学研究者、实务律师、立法关注者与开发者看见并加入这项纯公益开源事业。
+2. **加入社区多多交流**：欢迎通过实时更新的入口 [`https://lean-cn-law.com/wechat/`](https://lean-cn-law.com/wechat/) 加入 **Lean CN Law 社区微信群**，也欢迎常来 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) 与各地法律人、学者和开发者切磋法理、分享实务观察与工程想法（项目的方向与规则由所有参与者共同决定，随时欢迎提出建议或不同看法）。
+3. **申领电子证书与承担更多角色**：完成有效贡献后，可致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 申领官方电子证书（附贡献链接或 GitHub 账号，并写明希望印在证书上的署名）；如愿意持续深耕，欢迎随时借助 [`lean-cn-law-pr-review`](.agents/skills/lean-cn-law-pr-review/SKILL.md) 参与独立 PR 审查成长为 **Maintainer**（维护者主动领航与评审实操见[维护者手册](docs/maintainer-playbook.md)），或在 [社区分工讨论 #1735](https://github.com/lean-cn-law/lean-cn-law/discussions/1735) 举手、致信 [`join@lean-cn-law.com`](mailto:join@lean-cn-law.com) 担任单部法律、部门法、技术或社区负责人。

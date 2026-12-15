@@ -305,7 +305,7 @@ def _is_cross_dept_dropdown(value: str) -> bool:
     if not value:
         return False
     low = value.lower().strip()
-    return "跨部门" in value or "cross-department" in low or "跨省市" in value or "m3.6" in low
+    return "跨部门" in value or "cross-department" in low or "跨省市" in value or "cross-province" in low or "m3.6" in low
 
 
 def _match_department_from_dropdown(value: str) -> str | None:
@@ -403,7 +403,13 @@ def classify_issue(
             # Check target path field (legal_review.yml) or title/citation
             target_text = ""
             for heading, val in sections.items():
-                if "涉及的文件路径" in heading or "Target File" in heading or "涉及的官方成文法" in heading:
+                if (
+                    "涉及的法律名称与条号" in heading
+                    or "Law & Article" in heading
+                    or "涉及的文件路径" in heading
+                    or "Target File" in heading
+                    or "涉及的官方成文法" in heading
+                ):
                     target_text += "\n" + val
             inferred = infer_department_from_text(target_text or f"{title}\n{body}")
             if len(inferred) == 1:
@@ -741,6 +747,11 @@ def review_stage(pr: dict[str, Any]) -> str:
         return "Legal review"
     if pr.get("approved_head"):
         return "Recheck before merge"
+    hi_state = pr.get("high_impact_audit") or evaluate_high_impact_audit(pr)
+    if hi_state == "MISSING":
+        return "High-impact audit required"
+    if hi_state == "UNKNOWN":
+        return "High-impact audit unknown"
     if pr.get("independent_converged_head") is True:
         return "Independent audit converged"
     if pr.get("approval_seen"):
@@ -1233,31 +1244,153 @@ _AUDIT_TRACK = re.compile(
     r"((?:[ \t\u3000。\x00]+(?![ \t\u3000。\x00/／|｜]).*)?)$"
 )
 _AUDIT_SIGNATURE = re.compile(r"<sub>[^<>]*</sub>")
-_AUDIT_VERDICT = re.compile(r"^(?:\*\*|__)?VERDICT:")
+_AUDIT_VERDICT = re.compile(r"^ {0,3}(?:\*\*|__)?VERDICT:")
 _AUDIT_CONVERGED = {
     "VERDICT: CONVERGED", "**VERDICT: CONVERGED**", "__VERDICT: CONVERGED__",
     "VERDICT: **CONVERGED**", "VERDICT: __CONVERGED__",
 }
 # Markdown emphasis uses underscores, which are outside the status word.
 _AUDIT_CONFLICT = re.compile(r"(?<![A-Z0-9a-z])(?:BLOCK|FAIL|CHANGES_REQUIRED)(?![A-Z0-9a-z])")
+_AUDIT_UNVERIFIED = re.compile(r"(?<![A-Z0-9a-z])UNVERIFIED(?![A-Z0-9a-z])")
+_AUDIT_ANY_CONFLICT = re.compile(r"(?<![A-Z0-9a-z])(?:BLOCK|FAIL|CHANGES_REQUIRED|UNVERIFIED)(?![A-Z0-9a-z])")
+_AUDIT_TOP_BULLET = re.compile(r"^- \*\*([^*]+)\*\*:?[ \t]+(.*)$")
+_AUDIT_ANY_BULLET = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+\*\*([^*]+)\*\*(?::[ \t]*|[ \t]+)(.*)$")
+_AUDIT_LIST_START = re.compile(r"^ {0,3}(?:[-*+]|\d+[.)])[ \t]+(.*)$")
+_AUDIT_V2_STATUS = re.compile(
+    r"^(?:\*\*|__)?(PASS|BLOCK|UNVERIFIED)(?:\*\*|__)?(?:([ \t\u3000—–\-:：。/／|｜\x00].*)|)$"
+)
+_AUDIT_V2_SCOPE = re.compile(r"^\*\*Scope\*\*:[ \t]*(.*)$")
+_AUDIT_V2_HIGH_IMPACT = re.compile(r"^\*\*High-Impact\*\*:[ \t]*(.*)$")
+_AUDIT_V2_MICRO_RSI = frozenset({"**Micro-RSI**", "### Micro-RSI"})
+_V2_CORE = frozenset({"Intent", "System", "Safety"})
+_V2_TRACKS = frozenset({"S", "K", "E", "W", "G"})
+_V2_HIGH_IMPACT_KEY = "High-Impact"
+_V2_ALL_KEYS = _V2_CORE | _V2_TRACKS | {_V2_HIGH_IMPACT_KEY}
+_AUDIT_RATIONALE_CONTENT = re.compile(r"[0-9A-Za-z\u4e00-\u9fff]")
+_AUDIT_HEAD_SHA = re.compile(r"[0-9a-f]{40}")
 _AUDIT_HIDDEN = re.compile(
-    r"^ {0,3}(?P<fence>(?P<mark>[`~])(?P=mark){2,})[^\n]*(?:\n|\Z)"
-    r"[\s\S]*?(?P<fence_end>^ {0,3}(?P=fence)(?P=mark)*[ \t]*$|\Z)"
-    r"|^ {0,3}(?i:<(?P<code>pre|code)(?=[\s>])[^>]*>[\s\S]*?"
+    r"^(?: {0,3}| {0,3}(?:[-*+]|\d+[.)])[ \t]+)(?P<fence>(?P<mark>[`~])(?P=mark){2,})[^\n]*(?:\n|\Z)"
+    r"[\s\S]*?(?P<fence_end>^[ \t]*(?P=fence)(?P=mark)*[ \t]*$|\Z)"
+    r"|^(?: {0,3}| {0,3}(?:[-*+]|\d+[.)])[ \t]+)(?i:<(?P<code>pre|code)(?=[\s>])[^>]*>[\s\S]*?"
     r"(?P<code_end></(?P=code)[ \t]*>|\Z))[^\n]*"
     r"|(?P<comment><!--[\s\S]*?)(?P<comment_end>-->|\Z)"
-    r"|^ {0,3}>[^\n]*(?:\n(?![ \t]*$| {0,3}#{1,6}(?:[ \t]|$))[^\n]+)*",
+    r"|^(?: {0,3}| {0,3}(?:[-*+]|\d+[.)])[ \t]+)>[^\n]*(?:\n(?![ \t]*$| {0,3}#{1,6}(?:[ \t]|$)| {0,3}(?:[-*+]|\d+[.)])[ \t]+| {0,3}[`~]{3})[^\n]+)*",
     re.MULTILINE,
 )
+_AUDIT_HTML_LINE = re.compile(r"^[ \t]*(?:(?:[-*+]|\d+[.)])[ \t]+)?<")
+_AUDIT_INLINE_CODE_TAG = re.compile(r"(?i)<(?:pre|code)(?=[\s>])")
 
 
-def _audit_verdict(body: str, head: str) -> str | None:
-    """Recognize a full-SHA heading, three ordered PASS lines and one final verdict.
+def _has_disallowed_html(lines: list[str]) -> bool:
+    return any(_AUDIT_HTML_LINE.match(line) or _AUDIT_INLINE_CODE_TAG.search(line) for line in lines)
 
-    Tables, HTML comments and an optional final signature are allowed.
-    Quoted or code examples cannot supply or complete a positive audit.
+
+def _strip_list_nested_hidden(text: str) -> tuple[str, bool, bool]:
+    """Detect and strip blockquotes or fenced code blocks indented inside list continuations.
+
+    Top-level 4-space indented lines outside list context remain untouched so standalone
+    indented code blocks (e.g. ``    VERDICT: CHANGES_REQUIRED``) keep non-verdict semantics.
+    """
+    out: list[str] = []
+    in_list = False
+    in_quote = False
+    fence_char = ""
+    fence_len = 0
+    html_tag = ""
+    has_example = False
+    incomplete = False
+    for line in text.split("\n"):
+        if fence_char:
+            stripped = line.strip()
+            if stripped and set(stripped) == {fence_char} and len(stripped) >= fence_len:
+                fence_char = ""
+                fence_len = 0
+            continue
+        if html_tag:
+            if re.search(rf"(?i)</{html_tag}[ \t]*>", line):
+                html_tag = ""
+            continue
+        if in_quote:
+            if (
+                not line.strip()
+                or re.match(r"^ {0,3}#{1,6}(?:[ \t]|$)", line)
+                or _AUDIT_LIST_START.match(line)
+                or re.match(r"^ {0,3}[`~]{3}", line)
+            ):
+                in_quote = False
+            elif line[:1] in {" ", "\t"} or line.lstrip(" \t").startswith(">"):
+                continue
+            else:
+                in_quote = False
+        if _AUDIT_LIST_START.match(line):
+            in_list = True
+            out.append(line)
+            continue
+        if in_list:
+            if not line.strip():
+                out.append(line)
+                continue
+            if line[:1] in {" ", "\t"}:
+                stripped = line.lstrip(" \t")
+                fm = re.match(r"^([`~]{3,})", stripped)
+                if fm:
+                    has_example = True
+                    fence_char = fm.group(1)[0]
+                    fence_len = len(fm.group(1))
+                    continue
+                hm = re.match(r"(?i)^<(pre|code)(?=[\s>])[^>]*>", stripped)
+                if hm:
+                    has_example = True
+                    tag = hm.group(1).lower()
+                    if not re.search(rf"(?i)</{tag}[ \t]*>", stripped):
+                        html_tag = tag
+                    continue
+                if stripped.startswith(">"):
+                    has_example = True
+                    in_quote = True
+                    continue
+                out.append(line)
+                continue
+            in_list = False
+        out.append(line)
+    if fence_char or html_tag:
+        incomplete = True
+    return ("\n".join(out), has_example, incomplete)
+
+
+def _scan_visible_bullet_objections(lines: list[str]) -> tuple[bool, bool, bool]:
+    """Return ``(has_block, has_unverified, has_noncanonical)`` across visible list bullets."""
+    has_block = has_unverified = has_noncanonical = False
+    for line in lines:
+        mb = _AUDIT_ANY_BULLET.fullmatch(line)
+        if not mb:
+            continue
+        rest = mb.group(2).strip()
+        if _AUDIT_CONFLICT.search(rest):
+            has_block = True
+        elif _AUDIT_UNVERIFIED.search(rest):
+            has_unverified = True
+        if not _AUDIT_TOP_BULLET.fullmatch(line):
+            has_noncanonical = True
+    return (has_block, has_unverified, has_noncanonical)
+
+
+def _has_non_empty_rationale(tail: str) -> bool:
+    stripped = tail.strip(" \t\u3000—–-:：。.;,，\x00")
+    return bool(stripped and _AUDIT_RATIONALE_CONTENT.search(stripped))
+
+
+def _audit_details(body: str, head: str) -> tuple[str | None, str | None, bool]:
+    """Parse V1 (3-Track) and V2 (Core + Scope + optional High-Impact) audits.
+
+    Returns ``(verdict, protocol, high_impact_verified)`` where ``verdict`` is:
+    - ``"CONVERGED"`` when the full text contract passes (requires 40-hex ``head``),
+    - ``"CHANGES_REQUIRED"`` on explicit blocking verdicts or BLOCK items,
+    - ``None`` on incomplete hidden blocks or UNVERIFIED findings (unresolved),
+    - ``""`` otherwise.
     """
     body = body.replace("\r\n", "\n").strip("\n")
+    valid_head = bool(isinstance(head, str) and _AUDIT_HEAD_SHA.fullmatch(head))
     incomplete = has_example = False
 
     def hide(match: re.Match[str]) -> str:
@@ -1274,49 +1407,256 @@ def _audit_verdict(body: str, head: str) -> str | None:
         return ""
 
     visible = _AUDIT_HIDDEN.sub(hide, body)
+    visible, nested_example, nested_incomplete = _strip_list_nested_hidden(visible)
+    has_example |= nested_example
+    incomplete |= nested_incomplete
     heading = visible.partition("\n")[0].rstrip(" \t\x00")
-    expected = f"### Independent 3-Track Audit (`{head}`)"
-    if heading.startswith("### Independent 3-Track Audit") and heading != expected:
-        return ""
+    expected_v1 = f"### Independent 3-Track Audit (`{head}`)" if valid_head else ""
+    expected_v2 = f"### Independent PR Audit (`{head}`)" if valid_head else ""
+    if heading.startswith("### Independent 3-Track Audit") and heading != expected_v1:
+        return ("", None, False)
+    if heading.startswith("### Independent PR Audit") and heading != expected_v2:
+        return ("", None, False)
     if incomplete:
-        return None
+        return (None, None, False)
 
     lines = [line.lstrip("\x00").rstrip(" \t\x00") for line in visible.split("\n")]
-    lines = [line for line in lines if line]
+    lines = [line for line in lines if line.strip()]
     if lines and _AUDIT_SIGNATURE.fullmatch(lines[-1]):
         lines.pop()
     verdicts = [line for line in lines if _AUDIT_VERDICT.match(line)]
+    proto = "v2" if (valid_head and heading == expected_v2) else ("v1" if (valid_head and heading == expected_v1) else None)
     if any(_AUDIT_CONFLICT.search(line) for line in verdicts):
-        return "CHANGES_REQUIRED"
-    if (
-        has_example or heading != expected or len(verdicts) != 1
-        or verdicts[0] not in _AUDIT_CONVERGED
-        or lines[-1] != verdicts[0]
-        or any(line.lstrip(" \t").startswith("<") for line in lines)
-    ):
-        return ""
-    tracks = [line for line in lines[1:-1] if line.startswith("- **Track ")]
-    if len(tracks) == 3 and all(
-        (match := _AUDIT_TRACK.fullmatch(line)) and match[1] == str(track)
-        and not _AUDIT_CONFLICT.search(match[2])
-        for track, line in enumerate(tracks, 1)
-    ):
-        return "CONVERGED"
-    return ""
+        return ("CHANGES_REQUIRED", proto, False)
+    if any(_AUDIT_UNVERIFIED.search(line) for line in verdicts):
+        return (None, proto, False)
+
+    if proto == "v2":
+        body_lines = lines[1:-1] if (len(lines) >= 2 and lines[-1] in verdicts) else lines[1:]
+        micro_indices = [i for i, line in enumerate(body_lines) if line.lstrip(" ") in _AUDIT_V2_MICRO_RSI]
+        invalid = len(micro_indices) > 1 or any(body_lines[i] != body_lines[i].lstrip(" ") for i in micro_indices)
+        if micro_indices:
+            audit_lines = body_lines[: micro_indices[0]]
+            micro_lines = body_lines[micro_indices[0] + 1 :]
+        else:
+            audit_lines = body_lines
+            micro_lines = []
+
+        has_block = has_unverified = duplicate_item = bad_pass = False
+        for line in micro_lines:
+            stripped = line.lstrip(" \t")
+            if stripped.startswith("**Scope**") or stripped.startswith("**High-Impact**"):
+                invalid = True
+            else:
+                mb = _AUDIT_ANY_BULLET.fullmatch(line)
+                if mb and mb.group(1).strip() in _V2_ALL_KEYS:
+                    invalid = True
+                    ms = _AUDIT_V2_STATUS.match(mb.group(2).strip())
+                    if ms:
+                        if ms.group(1) == "BLOCK":
+                            has_block = True
+                        elif ms.group(1) == "UNVERIFIED":
+                            has_unverified = True
+                    elif _AUDIT_CONFLICT.search(mb.group(2)):
+                        has_block = True
+                    elif _AUDIT_UNVERIFIED.search(mb.group(2)):
+                        has_unverified = True
+
+        scope_values: list[str] = []
+        hi_values: list[str] = []
+        items: dict[str, str] = {}
+        for line in audit_lines:
+            stripped = line.lstrip(" \t")
+            if stripped.startswith("**Scope**"):
+                ms = _AUDIT_V2_SCOPE.fullmatch(line)
+                if ms:
+                    scope_values.append(ms.group(1).strip())
+                else:
+                    invalid = True
+            elif stripped.startswith("**High-Impact**"):
+                mh = _AUDIT_V2_HIGH_IMPACT.fullmatch(line)
+                if mh:
+                    hi_values.append(mh.group(1).strip())
+                else:
+                    invalid = True
+            elif stripped.startswith(("**Blocking Findings**",)):
+                invalid = True
+            elif _AUDIT_ANY_BULLET.fullmatch(line) or stripped.startswith(("- **", "* **", "+ **")):
+                mb_any = _AUDIT_ANY_BULLET.fullmatch(line)
+                mb_top = _AUDIT_TOP_BULLET.fullmatch(line)
+                if not mb_any:
+                    if _AUDIT_CONFLICT.search(stripped):
+                        has_block = True
+                    elif _AUDIT_UNVERIFIED.search(stripped):
+                        has_unverified = True
+                    invalid = True
+                    continue
+                if not mb_top:
+                    # Indented or non-'-' list markers cannot supply positive evidence,
+                    # but still propagate explicit BLOCK/UNVERIFIED objections.
+                    invalid = True
+                key = mb_any.group(1).strip()
+                rest = mb_any.group(2).strip()
+                ms = _AUDIT_V2_STATUS.match(rest)
+                if not ms:
+                    if _AUDIT_CONFLICT.search(rest):
+                        has_block = True
+                    elif _AUDIT_UNVERIFIED.search(rest):
+                        has_unverified = True
+                    invalid = True
+                    continue
+                status = ms.group(1)
+                tail = ms.group(2) or ""
+                if status == "BLOCK":
+                    has_block = True
+                elif status == "UNVERIFIED":
+                    has_unverified = True
+                elif status == "PASS":
+                    lead = tail.lstrip(" \t\u3000\x00")
+                    if lead[:1] in {"/", "／", "|", "｜"}:
+                        if _AUDIT_CONFLICT.search(tail):
+                            has_block = True
+                        elif _AUDIT_UNVERIFIED.search(tail):
+                            has_unverified = True
+                        bad_pass = True
+                    elif _AUDIT_CONFLICT.search(tail):
+                        has_block = True
+                    elif _AUDIT_UNVERIFIED.search(tail):
+                        has_unverified = True
+                    elif not _has_non_empty_rationale(tail):
+                        bad_pass = True
+                if key not in _V2_ALL_KEYS:
+                    invalid = True
+                elif key in items:
+                    duplicate_item = True
+                elif mb_top:
+                    items[key] = status
+
+        if has_block:
+            return ("CHANGES_REQUIRED", "v2", False)
+        if has_unverified:
+            return (None, "v2", False)
+        if (
+            not valid_head
+            or has_example
+            or invalid
+            or duplicate_item
+            or bad_pass
+            or len(verdicts) != 1
+            or verdicts[0] not in _AUDIT_CONVERGED
+            or lines[-1] != verdicts[0]
+            or _has_disallowed_html(lines)
+            or len(scope_values) != 1
+            or len(hi_values) > 1
+        ):
+            return ("", "v2", False)
+
+        raw_tokens = [tok.strip() for tok in scope_values[0].split(",")]
+        if (
+            not raw_tokens
+            or any(tok not in _V2_TRACKS for tok in raw_tokens)
+            or len(raw_tokens) != len(set(raw_tokens))
+        ):
+            return ("", "v2", False)
+        declared_scope = set(raw_tokens)
+
+        hi_declared = False
+        if hi_values:
+            if hi_values[0] != "REQUIRED":
+                return ("", "v2", False)
+            hi_declared = True
+
+        expected_keys = set(_V2_CORE) | declared_scope | ({_V2_HIGH_IMPACT_KEY} if hi_declared else set())
+        if set(items.keys()) == expected_keys and all(st == "PASS" for st in items.values()):
+            return ("CONVERGED", "v2", hi_declared)
+        return ("", "v2", False)
+
+    if proto == "v1":
+        body_lines = lines[1:-1] if (len(lines) >= 2 and lines[-1] in verdicts) else lines[1:]
+        v1_has_block, v1_has_unverified, v1_has_noncanonical_bullet = _scan_visible_bullet_objections(body_lines)
+        if v1_has_block:
+            return ("CHANGES_REQUIRED", "v1", False)
+        if v1_has_unverified:
+            return (None, "v1", False)
+        if (
+            not valid_head
+            or has_example
+            or v1_has_noncanonical_bullet
+            or len(verdicts) != 1
+            or verdicts[0] not in _AUDIT_CONVERGED
+            or lines[-1] != verdicts[0]
+            or _has_disallowed_html(lines)
+        ):
+            return ("", "v1", False)
+        tracks = [line for line in lines[1:-1] if line.startswith("- **Track ")]
+        if len(tracks) == 3 and all(
+            (match := _AUDIT_TRACK.fullmatch(line)) and match[1] == str(track)
+            and not _AUDIT_ANY_CONFLICT.search(match[2])
+            for track, line in enumerate(tracks, 1)
+        ):
+            return ("CONVERGED", "v1", False)
+        return ("", "v1", False)
+
+    return ("", None, False)
 
 
-def _independent_converged_head(node: dict[str, Any], author: str | None) -> bool:
+def _audit_verdict(body: str, head: str) -> str | None:
+    """Recognize a full-SHA V1 or V2 independent audit and return its verdict."""
+    return _audit_details(body, head)[0]
+
+
+def _high_impact_needed(files: list[str] | None, files_complete: bool | None) -> bool | None:
+    """Return True if any path is high-impact, False if complete and none match, else None."""
+    if files and any(is_high_impact_infra_path(path) for path in files):
+        return True
+    if files is not None and files_complete is True:
+        return False
+    return None
+
+
+def evaluate_high_impact_audit(pr: dict[str, Any]) -> str:
+    """Verify V2 High-Impact coverage against PR paths while preserving unknown state."""
+    if pr.get("high_impact_audit"):
+        return str(pr["high_impact_audit"])
+    text_converged = pr.get("independent_audit_text_converged")
+    if text_converged is None:
+        text_converged = pr.get("independent_converged_head") is True
+    if pr.get("independent_audit_protocol") != "v2" or not text_converged:
+        return "NOT_APPLICABLE"
+    if pr.get("independent_audit_high_impact_verified") is True:
+        return "VERIFIED"
+    needed = _high_impact_needed(pr.get("files"), pr.get("files_complete"))
+    if needed is True:
+        return "MISSING"
+    if needed is False:
+        return "NOT_REQUIRED"
+    return "UNKNOWN"
+
+
+def _independent_audit_state(
+    node: dict[str, Any],
+    author: str | None,
+    *,
+    high_impact_needed: bool | None = None,
+) -> tuple[bool, bool, str | None, bool, str]:
+    """Evaluate per-reviewer head audits with High-Impact applicability.
+
+    Returns ``(converged, text_converged, protocol, high_impact_verified, high_impact_audit)``.
+    A reviewer's prior objection or UNVERIFIED finding is cleared only by a subsequent
+    review from the SAME reviewer that satisfies the PR's applicable High-Impact requirement.
+    """
     reviews = node.get("reviews") or {}
     head = node["headRefOid"]
     if (
-        not author or not re.fullmatch(r"[0-9a-f]{40}", head)
+        not author or not _AUDIT_HEAD_SHA.fullmatch(head)
         or reviews.get("pageInfo", {}).get("hasPreviousPage") is not False
     ):
-        return False
+        return (False, False, None, False, "NOT_APPLICABLE")
 
     # Ordinary follow-ups supersede old positive evidence but leave explicit objections active.
-    latest: dict[str, tuple[str, str | None]] = {}
-    unresolved: set[str] = set()
+    latest: dict[str, tuple[str, str | None, str | None, bool]] = {}
+    # Maps unresolved reviewer key -> True when a V2 High-Impact review is required to clear it.
+    unresolved: dict[str, bool] = {}
     for review in reviews.get("nodes", []):
         reviewer = review.get("author") or {}
         login = reviewer.get("login")
@@ -1327,21 +1667,59 @@ def _independent_converged_head(node: dict[str, Any], author: str | None) -> boo
         ):
             continue
         key = login.casefold()
-        verdict = _audit_verdict(review.get("body") or "", head) if state == "COMMENTED" else ""
-        latest[key] = (state, verdict)
+        if state == "COMMENTED":
+            verdict, proto, hi_ok = _audit_details(review.get("body") or "", head)
+        else:
+            verdict, proto, hi_ok = ("", None, False)
+        latest[key] = (state, verdict, proto, hi_ok)
         if verdict is None or verdict == "CHANGES_REQUIRED":
-            unresolved.add(key)
+            needs_v2_hi = unresolved.get(key, False) or (proto == "v2" and high_impact_needed is not False)
+            unresolved[key] = needs_v2_hi
         elif verdict == "CONVERGED":
-            unresolved.discard(key)
+            needs_v2_hi = unresolved.get(key, False)
+            if needs_v2_hi:
+                # A V2 objection on a high-impact or unknown-files PR cannot be downgraded/cleared
+                # by V1 or by a V2 audit omitting High-Impact.
+                if proto == "v2" and (hi_ok or high_impact_needed is False):
+                    unresolved.pop(key, None)
+            elif proto == "v1" or hi_ok or high_impact_needed is False:
+                unresolved.pop(key, None)
 
-    return (
-        not unresolved
-        and any(verdict == "CONVERGED" for _, verdict in latest.values())
-        and all(state != "CHANGES_REQUESTED" for state, _ in latest.values())
-    )
+    if unresolved or any(state == "CHANGES_REQUESTED" for state, _, _, _ in latest.values()):
+        return (False, False, None, False, "NOT_APPLICABLE")
+
+    converged_entries = [(proto, hi_ok) for _, verdict, proto, hi_ok in latest.values() if verdict == "CONVERGED"]
+    if not converged_entries:
+        return (False, False, None, False, "NOT_APPLICABLE")
+
+    if any(proto == "v1" for proto, _ in converged_entries):
+        return (True, True, "v1", False, "NOT_APPLICABLE")
+
+    hi_verified = any(hi_ok for _, hi_ok in converged_entries)
+    if hi_verified:
+        return (True, True, "v2", True, "VERIFIED")
+    if high_impact_needed is False:
+        return (True, True, "v2", False, "NOT_REQUIRED")
+    if high_impact_needed is True:
+        return (False, True, "v2", False, "MISSING")
+    return (False, True, "v2", False, "UNKNOWN")
 
 
-def _review_metadata(node: dict[str, Any]) -> dict[str, Any]:
+def _independent_converged_head(
+    node: dict[str, Any],
+    author: str | None,
+    *,
+    high_impact_needed: bool | None = None,
+) -> bool:
+    return _independent_audit_state(node, author, high_impact_needed=high_impact_needed)[0]
+
+
+def _review_metadata(
+    node: dict[str, Any],
+    *,
+    files: list[str] | None = None,
+    files_complete: bool | None = None,
+) -> dict[str, Any]:
     if not node.get("latestOpinionatedReviews") or not node.get("commits"):
         return {"mergeable": node["mergeable"]}
     reviews = node["latestOpinionatedReviews"]
@@ -1359,23 +1737,37 @@ def _review_metadata(node: dict[str, Any]) -> dict[str, Any]:
     changes_requested = node["reviewDecision"] == "CHANGES_REQUESTED" or any(
         r["state"] == "CHANGES_REQUESTED" for r in opinions
     )
-    return {
+    resolved_files_complete = (True if files_complete is None else bool(files_complete)) if files is not None else files_complete
+    hi_needed = _high_impact_needed(files, resolved_files_complete)
+    if not changes_requested and not reviews["pageInfo"]["hasNextPage"]:
+        converged, text_converged, proto, hi_verified, hi_state = _independent_audit_state(
+            node, author, high_impact_needed=hi_needed
+        )
+    else:
+        converged, text_converged, proto, hi_verified, hi_state = (False, False, None, False, "NOT_APPLICABLE")
+    meta: dict[str, Any] = {
         "mergeable": node["mergeable"],
         "approval_seen": bool(approvals),
         "approved_head": not reviews["pageInfo"]["hasNextPage"] and any(
             (r.get("commit") or {}).get("oid") == node["headRefOid"] for r in approvals
         ),
         "changes_requested": changes_requested,
-        "independent_converged_head": (
-            not changes_requested and not reviews["pageInfo"]["hasNextPage"]
-            and _independent_converged_head(node, author)
-        ),
+        "independent_converged_head": converged,
+        "independent_audit_text_converged": text_converged,
+        "independent_audit_protocol": proto,
+        "independent_audit_high_impact_verified": hi_verified,
         "checks": "SUCCESS" if passed else "RECHECK",
     }
+    if hi_state != "NOT_APPLICABLE":
+        meta["high_impact_audit"] = hi_state
+    if files is not None:
+        meta["files"] = list(files)
+        meta["files_complete"] = bool(resolved_files_complete)
+    return meta
 
 
-def _fetch_open_pr_mergeability(repo: str, token: str) -> dict[tuple[int, str], dict[str, Any]]:
-    """Read known mergeability in batches, keyed by PR number and head SHA."""
+def _fetch_open_pr_nodes(repo: str, token: str) -> dict[tuple[int, str], dict[str, Any]]:
+    """Read raw open PR GraphQL nodes in batches, keyed by PR number and head SHA."""
     if not token:
         return {}
     owner, name = repo.split("/", 1)
@@ -1404,7 +1796,7 @@ def _fetch_open_pr_mergeability(repo: str, token: str) -> dict[tuple[int, str], 
                 continue
             number, head, status = node.get("number"), node.get("headRefOid"), node.get("mergeable")
             if type(number) is int and isinstance(head, str) and head and status in ("MERGEABLE", "CONFLICTING", "UNKNOWN"):
-                result[(number, head)] = _review_metadata(node)
+                result[(number, head)] = node
         if page_info.get("hasNextPage") is not True:
             break
         cursor = page_info.get("endCursor")
@@ -1412,6 +1804,11 @@ def _fetch_open_pr_mergeability(repo: str, token: str) -> dict[tuple[int, str], 
             break
         seen_cursors.add(cursor)
     return result
+
+
+def _fetch_open_pr_mergeability(repo: str, token: str) -> dict[tuple[int, str], dict[str, Any]]:
+    """Read known mergeability in batches, keyed by PR number and head SHA."""
+    return {key: _review_metadata(node) for key, node in _fetch_open_pr_nodes(repo, token).items()}
 
 
 def fetch_live_snapshot(
@@ -1450,24 +1847,33 @@ def fetch_live_snapshot(
         if merged_dt and cutoff <= merged_dt <= now:
             merged_recent.append(pr)
 
-    metadata = _fetch_open_pr_mergeability(repo, token) if raw_open_prs else {}
+    pr_nodes = _fetch_open_pr_nodes(repo, token) if raw_open_prs else {}
     file_fetches = 0
     open_prs_out: list[dict[str, Any]] = []
     for pr in {p["number"]: p for p in raw_open_prs}.values():
         files: list[str] = []
+        files_complete = False
         if file_fetches < max_pr_file_fetches:
             files = fetch_pr_files(repo, int(pr["number"]), token)
+            files_complete = len(files) < 3000
             file_fetches += 1
+        node = pr_nodes.get((pr["number"], (pr.get("head") or {}).get("sha")))
+        meta = (
+            _review_metadata(node, files=files, files_complete=files_complete)
+            if node is not None
+            else {"mergeable": "UNKNOWN", "files": files, "files_complete": files_complete}
+        )
         open_prs_out.append(
             {
                 "number": pr["number"],
                 "title": pr.get("title", ""),
                 "draft": bool(pr.get("draft", False)),
-                **metadata.get((pr["number"], (pr.get("head") or {}).get("sha")), {"mergeable": "UNKNOWN"}),
+                **meta,
                 "author": (pr.get("user") or {}).get("login", "unknown"),
                 "url": pr.get("html_url", ""),
                 "labels": _extract_label_names(pr),
                 "files": files,
+                "files_complete": files_complete,
             }
         )
 

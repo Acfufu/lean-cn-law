@@ -15,6 +15,10 @@ def is_document(path: str) -> bool:
         "AGENTS.md", "GOVERNANCE.md", ".github/PULL_REQUEST_TEMPLATE.md",
     }:
         return True
+    # Official Agent Skill Markdown files run doc/infra/brief/RSI-evidence checks
+    # without Lean compilation; non-Markdown files under .agents/skills/ stay full CI.
+    if path.startswith(".agents/skills/") and path.endswith(".md") and not path.endswith("/.md"):
+        return True
     # Only the HTML counterparts of documentation are eligible under site/.
     if re.fullmatch(r"site/(?:en/)?docs/[^/]+\.html", path):
         return not path.endswith("/dashboard.html")
