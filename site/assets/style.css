@@ -1042,6 +1042,37 @@ html[lang="en"] .nav-tools .theme-toggle {
   padding-bottom: 4px;
 }
 
+/* Homepage contribution routing band */
+.join-paths {
+  margin: 32px 0 40px;
+}
+.join-paths .join-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+}
+.join-paths .action-primary {
+  padding: 11px 22px;
+  font: 500 15.5px/1.55 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.04em;
+}
+.join-paths .join-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+.join-paths .join-links a {
+  white-space: nowrap;
+}
+.join-paths .action-primary:hover {
+  text-decoration: none;
+}
+.join-paths .prompt-copy.join-prompt {
+  margin: 0;
+}
+
 .reading-guide,
 .reader-resources {
   margin-top: 48px;
@@ -1329,6 +1360,70 @@ html[lang="en"] .nav-tools .theme-toggle {
   font-size: inherit;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+/* One-line prompt copy action (the visible prompt itself is unchanged) */
+.prompt-copy {
+  margin: 22px 0 26px;
+}
+.article-body .prompt-copy pre {
+  margin: 0 0 12px;
+}
+.prompt-copy-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.prompt-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--accent);
+  color: var(--bg-surface);
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-silk), transform 0.3s var(--ease-silk);
+}
+.prompt-copy-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+.prompt-copy-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 768px) {
+  .prompt-copy-btn {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 15px;
+  }
+}
+.prompt-copy-status {
+  color: var(--ink-muted);
+  font-size: 13.5px;
+}
+.prompt-copy-status:empty {
+  display: none;
+}
+.prompt-copy-manual {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--bg-surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.6;
 }
 
 /* Statutory & Editorial Blockquotes */

@@ -30,6 +30,7 @@ If the model missed a condition, reply in the original thread with the premise, 
 
 Paste the three sentences below into any AI assistant that can read the repository (such as **Claude Code, Codex, Cursor, Antigravity, OpenCode, WorkBuddy, Qianwen, DeepSeek, or Doubao**). **No coding or legal background is required**; if you already have a focus, simply add a line such as “I practice employment law and can answer one question” or “I want to follow up on a community discussion”:
 
+<!-- copy-line-prompt -->
 ```text
 Read AGENTS.md and .agents/skills/lean-cn-law-start/SKILL.md on the latest main of https://github.com/lean-cn-law/lean-cn-law.
 Check the roadmap and community work for overlap, then complete and verify one substantive contribution, using the available evidence even if access is partial.

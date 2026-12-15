@@ -200,6 +200,45 @@
     }
     applyTheme(currentMode);
 
+    // One-line prompt copy button for fenced blocks preceded by <!-- copy-line-prompt -->
+    Array.prototype.forEach.call(document.querySelectorAll(".prompt-copy"), function (box) {
+      var btn = box.querySelector("[data-copy-line]");
+      var status = box.querySelector(".prompt-copy-status");
+      if (!btn || !status) return;
+      var text = btn.getAttribute("data-copy-line") || "";
+      var manual = null;
+      var reset = null;
+      function report(copied) {
+        if (copied) {
+          status.textContent = isEn ? "Copied. Paste it into your AI assistant." : "已复制，可直接粘贴给 AI 助手。";
+          if (manual) manual.hidden = true;
+        } else {
+          status.textContent = isEn ? "Please copy the full text below." : "请手动复制以下全文。";
+          if (!manual) {
+            manual = document.createElement("textarea");
+            manual.className = "prompt-copy-manual";
+            manual.rows = 3;
+            manual.readOnly = true;
+            manual.setAttribute("aria-label", isEn ? "One-line prompt" : "一行提示词");
+            box.appendChild(manual);
+          }
+          manual.hidden = false;
+          manual.value = text;
+          manual.focus();
+          manual.select();
+        }
+        if (reset) window.clearTimeout(reset);
+        reset = window.setTimeout(function () { status.textContent = ""; }, 6000);
+      }
+      btn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { report(true); }, function () { report(false); });
+        } else {
+          report(false);
+        }
+      });
+    });
+
     // Collapsible mobile TOC right below article header (visible <= 1024px)
     var asideToc = document.querySelector(".article-toc .toc-list");
     var articleHeader = document.querySelector(".article-body .article-header");

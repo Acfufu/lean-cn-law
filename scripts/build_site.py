@@ -356,6 +356,16 @@ def parse_alignments(sep_line: str) -> list[str]:
     return aligns
 
 
+def _one_line_prompt(code_lines: list[str]) -> str:
+    """Join a prompt block into one line without altering its wording."""
+    text = ""
+    for part in (line.strip() for line in code_lines if line.strip()):
+        if text and text[-1] not in "。！？":
+            text += " "
+        text += part
+    return text
+
+
 def markdown_to_html(
     md: str,
     src_path: Path,
@@ -371,10 +381,16 @@ def markdown_to_html(
     out: list[str] = []
     sec_idx = 0
     asset_root = "../../" if lang == "en" else "../"
+    copy_next = False
 
     while i < len(lines):
         line = lines[i]
         stripped = line.strip()
+
+        if re.fullmatch(r"<!--\s*copy-line-prompt\s*-->", stripped):
+            copy_next = True
+            i += 1
+            continue
 
         if not stripped or re.fullmatch(r"<!--.*?-->", stripped):
             i += 1
@@ -393,7 +409,20 @@ def markdown_to_html(
                 i += 1
             if i < len(lines):
                 i += 1
-            out.append(f"<pre><code>{html.escape(chr(10).join(code_lines))}</code></pre>")
+            code = html.escape(chr(10).join(code_lines))
+            if copy_next:
+                copy_next = False
+                label = "Copy one-line prompt for an agent" if lang == "en" else "复制一行提示词给 Agent"
+                copied = html.escape(_one_line_prompt(code_lines), quote=True)
+                out.append(
+                    f'<div class="prompt-copy"><pre><code>{code}</code></pre>'
+                    '<div class="prompt-copy-bar">'
+                    f'<button class="prompt-copy-btn" type="button" data-copy-line="{copied}">{label}</button>'
+                    '<span class="prompt-copy-status" role="status" aria-live="polite"></span>'
+                    "</div></div>"
+                )
+            else:
+                out.append(f"<pre><code>{code}</code></pre>")
             continue
 
         hm = re.match(r"^(#{1,4})\s+(.+)$", stripped)

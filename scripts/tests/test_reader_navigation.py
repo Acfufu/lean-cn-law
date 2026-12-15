@@ -1,5 +1,5 @@
 """Check bilingual reader navigation with and without JavaScript."""
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import shutil
@@ -189,10 +189,72 @@ class ReaderNavigationTests(unittest.TestCase):
                                     check=True, capture_output=True, timeout=45)
             self.assertTrue(b"<body>passed</body>" in result.stdout, result.stdout[-500:])
 
+    def test_agent_prompt_copy_button(self):
+        pages = [(SITE, "复制一行提示词给 Agent", ""),
+                 (SITE / "en", "Copy one-line prompt for an agent", " ")]
+        for root, label, sep in pages:
+            page = (root / "docs/contributing.html").read_text(encoding="utf-8")
+            block = '<div class="prompt-copy">' + page.split('<div class="prompt-copy">', 1)[1].split("</div></div>", 1)[0] + "</div></div>"
+            code = unescape(block.split("<pre><code>", 1)[1].split("</code></pre>", 1)[0])
+            copied = unescape(block.split('data-copy-line="', 1)[1].split('"', 1)[0])
+            self.assertEqual(copied, sep.join(line.strip() for line in code.splitlines()))
+            self.assertNotIn("\n", copied)
+            self.assertIn(f">{label}</button>", block)
+            self.assertIn('class="prompt-copy-status" role="status" aria-live="polite"', block)
+
+    def test_agent_prompt_copy_button_in_browser(self):
+        browser = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chrome")
+        if not browser:
+            self.skipTest("Chrome or Chromium not on PATH")
+        css = (SITE / "assets/style.css").read_text(encoding="utf-8")
+        js = (SITE / "assets/app.js").read_text(encoding="utf-8")
+        page = SITE / "docs/contributing.html"
+        source = page.read_text(encoding="utf-8")
+        block = '<div class="prompt-copy">' + source.split('<div class="prompt-copy">', 1)[1].split("</div></div>", 1)[0] + "</div></div>"
+        fixture = (
+            f'<!doctype html><html lang="zh-CN"><base href="{page.as_uri()}">'
+            f"<style>{css}</style>{block}<script>"
+            'window.expected = document.querySelector(".prompt-copy-btn").getAttribute("data-copy-line");'
+            "window.copied = null; window.reject = false;"
+            "Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {"
+            "  writeText(text) { window.copied = text; return window.reject ? Promise.reject(Error('denied')) : Promise.resolve(); }"
+            "} });"
+            f"</script><script>{js}</script></html>"
+        )
+        probe = """
+        window.addEventListener("load", async () => {
+          try {
+            const btn = document.querySelector(".prompt-copy-btn");
+            const status = document.querySelector(".prompt-copy-status");
+            if (!btn || !status) throw Error("missing controls");
+            btn.click();
+            await new Promise(r => setTimeout(r, 0));
+            if (window.copied !== window.expected || window.copied.includes("\\n")) throw Error("copied text");
+            if (!status.textContent.includes("已复制")) throw Error("no copy feedback");
+            window.reject = true;
+            btn.click();
+            await new Promise(r => setTimeout(r, 0));
+            const box = document.querySelector(".prompt-copy-manual");
+            if (!box || box.hidden || box.value !== window.expected) throw Error("manual fallback");
+            if (!status.textContent.includes("手动复制")) throw Error("no fallback notice");
+            document.body.textContent = "passed";
+          } catch (error) { document.body.textContent = error.message; }
+        });
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp, "prompt-copy.html")
+            path.write_text('<!doctype html><meta charset="utf-8">' + fixture +
+                            f"<script>{probe}</script>", encoding="utf-8")
+            result = subprocess.run([browser, "--headless", "--disable-background-networking",
+                                     f"--user-data-dir={tmp}/profile", "--virtual-time-budget=1000",
+                                     "--dump-dom", path.as_uri()],
+                                    check=True, capture_output=True, timeout=45)
+            self.assertTrue(b"<body>passed</body>" in result.stdout, result.stdout[-500:])
+
     def test_home_and_participation_guide(self):
         for root in (SITE, SITE / "en"):
             home = (root / "index.html").read_text(encoding="utf-8")
-            sections = ["public-reports", "research-reports", "progress", "project"]
+            sections = ["public-reports", "research-reports", "progress", "join", "project"]
             positions = [home.index(f'id="{s}"') for s in sections]
             self.assertEqual(positions, sorted(positions))
             hero = home.split('<section class="portal-hero">')[1].split("</section>")[0]
@@ -204,13 +266,18 @@ class ReaderNavigationTests(unittest.TestCase):
             self.assertIn('<span class="hero-art-seal">谕示裁定枢机</span>', hero)
             self.assertEqual(hero.count("<a "), 2)
             main = home.split("<main", 1)[1].split("</main>", 1)[0]
-            for target in ("docs/about-lean.html", "public/index.html", "research/index.html",
-                           "docs/dashboard.html", "defects/index.html", "docs/contributing.html"):
-                self.assertEqual(main.count(f'href="{target}"'), 1, target)
+            for target, count in {"docs/about-lean.html": 1, "public/index.html": 1, "research/index.html": 1,
+                                  "docs/dashboard.html": 1, "defects/index.html": 2,
+                                  "docs/contributing.html": 1}.items():
+                self.assertEqual(main.count(f'href="{target}"'), count, target)
             stats = main.split('<details class="reading-stats">')[1].split("</details>")[0]
             self.assertIn("<!-- portal-progress:start -->", stats)
             self.assertIn("<!-- portal-progress:end -->", stats)
             self.assertNotIn('class="entry-list"', main)
+            join = main.split('id="join"', 1)[1].split('id="project"', 1)[0]
+            for target in ("defects/index.html", "review.html", "pilot.html", "docs/contributing.html"):
+                self.assertIn(f'href="{target}"', join)
+            self.assertEqual(join.count('data-copy-line="'), 1)
 
             center = (root / "defects/index.html").read_text(encoding="utf-8")
             filters = center.split('id="defectsFiltersAnchor"')[1].split("</section>")[0]
@@ -222,6 +289,8 @@ class ReaderNavigationTests(unittest.TestCase):
             for bucket in ("all", "confirmed", "candidate_to_review"):
                 self.assertIn(f'data-bucket="{bucket}"', basic)
             guide = (root / "docs/contributing.html").read_text(encoding="utf-8")
+            self.assertEqual(join.split('data-copy-line="', 1)[1].split('"', 1)[0],
+                             guide.split('data-copy-line="', 1)[1].split('"', 1)[0])
             for template in ("defect_lead", "legal_review", "statute_track"):
                 self.assertIn(f"issues/new?template={template}.yml", guide)
             self.assertIn(".agents/skills/lean-cn-law-start/SKILL.md", guide)
