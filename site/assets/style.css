@@ -1052,10 +1052,12 @@ html[lang="en"] .nav-tools .theme-toggle {
   align-items: center;
   gap: 12px 22px;
 }
-.join-paths .action-primary {
-  padding: 11px 22px;
-  font: 500 15.5px/1.55 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
-  letter-spacing: 0.04em;
+@media (min-width: 769px) {
+  .join-paths .action-primary {
+    padding: 11px 22px;
+    font: 500 15.5px/1.55 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    letter-spacing: 0.04em;
+  }
 }
 .join-paths .join-links {
   display: flex;

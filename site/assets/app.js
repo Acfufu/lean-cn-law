@@ -231,9 +231,14 @@
         reset = window.setTimeout(function () { status.textContent = ""; }, 6000);
       }
       btn.addEventListener("click", function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () { report(true); }, function () { report(false); });
-        } else {
+        if (!text) { status.textContent = isEn ? "No prompt to copy." : "没有可复制的提示词。"; return; }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { report(true); }, function () { report(false); });
+          } else {
+            report(false);
+          }
+        } catch (error) {
           report(false);
         }
       });

@@ -2,6 +2,8 @@
 from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
+import json
+import re
 import shutil
 import subprocess
 import sys
@@ -208,48 +210,70 @@ class ReaderNavigationTests(unittest.TestCase):
             self.skipTest("Chrome or Chromium not on PATH")
         css = (SITE / "assets/style.css").read_text(encoding="utf-8")
         js = (SITE / "assets/app.js").read_text(encoding="utf-8")
-        page = SITE / "docs/contributing.html"
-        source = page.read_text(encoding="utf-8")
-        block = '<div class="prompt-copy">' + source.split('<div class="prompt-copy">', 1)[1].split("</div></div>", 1)[0] + "</div></div>"
-        fixture = (
-            f'<!doctype html><html lang="zh-CN"><base href="{page.as_uri()}">'
-            f"<style>{css}</style>{block}<script>"
-            'window.expected = document.querySelector(".prompt-copy-btn").getAttribute("data-copy-line");'
-            "window.copied = null; window.reject = false;"
-            "Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {"
-            "  writeText(text) { window.copied = text; return window.reject ? Promise.reject(Error('denied')) : Promise.resolve(); }"
-            "} });"
-            f"</script><script>{js}</script></html>"
-        )
-        probe = """
-        window.addEventListener("load", async () => {
-          try {
-            const btn = document.querySelector(".prompt-copy-btn");
-            const status = document.querySelector(".prompt-copy-status");
-            if (!btn || !status) throw Error("missing controls");
-            btn.click();
-            await new Promise(r => setTimeout(r, 0));
-            if (window.copied !== window.expected || window.copied.includes("\\n")) throw Error("copied text");
-            if (!status.textContent.includes("已复制")) throw Error("no copy feedback");
-            window.reject = true;
-            btn.click();
-            await new Promise(r => setTimeout(r, 0));
-            const box = document.querySelector(".prompt-copy-manual");
-            if (!box || box.hidden || box.value !== window.expected) throw Error("manual fallback");
-            if (!status.textContent.includes("手动复制")) throw Error("no fallback notice");
-            document.body.textContent = "passed";
-          } catch (error) { document.body.textContent = error.message; }
-        });
-        """
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp, "prompt-copy.html")
-            path.write_text('<!doctype html><meta charset="utf-8">' + fixture +
-                            f"<script>{probe}</script>", encoding="utf-8")
-            result = subprocess.run([browser, "--headless", "--disable-background-networking",
-                                     f"--user-data-dir={tmp}/profile", "--virtual-time-budget=1000",
-                                     "--dump-dom", path.as_uri()],
-                                    check=True, capture_output=True, timeout=45)
-            self.assertTrue(b"<body>passed</body>" in result.stdout, result.stdout[-500:])
+        targets = [(SITE / "docs" / "contributing.html", "fenced"),
+                   (SITE / "index.html", "card"), (SITE / "en" / "index.html", "card")]
+        for page, shape in targets:
+            with self.subTest(page=page.relative_to(SITE).as_posix()):
+                source = page.read_text(encoding="utf-8")
+                if shape == "fenced":
+                    block = ('<div class="prompt-copy">'
+                             + source.split('<div class="prompt-copy">', 1)[1].split("</div></div>", 1)[0]
+                             + "</div></div>")
+                else:
+                    block = re.search(r'<div class="prompt-copy join-prompt">.*?</div>\s*</div>',
+                                      source, re.S).group(0)
+                copied = unescape(block.split('data-copy-line="', 1)[1].split('"', 1)[0])
+                is_en = page.parent.name == "en"
+                probe = """
+                window.addEventListener("load", async () => {
+                  try {
+                    const btn = document.querySelector(".prompt-copy-btn");
+                    const status = document.querySelector(".prompt-copy-status");
+                    if (!btn || !status) throw Error("missing controls");
+                    btn.click();
+                    await new Promise(r => setTimeout(r, 0));
+                    if (window.copied !== window.expected || window.copied.includes("\\n"))
+                      throw Error("copied text");
+                    if (!status.textContent.includes(window.okWord)) throw Error("no copy feedback");
+                    window.reject = true;
+                    btn.click();
+                    await new Promise(r => setTimeout(r, 0));
+                    const box = document.querySelector(".prompt-copy-manual");
+                    if (!box) throw Error("no manual fallback");
+                    const style = getComputedStyle(box);
+                    const rect = box.getBoundingClientRect();
+                    if (box.hidden || style.display === "none" || style.visibility === "hidden"
+                        || rect.height < 8 || rect.width < 8)
+                      throw Error("manual fallback not rendered");
+                    if (box.value !== window.expected) throw Error("manual fallback text");
+                    if (!status.textContent.includes(window.fbWord)) throw Error("no fallback notice");
+                    document.body.textContent = "passed";
+                  } catch (error) { document.body.textContent = error.message; }
+                });
+                """
+                fixture = (
+                    f'<!doctype html><html lang="{("en" if is_en else "zh-CN")}">'
+                    f'<base href="{page.as_uri()}">'
+                    f"<style>{css}</style>{block}<script>"
+                    'window.expected = document.querySelector(".prompt-copy-btn").getAttribute("data-copy-line");'
+                    "window.copied = null; window.reject = false;"
+                    f"window.okWord = {json.dumps('Copied' if is_en else '已复制')}; "
+                    f"window.fbWord = {json.dumps('copy the full text' if is_en else '手动复制')}; "
+                    "Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {"
+                    "  writeText(text) { window.copied = text;"
+                    " return window.reject ? Promise.reject(Error('denied')) : Promise.resolve(); }"
+                    "} });"
+                    f"</script><script>{js}</script></html>"
+                )
+                with tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp, "prompt-copy.html")
+                    path.write_text('<!doctype html><meta charset="utf-8">' + fixture
+                                    + f"<script>{probe}</script>", encoding="utf-8")
+                    result = subprocess.run([browser, "--headless", "--disable-background-networking",
+                                             f"--user-data-dir={tmp}/profile",
+                                             "--virtual-time-budget=1000", "--dump-dom", path.as_uri()],
+                                            check=True, capture_output=True, timeout=45)
+                    self.assertTrue(b"<body>passed</body>" in result.stdout, result.stdout[-500:])
 
     def test_home_and_participation_guide(self):
         for root in (SITE, SITE / "en"):
@@ -278,6 +302,12 @@ class ReaderNavigationTests(unittest.TestCase):
             for target in ("defects/index.html", "review.html", "pilot.html", "docs/contributing.html"):
                 self.assertIn(f'href="{target}"', join)
             self.assertEqual(join.count('data-copy-line="'), 1)
+            prompt_visible = "<pre>" in join
+            promises_line = "下面这一行" in join or "line below" in join
+            self.assertFalse(promises_line and not prompt_visible,
+                             "the card promises a visible prompt line it never renders")
+            self.assertTrue(prompt_visible or "<noscript>" in join,
+                            "no fallback path for readers without JavaScript")
 
             center = (root / "defects/index.html").read_text(encoding="utf-8")
             filters = center.split('id="defectsFiltersAnchor"')[1].split("</section>")[0]
