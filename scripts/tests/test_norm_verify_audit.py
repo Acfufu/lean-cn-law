@@ -371,6 +371,36 @@ class SourceScanHardeningTests(unittest.TestCase):
         source = "def nl : Char := '\\n'\ndef tick : Char := '\\''\ntheorem after : True := by trivial\n"
         self.assertEqual(["after"], sync_registry.scan_public_theorems_in_source(source))
 
+    def test_char_literal_adjacent_to_multiline_comment_keeps_theorem_location(self) -> None:
+        cases = (
+            (
+                "def quote : Char := '\"'\n/- note\nmore -/ theorem foo : True := trivial\n",
+                "foo",
+                3,
+                {3: 7},
+            ),
+            (
+                "/- note\nmore -/ def quote : Char := '\"'\ntheorem bar : True := trivial\n",
+                "bar",
+                3,
+                {2: 7},
+            ),
+        )
+        for source, theorem, expected_line, expected_continued in cases:
+            with self.subTest(theorem=theorem):
+                lines: dict[str, int] = {}
+                continued: dict[int, int | None] = {}
+                self.assertEqual(
+                    [theorem],
+                    sync_registry.scan_public_theorems_in_source(
+                        source, lines=lines, continued_lines=continued
+                    ),
+                )
+                self.assertEqual({theorem: expected_line}, lines)
+                self.assertEqual(expected_continued, continued)
+                cleaned = gate.strip_lean_comments_and_strings(source)
+                self.assertIn(f"theorem {theorem}", cleaned)
+
     def test_sorryax_constant_is_a_forbidden_token(self) -> None:
         self.assertTrue(gate.FORBIDDEN_PROOF_TOKENS.search("theorem t : False := sorryAx False"))
         self.assertTrue(gate.FORBIDDEN_PROOF_TOKENS.search("by sorry"))
