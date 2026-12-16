@@ -16092,8 +16092,8 @@
     }
   ],
   "as_of_date": "2026-12-12",
-  "content_sha256": "9f4c8ff5080457969b52194d312544b17ea4bf96bee2da03d62e7c948a0599cb",
-  "coverage_sha256": "e0d13b9e8f83e7f63bb0e3dc73c8474b9b470cccebc275a3e23ed12051ce7564",
+  "content_sha256": "9260fdb78edf26c2168cc25c9fb6740a90942ee3ae241d6f491ae421acf6ef69",
+  "coverage_sha256": "bfeefeec5530346c43d69d0d5d6c69643cb21ceb1c5d6e254c3c06e4499892ed",
   "pinned_mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
   "schema": "theorem-map-article-texts/v1",
   "skeleton_sha256": "53d0e75f5602955efb9a969c8ed4d1a113b130d97de13961547f6240efcea485",

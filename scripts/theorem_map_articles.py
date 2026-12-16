@@ -15,7 +15,7 @@ import json
 import re
 import sys
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, Iterable
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -124,11 +124,14 @@ def load_coverage_records(root: Path = ROOT) -> list[dict[str, str]]:
     return records
 
 
-def coverage_digest(records: list[dict[str, str]]) -> str:
-    ordered = sorted(
-        records,
-        key=lambda r: (r["law_id"], int(r["article"]), r["theorem"], r["module"]),
-    )
+def coverage_digest(keys: Iterable[tuple[str, str]]) -> str:
+    """Digest the exact (law_id, article) key set this manifest embeds.
+
+    Coverage keeps growing as new semantics land, so the digest pins the snapshot
+    the manifest was built from instead of requiring equality with live coverage;
+    module/theorem renames in a coverage record do not invalidate article texts.
+    """
+    ordered = sorted((law_id, int(article)) for law_id, article in keys)
     return _sha256(_canonical_json(ordered).encode("utf-8"))
 
 
@@ -342,8 +345,6 @@ def validate_manifest(
         str(manifest["as_of_date"])
     ):
         raise ManifestError("manifest as_of_date does not match the skeleton")
-    if manifest["coverage_sha256"] != coverage_digest(records):
-        raise ManifestError("coverage_sha256 does not match data/semantic_coverage")
     if manifest["skeleton_sha256"] != skeleton_digest(skeleton):
         raise ManifestError("skeleton_sha256 does not match the 300-statute skeleton")
 
@@ -389,26 +390,33 @@ def validate_manifest(
 
     if ordered_keys != sorted(ordered_keys):
         raise ManifestError("manifest articles are not deterministically ordered")
-    if seen != coverage_keys:
-        missing = sorted(coverage_keys - seen)[:3]
+    if not seen <= coverage_keys:
         extra = sorted(seen - coverage_keys)[:3]
-        raise ManifestError(
-            f"manifest article keys must equal coverage keys (missing={missing}, extra={extra})"
-        )
-    if entry_laws != coverage_laws:
-        missing = sorted(coverage_laws - entry_laws)
+        raise ManifestError(f"manifest articles absent from data/semantic_coverage: {extra}")
+    if not entry_laws <= coverage_laws:
         extra = sorted(entry_laws - coverage_laws)
-        raise ManifestError(f"manifest law ids differ from coverage (missing={missing}, extra={extra})")
+        raise ManifestError(f"manifest law ids absent from coverage: {extra}")
+    if manifest["coverage_sha256"] != coverage_digest(seen):
+        raise ManifestError("coverage_sha256 does not match the manifest's coverage snapshot")
+    coverage_theorems = sum(
+        1 for record in records if (record["law_id"], record["article"]) in seen
+    )
     expected_totals = {
         "laws": len(entry_laws),
         "articles": len(seen),
-        "theorems": len(records),
         "paragraphs": paragraph_total,
         "items": item_total,
     }
-    if manifest["totals"] != expected_totals:
+    for field, value in expected_totals.items():
+        if manifest["totals"][field] != value:
+            raise ManifestError(
+                f"manifest totals {field}={manifest['totals'][field]!r} does not match computed {value!r}"
+            )
+    # The theorem count is a snapshot of the deep-modeling set; coverage may map
+    # more theorems onto the same article texts before the atlas is rebuilt.
+    if not manifest["totals"]["theorems"] <= coverage_theorems:
         raise ManifestError(
-            f"manifest totals {manifest['totals']!r} do not match computed {expected_totals!r}"
+            f"manifest totals theorems={manifest['totals']['theorems']} exceed coverage {coverage_theorems}"
         )
     if manifest["content_sha256"] != _content_digest(manifest):
         raise ManifestError("manifest content_sha256 does not match its contents")
@@ -513,7 +521,7 @@ def extract_manifest(
         "schema": SCHEMA,
         "pinned_mirror_commit": commit,
         "as_of_date": skeleton.get("as_of_date"),
-        "coverage_sha256": coverage_digest(records),
+        "coverage_sha256": coverage_digest({(entry["law_id"], entry["article"]) for entry in articles}),
         "skeleton_sha256": skeleton_digest(skeleton),
         "totals": {
             "laws": len({entry["law_id"] for entry in articles}),
@@ -588,10 +596,25 @@ def main(argv: list[str] | None = None) -> int:
         validate_manifest(manifest, ROOT)
         if args.mirror.is_dir():
             extracted = extract_manifest(ROOT, args.mirror)
-            if extracted != manifest:
+            fresh_by_key = {
+                (entry["law_id"], entry["article"]): entry
+                for entry in extracted["articles"]
+            }
+            missing = sorted(
+                {(entry["law_id"], entry["article"]) for entry in manifest["articles"]}
+                - set(fresh_by_key)
+            )
+            if missing:
                 raise ManifestError(
-                    "manifest does not equal a fresh extraction from the pinned mirror"
+                    f"manifest articles absent from a fresh extraction of the pinned mirror: {missing[:3]}"
                 )
+            for entry in manifest["articles"]:
+                key = (entry["law_id"], entry["article"])
+                if entry != fresh_by_key[key]:
+                    raise ManifestError(
+                        f"{key[0]}:{key[1]}: manifest article differs from a fresh "
+                        "extraction of the pinned mirror"
+                    )
         totals = manifest["totals"]
         print(
             f"Manifest valid: {totals['articles']} articles / {totals['laws']} laws / "

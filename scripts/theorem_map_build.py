@@ -552,10 +552,19 @@ def build_theorem_map(root: Path = ROOT) -> tuple[list[tuple[Path, str]], dict[s
 
     coverage_keys = {(record["law_id"], record["article"]) for record in records}
     manifest_keys = {(entry["law_id"], entry["article"]) for entry in manifest["articles"]}
-    if manifest_keys != coverage_keys:
-        raise TheoremMapError("manifest article keys do not equal coverage article keys")
-    if manifest["totals"]["theorems"] != len(records):
-        raise TheoremMapError("manifest totals.theorems disagrees with coverage records")
+    if not manifest_keys <= coverage_keys:
+        extra = sorted(manifest_keys - coverage_keys)[:3]
+        raise TheoremMapError(f"manifest articles absent from coverage: {extra}")
+    # Render only what the manifest snapshot embeds and the atlas layout can place;
+    # coverage keeps growing between manifest/atlas rebuilds.
+    records = [
+        record for record in records
+        if (record["law_id"], record["article"]) in manifest_keys
+        and record["theorem"] in by_name
+    ]
+    if manifest["totals"]["theorems"] > len(records):
+        raise TheoremMapError("manifest totals.theorems exceeds renderable coverage records")
+    coverage_keys = manifest_keys
     missing_laws = sorted({record["law_id"] for record in records} - set(statutes))
     if missing_laws:
         raise TheoremMapError(f"coverage law ids absent from skeleton: {missing_laws[:3]}")

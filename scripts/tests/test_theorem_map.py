@@ -56,7 +56,11 @@ class ManifestTests(unittest.TestCase):
         )
         self.assertEqual(
             manifest["content_sha256"],
-            "9f4c8ff5080457969b52194d312544b17ea4bf96bee2da03d62e7c948a0599cb",
+            "9260fdb78edf26c2168cc25c9fb6740a90942ee3ae241d6f491ae421acf6ef69",
+        )
+        self.assertEqual(
+            manifest["coverage_sha256"],
+            "bfeefeec5530346c43d69d0d5d6c69643cb21ceb1c5d6e254c3c06e4499892ed",
         )
         sample = next(
             entry
@@ -108,12 +112,76 @@ class ManifestTests(unittest.TestCase):
 
     def test_missing_article_entry_is_rejected(self) -> None:
         manifest = self.after_tamper(lambda m: m["articles"].pop())
-        with self.assertRaisesRegex(articles.ManifestError, "manifest article keys|manifest totals"):
+        with self.assertRaisesRegex(
+            articles.ManifestError, "coverage snapshot|manifest totals|content_sha256"
+        ):
             articles.validate_manifest(manifest, ROOT)
 
     def test_mirror_pin_cannot_be_overridden(self) -> None:
         with self.assertRaisesRegex(articles.ManifestError, "expected pinned commit"):
             articles.load_validated_manifest(ROOT, expected_pinned_commit="0" * 40)
+
+    def test_coverage_growth_is_tolerated(self) -> None:
+        records = articles.load_coverage_records(ROOT)
+        grown = records + [
+            {
+                "law_id": "cn_04_062",
+                "article": "1",
+                "module": "CnLaw.Semantics.Future.Module",
+                "theorem": "CnLaw.Semantics.Future.Module.thm",
+            }
+        ]
+        with patch.object(articles, "load_coverage_records", return_value=grown):
+            articles.validate_manifest(self.raw, ROOT)
+
+    def test_coverage_removal_of_manifested_key_is_rejected(self) -> None:
+        key = (self.validated["articles"][0]["law_id"], self.validated["articles"][0]["article"])
+        records = [
+            record
+            for record in articles.load_coverage_records(ROOT)
+            if (record["law_id"], record["article"]) != key
+        ]
+        with patch.object(articles, "load_coverage_records", return_value=records), \
+                self.assertRaisesRegex(articles.ManifestError, "absent from data/semantic_coverage"):
+            articles.validate_manifest(self.validated, ROOT)
+
+    def test_coverage_snapshot_digest_is_pinned(self) -> None:
+        manifest = self.after_tamper(lambda m: m.update(coverage_sha256="0" * 64))
+        with self.assertRaisesRegex(articles.ManifestError, "coverage snapshot"):
+            articles.validate_manifest(manifest, ROOT)
+
+    def test_snapshot_theorem_total_is_bounded_by_coverage(self) -> None:
+        manifest = self.after_tamper(lambda m: m["totals"].update(theorems=1_000_000))
+        with self.assertRaisesRegex(articles.ManifestError, "exceed coverage"):
+            articles.validate_manifest(manifest, ROOT)
+
+    def test_mirror_recheck_tolerates_coverage_growth(self) -> None:
+        grown = copy.deepcopy(self.raw)
+        grown["articles"].append(
+            {
+                "law_id": "cn_04_062",
+                "article": "1",
+                "header": "第一条",
+                "source_file": "法律/x/第0001条.md",
+                "source_line": 1,
+                "text_sha256": "0" * 64,
+                "paragraphs": [{"text": "未来条文。", "items": []}],
+            }
+        )
+        out = io.StringIO()
+        with patch.object(articles, "extract_manifest", return_value=grown), \
+                redirect_stdout(out):
+            self.assertEqual(articles.main(["--check", "--mirror", str(ROOT)]), 0)
+        self.assertIn("Manifest valid", out.getvalue())
+
+    def test_mirror_recheck_rejects_changed_article_text(self) -> None:
+        altered = copy.deepcopy(self.raw)
+        altered["articles"][0]["paragraphs"][0]["text"] += "篡改"
+        err = io.StringIO()
+        with patch.object(articles, "extract_manifest", return_value=altered), \
+                redirect_stderr(err):
+            self.assertEqual(articles.main(["--check", "--mirror", str(ROOT)]), 1)
+        self.assertIn("differs from a fresh extraction", err.getvalue())
 
 
 class BuildTests(unittest.TestCase):
@@ -148,14 +216,14 @@ class BuildTests(unittest.TestCase):
             "articlesCovered": 635,
             "theorems": 1471,
             "modules": 235,
-            "glossaryMappingNodes": 4403,
-            "coverageWithMapping": 1194,
-            "coverageWithoutDesc": 277,
+            "glossaryMappingNodes": 4422,
+            "coverageWithMapping": 1195,
+            "coverageWithoutDesc": 276,
             "lawTextEmbedded": 635,
             "paragraphsEmbedded": 1174,
             "itemsEmbedded": 575,
-            "mappingDocsScanned": 403,
-            "mappingDocsWithEntries": 236,
+            "mappingDocsScanned": 423,
+            "mappingDocsWithEntries": 251,
             "atlasNodes": 33213,
             "atlasAudited": 14318,
             "atlasDefs": 18693,
@@ -224,9 +292,9 @@ class BuildTests(unittest.TestCase):
 
     def test_glossary_uses_only_mapping_descriptions(self) -> None:
         glossary = self.explain["glossary"]
-        self.assertEqual(len(glossary), 4403)
-        self.assertEqual(self.stats["coverageWithMapping"], 1194)
-        self.assertEqual(self.stats["coverageWithoutDesc"], 1471 - 1194)
+        self.assertEqual(len(glossary), 4422)
+        self.assertEqual(self.stats["coverageWithMapping"], 1195)
+        self.assertEqual(self.stats["coverageWithoutDesc"], 1471 - 1195)
         for name, entry in glossary.items():
             with self.subTest(name=name):
                 self.assertEqual(entry["src"], "mapping")
@@ -309,11 +377,11 @@ class PageTests(unittest.TestCase):
             "54",
             "635 / 23,258",
             "1,471",
-            "1,194 / 1,471",
-            "277 条待补占位",
+            "1,195 / 1,471",
+            "276 条待补占位",
             "1,174 款、575 项",
             "其中 1,471 条深度建模定理分布在 235 个 Lean 模块",
-            "扫描 403 份文档，236 份有条目",
+            "扫描 423 份文档，251 份有条目",
             "33,213 个声明（18,693 个定义/类型、202 条额外定理）与 91,616 条依赖边",
             "8cfb75cfc5f3",
             "不编造原文与释义",
