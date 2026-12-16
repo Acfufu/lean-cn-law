@@ -85,6 +85,73 @@ class PublishCommunityWorkflowTests(unittest.TestCase):
                 summary.read_text(encoding="utf-8"),
             )
 
+    @unittest.skipUnless(os.name == "posix" and shutil.which("bash"), "GitHub Linux runner")
+    def test_transient_run_lookup_404_is_retried(self) -> None:
+        script = textwrap.dedent(self.text.split("run: |\n")[-1])
+        stub = textwrap.dedent(
+            """\
+            gh() {
+              if [[ "$*" == *dispatches* ]]; then echo 42; return 0; fi
+              count=$(cat "$STATE" 2>/dev/null || echo 0)
+              count=$((count + 1))
+              echo "$count" > "$STATE"
+              if [ "$count" -le 2 ]; then
+                echo "gh: Not Found (HTTP 404)" >&2
+                return 1
+              fi
+              echo success
+            }
+            sleep() { :; }
+            """
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp) / "count"
+            summary = Path(tmp) / "summary.md"
+            env = dict(os.environ, GITHUB_STEP_SUMMARY=str(summary), STATE=str(state))
+            proc = subprocess.run(
+                ["bash", "-ec", stub + script],
+                cwd=tmp,
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertEqual(state.read_text(encoding="utf-8").strip(), "3")
+            self.assertIn(
+                "https://github.com/lean-cn-law/lean-cn-law.github.io/actions/runs/42",
+                summary.read_text(encoding="utf-8"),
+            )
+
+    @unittest.skipUnless(os.name == "posix" and shutil.which("bash"), "GitHub Linux runner")
+    def test_persistent_run_lookup_failure_exits_nonzero(self) -> None:
+        script = textwrap.dedent(self.text.split("run: |\n")[-1])
+        stub = textwrap.dedent(
+            """\
+            gh() {
+              if [[ "$*" == *dispatches* ]]; then echo 42; return 0; fi
+              count=$(cat "$STATE" 2>/dev/null || echo 0)
+              echo $((count + 1)) > "$STATE"
+              echo "gh: Not Found (HTTP 404)" >&2
+              return 1
+            }
+            sleep() { :; }
+            """
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp) / "count"
+            summary = Path(tmp) / "summary.md"
+            env = dict(os.environ, GITHUB_STEP_SUMMARY=str(summary), STATE=str(state))
+            proc = subprocess.run(
+                ["bash", "-ec", stub + script],
+                cwd=tmp,
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 1)
+            self.assertEqual(state.read_text(encoding="utf-8").strip(), "6")
+            self.assertIn("Unable to read website deployment run 42", proc.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

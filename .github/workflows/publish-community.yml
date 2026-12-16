@@ -37,11 +37,23 @@ jobs:
             -H 'X-GitHub-Api-Version: 2026-03-10' -f ref=main --jq .workflow_run_id)
           [[ "$run_id" =~ ^[0-9]+$ ]]
           echo "[Community website run](https://github.com/lean-cn-law/lean-cn-law.github.io/actions/runs/$run_id)" >> "$GITHUB_STEP_SUMMARY"
+          read_failures=0
           while true; do
-            result=$(gh api "$api/runs/$run_id" --jq '.conclusion // "pending"')
-            case "$result" in
-              success) break ;;
-              pending) sleep 10 ;;
-              *) echo "::error::Website deployment ended with $result"; exit 1 ;;
-            esac
+            # A freshly dispatched run can briefly return 404 before it is readable.
+            if result=$(gh api "$api/runs/$run_id" --jq '.conclusion // "pending"'); then
+              read_failures=0
+              case "$result" in
+                success) break ;;
+                pending) sleep 10 ;;
+                *) echo "::error::Website deployment ended with $result"; exit 1 ;;
+              esac
+            else
+              read_failures=$((read_failures + 1))
+              if [ "$read_failures" -ge 6 ]; then
+                echo "::error::Unable to read website deployment run $run_id after $read_failures attempts"
+                exit 1
+              fi
+              echo "::warning::Unable to read website deployment run $run_id (attempt $read_failures); retrying"
+              sleep 10
+            fi
           done
