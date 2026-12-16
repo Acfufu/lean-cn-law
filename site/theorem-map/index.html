@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/style.css?v=20261213reader">
-  <link rel="stylesheet" href="../assets/theorem-map/theorem-map.css?v=20261216">
+  <link rel="stylesheet" href="../assets/theorem-map/theorem-map.css?v=20261217">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -60,21 +60,21 @@
     </header>
 
     <div class="theorem-map-tabs rm-views" role="group" aria-label="视图">
-      <button type="button" data-lawtab="network" aria-pressed="true">证明网络 · 默认深度建模 1,471 条</button>
+      <button type="button" data-lawtab="network" aria-pressed="true">证明网络 · 默认定理全图 33,213 个声明</button>
       <button type="button" data-lawtab="browse" aria-pressed="false">按法条看</button>
     </div>
 
     <div data-lawtab-panel="network">
       <div class="rm-tools">
         <div class="rm-views" role="group" aria-label="口径">
-          <button type="button" data-scope="all" aria-pressed="false">定理全图</button>
+          <button type="button" data-scope="all" aria-pressed="true">定理全图</button>
           <button type="button" data-scope="audited" aria-pressed="false">公理审计</button>
-          <button type="button" data-scope="deep" aria-pressed="true">深度建模</button>
+          <button type="button" data-scope="deep" aria-pressed="false">深度建模</button>
         </div>
         <label class="rm-find"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" data-q placeholder="搜索声明名或模块路径…" aria-label="搜索声明"><kbd>/</kbd></label>
       </div>
       <div class="atlas" data-atlas></div>
-      <ol class="tm-cap"><li>口径：默认「深度建模」点亮 1,471 条定理；「公理审计」为 14,318 条定理；「定理全图」为 33,213 个声明（含 18,693 个定义/类型与 202 条额外定理），共 91,616 条依赖边。</li><li>颜色：已审计定理（蓝）、定义与类型（青）、未审计定理（金）；连线表示 Lean 常量依赖，不是法条前提。</li><li>操作：悬停查看白话卡片，单击固定并聚焦上下游，双击放大，拖动画布，滚轮缩放；搜索匹配 Lean 声明名或模块路径，按 / 聚焦。</li><li>白话释义只取自仓库映射文档的人工映射句；未覆盖的 269 条深度建模定理显示「待补」占位，不自动生成释义。</li></ol>
+      <ol class="tm-cap"><li>口径：默认「定理全图」点亮 33,213 个声明（含 18,693 个定义/类型与 202 条额外定理），共 91,616 条依赖边；「公理审计」为 14,318 条定理；「深度建模」点亮 1,471 条定理。</li><li>颜色：已审计定理（蓝）、定义与类型（青）、未审计定理（金）；连线表示 Lean 常量依赖，不是法条前提。</li><li>操作：悬停查看白话卡片，单击固定并聚焦上下游，双击放大，拖动画布，滚轮缩放；搜索匹配 Lean 声明名或模块路径，按 / 聚焦。</li><li>白话释义只取自仓库映射文档的人工映射句；未覆盖的 269 条深度建模定理显示「待补」占位，不自动生成释义。</li></ol>
     </div>
 
     <div data-lawtab-panel="browse" hidden>
@@ -117,8 +117,8 @@
   <script src="../assets/theorem-map/atlas-data.js"></script>
   <script src="../assets/theorem-map/progress-data.js"></script>
   <script src="../assets/theorem-map/explain-data.js"></script>
-  <script src="../assets/theorem-map/engine-core.js"></script>
-  <script src="../assets/theorem-map/engine-app.js"></script>
+  <script src="../assets/theorem-map/engine-core.js?v=20261217"></script>
+  <script src="../assets/theorem-map/engine-app.js?v=20261217"></script>
   <script src="../assets/theorem-map/theorem-map.js"></script>
 </body>
 </html>

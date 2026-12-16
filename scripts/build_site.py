@@ -2229,15 +2229,15 @@ def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
             f"其中 {theorems:,} 条深度建模定理分布在 {modules} 个 Lean 模块；数据截至 {as_of}。映射句不等于法律意见。"
         )
         noscript = "证明网络与按法条看需要启用 JavaScript；上方覆盖数字为静态生成。"
-        tab_network = f"证明网络 · 默认深度建模 {theorems:,} 条"
+        tab_network = f"证明网络 · 默认定理全图 {nodes:,} 个声明"
         tab_browse = "按法条看"
         tabs_aria = "视图"
         scope_aria = "口径"
         scope_all, scope_audited, scope_deep = "定理全图", "公理审计", "深度建模"
         search_ph, search_aria = "搜索声明名或模块路径…", "搜索声明"
         caption_network = (
-            f"口径：默认「深度建模」点亮 {theorems:,} 条定理；「公理审计」为 {audited:,} 条定理；"
-            f"「定理全图」为 {nodes:,} 个声明（含 {defs:,} 个定义/类型与 {extra} 条额外定理），共 {edges:,} 条依赖边。",
+            f"口径：默认「定理全图」点亮 {nodes:,} 个声明（含 {defs:,} 个定义/类型与 {extra} 条额外定理），共 {edges:,} 条依赖边；"
+            f"「公理审计」为 {audited:,} 条定理；「深度建模」点亮 {theorems:,} 条定理。",
             "颜色：已审计定理（蓝）、定义与类型（青）、未审计定理（金）；连线表示 Lean 常量依赖，不是法条前提。",
             "操作：悬停查看白话卡片，单击固定并聚焦上下游，双击放大，拖动画布，滚轮缩放；搜索匹配 Lean 声明名或模块路径，按 / 聚焦。",
             f"白话释义只取自仓库映射文档的人工映射句；未覆盖的 {without_desc} 条深度建模定理显示「待补」占位，不自动生成释义。",
@@ -2300,15 +2300,15 @@ def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
             f"the {theorems:,} deep-modeling theorems span {modules} Lean modules. Data as of {as_of}. Mapping sentences are not legal advice."
         )
         noscript = "The proof network and by-statute browser require JavaScript; the coverage figures above are statically generated."
-        tab_network = f"Proof network · {theorems:,} deep-modeling theorems by default"
+        tab_network = f"Proof network · {nodes:,} declarations by default"
         tab_browse = "By statute"
         tabs_aria = "Views"
         scope_aria = "Scope"
         scope_all, scope_audited, scope_deep = "All declarations", "Axiom-audited", "Deep modeling"
         search_ph, search_aria = "Search declaration or module path…", "Search declarations"
         caption_network = (
-            f"Scope: the default Deep modeling view highlights {theorems:,} theorems; Axiom-audited shows {audited:,} theorems; "
-            f"All declarations shows all {nodes:,} declarations ({defs:,} definitions/types and {extra} extra theorems) with {edges:,} dependency edges.",
+            f"Scope: the default All declarations view shows all {nodes:,} declarations ({defs:,} definitions/types and {extra} extra theorems) with {edges:,} dependency edges; "
+            f"Axiom-audited shows {audited:,} theorems; Deep modeling highlights {theorems:,} theorems.",
             "Colors: audited theorem (blue), definition/type (teal), remaining theorem (gold); edges are Lean constant dependencies, not statutory premises.",
             "Controls: hover for a plain-language card, click to pin and focus upstream/downstream, double-click to zoom, drag to pan, scroll to zoom; search matches Lean declaration names or module paths, press / to focus.",
             f"Plain-language descriptions come only from human mapping sentences; the {without_desc} modeled theorems without one show a pending placeholder and are never auto-generated.",
@@ -2360,7 +2360,7 @@ def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{asset_root}assets/style.css?v=20261213reader">
-  <link rel="stylesheet" href="{asset_root}assets/theorem-map/theorem-map.css?v=20261216">
+  <link rel="stylesheet" href="{asset_root}assets/theorem-map/theorem-map.css?v=20261217">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -2400,9 +2400,9 @@ def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
     <div data-lawtab-panel="network">
       <div class="rm-tools">
         <div class="rm-views" role="group" aria-label="{scope_aria}">
-          <button type="button" data-scope="all" aria-pressed="false">{scope_all}</button>
+          <button type="button" data-scope="all" aria-pressed="true">{scope_all}</button>
           <button type="button" data-scope="audited" aria-pressed="false">{scope_audited}</button>
-          <button type="button" data-scope="deep" aria-pressed="true">{scope_deep}</button>
+          <button type="button" data-scope="deep" aria-pressed="false">{scope_deep}</button>
         </div>
         <label class="rm-find">{search_svg}<input type="search" data-q placeholder="{search_ph}" aria-label="{search_aria}"><kbd>/</kbd></label>
       </div>
@@ -2443,8 +2443,8 @@ def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
   <script src="{asset_root}assets/theorem-map/atlas-data.js"></script>
   <script src="{asset_root}assets/theorem-map/progress-data.js"></script>
   <script src="{asset_root}assets/theorem-map/explain-data.js"></script>
-  <script src="{asset_root}assets/theorem-map/engine-core.js"></script>
-  <script src="{asset_root}assets/theorem-map/engine-app.js"></script>
+  <script src="{asset_root}assets/theorem-map/engine-core.js?v=20261217"></script>
+  <script src="{asset_root}assets/theorem-map/engine-app.js?v=20261217"></script>
   <script src="{asset_root}assets/theorem-map/theorem-map.js"></script>
 </body>
 </html>

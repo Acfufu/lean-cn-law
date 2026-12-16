@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/style.css?v=20261213reader">
-  <link rel="stylesheet" href="../../assets/theorem-map/theorem-map.css?v=20261216">
+  <link rel="stylesheet" href="../../assets/theorem-map/theorem-map.css?v=20261217">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -60,21 +60,21 @@
     </header>
 
     <div class="theorem-map-tabs rm-views" role="group" aria-label="Views">
-      <button type="button" data-lawtab="network" aria-pressed="true">Proof network · 1,471 deep-modeling theorems by default</button>
+      <button type="button" data-lawtab="network" aria-pressed="true">Proof network · 33,213 declarations by default</button>
       <button type="button" data-lawtab="browse" aria-pressed="false">By statute</button>
     </div>
 
     <div data-lawtab-panel="network">
       <div class="rm-tools">
         <div class="rm-views" role="group" aria-label="Scope">
-          <button type="button" data-scope="all" aria-pressed="false">All declarations</button>
+          <button type="button" data-scope="all" aria-pressed="true">All declarations</button>
           <button type="button" data-scope="audited" aria-pressed="false">Axiom-audited</button>
-          <button type="button" data-scope="deep" aria-pressed="true">Deep modeling</button>
+          <button type="button" data-scope="deep" aria-pressed="false">Deep modeling</button>
         </div>
         <label class="rm-find"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" data-q placeholder="Search declaration or module path…" aria-label="Search declarations"><kbd>/</kbd></label>
       </div>
       <div class="atlas" data-atlas></div>
-      <ol class="tm-cap"><li>Scope: the default Deep modeling view highlights 1,471 theorems; Axiom-audited shows 14,318 theorems; All declarations shows all 33,213 declarations (18,693 definitions/types and 202 extra theorems) with 91,616 dependency edges.</li><li>Colors: audited theorem (blue), definition/type (teal), remaining theorem (gold); edges are Lean constant dependencies, not statutory premises.</li><li>Controls: hover for a plain-language card, click to pin and focus upstream/downstream, double-click to zoom, drag to pan, scroll to zoom; search matches Lean declaration names or module paths, press / to focus.</li><li>Plain-language descriptions come only from human mapping sentences; the 269 modeled theorems without one show a pending placeholder and are never auto-generated.</li></ol>
+      <ol class="tm-cap"><li>Scope: the default All declarations view shows all 33,213 declarations (18,693 definitions/types and 202 extra theorems) with 91,616 dependency edges; Axiom-audited shows 14,318 theorems; Deep modeling highlights 1,471 theorems.</li><li>Colors: audited theorem (blue), definition/type (teal), remaining theorem (gold); edges are Lean constant dependencies, not statutory premises.</li><li>Controls: hover for a plain-language card, click to pin and focus upstream/downstream, double-click to zoom, drag to pan, scroll to zoom; search matches Lean declaration names or module paths, press / to focus.</li><li>Plain-language descriptions come only from human mapping sentences; the 269 modeled theorems without one show a pending placeholder and are never auto-generated.</li></ol>
     </div>
 
     <div data-lawtab-panel="browse" hidden>
@@ -117,8 +117,8 @@
   <script src="../../assets/theorem-map/atlas-data.js"></script>
   <script src="../../assets/theorem-map/progress-data.js"></script>
   <script src="../../assets/theorem-map/explain-data.js"></script>
-  <script src="../../assets/theorem-map/engine-core.js"></script>
-  <script src="../../assets/theorem-map/engine-app.js"></script>
+  <script src="../../assets/theorem-map/engine-core.js?v=20261217"></script>
+  <script src="../../assets/theorem-map/engine-app.js?v=20261217"></script>
   <script src="../../assets/theorem-map/theorem-map.js"></script>
 </body>
 </html>

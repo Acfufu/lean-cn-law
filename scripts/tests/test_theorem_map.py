@@ -815,9 +815,11 @@ class PageTests(unittest.TestCase):
         self.assertIn('data-lawtab="network" aria-pressed="true"', page)
         self.assertIn('data-lawtab="browse" aria-pressed="false"', page)
         self.assertIn('<div data-lawtab-panel="browse" hidden>', page)
-        self.assertIn('data-scope="all" aria-pressed="false"', page)
+        self.assertIn('data-scope="all" aria-pressed="true"', page)
         self.assertIn('data-scope="audited" aria-pressed="false"', page)
-        self.assertIn('data-scope="deep" aria-pressed="true"', page)
+        self.assertIn('data-scope="deep" aria-pressed="false"', page)
+        self.assertIn("证明网络 · 默认定理全图 33,213 个声明", page)
+        self.assertIn("口径：默认「定理全图」点亮 33,213 个声明", page)
         self.assertIn('data-atlas', page)
         self.assertIn('data-lawlist', page)
         self.assertIn('data-lawdetail', page)
@@ -858,7 +860,9 @@ class PageTests(unittest.TestCase):
         self.assertIn("Law titles and statutory texts are kept in their official Chinese wording", page)
         self.assertIn('href="../../theorem-map/index.html"', page)
         self.assertIn('data-lawtab="network" aria-pressed="true"', page)
-        self.assertIn('data-scope="deep" aria-pressed="true"', page)
+        self.assertIn('data-scope="all" aria-pressed="true"', page)
+        self.assertIn("Proof network · 33,213 declarations by default", page)
+        self.assertIn("Scope: the default All declarations view shows all 33,213 declarations", page)
         self.assertNotIn("CURATED", page)
 
     def test_asset_script_order_and_shared_shell(self) -> None:
@@ -873,13 +877,29 @@ class PageTests(unittest.TestCase):
             ]
             positions = [page.index(asset) for asset in order]
             self.assertEqual(positions, sorted(positions))
-            self.assertIn('theorem-map.css?v=20261216', page)
+            self.assertIn('theorem-map.css?v=20261217', page)
+            self.assertIn('engine-core.js?v=20261217', page)
+            self.assertIn('engine-app.js?v=20261217', page)
             self.assertIn('app.js?v=20261210a', page)
             self.assertIn('id="themeToggle"', page)
             self.assertIn('class="site-header"', page)
             self.assertIn('class="site-footer"', page)
             self.assertIn('href="index.html">定理地图</a>' if page == self.zh else 'href="index.html">Theorem Map</a>', page)
             self.assertIn('href="../index.html">门户' if page == self.zh else 'href="../index.html">Portal', page)
+
+    def test_default_all_scope_and_progress_overlay_wiring(self) -> None:
+        app = (ROOT / "site/assets/theorem-map/engine-app.js").read_text(encoding="utf-8")
+        core = (ROOT / "site/assets/theorem-map/engine-core.js").read_text(encoding="utf-8")
+        css = (ROOT / "site/assets/theorem-map/theorem-map.css").read_text(encoding="utf-8")
+        self.assertIn("scope: 'all'", app)
+        self.assertNotIn("__TM_PREVIEW", app)
+        self.assertIn("ring: true, ringMode: 'both', ringSoft: true, ringFade: fade", app)
+        self.assertIn("ringSoft", core)
+        self.assertIn("trackA", core)
+        self.assertIn("A.chipW", app)
+        self.assertIn("tip.offsetWidth", app)
+        for selector in (".theorem-map .atlas-prog", ".theorem-map .atlas-chip-tip"):
+            self.assertIn(selector, css)
 
 
 class EditionStructureFixTests(unittest.TestCase):
