@@ -177,6 +177,7 @@ class BuildTests(unittest.TestCase):
             "site/assets/review.js", "results/unified_defects_ledger.json",
             "scripts/theorem_map_articles.py", "scripts/theorem_map_build.py",
             "data/theorem_map_article_texts.json",
+            "data/theorem_map_coverage_snapshot.json",
         ):
             self.assertTrue(any(fnmatchcase(source, p) for p in paths), source)
         self.assertIn("github.event.workflow_run.head_sha != github.sha", workflow)

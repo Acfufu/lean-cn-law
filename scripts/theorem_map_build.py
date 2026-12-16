@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from theorem_map_articles import (  # noqa: E402
     ManifestError,
     load_coverage_records,
+    load_coverage_snapshot,
     load_skeleton,
     load_validated_manifest,
 )
@@ -527,10 +528,32 @@ def build_theorem_map(root: Path = ROOT) -> tuple[list[tuple[Path, str]], dict[s
     root = Path(root)
     try:
         manifest = load_validated_manifest(root)
-        records = load_coverage_records(root)
+        records = load_coverage_snapshot(root)
+        live_records = load_coverage_records(root)
     except ManifestError as exc:
         raise TheoremMapError(str(exc)) from exc
     _validate_coverage(records)
+    _validate_coverage(live_records)
+    live_by_triple = {
+        (record["law_id"], record["article"], record["theorem"]): record["module"]
+        for record in live_records
+    }
+    missing_live = sorted(
+        (record["law_id"], record["article"], record["theorem"])
+        for record in records
+        if (record["law_id"], record["article"], record["theorem"]) not in live_by_triple
+    )
+    if missing_live:
+        raise TheoremMapError(f"snapshot coverage records absent from live coverage: {missing_live[:3]}")
+    mismatched_modules = sorted(
+        record["theorem"]
+        for record in records
+        if live_by_triple[(record["law_id"], record["article"], record["theorem"])] != record["module"]
+    )
+    if mismatched_modules:
+        raise TheoremMapError(
+            f"snapshot coverage module disagrees with live coverage: {mismatched_modules[:3]}"
+        )
     skeleton, statutes, dept_order = _validate_skeleton(root)
     dept_by_label = {d["department_zh"]: d for d in skeleton["departments"]}
     atlas = load_atlas(root)
@@ -553,19 +576,10 @@ def build_theorem_map(root: Path = ROOT) -> tuple[list[tuple[Path, str]], dict[s
 
     coverage_keys = {(record["law_id"], record["article"]) for record in records}
     manifest_keys = {(entry["law_id"], entry["article"]) for entry in manifest["articles"]}
-    if not manifest_keys <= coverage_keys:
-        extra = sorted(manifest_keys - coverage_keys)[:3]
-        raise TheoremMapError(f"manifest articles absent from coverage: {extra}")
-    # Render only what the manifest snapshot embeds and the atlas layout can place
-    # as audited nodes; coverage and AxiomAudit keep growing between atlas rebuilds.
-    records = [
-        record for record in records
-        if (record["law_id"], record["article"]) in manifest_keys
-        and record["theorem"] in audited_names
-    ]
-    if manifest["totals"]["theorems"] > len(records):
-        raise TheoremMapError("manifest totals.theorems exceeds renderable coverage records")
-    coverage_keys = manifest_keys
+    if manifest_keys != coverage_keys:
+        raise TheoremMapError("manifest article keys do not equal snapshot coverage article keys")
+    if manifest["totals"]["theorems"] != len(records):
+        raise TheoremMapError("manifest totals.theorems disagrees with snapshot coverage records")
     missing_laws = sorted({record["law_id"] for record in records} - set(statutes))
     if missing_laws:
         raise TheoremMapError(f"coverage law ids absent from skeleton: {missing_laws[:3]}")

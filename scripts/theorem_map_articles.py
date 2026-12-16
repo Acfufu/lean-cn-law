@@ -29,7 +29,9 @@ from parsers import (  # noqa: E402
 )
 
 SCHEMA = "theorem-map-article-texts/v1"
+SNAPSHOT_SCHEMA = "theorem-map-coverage-snapshot/v1"
 MANIFEST_REL = "data/theorem_map_article_texts.json"
+SNAPSHOT_REL = "data/theorem_map_coverage_snapshot.json"
 COVERAGE_REL = "data/semantic_coverage"
 SKELETON_REL = "reports/national_300_skeleton_index.json"
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
@@ -37,6 +39,7 @@ COMMIT_RE = re.compile(r"[0-9a-f]{40}")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 ARTICLE_RE = re.compile(r"[0-9]+")
 COVERAGE_ARTICLE_RE = re.compile(r"(?:[0-9]+(?:_[0-9]+)?|body)")
+COVERAGE_FIELDS = ("law_id", "article", "module", "theorem")
 
 TOP_KEYS = {
     "schema",
@@ -48,6 +51,7 @@ TOP_KEYS = {
     "content_sha256",
     "articles",
 }
+SNAPSHOT_TOP_KEYS = {"schema", "coverage_sha256", "totals", "records"}
 ENTRY_KEYS = {
     "law_id",
     "article",
@@ -91,6 +95,58 @@ def load_skeleton(root: Path = ROOT) -> dict[str, Any]:
     return skeleton
 
 
+def _record_sort_key(record: dict[str, str]) -> tuple[str, int, int, str, str, str]:
+    article = record["article"]
+    if ARTICLE_RE.fullmatch(article):
+        return (record["law_id"], 0, int(article), article, record["theorem"], record["module"])
+    return (record["law_id"], 1, 0, article, record["theorem"], record["module"])
+
+
+def _normalize_coverage_record(record: dict[str, str]) -> dict[str, str]:
+    return {field: record[field] for field in COVERAGE_FIELDS}
+
+
+def _ensure_unique_theorems(records: list[dict[str, str]], *, source: str) -> None:
+    seen_theorems: set[str] = set()
+    for record in records:
+        theorem = record["theorem"]
+        if theorem in seen_theorems:
+            raise ManifestError(f"{source}: duplicate theorem {theorem!r}")
+        seen_theorems.add(theorem)
+
+
+def _parse_coverage_records(
+    data: Any,
+    *,
+    source: str,
+    article_re: re.Pattern[str],
+    require_unique_theorems: bool = False,
+    exact_keys: bool = False,
+) -> list[dict[str, str]]:
+    if not isinstance(data, list):
+        raise ManifestError(f"{source}: expected a list of coverage records")
+    records: list[dict[str, str]] = []
+    for index, record in enumerate(data):
+        if not isinstance(record, dict):
+            raise ManifestError(f"{source}[{index}]: record must be an object")
+        if exact_keys and set(record) != set(COVERAGE_FIELDS):
+            raise ManifestError(f"{source}[{index}]: unexpected record fields")
+        for field in COVERAGE_FIELDS:
+            value = record.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ManifestError(f"{source}[{index}]: invalid {field}")
+        if not article_re.fullmatch(record["article"]) or (
+            article_re is ARTICLE_RE and int(record["article"]) < 1
+        ):
+            raise ManifestError(
+                f"{source}[{index}]: invalid article key {record['article']!r}"
+            )
+        records.append(_normalize_coverage_record(record))
+    if require_unique_theorems:
+        _ensure_unique_theorems(records, source=source)
+    return records
+
+
 def load_coverage_records(root: Path = ROOT) -> list[dict[str, str]]:
     coverage_dir = Path(root) / COVERAGE_REL
     paths = sorted(coverage_dir.glob("*.json"))
@@ -99,41 +155,91 @@ def load_coverage_records(root: Path = ROOT) -> list[dict[str, str]]:
     records: list[dict[str, str]] = []
     for path in paths:
         data = _load_json(path)
-        if not isinstance(data, list):
-            raise ManifestError(f"{path.relative_to(root)}: expected a list of coverage records")
-        for index, record in enumerate(data):
-            if not isinstance(record, dict):
-                raise ManifestError(f"{path.relative_to(root)}[{index}]: record must be an object")
-            for field in ("law_id", "article", "module", "theorem"):
-                value = record.get(field)
-                if not isinstance(value, str) or not value.strip():
-                    raise ManifestError(f"{path.relative_to(root)}[{index}]: invalid {field}")
-            if not COVERAGE_ARTICLE_RE.fullmatch(record["article"]):
-                raise ManifestError(
-                    f"{path.relative_to(root)}[{index}]: invalid article key {record['article']!r}"
-                )
-            records.append(
-                {
-                    "law_id": record["law_id"],
-                    "article": record["article"],
-                    "module": record["module"],
-                    "theorem": record["theorem"],
-                }
+        records.extend(
+            _parse_coverage_records(
+                data,
+                source=path.relative_to(root).as_posix(),
+                article_re=COVERAGE_ARTICLE_RE,
             )
+        )
+    _ensure_unique_theorems(records, source=COVERAGE_REL)
     if len({(r["law_id"], r["article"]) for r in records}) < 1:
         raise ManifestError(f"{COVERAGE_REL}: empty coverage")
     return records
 
 
-def coverage_digest(keys: Iterable[tuple[str, str]]) -> str:
-    """Digest the exact (law_id, article) key set this manifest embeds.
-
-    Coverage keeps growing as new semantics land, so the digest pins the snapshot
-    the manifest was built from instead of requiring equality with live coverage;
-    module/theorem renames in a coverage record do not invalidate article texts.
-    """
-    ordered = sorted((law_id, int(article)) for law_id, article in keys)
+def coverage_digest(records: Iterable[dict[str, str]]) -> str:
+    """Digest the exact canonical coverage record list for a theorem-map snapshot."""
+    ordered = sorted((_normalize_coverage_record(r) for r in records), key=_record_sort_key)
     return _sha256(_canonical_json(ordered).encode("utf-8"))
+
+
+def validate_coverage_snapshot(
+    snapshot: Any,
+    *,
+    source: str = SNAPSHOT_REL,
+) -> list[dict[str, str]]:
+    """Validate the checked-in coverage snapshot baseline fail-closed."""
+    if not isinstance(snapshot, dict) or set(snapshot) != SNAPSHOT_TOP_KEYS:
+        raise ManifestError(f"{source}: top-level fields do not match the v1 snapshot schema")
+    if snapshot["schema"] != SNAPSHOT_SCHEMA:
+        raise ManifestError(f"{source}: unsupported snapshot schema {snapshot['schema']!r}")
+    records = _parse_coverage_records(
+        snapshot["records"],
+        source=source,
+        article_re=ARTICLE_RE,
+        require_unique_theorems=True,
+        exact_keys=True,
+    )
+    if not records:
+        raise ManifestError(f"{source}: snapshot has no coverage records")
+    if records != sorted(records, key=_record_sort_key):
+        raise ManifestError(f"{source}: snapshot records are not deterministically ordered")
+    totals = snapshot["totals"]
+    if not isinstance(totals, dict) or set(totals) != {"laws", "articles", "theorems"}:
+        raise ManifestError(f"{source}: invalid snapshot totals fields")
+    for field in ("laws", "articles", "theorems"):
+        if not isinstance(totals[field], int) or isinstance(totals[field], bool):
+            raise ManifestError(f"{source}: invalid snapshot total {field!r}")
+    expected_totals = {
+        "laws": len({r["law_id"] for r in records}),
+        "articles": len({(r["law_id"], r["article"]) for r in records}),
+        "theorems": len(records),
+    }
+    if totals != expected_totals:
+        raise ManifestError(
+            f"{source}: snapshot totals {totals!r} do not match computed {expected_totals!r}"
+        )
+    digest = snapshot["coverage_sha256"]
+    if not isinstance(digest, str) or not SHA256_RE.fullmatch(digest):
+        raise ManifestError(f"{source}: invalid coverage_sha256")
+    if digest != coverage_digest(records):
+        raise ManifestError(f"{source}: coverage_sha256 does not match snapshot records")
+    return records
+
+
+def load_coverage_snapshot(
+    root: Path = ROOT,
+    snapshot_path: Path | None = None,
+) -> list[dict[str, str]]:
+    path = Path(snapshot_path) if snapshot_path is not None else Path(root) / SNAPSHOT_REL
+    return validate_coverage_snapshot(_load_json(path), source=SNAPSHOT_REL)
+
+
+def build_coverage_snapshot(records: Iterable[dict[str, str]]) -> dict[str, Any]:
+    ordered = sorted((_normalize_coverage_record(r) for r in records), key=_record_sort_key)
+    snapshot = {
+        "schema": SNAPSHOT_SCHEMA,
+        "coverage_sha256": coverage_digest(ordered),
+        "totals": {
+            "laws": len({r["law_id"] for r in ordered}),
+            "articles": len({(r["law_id"], r["article"]) for r in ordered}),
+            "theorems": len(ordered),
+        },
+        "records": ordered,
+    }
+    validate_coverage_snapshot(snapshot)
+    return snapshot
 
 
 def _skeleton_metadata(statutes: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
@@ -325,6 +431,7 @@ def validate_manifest(
     root: Path = ROOT,
     *,
     expected_pinned_commit: str | None = None,
+    snapshot_records: list[dict[str, str]] | None = None,
 ) -> dict[str, Any]:
     """Fail-closed offline validation of the article manifest."""
     if not isinstance(manifest, dict) or set(manifest) != TOP_KEYS:
@@ -334,6 +441,19 @@ def validate_manifest(
 
     skeleton = load_skeleton(root)
     records = load_coverage_records(root)
+    _ensure_unique_theorems(records, source=COVERAGE_REL)
+    if snapshot_records is None:
+        snapshot_records = load_coverage_snapshot(root)
+    else:
+        snapshot_records = _parse_coverage_records(
+            snapshot_records,
+            source=SNAPSHOT_REL,
+            article_re=ARTICLE_RE,
+            require_unique_theorems=True,
+            exact_keys=True,
+        )
+        if not snapshot_records:
+            raise ManifestError(f"{SNAPSHOT_REL}: snapshot has no coverage records")
     statutes = _statutes_by_id(skeleton)
     expected_commit = expected_pinned_commit or PINNED_COMMIT
     if not isinstance(expected_commit, str) or not COMMIT_RE.fullmatch(expected_commit):
@@ -357,11 +477,39 @@ def validate_manifest(
     }:
         raise ManifestError("manifest totals fields are invalid")
 
-    coverage_keys = {(record["law_id"], record["article"]) for record in records}
     coverage_laws = {record["law_id"] for record in records}
     if not coverage_laws.issubset(statutes):
         missing_laws = sorted(coverage_laws - set(statutes))
         raise ManifestError(f"coverage law ids absent from skeleton: {missing_laws[:3]}")
+
+    live_by_triple = {
+        (record["law_id"], record["article"], record["theorem"]): record["module"]
+        for record in records
+    }
+    missing_snapshot = sorted(
+        (record["law_id"], record["article"], record["theorem"])
+        for record in snapshot_records
+        if (record["law_id"], record["article"], record["theorem"]) not in live_by_triple
+    )
+    if missing_snapshot:
+        raise ManifestError(
+            f"snapshot coverage records absent from data/semantic_coverage: {missing_snapshot[:3]}"
+        )
+    mismatched_snapshot = sorted(
+        record["theorem"]
+        for record in snapshot_records
+        if live_by_triple[(record["law_id"], record["article"], record["theorem"])]
+        != record["module"]
+    )
+    if mismatched_snapshot:
+        raise ManifestError(
+            f"snapshot coverage module differs in data/semantic_coverage: {mismatched_snapshot[:3]}"
+        )
+
+    snapshot_keys = {(record["law_id"], record["article"]) for record in snapshot_records}
+    snapshot_laws = {record["law_id"] for record in snapshot_records}
+    if manifest["coverage_sha256"] != coverage_digest(snapshot_records):
+        raise ManifestError("coverage_sha256 does not match the coverage snapshot")
 
     seen: set[tuple[str, str]] = set()
     entry_laws: set[str] = set()
@@ -391,33 +539,28 @@ def validate_manifest(
 
     if ordered_keys != sorted(ordered_keys):
         raise ManifestError("manifest articles are not deterministically ordered")
-    if not seen <= coverage_keys:
-        extra = sorted(seen - coverage_keys)[:3]
-        raise ManifestError(f"manifest articles absent from data/semantic_coverage: {extra}")
-    if not entry_laws <= coverage_laws:
-        extra = sorted(entry_laws - coverage_laws)
-        raise ManifestError(f"manifest law ids absent from coverage: {extra}")
-    if manifest["coverage_sha256"] != coverage_digest(seen):
-        raise ManifestError("coverage_sha256 does not match the manifest's coverage snapshot")
-    coverage_theorems = sum(
-        1 for record in records if (record["law_id"], record["article"]) in seen
-    )
+    if seen != snapshot_keys:
+        missing = sorted(snapshot_keys - seen)[:3]
+        extra = sorted(seen - snapshot_keys)[:3]
+        raise ManifestError(
+            f"manifest article keys must equal coverage snapshot keys (missing={missing}, extra={extra})"
+        )
+    if entry_laws != snapshot_laws:
+        missing = sorted(snapshot_laws - entry_laws)
+        extra = sorted(entry_laws - snapshot_laws)
+        raise ManifestError(
+            f"manifest law ids differ from coverage snapshot (missing={missing}, extra={extra})"
+        )
     expected_totals = {
         "laws": len(entry_laws),
         "articles": len(seen),
+        "theorems": len(snapshot_records),
         "paragraphs": paragraph_total,
         "items": item_total,
     }
-    for field, value in expected_totals.items():
-        if manifest["totals"][field] != value:
-            raise ManifestError(
-                f"manifest totals {field}={manifest['totals'][field]!r} does not match computed {value!r}"
-            )
-    # The theorem count is a snapshot of the deep-modeling set; coverage may map
-    # more theorems onto the same article texts before the atlas is rebuilt.
-    if not manifest["totals"]["theorems"] <= coverage_theorems:
+    if manifest["totals"] != expected_totals:
         raise ManifestError(
-            f"manifest totals theorems={manifest['totals']['theorems']} exceed coverage {coverage_theorems}"
+            f"manifest totals {manifest['totals']!r} do not match computed {expected_totals!r}"
         )
     if manifest["content_sha256"] != _content_digest(manifest):
         raise ManifestError("manifest content_sha256 does not match its contents")
@@ -435,13 +578,13 @@ def _paragraph_payload(article: Any) -> list[dict[str, Any]]:
     ]
 
 
-def extract_manifest(
+def _extract_manifest_and_records(
     root: Path = ROOT,
     mirror: Path | None = None,
     *,
     expected_pinned_commit: str | None = None,
-) -> dict[str, Any]:
-    """Extract all covered statutory texts from the pinned china-law mirror."""
+) -> tuple[dict[str, Any], list[dict[str, str]]]:
+    """Extract all covered numeric statutory texts and snapshot records from the pinned mirror."""
     root = Path(root)
     mirror = Path(mirror) if mirror is not None else root / ".cache" / "china-law"
     skeleton = load_skeleton(root)
@@ -450,6 +593,7 @@ def extract_manifest(
         for record in load_coverage_records(root)
         if ARTICLE_RE.fullmatch(record["article"])
     ]
+    _ensure_unique_theorems(records, source=COVERAGE_REL)
     statutes = _statutes_by_id(skeleton)
     commit = expected_pinned_commit or PINNED_COMMIT
     if skeleton.get("pinned_mirror_commit") != commit:
@@ -526,7 +670,7 @@ def extract_manifest(
         "schema": SCHEMA,
         "pinned_mirror_commit": commit,
         "as_of_date": skeleton.get("as_of_date"),
-        "coverage_sha256": coverage_digest({(entry["law_id"], entry["article"]) for entry in articles}),
+        "coverage_sha256": coverage_digest(records),
         "skeleton_sha256": skeleton_digest(skeleton),
         "totals": {
             "laws": len({entry["law_id"] for entry in articles}),
@@ -538,7 +682,20 @@ def extract_manifest(
         "articles": articles,
     }
     manifest["content_sha256"] = _content_digest(manifest)
-    validate_manifest(manifest, root, expected_pinned_commit=commit)
+    validate_manifest(manifest, root, expected_pinned_commit=commit, snapshot_records=records)
+    return manifest, records
+
+
+def extract_manifest(
+    root: Path = ROOT,
+    mirror: Path | None = None,
+    *,
+    expected_pinned_commit: str | None = None,
+) -> dict[str, Any]:
+    """Extract all covered statutory texts from the pinned china-law mirror."""
+    manifest, _records = _extract_manifest_and_records(
+        root, mirror, expected_pinned_commit=expected_pinned_commit
+    )
     return manifest
 
 
@@ -555,6 +712,16 @@ def serialize_manifest(manifest: dict[str, Any]) -> str:
     return json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
 
+def _write_if_changed(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    label = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
+    if path.is_file() and path.read_text(encoding="utf-8") == text:
+        print(f"Unchanged {label}")
+    else:
+        path.write_text(text, encoding="utf-8")
+        print(f"Wrote {label}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Extract or validate theorem-map statutory texts")
     parser.add_argument(
@@ -569,22 +736,29 @@ def main(argv: list[str] | None = None) -> int:
         default=ROOT / MANIFEST_REL,
         help="Checked-in manifest path",
     )
+    parser.add_argument(
+        "--snapshot",
+        type=Path,
+        default=None,
+        help="Checked-in coverage snapshot baseline path",
+    )
     parser.add_argument("--write", action="store_true", help="Rebuild and write the manifest from the mirror")
     parser.add_argument("--check", action="store_true", help="Validate the manifest (and mirror extraction when present)")
     args = parser.parse_args(argv)
     if args.write and args.check:
         parser.error("choose either --write or --check")
 
+    snapshot_path = (
+        args.snapshot
+        if args.snapshot is not None
+        else (ROOT / SNAPSHOT_REL if args.manifest == ROOT / MANIFEST_REL else None)
+    )
     try:
         if args.write:
-            manifest = extract_manifest(ROOT, args.mirror)
-            text = serialize_manifest(manifest)
-            args.manifest.parent.mkdir(parents=True, exist_ok=True)
-            if args.manifest.is_file() and args.manifest.read_text(encoding="utf-8") == text:
-                print(f"Unchanged {args.manifest.relative_to(ROOT)}")
-            else:
-                args.manifest.write_text(text, encoding="utf-8")
-                print(f"Wrote {args.manifest.relative_to(ROOT)}")
+            manifest, records = _extract_manifest_and_records(ROOT, args.mirror)
+            _write_if_changed(args.manifest, serialize_manifest(manifest))
+            if snapshot_path is not None:
+                _write_if_changed(snapshot_path, serialize_manifest(build_coverage_snapshot(records)))
             totals = manifest["totals"]
             print(
                 f"Validated {totals['articles']} articles / {totals['laws']} laws / "
@@ -598,7 +772,11 @@ def main(argv: list[str] | None = None) -> int:
             manifest = json.loads(stored)
         else:
             manifest = _load_json(args.manifest)
-        validate_manifest(manifest, ROOT)
+        if args.snapshot is not None:
+            snapshot_records = load_coverage_snapshot(ROOT, args.snapshot)
+            validate_manifest(manifest, ROOT, snapshot_records=snapshot_records)
+        else:
+            validate_manifest(manifest, ROOT)
         if args.mirror.is_dir():
             extracted = extract_manifest(ROOT, args.mirror)
             fresh_by_key = {
