@@ -98,6 +98,10 @@ jobs:
               "site/en/docs/dashboard.html",
               "site/defects/index.html",
               "site/en/defects/index.html",
+              "site/theorem-map/index.html",
+              "site/en/theorem-map/index.html",
+              "site/assets/theorem-map/progress-data.js",
+              "site/assets/theorem-map/explain-data.js",
               "results/unified_defects_ledger.json",
               "site/assets/defects_ledger.json",
               "site/index.html",
@@ -131,6 +135,10 @@ jobs:
             site/en/docs/dashboard.html \
             site/defects/index.html \
             site/en/defects/index.html \
+            site/theorem-map/index.html \
+            site/en/theorem-map/index.html \
+            site/assets/theorem-map/progress-data.js \
+            site/assets/theorem-map/explain-data.js \
             results/unified_defects_ledger.json \
             site/assets/defects_ledger.json \
             site/index.html \

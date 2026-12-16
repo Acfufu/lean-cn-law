@@ -55,7 +55,10 @@ class TopicBaseValidationTests(unittest.TestCase):
             self.write(rel, self.original(rel))
         for rel in ("site/en/research/phase-3.html", "site/docs/dashboard.html",
                     "site/en/docs/dashboard.html", "site/defects/index.html",
-                    "site/en/defects/index.html", "site/assets/defects_ledger.json"):
+                    "site/en/defects/index.html", "site/assets/defects_ledger.json",
+                    "site/theorem-map/index.html", "site/en/theorem-map/index.html",
+                    "site/assets/theorem-map/progress-data.js",
+                    "site/assets/theorem-map/explain-data.js"):
             self.write(rel, f"base {rel}\n")
         self.base = self.commit()
 
@@ -97,6 +100,12 @@ class TopicBaseValidationTests(unittest.TestCase):
                                                 side_effect=lambda lang: f"<html>fresh {lang}</html>\n"))
                 stack.enter_context(patch.object(build_site, "render_dashboard_page", return_value="fresh\n"))
                 stack.enter_context(patch.object(build_site, "render_defects_center_page", return_value="fresh\n"))
+                stack.enter_context(patch.object(
+                    build_site, "_build_theorem_map",
+                    return_value=([(self.root / "site/assets/theorem-map/progress-data.js", "fresh\n"),
+                                   (self.root / "site/assets/theorem-map/explain-data.js", "fresh\n")], {}),
+                ))
+                stack.enter_context(patch.object(build_site, "render_theorem_map_page", return_value="fresh\n"))
                 rc = build_site.main(args)
             else:
                 check_topic = sync_registry.check_topic

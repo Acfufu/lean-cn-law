@@ -19,7 +19,8 @@ import build_site
 
 SITE = Path(__file__).resolve().parents[2] / "site"
 ORDER = ["index.html", "docs/about-lean.html", "public/index.html", "research/index.html",
-         "docs/roadmap.html", "docs/dashboard.html", "defects/index.html", "docs/contributing.html"]
+         "theorem-map/index.html", "docs/roadmap.html", "docs/dashboard.html", "defects/index.html",
+         "docs/contributing.html"]
 
 
 class Links(HTMLParser):
@@ -105,7 +106,7 @@ class ReaderNavigationTests(unittest.TestCase):
                     self.assertEqual((page.parent / links.lang).resolve(), other / name)
                     if name in ORDER:
                         self.assertEqual([(page.parent / a).resolve() for a in links.active], [page])
-                    if name in ORDER[:4] + ["docs/contributing.html"]:
+                    if name in ORDER[:5] + ["docs/contributing.html"]:
                         for link in links.local:
                             dest = (page.parent / link.path).resolve()
                             if dest in (root / "review.html", root / "pilot.html"):

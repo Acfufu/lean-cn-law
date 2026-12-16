@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>定理地图：证明网络与法条入口 — LEAN-CHINA-LAW</title>
+  <meta name="author" content="余荫铠 (Yin-Kai Yu)">
+  <meta name="description" content="默认打开定理证明网络，悬停查看白话卡片；按法条浏览全部 300 部现行法律、635 条已建模法条原文与证明零件。">
+  <link rel="canonical" href="https://lean-cn-law.com/theorem-map/index.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20261213reader">
+  <link rel="stylesheet" href="../assets/theorem-map/theorem-map.css?v=20261216">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回 LEAN-CHINA-LAW 门户首页">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+</svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html">门户</a>
+        <a href="../docs/about-lean.html">认识 Lean</a>
+        <a href="../public/index.html">公众报告</a>
+        <a href="../research/index.html">研究报告</a>
+        <a href="../theorem-map/index.html" aria-current="page">定理地图</a>
+        <a href="../docs/roadmap.html">演进路线</a>
+        <a href="../docs/dashboard.html">进度仪表盘</a>
+        <a href="../defects/index.html">复核中心</a>
+        <a href="../docs/contributing.html">参与共建</a>
+        <a class="lang-switch" href="../en/theorem-map/index.html" aria-label="Switch to English">EN</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="theorem-map-shell theorem-map" id="theoremMap" data-theorem-map>
+    <header class="theorem-map-header">
+      <h1>定理地图：证明网络与法条入口</h1>
+      <p class="theorem-map-lead">默认打开「证明网络」：每个点是一条 Lean 声明，悬停或单击可看白话卡片；也可以切到「按法条看」，在 300 部现行法律中查找已建模法条原文、白话结论与证明零件。</p>
+      <div class="theorem-map-facts">
+        <div class="theorem-map-fact"><b>246 / 300</b><span>部现行法律已有深度语义模型（82.0%）；54 部暂无模型，仅作占位</span></div><div class="theorem-map-fact"><b>635 / 23,258</b><span>条法条已建模；已建模原文全部内嵌并逐条校验</span></div><div class="theorem-map-fact"><b>1,471</b><span>条深度建模定理；可切换 33,213 节点全图或 14,318 条公理审计定理</span></div><div class="theorem-map-fact"><b>1,194 / 1,471</b><span>条定理有映射文档白话释义（81.2%）；277 条待补占位</span></div>
+      </div>
+      <p class="theorem-map-note"><strong>口径说明：</strong>全部 300 部现行法律都列出：246 部已有深度语义模型，其余 54 部暂无模型，只显示进度占位，不编造原文与释义。635 条已建模法条原文全部从固定语料镜像（china-law 提交 <code>8cfb75cfc5f3</code>）抽取并逐条校验（1,177 款、573 项）；未建模法条不展示、不编造。白话释义只取自仓库映射文档中的人工映射句（扫描 403 份文档，236 份有条目，覆盖图上 4,403 个节点），277 条深度建模定理暂无释义并如实显示占位。图上共 33,213 个声明（18,693 个定义/类型、202 条额外定理）与 91,616 条依赖边，分布在 235 个 Lean 模块；数据截至 2026-12-12。映射句不等于法律意见。</p>
+      <noscript><p class="theorem-map-note">证明网络与按法条看需要启用 JavaScript；上方覆盖数字为静态生成。</p></noscript>
+    </header>
+
+    <div class="theorem-map-tabs rm-views" role="group" aria-label="视图">
+      <button type="button" data-lawtab="network" aria-pressed="true">证明网络 · 默认深度建模 1,471 条</button>
+      <button type="button" data-lawtab="browse" aria-pressed="false">按法条看</button>
+    </div>
+
+    <div data-lawtab-panel="network">
+      <div class="rm-tools">
+        <div class="rm-views" role="group" aria-label="口径">
+          <button type="button" data-scope="all" aria-pressed="false">定理全图</button>
+          <button type="button" data-scope="audited" aria-pressed="false">公理审计</button>
+          <button type="button" data-scope="deep" aria-pressed="true">深度建模</button>
+        </div>
+        <label class="rm-find"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" data-q placeholder="搜索声明名或模块路径…" aria-label="搜索声明"><kbd>/</kbd></label>
+      </div>
+      <div class="atlas" data-atlas></div>
+      <ol class="tm-cap"><li>口径：默认「深度建模」点亮 1,471 条定理；「公理审计」为 14,318 条定理；「定理全图」为 33,213 个声明（含 18,693 个定义/类型与 202 条额外定理），共 91,616 条依赖边。</li><li>颜色：已审计定理（蓝）、定义与类型（青）、未审计定理（金）；连线表示 Lean 常量依赖，不是法条前提。</li><li>操作：悬停查看白话卡片，单击固定并聚焦上下游，双击放大，拖动画布，滚轮缩放；搜索匹配 Lean 声明名或模块路径，按 / 聚焦。</li><li>白话释义只取自仓库映射文档的人工映射句；未覆盖的 277 条深度建模定理显示「待补」占位，不自动生成释义。</li></ol>
+    </div>
+
+    <div data-lawtab-panel="browse" hidden>
+      <div class="lawbrowse">
+        <aside class="lawlist">
+          <label class="rm-find lawfind"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" data-lawq placeholder="搜法律名（如 民法典 / 防沙治沙法）" aria-label="搜索法律"></label>
+          <div class="lawdepts" data-lawdepts role="group" aria-label="部门筛选"></div>
+          <div class="lawlist-meta" data-lawcount></div>
+          <ul class="lawlist-ul" data-lawlist></ul>
+        </aside>
+        <section class="lawdetail" data-lawdetail></section>
+      </div>
+      <ol class="tm-cap"><li>按法条看列出全部 300 部现行法律：246 部有深度语义模型，54 部暂无模型（灰色标签与占位详情）。</li><li>条文原文与来源校验信息来自固定语料镜像；法律名称与法条原文保持官方中文表述。</li><li>定理卡片的白话释义只来自人工映射文档；未覆盖的定理标注「待补」。</li></ol>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>共建贡献者</strong>：本项目由开源社区平等共建，衷心感谢每一位参与者的支持与贡献。</p>
+        <div class="footer-contributors" data-contributors-root="../" aria-label="共建贡献者">
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>
+        </div>
+        <p>内容用于立法技术研究与公共讨论，不构成个案法律意见。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a><a href="../public/index.html">公众报告</a><a href="../research/index.html">研究报告</a><a href="index.html">定理地图</a><a href="../docs/dashboard.html">进度仪表盘</a><a href="../defects/index.html">复核中心</a><a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a><a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a><a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js?v=20261210a"></script>
+  <script src="../assets/theorem-map/atlas-data.js"></script>
+  <script src="../assets/theorem-map/progress-data.js"></script>
+  <script src="../assets/theorem-map/explain-data.js"></script>
+  <script src="../assets/theorem-map/engine-core.js"></script>
+  <script src="../assets/theorem-map/engine-app.js"></script>
+  <script src="../assets/theorem-map/theorem-map.js"></script>
+</body>
+</html>

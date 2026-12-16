@@ -765,6 +765,10 @@ class RSIDigestTests(unittest.TestCase):
             "site/en/docs/dashboard.html",
             "site/defects/index.html",
             "site/en/defects/index.html",
+            "site/theorem-map/index.html",
+            "site/en/theorem-map/index.html",
+            "site/assets/theorem-map/progress-data.js",
+            "site/assets/theorem-map/explain-data.js",
         ):
             self.assertIn(rel, rsi.KNOWN_HOTSPOT_FILES)
 

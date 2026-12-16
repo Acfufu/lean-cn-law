@@ -11,6 +11,7 @@ Site architecture (two serialized publication tracks + cross-phase project pages
     - site/research/phase-3.html     Phase-3 Research Report (v0.3 increments from docs/*.md)
     - site/docs/{dashboard,roadmap,contributing,audit-log,developer-guide,maintainer-playbook,labor-judicial-interpretations,civil-judicial-interpretations}.html (auto-rendered)
     - site/defects/index.html        Interactive 2-bucket Defect Review Center (auto-rendered + assets/defects_ledger.json)
+    - site/theorem-map/index.html    Interactive proof network and 300-statute browser (auto-rendered)
   English (site/en/):
     - site/en/index.html             English Portal homepage (hand-authored)
     - site/en/public/phase-1.html    English Phase-1 Public Report (hand-authored)
@@ -20,6 +21,7 @@ Site architecture (two serialized publication tracks + cross-phase project pages
     - site/en/research/phase-3.html  English Phase-3 Research Report (v0.3 increments from docs/en/*.md)
     - site/en/docs/{dashboard,roadmap,contributing,audit-log,developer-guide,maintainer-playbook,labor-judicial-interpretations,civil-judicial-interpretations}.html (auto-rendered)
     - site/en/defects/index.html     English Interactive 2-bucket Defect Review Center (auto-rendered)
+    - site/en/theorem-map/index.html English Interactive proof network and 300-statute browser (auto-rendered)
   Plus legacy compatibility redirects for earlier URLs.
 """
 
@@ -633,6 +635,7 @@ NAVIGATION = (
     ("lean", "docs/about-lean.html", "认识 Lean", "About Lean"),
     ("public", "public/index.html", "公众报告", "Public Reports"),
     ("research", "research/index.html", "研究报告", "Research Reports"),
+    ("theorem-map", "theorem-map/index.html", "定理地图", "Theorem Map"),
     ("roadmap", "docs/roadmap.html", "演进路线", "Roadmap"),
     ("dashboard", "docs/dashboard.html", "进度仪表盘", "Dashboard"),
     ("defects", "defects/index.html", "复核中心", "Defects"),
@@ -2071,6 +2074,291 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
 """
 
 
+def _build_theorem_map(root: Path = ROOT):
+    """Validate every theorem-map launch gate and render its data assets."""
+    from theorem_map_build import build_theorem_map
+
+    return build_theorem_map(root)
+
+
+def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
+    """Render the standalone interactive theorem-map entry (site/{,en/}theorem-map/index.html)."""
+    zh = lang == "zh"
+    is_en = not zh
+    asset_root = "../../" if is_en else "../"
+    html_lang = "en" if is_en else "zh-CN"
+    canonical_rel = "en/theorem-map/index.html" if is_en else "theorem-map/index.html"
+    lang_switch_href = "../../theorem-map/index.html" if is_en else "../en/theorem-map/index.html"
+
+    laws, covered, unmodeled = stats["lawsTotal"], stats["lawsCovered"], stats["lawsUnmodeled"]
+    articles, articles_total = stats["articlesCovered"], stats["articlesTotal"]
+    theorems = stats["theorems"]
+    with_mapping, without_desc = stats["coverageWithMapping"], stats["coverageWithoutDesc"]
+    nodes, audited = stats["atlasNodes"], stats["atlasAudited"]
+    defs, extra, edges = stats["atlasDefs"], stats["atlasExtra"], stats["atlasEdges"]
+    paragraphs, items = stats["paragraphsEmbedded"], stats["itemsEmbedded"]
+    glossary = stats["glossaryMappingNodes"]
+    docs_scanned, docs_with = stats["mappingDocsScanned"], stats["mappingDocsWithEntries"]
+    modules = stats["modules"]
+    as_of = stats.get("asOf") or ""
+    commit = str(stats["pinnedMirrorCommit"])[:12]
+    law_pct = f"{covered / laws * 100:.1f}%" if laws else "0.0%"
+    mapping_pct = f"{with_mapping / theorems * 100:.1f}%" if theorems else "0.0%"
+
+    if zh:
+        title = "定理地图：证明网络与法条入口"
+        description = (
+            "默认打开定理证明网络，悬停查看白话卡片；按法条浏览全部 300 部现行法律、635 条已建模法条原文与证明零件。"
+        )
+        lang_btn = f'<a class="lang-switch" href="{lang_switch_href}" aria-label="Switch to English">EN</a>'
+        theme_label, theme_aria = "芒", "切换阅读主题"
+        brand_aria = "返回 LEAN-CHINA-LAW 门户首页"
+        h1 = "定理地图：证明网络与法条入口"
+        lead = (
+            "默认打开「证明网络」：每个点是一条 Lean 声明，悬停或单击可看白话卡片；也可以切到「按法条看」，"
+            "在 300 部现行法律中查找已建模法条原文、白话结论与证明零件。"
+        )
+        facts = (
+            f'<div class="theorem-map-fact"><b>{covered} / {laws}</b><span>部现行法律已有深度语义模型（{law_pct}）；{unmodeled} 部暂无模型，仅作占位</span></div>'
+            f'<div class="theorem-map-fact"><b>{articles} / {articles_total:,}</b><span>条法条已建模；已建模原文全部内嵌并逐条校验</span></div>'
+            f'<div class="theorem-map-fact"><b>{theorems:,}</b><span>条深度建模定理；可切换 {nodes:,} 节点全图或 {audited:,} 条公理审计定理</span></div>'
+            f'<div class="theorem-map-fact"><b>{with_mapping:,} / {theorems:,}</b><span>条定理有映射文档白话释义（{mapping_pct}）；{without_desc} 条待补占位</span></div>'
+        )
+        note = (
+            '<strong>口径说明：</strong>全部 '
+            f"{laws} 部现行法律都列出：{covered} 部已有深度语义模型，其余 {unmodeled} 部暂无模型，"
+            "只显示进度占位，不编造原文与释义。"
+            f"{articles} 条已建模法条原文全部从固定语料镜像（china-law 提交 <code>{commit}</code>）抽取并逐条校验"
+            f"（{paragraphs:,} 款、{items} 项）；未建模法条不展示、不编造。"
+            "白话释义只取自仓库映射文档中的人工映射句"
+            f"（扫描 {docs_scanned} 份文档，{docs_with} 份有条目，覆盖图上 {glossary:,} 个节点），"
+            f"{without_desc} 条深度建模定理暂无释义并如实显示占位。"
+            f"图上共 {nodes:,} 个声明（{defs:,} 个定义/类型、{extra} 条额外定理）与 {edges:,} 条依赖边，"
+            f"分布在 {modules} 个 Lean 模块；数据截至 {as_of}。映射句不等于法律意见。"
+        )
+        noscript = "证明网络与按法条看需要启用 JavaScript；上方覆盖数字为静态生成。"
+        tab_network = f"证明网络 · 默认深度建模 {theorems:,} 条"
+        tab_browse = "按法条看"
+        tabs_aria = "视图"
+        scope_aria = "口径"
+        scope_all, scope_audited, scope_deep = "定理全图", "公理审计", "深度建模"
+        search_ph, search_aria = "搜索声明名或模块路径…", "搜索声明"
+        caption_network = (
+            f"口径：默认「深度建模」点亮 {theorems:,} 条定理；「公理审计」为 {audited:,} 条定理；"
+            f"「定理全图」为 {nodes:,} 个声明（含 {defs:,} 个定义/类型与 {extra} 条额外定理），共 {edges:,} 条依赖边。",
+            "颜色：已审计定理（蓝）、定义与类型（青）、未审计定理（金）；连线表示 Lean 常量依赖，不是法条前提。",
+            "操作：悬停查看白话卡片，单击固定并聚焦上下游，双击放大，拖动画布，滚轮缩放；搜索匹配 Lean 声明名或模块路径，按 / 聚焦。",
+            f"白话释义只取自仓库映射文档的人工映射句；未覆盖的 {without_desc} 条深度建模定理显示「待补」占位，不自动生成释义。",
+        )
+        law_search_ph, law_search_aria, dept_aria = "搜法律名（如 民法典 / 防沙治沙法）", "搜索法律", "部门筛选"
+        caption_browse = (
+            f"按法条看列出全部 {laws} 部现行法律：{covered} 部有深度语义模型，{unmodeled} 部暂无模型（灰色标签与占位详情）。",
+            "条文原文与来源校验信息来自固定语料镜像；法律名称与法条原文保持官方中文表述。",
+            "定理卡片的白话释义只来自人工映射文档；未覆盖的定理标注「待补」。",
+        )
+        footer_note = (
+            "<p><strong>共建贡献者</strong>：本项目由开源社区平等共建，衷心感谢每一位参与者的支持与贡献。</p>\n"
+            f'        <div class="footer-contributors" data-contributors-root="{asset_root}" aria-label="共建贡献者">\n'
+            '          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>\n'
+            "        </div>\n"
+            "        <p>内容用于立法技术研究与公共讨论，不构成个案法律意见。</p>"
+        )
+        epigraph_default, epigraph_title = "水之流转，法之衡平。", "点击切换题记与彩蛋"
+        footer_links = (
+            '<a href="../index.html">门户首页</a>'
+            '<a href="../public/index.html">公众报告</a>'
+            '<a href="../research/index.html">研究报告</a>'
+            '<a href="index.html">定理地图</a>'
+            '<a href="../docs/dashboard.html">进度仪表盘</a>'
+            '<a href="../defects/index.html">复核中心</a>'
+            '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>'
+            '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
+            '<a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>'
+        )
+    else:
+        title = "Theorem Map: Proof Network and By-Statute Browser"
+        description = (
+            "Open the theorem proof network by default, hover for plain-language cards, and browse all 300 live statutes, "
+            "635 modeled article texts and proof parts by statute."
+        )
+        lang_btn = f'<a class="lang-switch" href="{lang_switch_href}" aria-label="切换中文">中文</a>'
+        theme_label, theme_aria = "Pneuma", "Toggle reading theme"
+        brand_aria = "Back to LEAN-CHINA-LAW Portal"
+        h1 = "Theorem Map: Proof Network and By-Statute Browser"
+        lead = (
+            "The proof network opens by default: each point is a Lean declaration, and hovering or clicking shows a plain-language card. "
+            "Switch to “By statute” to browse modeled article texts, plain-language conclusions and proof parts across all 300 live statutes."
+        )
+        facts = (
+            f'<div class="theorem-map-fact"><b>{covered} / {laws}</b><span>live statutes have deep semantic models ({law_pct}); {unmodeled} have none and are placeholders only</span></div>'
+            f'<div class="theorem-map-fact"><b>{articles} / {articles_total:,}</b><span>articles modeled; all modeled texts are embedded and validated one by one</span></div>'
+            f'<div class="theorem-map-fact"><b>{theorems:,}</b><span>deep-modeling theorems; switch to the {nodes:,}-node full map or {audited:,} axiom-audited theorems</span></div>'
+            f'<div class="theorem-map-fact"><b>{with_mapping:,} / {theorems:,}</b><span>theorems have a mapping-doc description ({mapping_pct}); {without_desc} are pending placeholders</span></div>'
+        )
+        note = (
+            '<strong>Scope and coverage:</strong> all '
+            f"{laws} live statutes are listed: {covered} have deep semantic models and the other {unmodeled} are progress placeholders "
+            "with no fabricated text or explanations. "
+            f"All {articles} modeled article texts were extracted from the pinned china-law corpus mirror (commit <code>{commit}</code>) "
+            f"and validated article by article ({paragraphs:,} paragraphs, {items} items); unmodeled articles are neither shown nor invented. "
+            "Plain-language descriptions come only from human-written mapping entries in the repository "
+            f"({docs_scanned} mapping docs scanned, {docs_with} with entries, {glossary:,} atlas nodes covered); "
+            f"{without_desc} modeled theorems have no description yet and are honestly labeled as pending. "
+            f"The full map has {nodes:,} declarations ({defs:,} definitions/types and {extra} extra theorems) and {edges:,} dependency edges, "
+            f"spanning {modules} Lean modules; data as of {as_of}. Mapping sentences are not legal advice."
+        )
+        noscript = "The proof network and by-statute browser require JavaScript; the coverage figures above are statically generated."
+        tab_network = f"Proof network · {theorems:,} deep-modeling theorems by default"
+        tab_browse = "By statute"
+        tabs_aria = "Views"
+        scope_aria = "Scope"
+        scope_all, scope_audited, scope_deep = "All declarations", "Axiom-audited", "Deep modeling"
+        search_ph, search_aria = "Search declaration or module path…", "Search declarations"
+        caption_network = (
+            f"Scope: the default Deep modeling view highlights {theorems:,} theorems; Axiom-audited shows {audited:,} theorems; "
+            f"All declarations shows all {nodes:,} declarations ({defs:,} definitions/types and {extra} extra theorems) with {edges:,} dependency edges.",
+            "Colors: audited theorem (blue), definition/type (teal), remaining theorem (gold); edges are Lean constant dependencies, not statutory premises.",
+            "Controls: hover for a plain-language card, click to pin and focus upstream/downstream, double-click to zoom, drag to pan, scroll to zoom; search matches Lean declaration names or module paths, press / to focus.",
+            f"Plain-language descriptions come only from human mapping sentences; the {without_desc} modeled theorems without one show a pending placeholder and are never auto-generated.",
+        )
+        law_search_ph, law_search_aria, dept_aria = "Search law names (e.g. 民法典 / 防沙治沙法)", "Search laws", "Filter by area of law"
+        caption_browse = (
+            f"By statute lists all {laws} live statutes: {covered} have deep semantic models and {unmodeled} are placeholders (muted label and placeholder detail only).",
+            "Article texts and provenance fields come from the pinned corpus mirror. Law titles and statutory texts are kept in their official Chinese wording; interface labels are in English.",
+            "Plain-language theorem descriptions come from human mapping entries only; uncovered theorems are marked pending.",
+        )
+        footer_note = (
+            "<p><strong>Contributors</strong>: Co-built equally by the open-source community, with sincere thanks to every contributor.</p>\n"
+            f'        <div class="footer-contributors" data-contributors-root="{asset_root}" aria-label="Contributors">\n'
+            '          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>\n'
+            "        </div>\n"
+            "        <p>Published for legislative research and public discussion; not formal legal advice.</p>"
+        )
+        epigraph_default, epigraph_title = "As water flows, so justice holds its balance.", "Cycle epigraph and tribute"
+        footer_links = (
+            '<a href="../index.html">Portal</a>'
+            '<a href="../public/index.html">Public Reports</a>'
+            '<a href="../research/index.html">Research Reports</a>'
+            '<a href="index.html">Theorem Map</a>'
+            '<a href="../docs/dashboard.html">Dashboard</a>'
+            '<a href="../defects/index.html">Defect Review</a>'
+            '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub</a>'
+            '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
+            '<a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>'
+        )
+
+    search_svg = (
+        '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">'
+        '<circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+        '<path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
+    )
+    cap_network = "".join(f"<li>{item}</li>" for item in caption_network)
+    cap_browse = "".join(f"<li>{item}</li>" for item in caption_browse)
+    return f"""<!DOCTYPE html>
+<html lang="{html_lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{html.escape(title)} — LEAN-CHINA-LAW</title>
+  <meta name="author" content="余荫铠 (Yin-Kai Yu)">
+  <meta name="description" content="{html.escape(description, quote=True)}">
+  <link rel="canonical" href="https://lean-cn-law.com/{canonical_rel}">
+  <link rel="icon" href="{asset_root}assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{asset_root}assets/style.css?v=20261213reader">
+  <link rel="stylesheet" href="{asset_root}assets/theorem-map/theorem-map.css?v=20261216">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="{brand_aria}">
+        {BRAND_SVG}
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        {navigation(lang, "theorem-map")}
+        {lang_btn}
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="{theme_aria}">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">{theme_label}</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="theorem-map-shell theorem-map" id="theoremMap" data-theorem-map>
+    <header class="theorem-map-header">
+      <h1>{html.escape(h1)}</h1>
+      <p class="theorem-map-lead">{lead}</p>
+      <div class="theorem-map-facts">
+        {facts}
+      </div>
+      <p class="theorem-map-note">{note}</p>
+      <noscript><p class="theorem-map-note">{noscript}</p></noscript>
+    </header>
+
+    <div class="theorem-map-tabs rm-views" role="group" aria-label="{tabs_aria}">
+      <button type="button" data-lawtab="network" aria-pressed="true">{tab_network}</button>
+      <button type="button" data-lawtab="browse" aria-pressed="false">{tab_browse}</button>
+    </div>
+
+    <div data-lawtab-panel="network">
+      <div class="rm-tools">
+        <div class="rm-views" role="group" aria-label="{scope_aria}">
+          <button type="button" data-scope="all" aria-pressed="false">{scope_all}</button>
+          <button type="button" data-scope="audited" aria-pressed="false">{scope_audited}</button>
+          <button type="button" data-scope="deep" aria-pressed="true">{scope_deep}</button>
+        </div>
+        <label class="rm-find">{search_svg}<input type="search" data-q placeholder="{search_ph}" aria-label="{search_aria}"><kbd>/</kbd></label>
+      </div>
+      <div class="atlas" data-atlas></div>
+      <ol class="tm-cap">{cap_network}</ol>
+    </div>
+
+    <div data-lawtab-panel="browse" hidden>
+      <div class="lawbrowse">
+        <aside class="lawlist">
+          <label class="rm-find lawfind">{search_svg}<input type="search" data-lawq placeholder="{law_search_ph}" aria-label="{law_search_aria}"></label>
+          <div class="lawdepts" data-lawdepts role="group" aria-label="{dept_aria}"></div>
+          <div class="lawlist-meta" data-lawcount></div>
+          <ul class="lawlist-ul" data-lawlist></ul>
+        </aside>
+        <section class="lawdetail" data-lawdetail></section>
+      </div>
+      <ol class="tm-cap">{cap_browse}</ol>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        {footer_note}
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="{asset_root}" type="button" title="{epigraph_title}">
+          {EPIGRAPH_CREST}
+          <span class="epigraph-text">{epigraph_default}</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        {footer_links}
+      </div>
+    </div>
+  </footer>
+
+  <script src="{asset_root}assets/app.js?v=20261210a"></script>
+  <script src="{asset_root}assets/theorem-map/atlas-data.js"></script>
+  <script src="{asset_root}assets/theorem-map/progress-data.js"></script>
+  <script src="{asset_root}assets/theorem-map/explain-data.js"></script>
+  <script src="{asset_root}assets/theorem-map/engine-core.js"></script>
+  <script src="{asset_root}assets/theorem-map/engine-app.js"></script>
+  <script src="{asset_root}assets/theorem-map/theorem-map.js"></script>
+</body>
+</html>
+"""
+
+
 def render_redirect(target: str, label: str) -> str:
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -2203,6 +2491,12 @@ def main(argv: list[str] | None = None) -> int:
         import sync_registry
         from practice_portal import read_verdicts
 
+        try:
+            theorem_map_assets, theorem_map_stats = _build_theorem_map(ROOT)
+        except Exception as exc:
+            print(f"Theorem map build failed: {exc}", file=sys.stderr)
+            return 1
+
         verdicts = json.dumps(read_verdicts(ROOT), ensure_ascii=False, indent=2)
         outputs.append((SITE_DIR / "assets" / "practice.json", verdicts + "\n"))
 
@@ -2219,8 +2513,11 @@ def main(argv: list[str] | None = None) -> int:
                 (EN_SITE_DIR / "docs" / "dashboard.html", render_dashboard_page("en", ROOT, data=dashboard_data)),
                 (SITE_DIR / "defects" / "index.html", render_defects_center_page("zh", ROOT, data=dashboard_data)),
                 (EN_SITE_DIR / "defects" / "index.html", render_defects_center_page("en", ROOT, data=dashboard_data)),
+                (SITE_DIR / "theorem-map" / "index.html", render_theorem_map_page("zh", theorem_map_stats, ROOT)),
+                (EN_SITE_DIR / "theorem-map" / "index.html", render_theorem_map_page("en", theorem_map_stats, ROOT)),
             ]
         )
+        volatile_outputs.extend(theorem_map_assets)
         ledger_src = ROOT / "results" / "unified_defects_ledger.json"
         if (args.check_links or args.output_dir) and not ledger_src.is_file():
             print("Missing results/unified_defects_ledger.json", file=sys.stderr)

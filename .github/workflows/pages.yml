@@ -6,6 +6,8 @@ on:
     paths:
       - "site/**"
       - "scripts/build_site.py"
+      - "scripts/theorem_map_articles.py"
+      - "scripts/theorem_map_build.py"
       - "scripts/generation/__init__.py"
       - "scripts/generation/site_output.py"
       - "scripts/build_review.py"
@@ -35,6 +37,7 @@ on:
       - "scripts/topic_base.py"
       - "corpus/manifest.json"
       - "data/semantic_coverage/**"
+      - "data/theorem_map_article_texts.json"
       - "results/**"
       - "reports/skeleton_audit.json"
       - "reports/national_310_benchmarks.json"

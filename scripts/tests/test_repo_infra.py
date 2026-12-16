@@ -95,6 +95,15 @@ class RepoInfraTests(unittest.TestCase):
             "site/en/docs/dashboard.html",
             "site/defects/index.html",
             "site/en/defects/index.html",
+            "site/theorem-map/index.html",
+            "site/en/theorem-map/index.html",
+            "site/assets/theorem-map/atlas-data.js",
+            "site/assets/theorem-map/progress-data.js",
+            "site/assets/theorem-map/explain-data.js",
+            "site/assets/theorem-map/engine-core.js",
+            "site/assets/theorem-map/engine-app.js",
+            "site/assets/theorem-map/theorem-map.js",
+            "site/assets/theorem-map/theorem-map.css",
             "site/assets/defects.js",
             "site/assets/defects_ledger.json",
         ):
@@ -226,6 +235,10 @@ class RepoInfraTests(unittest.TestCase):
             "site/en/docs/dashboard.html",
             "site/defects/index.html",
             "site/en/defects/index.html",
+            "site/theorem-map/index.html",
+            "site/en/theorem-map/index.html",
+            "site/assets/theorem-map/progress-data.js",
+            "site/assets/theorem-map/explain-data.js",
         ):
             self.assertGreaterEqual(
                 wf.count(rel), 2, f"Expected {rel} in both allowlist and git add in sync-status.yml"

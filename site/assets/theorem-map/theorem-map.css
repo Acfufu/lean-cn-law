@@ -1,0 +1,421 @@
+/* theorem-map — standalone proof-network atlas and by-statute browser. */
+
+.theorem-map-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 44px 28px 96px;
+}
+.theorem-map [hidden] { display: none !important; }
+.theorem-map-header h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.8vw, 40px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+.theorem-map-lead {
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--ink-body);
+  max-width: 860px;
+  margin: 0 0 20px;
+}
+.theorem-map-lead code,
+.theorem-map-note code { font-family: var(--font-mono); font-size: 0.86em; }
+.theorem-map-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+}
+.theorem-map-fact {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--bg-surface);
+}
+.theorem-map-fact b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  line-height: 1.25;
+  color: var(--ink);
+  font-weight: 600;
+}
+.theorem-map-fact span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+.theorem-map-note {
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 9px 9px 0;
+  padding: 11px 15px;
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink-body);
+}
+.theorem-map-note strong { color: var(--ink); }
+.theorem-map-tabs { margin: 0 0 14px; }
+.theorem-map-section-head {
+  margin: 34px 0 12px;
+}
+.theorem-map-section-head h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(21px, 2.6vw, 27px);
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+.theorem-map-section-head p {
+  margin: 0;
+  max-width: 900px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.theorem-map .atlas {
+  display: flex;
+  flex-direction: column;
+  height: clamp(29rem, 100svh - 18rem, 53rem);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--sky);
+  color: var(--ink);
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+  position: relative;
+  box-shadow: var(--atl-shadow);
+  /* light palette */
+  --proved: #1854C0; --rest: #A06A12; --external: #1E9FB5; --upstream: #175F85; --downstream: #855210;
+  --ink: #181830; --muted: #526188; --line: #CCD9EF; --surface: #FFFFFF;
+  --sky: radial-gradient(ellipse at 47% 49%, #e9f1fb 0%, #f4f8fd 55%, #ffffff 100%);
+  --grid: #1854c00d; --speck: #1854c029; --control: #ffffff; --active: #dbe7fa; --active-line: #689d83; --hover: #e6eefb;
+  --field: #fffffff2; --field-shadow: 0 2px 7px #1e44311a; --panel: #fffffff7; --panel-line: #96b0dc; --panel-shadow: 0 8px 28px #1c3f2f29;
+  --flow: linear-gradient(90deg, #e2eef8, #f6f7ef 48%, #fbefd9); --focus: #974706; --glow: #d19139;
+  --dot-shadow: none; --atl-shadow: 0 1rem 2.4rem #1c3f2f1f;
+}
+html[data-theme="ousia"] .theorem-map .atlas {
+  --proved: #5B8DEF; --rest: #DFBD7E; --external: #24B4CC; --upstream: #71E9FF; --downstream: #FFC16A;
+  --ink: #EFF5FF; --muted: #8FA7D4; --line: #1e2f5e; --surface: #121C3C;
+  --sky: radial-gradient(ellipse at 47% 49%, #16244a 0%, #0e1830 55%, #0a1226 100%);
+  --grid: rgba(143,167,212,.05); --speck: rgba(143,167,212,.14); --control: #16224a; --active: #1f3364; --active-line: #4a6db5; --hover: #24365f;
+  --field: #0f1834e8; --field-shadow: 0 0 16px #060b1bba; --panel: #101a3af7; --panel-line: #3a4c7a; --panel-shadow: 0 .6rem 2.2rem #0006;
+  --flow: linear-gradient(90deg, #163e40b3, #0d1730 48%, #312d2299); --focus: #fff3ca; --glow: #fff1a6;
+  --dot-shadow: 0 0 8px color-mix(in srgb, currentColor 50%, transparent); --atl-shadow: 0 1.2rem 3rem #0006;
+}
+.theorem-map .atlas b { font-weight: 600; }
+.theorem-map .atlas [hidden] { display: none !important; }
+.theorem-map .atlas-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px 14px; background: var(--field); border-bottom: 1px solid var(--line); z-index: 2;
+}
+.theorem-map .atlas-count { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; flex-wrap: wrap; }
+.theorem-map .atlas-count b { font: 600 1.3rem/1 var(--font-serif); }
+.theorem-map .atlas-count span { font-size: .82rem; color: var(--muted); }
+.theorem-map .atlas-count i { display: inline-block; width: 1px; height: 14px; background: var(--line); margin: 0 4px 0 6px; align-self: center; }
+.theorem-map .atlas-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+.theorem-map .atlas-buttons button {
+  border: 1px solid var(--line); background: var(--control); color: var(--ink);
+  border-radius: 999px; padding: 4px 11px; font-size: 12px; cursor: pointer; font-family: inherit;
+}
+.theorem-map .atlas-buttons button[aria-pressed="true"] { background: var(--active); border-color: var(--active-line); }
+.theorem-map .atlas-buttons button:hover { border-color: var(--active-line); }
+.theorem-map .atlas-plot { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.theorem-map .atlas-plot:before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(var(--speck) 1px, transparent 1px), linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 26px 26px, 104px 104px, 104px 104px; z-index: 0;
+}
+.theorem-map .atlas-plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.theorem-map .atlas-canvas { z-index: 1; touch-action: none; }
+.theorem-map .atlas-layers { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.theorem-map [data-chips] { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.theorem-map .atlas-field {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: 12px; line-height: 1.2;
+  padding: 4px 11px; border-radius: 2rem; border: 1px solid var(--line); background: var(--field);
+  box-shadow: var(--field-shadow); color: var(--ink); pointer-events: auto; font-family: inherit; cursor: pointer;
+}
+.theorem-map .atlas-field strong { font: 600 12px/1.2 var(--font-serif); }
+.theorem-map .atlas-field span { font: 10px/1.2 var(--font-mono); color: var(--muted); margin-left: 6px; }
+.theorem-map .atlas-field:hover { border-color: var(--active-line); }
+.theorem-map .atlas-ring {
+  position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; pointer-events: none; z-index: 4; border-radius: 50%;
+}
+.theorem-map .atlas-ring:before,
+.theorem-map .atlas-ring:after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--focus); opacity: .65;
+}
+.theorem-map .atlas-ring:after { inset: 4px; border-color: var(--glow); opacity: .5; }
+html[data-motion="true"] .theorem-map .atlas-ring:before { animation: tmAtlRot 3.5s linear infinite; border-style: dashed; }
+html[data-motion="true"] .theorem-map .atlas-ring:after { animation: tmAtlScan 2s ease-in-out infinite alternate; }
+@keyframes tmAtlRot { to { transform: rotate(360deg); } }
+@keyframes tmAtlScan { from { transform: scale(.82); } to { transform: scale(1.12); } }
+.theorem-map .atlas-tooltip {
+  position: absolute; top: 50%; transform: translateY(-50%); width: min(22rem, 46%);
+  padding: .72rem .86rem; background: var(--panel); border: 1px solid var(--panel-line);
+  border-radius: .7rem; box-shadow: var(--panel-shadow); z-index: 5; pointer-events: none; color: var(--ink);
+}
+.theorem-map .atlas-tooltip[data-side="right"] { right: 1.1rem; }
+.theorem-map .atlas-tooltip[data-side="left"] { left: 1.1rem; }
+html[data-motion="true"] .theorem-map .atlas-tooltip:not([hidden]) { animation: tmAtlReveal .19s ease-out; }
+@keyframes tmAtlReveal { from { opacity: 0; transform: translateY(-48%); } to { opacity: 1; transform: translateY(-50%); } }
+.theorem-map .atlas-tag { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.theorem-map .atlas-name {
+  margin: 2px 0 4px; font: 600 1.02rem/1.3 var(--font-serif);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.theorem-map .atlas-plain { margin: 0 0 5px; font-size: 12.5px; line-height: 1.55; color: var(--ink); }
+.theorem-map .atlas-src { margin: 0 0 6px; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.theorem-map .atlas-plain-empty {
+  margin: 0 0 7px; border: 1px dashed var(--panel-line); border-radius: .45rem;
+  padding: 5px 8px; font-size: 12px; color: var(--muted);
+}
+.theorem-map .atlas-statute {
+  margin: 6px 0 0; font-size: 11.5px; color: var(--ink); background: var(--flow);
+  border: 1px solid var(--line); border-radius: .45rem; padding: 4px 8px;
+}
+.theorem-map .atlas-plain-rel { margin: 5px 0 0; font-size: 11px; color: var(--muted); }
+.theorem-map .atlas-flow { background: var(--flow); border: 1px solid var(--line); border-radius: .55rem; padding: .45rem .5rem .35rem; }
+.theorem-map .atlas-flow-head { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.theorem-map .atlas-flow-head b { color: var(--ink); font-weight: 600; }
+.theorem-map .atlas-flow svg { display: block; width: 100%; max-height: 5.9rem; overflow: visible; }
+.theorem-map .atlas-flow svg path { fill: none; stroke-linecap: round; }
+.theorem-map .atlas-flow svg .fl-up { stroke: var(--upstream); }
+.theorem-map .atlas-flow svg .fl-down { stroke: var(--downstream); }
+.theorem-map .atlas-flow svg circle.fl-up { fill: var(--upstream); stroke: none; }
+.theorem-map .atlas-flow svg circle.fl-down { fill: var(--downstream); stroke: none; }
+.theorem-map .atlas-flow svg .fl-bg { fill: var(--surface); stroke: var(--focus); stroke-width: 1.2; }
+.theorem-map .atlas-flow svg .fl-core { fill: var(--glow); stroke: none; filter: drop-shadow(0 0 4px var(--glow)); }
+.theorem-map .atlas-flow svg .atlas-runner { fill: none; stroke: var(--upstream); stroke-dasharray: 6 52; }
+.theorem-map .atlas-flow svg .atlas-runner.fl-down { stroke: var(--downstream); }
+html[data-motion="true"] .theorem-map .atlas-runner { animation: tmAtlRun 1.2s steps(36, end) infinite; }
+@keyframes tmAtlRun { from { stroke-dashoffset: 58; } to { stroke-dashoffset: 0; } }
+.theorem-map .atlas-direct { display: flex; gap: 10px; flex-wrap: wrap; margin: 7px 0 0; font-size: 11.5px; color: var(--muted); }
+.theorem-map .atlas-direct b { color: var(--ink); }
+.theorem-map .atlas-no-path {
+  margin: 7px 0 0; border: 1px dashed var(--panel-line); border-radius: .5rem;
+  padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center;
+}
+.theorem-map .atlas-tech {
+  margin: 7px 0 0; padding-top: 6px; border-top: 1px dashed var(--line);
+  display: flex; flex-wrap: wrap; gap: 3px 6px; align-items: baseline; font-size: 10.5px; color: var(--muted);
+}
+.theorem-map .atlas-tech span { white-space: nowrap; }
+.theorem-map .atlas-tech code { font-size: 10px; color: var(--muted); overflow-wrap: anywhere; }
+.theorem-map .atlas-hover-hint { margin: 8px 0 0; font-size: 11px; color: var(--muted); }
+.theorem-map .atlas-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 8px 14px; background: var(--field); border-top: 1px solid var(--line); z-index: 2;
+}
+.theorem-map .atlas-key { display: flex; gap: 8px; flex-wrap: wrap; }
+.theorem-map .atlas-key .k {
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line);
+  background: transparent; color: var(--ink); border-radius: 999px; padding: 3px 10px;
+  font-size: 12px; cursor: pointer; font-family: inherit;
+}
+.theorem-map .atlas-key .k:before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--status-color, var(--muted)); flex: none;
+}
+.theorem-map .atlas-key .k:before { box-shadow: var(--dot-shadow); color: var(--status-color); }
+.theorem-map .atlas-key .k[aria-pressed="false"] { opacity: .45; }
+.theorem-map .atlas-key .k b { font-family: var(--font-mono); font-weight: 500; color: var(--muted); font-size: 11.5px; }
+.theorem-map .atlas-key [data-status="proved"] { --status-color: var(--proved); }
+.theorem-map .atlas-key [data-status="external"] { --status-color: var(--external); }
+.theorem-map .atlas-key [data-status="rest"] { --status-color: var(--rest); }
+.theorem-map .atlas-tip { font-size: 11.5px; color: var(--muted); text-align: center; flex: 1 1 10rem; }
+.theorem-map .atlas-zoom { display: inline-flex; align-items: center; gap: 2px; }
+.theorem-map .atlas-zoom button {
+  border: 1px solid var(--line); background: var(--control); color: var(--ink);
+  width: 26px; height: 26px; border-radius: 8px; cursor: pointer; font-size: 14px; line-height: 1; padding: 0; font-family: inherit;
+}
+.theorem-map .atlas-zoom button:hover { border-color: var(--active-line); }
+.theorem-map .atlas-zoom button:disabled { opacity: .4; cursor: default; }
+.theorem-map .atlas-scale { min-width: 3.6rem; text-align: center; font: 12px var(--font-mono); color: var(--muted); }
+
+/* Shared controls for the theorem-map panels */
+.theorem-map .rm-tools { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin: 0 0 12px; }
+.theorem-map .rm-views {
+  display: inline-flex; gap: 2px; background: var(--bg-subtle); border-radius: 999px; padding: 3px;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+}
+.theorem-map .rm-views button {
+  border: 1px solid transparent; background: transparent; color: var(--ink-body); font-size: 13px;
+  padding: 5px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; line-height: 1.4;
+}
+.theorem-map .rm-views button[aria-pressed="true"] {
+  background: var(--bg-surface); border-color: var(--border-strong); color: var(--accent); font-weight: 600;
+}
+.theorem-map .rm-views button:hover { border-color: var(--border-strong); }
+.theorem-map .rm-find {
+  display: inline-flex; align-items: center; gap: 6px; flex: 1 1 15rem; max-width: 24rem;
+  background: var(--bg-surface); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0 10px; font-size: 13px; color: var(--ink-muted);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+}
+.theorem-map .rm-find svg { flex: none; display: block; }
+.theorem-map .rm-find input {
+  border: none; outline: none; background: transparent; font: inherit; color: var(--ink);
+  padding: 6px 0; flex: 1; min-width: 0;
+}
+.theorem-map .rm-find kbd {
+  font: 11px var(--font-mono); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; color: var(--ink-muted);
+}
+.theorem-map .rm-find:focus-within,
+.theorem-map .lawfind:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+.theorem-map .tm-cap { margin: 12px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.75; }
+.theorem-map .tm-cap code { font-family: var(--font-mono); font-size: 0.92em; }
+
+/* By-statute browser */
+.theorem-map .lawbrowse {
+  display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  background: var(--bg-surface); min-height: 34rem;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 14px; line-height: 1.6;
+}
+.theorem-map .lawlist {
+  padding: 12px; border-right: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-subtle) 42%, var(--bg-surface));
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
+}
+.theorem-map .lawfind { max-width: none; flex: none; background: var(--bg-surface); }
+.theorem-map .lawdepts { display: flex; flex-wrap: wrap; gap: 4px; }
+.theorem-map .lawdepts button {
+  border: 1px solid var(--border); background: var(--bg-surface); color: var(--ink-body);
+  border-radius: 999px; padding: 2px 8px; font-size: 11.5px; cursor: pointer; font-family: inherit; line-height: 1.5;
+}
+.theorem-map .lawdepts button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.theorem-map .lawlist-meta { font-size: 11.5px; color: var(--ink-muted); line-height: 1.55; }
+.theorem-map .lawlist-ul {
+  list-style: none; margin: 0; padding: 0; overflow: auto; max-height: 29rem;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.theorem-map .lawempty { font-size: 12px; color: var(--ink-muted); padding: 6px 2px; }
+.theorem-map .lawitem {
+  display: flex; flex-direction: column; gap: 1px; width: 100%; text-align: left;
+  border: 1px solid transparent; border-radius: 7px; padding: 5px 8px;
+  background: transparent; color: var(--ink); cursor: pointer; font-family: inherit;
+}
+.theorem-map .lawitem:hover { background: var(--bg-subtle); }
+.theorem-map .lawitem[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--border-strong); }
+.theorem-map .lawitem .li-short { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.theorem-map .lawitem .li-meta { font-size: 11px; color: var(--ink-muted); }
+.theorem-map .lawitem.unmodeled {
+  background: color-mix(in srgb, var(--bg) 65%, var(--bg-surface));
+  border: 1px dashed var(--border); color: var(--ink-muted);
+}
+.theorem-map .lawitem.unmodeled:hover { background: var(--bg-subtle); }
+.theorem-map .lawitem.unmodeled[aria-pressed="true"] { background: var(--bg-subtle); border-color: var(--border-strong); }
+.theorem-map .lawitem.unmodeled .li-short { font-weight: 500; color: var(--ink-muted); }
+.theorem-map .lawitem.unmodeled .li-meta { color: var(--ink-muted); }
+.theorem-map .li-nomodel {
+  font-size: 10px; font-weight: 500; color: var(--ink-muted);
+  background: var(--bg-subtle); border: 1px solid var(--border);
+  border-radius: 999px; padding: 0 5px; line-height: 1.5;
+}
+.theorem-map .lawdetail { padding: 16px 20px; min-width: 0; }
+.theorem-map .lawd-head h3 { margin: 0 0 4px; font: 600 1.3rem/1.35 var(--font-serif); color: var(--ink); }
+.theorem-map .lawd-meta { font-size: 12px; color: var(--ink-muted); margin-bottom: 12px; }
+.theorem-map .lawart-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }
+.theorem-map .artbtn {
+  border: 1px solid var(--border); background: var(--bg-surface); color: var(--ink-body);
+  border-radius: 999px; padding: 3px 9px; font-size: 12px; cursor: pointer; font-family: inherit;
+}
+.theorem-map .artbtn.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.theorem-map .lawart-text {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 12px; font-size: 13px; line-height: 1.75; color: var(--ink-body);
+}
+.theorem-map .lawart-src {
+  display: flex; flex-direction: column; gap: 2px;
+  font-size: 11px; color: var(--ink-muted); margin-bottom: 7px; overflow-wrap: anywhere;
+}
+.theorem-map .lawart-src strong { color: var(--ink); font-weight: 600; }
+.theorem-map .lawart-src code { font-family: var(--font-mono); font-size: 10.5px; overflow-wrap: anywhere; }
+.theorem-map .lawart-text p { margin: 3px 0; }
+.theorem-map .lawart-text .pnum {
+  display: inline-block; font-size: 11px; color: var(--accent); border: 1px solid var(--border-strong);
+  border-radius: 4px; padding: 0 4px; margin-right: 6px;
+}
+.theorem-map .lawart-items { margin: 2px 0 6px; padding-left: 22px; }
+.theorem-map .lawart-items li { margin: 2px 0; }
+.theorem-map .lawart-missing {
+  font-size: 12.5px; color: var(--ink-muted); border: 1px dashed var(--border-strong);
+  border-radius: 6px; padding: 8px 10px;
+}
+.theorem-map .th-list { display: flex; flex-direction: column; gap: 10px; }
+.theorem-map .th-card {
+  border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; background: var(--bg-surface);
+}
+.theorem-map .th-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.theorem-map .th-title { margin: 0; font: 600 15px/1.35 var(--font-serif); color: var(--ink); }
+.theorem-map .th-id { font: 11.5px var(--font-mono); color: var(--ink-muted); overflow-wrap: anywhere; }
+.theorem-map .th-tags { display: flex; gap: 5px; flex-wrap: wrap; margin: 4px 0 6px; }
+.theorem-map .th-tag {
+  font-size: 10.5px; border: 1px solid var(--border); border-radius: 999px;
+  padding: 1px 7px; color: var(--ink-muted);
+}
+.theorem-map .th-tag.proved {
+  border-color: color-mix(in srgb, var(--teal) 55%, var(--border));
+  background: color-mix(in srgb, var(--teal) 12%, transparent);
+  color: var(--teal);
+}
+.theorem-map .th-desc { margin: 0 0 4px; font-size: 13px; line-height: 1.65; color: var(--ink-body); }
+.theorem-map .th-src { margin: 0 0 6px; font-size: 11px; color: var(--ink-muted); overflow-wrap: anywhere; }
+.theorem-map .th-empty {
+  margin: 0 0 6px; border: 1px dashed var(--border); border-radius: 6px;
+  padding: 6px 8px; font-size: 12.5px; color: var(--ink-muted);
+}
+.theorem-map .th-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--ink-muted); margin: 6px 0 4px; }
+.theorem-map .th-meta b { color: var(--ink); }
+.theorem-map .th-meta code { font-size: 10.5px; word-break: break-all; }
+.theorem-map .th-parts { margin: 6px 0 4px; font-size: 12.5px; }
+.theorem-map .th-parts summary { cursor: pointer; color: var(--accent); }
+.theorem-map .th-parts-ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.theorem-map .part-chip {
+  display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border);
+  border-radius: 6px; padding: 2px 7px; font-size: 11.5px; background: var(--bg); color: var(--ink);
+}
+.theorem-map .part-chip .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; }
+.theorem-map .dot.s0 { background: var(--accent); }
+.theorem-map .dot.s1 { background: var(--teal); }
+.theorem-map .dot.s2 { background: var(--gold); }
+.theorem-map .th-actions { margin-top: 8px; }
+.theorem-map .th-actions button {
+  border: 1px solid var(--border-strong); background: var(--accent); color: var(--bg);
+  border-radius: 7px; padding: 5px 10px; font-size: 12px; cursor: pointer; font-family: inherit; font-weight: 600;
+}
+.theorem-map .th-actions button:hover { background: var(--accent-hover); }
+.theorem-map :is(button, input, summary, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .theorem-map .lawbrowse { grid-template-columns: minmax(0, 1fr); }
+  .theorem-map .lawlist {
+    border-right: none; border-bottom: 1px solid var(--border);
+  }
+  .theorem-map .lawlist-ul { max-height: 18rem; }
+}
+@media (max-width: 640px) {
+  .theorem-map-shell { padding: 28px 18px 64px; }
+  .theorem-map .atlas { height: clamp(25rem, 82svh, 40rem); }
+  .theorem-map .atlas-tooltip { width: min(20rem, 84%); }
+  .theorem-map .atlas-tooltip[data-side="left"],
+  .theorem-map .atlas-tooltip[data-side="right"] { left: .6rem; right: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theorem-map .atlas-ring:before,
+  .theorem-map .atlas-ring:after,
+  .theorem-map .atlas-tooltip,
+  .theorem-map .atlas-runner { animation: none !important; }
+}

@@ -99,6 +99,8 @@
     const project = [
       item(/\/docs\/about-lean\.html$/, "m2 9 10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v7",
         isEn ? "How Lean checks proofs" : "了解 Lean 如何检验证明"),
+      item(/\/theorem-map\/index\.html$/, "M4 12h5 M15 12h5 M9 7l6 10 M15 7 9 17 M3 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0 M17 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0",
+        isEn ? "Proof network and statute map" : "查看证明网络与法条地图"),
       item(/\/docs\/roadmap\.html$/, "m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16",
         isEn ? "Milestones and next steps" : "查看阶段目标与后续计划"),
       item(/\/docs\/dashboard\.html$/, "M3 3h7v10H3z M14 3h7v6h-7z M3 17h7v4H3z M14 13h7v8h-7z",
