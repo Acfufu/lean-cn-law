@@ -145,6 +145,26 @@ html[data-theme="ousia"] .theorem-map .atlas {
 .theorem-map .atlas-field strong { font: 600 12px/1.2 var(--font-serif); }
 .theorem-map .atlas-field span { font: 10px/1.2 var(--font-mono); color: var(--muted); margin-left: 6px; }
 .theorem-map .atlas-field:hover { border-color: var(--active-line); }
+.theorem-map .atlas-prog {
+  font: 10px/1 var(--font-mono); font-style: normal; color: var(--proved);
+  margin-left: 5px; padding: 1px 5px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--proved) 55%, transparent);
+  background: color-mix(in srgb, var(--proved) 10%, transparent);
+}
+.theorem-map .atlas-chip-tip {
+  position: absolute; z-index: 6; transform: translate(-50%, 0); pointer-events: none;
+  min-width: 11.5rem; max-width: 17rem; width: max-content; padding: .5rem .62rem; font-size: 11.5px; line-height: 1.5;
+  background: var(--panel); border: 1px solid var(--panel-line); border-radius: .55rem;
+  box-shadow: var(--panel-shadow); color: var(--ink);
+}
+.theorem-map .atlas-chip-tip.above { transform: translate(-50%, -100%); }
+.theorem-map .atlas-chip-tip .ct-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 3px; }
+.theorem-map .atlas-chip-tip .ct-h b { font: 600 12.5px/1.25 var(--font-serif); }
+.theorem-map .atlas-chip-tip .ct-h span { color: var(--muted); font-size: 10.5px; }
+.theorem-map .atlas-chip-tip .ct-row { display: flex; align-items: baseline; gap: 8px; color: var(--muted); }
+.theorem-map .atlas-chip-tip .ct-row span { flex: 1 1 auto; }
+.theorem-map .atlas-chip-tip .ct-row b { color: var(--ink); font: 500 11.5px var(--font-mono); white-space: nowrap; }
+.theorem-map .atlas-chip-tip .ct-row i { font-style: normal; font: 10.5px var(--font-mono); color: var(--muted); min-width: 2.8rem; text-align: right; }
 .theorem-map .atlas-ring {
   position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; pointer-events: none; z-index: 4; border-radius: 50%;
 }

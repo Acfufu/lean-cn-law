@@ -234,10 +234,10 @@
     return set;
   }
 
-  function ringArc(ctx, fd, rad, frac, wpx, alpha, color, k) {
+  function ringArc(ctx, fd, rad, frac, wpx, alpha, color, k, trackA) {
     ctx.strokeStyle = color;
     ctx.lineWidth = wpx / k;
-    ctx.globalAlpha = 0.2;
+    ctx.globalAlpha = trackA == null ? 0.2 : trackA;
     ctx.beginPath(); ctx.arc(fd.cx, fd.cy, rad, 0, TAU); ctx.stroke();
     if (frac <= 0) return;
     ctx.globalAlpha = alpha;
@@ -274,11 +274,16 @@
       ctx.globalAlpha = 1;
       if (o.ring && FIELD_PROG) {
         var rm = o.ringMode || 'both';
+        var rf = o.ringFade == null ? 1 : o.ringFade;
+        var soft = !!o.ringSoft;
         for (i = 0; i < FIELDS.length; i++) {
           var pf = FIELD_PROG[i], fdg = FIELDS[i];
           if (!pf) continue;
-          if (rm !== 'article' && pf.raw.lawsTotal) ringArc(ctx, fdg, fdg.r * 1.035, pf.law, 3.4, 0.92, pal.proved, k);
-          if (rm !== 'law' && pf.raw.articlesTotal) ringArc(ctx, fdg, fdg.r * 1.105, pf.art, 2.0, 0.85, pal.rest, k);
+          if (rm !== 'article' && pf.raw.lawsTotal) {
+            if (soft) ringArc(ctx, fdg, fdg.r * 1.035, pf.law, 2.0, 0.5 * rf, pal.proved, k, 0.14 * rf);
+            else ringArc(ctx, fdg, fdg.r * 1.035, pf.law, 3.4, 0.92 * rf, pal.proved, k, 0.2 * rf);
+          }
+          if (rm !== 'law' && pf.raw.articlesTotal) ringArc(ctx, fdg, fdg.r * 1.105, pf.art, 2.0, 0.85 * rf, pal.rest, k, 0.2 * rf);
         }
         ctx.globalAlpha = 1;
       }

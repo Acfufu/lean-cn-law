@@ -17,6 +17,15 @@
     unitLaws: ' laws', unitArticles: ' articles', unitTheorems: ' theorems',
     unitDeclarations: ' declarations', unitDependencies: ' dependencies',
     chipLabel: function (label, count) { return 'Go to field ' + label + ' (' + fmt(count) + ' declarations)'; },
+    progTagModeled: 'Deep semantic modeling', progTagExcluded: 'Not counted in progress',
+    progRowLaws: 'Statutes', progRowArticles: 'Articles', progRowTheorems: 'Theorems',
+    progTheoremUnit: 'total',
+    progNoField: 'The only non-department entry among the 10 fields; no corresponding statute.',
+    progSummary: function (label, pr, lp, ap) {
+      return label + ' deep modeling: ' + pr.laws + '/' + pr.lawsTotal + ' statutes (' + lp + ') · ' +
+        fmt(pr.articles) + '/' + fmt(pr.articlesTotal) + ' articles (' + ap + ') · ' + fmt(pr.theorems) + ' theorems';
+    },
+    progNone: function (label) { return label + ': not counted in deep modeling (no corresponding statute)'; },
     tags: ['Proven theorem · axiom-audited', 'Concept / definition · proof building block', 'Unaudited theorem · reference only'],
     noDesc: 'No plain-language description yet (mapping docs not yet covering)',
     sourcePrefix: 'Human-written explanation · ',
@@ -40,6 +49,15 @@
     unitLaws: '部法律', unitArticles: '条法条', unitTheorems: '条定理',
     unitDeclarations: '个声明', unitDependencies: '条依赖',
     chipLabel: function (label, count) { return '飞到领域 ' + label + '（' + fmt(count) + ' 个声明）'; },
+    progTagModeled: '深度语义建模', progTagExcluded: '不计入进度',
+    progRowLaws: '法律', progRowArticles: '法条', progRowTheorems: '定理',
+    progTheoremUnit: '条',
+    progNoField: '10 个领域中唯一的非部门项，无对应成文法',
+    progSummary: function (label, pr, lp, ap) {
+      return label + ' 深度建模：' + pr.laws + '/' + pr.lawsTotal + ' 部法律（' + lp + '）· ' +
+        fmt(pr.articles) + '/' + fmt(pr.articlesTotal) + ' 条（' + ap + '）· ' + fmt(pr.theorems) + ' 条定理';
+    },
+    progNone: function (label) { return label + '：不计入深度建模（无对应成文法）'; },
     tags: ['已证明定理 · 通过公理审计', '概念 / 定义 · 证明零件', '未审计定理 · 仅供参照'],
     noDesc: '暂无人工白话释义（映射文档尚未覆盖）',
     sourcePrefix: '人工释义 · ',
@@ -56,7 +74,7 @@
     hintNormal: '单击固定 · 双击放大 · Esc 取消'
   };
 
-  var state = { theme: 'light', motion: true, scope: 'deep' };
+  var state = { theme: 'light', motion: true, scope: 'all' };
   var atlases = {};
 
   function fmt(n) { return n.toLocaleString('en-US'); }
@@ -128,28 +146,79 @@
     });
   }
 
+  function pctOf(n, d) { return d ? (n / d * 100).toFixed(1) + '%' : '—'; }
+  function progOf(fi) { return E.FIELD_PROG && E.FIELD_PROG[fi] ? E.FIELD_PROG[fi].raw : null; }
+  function progSummary(f, pr) {
+    if (!pr) return T.progNone(f.label);
+    return T.progSummary(f.label, pr, pctOf(pr.laws, pr.lawsTotal), pctOf(pr.articles, pr.articlesTotal));
+  }
+  function chipTipHTML(fi) {
+    var f = FIELDS[fi], pr = progOf(fi);
+    var h = '<div class="ct-h"><b>' + esc(f.label) + '</b><span>' + (pr ? T.progTagModeled : T.progTagExcluded) + '</span></div>';
+    if (pr) {
+      h += '<div class="ct-row"><span>' + T.progRowLaws + '</span><b>' + pr.laws + ' / ' + pr.lawsTotal + '</b><i>' + pctOf(pr.laws, pr.lawsTotal) + '</i></div>';
+      h += '<div class="ct-row"><span>' + T.progRowArticles + '</span><b>' + fmt(pr.articles) + ' / ' + fmt(pr.articlesTotal) + '</b><i>' + pctOf(pr.articles, pr.articlesTotal) + '</i></div>';
+      h += '<div class="ct-row"><span>' + T.progRowTheorems + '</span><b>' + fmt(pr.theorems) + '</b><i>' + T.progTheoremUnit + '</i></div>';
+    } else {
+      h += '<div class="ct-row"><span>' + T.progNoField + '</span></div>';
+    }
+    return h;
+  }
+  function showChipTip(A, fi) {
+    var el = A.chipEls[fi]; if (!el || !A.chipTipEl) return;
+    var tip = A.chipTipEl;
+    tip.innerHTML = chipTipHTML(fi);
+    tip.hidden = false;
+    var tw = tip.offsetWidth, th = tip.offsetHeight, pad = 4;
+    var above = el.offsetTop + 18 + th > A.cssH - pad;
+    var tx = el.offsetLeft;
+    tx = Math.min(Math.max(tx, pad + tw / 2), A.cssW - pad - tw / 2);
+    tip.style.left = tx.toFixed(1) + 'px';
+    tip.style.top = (el.offsetTop + (above ? -18 : 18)).toFixed(1) + 'px';
+    tip.classList.toggle('above', above);
+  }
+  function hideChipTip(A) {
+    if (A.chipTipEl) A.chipTipEl.hidden = true;
+  }
+
   function buildChips(A) {
     A.chipEls = [];
-    FIELDS.forEach(function (f) {
+    A.chipW = [];
+    FIELDS.forEach(function (f, fi) {
       var el = document.createElement('button');
       el.className = 'atlas-field';
       el.type = 'button';
-      el.innerHTML = '<strong>' + esc(f.label) + '</strong><span>' + fmt(f.count) + '</span>';
-      el.setAttribute('aria-label', T.chipLabel(f.label, f.count));
+      var pr = progOf(fi);
+      el.innerHTML = '<strong>' + esc(f.label) + '</strong><span>' + fmt(f.count) + '</span>' +
+        '<em class="atlas-prog">' + (pr ? pr.laws + '/' + pr.lawsTotal : '—') + '</em>';
+      el.setAttribute('aria-label', T.chipLabel(f.label, f.count) + ' · ' + progSummary(f, pr));
       el.addEventListener('click', function (ev) { ev.stopPropagation(); flyToField(A, f); });
+      el.addEventListener('pointerenter', function () { showChipTip(A, fi); });
+      el.addEventListener('pointerleave', function () { hideChipTip(A); });
+      el.addEventListener('focus', function () { showChipTip(A, fi); });
+      el.addEventListener('blur', function () { hideChipTip(A); });
       el.style.display = 'none';
       A.chipsEl.appendChild(el);
       A.chipEls.push(el);
     });
+    var tip = document.createElement('div');
+    tip.className = 'atlas-chip-tip';
+    tip.hidden = true;
+    A.chipsEl.appendChild(tip);
+    A.chipTipEl = tip;
   }
 
   function updateChips(A) {
-    var k = A.cam.k, cam = A.cam;
+    hideChipTip(A);
+    var k = A.cam.k, cam = A.cam, pad = 4;
     for (var i = 0; i < FIELDS.length; i++) {
       var f = FIELDS[i], el = A.chipEls[i];
       var x = f.cx * k + cam.x, y = f.labelY * k + cam.y;
       if (x < -30 || x > A.cssW + 30 || y < -20 || y > A.cssH + 20) { el.style.display = 'none'; continue; }
       el.style.display = '';
+      if (A.chipW[i] == null) A.chipW[i] = el.offsetWidth;
+      var w = A.chipW[i];
+      if (w) x = Math.min(Math.max(x, pad + w / 2), A.cssW - pad - w / 2);
       el.style.left = x.toFixed(1) + 'px';
       el.style.top = y.toFixed(1) + 'px';
     }
@@ -213,10 +282,11 @@
   }
 
   function atlasOpts(A) {
+    var fade = A.scope === 'deep' ? 1 : (A.scope === 'audited' ? 0.12 : 0.5);
     return {
       pal: A.pal, scopeAud: A.scope === 'audited', matches: A.matches,
       edgesOn: A.edgesOn, focus: A.pinnedClosure, fitK: A.fitK,
-      ring: false, ringMode: 'both'
+      ring: true, ringMode: 'both', ringSoft: true, ringFade: fade
     };
   }
 
@@ -802,6 +872,12 @@
     }
     updateCounts(A);
     layout(A);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        A.chipW = [];
+        updateChips(A);
+      });
+    }
     window.__theoremMap = {
       state: state,
       atlas: A,
