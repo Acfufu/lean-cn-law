@@ -6,9 +6,11 @@ from __future__ import annotations
 import copy
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
+from collections import defaultdict
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
@@ -304,6 +306,71 @@ class ManifestTests(unittest.TestCase):
                 redirect_stderr(err):
             self.assertEqual(articles.main(["--check", "--mirror", str(ROOT)]), 1)
         self.assertIn("differs from a fresh extraction", err.getvalue())
+
+    def test_write_with_relative_manifest_updates_snapshot_and_roundtrips_check(self) -> None:
+        skeleton = articles.load_skeleton(ROOT)
+        snapshot = articles.load_coverage_snapshot(ROOT)
+        live = articles.load_coverage_records(ROOT)
+        new_record = {
+            "law_id": snapshot[0]["law_id"],
+            "article": snapshot[0]["article"],
+            "module": "CnLaw.Semantics.Future.Module",
+            "theorem": "CnLaw.Semantics.Future.Module.roundtrip_thm",
+        }
+        grown_records = sorted(snapshot + [new_record], key=articles._record_sort_key)
+        grown_live = live + [new_record]
+        grown_manifest = copy.deepcopy(self.raw)
+        grown_manifest["totals"]["theorems"] = len(grown_records)
+        grown_manifest["coverage_sha256"] = articles.coverage_digest(grown_records)
+        grown_manifest["content_sha256"] = articles._content_digest(grown_manifest)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = Path(tmp)
+            manifest_path = sandbox / articles.MANIFEST_REL
+            snapshot_path = sandbox / articles.SNAPSHOT_REL
+            manifest_path.parent.mkdir(parents=True, exist_ok=True)
+            manifest_path.write_text(articles.serialize_manifest(self.raw), encoding="utf-8")
+            snapshot_path.write_text(
+                articles.serialize_manifest(articles.build_coverage_snapshot(snapshot)),
+                encoding="utf-8",
+            )
+            prev_cwd = Path.cwd()
+            self.addCleanup(os.chdir, prev_cwd)
+            os.chdir(sandbox)
+            with patch.object(articles, "ROOT", sandbox), \
+                    patch.object(articles, "load_skeleton", return_value=skeleton), \
+                    patch.object(articles, "load_coverage_records", return_value=grown_live), \
+                    patch.object(
+                        articles,
+                        "_extract_manifest_and_records",
+                        return_value=(grown_manifest, grown_records),
+                    ):
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    self.assertEqual(
+                        articles.main(["--write", "--manifest", articles.MANIFEST_REL]),
+                        0,
+                    )
+                self.assertEqual(
+                    articles.load_coverage_snapshot(sandbox),
+                    grown_records,
+                )
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    self.assertEqual(
+                        articles.main(["--check", "--manifest", articles.MANIFEST_REL]),
+                        0,
+                    )
+                self.assertIn(f"{len(grown_records)} theorems", out.getvalue())
+
+                # Writing to a non-default manifest path leaves the checked-in snapshot untouched.
+                with redirect_stdout(io.StringIO()):
+                    self.assertEqual(
+                        articles.main(["--write", "--manifest", "custom/manifest.json"]),
+                        0,
+                    )
+                self.assertTrue((sandbox / "custom/manifest.json").is_file())
+                self.assertEqual(articles.load_coverage_snapshot(sandbox), grown_records)
 
 
 class BuildTests(unittest.TestCase):
@@ -610,6 +677,59 @@ class BuildTests(unittest.TestCase):
         ), redirect_stderr(err):
             self.assertEqual(builder.main(["--check"]), 1)
         self.assertIn("launch gate", err.getvalue())
+
+    def test_parse_mapping_docs_blocks_cross_namespace_short_fallback(self) -> None:
+        atlas = builder.load_atlas(ROOT)
+        name_of = [node[4] for node in atlas["nodes"]]
+        by_name = {name: index for index, name in enumerate(name_of)}
+        short_to: dict[str, list[int]] = defaultdict(list)
+        for index, name in enumerate(name_of):
+            short_to[name.split(".")[-1]].append(index)
+
+        sale_refusal = "CnLaw.Semantics.SaleExcess.refusal_notice_iff"
+        flood_gap_1 = "CnLaw.Findings.NationalAudit.Economic.flood_art52_art62_private_actor_sanction_gap"
+        flood_gap_2 = "CnLaw.Findings.NationalAudit.Economic.flood_art33_art58_omits_plan_content_and_flat_roof"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = Path(tmp)
+            mapping_dir = sandbox / builder.MAPPING_DIR / "future"
+            mapping_dir.mkdir(parents=True)
+            (mapping_dir / "scoped.md").write_text(
+                "\n".join(
+                    [
+                        "---",
+                        "模块 `CnLaw.Semantics.Future.CrossTest`，命名空间 `CnLaw.Semantics.Future.CrossTest`。",
+                        "",
+                        "| 条款 | 规则 | 定理 |",
+                        "| --- | --- | --- |",
+                        "| 第1条 | 尚待进入图谱的同名定理不应连到买卖合同 | `refusal_notice_iff` |",
+                        "| 第52条 | `CnLaw.Findings.NationalAudit.Economic`，下同。显式跨模块补登记行 | `flood_art52_art62_private_actor_sanction_gap` |",
+                        "| 第33条 | 承接下同的同组补登记行 | `flood_art33_art58_omits_plan_content_and_flat_roof` |",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            entries, docs_scanned = builder.parse_mapping_docs(sandbox, name_of, by_name, short_to)
+            self.assertEqual(docs_scanned, 1)
+            self.assertNotIn(by_name[sale_refusal], entries)
+            self.assertIn(by_name[flood_gap_1], entries)
+            self.assertIn(by_name[flood_gap_2], entries)
+
+            # Legacy docs without namespace/module declarations still fall back to unique short names.
+            (mapping_dir / "legacy.md").write_text(
+                "\n".join(
+                    [
+                        "| 条款 | 规则 | 定理 |",
+                        "| --- | --- | --- |",
+                        "| 第1条 | 未声明命名空间的历史映射文档仍可匹配唯一短名 | `refusal_notice_iff` |",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            legacy_entries, legacy_docs = builder.parse_mapping_docs(sandbox, name_of, by_name, short_to)
+            self.assertEqual(legacy_docs, 2)
+            self.assertIn(by_name[sale_refusal], legacy_entries)
+            self.assertEqual(legacy_entries[by_name[sale_refusal]]["doc"], "docs/mapping/future/legacy.md")
 
 
 class PageTests(unittest.TestCase):

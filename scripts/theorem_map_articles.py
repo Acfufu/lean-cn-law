@@ -713,8 +713,10 @@ def serialize_manifest(manifest: dict[str, Any]) -> str:
 
 
 def _write_if_changed(path: Path, text: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    label = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
+    resolved_path = path.resolve()
+    resolved_root = ROOT.resolve()
+    resolved_path.parent.mkdir(parents=True, exist_ok=True)
+    label = resolved_path.relative_to(resolved_root) if resolved_path.is_relative_to(resolved_root) else path
     if path.is_file() and path.read_text(encoding="utf-8") == text:
         print(f"Unchanged {label}")
     else:
@@ -751,7 +753,7 @@ def main(argv: list[str] | None = None) -> int:
     snapshot_path = (
         args.snapshot
         if args.snapshot is not None
-        else (ROOT / SNAPSHOT_REL if args.manifest == ROOT / MANIFEST_REL else None)
+        else (ROOT / SNAPSHOT_REL if args.manifest.resolve() == (ROOT / MANIFEST_REL).resolve() else None)
     )
     try:
         if args.write:

@@ -290,18 +290,30 @@ def parse_mapping_docs(
         for stem in stems:
             scopes.update(stem_scope(stem))
 
-        def resolve(token: str) -> str | None:
+        def resolve(token: str, row_namespaces: tuple[str, ...] = ()) -> str | None:
             if token in ("none", "true", "false", "some"):
                 return None
             if token.startswith("CnLaw.") and token in by_name:
                 return token
-            for namespace in namespaces + modules:
+            for namespace in list(row_namespaces) + namespaces + modules:
                 if namespace + "." + token in by_name:
                     return namespace + "." + token
+            if row_namespaces:
+                row_tries = [
+                    index
+                    for index, name in enumerate(name_of)
+                    if any(name.startswith(ns + ".") for ns in row_namespaces)
+                    and name.split(".")[-1] == token
+                ]
+                if len(row_tries) == 1:
+                    return name_of[row_tries[0]]
             tries = [x for x in scopes if name_of[x].split(".")[-1] == token]
             if len(tries) == 1:
                 return name_of[tries[0]]
-            if len(short_to[token]) == 1:
+            # Never fall back globally across unrelated modules when the doc
+            # explicitly declares a namespace or module; otherwise unbuilt
+            # theorems in new PRs can mislink to another statute's short name.
+            if not (namespaces or modules) and len(short_to[token]) == 1:
                 return name_of[short_to[token][0]]
             return None
 
@@ -314,9 +326,16 @@ def parse_mapping_docs(
                 and TABLE_SEP.match(lines[line_index + 1])
             ):
                 row_index = line_index + 2
+                trailing_row_ns: list[str] = []
                 while row_index < len(lines) and lines[row_index].startswith("|"):
                     row = lines[row_index]
                     row_index += 1
+                    explicit_row_ns = list(dict.fromkeys(CNLAW.findall(row)))
+                    if explicit_row_ns:
+                        row_ns = tuple(explicit_row_ns)
+                        trailing_row_ns = list(row_ns) if "下同" in row else []
+                    else:
+                        row_ns = tuple(trailing_row_ns)
                     cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
                     pure: list[tuple[int, list[str]]] = []
                     colon: list[tuple[int, str, str]] = []
@@ -337,7 +356,7 @@ def parse_mapping_docs(
                         for cell_index, tokens in pure:
                             used.add(cell_index)
                             for token in tokens:
-                                resolved = resolve(token)
+                                resolved = resolve(token, row_ns)
                                 if resolved:
                                     candidates.append((cell_index, token, resolved))
                         for cell_index, cell in enumerate(cells):
@@ -346,7 +365,7 @@ def parse_mapping_docs(
                     elif colon:
                         for cell_index, token, rest in colon:
                             used.add(cell_index)
-                            resolved = resolve(token)
+                            resolved = resolve(token, row_ns)
                             if resolved:
                                 candidates.append((cell_index, token, resolved))
                                 desc_by_cell[cell_index] = rest
