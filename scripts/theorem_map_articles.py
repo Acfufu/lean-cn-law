@@ -712,11 +712,28 @@ def serialize_manifest(manifest: dict[str, Any]) -> str:
     return json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
 
+def _same_path(left: Path, right: Path) -> bool:
+    """Compare resolved paths before creation and recognize aliases of existing files."""
+    if left == right:
+        return True
+    try:
+        return left.samefile(right)
+    except FileNotFoundError:
+        return False
+
+
+def _snapshot_for_write(manifest: Path, snapshot: Path | None) -> Path | None:
+    if snapshot is None and _same_path(manifest, (ROOT / MANIFEST_REL).resolve()):
+        snapshot = (ROOT / SNAPSHOT_REL).resolve()
+    if snapshot is not None and _same_path(snapshot, manifest):
+        raise ManifestError("manifest and coverage snapshot must use different paths")
+    return snapshot
+
+
 def _write_if_changed(path: Path, text: str) -> None:
-    resolved_path = path.resolve()
-    resolved_root = ROOT.resolve()
-    resolved_path.parent.mkdir(parents=True, exist_ok=True)
-    label = resolved_path.relative_to(resolved_root) if resolved_path.is_relative_to(resolved_root) else path
+    root = ROOT.resolve()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    label = path.relative_to(root) if path.is_relative_to(root) else path
     if path.is_file() and path.read_text(encoding="utf-8") == text:
         print(f"Unchanged {label}")
     else:
@@ -750,15 +767,16 @@ def main(argv: list[str] | None = None) -> int:
     if args.write and args.check:
         parser.error("choose either --write or --check")
 
-    snapshot_path = (
-        args.snapshot
-        if args.snapshot is not None
-        else (ROOT / SNAPSHOT_REL if args.manifest.resolve() == (ROOT / MANIFEST_REL).resolve() else None)
-    )
     try:
+        # Compare, create and open the same paths, including aliases such as tmp/../data.
+        manifest_path = args.manifest.resolve()
+        snapshot_path = args.snapshot.resolve() if args.snapshot is not None else None
         if args.write:
+            snapshot_path = _snapshot_for_write(manifest_path, snapshot_path)
             manifest, records = _extract_manifest_and_records(ROOT, args.mirror)
-            _write_if_changed(args.manifest, serialize_manifest(manifest))
+            _write_if_changed(manifest_path, serialize_manifest(manifest))
+            # On case-insensitive volumes, two new names can first become aliases on creation.
+            snapshot_path = _snapshot_for_write(manifest_path, snapshot_path)
             if snapshot_path is not None:
                 _write_if_changed(snapshot_path, serialize_manifest(build_coverage_snapshot(records)))
             totals = manifest["totals"]
@@ -769,13 +787,13 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 0
 
-        if args.manifest.is_file():
-            stored = args.manifest.read_text(encoding="utf-8")
+        if manifest_path.is_file():
+            stored = manifest_path.read_text(encoding="utf-8")
             manifest = json.loads(stored)
         else:
-            manifest = _load_json(args.manifest)
-        if args.snapshot is not None:
-            snapshot_records = load_coverage_snapshot(ROOT, args.snapshot)
+            manifest = _load_json(manifest_path)
+        if snapshot_path is not None:
+            snapshot_records = load_coverage_snapshot(ROOT, snapshot_path)
             validate_manifest(manifest, ROOT, snapshot_records=snapshot_records)
         else:
             validate_manifest(manifest, ROOT)

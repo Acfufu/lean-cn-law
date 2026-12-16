@@ -39,6 +39,12 @@ AXIOM_AUDIT_REL = "CnLaw/AxiomAudit.lean"
 MAPPING_DIR = "docs/mapping"
 
 CNLAW = re.compile(r"CnLaw(?:\.[A-Za-z0-9_]+)+")
+MODULE_LABEL = r"(?:命名空间|定理前缀|定理位于|模块|\bModule\b|\bNamespace\b)"
+MODULE_HEADING = re.compile(MODULE_LABEL + r"[\s*：:]*$", re.I)
+SCOPE_LEAD = re.compile(MODULE_LABEL + r"[\s*]*(?:均?为)?\s*[:：]?\s*[`*]*$", re.I)
+ROW_SCOPE_LEAD = re.compile(r"(?:[|·]|补登记|\)\s*的)\s*[:：]?\s*[`*]*$")
+SCOPE_LIST_SEP = re.compile(r"[\s`*、,，;；/与和]+")
+TABLE_SCOPE = re.compile(r"(" + CNLAW.pattern + r")\.\*")
 BT = re.compile(r"`([A-Za-z_][A-Za-z0-9_'.]*)`")
 LEANLINK = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)\.lean")
 SEP = re.compile(r"^[\s、,，;；/|·与和]*$")
@@ -259,6 +265,23 @@ def parse_mapping_docs(
             if ns_of(name_of[index]).startswith(NS_PREFIXES)
         ]
 
+    def declared_scopes(line: str, *, row: bool = False, pending: bool = False) -> tuple[str, ...]:
+        # Only declarations and their comma-separated continuations set scope.
+        # A prose reference or a fully qualified theorem does not redirect other names.
+        scopes: list[str] = []
+        previous_end = None
+        for match in CNLAW.finditer(line):
+            prefix = line[:match.start()]
+            if match[0] not in by_name and (
+                SCOPE_LEAD.search(prefix)
+                or (pending and not prefix.strip(" -*\t`"))
+                or (row and ROW_SCOPE_LEAD.search(prefix))
+                or (previous_end is not None and SCOPE_LIST_SEP.fullmatch(prefix[previous_end:]))
+            ):
+                scopes.append(match[0])
+                previous_end = match.end()
+        return tuple(dict.fromkeys(scopes))
+
     entries: dict[int, dict[str, str]] = {}
     docs_scanned = 0
     mapping_root = Path(root) / MAPPING_DIR
@@ -270,52 +293,42 @@ def parse_mapping_docs(
         docs_scanned += 1
         text = path.read_text(encoding="utf-8")
         lines = text.splitlines()
-        namespaces: list[str] = []
-        modules: list[str] = []
+        declared: list[str] = []
+        pending = False
         for line in lines:
-            if any(key in line for key in ("命名空间", "定理前缀", "定理位于", "模块")):
-                tokens = CNLAW.findall(line)
-                if any(key in line for key in ("命名空间", "定理前缀", "定理位于")):
-                    namespaces.extend(tokens)
-            if line.startswith("模块") or line.startswith("Module"):
-                modules.extend(CNLAW.findall(line))
-        namespaces = list(dict.fromkeys(namespaces))
-        modules = list(dict.fromkeys(modules))
-        stems = list(dict.fromkeys(LEANLINK.findall(text)))
-        scopes: set[int] = set()
-        for namespace in namespaces + modules:
-            scopes.update(
-                index for index, name in enumerate(name_of) if name.startswith(namespace + ".")
-            )
-        for stem in stems:
-            scopes.update(stem_scope(stem))
+            if not line.strip():
+                continue
+            # Table rows have their own scope. A module or namespace heading
+            # can be followed by a blank line and the name on its own line.
+            if not line.startswith("|"):
+                declared.extend(declared_scopes(line, pending=pending))
+            pending = not line.startswith("|") and bool(MODULE_HEADING.search(line))
+        doc_scope = tuple(dict.fromkeys(declared))
+        linked: set[int] = set()
+        if not doc_scope:
+            for stem in set(LEANLINK.findall(text)):
+                linked.update(stem_scope(stem))
 
-        def resolve(token: str, row_namespaces: tuple[str, ...] = ()) -> str | None:
+        def resolve(token: str, row_scope: tuple[str, ...]) -> str | None:
             if token in ("none", "true", "false", "some"):
                 return None
-            if token.startswith("CnLaw.") and token in by_name:
-                return token
-            for namespace in list(row_namespaces) + namespaces + modules:
-                if namespace + "." + token in by_name:
-                    return namespace + "." + token
-            if row_namespaces:
-                row_tries = [
-                    index
-                    for index, name in enumerate(name_of)
-                    if any(name.startswith(ns + ".") for ns in row_namespaces)
-                    and name.split(".")[-1] == token
-                ]
-                if len(row_tries) == 1:
-                    return name_of[row_tries[0]]
-            tries = [x for x in scopes if name_of[x].split(".")[-1] == token]
-            if len(tries) == 1:
-                return name_of[tries[0]]
-            # Never fall back globally across unrelated modules when the doc
-            # explicitly declares a namespace or module; otherwise unbuilt
-            # theorems in new PRs can mislink to another statute's short name.
-            if not (namespaces or modules) and len(short_to[token]) == 1:
-                return name_of[short_to[token][0]]
-            return None
+            if token.startswith("CnLaw."):
+                return token if token in by_name else None
+            # Resolve in the most specific declared scope only. Missing and
+            # ambiguous names must not borrow a description from another law.
+            scope = row_scope or doc_scope
+            if scope:
+                exact = [prefix + "." + token for prefix in scope if prefix + "." + token in by_name]
+                if exact:
+                    return exact[0] if len(exact) == 1 else None
+                prefixes = tuple(prefix + "." for prefix in scope)
+                matches = [name_of[i] for i in short_to.get(token, ()) if name_of[i].startswith(prefixes)]
+            else:
+                candidates = short_to.get(token, ())
+                matches = [name_of[i] for i in candidates if i in linked]
+                if not matches and len(candidates) == 1:
+                    return name_of[candidates[0]]
+            return matches[0] if len(matches) == 1 else None
 
         line_index = 0
         while line_index < len(lines):
@@ -325,17 +338,16 @@ def parse_mapping_docs(
                 and line_index + 1 < len(lines)
                 and TABLE_SEP.match(lines[line_index + 1])
             ):
+                table_scope = tuple(dict.fromkeys(TABLE_SCOPE.findall(line)))
                 row_index = line_index + 2
-                trailing_row_ns: list[str] = []
+                trailing_row_ns: tuple[str, ...] = ()
                 while row_index < len(lines) and lines[row_index].startswith("|"):
                     row = lines[row_index]
                     row_index += 1
-                    explicit_row_ns = list(dict.fromkeys(CNLAW.findall(row)))
+                    explicit_row_ns = declared_scopes(row, row=True)
                     if explicit_row_ns:
-                        row_ns = tuple(explicit_row_ns)
-                        trailing_row_ns = list(row_ns) if "下同" in row else []
-                    else:
-                        row_ns = tuple(trailing_row_ns)
+                        trailing_row_ns = explicit_row_ns if "下同" in row else ()
+                    row_ns = explicit_row_ns or trailing_row_ns or table_scope
                     cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
                     pure: list[tuple[int, list[str]]] = []
                     colon: list[tuple[int, str, str]] = []

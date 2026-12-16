@@ -11,7 +11,7 @@ import sys
 import tempfile
 import unittest
 from collections import defaultdict
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -324,7 +324,7 @@ class ManifestTests(unittest.TestCase):
         grown_manifest["coverage_sha256"] = articles.coverage_digest(grown_records)
         grown_manifest["content_sha256"] = articles._content_digest(grown_manifest)
 
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as cleanup:
             sandbox = Path(tmp)
             manifest_path = sandbox / articles.MANIFEST_REL
             snapshot_path = sandbox / articles.SNAPSHOT_REL
@@ -334,8 +334,7 @@ class ManifestTests(unittest.TestCase):
                 articles.serialize_manifest(articles.build_coverage_snapshot(snapshot)),
                 encoding="utf-8",
             )
-            prev_cwd = Path.cwd()
-            self.addCleanup(os.chdir, prev_cwd)
+            cleanup.callback(os.chdir, Path.cwd())
             os.chdir(sandbox)
             with patch.object(articles, "ROOT", sandbox), \
                     patch.object(articles, "load_skeleton", return_value=skeleton), \
@@ -363,14 +362,39 @@ class ManifestTests(unittest.TestCase):
                     )
                 self.assertIn(f"{len(grown_records)} theorems", out.getvalue())
 
+                # Both a normalized relative path and a hard link identify the same output.
+                hard_link = sandbox / "alias.json"
+                os.link(manifest_path, hard_link)
+                for alias in ("missing/../" + articles.MANIFEST_REL, hard_link.name):
+                    with self.subTest(alias=alias):
+                        snapshot_path.unlink()
+                        with redirect_stdout(io.StringIO()):
+                            self.assertEqual(articles.main(["--write", "--manifest", alias]), 0)
+                            self.assertEqual(articles.main(["--check", "--manifest", alias]), 0)
+                        self.assertEqual(articles.load_coverage_snapshot(sandbox), grown_records)
+                        with redirect_stderr(io.StringIO()):
+                            self.assertEqual(articles.main([
+                                "--write", "--manifest", alias, "--snapshot", articles.MANIFEST_REL
+                            ]), 1)
+                        self.assertEqual(manifest_path.read_text(encoding="utf-8"),
+                                         articles.serialize_manifest(grown_manifest))
+
+                # New names differing only in case may identify one file or two.
+                with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                    result = articles.main(["--write", "--manifest", "New.json", "--snapshot", "new.json"])
+                self.assertEqual(result, 1 if Path("New.json").samefile("new.json") else 0)
+                self.assertEqual(Path("New.json").read_text(encoding="utf-8"),
+                                 articles.serialize_manifest(grown_manifest))
+
                 # Writing to a non-default manifest path leaves the checked-in snapshot untouched.
+                snapshot_path.write_text("sentinel", encoding="utf-8")
                 with redirect_stdout(io.StringIO()):
                     self.assertEqual(
                         articles.main(["--write", "--manifest", "custom/manifest.json"]),
                         0,
                     )
                 self.assertTrue((sandbox / "custom/manifest.json").is_file())
-                self.assertEqual(articles.load_coverage_snapshot(sandbox), grown_records)
+                self.assertEqual(snapshot_path.read_text(encoding="utf-8"), "sentinel")
 
 
 class BuildTests(unittest.TestCase):
@@ -677,6 +701,50 @@ class BuildTests(unittest.TestCase):
         ), redirect_stderr(err):
             self.assertEqual(builder.main(["--check"]), 1)
         self.assertIn("launch gate", err.getvalue())
+
+    def test_mapping_scopes_are_local_and_order_independent(self) -> None:
+        names = ["CnLaw.Semantics.PaymentOrderClaims.ineffective",
+                 "CnLaw.Semantics.CustodyClaims.notice_iff",
+                 "CnLaw.Semantics.A.shared", "CnLaw.Semantics.B.shared"]
+        by_name = {name: i for i, name in enumerate(names)}
+        short_to = defaultdict(list)
+        for i, name in enumerate(names):
+            short_to[name.split(".")[-1]].append(i)
+
+        def mapped(header, rows, column="定理"):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                doc = root / builder.MAPPING_DIR / "sample.md"
+                doc.parent.mkdir(parents=True)
+                doc.write_text(f"{header}\n| 说明 | {column} |\n| --- | --- |\n{rows}", encoding="utf-8")
+                entries, _ = builder.parse_mapping_docs(root, names, by_name, short_to)
+                return set(entries)
+
+        # custody-claims.md separates the label from the value by a blank line.
+        for label in ("命名空间：\n\n", "- Lean 模块：", "**模块**：", "模块与命名空间均为 "):
+            with self.subTest(label=label):
+                self.assertEqual(mapped(label + "`CnLaw.Semantics.CustodyClaims`\n"
+                                        "[相关文件](PaymentOrderClaims.lean)",
+                                        "| 已认定措施无效 | `ineffective` |\n"
+                                        "| 通知义务的判定 | `notice_iff` |"), {1})
+        for header in ("", "命名空间 `CnLaw.Semantics.PaymentOrderClaims`"):
+            self.assertEqual(mapped(header,
+                "| 补登记 `CnLaw.Semantics.Future`，下同。| `ineffective` |\n"
+                "| 承接上一条的模块 | `ineffective` |"), set())
+        for first, second in (("A", "B"), ("B", "A")):
+            header = f"命名空间 `CnLaw.Semantics.{first}`、`CnLaw.Semantics.{second}`"
+            self.assertEqual(mapped(header, "| 不能按顺序选定 | `shared` |"), set())
+            self.assertEqual(mapped(header, "| 显式全名可定位 | `CnLaw.Semantics.B.shared` |"), {3})
+            self.assertEqual(mapped("", f"| 模块 `CnLaw.Semantics.{first}`、"
+                                        f"`CnLaw.Semantics.{second}` | `shared` |"), set())
+        self.assertEqual(mapped("", "| 省略模块名 | `ineffective` |",
+                                "公开定理（`CnLaw.Semantics.Future.*`）"), set())
+        self.assertEqual(mapped("命名空间 `CnLaw.Semantics.A`", "| 应以表头为准 | `shared` |",
+                                "公开定理（`CnLaw.Semantics.B.*`）"), {3})
+        self.assertEqual(mapped("", "| 模块为 `CnLaw.Semantics.B` | `shared` |",
+                                "公开定理（`CnLaw.Semantics.A.*`）"), {3})
+        self.assertEqual(mapped("命名空间 `CnLaw.Semantics.A`",
+            "| 仅参考 `CnLaw.Semantics.B` 的说明 | `shared` |"), {2})
 
     def test_parse_mapping_docs_blocks_cross_namespace_short_fallback(self) -> None:
         atlas = builder.load_atlas(ROOT)
