@@ -36,6 +36,7 @@ SHA256_RE = re.compile(r"[0-9a-f]{64}")
 COMMIT_RE = re.compile(r"[0-9a-f]{40}")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 ARTICLE_RE = re.compile(r"[0-9]+")
+COVERAGE_ARTICLE_RE = re.compile(r"(?:[0-9]+(?:_[0-9]+)?|body)")
 
 TOP_KEYS = {
     "schema",
@@ -107,9 +108,9 @@ def load_coverage_records(root: Path = ROOT) -> list[dict[str, str]]:
                 value = record.get(field)
                 if not isinstance(value, str) or not value.strip():
                     raise ManifestError(f"{path.relative_to(root)}[{index}]: invalid {field}")
-            if not ARTICLE_RE.fullmatch(record["article"]):
+            if not COVERAGE_ARTICLE_RE.fullmatch(record["article"]):
                 raise ManifestError(
-                    f"{path.relative_to(root)}[{index}]: non-numeric article {record['article']!r}"
+                    f"{path.relative_to(root)}[{index}]: invalid article key {record['article']!r}"
                 )
             records.append(
                 {
@@ -444,7 +445,11 @@ def extract_manifest(
     root = Path(root)
     mirror = Path(mirror) if mirror is not None else root / ".cache" / "china-law"
     skeleton = load_skeleton(root)
-    records = load_coverage_records(root)
+    records = [
+        record
+        for record in load_coverage_records(root)
+        if ARTICLE_RE.fullmatch(record["article"])
+    ]
     statutes = _statutes_by_id(skeleton)
     commit = expected_pinned_commit or PINNED_COMMIT
     if skeleton.get("pinned_mirror_commit") != commit:

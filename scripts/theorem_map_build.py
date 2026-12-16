@@ -542,12 +542,13 @@ def build_theorem_map(root: Path = ROOT) -> tuple[list[tuple[Path, str]], dict[s
 
     audit_names = load_axiom_audit_names(root)
     audited_names = {node[4] for node in nodes if node[3] == 0}
-    if audit_names != audited_names:
+    # AxiomAudit grows on every merged PR via sync-status; every audited node
+    # placed in the atlas snapshot must still be present in AxiomAudit.lean.
+    if not audited_names <= audit_names:
         missing_audit = sorted(audited_names - audit_names)[:3]
-        extra_audit = sorted(audit_names - audited_names)[:3]
         raise TheoremMapError(
-            "atlas audited nodes do not equal AxiomAudit #print axioms names "
-            f"(missing in audit={missing_audit}, extra in audit={extra_audit})"
+            "atlas audited nodes missing from AxiomAudit #print axioms names "
+            f"(missing in audit={missing_audit})"
         )
 
     coverage_keys = {(record["law_id"], record["article"]) for record in records}
@@ -555,12 +556,12 @@ def build_theorem_map(root: Path = ROOT) -> tuple[list[tuple[Path, str]], dict[s
     if not manifest_keys <= coverage_keys:
         extra = sorted(manifest_keys - coverage_keys)[:3]
         raise TheoremMapError(f"manifest articles absent from coverage: {extra}")
-    # Render only what the manifest snapshot embeds and the atlas layout can place;
-    # coverage keeps growing between manifest/atlas rebuilds.
+    # Render only what the manifest snapshot embeds and the atlas layout can place
+    # as audited nodes; coverage and AxiomAudit keep growing between atlas rebuilds.
     records = [
         record for record in records
         if (record["law_id"], record["article"]) in manifest_keys
-        and record["theorem"] in by_name
+        and record["theorem"] in audited_names
     ]
     if manifest["totals"]["theorems"] > len(records):
         raise TheoremMapError("manifest totals.theorems exceeds renderable coverage records")

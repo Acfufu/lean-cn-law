@@ -7,6 +7,7 @@ import copy
 import io
 import json
 import sys
+import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
@@ -129,10 +130,64 @@ class ManifestTests(unittest.TestCase):
                 "article": "1",
                 "module": "CnLaw.Semantics.Future.Module",
                 "theorem": "CnLaw.Semantics.Future.Module.thm",
-            }
+            },
+            {
+                "law_id": "cn_07_001",
+                "article": "133_1",
+                "module": "CnLaw.Semantics.Future.Module",
+                "theorem": "CnLaw.Semantics.Future.Module.inserted_thm",
+            },
+            {
+                "law_id": "cn_02_028",
+                "article": "body",
+                "module": "CnLaw.Semantics.Future.Module",
+                "theorem": "CnLaw.Semantics.Future.Module.body_thm",
+            },
         ]
         with patch.object(articles, "load_coverage_records", return_value=grown):
             articles.validate_manifest(self.raw, ROOT)
+
+    def test_load_coverage_records_accepts_inserted_and_body_articles(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cov_dir = root / articles.COVERAGE_REL
+            cov_dir.mkdir(parents=True)
+            (cov_dir / "sample.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "law_id": "cn_07_001",
+                            "article": "133_1",
+                            "module": "CnLaw.Semantics.Criminal.Sample",
+                            "theorem": "CnLaw.Semantics.Criminal.Sample.a",
+                        },
+                        {
+                            "law_id": "cn_02_028",
+                            "article": "body",
+                            "module": "CnLaw.Semantics.Constitutional.Sample",
+                            "theorem": "CnLaw.Semantics.Constitutional.Sample.b",
+                        },
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            loaded = articles.load_coverage_records(root)
+            self.assertEqual([r["article"] for r in loaded], ["133_1", "body"])
+            (cov_dir / "bad.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "law_id": "cn_07_001",
+                            "article": "133-1",
+                            "module": "CnLaw.Semantics.Criminal.Sample",
+                            "theorem": "CnLaw.Semantics.Criminal.Sample.bad",
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(articles.ManifestError, "invalid article key"):
+                articles.load_coverage_records(root)
 
     def test_coverage_removal_of_manifested_key_is_rejected(self) -> None:
         key = (self.validated["articles"][0]["law_id"], self.validated["articles"][0]["article"])
@@ -201,9 +256,33 @@ class BuildTests(unittest.TestCase):
             [path.relative_to(ROOT).as_posix() for path in self.text_by_path],
             [builder.PROGRESS_REL, builder.EXPLAIN_REL],
         )
-        for path, text in self.outputs:
+        # Generated theorem-map assets are volatile hotspots synced post-merge by
+        # sync-status.yml; topic PRs adding docs/mapping/ or coverage shards keep
+        # checked-in files at base (enforced by build_site.py --check-topic).
+        for path, assignment, keys in (
+            (ROOT / builder.PROGRESS_REL, "PROGRESS", {"asOf", "totals", "fields", "byNode"}),
+            (
+                ROOT / builder.EXPLAIN_REL,
+                "EXPLAIN",
+                {"asOf", "stats", "modules", "glossary", "laws", "lawText"},
+            ),
+        ):
             self.assertTrue(path.is_file(), path)
-            self.assertEqual(path.read_bytes(), text.encode("utf-8"), path)
+            checked_in = parse_assignment(path.read_text(encoding="utf-8"), assignment)
+            self.assertEqual(set(checked_in), keys, path)
+        checked_in_explain = parse_assignment(
+            (ROOT / builder.EXPLAIN_REL).read_text(encoding="utf-8"), "EXPLAIN"
+        )
+        for key in (
+            "pinnedMirrorCommit",
+            "manifestContentSha256",
+            "coverageSha256",
+            "skeletonSha256",
+            "lawsCovered",
+            "articlesCovered",
+        ):
+            self.assertEqual(checked_in_explain["stats"][key], self.stats[key], key)
+
         self.assertEqual(
             self.stats,
             self.explain["stats"],
@@ -214,27 +293,37 @@ class BuildTests(unittest.TestCase):
             "lawsUnmodeled": 54,
             "articlesTotal": 23258,
             "articlesCovered": 635,
-            "theorems": 1471,
-            "modules": 235,
-            "glossaryMappingNodes": 4422,
-            "coverageWithMapping": 1195,
-            "coverageWithoutDesc": 276,
             "lawTextEmbedded": 635,
             "paragraphsEmbedded": 1174,
             "itemsEmbedded": 575,
-            "mappingDocsScanned": 423,
-            "mappingDocsWithEntries": 251,
             "atlasNodes": 33213,
             "atlasAudited": 14318,
             "atlasDefs": 18693,
             "atlasExtra": 202,
             "atlasEdges": 91616,
             "atlasEdgesAuditedOnly": 2355,
-            "relatedNodes": 4648,
             "pinnedMirrorCommit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
         }
         for key, value in expected.items():
             self.assertEqual(self.stats[key], value, key)
+        self.assertGreaterEqual(self.stats["theorems"], 1471)
+        self.assertGreaterEqual(self.stats["modules"], 235)
+        self.assertGreaterEqual(self.stats["relatedNodes"], self.stats["theorems"])
+        self.assertEqual(
+            self.stats["relatedNodes"],
+            self.stats["relatedDefs"] + self.stats["relatedAudited"] + self.stats["relatedExtra"],
+        )
+        self.assertGreater(self.stats["mappingDocsWithEntries"], 0)
+        self.assertGreaterEqual(
+            self.stats["mappingDocsScanned"], self.stats["mappingDocsWithEntries"]
+        )
+        self.assertEqual(self.stats["glossaryNodes"], len(self.explain["glossary"]))
+        self.assertEqual(self.stats["glossaryMappingNodes"], len(self.explain["glossary"]))
+        self.assertGreater(self.stats["coverageWithMapping"], 0)
+        self.assertEqual(
+            self.stats["coverageWithMapping"] + self.stats["coverageWithoutDesc"],
+            self.stats["theorems"],
+        )
         self.assertEqual(self.explain["asOf"], "2026-12-12")
         self.assertEqual(
             set(self.explain),
@@ -292,9 +381,15 @@ class BuildTests(unittest.TestCase):
 
     def test_glossary_uses_only_mapping_descriptions(self) -> None:
         glossary = self.explain["glossary"]
-        self.assertEqual(len(glossary), 4422)
-        self.assertEqual(self.stats["coverageWithMapping"], 1195)
-        self.assertEqual(self.stats["coverageWithoutDesc"], 1471 - 1195)
+        self.assertGreater(len(glossary), 0)
+        self.assertEqual(len(glossary), self.stats["glossaryMappingNodes"])
+        self.assertEqual(len(glossary), self.stats["glossaryNodes"])
+        self.assertGreater(self.stats["coverageWithMapping"], 0)
+        self.assertLessEqual(self.stats["coverageWithMapping"], self.stats["theorems"])
+        self.assertEqual(
+            self.stats["coverageWithMapping"] + self.stats["coverageWithoutDesc"],
+            self.stats["theorems"],
+        )
         for name, entry in glossary.items():
             with self.subTest(name=name):
                 self.assertEqual(entry["src"], "mapping")
@@ -304,8 +399,9 @@ class BuildTests(unittest.TestCase):
 
     def test_progress_and_law_cards_agree(self) -> None:
         by_node = self.progress["byNode"]
-        self.assertEqual(len(by_node), 1471)
-        self.assertEqual(self.progress["totals"]["theorems"], 1471)
+        self.assertGreaterEqual(self.stats["theorems"], 1471)
+        self.assertEqual(len(by_node), self.stats["theorems"])
+        self.assertEqual(self.progress["totals"]["theorems"], self.stats["theorems"])
         self.assertEqual(self.progress["totals"]["laws"], 300)
         self.assertEqual(self.progress["totals"]["articlesCovered"], 635)
         seen = set()
@@ -326,18 +422,59 @@ class BuildTests(unittest.TestCase):
             builder.build_theorem_map(ROOT)
 
     def test_build_rejects_atlas_axiom_audit_mismatch(self) -> None:
+        atlas = builder.load_atlas(ROOT)
+        audited_names = {node[4] for node in atlas["nodes"] if node[3] == 0}
         audit_names = builder.load_axiom_audit_names(ROOT)
-        missing = {sorted(audit_names)[0]}
+        missing = {sorted(audited_names)[0]}
         with patch.object(
             builder, "load_axiom_audit_names", return_value=audit_names - missing
         ), self.assertRaisesRegex(builder.TheoremMapError, "AxiomAudit"):
             builder.build_theorem_map(ROOT)
 
+    def test_build_tolerates_axiom_audit_growth(self) -> None:
+        audit_names = builder.load_axiom_audit_names(ROOT)
+        grown = audit_names | {"CnLaw.Semantics.Future.Module.new_audited_theorem"}
+        with patch.object(builder, "load_axiom_audit_names", return_value=grown):
+            outputs, stats = builder.build_theorem_map(ROOT)
+        self.assertEqual(stats, self.stats)
+        self.assertEqual(outputs, self.outputs)
+
     def test_cli_check_and_failure_exit_codes(self) -> None:
-        out = io.StringIO()
-        with redirect_stdout(out):
-            self.assertEqual(builder.main(["--check"]), 0)
-        self.assertIn("246/300 laws, 635/23258 article texts, 1471 theorems", out.getvalue())
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = Path(tmp)
+            sandbox_outputs = [
+                (sandbox / path.relative_to(ROOT), text) for path, text in self.outputs
+            ]
+            with patch.object(builder, "ROOT", sandbox), patch.object(
+                builder, "build_theorem_map", return_value=(sandbox_outputs, self.stats)
+            ):
+                err = io.StringIO()
+                with redirect_stderr(err):
+                    self.assertEqual(builder.main(["--check"]), 1)
+                self.assertIn("Out-of-date theorem map assets", err.getvalue())
+
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    self.assertEqual(builder.main(["--write"]), 0)
+                self.assertIn("Theorem map assets written", out.getvalue())
+
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    self.assertEqual(builder.main(["--check"]), 0)
+                self.assertIn(
+                    f"246/300 laws, 635/23258 article texts, {self.stats['theorems']} theorems",
+                    out.getvalue(),
+                )
+
+                explain_path = sandbox / builder.EXPLAIN_REL
+                explain_path.write_text(
+                    explain_path.read_text(encoding="utf-8") + " ", encoding="utf-8"
+                )
+                err = io.StringIO()
+                with redirect_stderr(err):
+                    self.assertEqual(builder.main(["--check"]), 1)
+                self.assertIn(builder.EXPLAIN_REL, err.getvalue())
+
         err = io.StringIO()
         with patch.object(
             builder, "build_theorem_map", side_effect=builder.TheoremMapError("launch gate")
@@ -372,16 +509,17 @@ class PageTests(unittest.TestCase):
 
     def test_zh_page_discloses_coverage_and_placeholders(self) -> None:
         page = self.zh
+        stats = self.stats
         for needle in (
             "246 / 300",
             "54",
             "635 / 23,258",
-            "1,471",
-            "1,195 / 1,471",
-            "276 条待补占位",
+            f"{stats['theorems']:,}",
+            f"{stats['coverageWithMapping']:,} / {stats['theorems']:,}",
+            f"{stats['coverageWithoutDesc']} 条待补占位",
             "1,174 款、575 项",
-            "其中 1,471 条深度建模定理分布在 235 个 Lean 模块",
-            "扫描 423 份文档，251 份有条目",
+            f"其中 {stats['theorems']:,} 条深度建模定理分布在 {stats['modules']} 个 Lean 模块",
+            f"扫描 {stats['mappingDocsScanned']} 份文档，{stats['mappingDocsWithEntries']} 份有条目",
             "33,213 个声明（18,693 个定义/类型、202 条额外定理）与 91,616 条依赖边",
             "8cfb75cfc5f3",
             "不编造原文与释义",
