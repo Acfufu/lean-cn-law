@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site  # noqa: E402
+import parsers  # noqa: E402
 import theorem_map_articles as articles  # noqa: E402
 import theorem_map_build as builder  # noqa: E402
 
@@ -51,11 +52,11 @@ class ManifestTests(unittest.TestCase):
         )
         self.assertEqual(
             manifest["totals"],
-            {"laws": 246, "articles": 635, "theorems": 1471, "paragraphs": 1177, "items": 573},
+            {"laws": 246, "articles": 635, "theorems": 1471, "paragraphs": 1174, "items": 575},
         )
         self.assertEqual(
             manifest["content_sha256"],
-            "4853e47d69350b0a5754cc4a88e671301b6efd46fa9df0b822efd6887fdffdbc",
+            "9f4c8ff5080457969b52194d312544b17ea4bf96bee2da03d62e7c948a0599cb",
         )
         sample = next(
             entry
@@ -66,6 +67,23 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(sample["source_file"], "法律/民法典/第0962条.md")
         self.assertEqual(sample["source_line"], 1)
         self.assertTrue(sample["paragraphs"][0]["text"].startswith("中介人应当就有关订立合同的事项"))
+
+    def test_pinned_edition_structure_matches_statute(self) -> None:
+        manifest = self.validated
+        by_key = {(e["law_id"], e["article"]): e for e in manifest["articles"]}
+        anthem = by_key[("cn_02_042", "4")]
+        self.assertEqual(len(anthem["paragraphs"]), 1)
+        self.assertEqual(len(anthem["paragraphs"][0]["items"]), 9)
+        self.assertTrue(
+            anthem["paragraphs"][0]["items"][0].endswith(
+                "\n中国人民政治协商会议全国委员会会议和地方各级委员会会议的开幕、闭幕；"
+            )
+        )
+        household = by_key[("cn_04_001", "18")]
+        self.assertEqual(len(household["paragraphs"]), 1)
+        self.assertEqual(
+            [item[:2] for item in household["paragraphs"][0]["items"]], ["一、", "二、"]
+        )
 
     def test_tampered_content_digest_is_rejected(self) -> None:
         manifest = self.after_tamper(lambda m: m.update(content_sha256="0" * 64))
@@ -134,8 +152,8 @@ class BuildTests(unittest.TestCase):
             "coverageWithMapping": 1194,
             "coverageWithoutDesc": 277,
             "lawTextEmbedded": 635,
-            "paragraphsEmbedded": 1177,
-            "itemsEmbedded": 573,
+            "paragraphsEmbedded": 1174,
+            "itemsEmbedded": 575,
             "mappingDocsScanned": 403,
             "mappingDocsWithEntries": 236,
             "atlasNodes": 33213,
@@ -293,7 +311,8 @@ class PageTests(unittest.TestCase):
             "1,471",
             "1,194 / 1,471",
             "277 条待补占位",
-            "1,177 款、573 项",
+            "1,174 款、575 项",
+            "其中 1,471 条深度建模定理分布在 235 个 Lean 模块",
             "扫描 403 份文档，236 份有条目",
             "33,213 个声明（18,693 个定义/类型、202 条额外定理）与 91,616 条依赖边",
             "8cfb75cfc5f3",
@@ -336,8 +355,73 @@ class PageTests(unittest.TestCase):
             self.assertIn('id="themeToggle"', page)
             self.assertIn('class="site-header"', page)
             self.assertIn('class="site-footer"', page)
-            self.assertIn('href="index.html">定理地图</a>' if page is self.zh else 'href="index.html">Theorem Map</a>', page)
-            self.assertIn("../index.html" if page is self.zh else "../index.html", page)
+            self.assertIn('href="index.html">定理地图</a>' if page == self.zh else 'href="index.html">Theorem Map</a>', page)
+            self.assertIn('href="../index.html">门户' if page == self.zh else 'href="../index.html">Portal', page)
+
+
+class EditionStructureFixTests(unittest.TestCase):
+    @staticmethod
+    def article(law_id: str, article_no: int, paragraphs: list) -> parsers.Article:
+        return parsers.Article(
+            law_id=law_id,
+            article_no=article_no,
+            header_raw="第四条",
+            paragraphs=paragraphs,
+            open_texture=[],
+            source_file="法律/x/第004条.md",
+            line_no=1,
+        )
+
+    def test_item_continuation_line_folds_into_previous_item(self) -> None:
+        art = self.article(
+            "cn_02_042",
+            4,
+            [
+                parsers.Paragraph(1, "在下列场合，应当奏唱国歌：", ["（一）甲；"], 1),
+                parsers.Paragraph(2, "乙；", ["（二）丙；"], 2),
+            ],
+        )
+        articles._normalize_edition_structure("cn_02_042", [art])
+        self.assertEqual(len(art.paragraphs), 1)
+        self.assertEqual(art.paragraphs[0].items, ["（一）甲；\n乙；", "（二）丙；"])
+
+    def test_cn_numeral_lines_become_items(self) -> None:
+        art = self.article(
+            "cn_04_001",
+            18,
+            [
+                parsers.Paragraph(1, "公民变更姓名，依照下列规定办理：", [], 1),
+                parsers.Paragraph(2, "一、甲；", [], 2),
+                parsers.Paragraph(3, "二、乙。", [], 3),
+            ],
+        )
+        articles._normalize_edition_structure("cn_04_001", [art])
+        self.assertEqual(len(art.paragraphs), 1)
+        self.assertEqual(art.paragraphs[0].items, ["一、甲；", "二、乙。"])
+
+    def test_layout_drift_is_rejected(self) -> None:
+        art = self.article(
+            "cn_04_001",
+            18,
+            [
+                parsers.Paragraph(1, "甲。", [], 1),
+                parsers.Paragraph(2, "不是项。", [], 2),
+            ],
+        )
+        with self.assertRaisesRegex(articles.ManifestError, "edition layout changed"):
+            articles._normalize_edition_structure("cn_04_001", [art])
+
+    def test_unlisted_articles_are_untouched(self) -> None:
+        art = self.article(
+            "cn_03_001",
+            962,
+            [
+                parsers.Paragraph(1, "甲。", [], 1),
+                parsers.Paragraph(2, "乙。", [], 2),
+            ],
+        )
+        articles._normalize_edition_structure("cn_03_001", [art])
+        self.assertEqual(len(art.paragraphs), 2)
 
 
 if __name__ == "__main__":

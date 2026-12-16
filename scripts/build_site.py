@@ -2133,8 +2133,8 @@ def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
             "白话释义只取自仓库映射文档中的人工映射句"
             f"（扫描 {docs_scanned} 份文档，{docs_with} 份有条目，覆盖图上 {glossary:,} 个节点），"
             f"{without_desc} 条深度建模定理暂无释义并如实显示占位。"
-            f"图上共 {nodes:,} 个声明（{defs:,} 个定义/类型、{extra} 条额外定理）与 {edges:,} 条依赖边，"
-            f"分布在 {modules} 个 Lean 模块；数据截至 {as_of}。映射句不等于法律意见。"
+            f"图上共 {nodes:,} 个声明（{defs:,} 个定义/类型、{extra} 条额外定理）与 {edges:,} 条依赖边；"
+            f"其中 {theorems:,} 条深度建模定理分布在 {modules} 个 Lean 模块；数据截至 {as_of}。映射句不等于法律意见。"
         )
         noscript = "证明网络与按法条看需要启用 JavaScript；上方覆盖数字为静态生成。"
         tab_network = f"证明网络 · 默认深度建模 {theorems:,} 条"
@@ -2204,8 +2204,8 @@ def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
             "Plain-language descriptions come only from human-written mapping entries in the repository "
             f"({docs_scanned} mapping docs scanned, {docs_with} with entries, {glossary:,} atlas nodes covered); "
             f"{without_desc} modeled theorems have no description yet and are honestly labeled as pending. "
-            f"The full map has {nodes:,} declarations ({defs:,} definitions/types and {extra} extra theorems) and {edges:,} dependency edges, "
-            f"spanning {modules} Lean modules; data as of {as_of}. Mapping sentences are not legal advice."
+            f"The full map has {nodes:,} declarations ({defs:,} definitions/types and {extra} extra theorems) and {edges:,} dependency edges; "
+            f"the {theorems:,} deep-modeling theorems span {modules} Lean modules. Data as of {as_of}. Mapping sentences are not legal advice."
         )
         noscript = "The proof network and by-statute browser require JavaScript; the coverage figures above are statically generated."
         tab_network = f"Proof network · {theorems:,} deep-modeling theorems by default"

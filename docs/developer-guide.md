@@ -50,7 +50,7 @@ lean-cn-law/
 └── .github/                # CI 验证（ci.yml）、Pages 部署（pages.yml）、贡献者同步（contributors.yml）与 Issue/PR 模板
 ```
 
-**严禁手改文件**：`CnLaw/Generated/*.lean`、`CnLaw/Generated/**/*.lean`、`CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`reports/skeleton_audit.json`、`results/*`、`site/assets/defects_ledger.json`、`site/defects/*.html`、`site/en/defects/*.html`、`site/research/*.html`、`site/docs/*.html`（除手写 `about-lean.html` 外），以及 `README*.md`、`docs/{,en/}STATUS.md`、`docs/{,en/}legal-mapping.md` 和 `site/{,en/}index.html` 中由自动化脚本维护的标记区块。
+**严禁手改文件**：`CnLaw/Generated/*.lean`、`CnLaw/Generated/**/*.lean`、`CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`reports/skeleton_audit.json`、`results/*`、`site/assets/defects_ledger.json`、`site/defects/*.html`、`site/en/defects/*.html`、`site/research/*.html`、`site/docs/*.html`（除手写 `about-lean.html` 外）、`data/theorem_map_article_texts.json`、`site/assets/theorem-map/{progress,explain}-data.js`、`site/{,en/}theorem-map/index.html`，以及 `README*.md`、`docs/{,en/}STATUS.md`、`docs/{,en/}legal-mapping.md` 和 `site/{,en/}index.html` 中由自动化脚本维护的标记区块。
 
 ---
 

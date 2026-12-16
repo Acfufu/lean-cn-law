@@ -50,7 +50,7 @@ lean-cn-law/
 └── .github/                # CI (ci.yml), Pages (pages.yml), contributor sync (contributors.yml), Issue/PR templates
 ```
 
-**Never hand-edit**: `CnLaw/Generated/*.lean`, `CnLaw/Generated/**/*.lean`, `CnLaw.lean`, `CnLaw/AxiomAudit.lean`, `reports/skeleton_audit.json`, `results/*`, `site/assets/defects_ledger.json`, generated pages under `site/{,en/}defects/`, `site/{,en/}research/`, and `site/{,en/}docs/` (except hand-authored `about-lean.html`), or auto-synced marker blocks in `README*.md`, `docs/{,en/}STATUS.md`, `docs/{,en/}legal-mapping.md`, and `site/{,en/}index.html`.
+**Never hand-edit**: `CnLaw/Generated/*.lean`, `CnLaw/Generated/**/*.lean`, `CnLaw.lean`, `CnLaw/AxiomAudit.lean`, `reports/skeleton_audit.json`, `results/*`, `site/assets/defects_ledger.json`, generated pages under `site/{,en/}defects/`, `site/{,en/}research/`, `site/{,en/}docs/` (except hand-authored `about-lean.html`), and `site/{,en/}theorem-map/`, `data/theorem_map_article_texts.json`, `site/assets/theorem-map/{progress,explain}-data.js`, or auto-synced marker blocks in `README*.md`, `docs/{,en/}STATUS.md`, `docs/{,en/}legal-mapping.md`, and `site/{,en/}index.html`.
 
 ---
 

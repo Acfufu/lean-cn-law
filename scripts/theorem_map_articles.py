@@ -173,6 +173,49 @@ def _text_from_paragraphs(paragraphs: list[dict[str, Any]]) -> str:
     return "\n".join(parts)
 
 
+# Two pinned editions print 款/项 in layouts the shared statutory parser reads as
+# extra 款. The official structure is restored here, at extraction time, so the
+# map's 款/项 numbers match the statute. The same split still reaches
+# reports/national_300_skeleton_index.json through scripts/parsers.py; fixing the
+# shared parser would ripple into the national skeleton and Lean generation.
+EDITION_STRUCTURE_FIXES = {
+    # 国歌法第4条：the 政协 sentence is printed on its own unnumbered line right
+    # after item（一）, of which it is a continuation (9 items, one 款).
+    ("cn_02_042", 4): "item-continuation",
+    # 户口登记条例第18条：the two items are printed as “一、…/二、…” lines, which
+    # parse as separate 款; officially it is one 款 with two 项.
+    ("cn_04_001", 18): "cn-numeral-items",
+}
+CN_NUMERAL_ITEM_RE = re.compile(r"[一二三四五六七八九十百零]+、")
+
+
+def _normalize_edition_structure(law_id: str, articles: list[Any]) -> None:
+    for article in articles:
+        mode = EDITION_STRUCTURE_FIXES.get((law_id, article.article_no))
+        if mode is None:
+            continue
+        if len(article.paragraphs) < 2:
+            raise ManifestError(
+                f"{law_id}:{article.article_no}: edition layout changed; expected split 款"
+            )
+        first, rest = article.paragraphs[0], article.paragraphs[1:]
+        if mode == "item-continuation":
+            if not first.items or len(rest) != 1 or not rest[0].text:
+                raise ManifestError(
+                    f"{law_id}:{article.article_no}: edition layout changed; expected one continuation line"
+                )
+            first.items[0] += "\n" + rest[0].text
+            first.items.extend(rest[0].items)
+        else:
+            for paragraph in rest:
+                if paragraph.items or not CN_NUMERAL_ITEM_RE.match(paragraph.text):
+                    raise ManifestError(
+                        f"{law_id}:{article.article_no}: edition layout changed; expected 一、项 lines"
+                    )
+                first.items.append(paragraph.text)
+        article.paragraphs = [first]
+
+
 def _validate_source_file(source_file: Any, mirror_path: str) -> str:
     if not isinstance(source_file, str) or not source_file:
         raise ManifestError("article source_file must be a non-empty string")
@@ -422,6 +465,7 @@ def extract_manifest(
         if law_dir.is_symlink():
             raise ManifestError(f"{law_id}: law directory must not be a symlink")
         parsed = parse_china_law_dir(law_id, resolved_dir, rel_root=mirror)
+        _normalize_edition_structure(law_id, parsed)
         by_article: dict[str, Any] = {}
         for article in parsed:
             key = str(article.article_no)
