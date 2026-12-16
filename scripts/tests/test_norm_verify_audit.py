@@ -293,14 +293,40 @@ class DependencyDirectionTests(unittest.TestCase, FakeTreeMixin):
                 gate.require_dependency_direction(result, root)
 
     def test_import_spelling_variants_cannot_bypass_the_direction_check(self) -> None:
+        leaks = {
+            "CnLaw/LeakSpace.lean": "import  CnLawNormVerify.Adapter\n",
+            "CnLaw/LeakTab.lean": "import\tCnLawNormVerify.Adapter\n",
+            "CnLaw/LeakAll.lean": "import all CnLawNormVerify.Adapter\n",
+            "CnLaw/LeakQuoted.lean": "import «CnLawNormVerify».Adapter\n",
+            "CnLaw/LeakComment.lean": "import/- a /- b -/ -/CnLawNormVerify.Adapter\n",
+            "CnLaw/LeakLine.lean": "import -- explanation\n CnLawNormVerify.Adapter\n",
+            "CnLawNational/LeakMeta.lean": "module\npublic meta import CnLawNormVerify.C\n",
+            "CnLaw/LeakBridge.lean": "import CnLaw.Generated.Branch.NormVerify\n",
+        }
         with tempfile.TemporaryDirectory() as tmp:
             root = self.make_tree(tmp, {
-                "CnLaw/LeakSpace.lean": "import  CnLawNormVerify.Adapter\n",
-                "CnLaw/LeakTab.lean": "import\tCnLawNormVerify.Adapter\n",
-                "CnLaw/LeakAll.lean": "import all CnLawNormVerify.Adapter\n",
+                **leaks,
+                "CnLaw/Generated/Branch/NormVerify.lean": f"{scope.ADVISORY_MARKER}\n",
             })
             result = scope.classify(root)
-            with self.assertRaisesRegex(RuntimeError, "CnLaw/Leak"):
+            write(root, "CnLaw/LeakQuoted.lean", "-- working copy hides the import\n")
+            with self.assertRaisesRegex(RuntimeError, "dependency direction") as raised:
+                gate.require_dependency_direction(result, root)
+            for rel in leaks:
+                self.assertIn(rel, str(raised.exception))
+
+    def test_import_lookalikes_and_uncommitted_edits_are_not_pinned_imports(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_tree(tmp, {
+                "CnLaw/Safe.lean": (
+                    "/-\nimport CnLawNormVerify.Adapter\n-/\n"
+                    "import CnLawNormVerifyExtras\n"
+                    'def note := "\nimport CnLawNormVerify.Adapter\n"\n'
+                ),
+            })
+            result = scope.classify(root)
+            write(root, "CnLaw/Safe.lean", "import CnLawNormVerify.Adapter\n")
+            with contextlib.redirect_stdout(io.StringIO()):
                 gate.require_dependency_direction(result, root)
 
     def test_advisory_bridge_importing_verification_layer_is_allowed(self) -> None:
@@ -318,6 +344,13 @@ class DependencyDirectionTests(unittest.TestCase, FakeTreeMixin):
 
 
 class DirtyTreeTests(unittest.TestCase, FakeTreeMixin):
+    def test_ignored_library_source_blocks_certification(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_tree(tmp, {".gitignore": "Shadow.lean\n.lake/\n"})
+            write(root, "CnLawNormVerify/Shadow.lean", "def shadow := 1\n")
+            write(root, ".lake/Shadow.lean", "-- unrelated cache\n")
+            self.assertEqual(["ignored CnLawNormVerify/Shadow.lean"], gate.dirty_lean_sources(root))
+
     def test_uncommitted_lean_source_blocks_certification(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = self.make_tree(tmp)
@@ -416,6 +449,15 @@ class SourceScanHardeningTests(unittest.TestCase):
 
 
 class GateMainWiringTests(unittest.TestCase):
+    def test_compiled_scanner_coverage_rejects_a_shared_omission(self) -> None:
+        result = scope.classify(ROOT)
+        with patch.object(gate, "scan_public_theorems_in_source", return_value=[]), \
+                patch.object(gate, "run_native_inventory_query", return_value=[
+                    ["CnLawNormVerify.Adapter", "hidden"],
+                ]):
+            with self.assertRaisesRegex(RuntimeError, "Adapter.*missing.*hidden"):
+                gate.scanner_covered_theorems(result)
+
     def test_report_mode_runs_the_ledger_end_to_end(self) -> None:
         with contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(0, gate.main(["--report"]))
@@ -479,7 +521,17 @@ class CoverageDiffControlsTests(unittest.TestCase):
             gate.compare_audit_coverage([], ["X.t"])
 
 
-class ManifestGenerationTests(unittest.TestCase):
+class ManifestGenerationTests(unittest.TestCase, FakeTreeMixin):
+    def test_generator_scans_public_modifier_from_pinned_source(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_tree(tmp, {
+                "CnLawNormVerify/Adapter.lean": "#guard 1 == 1\npublic theorem hidden : True := trivial\n",
+            })
+            write(root, "CnLawNormVerify/Adapter.lean", "theorem localOnly : True := trivial\n")
+            names = generator.audited_names(generator.render(root))
+            self.assertIn("hidden", names)
+            self.assertNotIn("localOnly", names)
+
     def test_manifest_on_disk_matches_the_generated_inventory(self) -> None:
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(0, generator.main(["--check"]))

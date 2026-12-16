@@ -14,6 +14,9 @@ local_refs/
 # Local read-only mirrors & batch pipeline caches (e.g. pinned lexifina/china-law)
 .cache/
 
+# Local planning drafts (never committed)
+plans/
+
 # Rebuilt from audit inputs on full site builds
 /site/review-version.json
 /site/review.html
@@ -23,6 +26,3 @@ local_refs/
 /site/cross-review.html
 /site/en/cross-review.html
 /site/cross-review-index.json
-
-# Local planning drafts (never committed)
-plans/

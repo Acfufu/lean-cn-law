@@ -18,8 +18,8 @@ Runs:
    to this scope.
 5. Build every enumerated module explicitly so an orphan module such as ``Pairing``
    cannot escape compilation, inventory the layer's public theorems with Lean's compiled
-   environment metadata, take the scanner-covered objects' theorems from the repository
-   scanner, and compare the union by name against the manifest.
+   environment metadata, cross-check scanner exceptions against each compiled module,
+   and compare the union by name against the manifest.
 6. Execute the manifest as a kernel run and apply the standard axiom allowlist.
 """
 
@@ -51,6 +51,7 @@ from verification.norm_verify_scope import (  # noqa: E402
     classify,
     coverage_group,
     norm_verify_manifest_path,
+    pinned_source,
     render_scope_ledger,
     require_fully_classified,
     require_ledger_justified,
@@ -58,9 +59,6 @@ from verification.norm_verify_scope import (  # noqa: E402
     require_scanner_covered_paths,
 )
 
-VERIFICATION_IMPORT = (
-    r"^[[:space:]]*import[[:space:]]+(all[[:space:]]+)?CnLawNormVerify([.]|[[:space:]]|$)"
-)
 FORBIDDEN_PROOF_TOKENS = re.compile(r"\b(sorry|sorryAx|admit|native_decide)\b")
 NAMES_REPORTED = 20
 
@@ -145,6 +143,14 @@ def dirty_lean_sources(root: pathlib.Path) -> list[str]:
     for entry in flags.stdout.split("\0"):
         if entry and (entry[0].islower() or entry[0] == "S"):
             hits.append(f"index-flagged {entry[2:]}")
+    # An ignored local import can still participate in a Lake build. Restrict this
+    # check to library roots so ignored build and reference directories stay local.
+    ignored = subprocess.run(
+        ["git", "ls-files", "--others", "--ignored", "--exclude-standard", "-z", "--",
+         "CnLaw", "CnLawNational", "CnLawNormVerify"],
+        cwd=root, check=True, capture_output=True, encoding="utf-8",
+    ).stdout
+    hits.extend(f"ignored {path}" for path in ignored.split("\0") if path.endswith(".lean"))
     return sorted(set(hits))
 
 
@@ -158,28 +164,47 @@ def require_clean_lean_tree(root: pathlib.Path) -> None:
 
 
 def require_dependency_direction(result: Classification, root: pathlib.Path = ROOT) -> None:
-    """Core and national modules must not import the independent verification layer."""
+    """Use Git only to narrow the search. Lean parses pinned headers, never their bodies."""
     proc = subprocess.run(
-        ["git", "grep", "-l", "-E", "-e", VERIFICATION_IMPORT, result.revision],
-        cwd=root,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        encoding="utf-8",
+        ["git", "grep", "-l", "-z", "-F", "-e", "NormVerify", result.revision, "--", "*.lean"],
+        cwd=root, capture_output=True, encoding="utf-8",
     )
     if proc.returncode not in (0, 1):
-        raise RuntimeError(f"git grep for {VERIFICATION_IMPORT!r} failed: {proc.stderr.strip()}")
-    prefix = f"{result.revision}:"
-    scopes = {obj.rel: obj.scope for obj in result.objects}
+        raise RuntimeError(f"git grep for NormVerify failed: {proc.stderr.strip()}")
+    hits = set(proc.stdout.split("\0"))
+    paths = [
+        obj.rel for obj in result.objects
+        if obj.scope in {"core", "national"} and f"{result.revision}:{obj.rel}" in hits
+    ]
     offenders = []
-    for line in proc.stdout.splitlines():
-        rel = line[len(prefix) :] if line.startswith(prefix) else line
-        if scopes.get(rel) in {"core", "national"}:
-            offenders.append(rel)
+    if paths:
+        sources = [pinned_source(root, result.revision, path) for path in paths]
+        # Pass the sources as string literals. No project imports or built oleans are needed.
+        query = (
+            "import Lean.Elab.Import\nimport Lean.Elab.Command\nopen Lean\n"
+            "run_cmd do\n"
+            "  let mut rows := #[]\n"
+            f"  for source in #{json.dumps(sources, ensure_ascii=False)} do\n"
+            "    let (deps, _, msgs) ← Elab.parseImports source\n"
+            "    rows := rows.push (if msgs.hasErrors then none else some (deps.map fun dep => dep.module.toString))\n"
+            "  IO.println (toJson rows).compress\n"
+        )
+        imports = json.loads(run_cmd(lean_cmd("lean --stdin"), input_text=query, display_output=False))
+        if not isinstance(imports, list) or len(imports) != len(paths):
+            raise RuntimeError("Lean did not return one import list per pinned source.")
+        layer = set(result.modules(NORM_VERIFY_SCOPE))
+        for path, deps in zip(paths, imports, strict=True):
+            if deps is None:
+                offenders.append(f"{path} (invalid import header)")
+                continue
+            if not isinstance(deps, list) or not all(isinstance(dep, str) for dep in deps):
+                raise RuntimeError(f"Invalid import list for {path}")
+            if any(dep in layer or dep == "CnLawNormVerify" or dep.startswith("CnLawNormVerify.") for dep in deps):
+                offenders.append(path)
     if offenders:
         raise RuntimeError(
-            "Core or national modules import the independent verification layer, reversing "
-            "the audit dependency direction:\n  " + "\n  ".join(sorted(offenders))
+            "Invalid Lean header or reversed audit dependency direction in core or national modules:\n  "
+            + "\n  ".join(sorted(offenders))
         )
     print(f"Dependency direction holds: no core or national module imports CnLawNormVerify.")
 
@@ -222,13 +247,51 @@ def scanner_covered_theorems(result: Classification) -> set[str]:
     a command outside ``CnLawAudit.theoremSpans``' reviewed whitelist. Each still reaches the
     kernel as a ``#print axioms`` record; only the name enumeration differs.
     """
-    names: set[str] = set()
+    expected: dict[str, set[str]] = {}
     for obj in result.in_scope(NORM_VERIFY_SCOPE):
-        if coverage_group(obj) != "scanner-covered":
-            continue
-        source = (ROOT / obj.rel).read_text(encoding="utf-8")
-        names.update(scan_public_theorems_in_source(source))
-    return names
+        if coverage_group(obj) == "scanner-covered":
+            source = pinned_source(ROOT, result.revision, obj.rel)
+            expected[obj.module] = set(scan_public_theorems_in_source(source))
+
+    # The generator uses the same scanner. Independently compare its names with
+    # public theorem declarations in each compiled module, without broadening
+    # the core inventory's source-command whitelist for #guard or export.
+    modules = sorted(expected)
+    module_names = "#[" + ", ".join(f"`{mod}" for mod in modules) + "]"
+    compiled = run_native_inventory_query(
+        "run_cmd do\n"
+        f"  let mods := {module_names}\n"
+        "  let env ← getEnv\n"
+        "  for mod in mods do\n"
+        "    unless env.header.moduleNames.contains mod do\n"
+        '      throwError "Missing scanner-covered module: {mod}"\n'
+        "  let mut rows := #[]\n"
+        "  for (name, ci) in env.constants.toList do\n"
+        # A public name like _private.visible lacks the numeric private-module prefix.
+        "    unless ci.isTheorem && privateToUserName name == name && !env.isProjectionFn name do continue\n"
+        "    let some idx := env.getModuleIdxFor? name | continue\n"
+        "    let mod := env.header.moduleNames[idx.toNat]!\n"
+        "    unless mods.contains mod do continue\n"
+        "    let some _ ← findDeclarationRangesCore? name | continue\n"
+        "    rows := rows.push (mod.toString, name.toString)\n"
+        "  IO.println (toJson rows).compress",
+        modules,
+    )
+    if not isinstance(compiled, list):
+        raise RuntimeError("Missing compiled theorem records for scanner-covered modules.")
+    actual = {mod: set() for mod in modules}
+    for row in compiled:
+        if (not isinstance(row, list) or len(row) != 2 or not all(isinstance(v, str) and v for v in row)
+                or row[0] not in actual or row[1] in actual[row[0]]):
+            raise RuntimeError(f"Invalid compiled theorem record: {row!r}")
+        actual[row[0]].add(row[1])
+    for mod in modules:
+        if actual[mod] != expected[mod]:
+            raise RuntimeError(
+                f"Scanner disagrees with compiled theorems in {mod}: "
+                f"missing {sorted(actual[mod] - expected[mod])}, unexpected {sorted(expected[mod] - actual[mod])}"
+            )
+    return set().union(*actual.values())
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -124,7 +124,7 @@ _LEAN_SCAN_RE = re.compile(
     r"|(?P<mut>mutual)(?=[ \t]*(?:\n|$))"
     rf"|(?P<end>end)(?:[ \t]+(?P<end_name>{_LEAN_IDENT_PATH}))?(?=[ \t]*(?:\n|$))"
     r"|(?:(?:open|set_option|attribute|variable|universe)\b[^\n]*?\bin[ \t]+)*"
-    r"(?P<thm>(?:@\[[^\]]*\]\s*|(?:private|protected|noncomputable|unsafe|partial)\s+)*theorem)\s+"
+    r"(?P<thm>(?:@\[[^\]]*\]\s*|(?:private|protected|public|noncomputable|unsafe|partial)\s+)*theorem)\s+"
     rf"(?P<thm_name>{_LEAN_IDENT_PATH})"
     r")"
 )

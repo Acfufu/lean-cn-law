@@ -26,6 +26,7 @@ from verification.norm_verify_scope import (  # noqa: E402
     LeanObject,
     classify,
     norm_verify_manifest_path,
+    pinned_source,
     require_fully_classified,
     require_ledger_justified,
 )
@@ -39,8 +40,8 @@ LAYER_NAMES = {
 PRINT_AXIOMS = re.compile(r"^#print axioms ([A-Za-z0-9_.']+)$")
 
 
-def scanned_theorems(root: pathlib.Path, obj: LeanObject) -> tuple[str, ...]:
-    source = (root / obj.rel).read_text(encoding="utf-8")
+def scanned_theorems(root: pathlib.Path, revision: str, obj: LeanObject) -> tuple[str, ...]:
+    source = pinned_source(root, revision, obj.rel)
     return tuple(sorted(sync_registry.scan_public_theorems_in_source(source)))
 
 
@@ -56,7 +57,7 @@ def render(root: pathlib.Path) -> str:
     contributors = [
         (obj, names)
         for obj in classification.in_scope(NORM_VERIFY_SCOPE)
-        if (names := scanned_theorems(root, obj))
+        if (names := scanned_theorems(root, classification.revision, obj))
     ]
     total = sum(len(names) for _, names in contributors)
     if not total:

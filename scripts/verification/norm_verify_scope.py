@@ -198,6 +198,11 @@ def _git(*args: str, cwd: pathlib.Path) -> str:
     return proc.stdout
 
 
+def pinned_source(root: pathlib.Path, revision: str, rel: str) -> str:
+    """Read the same blob as the object inventory, even when the checkout has changed."""
+    return _git("cat-file", "blob", f"{revision}:{rel}", cwd=root)
+
+
 def resolve_revision(root: pathlib.Path, ref: str | None) -> str:
     """Pin the enumeration to one commit so stale evidence cannot be reused."""
     return _git("rev-parse", ref or "HEAD", cwd=root).strip()
