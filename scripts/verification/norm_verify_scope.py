@@ -126,16 +126,37 @@ SCOPES: dict[str, Scope] = {
         ),
         Scope(
             name="research-artifact",
-            coverage="results/**/*.lean",
+            coverage="results/**/*.lean, docs/research/interpretation-impact/**/*.lean",
             manifest=None,
             obligation="none recorded",
             reason=(
-                "Committed research-report replay sources outside every lean_lib root; no build "
-                "target, CI step or script references them."
+                "Committed research sources outside every lean_lib root: results/** report replays "
+                "and the docs/research/interpretation-impact/** package, which carries its own "
+                "replay.py/verify.py for manual runs. No build target or CI step references either."
             ),
             alternative_check=(
                 "none recorded — their public theorems are outside all three manifests and are "
-                "tracked as a separate coverage gap, not as an accepted exemption."
+                "tracked as a separate coverage gap, not as an accepted exemption. The "
+                "interpretation-impact replay.py is a manual README command, not a CI gate."
+            ),
+        ),
+        Scope(
+            name="lean-tests",
+            coverage="Tests/**/*.lean, tests/fixtures/**/*.lean",
+            manifest=None,
+            obligation="scripts/tests/test_creditor_revocation_deadline.py",
+            reason=(
+                "Test Lean sources outside every lean_lib root: compile-time example checks, an "
+                "executable judgment replay, and a synthetic review-proof fixture that is not "
+                "legal or compiler evidence. None is a build target of the library."
+            ),
+            alternative_check=(
+                "scripts/tests/test_creditor_revocation_deadline.py builds the imported bridge "
+                "and compiles Tests/Semantics/CreditorRevocationDeadline.lean in the CI "
+                "regression suite; scripts/tests/test_review_proof_bindings.py copies "
+                "tests/fixtures/review-proof/CnLaw/Fixture.lean into a scratch repository. "
+                "Tests/Judgments/PropertyOvercharge.lean is an executable replay documented in "
+                "the mapping docs but no CI step runs it."
             ),
         ),
     )
@@ -381,8 +402,10 @@ def _classify_one(rel: str, advisory: bool) -> str | None:
         return "generator-source"
     if rel.startswith("scripts/judgments/"):
         return "judgment-replay"
-    if rel.startswith("results/"):
+    if rel.startswith("results/") or rel.startswith("docs/research/interpretation-impact/"):
         return "research-artifact"
+    if rel.startswith("Tests/") or rel.startswith("tests/fixtures/"):
+        return "lean-tests"
     return None
 
 

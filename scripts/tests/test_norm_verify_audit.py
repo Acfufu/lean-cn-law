@@ -235,6 +235,7 @@ class ScopeClassificationTests(unittest.TestCase, FakeTreeMixin):
                     "norm-verify-manifest": 1,
                     "judgment-replay": 1,
                     "research-artifact": 1,
+                    "lean-tests": 0,
                     "generator-source": 0,
                 },
                 result.counts(),
