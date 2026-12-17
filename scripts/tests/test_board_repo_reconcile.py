@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -113,6 +114,50 @@ class ParseRefs(unittest.TestCase):
 
 
 class FetchGuards(unittest.TestCase):
+    def test_inconsistent_or_inaccessible_board_is_rejected(self):
+        def page(index, total, more):
+            items = {"totalCount": total, "nodes": [card(index, "DraftIssue")],
+                     "pageInfo": {"hasNextPage": more, "endCursor": "p2"}}
+            return {"data": {"organization": {"projectV2": {"items": items}}}}, {}
+
+        # The final count alone would match both returned cards.
+        for responses in ([page(1, 3, True), page(2, 2, False)], [page(1, True, False)],
+                          [page(1, 1, None)], [({"data": {"organization": {"projectV2": None}}}, {})]):
+            with self.subTest(responses=responses), patch.object(rec, "_gh_request", side_effect=responses):
+                with self.assertRaises(ValueError):
+                    rec.fetch_board("t")
+
+    def test_main_checks_the_same_snapshot_it_reports(self):
+        sha = "a" * 40
+        with patch.object(rec, "_resolve_github_token", return_value="t"), \
+                patch.object(rec, "resolve_base", return_value=("upstream/main", sha)), \
+                patch.object(rec, "_git", return_value="") as git, \
+                patch.object(rec, "fetch_board", return_value=[]), \
+                patch.object(rec, "ancestry_checker") as checker, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(rec.main([]), 0)
+        checker.assert_called_once_with(sha, ".")
+        self.assertEqual([call.args[-1] for call in git.call_args_list], [sha, sha + "..HEAD"])
+
+    def test_a_missing_pull_is_not_necessarily_an_issue(self):
+        url = f"{rec.API_BASE}/repos/{SELF}/issues/1900"
+        missing = RuntimeError("GET failed (404)")
+        issue = {"number": 1900, "url": url}
+        for response, confirmed in ((missing, False), ((dict(issue, pull_request={}), {}), False),
+                                    ((issue, {}), True)):
+            with self.subTest(response=response), patch.object(rec, "_gh_request",
+                                                                side_effect=[missing, response]) as read:
+                cited = rec.fetch_pulls([1900], "t")
+                row = one(card(1, "DraftIssue", body="#1756 #1900"), {1756: pull(1756), **cited})
+                self.assertEqual(row["recommended_action"], "suggest_done" if confirmed else "manual_review")
+                read.assert_called_with("GET", url, "t")
+
+    def test_rest_evidence_must_belong_to_the_requested_pull(self):
+        url = f"{rec.API_BASE}/repos/{SELF}/pulls/1756"
+        data = {"number": 1756, "url": url, "merged": True, "head": {"sha": "a" * 40}, "labels": []}
+        for changes in ({}, {"number": 1900}, {"url": url.replace(SELF, "other/fork")}, {"labels": [None]}):
+            with self.subTest(changes=changes), patch.object(rec, "_gh_request", return_value=({**data, **changes}, {})):
+                self.assertEqual(rec.fetch_pulls([1756], "t")[1756]["resolved"], not changes)
+
     def test_board_read_and_pull_read_are_query_only(self):
         calls = []
 
@@ -431,6 +476,12 @@ class ReconcileFailClosed(unittest.TestCase):
         self.assertEqual(half["reviewed_commit_sha"], "")
         self.assertEqual(sorted(half["citation_verdicts"]), ["1684"])
 
+    def test_an_issue_cannot_claim_itself_as_a_landed_pull(self):
+        node = card(1, "Issue", number=1756, title="[PR #1756] 复核", body="背景 #1684")
+        row = one(node, {1684: pull(1684)})
+        self.assertIn("claimed_number_is_no_pull_request", row["why"])
+        self.assertEqual(row["recommended_action"], "manual_review")
+
     def test_declared_prefix_stays_the_claim_under_test(self):
         # A card that names its own pull request in the title is verified against that pull
         # request; an unlanded sibling only matters once the card claims completion.
@@ -577,6 +628,28 @@ class NestedConnectionTruncation(unittest.TestCase):
                 self.assertEqual(row["why"], [])
                 self.assertEqual(row["recommended_action"], "suggest_done")
 
+    def test_count_alone_cannot_prove_nested_nodes_are_complete(self):
+        for reason, node, path in self._cases():
+            conn = node[path[0]][path[1]]
+            first = conn["nodes"][0]
+            for entries, count in (([None], 1), ([first, first], 2), ([first], 0)):
+                with self.subTest(reason=reason, entries=entries, count=count):
+                    conn.update(nodes=entries, totalCount=count)
+                    row = one(node, {1756: pull(1756)})
+                    self.assertIn(reason, row["why"])
+                    self.assertEqual(row["recommended_action"], "manual_review")
+
+    def test_a_partial_native_pull_cannot_clear_a_second_card(self):
+        native = card(1, "PullRequest", number=1756, merged=True, head="a" * 40)
+        other = card(2, "DraftIssue", title="[PR #1756] 复核")
+        native["content"]["labels"]["totalCount"] = 1
+        for pair in ([native, other], [other, native]):
+            # --limit can leave the native GraphQL card as the only evidence.
+            self.assertEqual([r["recommended_action"] for r in rows(pair, {}, "yes")],
+                             ["manual_review", "manual_review"])
+        self.assertEqual(rows([native, other], {1756: pull(1756)}, "yes")[1]["recommended_action"],
+                         "suggest_done")
+
     def test_missing_total_count_is_treated_as_truncated(self):
         node = card(5, "DraftIssue", title="[PR #1756] 复核", body="", linked=[1756])
         del node["linkedPullRequests"]["pullRequests"]["totalCount"]
@@ -685,7 +758,51 @@ class RepositoryIdentity(unittest.TestCase):
 
     def test_a_github_url_with_a_numeric_fragment_keeps_our_item(self):
         got = rec.parse_refs("专题", "依据 https://github.com/lean-cn-law/lean-cn-law/pull/1756#1757 补正")
-        self.assertIn(1756, got["refs"], "the github exemption must not hide our own work item")
+        self.assertEqual(got["refs"], [1756], "a URL fragment is not a second PR")
+
+    def test_nonlocal_paths_and_fragments_do_not_prove_a_merge(self):
+        for body in ("xlean-cn-law/lean-cn-law/pull/231", "参考cn-law-files#231", "参见Acfufu/lean-cn-law#231",
+                     "x#231", "lean-cn-law/lean-cn-law.github.io#231", "lean-cn-law.github.io#231",
+                     "https://github.com/lean-cn-law/cn-law-files/blob/main/file.md#231",
+                     f"https://elsewhere.org/github.com/{SELF}/pull/231",
+                     "https://github.com/Acfufu/lean-cn-law/pull/231#231"):
+            with self.subTest(body=body):
+                node = card(1, "DraftIssue", body=body)
+                self.assertEqual(rec.wanted_pulls([node]), [])
+                self.assertNotEqual(one(node, {231: pull(231)})["recommended_action"], "suggest_done")
+                self.assertEqual(rec.parse_refs("", body + "，本仓 #1756")["refs"], [1756])
+
+    def test_prose_does_not_hide_the_next_citation(self):
+        url = f"https://github.com/{SELF}/pull/1684"
+        for body in (f"另见（{url}）", f"另见 {url}的证据", f"\x60{url}\x60", f"{url},#1756"):
+            with self.subTest(body=body):
+                node = card(1, "DraftIssue", body=body + "，见 #1756")
+                self.assertEqual(rec.wanted_pulls([node]), [1684, 1756])
+        self.assertEqual(rec.parse_refs("", "参见 #175612")["refs"], [175612])
+        self.assertEqual(rec.parse_refs("", f"{url},#1756")["refs"], [1684, 1756])
+
+    def test_linked_number_and_url_have_to_agree(self):
+        node = card(1, "DraftIssue", linked=[(1756, f"https://github.com/{SELF}/pull/1900")])
+        self.assertEqual(one(node, {1756: pull(1756)})["recommended_action"], "manual_review")
+        self.assertEqual(rec.wanted_pulls([node]), [])
+
+    def test_chinese_paths_and_punctuation_have_distinct_boundaries(self):
+        for url in ("https://example.gov.cn/法规#1756", "https://example.org:443/条文#1756"):
+            with self.subTest(url=url):
+                self.assertEqual(rec.parse_refs("", url)["refs"], [])
+        link = f"https://github.com/{SELF}/pull/1900"
+        for body in (f"#1756 另见 {link}：待核", f"{link}另见#1756", f"#1756 另见 {link}。"):
+            with self.subTest(body=body):
+                node = card(1, "DraftIssue", body=body)
+                self.assertEqual(rec.wanted_pulls([node]), [1756, 1900])
+                self.assertEqual(one(node, {1756: pull(1756), 1900: pull(1900, merged=False)})[
+                    "recommended_action"], "manual_review")
+
+    def test_mixed_case_url_does_not_drop_an_open_pull(self):
+        node = card(1, "DraftIssue", body=f"#1756 https://github.com/{SELF.upper()}/pull/1900")
+        self.assertEqual(rec.wanted_pulls([node]), [1756, 1900])
+        got = one(node, {1756: pull(1756), 1900: pull(1900, merged=False, state="open")})
+        self.assertEqual(got["recommended_action"], "manual_review")
 
     def test_the_own_repository_still_resolves(self):
         node = card(8, "DraftIssue", title="本仓专题",
