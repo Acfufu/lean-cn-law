@@ -209,34 +209,70 @@ def require_dependency_direction(result: Classification, root: pathlib.Path = RO
     print(f"Dependency direction holds: no core or national module imports CnLawNormVerify.")
 
 
-def collect_layer_theorems(modules: list[str], manifest: pathlib.Path) -> tuple[list[str], list[str]]:
+ROOT_MAIN_DEF = re.compile(r"\b(?:def|abbrev|opaque)\s+main\b")
+
+
+def import_batches(modules: list[str], sources: dict[str, str]) -> list[list[str]]:
+    """Split modules into Lean import batches that can share one environment.
+
+    Lean refuses an environment importing two modules that declare different root
+    ``main`` constants, which every ``lake env lean --run`` tool module does. Each
+    module defining ``main`` therefore gets its own environment; library modules
+    stay together in one batch.
+    """
+    library: list[str] = []
+    entry: list[list[str]] = []
+    for module in modules:
+        source = sources.get(module)
+        if source is None:
+            raise RuntimeError(f"Missing pinned source for module: {module}")
+        if ROOT_MAIN_DEF.search(strip_lean_comments_and_strings(source)):
+            entry.append([module])
+        else:
+            library.append(module)
+    return ([library] if library else []) + entry
+
+
+def collect_layer_theorems(
+    modules: list[str], manifest: pathlib.Path, sources: dict[str, str]
+) -> tuple[list[str], list[str]]:
     """Query Lean's native parser and compiled environment for the layer's public theorems."""
-    module_names = "#[" + ", ".join(f"`{m}" for m in modules) + "]"
     root_literal = json.dumps(lean_file_path(ROOT), ensure_ascii=False)
     audit_literal = json.dumps(lean_file_path(manifest), ensure_ascii=False)
-    result = run_native_inventory_query(
-        f"run_cmd CnLawAudit.collectInventory {root_literal} {module_names} {audit_literal} #[]",
-        modules,
-    )
-    if not isinstance(result, dict) or not isinstance(result.get("theorems"), list):
-        raise RuntimeError("Native Lean inventory returned invalid theorem records.")
     public: list[str] = []
     seen: set[str] = set()
-    for record in result["theorems"]:
-        if (
-            not isinstance(record, dict)
-            or not isinstance(record.get("name"), str)
-            or not record["name"]
-            or record.get("module") not in modules
+    audited: list[str] | None = None
+    for batch in import_batches(modules, sources):
+        module_names = "#[" + ", ".join(f"`{m}" for m in batch) + "]"
+        result = run_native_inventory_query(
+            f"run_cmd CnLawAudit.collectInventory {root_literal} {module_names} {audit_literal} #[]",
+            batch,
+        )
+        if not isinstance(result, dict) or not isinstance(result.get("theorems"), list):
+            raise RuntimeError("Native Lean inventory returned invalid theorem records.")
+        for record in result["theorems"]:
+            if (
+                not isinstance(record, dict)
+                or not isinstance(record.get("name"), str)
+                or not record["name"]
+                or record.get("module") not in batch
+            ):
+                raise RuntimeError(f"Invalid native theorem record: {record!r}")
+            if record["name"] in seen:
+                raise RuntimeError(f"Duplicate native theorem record: {record['name']}")
+            seen.add(record["name"])
+            public.append(record["name"])
+        batch_audited = result.get("audited")
+        if not isinstance(batch_audited, list) or any(
+            not isinstance(n, str) or not n for n in batch_audited
         ):
-            raise RuntimeError(f"Invalid native theorem record: {record!r}")
-        if record["name"] in seen:
-            raise RuntimeError(f"Duplicate native theorem record: {record['name']}")
-        seen.add(record["name"])
-        public.append(record["name"])
-    audited = result.get("audited")
-    if not isinstance(audited, list) or any(not isinstance(n, str) or not n for n in audited):
-        raise RuntimeError("Native Lean inventory returned invalid audit declarations.")
+            raise RuntimeError("Native Lean inventory returned invalid audit declarations.")
+        if audited is None:
+            audited = batch_audited
+        elif batch_audited != audited:
+            raise RuntimeError("Native Lean inventory returned inconsistent audit declarations.")
+    if audited is None:
+        return [], []
     return sorted(public), audited
 
 
@@ -248,43 +284,46 @@ def scanner_covered_theorems(result: Classification) -> set[str]:
     kernel as a ``#print axioms`` record; only the name enumeration differs.
     """
     expected: dict[str, set[str]] = {}
+    expected_sources: dict[str, str] = {}
     for obj in result.in_scope(NORM_VERIFY_SCOPE):
         if coverage_group(obj) == "scanner-covered":
             source = pinned_source(ROOT, result.revision, obj.rel)
             expected[obj.module] = set(scan_public_theorems_in_source(source))
+            expected_sources[obj.module] = source
 
     # The generator uses the same scanner. Independently compare its names with
     # public theorem declarations in each compiled module, without broadening
     # the core inventory's source-command whitelist for #guard or export.
     modules = sorted(expected)
-    module_names = "#[" + ", ".join(f"`{mod}" for mod in modules) + "]"
-    compiled = run_native_inventory_query(
-        "run_cmd do\n"
-        f"  let mods := {module_names}\n"
-        "  let env ← getEnv\n"
-        "  for mod in mods do\n"
-        "    unless env.header.moduleNames.contains mod do\n"
-        '      throwError "Missing scanner-covered module: {mod}"\n'
-        "  let mut rows := #[]\n"
-        "  for (name, ci) in env.constants.toList do\n"
-        # A public name like _private.visible lacks the numeric private-module prefix.
-        "    unless ci.isTheorem && privateToUserName name == name && !env.isProjectionFn name do continue\n"
-        "    let some idx := env.getModuleIdxFor? name | continue\n"
-        "    let mod := env.header.moduleNames[idx.toNat]!\n"
-        "    unless mods.contains mod do continue\n"
-        "    let some _ ← findDeclarationRangesCore? name | continue\n"
-        "    rows := rows.push (mod.toString, name.toString)\n"
-        "  IO.println (toJson rows).compress",
-        modules,
-    )
-    if not isinstance(compiled, list):
-        raise RuntimeError("Missing compiled theorem records for scanner-covered modules.")
     actual = {mod: set() for mod in modules}
-    for row in compiled:
-        if (not isinstance(row, list) or len(row) != 2 or not all(isinstance(v, str) and v for v in row)
-                or row[0] not in actual or row[1] in actual[row[0]]):
-            raise RuntimeError(f"Invalid compiled theorem record: {row!r}")
-        actual[row[0]].add(row[1])
+    for batch in import_batches(modules, expected_sources):
+        module_names = "#[" + ", ".join(f"`{mod}" for mod in batch) + "]"
+        compiled = run_native_inventory_query(
+            "run_cmd do\n"
+            f"  let mods := {module_names}\n"
+            "  let env ← getEnv\n"
+            "  for mod in mods do\n"
+            "    unless env.header.moduleNames.contains mod do\n"
+            '      throwError "Missing scanner-covered module: {mod}"\n'
+            "  let mut rows := #[]\n"
+            "  for (name, ci) in env.constants.toList do\n"
+            # A public name like _private.visible lacks the numeric private-module prefix.
+            "    unless ci.isTheorem && privateToUserName name == name && !env.isProjectionFn name do continue\n"
+            "    let some idx := env.getModuleIdxFor? name | continue\n"
+            "    let mod := env.header.moduleNames[idx.toNat]!\n"
+            "    unless mods.contains mod do continue\n"
+            "    let some _ ← findDeclarationRangesCore? name | continue\n"
+            "    rows := rows.push (mod.toString, name.toString)\n"
+            "  IO.println (toJson rows).compress",
+            batch,
+        )
+        if not isinstance(compiled, list):
+            raise RuntimeError("Missing compiled theorem records for scanner-covered modules.")
+        for row in compiled:
+            if (not isinstance(row, list) or len(row) != 2 or not all(isinstance(v, str) and v for v in row)
+                    or row[0] not in batch or row[1] in actual[row[0]]):
+                raise RuntimeError(f"Invalid compiled theorem record: {row!r}")
+            actual[row[0]].add(row[1])
     for mod in modules:
         if actual[mod] != expected[mod]:
             raise RuntimeError(
@@ -321,12 +360,15 @@ def main(argv: list[str] | None = None) -> int:
     for start in range(0, len(modules), batch_size):
         run_cmd(lean_cmd("lake build " + " ".join(modules[start : start + batch_size])))
 
-    layer_modules = sorted(
-        obj.module
-        for obj in result.in_scope(NORM_VERIFY_SCOPE)
-        if coverage_group(obj) == "kernel-inventory"
+    layer_objects = sorted(
+        (obj for obj in result.in_scope(NORM_VERIFY_SCOPE) if coverage_group(obj) == "kernel-inventory"),
+        key=lambda obj: obj.module,
     )
-    layer_public, audited_records = collect_layer_theorems(layer_modules, manifest)
+    layer_modules = [obj.module for obj in layer_objects]
+    layer_sources = {
+        obj.module: pinned_source(ROOT, result.revision, obj.rel) for obj in layer_objects
+    }
+    layer_public, audited_records = collect_layer_theorems(layer_modules, manifest, layer_sources)
     scanner_covered = scanner_covered_theorems(result)
     overlap = sorted(set(layer_public) & scanner_covered)
     if overlap:

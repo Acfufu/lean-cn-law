@@ -449,6 +449,59 @@ class SourceScanHardeningTests(unittest.TestCase):
                     gate.check_purity([root / "CnLawNormVerify" / "Bad.lean"])
 
 
+class ImportBatchTests(unittest.TestCase):
+    def test_each_root_main_module_gets_its_own_import_environment(self) -> None:
+        sources = {
+            "Layer.Census": "theorem census : True := trivial\n",
+            "Layer.Extractor": "import Lean\ndef main : IO Unit := pure ()\n",
+            "Layer.Origins": "import Lean\npartial def main (args : List String) : IO Unit := pure ()\n",
+            "Layer.Docs": '/-! `def main` in a comment is not a declaration. -/\ndef note := "def main"\ntheorem docs : True := trivial\n',
+        }
+        self.assertEqual(
+            [["Layer.Census", "Layer.Docs"], ["Layer.Extractor"], ["Layer.Origins"]],
+            gate.import_batches(sorted(sources), sources),
+        )
+
+    def test_layer_inventory_merges_batches_and_requires_matching_audits(self) -> None:
+        sources = {
+            "Layer.Census": "theorem census : True := trivial\n",
+            "Layer.Extractor": "def main : IO Unit := pure ()\n",
+        }
+        seen: list[list[str]] = []
+
+        def fake_query(command: str, modules: list[str] | None = None) -> dict[str, object]:
+            self.assertIsNotNone(modules)
+            seen.append(list(modules or []))
+            if modules == ["Layer.Census"]:
+                return {
+                    "theorems": [{"name": "census", "module": "Layer.Census"}],
+                    "audited": ["census"],
+                }
+            return {"theorems": [], "audited": ["census"]}
+
+        with patch.object(gate, "run_native_inventory_query", side_effect=fake_query):
+            public, audited = gate.collect_layer_theorems(
+                ["Layer.Census", "Layer.Extractor"], Path("manifest.lean"), sources
+            )
+        self.assertEqual([["Layer.Census"], ["Layer.Extractor"]], seen)
+        self.assertEqual(["census"], public)
+        self.assertEqual(["census"], audited)
+
+    def test_layer_inventory_rejects_inconsistent_audit_declarations(self) -> None:
+        sources = {
+            "Layer.Census": "theorem census : True := trivial\n",
+            "Layer.Extractor": "def main : IO Unit := pure ()\n",
+        }
+        with patch.object(gate, "run_native_inventory_query", side_effect=[
+            {"theorems": [], "audited": ["census"]},
+            {"theorems": [], "audited": ["other"]},
+        ]):
+            with self.assertRaisesRegex(RuntimeError, "inconsistent audit declarations"):
+                gate.collect_layer_theorems(
+                    ["Layer.Census", "Layer.Extractor"], Path("manifest.lean"), sources
+                )
+
+
 class GateMainWiringTests(unittest.TestCase):
     def test_compiled_scanner_coverage_rejects_a_shared_omission(self) -> None:
         result = scope.classify(ROOT)
