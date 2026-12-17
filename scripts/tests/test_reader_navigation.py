@@ -16,6 +16,7 @@ from xml.etree import ElementTree
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_review
 import build_site
+from verification import ci_scope
 
 SITE = Path(__file__).resolve().parents[2] / "site"
 ORDER = ["index.html", "docs/about-lean.html", "public/index.html", "research/index.html",
@@ -118,6 +119,8 @@ class ReaderNavigationTests(unittest.TestCase):
 
     def test_responsive_navigation_in_browser(self):
         """Exercise the shared assets with real headers, including the frozen report links."""
+        if ci_scope.browser_tests_skipped():
+            self.skipTest("statute-only change: headless browser probes skipped")
         browser = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chrome")
         if not browser:
             self.skipTest("Chrome or Chromium not on PATH")
@@ -187,9 +190,11 @@ class ReaderNavigationTests(unittest.TestCase):
             path = Path(tmp, "navigation.html")
             path.write_text('<!doctype html><meta charset="utf-8">' + "".join(frames) +
                             f"<script>{probe}</script>", encoding="utf-8")
+            # A sibling headless probe stalled 41.4 s on a shared runner (#2680);
+            # keep a bounded failure with room for cold starts.
             result = subprocess.run([browser, "--headless", "--disable-background-networking",
                                      f"--user-data-dir={tmp}/profile", "--dump-dom", path.as_uri()],
-                                    check=True, capture_output=True, timeout=45)
+                                    check=True, capture_output=True, timeout=120)
             self.assertTrue(b"<body>passed</body>" in result.stdout, result.stdout[-500:])
 
     def test_agent_prompt_copy_button(self):
@@ -206,6 +211,8 @@ class ReaderNavigationTests(unittest.TestCase):
             self.assertIn('class="prompt-copy-status" role="status" aria-live="polite"', block)
 
     def test_agent_prompt_copy_button_in_browser(self):
+        if ci_scope.browser_tests_skipped():
+            self.skipTest("statute-only change: headless browser probes skipped")
         browser = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chrome")
         if not browser:
             self.skipTest("Chrome or Chromium not on PATH")
@@ -274,10 +281,12 @@ class ReaderNavigationTests(unittest.TestCase):
                     path = Path(tmp, "prompt-copy.html")
                     path.write_text('<!doctype html><meta charset="utf-8">' + fixture
                                     + f"<script>{probe}</script>", encoding="utf-8")
+                    # A sibling headless probe stalled 41.4 s on a shared runner (#2680);
+                    # keep a bounded failure with room for cold starts.
                     result = subprocess.run([browser, "--headless", "--disable-background-networking",
                                              f"--user-data-dir={tmp}/profile",
                                              "--virtual-time-budget=1000", "--dump-dom", path.as_uri()],
-                                            check=True, capture_output=True, timeout=45)
+                                            check=True, capture_output=True, timeout=120)
                     self.assertTrue(b"<body>passed</body>" in result.stdout, result.stdout[-500:])
 
     def test_home_and_participation_guide(self):

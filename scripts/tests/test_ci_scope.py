@@ -198,6 +198,107 @@ class ScopeTests(unittest.TestCase):
         with patch.object(ci_scope.subprocess, "check_output", side_effect=OSError):
             self.assertFalse(ci_scope.docs_only("pull_request"))
 
+    def test_browser_probes_skip_only_for_statute_only_merges(self):
+        def classified(event, *changes):
+            records = b"".join(f":{mode} 123abcd 456def0 {op}\0{path}\0".encode()
+                               for path, mode, op in changes)
+            with patch.object(ci_scope.subprocess, "check_output", side_effect=[b"parent", records]):
+                return ci_scope.needs_browser_tests(event)
+
+        edits = [(path, "100644 100644", "M") for path in (
+            "CnLaw/Generated/Audit.lean", "CnLaw/Semantics/Civil/Contract.lean",
+            "data/semantic_coverage/civil.json", "docs/en/mapping/civil/contract.md",
+            "docs/en/topics/civil/contract.md", "docs/mapping/civil/contract.md",
+            "docs/topics/civil/contract.md",
+        )]
+        self.assertFalse(classified("pull_request", *edits))
+        self.assertFalse(classified("pull_request", ("docs/topics/new.md", "000000 100644", "A")))
+        self.assertFalse(classified("pull_request", ("CnLaw/Semantics/Old.lean", "100644 000000", "D")))
+        for event in ("push", "workflow_dispatch", None):
+            self.assertTrue(classified(event, *edits), event)
+        # Any file outside the statute allowlist, near-miss prefix, mode change or
+        # cross-tree rename keeps the browser probes.
+        for path in ("CnLaw/National/A.lean", "CnLaw/SemanticsNew/A.lean", "Model.lean",
+                     "docs/mapping", "scripts/tool.py", "site/assets/review.js"):
+            self.assertTrue(classified(
+                "pull_request", ("docs/topics/civil/contract.md", "100644 100644", "M"),
+                (path, "100644 100644", "M")), path)
+        self.assertTrue(classified(
+            "pull_request", ("CnLaw/Semantics/A.lean", "100644 000000", "D"),
+            ("site/assets/review.js", "000000 100644", "A")))
+        for mode, op in (("100644 100755", "M"), ("000000 120000", "A"), ("100644 120000", "T")):
+            self.assertTrue(classified("pull_request", ("CnLaw/Semantics/A.lean", mode, op)))
+        for data in (b"", b"broken", b"\xff\0", b":000000 120000 0000000 1234567 A\0docs/link.md\0"):
+            with patch.object(ci_scope.subprocess, "check_output", side_effect=[b"parent", data]):
+                self.assertTrue(ci_scope.needs_browser_tests("pull_request"), data)
+        for error in (OSError, subprocess.CalledProcessError(1, "git")):
+            with patch.object(ci_scope.subprocess, "check_output", side_effect=error):
+                self.assertTrue(ci_scope.needs_browser_tests("pull_request"))
+
+    def test_browser_probe_skip_flag_requires_explicit_false(self):
+        with patch.dict(ci_scope.os.environ, {}, clear=True):
+            self.assertFalse(ci_scope.browser_tests_skipped())
+        for value, expected in (("false", True), (" False ", True), ("true", False),
+                                ("", False), ("0", False)):
+            with patch.dict(ci_scope.os.environ, {ci_scope.BROWSER_TESTS_ENV: value}):
+                self.assertEqual(ci_scope.browser_tests_skipped(), expected, value)
+
+    def test_statute_merges_skip_browser_probes_on_a_real_merge_tree(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+
+            def git(*args):
+                return subprocess.check_output([
+                    "git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                    "-c", "commit.gpgsign=false", *args,
+                ], cwd=root, text=True).strip()
+
+            git("init", "-q")
+            for rel, text in (("CnLaw/Semantics/A.lean", "theorem t1 : True := trivial\n"),
+                              ("docs/topics/civil/contract.md", "topic\n"),
+                              ("site/assets/review.js", "// ui\n")):
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8")
+            git("add", "--", ".")
+            git("commit", "-qm", "base")
+            base = git("rev-parse", "HEAD")
+            self.assertTrue(ci_scope.needs_browser_tests("pull_request", root))
+
+            def merge():
+                tree = git("write-tree")
+                topic = git("commit-tree", tree, "-p", base, "-m", "topic")
+                git("update-ref", "HEAD", git("commit-tree", tree, "-p", base, "-p", topic, "-m", "merge"))
+
+            def reset():
+                git("read-tree", "--reset", "-u", base)
+                git("update-ref", "HEAD", base)
+
+            (root / "CnLaw/Semantics/A.lean").write_text("theorem t2 : True := trivial\n", encoding="utf-8")
+            (root / "docs/topics/civil/contract.md").write_text("topic 2\n", encoding="utf-8")
+            git("add", "--", "CnLaw/Semantics/A.lean", "docs/topics/civil/contract.md")
+            merge()
+            self.assertFalse(ci_scope.needs_browser_tests("pull_request", root))
+            self.assertTrue(ci_scope.needs_browser_tests("push", root))
+
+            reset()
+            git("rm", "-q", "CnLaw/Semantics/A.lean")
+            git("add", "--", "docs/topics/civil/contract.md")
+            merge()
+            self.assertFalse(ci_scope.needs_browser_tests("pull_request", root))
+
+            reset()
+            (root / "CnLaw/Semantics/A.lean").write_text("theorem t3 : True := trivial\n", encoding="utf-8")
+            (root / "site/assets/review.js").write_text("// ui 2\n", encoding="utf-8")
+            git("add", "--", "CnLaw/Semantics/A.lean", "site/assets/review.js")
+            merge()
+            self.assertTrue(ci_scope.needs_browser_tests("pull_request", root))
+
+            reset()
+            git("mv", "CnLaw/Semantics/A.lean", "site/assets/Model.lean")
+            merge()
+            self.assertTrue(ci_scope.needs_browser_tests("pull_request", root))
+
 
 class WorkflowTests(unittest.TestCase):
     def test_only_pr_runs_supersede_each_other_and_wall_batches_are_independent(self):
@@ -311,3 +412,19 @@ class WorkflowTests(unittest.TestCase):
             if any(key in step for key in ("elan", "actions/cache", "lake_cache_key", "--stage core-proofs",
                                            "--stage departments", "--stage national", "check_semantics_conformance")):
                 self.assertIn("if: steps.changes.outputs.docs_only != 'true'", step)
+
+    def test_browser_probe_skip_is_wired_into_both_lanes_and_doc_regressions(self):
+        workflow = (ROOT / ".github/workflows/ci.yml").read_text()
+        self.assertEqual(workflow.count('echo "needs_browser_tests=true" >> "$GITHUB_OUTPUT"'), 2)
+        env_line = "NEEDS_BROWSER_TESTS: ${{ steps.changes.outputs.needs_browser_tests }}"
+        core = workflow.split("\n  verify:\n")[1].split("\n  verify-national:\n")[0]
+        national = workflow.split("\n  verify-national:\n")[1].split("\n  report-sync-results:\n")[0]
+        for lane, job in (("core", core), ("national", national)):
+            step = next(s for s in job.split("      - name:") if f"run_ci_workers.py {lane} " in s)
+            self.assertIn(env_line, step)
+            self.assertIn("if: steps.changes.outputs.docs_only != 'true'", step)
+        doc_reg_step = next(
+            s for s in core.split("      - name:")
+            if s.lstrip().startswith("Check documentation, site and governance regressions")
+        )
+        self.assertIn(env_line, doc_reg_step)

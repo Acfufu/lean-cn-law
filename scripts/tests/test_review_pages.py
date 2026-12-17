@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_defect_ledger
 import build_review as review
 import review_proof_version
+from verification import ci_scope
 
 
 class ReviewTests(unittest.TestCase):
@@ -375,6 +376,8 @@ class ReviewTests(unittest.TestCase):
                 self.run_pilot(incomplete, missing_part_probe, lang, setup)
 
     def run_pilot(self, data, probe, lang="zh", setup=""):
+        if ci_scope.browser_tests_skipped():
+            self.skipTest("statute-only change: headless browser probes skipped")
         browser = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chrome")
         if not browser:
             self.skipTest("Chrome or Chromium not on PATH")
@@ -385,9 +388,11 @@ class ReviewTests(unittest.TestCase):
             page.write_text(f'<html lang="{lang}"><meta charset="utf-8"><main id="review"></main>'
                             f'<script type="application/json" id="review-data">{payload}</script>'
                             f'<script>{setup}</script><script>{script}</script><script>{probe}</script>', encoding="utf-8")
+            # A sibling headless probe stalled 41.4 s on a shared runner (#2680);
+            # keep a bounded failure with room for cold starts.
             result = subprocess.run([browser, "--headless", "--disable-background-networking",
                                      f"--user-data-dir={tmp}/profile", "--dump-dom", page.as_uri()],
-                                    check=True, capture_output=True, timeout=40)
+                                    check=True, capture_output=True, timeout=120)
             self.assertIn(b"<body>passed</body>", result.stdout[-300:], result.stderr[-500:])
 
     def test_follow_up_isolates_same_key_history_and_exports_complete_results(self):

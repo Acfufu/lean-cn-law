@@ -48,6 +48,7 @@ jobs:
           else
             echo "Full verification for non-PR events or a base without a scope policy."
             echo "docs_only=false" >> "$GITHUB_OUTPUT"
+            echo "needs_browser_tests=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Set up Python
@@ -101,6 +102,8 @@ jobs:
 
       - name: Check documentation, site and governance regressions
         if: steps.changes.outputs.docs_only == 'true'
+        env:
+          NEEDS_BROWSER_TESTS: ${{ steps.changes.outputs.needs_browser_tests }}
         run: |
           python3 -m unittest \
             scripts/tests/test_ci_scope.py scripts/tests/test_edition_links.py \
@@ -165,6 +168,7 @@ jobs:
         if: steps.changes.outputs.docs_only != 'true'
         env:
           TRANSITION: ${{ steps.normverify-transition.outputs.advisory }}
+          NEEDS_BROWSER_TESTS: ${{ steps.changes.outputs.needs_browser_tests }}
         run: |
           python3 scripts/verification/run_ci_workers.py core <<'CHECKS'
           report_bindings() {
@@ -283,6 +287,7 @@ jobs:
           else
             echo "Full verification for non-PR events or a base without a scope policy."
             echo "docs_only=false" >> "$GITHUB_OUTPUT"
+            echo "needs_browser_tests=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Record the lightweight PR exemption for this required check
@@ -327,6 +332,8 @@ jobs:
 
       - name: National proofs, axiom audit and regression shards 1 and 3
         if: steps.changes.outputs.docs_only != 'true'
+        env:
+          NEEDS_BROWSER_TESTS: ${{ steps.changes.outputs.needs_browser_tests }}
         run: |
           python3 scripts/verification/run_ci_workers.py national <<'CHECKS'
           python3 scripts/verify_all.py --stage national

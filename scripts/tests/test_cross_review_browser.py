@@ -15,6 +15,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_cross_review as cross
+from verification import ci_scope
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -39,6 +40,8 @@ class Handler(SimpleHTTPRequestHandler):
 class CrossReviewBrowserTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if ci_scope.browser_tests_skipped():
+            raise unittest.SkipTest("statute-only change: headless browser probes skipped")
         cls.browser = browser_path()
         if not cls.browser:
             raise unittest.SkipTest("Chrome or Chromium is unavailable")
@@ -122,11 +125,13 @@ class CrossReviewBrowserTests(unittest.TestCase):
     def visit(self, directory, url, window="1536,1024"):
         # This throwaway profile contains only test data. Do not wait for a
         # desktop keyring when Chromium opens its cookie store on headless Linux.
+        # A sibling headless probe stalled 41.4 s on a shared runner (#2680);
+        # keep a bounded failure with room for cold starts.
         result = subprocess.run([self.browser, "--headless", "--no-sandbox", "--password-store=basic",
                                  "--disable-background-networking", "--disable-component-update", "--disable-extensions",
                                  "--no-first-run", f"--user-data-dir={directory}/profile",
                                  f"--window-size={window}", "--virtual-time-budget=8000", "--dump-dom", url],
-                                check=True, capture_output=True, timeout=40)
+                                check=True, capture_output=True, timeout=120)
         status = result.stdout.split(b"<body>", 1)[-1].split(b"</body>", 1)[0].strip()
         self.assertEqual(status[:600].decode(errors="replace"), "passed")
 
