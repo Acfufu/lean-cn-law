@@ -110,18 +110,18 @@ _QUERY = """query($owner:String!, $board:Int!, $cursor:String) {
           department: fieldValueByName(name: "Department") { ... on ProjectV2ItemFieldSingleSelectValue { name } }
           skillTrack: fieldValueByName(name: "Skill Track") { ... on ProjectV2ItemFieldSingleSelectValue { name } }
           boardLabels: fieldValueByName(name: "Labels") { ... on ProjectV2ItemFieldLabelValue {
-            labels(first: 20) { nodes { name } }
+            labels(first: 20) { totalCount nodes { name } }
           } }
           linkedPullRequests: fieldValueByName(name: "Linked pull requests") { ... on ProjectV2ItemFieldPullRequestValue {
-            pullRequests(first: 20) { nodes { url number } }
+            pullRequests(first: 20) { totalCount nodes { url number } }
           } }
           content {
             __typename
-            ... on Issue { number title body state labels(first: 20) { nodes { name } }
+            ... on Issue { number title body state labels(first: 20) { totalCount nodes { name } }
               repository { owner { login } name } }
             ... on DraftIssue { title body }
             ... on PullRequest { number title state isDraft merged headRefOid
-              mergeCommit { oid } labels(first: 20) { nodes { name } }
+              mergeCommit { oid } labels(first: 20) { totalCount nodes { name } }
               repository { owner { login } name } }
           }
         }
@@ -136,6 +136,17 @@ def _label_names(raw: Any) -> list[str]:
     if isinstance(raw, dict):
         raw = raw.get("nodes")
     return [str(x["name"]) for x in raw or [] if isinstance(x, dict) and x.get("name")]
+
+
+def _truncated(raw: Any) -> bool:
+    """True when a nested connection page dropped nodes or omitted its totalCount."""
+    if not isinstance(raw, dict):
+        return True
+    total = raw.get("totalCount")
+    nodes = raw.get("nodes")
+    if not isinstance(total, int) or isinstance(total, bool) or not isinstance(nodes, list):
+        return True
+    return total > len(nodes)
 
 
 def _norm_state(value: Any) -> str:
@@ -476,6 +487,16 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
         own_labels = _label_names(content.get("labels")) if content["__typename"] in ("Issue", "PullRequest") else []
         repo_labels = (list(pr.get("labels") or []) if from_pull else []) or own_labels  # type: ignore[union-attr]
         board_labels = [str(x) for x in _names(node, "boardLabels")]
+        # A first-page slice can hide a linked pull request that is still open or a legal-review
+        # label, so a dropped node must reach a human instead of leaving a clean completion claim.
+        truncated: list[str] = []
+        if isinstance(node.get("boardLabels"), dict) and _truncated(node["boardLabels"].get("labels")):
+            truncated.append("board_labels_truncated")
+        if isinstance(node.get("linkedPullRequests"), dict) and _truncated(
+                node["linkedPullRequests"].get("pullRequests")):
+            truncated.append("linked_prs_truncated")
+        if content["__typename"] in ("Issue", "PullRequest") and _truncated(content.get("labels")):
+            truncated.append("content_labels_truncated")
         # A legal review hold is the opposite: the union of every marker the completion claim rests on,
         # because a department label on the pull request says nothing about the card's own issue still
         # awaiting review, and a card cleared by several citations is only done when none of them is open.
@@ -504,7 +525,7 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
             # a human look, whereas agreeing with a mirror would prove nothing.
             holds.append("board_mirror_needs_legal_review")
 
-        why: list[str] = []
+        why: list[str] = list(truncated)
         if view["external"]:
             # A sibling repository of the same organization is an expected citation whose landing just
             # has to be checked somewhere else; an unknown owner is a different kind of surprise.

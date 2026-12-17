@@ -36,7 +36,7 @@ def card(item_id, typename, *, title="", body="", number=None, status=rec.STATUS
     carries a browsable URL, which is the only evidence of the repository its number lives in.
     """
     content = {"__typename": typename, "title": title, "body": body,
-               "labels": {"nodes": [{"name": name} for name in labels]}}
+               "labels": {"totalCount": len(labels), "nodes": [{"name": name} for name in labels]}}
     if number is not None:
         content["number"] = number
     if typename != "DraftIssue":
@@ -55,8 +55,9 @@ def card(item_id, typename, *, title="", body="", number=None, status=rec.STATUS
         "status": {"name": status} if status else {},
         "department": {"name": dept} if dept else {},
         "skillTrack": {"name": track} if track else {},
-        "boardLabels": {"labels": {"nodes": [{"name": name} for name in board_labels]}},
-        "linkedPullRequests": {"pullRequests": {"nodes": linked_nodes}},
+        "boardLabels": {"labels": {
+            "totalCount": len(board_labels), "nodes": [{"name": name} for name in board_labels]}},
+        "linkedPullRequests": {"pullRequests": {"totalCount": len(linked_nodes), "nodes": linked_nodes}},
         "content": content,
     }
     return node
@@ -533,6 +534,55 @@ class LegalHoldSources(unittest.TestCase):
         self.assertIn("board_mirror_needs_legal_review", row["hold_reason"])
         self.assertEqual(row["recommended_action"], "no_action")
         self.assertEqual(row["mirrored_labels"], [], "the mirror is not a dept:/track: label")
+
+
+class NestedConnectionTruncation(unittest.TestCase):
+    """First-page slices of nested connections must fail closed instead of hiding evidence."""
+
+    def _cases(self):
+        board = card(1, "DraftIssue", title="[PR #1756] 复核", body="",
+                     board_labels=["dept:civil-commercial"])
+        linked = card(2, "DraftIssue", title="[PR #1756] 复核", body="", linked=[1756])
+        issue = card(3, "Issue", number=12, title="[PR #1756] 复核", body="",
+                     labels=["dept:civil-commercial"])
+        pull_card = card(4, "PullRequest", number=1756, title="复核", body="", merged=True,
+                         head="a" * 40, merge="b" * 40, labels=["dept:civil-commercial"])
+        return [
+            ("board_labels_truncated", board, ("boardLabels", "labels")),
+            ("linked_prs_truncated", linked, ("linkedPullRequests", "pullRequests")),
+            ("content_labels_truncated", issue, ("content", "labels")),
+            ("content_labels_truncated", pull_card, ("content", "labels")),
+        ]
+
+    def test_truncated_nested_connections_force_manual_review(self):
+        for reason, node, path in self._cases():
+            conn = node
+            for key in path:
+                conn = conn[key]
+            conn["totalCount"] = 21
+            with self.subTest(reason=reason, card=node["fullDatabaseId"]):
+                row = one(node, {1756: pull(1756)})
+                self.assertIn(reason, row["why"])
+                self.assertEqual(row["recommended_action"], "manual_review")
+
+    def test_complete_nested_connection_counts_keep_the_suggestion(self):
+        for reason, node, path in self._cases():
+            conn = node
+            for key in path:
+                conn = conn[key]
+            conn["totalCount"] = len(conn["nodes"])
+            with self.subTest(reason=reason, card=node["fullDatabaseId"]):
+                row = one(node, {1756: pull(1756)})
+                self.assertNotIn(reason, row["why"])
+                self.assertEqual(row["why"], [])
+                self.assertEqual(row["recommended_action"], "suggest_done")
+
+    def test_missing_total_count_is_treated_as_truncated(self):
+        node = card(5, "DraftIssue", title="[PR #1756] 复核", body="", linked=[1756])
+        del node["linkedPullRequests"]["pullRequests"]["totalCount"]
+        row = one(node, {1756: pull(1756)})
+        self.assertIn("linked_prs_truncated", row["why"])
+        self.assertEqual(row["recommended_action"], "manual_review")
 
 
 class RepositoryIdentity(unittest.TestCase):
