@@ -29,12 +29,14 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from functools import cache
+from http.client import HTTPException
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -67,6 +69,21 @@ TRACK_LABELS: tuple[str, ...] = (TRACK_LEAN, TRACK_LEGAL, TRACK_CROSS)
 LABEL_OWNER_DECISION = "needs-owner-decision"
 LABEL_LEGAL_REVIEW = "needs-legal-review"
 LABEL_GOOD_FIRST_REVIEW = "good-first-review"
+
+# Automation accounts excluded from human review, author and WIP statistics.
+# GraphQL can report bot logins without the REST `[bot]` suffix.
+IGNORED_BOT_LOGINS: frozenset[str] = frozenset(
+    {
+        "copilot-pull-request-reviewer",
+        "copilot-pull-request-reviewer[bot]",
+        "github-actions",
+        "github-actions[bot]",
+    }
+)
+
+
+def _is_ignored_bot_login(login: Any) -> bool:
+    return isinstance(login, str) and login.strip().casefold() in IGNORED_BOT_LOGINS
 
 # Actionable PR backlog triage thresholds and transition-window manifests
 REREVIEW_WAIT_HOURS = 12
@@ -674,6 +691,9 @@ class RSIMetrics:
     stale_conflicting_prs: list[int] = field(default_factory=list)
     expiring_transition_prs: list[dict[str, Any]] = field(default_factory=list)
     ready_prs_by_author: list[tuple[str, int]] = field(default_factory=list)
+    wip_prs_by_author: list[tuple[str, int, int]] = field(default_factory=list)
+    automation_prs_excluded: int = 0
+    fair_queue: list[dict[str, Any]] = field(default_factory=list)
     recommendations: list[str] = field(default_factory=list)
     queue_changes: dict[str, Any] = field(default_factory=dict)
 
@@ -1059,15 +1079,23 @@ def compute_rsi_metrics(
     unknown = 0
     single_pr_count = 0
     ready_author_counter: Counter[str] = Counter()
+    draft_author_counter: Counter[str] = Counter()
+    automation_prs_excluded = 0
+    ready_records: list[tuple[int, str, str, datetime | None]] = []
 
-    for pr in open_prs:
+    for index, pr in enumerate(open_prs):
         is_draft = bool(pr.get("draft", False))
         if is_draft:
             draft_count += 1
         else:
             ready_count += 1
-            raw_author = pr.get("author") or (pr.get("user") or {}).get("login")
-            pr_author = raw_author.strip() if isinstance(raw_author, str) and raw_author.strip() else "unknown"
+        raw_author = pr.get("author") or (pr.get("user") or {}).get("login")
+        pr_author = raw_author.strip() if isinstance(raw_author, str) and raw_author.strip() else "unknown"
+        if _is_ignored_bot_login(pr_author):
+            automation_prs_excluded += 1
+        elif is_draft:
+            draft_author_counter[pr_author] += 1
+        else:
             ready_author_counter[pr_author] += 1
         labels = _extract_label_names(pr)
         if not labels:
@@ -1080,7 +1108,13 @@ def compute_rsi_metrics(
         if mergeable not in {"CONFLICTING", "FALSE", "MERGEABLE", "TRUE"}:
             unknown += 1
         if "number" in pr:
-            queue.setdefault(review_stage(pr), []).append(int(pr["number"]))
+            stage = review_stage(pr)
+            queue.setdefault(stage, []).append(int(pr["number"]))
+            if not is_draft and not _is_ignored_bot_login(pr_author):
+                created_dt = _parse_snapshot_timestamp(
+                    pr.get("created_at"), f"open_prs[{index}].created_at"
+                )
+                ready_records.append((int(pr["number"]), pr_author, stage, created_dt))
         if is_single_article_pr(pr):
             single_pr_count += 1
         for fpath in pr.get("files", []):
@@ -1101,10 +1135,12 @@ def compute_rsi_metrics(
     known_hits = sum(count for path, count in hotspot_counter.items() if path in KNOWN_HOTSPOT_FILES)
 
     merged_authors = sorted(
-        {
-            str(pr.get("author") or (pr.get("user") or {}).get("login") or "unknown")
+        author
+        for author in {
+            str(pr.get("author") or (pr.get("user") or {}).get("login") or "unknown").strip() or "unknown"
             for pr in merged_recent
         }
+        if not _is_ignored_bot_login(author)
     )
 
     repo_name = str(snapshot.get("repo", DEFAULT_REPO))
@@ -1118,6 +1154,43 @@ def compute_rsi_metrics(
         ready_author_counter.items(),
         key=lambda item: (-item[1], item[0].casefold(), item[0]),
     )
+    wip_prs_by_author = sorted(
+        (
+            (author, ready_author_counter.get(author, 0), draft_author_counter.get(author, 0))
+            for author in set(ready_author_counter) | set(draft_author_counter)
+        ),
+        key=lambda row: (-(row[1] + row[2]), -row[1], row[0].casefold(), row[0]),
+    )
+    wip_totals = {author: ready + draft for author, ready, draft in wip_prs_by_author}
+    merged_author_keys = {author.casefold() for author in merged_authors}
+    fair_queue_rows = []
+    for number, author, stage, created_dt in ready_records:
+        # Newcomer: a known author with no merged PR in the lookback window.
+        newcomer = author != "unknown" and author.casefold() not in merged_author_keys
+        fair_queue_rows.append(
+            (
+                0 if newcomer else 1,
+                wip_totals[author],
+                created_dt or datetime.max.replace(tzinfo=timezone.utc),
+                number,
+                author,
+                newcomer,
+                stage,
+                created_dt,
+            )
+        )
+    fair_queue_rows.sort(key=lambda row: row[:4])
+    fair_queue = [
+        {
+            "number": number,
+            "author": author,
+            "newcomer": newcomer,
+            "author_wip": wip_totals[author],
+            "stage": stage,
+            "created_at": created_dt.isoformat().replace("+00:00", "Z") if created_dt else None,
+        }
+        for _, _, _, number, author, newcomer, stage, created_dt in fair_queue_rows
+    ]
 
     issue_ratio = (single_issue_count / len(open_issues)) if open_issues else 0.0
     pr_ratio = (single_pr_count / len(open_prs)) if open_prs else 0.0
@@ -1160,6 +1233,12 @@ def compute_rsi_metrics(
         top_author, top_count = known_ready_authors[0]
         recs.append(
             f"Ready PR concentration: `@{top_author}` holds {top_count}/{ready_count} ({top_count / ready_count:.0%}) Ready PRs; encourage per-department batching and cross-author review before submitting new batches."
+        )
+    newcomer_queue = [entry for entry in fair_queue if entry["newcomer"]]
+    if newcomer_queue and len(newcomer_queue) < len(fair_queue):
+        lead = ", ".join(f"#{entry['number']}" for entry in newcomer_queue[:5])
+        recs.append(
+            f"{len(newcomer_queue)} Ready PR(s) from newcomer authors (no merged PR in the last {window_hours}h) lead the Fair Queueing review order ({lead}): prioritize their first review."
         )
     if known_hits >= 3:
         recs.append(
@@ -1204,6 +1283,9 @@ def compute_rsi_metrics(
         stale_conflicting_prs=stale_conflicting_prs,
         expiring_transition_prs=expiring_transition_prs,
         ready_prs_by_author=ready_prs_by_author,
+        wip_prs_by_author=wip_prs_by_author,
+        automation_prs_excluded=automation_prs_excluded,
+        fair_queue=fair_queue,
         open_issues_total=len(open_issues),
         merged_prs_window=len(merged_recent),
         merged_pr_authors=merged_authors,
@@ -1346,6 +1428,54 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
     else:
         lines.append("- No Ready open PRs right now.")
 
+    lines.extend(["", "### WIP Exposure by Author (Ready + Draft)", ""])
+    if metrics.wip_prs_by_author and metrics.open_prs_total > 0:
+        lines.append("| Author | Ready PRs | Draft PRs | Total WIP | Share of Open PRs |")
+        lines.append("| --- | ---: | ---: | ---: | ---: |")
+        for author, ready, draft in metrics.wip_prs_by_author[:10]:
+            total = ready + draft
+            share = total / metrics.open_prs_total
+            author_cell = "未知作者" if author == "unknown" else f"`@{author}`"
+            lines.append(f"| {author_cell} | {ready} | {draft} | {total} | {share:.1%} |")
+        if len(metrics.wip_prs_by_author) > 10:
+            others_authors = len(metrics.wip_prs_by_author) - 10
+            others_total = sum(ready + draft for _, ready, draft in metrics.wip_prs_by_author[10:])
+            lines.append(
+                f"| _{others_authors} other author(s)_ | | | {others_total} | {others_total / metrics.open_prs_total:.1%} |"
+            )
+        if metrics.automation_prs_excluded:
+            lines.append("")
+            lines.append(
+                f"Excludes {metrics.automation_prs_excluded} open PR(s) authored by automation accounts."
+            )
+    elif metrics.open_prs_total > 0:
+        lines.append("- No human-authored open PRs right now.")
+        if metrics.automation_prs_excluded:
+            lines.append(
+                f"Excludes {metrics.automation_prs_excluded} open PR(s) authored by automation accounts."
+            )
+    else:
+        lines.append("- No open PRs right now.")
+
+    lines.extend(["", "### Fair Queueing Review Order (newcomer & low-WIP first)", ""])
+    if metrics.fair_queue:
+        lines.append("| # | PR | Author | Newcomer | Author WIP | Created (UTC) | Stage |")
+        lines.append("| ---: | --- | --- | :---: | ---: | --- | --- |")
+        for rank, entry in enumerate(metrics.fair_queue[:15], start=1):
+            num = entry["number"]
+            author = entry["author"]
+            author_cell = "未知作者" if author == "unknown" else f"`@{author}`"
+            newcomer = "YES" if entry.get("newcomer") else "no"
+            created = entry.get("created_at") or "unknown"
+            lines.append(
+                f"| {rank} | [#{num}](https://github.com/{metrics.repo}/pull/{num}) | {author_cell} | "
+                f"{newcomer} | {entry.get('author_wip', 0)} | {created} | {entry.get('stage', '')} |"
+            )
+        if len(metrics.fair_queue) > 15:
+            lines.append(f"… (+{len(metrics.fair_queue) - 15} more Ready PR(s) in the same order.)")
+    else:
+        lines.append("- No Ready PRs right now.")
+
     lines.append("")
     lines.extend(["## Review queue", "", "Refresh CI, threads and head SHA before merging.", ""])
     for stage, numbers in sorted(metrics.review_queue.items()):
@@ -1402,6 +1532,10 @@ def _resolve_github_token() -> str:
     return ""
 
 
+_GH_RETRY_ATTEMPTS = 4
+_GH_RETRY_BASE_SECONDS = 1.0
+
+
 def _gh_request(
     method: str,
     url: str,
@@ -1420,17 +1554,31 @@ def _gh_request(
         data = json.dumps(payload).encode("utf-8")
         headers["Content-Type"] = "application/json; charset=utf-8"
 
-    req = Request(url, data=data, headers=headers, method=method)
-    try:
-        with urlopen(req, timeout=30) as resp:
-            raw = resp.read().decode("utf-8")
-            resp_headers = {k.lower(): v for k, v in resp.headers.items()}
-            return (json.loads(raw) if raw else None), resp_headers
-    except HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"GitHub API {method} {url} failed ({exc.code}): {body}") from exc
-    except URLError as exc:
-        raise RuntimeError(f"GitHub API network error on {url}: {exc}") from exc
+    last_error: Exception | None = None
+    for attempt in range(1, _GH_RETRY_ATTEMPTS + 1):
+        req = Request(url, data=data, headers=headers, method=method)
+        try:
+            with urlopen(req, timeout=30) as resp:
+                raw = resp.read().decode("utf-8")
+                resp_headers = {k.lower(): v for k, v in resp.headers.items()}
+                return (json.loads(raw) if raw else None), resp_headers
+        except HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")
+            raise RuntimeError(f"GitHub API {method} {url} failed ({exc.code}): {body}") from exc
+        except (URLError, OSError, HTTPException) as exc:
+            # Transient TLS/network drops (e.g. ssl.SSLEOFError) are retried with
+            # exponential backoff before reporting the request as failed.
+            last_error = exc
+            if attempt == _GH_RETRY_ATTEMPTS:
+                break
+            delay = _GH_RETRY_BASE_SECONDS * (2 ** (attempt - 1))
+            print(
+                f"GitHub API {method} {url} transient error (attempt {attempt}/{_GH_RETRY_ATTEMPTS}): "
+                f"{exc}; retrying in {delay:g}s",
+                file=sys.stderr,
+            )
+            time.sleep(delay)
+    raise RuntimeError(f"GitHub API network error on {url}: {last_error}") from last_error
 
 
 def _gh_paginate(url: str, token: str, *, updated_since: datetime | None = None) -> list[Any]:
@@ -2050,6 +2198,7 @@ def _evaluate_head_reviews(
         state = review["state"]
         if (
             reviewer.get("__typename") != "User" or not login or login.casefold() == author.casefold()
+            or _is_ignored_bot_login(login)
             or state == "PENDING" or (review.get("commit") or {}).get("oid") != head
         ):
             continue
@@ -2132,6 +2281,7 @@ def _review_metadata(
         r for r in reviews["nodes"]
         if r.get("author")
         and r["author"]["__typename"] == "User"
+        and not _is_ignored_bot_login(r["author"].get("login"))
         and (not author or r["author"]["login"].casefold() != author.casefold())
     ]
     approvals = [r for r in opinions if r["state"] == "APPROVED"]
@@ -2192,7 +2342,11 @@ def _review_metadata(
 
     head_oid = node.get("headRefOid")
     valid_head_oid = isinstance(head_oid, str) and bool(head_oid)
-    all_cr_reviews = [r for r in reviews["nodes"] if r.get("state") == "CHANGES_REQUESTED"]
+    all_cr_reviews = [
+        r for r in reviews["nodes"]
+        if r.get("state") == "CHANGES_REQUESTED"
+        and not _is_ignored_bot_login((r.get("author") or {}).get("login"))
+    ]
     cr_all_stale_sha = (
         opinions_complete
         and valid_head_oid

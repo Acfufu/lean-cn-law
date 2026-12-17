@@ -5,14 +5,17 @@ from __future__ import annotations
 
 import contextlib
 from datetime import datetime, timezone
+from http.client import IncompleteRead
 import io
 import json
 from pathlib import Path
 import re
+import ssl
 import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -1453,6 +1456,264 @@ class RSIBacklogTriageTests(unittest.TestCase):
                 with self.assertRaises(rsi.SnapshotTimestampError) as raised:
                     rsi.compute_rsi_metrics(snap)
                 self.assertIn(f"open_prs[0].{field}", str(raised.exception))
+
+
+class _FakeResponse:
+    def __init__(self, payload: bytes, headers: dict[str, str] | None = None):
+        self._payload = payload
+        self.headers = headers or {"Content-Type": "application/json"}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def read(self):
+        return self._payload
+
+
+class _ReadEOFResponse(_FakeResponse):
+    def read(self):
+        raise ssl.SSLEOFError(8, "EOF occurred in violation of protocol")
+
+
+class RSIGitHubRetryAndBotFilterTests(unittest.TestCase):
+    URL = "https://api.github.com/repos/lean-cn-law/lean-cn-law/pulls"
+
+    def test_gh_request_retries_tls_drops_with_exponential_backoff(self) -> None:
+        eof = URLError(ssl.SSLEOFError(8, "EOF occurred in violation of protocol"))
+        with patch.object(
+            rsi, "urlopen", side_effect=[eof, IncompleteRead(b"partial"), _ReadEOFResponse(b""), _FakeResponse(b'{"ok": true}', {"X-Test": "1"})]
+        ) as urlopen, patch.object(rsi.time, "sleep") as sleep:
+            payload, headers = rsi._gh_request("GET", self.URL, "token")
+        self.assertEqual(payload, {"ok": True})
+        self.assertEqual(headers, {"x-test": "1"})
+        self.assertEqual(urlopen.call_count, 4)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [1.0, 2.0, 4.0])
+
+    def test_gh_request_retries_are_bounded_and_keep_network_error_message(self) -> None:
+        eof = URLError(ssl.SSLEOFError(8, "EOF occurred in violation of protocol"))
+        with patch.object(rsi, "urlopen", side_effect=eof) as urlopen, \
+             patch.object(rsi.time, "sleep") as sleep:
+            with self.assertRaisesRegex(RuntimeError, f"network error on {self.URL}"):
+                rsi._gh_request("GET", self.URL, "")
+        self.assertEqual(urlopen.call_count, 4)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [1.0, 2.0, 4.0])
+
+    def test_gh_request_does_not_retry_http_errors(self) -> None:
+        error = HTTPError(self.URL, 403, "Forbidden", {}, io.BytesIO(b"denied"))
+        with patch.object(rsi, "urlopen", side_effect=error) as urlopen, \
+             patch.object(rsi.time, "sleep") as sleep:
+            with self.assertRaisesRegex(RuntimeError, r"failed \(403\): denied"):
+                rsi._gh_request("GET", self.URL, "")
+        self.assertEqual(urlopen.call_count, 1)
+        sleep.assert_not_called()
+
+    def test_ignored_bot_logins(self) -> None:
+        for login in (
+            "copilot-pull-request-reviewer",
+            "copilot-pull-request-reviewer[bot]",
+            "github-actions",
+            "github-actions[bot]",
+            "GitHub-Actions[bot]",
+        ):
+            self.assertTrue(rsi._is_ignored_bot_login(login), login)
+        for login in ("alice", "", None, "human-copilot"):
+            self.assertFalse(rsi._is_ignored_bot_login(login), login)
+
+    def _review_node(self, *reviews, opinions=()):
+        head = "c" * 40
+        node = {
+            "number": 700,
+            "headRefOid": head,
+            "mergeable": "MERGEABLE",
+            "reviewDecision": None,
+            "author": {"login": "sample-author"},
+            "reviews": {"pageInfo": {"hasPreviousPage": False}, "nodes": list(reviews)},
+            "latestOpinionatedReviews": {"pageInfo": {"hasNextPage": False}, "nodes": list(opinions)},
+            "commits": {"nodes": [{"commit": {
+                "oid": head,
+                "committedDate": "2026-12-15T00:00:00Z",
+                "statusCheckRollup": {
+                    "state": "SUCCESS",
+                    "contexts": {"pageInfo": {"hasNextPage": False}, "nodes": [
+                        {"name": name, "status": "COMPLETED", "conclusion": "SUCCESS"}
+                        for name in ("verify", "verify-national")
+                    ]},
+                },
+            }}]},
+        }
+        return head, node
+
+    def test_ignored_bot_reviews_are_excluded_from_human_review_statistics(self) -> None:
+        head, _ = self._review_node()
+        audit_body = (
+            f"### Independent 3-Track Audit (`{head}`)\n\n"
+            "- **Track 1 法源与条件** PASS　核对示例条文。\n"
+            "- **Track 2 工程与内核** PASS　核对示例测试。\n"
+            "- **Track 3 双语与链接** PASS　核对示例链接。\n\n"
+            "**VERDICT: CONVERGED**\n\n"
+            "<sub>示例署名</sub>"
+        )
+        bot_converged = {"author": {"login": "copilot-pull-request-reviewer", "__typename": "User"},
+                         "state": "COMMENTED", "commit": {"oid": head}, "body": audit_body}
+        bot_cr = {"author": {"login": "github-actions[bot]", "__typename": "Bot"},
+                  "state": "CHANGES_REQUESTED", "commit": {"oid": head},
+                  "submittedAt": "2026-12-16T00:00:00Z", "body": ""}
+        bot_opinion = {"author": {"login": "copilot-pull-request-reviewer", "__typename": "User"},
+                       "state": "APPROVED", "commit": {"oid": head}, "body": ""}
+        bot_cr_opinion = {"author": {"login": "copilot-pull-request-reviewer", "__typename": "User"},
+                          "state": "CHANGES_REQUESTED", "commit": {"oid": head},
+                          "submittedAt": "2026-12-16T00:00:00Z", "body": ""}
+        _, node = self._review_node(bot_converged, bot_cr, opinions=[bot_opinion, bot_cr_opinion])
+        meta = rsi._review_metadata(node)
+        self.assertFalse(meta["approval_seen"])
+        self.assertFalse(meta["approved_head"])
+        self.assertFalse(meta["changes_requested"])
+        self.assertFalse(meta["independent_converged_head"])
+        self.assertFalse(meta["has_current_head_objection"])
+        self.assertNotIn("latest_changes_requested_at", meta)
+
+    def test_ignored_bot_accounts_excluded_from_wip_and_merged_statistics(self) -> None:
+        now = datetime(2026, 12, 16, 12, 0, 0, tzinfo=timezone.utc)
+        snapshot = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T12:00:00Z",
+            "open_prs": [
+                {"number": 1, "draft": False, "author": "github-actions[bot]", "labels": []},
+                {"number": 2, "draft": True, "author": "github-actions", "labels": []},
+                {"number": 3, "draft": False, "author": "alice", "labels": []},
+            ],
+            "open_issues": [],
+            "merged_prs": [
+                {"number": 9, "merged_at": "2026-12-16T06:00:00Z", "author": "github-actions[bot]", "files": []},
+                {"number": 8, "merged_at": "2026-12-16T05:00:00Z", "author": "bob", "files": []},
+            ],
+        }
+        metrics = rsi.compute_rsi_metrics(snapshot, now=now)
+        self.assertEqual(metrics.open_prs_total, 3)
+        self.assertEqual(metrics.open_prs_ready, 2)
+        self.assertEqual(metrics.open_prs_draft, 1)
+        self.assertEqual(metrics.ready_prs_by_author, [("alice", 1)])
+        self.assertEqual(metrics.merged_pr_authors, ["bob"])
+        self.assertEqual(metrics.wip_prs_by_author, [("alice", 1, 0)])
+        self.assertEqual(metrics.automation_prs_excluded, 2)
+        self.assertEqual([entry["number"] for entry in metrics.fair_queue], [3])
+        md = rsi.render_rsi_markdown(metrics)
+        self.assertNotIn("@github-actions", md)
+        self.assertIn("Excludes 2 open PR(s) authored by automation accounts.", md)
+        self.assertIn("### WIP Exposure by Author (Ready + Draft)", md)
+        self.assertIn("| `@alice` | 1 | 0 | 1 | 33.3% |", md)
+
+        bots_only = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T12:00:00Z",
+            "open_prs": [{"number": 5, "draft": False, "author": "github-actions[bot]", "labels": []}],
+            "open_issues": [],
+            "merged_prs": [],
+        }
+        bots_metrics = rsi.compute_rsi_metrics(bots_only, now=now)
+        self.assertEqual(bots_metrics.wip_prs_by_author, [])
+        bots_md = rsi.render_rsi_markdown(bots_metrics)
+        self.assertIn("- No human-authored open PRs right now.", bots_md)
+        self.assertNotIn("- No open PRs right now.", bots_md)
+        self.assertIn("Excludes 1 open PR(s) authored by automation accounts.", bots_md)
+
+    def test_wip_exposure_and_fair_queueing_order(self) -> None:
+        now = datetime(2026, 12, 16, 12, 0, 0, tzinfo=timezone.utc)
+
+        def pr(number, author, *, draft=False, created="2026-12-10T00:00:00Z"):
+            return {
+                "number": number,
+                "draft": draft,
+                "author": author,
+                "mergeable": "MERGEABLE",
+                "checks": "SUCCESS",
+                "created_at": created,
+                "labels": [],
+                "files": [],
+                "files_complete": True,
+            }
+
+        snapshot = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T12:00:00Z",
+            "open_prs": [
+                pr(21, "newbie", created="2026-12-10T00:00:00Z"),
+                pr(22, "lowwip", created="2026-12-11T00:00:00Z"),
+                pr(23, "newbie2", created="2026-12-09T00:00:00Z"),
+                pr(24, "newbie2", draft=True),
+                pr(25, "busy", created="2026-12-08T00:00:00Z"),
+                pr(26, "vet", created="2026-12-07T00:00:00Z"),
+                pr(27, "github-actions[bot]", created="2026-01-01T00:00:00Z"),
+                pr(28, "newbie"),
+            ],
+            "open_issues": [],
+            "merged_prs": [
+                {"number": 91, "merged_at": "2026-12-16T06:00:00Z", "author": "busy", "files": []},
+                {"number": 92, "merged_at": "2026-12-16T06:00:00Z", "author": "vet", "files": []},
+            ],
+        }
+        metrics = rsi.compute_rsi_metrics(snapshot, now=now)
+        self.assertEqual(
+            metrics.wip_prs_by_author,
+            [("newbie", 2, 0), ("newbie2", 1, 1), ("busy", 1, 0), ("lowwip", 1, 0), ("vet", 1, 0)],
+        )
+        # Newcomers first (no merged PR in window), then low WIP, then oldest first.
+        self.assertEqual([entry["number"] for entry in metrics.fair_queue], [22, 23, 21, 28, 26, 25])
+        self.assertEqual(
+            metrics.fair_queue[0],
+            {
+                "number": 22,
+                "author": "lowwip",
+                "newcomer": True,
+                "author_wip": 1,
+                "stage": "Independent review",
+                "created_at": "2026-12-11T00:00:00Z",
+            },
+        )
+        self.assertFalse(metrics.fair_queue[-1]["newcomer"])
+        self.assertTrue(any(
+            "4 Ready PR(s) from newcomer authors (no merged PR in the last 24h)" in rec
+            for rec in metrics.recommendations
+        ))
+        md = rsi.render_rsi_markdown(metrics)
+        self.assertIn("### WIP Exposure by Author (Ready + Draft)", md)
+        self.assertIn("| `@newbie` | 2 | 0 | 2 | 25.0% |", md)
+        self.assertIn("### Fair Queueing Review Order (newcomer & low-WIP first)", md)
+        self.assertIn(
+            "| 1 | [#22](https://github.com/other/repo/pull/22) | `@lowwip` | YES | 1 | "
+            "2026-12-11T00:00:00Z | Independent review |",
+            md,
+        )
+        self.assertNotIn("@github-actions", md)
+
+        solo = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T12:00:00Z",
+            "open_prs": [pr(31, "solo", created="2026-12-10T00:00:00Z")],
+            "open_issues": [],
+            "merged_prs": [{"number": 93, "merged_at": "2026-12-16T06:00:00Z", "author": " padded ", "files": []}],
+        }
+        solo_metrics = rsi.compute_rsi_metrics(solo, now=now)
+        self.assertEqual(solo_metrics.merged_pr_authors, ["padded"])
+        self.assertTrue(solo_metrics.fair_queue[0]["newcomer"])
+        self.assertFalse(any(
+            "lead the Fair Queueing review order" in rec for rec in solo_metrics.recommendations
+        ))
+
+        unknown = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T12:00:00Z",
+            "open_prs": [pr(32, "")],
+            "open_issues": [],
+            "merged_prs": [],
+        }
+        unknown_metrics = rsi.compute_rsi_metrics(unknown, now=now)
+        self.assertEqual(unknown_metrics.wip_prs_by_author, [("unknown", 1, 0)])
+        self.assertFalse(unknown_metrics.fair_queue[0]["newcomer"])
+        self.assertIn("| 未知作者 | 1 | 0 | 1 | 100.0% |", rsi.render_rsi_markdown(unknown_metrics))
 
 
 if __name__ == "__main__":
