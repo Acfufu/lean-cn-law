@@ -1234,11 +1234,14 @@ def compute_rsi_metrics(
         recs.append(
             f"Ready PR concentration: `@{top_author}` holds {top_count}/{ready_count} ({top_count / ready_count:.0%}) Ready PRs; encourage per-department batching and cross-author review before submitting new batches."
         )
-    newcomer_queue = [entry for entry in fair_queue if entry["newcomer"]]
-    if newcomer_queue and len(newcomer_queue) < len(fair_queue):
+    # The full queue shows all stages. First-review advice is actionable only
+    # for PRs that do not already have a review or another prerequisite.
+    awaiting_review = [entry for entry in fair_queue if entry["stage"] == "Independent review"]
+    newcomer_queue = [entry for entry in awaiting_review if entry["newcomer"]]
+    if newcomer_queue and len(newcomer_queue) < len(awaiting_review):
         lead = ", ".join(f"#{entry['number']}" for entry in newcomer_queue[:5])
         recs.append(
-            f"{len(newcomer_queue)} Ready PR(s) from newcomer authors (no merged PR in the last {window_hours}h) lead the Fair Queueing review order ({lead}): prioritize their first review."
+            f"{len(newcomer_queue)} Ready PR(s) from newcomer authors (no merged PR in the last {window_hours}h) lead the Fair Queueing first-review order ({lead}): prioritize their first review."
         )
     if known_hits >= 3:
         recs.append(
@@ -1425,6 +1428,8 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
             lines.append(
                 f"| _{others_authors} other author(s)_ | {others_prs} | {others_prs / metrics.open_prs_ready:.1%} |"
             )
+    elif metrics.open_prs_ready:
+        lines.append("- No human-authored Ready PRs right now.")
     else:
         lines.append("- No Ready open PRs right now.")
 
@@ -1473,6 +1478,8 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
             )
         if len(metrics.fair_queue) > 15:
             lines.append(f"… (+{len(metrics.fair_queue) - 15} more Ready PR(s) in the same order.)")
+    elif metrics.open_prs_ready:
+        lines.append("- No human-authored Ready PRs right now.")
     else:
         lines.append("- No Ready PRs right now.")
 
@@ -1554,8 +1561,17 @@ def _gh_request(
         data = json.dumps(payload).encode("utf-8")
         headers["Content-Type"] = "application/json; charset=utf-8"
 
+    # A write may have succeeded even if its response never arrived. A second
+    # label POST could undo a maintainer's intervening removal.
+    query = (payload or {}).get("query")
+    graphql_read = (
+        method == "POST" and url == f"{API_BASE}/graphql"
+        and isinstance(query, str) and re.match(r"\s*query\b", query)
+        and "operationName" not in (payload or {})
+    )
+    attempts = _GH_RETRY_ATTEMPTS if method == "GET" or graphql_read else 1
     last_error: Exception | None = None
-    for attempt in range(1, _GH_RETRY_ATTEMPTS + 1):
+    for attempt in range(1, attempts + 1):
         req = Request(url, data=data, headers=headers, method=method)
         try:
             with urlopen(req, timeout=30) as resp:
@@ -1569,11 +1585,11 @@ def _gh_request(
             # Transient TLS/network drops (e.g. ssl.SSLEOFError) are retried with
             # exponential backoff before reporting the request as failed.
             last_error = exc
-            if attempt == _GH_RETRY_ATTEMPTS:
+            if attempt == attempts:
                 break
             delay = _GH_RETRY_BASE_SECONDS * (2 ** (attempt - 1))
             print(
-                f"GitHub API {method} {url} transient error (attempt {attempt}/{_GH_RETRY_ATTEMPTS}): "
+                f"GitHub API {method} {url} transient error (attempt {attempt}/{attempts}): "
                 f"{exc}; retrying in {delay:g}s",
                 file=sys.stderr,
             )

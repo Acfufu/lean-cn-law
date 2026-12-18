@@ -1501,6 +1501,26 @@ class RSIGitHubRetryAndBotFilterTests(unittest.TestCase):
         self.assertEqual(urlopen.call_count, 4)
         self.assertEqual([c.args[0] for c in sleep.call_args_list], [1.0, 2.0, 4.0])
 
+    def test_lost_write_response_is_not_a_reason_to_write_again(self) -> None:
+        for url, payload in (
+            (self.URL.replace("/pulls", "/issues/12/labels"), {"labels": ["track:lean"]}),
+            (f"{rsi.API_BASE}/graphql", {"query": "mutation { change }"}),
+        ):
+            with self.subTest(url=url), patch.object(
+                rsi, "urlopen", side_effect=[_ReadEOFResponse(b""), _FakeResponse(b"{}")]
+            ) as send, patch.object(rsi.time, "sleep") as sleep:
+                with self.assertRaisesRegex(RuntimeError, "network error"):
+                    rsi._gh_request("POST", url, "", payload)
+                self.assertEqual(send.call_count, 1)
+                sleep.assert_not_called()
+
+    def test_graphql_reads_still_retry(self) -> None:
+        with patch.object(rsi, "urlopen", side_effect=[_ReadEOFResponse(b""), _FakeResponse(b"{}")]) as send, \
+             patch.object(rsi.time, "sleep") as sleep:
+            rsi._gh_request("POST", f"{rsi.API_BASE}/graphql", "", {"query": rsi._OPEN_QUERY})
+        self.assertEqual(send.call_count, 2)
+        sleep.assert_called_once_with(1.0)
+
     def test_gh_request_does_not_retry_http_errors(self) -> None:
         error = HTTPError(self.URL, 403, "Forbidden", {}, io.BytesIO(b"denied"))
         with patch.object(rsi, "urlopen", side_effect=error) as urlopen, \
@@ -1618,7 +1638,26 @@ class RSIGitHubRetryAndBotFilterTests(unittest.TestCase):
         bots_md = rsi.render_rsi_markdown(bots_metrics)
         self.assertIn("- No human-authored open PRs right now.", bots_md)
         self.assertNotIn("- No open PRs right now.", bots_md)
+        self.assertNotIn("- No Ready open PRs right now.", bots_md)
+        self.assertNotIn("- No Ready PRs right now.", bots_md)
         self.assertIn("Excludes 1 open PR(s) authored by automation accounts.", bots_md)
+
+    def test_first_review_advice_omits_already_reviewed_and_blocked_prs(self) -> None:
+        now = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
+        def ready(number, **changes):
+            return {"number": number, "author": f"author{number}", "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS", "files": [], "files_complete": True, **changes}
+
+        metrics = rsi.compute_rsi_metrics({
+            "open_prs": [ready(11, approved_head=True), ready(12, checks="PENDING"),
+                         ready(13, changes_requested=True), ready(14, independent_converged_head=True),
+                         ready(15), ready(16, approval_seen=True), ready(17)],
+            "merged_prs": [{"author": "author17", "merged_at": "2026-12-16T06:00:00Z", "files": []}],
+            "open_issues": [],
+        }, now=now)
+        self.assertEqual(len(metrics.fair_queue), 7)
+        advice = next(rec for rec in metrics.recommendations if "prioritize their first review" in rec)
+        self.assertEqual(re.findall(r"#\d+", advice), ["#15"])
 
     def test_wip_exposure_and_fair_queueing_order(self) -> None:
         now = datetime(2026, 12, 16, 12, 0, 0, tzinfo=timezone.utc)
