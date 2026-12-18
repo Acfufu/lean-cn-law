@@ -9,7 +9,7 @@ description: "独立审查或复审 lean-cn-law 的 PR，核对高影响变更�
 
 ## 角色与独立边界
 
-1. **只读与独立性**：审查者不得参与本 PR 编写、修改文件、提交或推送到 PR 分支。具备合并权限的独立审查者可以在审查收敛后执行第 6 步。Agent 仅在本次授权范围内操作，审查授权本身不包含合并。核验、检出与受限阅读的做法见 [`isolation.md`](isolation.md)；独立边界是约定，不是安全边界。
+1. **只读与独立性**：审查者不得参与本 PR 编写、修改文件、提交或推送到 PR 分支。具备合并权限的独立审查者可以在审查收敛后执行第 6 步。Agent 仅在本次授权范围内操作，审查授权本身不包含合并。检出隔离、角色分工与受限阅读契约见 [`isolation.md`](isolation.md)；独立边界是约定，不是安全边界。
 2. **尊重 `Draft`**：`Draft` PR 严禁合入、关闭或接管，仅在评论区一次性给出建议。
 3. **外部 Fork 安全**：CI 处于 `action_required` 的 Fork PR，须先通读完整 diff 确认无恶意工作流、脚本或隐藏外连，再建议放行 CI。
 4. **堆叠 PR（Stacked PR）安全**：若存在以本分支为 `base` 的其他开放 PR，提醒合并本 PR 前先将子 PR 的 `base` 改回 `main`，且**严禁删除本分支（`--delete-branch`）**。
@@ -17,7 +17,7 @@ description: "独立审查或复审 lean-cn-law 的 PR，核对高影响变更�
 
 ## 第 1 步：收集审查上下文
 
-未指定 PR 时，运行 `python scripts/repo_rsi_digest.py --hours 168` 优先认领**其他社区贡献者**排队的 Ready PR。开工前先核清并记录：`base`、`head`（完整 40 位提交哈希）、`git diff --name-only` 改动文件列表、PR 关联的 Issue / Discussion / Project #1 卡片，以及已有评论与未解决的评审线程；落笔前重新核对 `head` 是否变化。能执行命令时，按 [`isolation.md`](isolation.md) 在 40 位 head 的一次性副本（`/tmp/rv-<sha8>`）里核验，主检出不动；无 shell 的审查者按该文件的适用条件处理。
+未指定 PR 时，运行 `python scripts/repo_rsi_digest.py --hours 168` 优先认领**其他社区贡献者**排队的 Ready PR。开工前先核清并记录：`base`、`head`（完整 40 位提交哈希）、`git diff --name-only` 改动文件列表、PR 关联的 Issue / Discussion / Project #1 卡片，以及已有评论与未解决的评审线程；落笔或发布前按 [`isolation.md`](isolation.md) 的角色分工重新核对 `head` 是否变化。需本地核验代码时，按 [`isolation.md`](isolation.md) 使用本次独占工作树或只读证据包，主检出不动。
 
 ## 第 2 步：核查核心三底线（每个 PR 必查）
 
