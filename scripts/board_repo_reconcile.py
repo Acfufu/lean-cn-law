@@ -53,21 +53,34 @@ TRANSPORT_ERRORS = (RuntimeError, OSError, HTTPException, json.JSONDecodeError)
 # sequence; 1 and a stray "#12" in prose are treated as text, not as a citable work item.
 MIN_REF_NUMBER = 2
 _TITLE_PR_RE = re.compile(r"^\[PR #(\d+)\]")
-_REF_RE = re.compile(r"(?:(?<![A-Za-z0-9_./-])lean-cn-law/lean-cn-law/(?:pull|issues)/|#)(\d{2,10})(?!\d)", re.I)
+_REF_RE = re.compile(
+    r"(?:(?<![A-Za-z0-9./-])(?<![A-Za-z0-9]_)lean-cn-law/lean-cn-law/(?:pull|issues)/|#)(\d{2,10})(?!\d)",
+    re.I,
+)
 # Consume the whole URL before scanning prose: neither fragments nor paths on other hosts are PRs.
-_URL_RE = re.compile(r'(?:https?://|(?<![A-Za-z0-9_./-])github\.com/)[^\s()<>"，。；：、！？（）【】「」《》“”\x60,;!]+',
-                     re.I)
-_GH_URL_RE = re.compile(r"(?:https?://)?github\.com/([\w.-]+)/([\w.-]+)(?:/(?:pull|issues)/|#)(\d{1,10})"
-                        r"(?:[/?#].*|(?=$|[.:\u3400-\u9fff]))", re.I)
+# Stop before Markdown containers, emphasis (`*`, `~~`), and line-break backslashes so formatted URLs stay readable.
+_URL_RE = re.compile(
+    r'(?:https?://|(?<![A-Za-z0-9./-])(?<![A-Za-z0-9]_)(?:www\.)?github\.com/)'
+    r'(?:(?!~~)[^\s()\[\]{}<>"|*\\，。；：、！？（）【】「」《》“”‘’〔〕—…\x60,;!])+',
+    re.I,
+)
+_GH_URL_RE = re.compile(
+    r"(?:https?://)?(?:www\.)?github\.com/([\w.-]+)/([\w.-]+)(?:/(?:pull|issues)/|#)(\d{1,10})"
+    r"(?:[/?#](?:[A-Za-z0-9.:/?&=%+@-]|_(?![_#]))*(?:#[A-Za-z0-9._:/?&=%+@-]*)?"
+    r"|(?![A-Za-z0-9-]|_+[A-Za-z0-9]))",
+    re.I,
+)
 _SELF = "/".join(x.lower() for x in DEFAULT_REPO.split("/", 1))
 _ORG_OWNER = _SELF.split("/")[0]
 # GitHub also renders a work item in another repository as `owner/repo#123`, or `repo#123` when the
 # owner is the current organization. Neither form contains a URL, so `_REF_RE`'s bare `#123` branch
 # would read the number as a citation of *this* repository and prove landing from the wrong object.
-# An ASCII boundary also recognizes an owner immediately after Chinese prose.
-_XREF_RE = re.compile(r"(?<![A-Za-z0-9_./#-])"
-                      r"(?:(?P<owner>[A-Za-z0-9][A-Za-z0-9._-]{0,38})/)?"
-                      r"(?P<repo>[A-Za-z0-9_.-]{1,100})#(?P<num>\d{2,10})(?!\d)")
+# An ASCII boundary also recognizes an owner immediately after Chinese prose or Markdown emphasis.
+_XREF_RE = re.compile(
+    r"(?<![A-Za-z0-9./#-])(?<![A-Za-z0-9]_)"
+    r"(?:(?P<owner>[A-Za-z0-9][A-Za-z0-9._-]{0,38})/(?P<owned_repo>[A-Za-z0-9_.-]{1,100})"
+    r"|(?P<repo>[A-Za-z0-9.-][A-Za-z0-9_.-]{0,99}))#(?P<num>\d{2,10})(?!\d)"
+)
 _XREF_NOT_A_REPO = {"pr", "prs", "pull", "pulls", "issue", "issues", "fix", "fixes", "fixed", "close",
                     "closes", "closed", "see", "ref", "refs", "todo", "vs", "e.g", "i.e", "etc"}
 
@@ -152,6 +165,51 @@ def _truncated(raw: Any, *, linked: bool = False) -> bool:
     return len(set(_label_names(nodes))) != total
 
 
+_SELECT_FIELDS = ("status", "department", "skillTrack")
+_CONNECTION_FIELDS = (
+    ("boardLabels", "labels", False, "board_labels_truncated"),
+    ("linkedPullRequests", "pullRequests", True, "linked_prs_truncated"),
+)
+
+
+def _outer_select_invalid(node: dict[str, Any], key: str) -> bool:
+    """True when a queried single-select field is absent or carries a non-schema value."""
+    if key not in node:
+        return True
+    value = node[key]
+    if value is None:
+        return False
+    if not isinstance(value, dict):
+        return True
+    name = value.get("name")
+    return name is not None and not isinstance(name, str)
+
+
+def _outer_connection_invalid(node: dict[str, Any], key: str, conn_key: str, *, linked: bool = False) -> bool:
+    """True unless a queried connection field is legitimately unset (`null`) or complete."""
+    if key not in node:
+        return True
+    value = node[key]
+    if value is None:
+        return False
+    if not isinstance(value, dict):
+        return True
+    return _truncated(value.get(conn_key), linked=linked)
+
+
+def _outer_field_shape_valid(node: dict[str, Any]) -> bool:
+    """Validate outer GraphQL selections: accept legitimate `null` unset values, reject missing/wrong types."""
+    if any(_outer_select_invalid(node, key) for key in _SELECT_FIELDS):
+        return False
+    for key, _conn_key, _linked, _reason in _CONNECTION_FIELDS:
+        if key not in node:
+            return False
+        value = node[key]
+        if value is not None and not isinstance(value, dict):
+            return False
+    return True
+
+
 def _norm_state(value: Any) -> str:
     """Upper-case a state so GraphQL's `OPEN`/`CLOSED`/`MERGED` and REST's lowercase agree."""
     return str(value or "").strip().upper()
@@ -161,9 +219,10 @@ def _repo_slug(raw: Any) -> str:
     """Read an `owner/name` out of a GraphQL `repository` object, or say it is unknown."""
     if not isinstance(raw, dict):
         return ""
-    owner = (raw.get("owner") or {}).get("login") if isinstance(raw.get("owner"), dict) else ""
-    name = raw.get("name") or ""
-    return f"{owner}/{name}" if owner and name else ""
+    owner_obj = raw.get("owner")
+    owner = owner_obj.get("login") if isinstance(owner_obj, dict) else ""
+    name = raw.get("name")
+    return f"{owner}/{name}" if isinstance(owner, str) and isinstance(name, str) and owner and name else ""
 
 
 def _repo_of_url(url: Any, number: int) -> str:
@@ -195,13 +254,15 @@ def _mask(text: str, spans: list[tuple[int, int]]) -> str:
 
 def _names(node: dict[str, Any], key: str) -> list[str]:
     """Read one aliased board field, tolerating an unset or unsupported selection."""
-    value = node.get(key) or {}
+    value = node.get(key)
+    if not isinstance(value, dict):
+        return []
     if key == "boardLabels":
         return _label_names(value.get("labels"))
     if key == "linkedPullRequests":
         return [str(number) for number, _url in _linked(node)]
     name = value.get("name")
-    return [str(name)] if name else []
+    return [name] if isinstance(name, str) and name.strip() else []
 
 
 def _linked(node: dict[str, Any]) -> list[tuple[int, str]]:
@@ -247,7 +308,8 @@ def parse_refs(title: str, body: str, *, pr_number: int | None = None) -> dict[s
                 found.add(int(m.group(3)))
     text = _mask(text, urls)
     for m in _XREF_RE.finditer(text):
-        number, repo = int(m.group("num")), m.group("repo").lower()
+        number = int(m.group("num"))
+        repo = (m.group("owned_repo") or m.group("repo") or "").lower()
         if (number < MIN_REF_NUMBER or not repo.strip(".-")
                 or (not m.group("owner") and repo in _XREF_NOT_A_REPO)
                 or (m.group("owner") in (None, "scripts", "docs") and repo.endswith((".md", ".py")))):
@@ -300,21 +362,36 @@ def fetch_board(token: str, *, owner: str = DEFAULT_REPO.split("/")[0],
             raise ValueError("invalid pagination")
         seen.add(page)
     for node in nodes:
-        if (not isinstance(node, dict) or not node.get("fullDatabaseId")
-                or not isinstance(node.get("content"), dict) or node["content"].get("__typename") not in CARD_TYPE):
+        if not isinstance(node, dict):
             raise ValueError("inaccessible card")
+        fid = node.get("fullDatabaseId")
+        content = node.get("content")
+        if (not isinstance(fid, (str, int)) or isinstance(fid, bool) or not str(fid).strip()
+                or not isinstance(node.get("isArchived"), bool)
+                or not isinstance(content, dict) or content.get("__typename") not in CARD_TYPE):
+            raise ValueError("inaccessible card")
+        if not _outer_field_shape_valid(node):
+            raise ValueError("incomplete GraphQL response")
+        if (content["__typename"] in ("Issue", "PullRequest")
+                and (type(content.get("number")) is not int or content["number"] <= 0)):
+            raise ValueError("incomplete GraphQL response")
     if len({str(node["fullDatabaseId"]) for node in nodes}) != len(nodes) or len(nodes) != total:
         raise ValueError("queue changed during scan")
-    return [node for node in nodes if not node.get("isArchived")]
+    return [node for node in nodes if not node["isArchived"]]
 
 
 def _pull_state(number: int, data: dict[str, Any]) -> dict[str, Any]:
     """Normalize a REST pull request or the GraphQL `content` of a pull-request card."""
+    head = data.get("head")
+    merge_commit = data.get("mergeCommit")
+    head_sha = (head.get("sha") if isinstance(head, dict) else None) or data.get("headRefOid")
+    merge_sha = data.get("merge_commit_sha") or (merge_commit.get("oid") if isinstance(merge_commit, dict) else None)
     return {
-        "number": number, "resolved": True, "pull_request": True, "merged": bool(data.get("merged")),
-        "state": _norm_state(data.get("state")), "draft": bool(data.get("draft") or data.get("isDraft")),
-        "head_sha": str((data.get("head") or {}).get("sha") or data.get("headRefOid") or ""),
-        "merge_sha": str(data.get("merge_commit_sha") or (data.get("mergeCommit") or {}).get("oid") or ""),
+        "number": number, "resolved": True, "pull_request": True, "merged": data.get("merged") is True,
+        "state": _norm_state(data.get("state")),
+        "draft": data.get("draft") is True or data.get("isDraft") is True,
+        "head_sha": head_sha if isinstance(head_sha, str) else "",
+        "merge_sha": merge_sha if isinstance(merge_sha, str) else "",
         "labels": _label_names(data.get("labels")),
     }
 
@@ -354,11 +431,12 @@ def fetch_pulls(numbers: list[int], token: str) -> dict[int, dict[str, Any]]:
                     item, _ = _gh_request("GET", issue_url, token)
                 except TRANSPORT_ERRORS:
                     continue
-                if (isinstance(item, dict) and item.get("number") == number and item.get("url") == issue_url
-                        and "pull_request" not in item):
+                if (isinstance(item, dict) and type(item.get("number")) is int and item["number"] == number
+                        and item.get("url") == issue_url and "pull_request" not in item):
                     out[number] = _not_a_pull_request(number)
             continue
-        if (isinstance(data, dict) and data.get("number") == number and data.get("url") == url
+        if (isinstance(data, dict) and type(data.get("number")) is int and data["number"] == number
+                and data.get("url") == url
                 and isinstance(data.get("merged"), bool) and isinstance(data.get("head"), dict)
                 and isinstance(data.get("labels"), list) and len(_label_names(data["labels"])) == len(data["labels"])):
             out[number] = _pull_state(number, data)
@@ -462,7 +540,7 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
         content = node["content"]
         card_type = CARD_TYPE[content["__typename"]]
         number = content.get("number")
-        own = int(number) if number and card_type != "DRAFT_ISSUE" else None
+        own = number if type(number) is int and number > 0 and card_type != "DRAFT_ISSUE" else None
         # Nothing about a card from another repository can be proven by this repository's same number,
         # and a missing `repository` selection is just as unprovable as a foreign one.
         native_slug = _repo_slug(content.get("repository"))
@@ -470,6 +548,7 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
             _foreign(native_slug) or not native_slug)
         # A native card can supply evidence to other cards when --limit skips its REST lookup.
         if (card_type == "PULL_REQUEST" and own is not None and not foreign_card
+                and isinstance(content.get("merged"), bool)
                 and not _truncated(content.get("labels"))):
             state.setdefault(own, _pull_state(own, content))
         refs = parse_refs(str(content.get("title") or ""), str(content.get("body") or ""),
@@ -519,16 +598,17 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
         own_labels = _label_names(content.get("labels")) if content["__typename"] in ("Issue", "PullRequest") else []
         repo_labels = (list(pr.get("labels") or []) if from_pull else []) or own_labels  # type: ignore[union-attr]
         board_labels = [str(x) for x in _names(node, "boardLabels")]
-        # A first-page slice can hide a linked pull request that is still open or a legal-review
-        # label, so a dropped node must reach a human instead of leaving a clean completion claim.
+        # A first-page slice or a missing/malformed outer field can hide a linked pull request that
+        # is still open or a legal-review label, so every incomplete field must fail closed.
         truncated: list[str] = []
-        if isinstance(node.get("boardLabels"), dict) and _truncated(node["boardLabels"].get("labels")):
-            truncated.append("board_labels_truncated")
-        if isinstance(node.get("linkedPullRequests"), dict) and _truncated(
-                node["linkedPullRequests"].get("pullRequests"), linked=True):
-            truncated.append("linked_prs_truncated")
+        for field_key, conn_key, is_linked, reason in _CONNECTION_FIELDS:
+            if _outer_connection_invalid(node, field_key, conn_key, linked=is_linked):
+                truncated.append(reason)
         if content["__typename"] in ("Issue", "PullRequest") and _truncated(content.get("labels")):
             truncated.append("content_labels_truncated")
+        if any(_outer_select_invalid(node, key) for key in _SELECT_FIELDS) or (
+                card_type != "DRAFT_ISSUE" and own is None):
+            truncated.append("board_field_invalid")
         # A legal review hold is the opposite: the union of every marker the completion claim rests on,
         # because a department label on the pull request says nothing about the card's own issue still
         # awaiting review, and a card cleared by several citations is only done when none of them is open.
@@ -695,12 +775,12 @@ def wanted_pulls(nodes: list[dict[str, Any]]) -> list[int]:
         content = node["content"]
         number = content.get("number")
         slug = _repo_slug(content.get("repository"))
-        if content["__typename"] == "PullRequest" and number and slug and not _foreign(slug):
-            numbers.add(int(number))
+        if content["__typename"] == "PullRequest" and type(number) is int and number > 0 and slug and not _foreign(slug):
+            numbers.add(number)
         # One definition of "cites this repository": the same claim order `reconcile` uses, so a
         # `repo#N` shorthand never causes a fetch of this repository's unrelated same-number PR.
-        numbers |= set(parse_refs(content.get("title") or "", content.get("body") or "")["refs"])
-        numbers |= {n for n, linked_slug in _linked(node) if linked_slug.lower() == _SELF}
+        numbers |= set(parse_refs(str(content.get("title") or ""), str(content.get("body") or ""))["refs"])
+        numbers |= {n for n, linked_slug in _linked(node) if n >= MIN_REF_NUMBER and linked_slug.lower() == _SELF}
     return sorted(numbers)
 
 

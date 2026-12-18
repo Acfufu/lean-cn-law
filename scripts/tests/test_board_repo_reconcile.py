@@ -167,6 +167,8 @@ class FetchGuards(unittest.TestCase):
                 return ({"data": {"organization": {"projectV2": {"items": {
                     "totalCount": 1, "pageInfo": {"hasNextPage": False, "endCursor": None},
                     "nodes": [{"fullDatabaseId": "1", "isArchived": False,
+                               "status": None, "department": None, "skillTrack": None,
+                               "boardLabels": None, "linkedPullRequests": None,
                                "content": {"__typename": "DraftIssue", "title": "t", "body": ""}}]}}}}}, {})
             return ({}, {})
 
@@ -657,6 +659,70 @@ class NestedConnectionTruncation(unittest.TestCase):
         self.assertIn("linked_prs_truncated", row["why"])
         self.assertEqual(row["recommended_action"], "manual_review")
 
+    def test_unset_null_outer_fields_stay_valid_while_missing_or_wrong_types_fail_closed(self):
+        def wrap(node):
+            return {"data": {"organization": {"projectV2": {"items": {
+                "totalCount": 1, "pageInfo": {"hasNextPage": False, "endCursor": None},
+                "nodes": [node]}}}}}, {}
+
+        # Legitimate API `null` for unset outer fields must pass both fetch_board and reconcile.
+        for field in ("boardLabels", "linkedPullRequests", "department", "skillTrack"):
+            node = card(6, "Issue", number=100, title="[PR #1756] 复核", body="", linked=[1756])
+            node[field] = None
+            with self.subTest(unset_field=field):
+                with patch.object(rec, "_gh_request", return_value=wrap(node)):
+                    self.assertEqual(len(rec.fetch_board("t")), 1)
+                row = one(node, {1756: pull(1756)})
+                self.assertEqual(row["why"], [])
+                self.assertEqual(row["recommended_action"], "suggest_done")
+
+        # Missing or wrong-type outer connection fields must fail closed in both fetch_board and reconcile
+        # without raising AttributeError.
+        for field, reason in (("linkedPullRequests", "linked_prs_truncated"),
+                              ("boardLabels", "board_labels_truncated")):
+            for label, mutate in (("missing", lambda n, k=field: n.pop(k)),
+                                  ("bool_true", lambda n, k=field: n.__setitem__(k, True)),
+                                  ("list", lambda n, k=field: n.__setitem__(k, [])),
+                                  ("string", lambda n, k=field: n.__setitem__(k, "x"))):
+                node = card(7, "Issue", number=100, title="[PR #1756] 复核", body="", linked=[1756])
+                mutate(node)
+                with self.subTest(field=field, anomaly=label):
+                    with patch.object(rec, "_gh_request", return_value=wrap(node)):
+                        with self.assertRaises(ValueError):
+                            rec.fetch_board("t")
+                    row = one(node, {1756: pull(1756)})
+                    self.assertIn(reason, row["why"])
+                    self.assertEqual(row["recommended_action"], "manual_review")
+
+            empty_dict_node = card(8, "Issue", number=100, title="[PR #1756] 复核", body="", linked=[1756])
+            empty_dict_node[field] = {}
+            with self.subTest(field=field, anomaly="empty_dict"):
+                row = one(empty_dict_node, {1756: pull(1756)})
+                self.assertIn(reason, row["why"])
+                self.assertEqual(row["recommended_action"], "manual_review")
+
+        # Missing or wrong-type outer single-select fields must also fail closed without AttributeError.
+        for field in ("status", "department", "skillTrack"):
+            for label, mutate in (("missing", lambda n, k=field: n.pop(k)),
+                                  ("bool_true", lambda n, k=field: n.__setitem__(k, True)),
+                                  ("non_str_name", lambda n, k=field: n.__setitem__(k, {"name": True}))):
+                node = card(9, "Issue", number=100, title="[PR #1756] 复核", body="", linked=[1756])
+                mutate(node)
+                with self.subTest(select_field=field, anomaly=label):
+                    with patch.object(rec, "_gh_request", return_value=wrap(node)):
+                        with self.assertRaises(ValueError):
+                            rec.fetch_board("t")
+                    row = one(node, {1756: pull(1756)})
+                    self.assertIn("board_field_invalid", row["why"])
+                    self.assertEqual(row["recommended_action"], "manual_review")
+
+        # Malformed archived flag must be refused by fetch_board rather than silently dropping a card.
+        bad_archived = card(10, "DraftIssue", title="[PR #1756] 复核")
+        bad_archived["isArchived"] = "false"
+        with patch.object(rec, "_gh_request", return_value=wrap(bad_archived)):
+            with self.assertRaises(ValueError):
+                rec.fetch_board("t")
+
 
 class RepositoryIdentity(unittest.TestCase):
     """Issues and pull requests share a numbering sequence per repository, not across repositories."""
@@ -803,6 +869,60 @@ class RepositoryIdentity(unittest.TestCase):
         self.assertEqual(rec.wanted_pulls([node]), [1756, 1900])
         got = one(node, {1756: pull(1756), 1900: pull(1900, merged=False, state="open")})
         self.assertEqual(got["recommended_action"], "manual_review")
+
+    def test_markdown_formatted_urls_match_plain_urls(self):
+        link = f"https://github.com/{SELF}/pull/1900"
+        bare = f"github.com/{SELF}/pull/1900"
+        pulls = {1756: pull(1756), 1900: pull(1900, labels=[rec.LABEL_LEGAL_REVIEW])}
+        plain_row = one(card(1, "DraftIssue", body=f"#1756 {link}"), pulls)
+        self.assertEqual(plain_row["recommended_action"], "no_action")
+        self.assertIn("cited_pr_needs_legal_review", plain_row["hold_reason"])
+
+        for body in (
+            f"#1756 {link}",
+            f"#1756 **{link}**",
+            f"#1756 *{link}*",
+            f"#1756 _{link}_",
+            f"#1756 __{link}__",
+            f"#1756 ~~{link}~~",
+            f"#1756 [{link}]",
+            f"#1756 |{link}|",
+            f"#1756 '{link}'",
+            f"#1756 **{link}/files**",
+            f"#1756 **{link}#issuecomment-123**",
+            f"#1756 **{bare}**",
+            f"#1756 _{bare}_",
+            f"**{link}**另见#1756",
+            f"**{link}/files**另见#1756",
+            f"**{link}**#1756",
+            f"**{link}#issuecomment-1**#1756",
+        ):
+            with self.subTest(body=body):
+                node = card(2, "DraftIssue", body=body)
+                self.assertEqual(rec.wanted_pulls([node]), [1756, 1900])
+                row = one(node, pulls)
+                self.assertEqual(row["recommended_action"], plain_row["recommended_action"])
+                self.assertEqual(row["hold_reason"], plain_row["hold_reason"])
+
+        # Formatted external references must stay external instead of disappearing or leaking locally.
+        for body, expected_external in (
+            ("**https://github.com/other/repo/pull/1900**", ["other/repo#1900"]),
+            ("_Acfufu/lean-cn-law#231_", ["acfufu/lean-cn-law#231"]),
+            ("_cn-law-files#231_", ["lean-cn-law/cn-law-files#231"]),
+        ):
+            with self.subTest(external_body=body):
+                got = rec.parse_refs("", body)
+                self.assertEqual(got["refs"], [])
+                self.assertEqual(got["external"], expected_external)
+
+        # Malformed PR path suffixes and non-GitHub anchors inside emphasis stay ignored; trailing
+        # local citations after an emphasized non-GitHub URL remain visible.
+        for bad in (f"{link}foo", f"{link}_foo", f"{link}__foo", f"{link}-foo",
+                    f"https://github.com/{SELF}/pull/12345678901",
+                    "**https://example.gov.cn/law_detail#1756**"):
+            with self.subTest(malformed=bad):
+                self.assertEqual(rec.parse_refs("", bad)["refs"], [])
+        self.assertEqual(rec.parse_refs("", "*https://example.gov.cn/detail*#1756")["refs"], [1756])
 
     def test_the_own_repository_still_resolves(self):
         node = card(8, "DraftIssue", title="本仓专题",
