@@ -5,11 +5,12 @@ from __future__ import annotations
 
 import contextlib
 from datetime import datetime, timezone
-from http.client import IncompleteRead
+from http.client import IncompleteRead, InvalidURL, RemoteDisconnected
 import io
 import json
 from pathlib import Path
 import re
+import socket
 import ssl
 import sys
 from tempfile import TemporaryDirectory
@@ -1530,6 +1531,43 @@ class RSIGitHubRetryAndBotFilterTests(unittest.TestCase):
         self.assertEqual(urlopen.call_count, 1)
         sleep.assert_not_called()
 
+    def test_gh_request_does_not_retry_cert_verification_or_config_errors(self) -> None:
+        cert_err = ssl.SSLCertVerificationError(1, "certificate verify failed")
+        cases: list[tuple[str, Exception, type[Exception]]] = [
+            ("wrapped_cert_error", URLError(cert_err), RuntimeError),
+            ("direct_cert_error", cert_err, ssl.SSLCertVerificationError),
+            ("invalid_url", InvalidURL("nonnumeric port: 'badport'"), InvalidURL),
+            ("unknown_url_type", URLError("unknown url type: ftp"), RuntimeError),
+            ("local_file_error", FileNotFoundError(2, "missing ca bundle"), FileNotFoundError),
+        ]
+        if hasattr(socket, "EAI_NONAME"):
+            cases.append(("nonexistent_host", URLError(socket.gaierror(socket.EAI_NONAME, "not known")), RuntimeError))
+        for label, exc, expected_exc in cases:
+            with self.subTest(case=label), \
+                 patch.object(rsi, "urlopen", side_effect=exc) as urlopen, \
+                 patch.object(rsi.time, "sleep") as sleep:
+                with self.assertRaises(expected_exc):
+                    rsi._gh_request("GET", self.URL, "")
+                self.assertEqual(urlopen.call_count, 1)
+                sleep.assert_not_called()
+
+    def test_gh_request_retries_transient_connection_drops(self) -> None:
+        transient_errors: list[Exception] = [
+            RemoteDisconnected("Remote end closed connection without response"),
+            URLError(ConnectionResetError(54, "Connection reset by peer")),
+            TimeoutError("timed out"),
+        ]
+        if hasattr(socket, "EAI_AGAIN"):
+            transient_errors.append(URLError(socket.gaierror(socket.EAI_AGAIN, "temporary DNS failure")))
+        for exc in transient_errors:
+            with self.subTest(error=type(exc).__name__), \
+                 patch.object(rsi, "urlopen", side_effect=[exc, _FakeResponse(b'{"ok": true}')]) as urlopen, \
+                 patch.object(rsi.time, "sleep") as sleep:
+                payload, _ = rsi._gh_request("GET", self.URL, "")
+                self.assertEqual(payload, {"ok": True})
+                self.assertEqual(urlopen.call_count, 2)
+                sleep.assert_called_once_with(1.0)
+
     def test_ignored_bot_logins(self) -> None:
         for login in (
             "copilot-pull-request-reviewer",
@@ -1648,16 +1686,109 @@ class RSIGitHubRetryAndBotFilterTests(unittest.TestCase):
             return {"number": number, "author": f"author{number}", "mergeable": "MERGEABLE",
                     "checks": "SUCCESS", "files": [], "files_complete": True, **changes}
 
+        head = "d" * 40
+        commented_objection = {
+            "author": {"login": "reviewer1", "__typename": "User"},
+            "state": "COMMENTED",
+            "commit": {"oid": head},
+            "body": (
+                f"### Independent PR Audit (`{head}`)\n\n"
+                "**Scope**: E\n\n"
+                "- **Intent**: BLOCK — missing regression case.\n\n"
+                "**VERDICT: CHANGES_REQUIRED**"
+            ),
+        }
+        _, objected_node = self._review_node(commented_objection)
+        objected_node["headRefOid"] = head
+        objected_node["commits"]["nodes"][0]["commit"]["oid"] = head
+        objected_meta = rsi._review_metadata(objected_node, files=["scripts/foo.py"], files_complete=True)
+        self.assertTrue(objected_meta["has_current_head_objection"])
+        self.assertFalse(objected_meta["changes_requested"])
+        self.assertEqual(rsi.review_stage({"draft": False, "labels": [], **objected_meta}), "Independent review")
+
         metrics = rsi.compute_rsi_metrics({
             "open_prs": [ready(11, approved_head=True), ready(12, checks="PENDING"),
                          ready(13, changes_requested=True), ready(14, independent_converged_head=True),
-                         ready(15), ready(16, approval_seen=True), ready(17)],
+                         ready(15), ready(16, approval_seen=True), ready(17),
+                         ready(18, **objected_meta)],
             "merged_prs": [{"author": "author17", "merged_at": "2026-12-16T06:00:00Z", "files": []}],
             "open_issues": [],
         }, now=now)
-        self.assertEqual(len(metrics.fair_queue), 7)
+        self.assertEqual(len(metrics.fair_queue), 8)
         advice = next(rec for rec in metrics.recommendations if "prioritize their first review" in rec)
         self.assertEqual(re.findall(r"#\d+", advice), ["#15"])
+
+        only_objected_newcomer = rsi.compute_rsi_metrics({
+            "open_prs": [ready(18, **objected_meta), ready(17)],
+            "merged_prs": [{"author": "author17", "merged_at": "2026-12-16T06:00:00Z", "files": []}],
+            "open_issues": [],
+        }, now=now)
+        self.assertFalse(any(
+            "lead the Fair Queueing first-review order" in rec or "prioritize their first review" in rec
+            for rec in only_objected_newcomer.recommendations
+        ))
+
+    def test_author_case_variants_unify_wip_and_keep_stable_display_name(self) -> None:
+        now = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
+        alice_ready = {
+            "number": 201,
+            "draft": False,
+            "author": "Alice",
+            "mergeable": "MERGEABLE",
+            "checks": "SUCCESS",
+            "created_at": "2026-12-10T00:00:00Z",
+            "labels": [],
+            "files": [],
+            "files_complete": True,
+        }
+        alice_draft = {
+            "number": 202,
+            "draft": True,
+            "author": "alice",
+            "mergeable": "MERGEABLE",
+            "checks": "SUCCESS",
+            "created_at": "2026-12-11T00:00:00Z",
+            "labels": [],
+            "files": [],
+            "files_complete": True,
+        }
+        bob_ready = {
+            "number": 203,
+            "draft": False,
+            "author": "bob",
+            "mergeable": "MERGEABLE",
+            "checks": "SUCCESS",
+            "created_at": "2026-12-12T00:00:00Z",
+            "labels": [],
+            "files": [],
+            "files_complete": True,
+        }
+
+        for order_name, open_prs in (
+            ("upper_first", [alice_ready, alice_draft, bob_ready]),
+            ("lower_first", [alice_draft, alice_ready, bob_ready]),
+        ):
+            with self.subTest(order=order_name):
+                metrics = rsi.compute_rsi_metrics(
+                    {
+                        "repo": "other/repo",
+                        "generated_at": "2026-12-16T12:00:00Z",
+                        "open_prs": open_prs,
+                        "open_issues": [],
+                        "merged_prs": [
+                            {"number": 90, "merged_at": "2026-12-16T06:00:00Z", "author": "carol", "files": []},
+                            {"number": 91, "merged_at": "2026-12-16T07:00:00Z", "author": "Carol", "files": []},
+                        ],
+                    },
+                    now=now,
+                )
+                self.assertEqual(metrics.ready_prs_by_author, [("Alice", 1), ("bob", 1)])
+                self.assertEqual(metrics.wip_prs_by_author, [("Alice", 1, 1), ("bob", 1, 0)])
+                self.assertEqual(metrics.merged_pr_authors, ["Carol"])
+                self.assertEqual(
+                    [(entry["number"], entry["author"], entry["author_wip"]) for entry in metrics.fair_queue],
+                    [(203, "bob", 1), (201, "Alice", 2)],
+                )
 
     def test_wip_exposure_and_fair_queueing_order(self) -> None:
         now = datetime(2026, 12, 16, 12, 0, 0, tzinfo=timezone.utc)
@@ -1714,7 +1845,7 @@ class RSIGitHubRetryAndBotFilterTests(unittest.TestCase):
         )
         self.assertFalse(metrics.fair_queue[-1]["newcomer"])
         self.assertTrue(any(
-            "4 Ready PR(s) from newcomer authors (no merged PR in the last 24h)" in rec
+            "4 Ready PR(s) from newcomer authors (no merged PR in the last 24h) lead the Fair Queueing first-review order" in rec
             for rec in metrics.recommendations
         ))
         md = rsi.render_rsi_markdown(metrics)
@@ -1739,7 +1870,8 @@ class RSIGitHubRetryAndBotFilterTests(unittest.TestCase):
         self.assertEqual(solo_metrics.merged_pr_authors, ["padded"])
         self.assertTrue(solo_metrics.fair_queue[0]["newcomer"])
         self.assertFalse(any(
-            "lead the Fair Queueing review order" in rec for rec in solo_metrics.recommendations
+            "lead the Fair Queueing first-review order" in rec or "prioritize their first review" in rec
+            for rec in solo_metrics.recommendations
         ))
 
         unknown = {

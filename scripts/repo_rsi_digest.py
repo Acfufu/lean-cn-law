@@ -28,12 +28,15 @@ import argparse
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
+import errno
 from functools import cache
-from http.client import HTTPException
+from http.client import BadStatusLine, HTTPException, IncompleteRead
 import json
 import os
 from pathlib import Path
 import re
+import socket
+import ssl
 import subprocess
 import sys
 import time
@@ -84,6 +87,23 @@ IGNORED_BOT_LOGINS: frozenset[str] = frozenset(
 
 def _is_ignored_bot_login(login: Any) -> bool:
     return isinstance(login, str) and login.strip().casefold() in IGNORED_BOT_LOGINS
+
+
+def _normalize_author_login(item: dict[str, Any]) -> tuple[str, str]:
+    """Return ``(casefold_key, display_candidate)`` for an issue/PR author."""
+    raw_author = item.get("author") or (item.get("user") or {}).get("login")
+    author = raw_author.strip() if isinstance(raw_author, str) and raw_author.strip() else "unknown"
+    key = author.casefold()
+    if key == "unknown":
+        return "unknown", "unknown"
+    return key, author
+
+
+def _record_author_display(display_map: dict[str, str], key: str, candidate: str) -> None:
+    """Keep a deterministic display spelling independent of snapshot item order."""
+    prev = display_map.get(key)
+    if prev is None or candidate < prev:
+        display_map[key] = candidate
 
 # Actionable PR backlog triage thresholds and transition-window manifests
 REREVIEW_WAIT_HOURS = 12
@@ -1080,8 +1100,9 @@ def compute_rsi_metrics(
     single_pr_count = 0
     ready_author_counter: Counter[str] = Counter()
     draft_author_counter: Counter[str] = Counter()
+    author_display: dict[str, str] = {}
     automation_prs_excluded = 0
-    ready_records: list[tuple[int, str, str, datetime | None]] = []
+    ready_records: list[tuple[int, str, str, datetime | None, bool]] = []
 
     for index, pr in enumerate(open_prs):
         is_draft = bool(pr.get("draft", False))
@@ -1089,14 +1110,15 @@ def compute_rsi_metrics(
             draft_count += 1
         else:
             ready_count += 1
-        raw_author = pr.get("author") or (pr.get("user") or {}).get("login")
-        pr_author = raw_author.strip() if isinstance(raw_author, str) and raw_author.strip() else "unknown"
+        author_key, pr_author = _normalize_author_login(pr)
         if _is_ignored_bot_login(pr_author):
             automation_prs_excluded += 1
-        elif is_draft:
-            draft_author_counter[pr_author] += 1
         else:
-            ready_author_counter[pr_author] += 1
+            _record_author_display(author_display, author_key, pr_author)
+            if is_draft:
+                draft_author_counter[author_key] += 1
+            else:
+                ready_author_counter[author_key] += 1
         labels = _extract_label_names(pr)
         if not labels:
             unlabeled_prs += 1
@@ -1114,7 +1136,12 @@ def compute_rsi_metrics(
                 created_dt = _parse_snapshot_timestamp(
                     pr.get("created_at"), f"open_prs[{index}].created_at"
                 )
-                ready_records.append((int(pr["number"]), pr_author, stage, created_dt))
+                has_head_review_block = bool(
+                    pr.get("has_current_head_objection") or pr.get("current_head_audit_converged")
+                )
+                ready_records.append(
+                    (int(pr["number"]), author_key, stage, created_dt, has_head_review_block)
+                )
         if is_single_article_pr(pr):
             single_pr_count += 1
         for fpath in pr.get("files", []):
@@ -1134,13 +1161,15 @@ def compute_rsi_metrics(
     ]
     known_hits = sum(count for path, count in hotspot_counter.items() if path in KNOWN_HOTSPOT_FILES)
 
+    merged_author_display: dict[str, str] = {}
+    for pr in merged_recent:
+        merged_key, merged_author = _normalize_author_login(pr)
+        if _is_ignored_bot_login(merged_author):
+            continue
+        _record_author_display(merged_author_display, merged_key, merged_author)
     merged_authors = sorted(
-        author
-        for author in {
-            str(pr.get("author") or (pr.get("user") or {}).get("login") or "unknown").strip() or "unknown"
-            for pr in merged_recent
-        }
-        if not _is_ignored_bot_login(author)
+        merged_author_display.values(),
+        key=lambda name: (name.casefold(), name),
     )
 
     repo_name = str(snapshot.get("repo", DEFAULT_REPO))
@@ -1151,32 +1180,37 @@ def compute_rsi_metrics(
         transition_windows=transition_windows,
     )
     ready_prs_by_author = sorted(
-        ready_author_counter.items(),
+        ((author_display[key], count) for key, count in ready_author_counter.items()),
         key=lambda item: (-item[1], item[0].casefold(), item[0]),
     )
     wip_prs_by_author = sorted(
         (
-            (author, ready_author_counter.get(author, 0), draft_author_counter.get(author, 0))
-            for author in set(ready_author_counter) | set(draft_author_counter)
+            (author_display[key], ready_author_counter.get(key, 0), draft_author_counter.get(key, 0))
+            for key in set(ready_author_counter) | set(draft_author_counter)
         ),
         key=lambda row: (-(row[1] + row[2]), -row[1], row[0].casefold(), row[0]),
     )
-    wip_totals = {author: ready + draft for author, ready, draft in wip_prs_by_author}
-    merged_author_keys = {author.casefold() for author in merged_authors}
+    wip_totals = {
+        key: ready_author_counter.get(key, 0) + draft_author_counter.get(key, 0)
+        for key in set(ready_author_counter) | set(draft_author_counter)
+    }
+    merged_author_keys = set(merged_author_display)
     fair_queue_rows = []
-    for number, author, stage, created_dt in ready_records:
+    for number, author_key, stage, created_dt, has_head_review_block in ready_records:
         # Newcomer: a known author with no merged PR in the lookback window.
-        newcomer = author != "unknown" and author.casefold() not in merged_author_keys
+        newcomer = author_key != "unknown" and author_key not in merged_author_keys
         fair_queue_rows.append(
             (
                 0 if newcomer else 1,
-                wip_totals[author],
+                wip_totals[author_key],
                 created_dt or datetime.max.replace(tzinfo=timezone.utc),
                 number,
-                author,
+                author_display[author_key],
                 newcomer,
+                wip_totals[author_key],
                 stage,
                 created_dt,
+                has_head_review_block,
             )
         )
     fair_queue_rows.sort(key=lambda row: row[:4])
@@ -1185,11 +1219,11 @@ def compute_rsi_metrics(
             "number": number,
             "author": author,
             "newcomer": newcomer,
-            "author_wip": wip_totals[author],
+            "author_wip": author_wip,
             "stage": stage,
             "created_at": created_dt.isoformat().replace("+00:00", "Z") if created_dt else None,
         }
-        for _, _, _, number, author, newcomer, stage, created_dt in fair_queue_rows
+        for _, _, _, number, author, newcomer, author_wip, stage, created_dt, _ in fair_queue_rows
     ]
 
     issue_ratio = (single_issue_count / len(open_issues)) if open_issues else 0.0
@@ -1235,8 +1269,13 @@ def compute_rsi_metrics(
             f"Ready PR concentration: `@{top_author}` holds {top_count}/{ready_count} ({top_count / ready_count:.0%}) Ready PRs; encourage per-department batching and cross-author review before submitting new batches."
         )
     # The full queue shows all stages. First-review advice is actionable only
-    # for PRs that do not already have a review or another prerequisite.
-    awaiting_review = [entry for entry in fair_queue if entry["stage"] == "Independent review"]
+    # for PRs that do not already have a review, an uncleared current-HEAD
+    # objection (including COMMENTED verdicts), or another prerequisite.
+    awaiting_review = [
+        entry
+        for entry, row in zip(fair_queue, fair_queue_rows)
+        if entry["stage"] == "Independent review" and not row[-1]
+    ]
     newcomer_queue = [entry for entry in awaiting_review if entry["newcomer"]]
     if newcomer_queue and len(newcomer_queue) < len(awaiting_review):
         lead = ", ".join(f"#{entry['number']}" for entry in newcomer_queue[:5])
@@ -1539,8 +1578,56 @@ def _resolve_github_token() -> str:
     return ""
 
 
+_GH_REQUEST_TIMEOUT_SECONDS = 30
 _GH_RETRY_ATTEMPTS = 4
 _GH_RETRY_BASE_SECONDS = 1.0
+_TRANSIENT_SSL_ERRORS: tuple[type[BaseException], ...] = (
+    ssl.SSLEOFError,
+    ssl.SSLSyscallError,
+    ssl.SSLZeroReturnError,
+    ssl.SSLWantReadError,
+    ssl.SSLWantWriteError,
+)
+_TRANSIENT_HTTP_ERRORS: tuple[type[BaseException], ...] = (
+    IncompleteRead,
+    BadStatusLine,
+)
+_TRANSIENT_ERRNOS: frozenset[int] = frozenset(
+    code
+    for name in ("EHOSTUNREACH", "ENETUNREACH", "ENETDOWN")
+    if (code := getattr(errno, name, None)) is not None
+)
+_EAI_AGAIN: int | None = getattr(socket, "EAI_AGAIN", None)
+
+
+def _is_transient_network_error(exc: BaseException) -> bool:
+    """Return True only for transient connection/TLS drops worth retrying.
+
+    Deterministic configuration or TLS verification failures (such as
+    ``ssl.SSLCertVerificationError``, ``http.client.InvalidURL``, or
+    string-reason ``URLError`` like ``unknown url type``) return False.
+    """
+    seen: set[int] = set()
+    cur: BaseException = exc
+    while isinstance(cur, URLError):
+        if isinstance(cur, HTTPError) or id(cur) in seen:
+            return False
+        seen.add(id(cur))
+        reason = cur.reason
+        if not isinstance(reason, BaseException):
+            return False
+        cur = reason
+    if isinstance(cur, ssl.SSLError):
+        return isinstance(cur, _TRANSIENT_SSL_ERRORS)
+    if isinstance(cur, (ConnectionError, TimeoutError)):
+        return True
+    if isinstance(cur, _TRANSIENT_HTTP_ERRORS):
+        return True
+    if isinstance(cur, socket.gaierror):
+        return _EAI_AGAIN is not None and cur.errno == _EAI_AGAIN
+    if isinstance(cur, OSError):
+        return cur.errno in _TRANSIENT_ERRNOS
+    return False
 
 
 def _gh_request(
@@ -1549,6 +1636,13 @@ def _gh_request(
     token: str,
     payload: dict[str, Any] | None = None,
 ) -> tuple[Any, dict[str, str]]:
+    """Send a GitHub REST/GraphQL request with bounded retries on transient drops.
+
+    ``_GH_REQUEST_TIMEOUT_SECONDS`` (30s) is a per-attempt socket timeout, not an
+    overall request deadline. Retryable reads (``GET`` and read-only GraphQL
+    queries) may run up to ``_GH_RETRY_ATTEMPTS`` (4) attempts with 1s/2s/4s
+    backoff (worst-case wall-clock 4 * 30s + 7s = 127s). Write requests run once.
+    """
     headers = {
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
@@ -1574,7 +1668,9 @@ def _gh_request(
     for attempt in range(1, attempts + 1):
         req = Request(url, data=data, headers=headers, method=method)
         try:
-            with urlopen(req, timeout=30) as resp:
+            # Per-attempt socket timeout (30s); cumulative retry duration can reach
+            # attempts * _GH_REQUEST_TIMEOUT_SECONDS + sum(backoff delays).
+            with urlopen(req, timeout=_GH_REQUEST_TIMEOUT_SECONDS) as resp:
                 raw = resp.read().decode("utf-8")
                 resp_headers = {k.lower(): v for k, v in resp.headers.items()}
                 return (json.loads(raw) if raw else None), resp_headers
@@ -1582,8 +1678,12 @@ def _gh_request(
             body = exc.read().decode("utf-8", errors="replace")
             raise RuntimeError(f"GitHub API {method} {url} failed ({exc.code}): {body}") from exc
         except (URLError, OSError, HTTPException) as exc:
-            # Transient TLS/network drops (e.g. ssl.SSLEOFError) are retried with
-            # exponential backoff before reporting the request as failed.
+            if not _is_transient_network_error(exc):
+                if isinstance(exc, URLError):
+                    raise RuntimeError(f"GitHub API network error on {url}: {exc}") from exc
+                raise
+            # Transient TLS/network drops (e.g. ssl.SSLEOFError, IncompleteRead) are
+            # retried with exponential backoff before reporting the request as failed.
             last_error = exc
             if attempt == attempts:
                 break
