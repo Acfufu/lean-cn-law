@@ -1,8 +1,6 @@
 {
-  "_comment": "Monotonic repository layout debt ratchet (ARCHITECTURE.md & Discussion #3149). Existing legacy paths may be updated in place; new violations are blocked by CI, and stale entries must be deleted as each Phase 2-5 migration PR clears them. pending_case_collisions temporarily holds `Tests` until the prerequisite lowercase `tests/` unification PR merges.",
-  "pending_case_collisions": [
-    "Tests"
-  ],
+  "_comment": "Monotonic repository layout debt ratchet (ARCHITECTURE.md & Discussion #3149). Existing legacy paths may be updated in place; new violations are blocked by CI, and stale entries must be deleted as each Phase 2-5 migration PR clears them.",
+  "pending_case_collisions": [],
   "frozen_reports_files": [
     "reports/admin_regs_static_audit.md",
     "reports/admin_regs_upstream_errata.md",

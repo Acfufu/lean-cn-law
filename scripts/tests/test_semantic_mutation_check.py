@@ -449,7 +449,7 @@ class DownstreamDiscoveryTests(unittest.TestCase):
     def test_real_bridge_uses_generated_witness_entry(self) -> None:
         self.assertEqual(
             smc.discover_direct_importers("CnLaw/Semantics/Shared/StatutoryTimePeriodBridge.lean"),
-            ["CnLaw/Generated/CivilCommercial/NormVerify.lean", "Tests/Semantics/CreditorRevocationDeadline.lean"],
+            ["CnLaw/Generated/CivilCommercial/NormVerify.lean", "tests/semantics/CreditorRevocationDeadline.lean"],
         )
 
     def test_fragment_body_is_checked_through_generated_entry(self) -> None:
@@ -480,9 +480,9 @@ class DownstreamDiscoveryTests(unittest.TestCase):
             "CnLaw/Kernel/K.lean": direct,
             "CnLawNormVerify/N.lean": direct,
             "scripts/judgments/witness.lean": direct,
-            "Tests/Semantics/Outputs.lean": direct,
-            "Tests/Semantics/Other.lean": "import CnLaw.Semantics.TargetExtra\n",
-            "Tests/Fixtures/Broken.lean": direct,
+            "tests/semantics/Outputs.lean": direct,
+            "tests/semantics/Other.lean": "import CnLaw.Semantics.TargetExtra\n",
+            "tests/fixtures/Broken.lean": direct,
             "CnLaw/Semantics/Comments.lean": f"/- outer /- nested -/\n{direct}-/\n-- {direct}",
             "CnLaw/Semantics/String.lean": f'def text := "\n{direct}"\n',
             "CnLaw/Semantics/Prefix.lean": f"import {module}Extra\nimport {module}.Child\nimport {module}'\n",
@@ -505,13 +505,13 @@ class DownstreamDiscoveryTests(unittest.TestCase):
             expected = [
                 "CnLaw/Semantics/A.lean", "CnLaw/Semantics/B.lean", "CnLaw/Findings/F.lean",
                 "CnLaw/Examples/E.lean", "CnLaw/Generated/G.lean", "CnLaw/Kernel/K.lean",
-                "CnLawNormVerify/N.lean", "Tests/Semantics/Outputs.lean", "scripts/judgments/witness.lean",
+                "CnLawNormVerify/N.lean", "tests/semantics/Outputs.lean", "scripts/judgments/witness.lean",
             ]
             self.assertEqual(smc.discover_direct_importers("CnLaw/Semantics/Target.lean", root), expected)
             self.assertEqual(smc.discover_direct_importers("CnLaw/Semantics/Target.lean", root), expected)
 
     def test_public_output_regressions_are_direct_consumers(self) -> None:
-        consumer = "Tests/Semantics/ReviewOutputs.lean"
+        consumer = "tests/semantics/ReviewOutputs.lean"
         for module in ("CivilCommercial/Contracts/ConstructionAuditAppraisal",
                        "Procedural/Extradition/ExtraditionReview"):
             self.assertIn(consumer, smc.discover_direct_importers(f"CnLaw/Semantics/{module}.lean"))
@@ -537,7 +537,7 @@ class DownstreamDiscoveryTests(unittest.TestCase):
             self.assertEqual(rc, 0)
             compile_lean.assert_not_called()
             payload = json.loads(out.read_text(encoding="utf-8"))
-            self.assertEqual(payload["downstream_importers"], ["CnLaw/Generated/CivilCommercial/NormVerify.lean", "Tests/Semantics/CreditorRevocationDeadline.lean"])
+            self.assertEqual(payload["downstream_importers"], ["CnLaw/Generated/CivilCommercial/NormVerify.lean", "tests/semantics/CreditorRevocationDeadline.lean"])
             self.assertEqual(payload["downstream_unchecked_sources"], ["scripts/norm_verify_witnesses.lean"])
             self.assertNotIn("baseline_ok", payload)
             self.assertIn("Not compiled independently", stdout.getvalue())
