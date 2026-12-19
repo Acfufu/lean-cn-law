@@ -43,7 +43,9 @@ permissions:
   statuses: write
 
 concurrency:
-  # Serialize writes per PR. Manual runs stay independent.
+  # Serialize PR-event writes per PR. Manual runs stay independent; their
+  # merge-gate writes re-read the live head and labels before and after each
+  # write and reconcile any drift, so concurrent label events still converge.
   group: >-
     pr-governance-${{
       github.event.pull_request.number ||

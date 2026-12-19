@@ -1915,6 +1915,56 @@ def post_merge_gate(
     print(f"Set {MERGE_GATE_CONTEXT}={state} on {sha[:12]}: {description}")
 
 
+MERGE_GATE_RECONCILE_ROUNDS = 3
+
+
+def _merge_gate_snapshot(pr: Any) -> tuple[str, str, str] | None:
+    """Return ``(head_sha, state, description)`` for an open non-draft PR."""
+    if not isinstance(pr, dict) or pr.get("state") != "open" or pr.get("draft"):
+        return None
+    head_sha = str(((pr.get("head") or {}).get("sha")) or "")
+    state, description = merge_gate_status(_extract_label_names(pr))
+    return head_sha, state, description
+
+
+def reconcile_merge_gate(
+    repo: str,
+    number: int,
+    token: str,
+    *,
+    dry_run: bool = False,
+    max_rounds: int = MERGE_GATE_RECONCILE_ROUNDS,
+) -> str | None:
+    """Write merge-gate from live PR state, then re-read and repair any drift.
+
+    Every writer (PR event and manual backfill) goes through this single
+    read-write-recheck loop, so a stale snapshot can never leave the last word:
+    if the head commit or the labels changed during the write, the next round
+    re-reads them and writes again. Persistent drift fails the run loudly.
+    Dry runs only preview from one live read and never write or re-check.
+    """
+    pr, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
+    for _ in range(max_rounds):
+        current = _merge_gate_snapshot(pr)
+        if current is None:
+            print(f"Skipping merge-gate for PR #{number}: not an open non-draft pull request.")
+            return None
+        head_sha, state, description = current
+        if not re.fullmatch(r"[0-9a-f]{40}", head_sha):
+            print(f"Skipping merge-gate for PR #{number}: invalid head sha", file=sys.stderr)
+            return None
+        post_merge_gate(repo, head_sha, state, description, token, dry_run=dry_run)
+        if dry_run:
+            return state
+        pr, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
+        after = _merge_gate_snapshot(pr)
+        if after == current or after is None:
+            return state
+    raise RuntimeError(
+        f"merge-gate for PR #{number} kept drifting after {max_rounds} writes"
+    )
+
+
 _OPEN_PR_METADATA_QUERY = """
 query($owner:String!, $name:String!, $cursor:String) {
   repository(owner:$owner, name:$name) {
@@ -1997,18 +2047,20 @@ def _search_token(path: str) -> str:
     return token
 
 
-def _path_search_probes(files: list[str]) -> list[str]:
+def _ordered_search_tokens(files: list[str]) -> list[str]:
     normalized = sorted({_normalize_repo_path(path) for path in files if path})
     ordered = [p for p in normalized if not p.startswith("site/")]
     ordered += [p for p in normalized if p.startswith("site/")]
-    probes: list[str] = []
+    tokens: list[str] = []
     for path in ordered:
         token = _search_token(path)
-        if token and token not in probes:
-            probes.append(token)
-        if len(probes) >= MAX_PATH_SEARCH_PROBES:
-            break
-    return probes
+        if token and token not in tokens:
+            tokens.append(token)
+    return tokens
+
+
+def _path_search_probes(files: list[str]) -> list[str]:
+    return _ordered_search_tokens(files)[:MAX_PATH_SEARCH_PROBES]
 
 
 def search_open_pr_numbers(repo: str, token: str, phrase: str) -> list[int]:
@@ -2017,8 +2069,12 @@ def search_open_pr_numbers(repo: str, token: str, phrase: str) -> list[int]:
     data, _ = _gh_request("GET", url, token)
     if not isinstance(data, dict):
         raise RuntimeError("Unexpected search response while looking for overlapping PRs")
+    items = data.get("items") or []
+    total = data.get("total_count")
+    if data.get("incomplete_results") is True or (type(total) is int and total > len(items)):
+        raise RuntimeError("Path-overlap search returned incomplete or truncated results")
     numbers: list[int] = []
-    for item in data.get("items") or []:
+    for item in items:
         if not isinstance(item, dict):
             continue
         number = item.get("number")
@@ -2034,30 +2090,41 @@ def find_path_overlaps(
     current_files: set[str],
     excluded: set[int],
     token: str,
-) -> dict[int, list[str]]:
-    """Find open PRs sharing changed files; search shortlists, files verify."""
+) -> tuple[dict[int, list[str]], bool]:
+    """Find open PRs sharing changed files; also report whether the search was complete.
+
+    ``complete`` is False when any probe raised, results were truncated or the
+    probe/candidate caps skipped unverified work. Callers must keep an existing
+    warning instead of clearing it from an incomplete search.
+    """
+    tokens = _ordered_search_tokens(sorted(current_files))
+    complete = len(tokens) <= MAX_PATH_SEARCH_PROBES
     probe_counts: Counter[int] = Counter()
-    for probe in _path_search_probes(sorted(current_files)):
+    for probe in tokens[:MAX_PATH_SEARCH_PROBES]:
         try:
             numbers = search_open_pr_numbers(repo, token, probe)
         except RuntimeError as error:
             print(f"Path-overlap search unavailable: {error}", file=sys.stderr)
+            complete = False
             break
         for number in numbers:
             if number != current_number and number not in excluded:
                 probe_counts[number] += 1
     overlaps: dict[int, list[str]] = {}
     ranked = sorted(probe_counts, key=lambda n: (-probe_counts[n], n))
+    if len(ranked) > MAX_DUPLICATE_CANDIDATE_FETCHES:
+        complete = False
     for number in ranked[:MAX_DUPLICATE_CANDIDATE_FETCHES]:
         try:
             candidate_files = fetch_pr_files(repo, number, token)
         except RuntimeError as error:
             print(f"Skipping duplicate candidate #{number}: {error}", file=sys.stderr)
+            complete = False
             continue
         shared = sorted(current_files & {_normalize_repo_path(f) for f in candidate_files})
         if shared:
             overlaps[number] = shared
-    return overlaps
+    return overlaps, complete
 
 
 def _sanitize_inline(text: str, limit: int = 80) -> str:
@@ -2067,10 +2134,17 @@ def _sanitize_inline(text: str, limit: int = 80) -> str:
     return cleaned[: limit - 3] + "..."
 
 
-def render_duplicate_comment(matches: dict[int, dict[str, Any]]) -> str:
+def render_duplicate_comment(
+    matches: dict[int, dict[str, Any]],
+    *,
+    complete: bool = True,
+) -> str:
     lines = [DUPLICATE_COMMENT_MARKER, "### 跨 PR 撞题检查", ""]
     if not matches:
-        lines.append("当前没有检测到同法条或同路径重叠的其他开放 PR；此提示会随本 PR 更新自动刷新。")
+        if complete:
+            lines.append("当前没有检测到同一部法律或同路径重叠的其他开放 PR；此提示会随本 PR 更新自动刷新。")
+        else:
+            lines.append("本次重叠检索未完整完成，暂未能确认是否存在同一部法律或同路径重叠；后续刷新会重新核对。")
         return "\n".join(lines) + "\n"
     lines.extend(
         [
@@ -2083,13 +2157,15 @@ def render_duplicate_comment(matches: dict[int, dict[str, Any]]) -> str:
         reasons: list[str] = []
         statutes = entry.get("statutes") or []
         if statutes:
-            reasons.append("同法条 " + "、".join(f"《{name}》" for name in statutes))
+            reasons.append("同一部法律 " + "、".join(f"《{name}》" for name in statutes))
         shared_files = entry.get("files") or []
         if shared_files:
             shown = "、".join(f"`{_sanitize_inline(path)}`" for path in shared_files[:3])
             suffix = " 等" if len(shared_files) > 3 else ""
             reasons.append(f"同路径修改 {len(shared_files)} 个文件（{shown}{suffix}）")
         lines.append(f"- #{other}：" + "；".join(reasons))
+    if not complete:
+        lines.extend(["", "注意：本次重叠检索未完整完成，以上为已发现的部分结果，其余将在后续刷新中核对。"])
     lines.extend(["", "如属重复工作，请先与相关 PR 作者对齐；如各自独立，可忽略本提示。"])
     return "\n".join(lines) + "\n"
 
@@ -2100,9 +2176,14 @@ def sync_duplicate_comment(
     matches: dict[int, dict[str, Any]],
     token: str,
     *,
+    complete: bool = True,
     dry_run: bool = False,
 ) -> str:
-    """Create, update or clear the bot's duplicate-work comment idempotently."""
+    """Create, update or clear the bot's duplicate-work comment idempotently.
+
+    An incomplete search never clears or rewrites an existing reminder: the
+    previous evidence stays until a complete search confirms the outcome.
+    """
     url = f"{API_BASE}/repos/{repo}/issues/{number}/comments?per_page=100"
     comments = _gh_paginate(url, token)
     existing: dict[str, Any] | None = None
@@ -2116,7 +2197,10 @@ def sync_duplicate_comment(
             break
     if not matches and existing is None:
         return "unchanged"
-    body = render_duplicate_comment(matches)
+    if not complete and existing is not None:
+        print(f"Incomplete overlap search on #{number}; keeping the existing warning comment.")
+        return "unchanged"
+    body = render_duplicate_comment(matches, complete=complete)
     if existing is None:
         if dry_run:
             print(f"[dry-run] Would post duplicate-work warning on #{number}")
@@ -2166,13 +2250,17 @@ def report_duplicate_work(
                     "files": [],
                 }
     current_files = {_normalize_repo_path(path) for path in files if path}
+    complete = True
     if current_files:
-        for other, shared_files in find_path_overlaps(
+        overlaps, complete = find_path_overlaps(
             repo, number, current_files, excluded, token
-        ).items():
+        )
+        for other, shared_files in overlaps.items():
             entry = matches.setdefault(other, {"statutes": [], "files": []})
             entry["files"] = shared_files
-    return sync_duplicate_comment(repo, number, matches, token, dry_run=dry_run)
+    return sync_duplicate_comment(
+        repo, number, matches, token, complete=complete, dry_run=dry_run
+    )
 
 
 def govern_pr(
@@ -2189,11 +2277,9 @@ def govern_pr(
         print(f"Skipping PR #{number}: not an open non-draft pull request.")
         return []
     head = pr.get("head") or {}
-    head_sha = str(head.get("sha") or "")
     head_ref = str(head.get("ref") or "")
     title = str(pr.get("title") or "")
     existing = _extract_label_names(pr)
-    labels = set(existing)
     added: list[str] = []
     gate_only = action in GOVERNANCE_GATE_ONLY_ACTIONS
     changed_files: list[str] = []
@@ -2201,9 +2287,14 @@ def govern_pr(
         changed_files = fetch_pr_files(repo, number, token)
         planned = classify_pr(changed_files, existing, head_ref=head_ref)
         added = apply_labels_to_item(repo, number, planned, token, dry_run=dry_run)
-        labels.update(added)
-    state, description = merge_gate_status(labels)
-    post_merge_gate(repo, head_sha, state, description, token, dry_run=dry_run)
+    if dry_run:
+        # Preview from the labels that would exist after this run without writing.
+        state, description = merge_gate_status([*existing, *added])
+        post_merge_gate(
+            repo, str(head.get("sha") or ""), state, description, token, dry_run=True
+        )
+    else:
+        reconcile_merge_gate(repo, number, token)
     if not gate_only and not head_ref.startswith("bot/"):
         report_duplicate_work(repo, number, title, changed_files, token, dry_run=dry_run)
     return added
@@ -2239,22 +2330,22 @@ def run_governance_item(
 
 
 def run_merge_gate_backfill(repo: str, token: str, *, dry_run: bool = False) -> int:
-    """Refresh merge-gate statuses for all open non-draft pull requests."""
+    """Refresh merge-gate statuses for all open non-draft pull requests.
+
+    The paginated list is only used to enumerate candidates; each PR's head and
+    labels are re-read live right before and after its status write, so a label
+    event racing with the backfill can never be overwritten by a stale snapshot.
+    """
     prs = _gh_paginate(f"{API_BASE}/repos/{repo}/pulls?state=open&per_page=100", token)
-    count = 0
+    numbers: list[int] = []
     for pr in prs:
-        if not isinstance(pr, dict) or pr.get("draft") or pr.get("state", "open") != "open":
-            continue
-        number = pr.get("number")
-        head_sha = str(((pr.get("head") or {}).get("sha")) or "")
-        if type(number) is not int:
-            continue
-        if not re.fullmatch(r"[0-9a-f]{40}", head_sha):
-            print(f"Skipping PR #{number}: invalid head sha", file=sys.stderr)
-            continue
-        state, description = merge_gate_status(_extract_label_names(pr))
-        post_merge_gate(repo, head_sha, state, description, token, dry_run=dry_run)
-        count += 1
+        number = pr.get("number") if isinstance(pr, dict) else None
+        if type(number) is int and number > 0 and number not in numbers:
+            numbers.append(number)
+    count = 0
+    for number in numbers:
+        if reconcile_merge_gate(repo, number, token, dry_run=dry_run) is not None:
+            count += 1
     print(f"merge-gate backfill: {count} open PRs")
     return count
 
