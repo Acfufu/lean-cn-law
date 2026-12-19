@@ -109,6 +109,7 @@ jobs:
             scripts/tests/test_rsi_review_evidence.py scripts/tests/test_sync_contributors.py \
             scripts/tests/test_triage_and_rsi.py scripts/tests/test_contribution_brief.py \
             scripts/tests/test_triage_coalescing.py scripts/tests/test_publish_community_workflow.py \
+            scripts/tests/test_pr_governance.py \
             | xargs -0 -n1 -P4 python3 -m unittest
 
       - name: Start corpus and offline Git regressions for core

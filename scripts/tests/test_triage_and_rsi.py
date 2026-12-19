@@ -135,7 +135,7 @@ class TriageWorkflowSecurityTests(unittest.TestCase):
         self.assertIn("ref: main", self.text)
         self.assertIn("persist-credentials: false", self.text)
         self.assertNotIn("pull_request_target:", self.text)
-        self.assertIn("workflow_run:", self.text)
+        self.assertNotIn("workflow_run:", self.text)
         self.assertIn("schedule:", self.text)
         self.assertNotIn("pull_request.head", self.text)
         self.assertNotIn("github.event.issue.title", self.text)
@@ -591,17 +591,13 @@ class RSIDigestTests(unittest.TestCase):
             rows = rsi._gh_paginate("start", "token", updated_since=datetime(2026,1,3,tzinfo=timezone.utc))
         self.assertEqual(len(rows), 4)
 
-    def test_workflow_run_matches_head_without_checkout(self):
+    def test_legacy_workflow_run_events_are_ignored(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "event.json"
-            path.write_text(json.dumps({"workflow_run": {"event": "pull_request", "head_sha": "a"}}))
-            rows = [{"number": n, "draft": n == 3, "head": {"sha": sha}}
-                    for n, sha in enumerate(["b", "a", "c", "a"])]
-            with patch.object(rsi, "_gh_paginate", return_value=rows), patch.object(
-                rsi, "run_triage_item", return_value=["demo"]
-            ) as item:
-                rsi.run_triage_event(path, "workflow_run", "o/r", "token", dry_run=True)
-                item.assert_called_once_with("o/r", 1, "token", dry_run=True)
+            path.write_text(json.dumps({"workflow_run": {"event": "pull_request"}}))
+            with patch.object(rsi, "run_triage_item") as item:
+                self.assertEqual(rsi.run_triage_event(path, "workflow_run", "o/r", "token"), [])
+                item.assert_not_called()
 
     def test_live_merged_window_before_file_budget(self):
         now = datetime(2026, 12, 12, 22, 35, 27, 900000, tzinfo=timezone.utc)

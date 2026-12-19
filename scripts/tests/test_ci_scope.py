@@ -345,8 +345,11 @@ class WorkflowTests(unittest.TestCase):
             self.assertIn("if: ${{ !(" + guard + ") }}", header)
             self.assertIn("name: ${{ " + guard + " && 'inactive-" + name + "' || '" + name + "' }}", header)
         labels = (workflows / "triage-and-label.yml").read_text()
-        self.assertIn("!startsWith(github.event.workflow_run.display_title, 'Inactive PR #')", labels)
-        self.assertIn("github.event_name != 'workflow_run' ||", labels)
+        self.assertNotIn("workflow_run:", labels)
+        governance = (workflows / "pr-governance.yml").read_text()
+        self.assertIn("github.event.pull_request.state == 'open' &&", governance)
+        self.assertIn("github.event.pull_request.draft == false", governance)
+        self.assertNotIn("workflow_run:", governance)
 
     def test_lake_cache_writes_only_on_main_after_verification(self):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text()
@@ -432,6 +435,7 @@ class WorkflowTests(unittest.TestCase):
             "scripts/tests/test_judicial_links.py",
             "scripts/tests/test_legislation_coverage.py",
             "scripts/tests/test_publish_community_workflow.py",
+            "scripts/tests/test_pr_governance.py",
             "scripts/tests/test_reader_navigation.py",
             "scripts/tests/test_repo_infra.py",
             "scripts/tests/test_review_ledger.py",

@@ -1,0 +1,525 @@
+"""Offline regression tests for PR governance: merge-gate, duplicate warning, workflow."""
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+import repo_rsi_digest as pg  # noqa: E402
+
+SHA = "a" * 40
+SHA2 = "b" * 40
+
+
+def law_id(short_title):
+    _, aliases = pg._statute_index()
+    for _, (law, short) in aliases.items():
+        if short == short_title:
+            return law
+    raise AssertionError(short_title)
+
+
+def make_pr(number=7, *, draft=False, state="open", labels=(), ref="topic", sha=SHA,
+            title="feat: update"):
+    return {
+        "number": number,
+        "state": state,
+        "draft": draft,
+        "title": title,
+        "labels": [{"name": name} for name in labels],
+        "head": {"sha": sha, "ref": ref},
+    }
+
+
+def event_path(test, payload):
+    folder = tempfile.TemporaryDirectory()
+    test.addCleanup(folder.cleanup)
+    path = Path(folder.name) / "event.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    return path
+
+
+class StatuteExtractionTests(unittest.TestCase):
+    def test_short_and_full_titles_map_to_the_same_law(self):
+        expected = {law_id("海商法"): "海商法"}
+        self.assertEqual(pg.find_statute_ids("核验《海商法》代销与交割"), expected)
+        self.assertEqual(pg.find_statute_ids("核验《中华人民共和国海商法》"), expected)
+
+    def test_cjk_suffix_matches_but_department_phrase_is_not_a_statute(self):
+        self.assertIn(law_id("药品管理法"), pg.find_statute_ids("药品管理法全部 137 条未认领条款"))
+        self.assertIn(law_id("药品管理法"), pg.find_statute_ids("补齐药品管理法其余条款"))
+        self.assertIn(law_id("海商法"), pg.find_statute_ids("关于修改海商法的决定"))
+        self.assertNotIn(
+            law_id("宪法"),
+            pg.find_statute_ids("宪法相关法：补齐 5 部涉外与边防单行法逐条机器核验接入"),
+        )
+        self.assertEqual(
+            pg.find_statute_ids("宪法相关法、刑法与程序法 65 部"),
+            {law_id("刑法"): "刑法"},
+        )
+
+    def test_multiple_statutes_are_recorded(self):
+        ids = pg.find_statute_ids("核对《社会保险法》与《法律援助法》")
+        self.assertEqual(set(ids), {law_id("社会保险法"), law_id("法律援助法")})
+        self.assertEqual(pg.find_statute_ids(""), {})
+
+
+class MergeGateTests(unittest.TestCase):
+    def test_status_depends_only_on_blocking_labels(self):
+        self.assertEqual(pg.merge_gate_status([]), ("success", "No blocking labels"))
+        self.assertEqual(
+            pg.merge_gate_status(["dept:civil-commercial"]),
+            ("success", "No blocking labels"),
+        )
+        for label in ("needs-legal-review", "needs-owner-decision", "do-not-merge"):
+            with self.subTest(label=label):
+                self.assertEqual(
+                    pg.merge_gate_status([label]),
+                    ("failure", f"Blocked by label: {label}"),
+                )
+        self.assertEqual(
+            pg.merge_gate_status(["do-not-merge", "needs-legal-review"]),
+            ("failure", "Blocked by label: needs-legal-review, do-not-merge"),
+        )
+
+    def test_post_merge_gate_uses_commit_status_api(self):
+        with patch.object(pg, "_gh_request") as request:
+            pg.post_merge_gate("o/r", SHA, "failure", "Blocked by label: do-not-merge", "token")
+        request.assert_called_once_with(
+            "POST",
+            f"{pg.API_BASE}/repos/o/r/statuses/{SHA}",
+            "token",
+            {
+                "state": "failure",
+                "context": "merge-gate",
+                "description": "Blocked by label: do-not-merge",
+            },
+        )
+
+    def test_post_merge_gate_validates_inputs_and_honors_dry_run(self):
+        with patch.object(pg, "_gh_request") as request:
+            pg.post_merge_gate(
+                "o/r", SHA, "success", "No blocking labels", "token", dry_run=True
+            )
+            with self.assertRaises(ValueError):
+                pg.post_merge_gate("o/r", "abc", "success", "ok", "token")
+            with self.assertRaises(ValueError):
+                pg.post_merge_gate("o/r", SHA, "pending", "ok", "token")
+            request.assert_not_called()
+
+
+class GovernOrchestrationTests(unittest.TestCase):
+    def test_labeled_events_only_refresh_gate_from_live_labels(self):
+        for action in ("labeled", "unlabeled"):
+            with self.subTest(action=action):
+                pr = make_pr(labels=["needs-legal-review"])
+                with patch.object(pg, "_gh_request", return_value=(pr, {})) as request, \
+                        patch.object(pg, "fetch_pr_files") as fetch, \
+                        patch.object(pg, "apply_labels_to_item") as label, \
+                        patch.object(pg, "post_merge_gate") as gate, \
+                        patch.object(pg, "report_duplicate_work") as dup:
+                    added = pg.govern_pr("o/r", 7, "token", action=action)
+                self.assertEqual(added, [])
+                request.assert_called_once_with(
+                    "GET", f"{pg.API_BASE}/repos/o/r/pulls/7", "token"
+                )
+                fetch.assert_not_called()
+                label.assert_not_called()
+                dup.assert_not_called()
+                gate.assert_called_once_with(
+                    "o/r", SHA, "failure", "Blocked by label: needs-legal-review",
+                    "token", dry_run=False,
+                )
+
+    def test_opened_event_labels_gates_and_warns(self):
+        pr = make_pr(title="核验《海商法》")
+        files = ["CnLaw/Semantics/CivilCommercial/Sea.lean"]
+        path = event_path(self, {"action": "opened", "number": 7, "pull_request": {"number": 7}})
+        with patch.object(pg, "_gh_request", return_value=(pr, {})), \
+                patch.object(pg, "fetch_pr_files", return_value=files), \
+                patch.object(pg, "apply_labels_to_item", return_value=["needs-legal-review"]) as label, \
+                patch.object(pg, "post_merge_gate") as gate, \
+                patch.object(pg, "report_duplicate_work", return_value="created") as dup:
+            added = pg.run_governance_event(path, "o/r", "token")
+        self.assertEqual(added, ["needs-legal-review"])
+        self.assertEqual(label.call_args.args[:2], ("o/r", 7))
+        self.assertEqual(label.call_args.args[3:], ("token",))
+        self.assertEqual(label.call_args.kwargs, {"dry_run": False})
+        gate.assert_called_once_with(
+            "o/r", SHA, "failure", "Blocked by label: needs-legal-review", "token",
+            dry_run=False,
+        )
+        dup.assert_called_once_with(
+            "o/r", 7, "核验《海商法》", files, "token", dry_run=False
+        )
+
+    def test_dry_run_propagates_to_writes(self):
+        pr = make_pr()
+        path = event_path(self, {"action": "synchronize", "number": 7, "pull_request": {"number": 7}})
+        with patch.object(pg, "_gh_request", return_value=(pr, {})), \
+                patch.object(pg, "fetch_pr_files", return_value=["docs/x.md"]), \
+                patch.object(pg, "apply_labels_to_item", return_value=[]) as label, \
+                patch.object(pg, "post_merge_gate") as gate, \
+                patch.object(pg, "report_duplicate_work", return_value="dry-run") as dup:
+            pg.run_governance_event(path, "o/r", "token", dry_run=True)
+        self.assertTrue(label.call_args.kwargs["dry_run"])
+        self.assertTrue(gate.call_args.kwargs["dry_run"])
+        self.assertTrue(dup.call_args.kwargs["dry_run"])
+
+    def test_bot_branch_skips_duplicate_check_and_never_mutates_labels(self):
+        pr = make_pr(ref="bot/sync-status", labels=["track:lean-engineering"])
+        with patch.object(pg, "_gh_request", return_value=(pr, {})), \
+                patch.object(pg, "fetch_pr_files", return_value=["scripts/x.py"]), \
+                patch.object(pg, "apply_labels_to_item", return_value=[]) as label, \
+                patch.object(pg, "post_merge_gate") as gate, \
+                patch.object(pg, "report_duplicate_work") as dup:
+            pg.govern_pr("o/r", 7, "token", action="synchronize")
+        self.assertEqual(label.call_args.args[2], [])
+        gate.assert_called_once_with(
+            "o/r", SHA, "success", "No blocking labels", "token", dry_run=False
+        )
+        dup.assert_not_called()
+
+    def test_draft_or_closed_pulls_are_skipped_without_writes(self):
+        for pr in (make_pr(draft=True), make_pr(state="closed")):
+            with self.subTest(pr=pr):
+                with patch.object(pg, "_gh_request", return_value=(pr, {})), \
+                        patch.object(pg, "fetch_pr_files") as fetch, \
+                        patch.object(pg, "post_merge_gate") as gate, \
+                        patch.object(pg, "report_duplicate_work") as dup:
+                    self.assertEqual(pg.govern_pr("o/r", 7, "token", action="opened"), [])
+                fetch.assert_not_called()
+                gate.assert_not_called()
+                dup.assert_not_called()
+
+    def test_event_without_pull_request_is_ignored(self):
+        path = event_path(self, {"action": "opened"})
+        with patch.object(pg, "govern_pr") as govern:
+            self.assertEqual(pg.run_governance_event(path, "o/r", "token"), [])
+            govern.assert_not_called()
+
+
+class MergeGateBackfillTests(unittest.TestCase):
+    def test_backfill_posts_for_open_non_draft_pulls(self):
+        rows = [
+            make_pr(labels=["needs-legal-review"]),
+            make_pr(draft=True),
+            make_pr(number=8, sha=SHA2),
+            make_pr(number=9, sha="bad"),
+        ]
+        with patch.object(pg, "_gh_paginate", return_value=rows) as pages, \
+                patch.object(pg, "post_merge_gate") as gate:
+            self.assertEqual(pg.run_merge_gate_backfill("o/r", "token"), 2)
+        self.assertEqual(
+            pages.call_args.args[0],
+            f"{pg.API_BASE}/repos/o/r/pulls?state=open&per_page=100",
+        )
+        self.assertEqual(
+            [call.args[1:3] for call in gate.call_args_list],
+            [(SHA, "failure"), (SHA2, "success")],
+        )
+
+
+class OpenPrMetadataTests(unittest.TestCase):
+    def test_paginates_graphql_and_normalizes_nodes(self):
+        pages = [
+            ({"data": {"repository": {"pullRequests": {
+                "pageInfo": {"hasNextPage": True, "endCursor": "c1"},
+                "nodes": [
+                    {
+                        "number": 7,
+                        "title": "t",
+                        "isDraft": False,
+                        "headRefName": "topic",
+                        "labels": {"nodes": [{"name": "dept:civil-commercial"}]},
+                        "author": {"login": "alice"},
+                    },
+                ],
+            }}}}, {}),
+            ({"data": {"repository": {"pullRequests": {
+                "pageInfo": {"hasNextPage": False, "endCursor": None},
+                "nodes": [
+                    {
+                        "number": 8,
+                        "title": "u",
+                        "isDraft": True,
+                        "headRefName": "bot/x",
+                        "labels": {"nodes": []},
+                        "author": None,
+                    },
+                ],
+            }}}}, {}),
+        ]
+        with patch.object(pg, "_gh_request", side_effect=pages) as request:
+            items = pg.fetch_open_pr_metadata("o/r", "token")
+        self.assertEqual([item["number"] for item in items], [7, 8])
+        self.assertEqual(items[0]["labels"], ["dept:civil-commercial"])
+        self.assertEqual(items[0]["author"], "alice")
+        self.assertFalse(items[0]["draft"])
+        self.assertTrue(items[1]["draft"])
+        first, second = (call.args for call in request.call_args_list)
+        self.assertEqual(first[:2], ("POST", f"{pg.API_BASE}/graphql"))
+        self.assertNotIn("cursor", first[3]["variables"])
+        self.assertEqual(second[3]["variables"]["cursor"], "c1")
+
+    def test_graphql_errors_raise(self):
+        with patch.object(pg, "_gh_request", return_value=({"errors": [{"message": "boom"}]}, {})):
+            with self.assertRaises(RuntimeError):
+                pg.fetch_open_pr_metadata("o/r", "token")
+
+
+class DuplicateDetectionTests(unittest.TestCase):
+    CURRENT_FILES = {"CnLaw/Semantics/CivilCommercial/Sea.lean", "docs/decisions.md"}
+
+    def test_path_probes_use_lean_stems_and_deprioritize_site_mirrors(self):
+        probes = pg._path_search_probes([
+            "CnLaw/Semantics/CivilCommercial/Sea.lean",
+            "site/docs/decisions.html",
+            "docs/decisions.md",
+        ])
+        self.assertEqual(
+            probes,
+            [
+                "CnLaw/Semantics/CivilCommercial/Sea",
+                "docs/decisions.md",
+                "site/docs/decisions.html",
+            ],
+        )
+        self.assertEqual(len(pg._path_search_probes(["a.md", "b.md", "c.md", "d.md", "e.md"])),
+                         pg.MAX_PATH_SEARCH_PROBES)
+
+    def test_search_failure_degrades_without_crashing(self):
+        with patch.object(
+            pg, "search_open_pr_numbers", side_effect=RuntimeError("rate limited")
+        ), patch.object(pg, "fetch_pr_files") as fetch:
+            overlaps = pg.find_path_overlaps("o/r", 7, self.CURRENT_FILES, set(), "token")
+        self.assertEqual(overlaps, {})
+        fetch.assert_not_called()
+
+    def test_search_results_skip_bot_authors(self):
+        items = {"items": [
+            {"number": 7, "user": {"login": "alice"}},
+            {"number": 8, "user": {"login": "lean-sync[bot]"}},
+            {"number": 9, "user": {"login": "bob"}},
+        ]}
+        with patch.object(pg, "_gh_request", return_value=(items, {})) as request:
+            numbers = pg.search_open_pr_numbers("o/r", "token", "docs/decisions.md")
+        self.assertEqual(numbers, [7, 9])
+        self.assertIn("/search/issues?", request.call_args.args[1])
+
+    def test_candidates_are_verified_against_real_changed_files(self):
+        probes = pg._path_search_probes(sorted(self.CURRENT_FILES))
+        self.assertEqual(len(probes), 2)
+        search_results = {probes[0]: [8, 9], probes[1]: [8, 10]}
+        changed = {
+            8: ["docs/decisions.md", "CnLaw/Semantics/CivilCommercial/Sea.lean"],
+            9: ["elsewhere.md"],
+            10: ["docs/decisions.md"],
+            11: ["docs/decisions.md"],
+        }
+        with patch.object(
+            pg, "search_open_pr_numbers",
+            side_effect=lambda repo, token, phrase: search_results[phrase],
+        ), patch.object(
+            pg, "fetch_pr_files", side_effect=lambda repo, n, token: changed[n]
+        ) as fetch:
+            overlaps = pg.find_path_overlaps("o/r", 7, self.CURRENT_FILES, {11}, "token")
+        self.assertEqual(overlaps, {
+            8: ["CnLaw/Semantics/CivilCommercial/Sea.lean", "docs/decisions.md"],
+            10: ["docs/decisions.md"],
+        })
+        self.assertEqual([call.args[1] for call in fetch.call_args_list], [8, 9, 10])
+
+    def test_candidate_file_fetch_budget_is_bounded(self):
+        many = list(range(100, 130))
+        with patch.object(pg, "search_open_pr_numbers", return_value=many), \
+                patch.object(pg, "fetch_pr_files", return_value=[]) as fetch:
+            pg.find_path_overlaps("o/r", 7, self.CURRENT_FILES, set(), "token")
+        self.assertEqual(len(fetch.call_args_list), pg.MAX_DUPLICATE_CANDIDATE_FETCHES)
+
+    def test_report_matches_statutes_and_merges_path_overlaps(self):
+        open_prs = [
+            {"number": 7, "title": "核验《海商法》", "head_ref": "topic", "author": "me",
+             "labels": [], "draft": False},
+            {"number": 8, "title": "核验《海商法》代销", "head_ref": "a", "author": "alice",
+             "labels": [], "draft": False},
+            {"number": 9, "title": "docs: update", "head_ref": "b", "author": "bob",
+             "labels": [], "draft": False},
+            {"number": 10, "title": "核验《证券法》", "head_ref": "bot/sync", "author": "bot",
+             "labels": [], "draft": False},
+            {"number": 11, "title": "核验《海商法》", "head_ref": "c",
+             "author": "dependabot[bot]", "labels": [], "draft": False},
+        ]
+        files = ["CnLaw/Semantics/CivilCommercial/Sea.lean"]
+        shared = ["CnLaw/Semantics/CivilCommercial/Sea.lean"]
+        with patch.object(pg, "fetch_open_pr_metadata", return_value=open_prs), \
+                patch.object(pg, "find_path_overlaps", return_value={8: shared, 12: shared}) as path, \
+                patch.object(pg, "sync_duplicate_comment", return_value="created") as sync:
+            result = pg.report_duplicate_work("o/r", 7, "核验《海商法》", files, "token")
+        self.assertEqual(result, "created")
+        self.assertEqual(sync.call_args.args[2], {
+            8: {"statutes": ["海商法"], "files": shared},
+            12: {"statutes": [], "files": shared},
+        })
+        self.assertEqual(path.call_args.args[3], {7, 10, 11})
+
+    def test_path_only_report_skips_open_pr_listing(self):
+        files = ["docs/decisions.md"]
+        with patch.object(pg, "fetch_open_pr_metadata") as metadata, \
+                patch.object(pg, "find_path_overlaps", return_value={12: files}), \
+                patch.object(pg, "sync_duplicate_comment", return_value="created") as sync:
+            result = pg.report_duplicate_work("o/r", 7, "docs: update", files, "token")
+        self.assertEqual(result, "created")
+        metadata.assert_not_called()
+        self.assertEqual(
+            sync.call_args.args[2],
+            {12: {"statutes": [], "files": files}},
+        )
+
+
+class DuplicateCommentTests(unittest.TestCase):
+    @staticmethod
+    def bot_comment(body, comment_id=42, login="github-actions[bot]"):
+        return {"id": comment_id, "user": {"login": login}, "body": body}
+
+    def test_render_warning_and_cleared_bodies(self):
+        body = pg.render_duplicate_comment({
+            7: {"statutes": ["海商法"], "files": []},
+            8: {"statutes": [], "files": ["a`b\nc.lean", "d.md"]},
+            9: {"statutes": ["证券法"], "files": ["x", "y", "z", "w"]},
+        })
+        self.assertTrue(body.startswith(pg.DUPLICATE_COMMENT_MARKER + "\n"))
+        self.assertIn("- #7：同法条 《海商法》", body)
+        self.assertIn("- #8：同路径修改 2 个文件（`a'b c.lean`、`d.md`）", body)
+        self.assertIn("- #9：同法条 《证券法》；同路径修改 4 个文件（`x`、`y`、`z` 等）", body)
+        cleared = pg.render_duplicate_comment({})
+        self.assertTrue(cleared.startswith(pg.DUPLICATE_COMMENT_MARKER + "\n"))
+        self.assertNotIn("- #", cleared)
+
+    def test_creates_comment_once_without_touching_human_comments(self):
+        matches = {8: {"statutes": ["海商法"], "files": []}}
+        comments = [
+            self.bot_comment(pg.DUPLICATE_COMMENT_MARKER + "\nold", login="alice"),
+            self.bot_comment("ordinary bot comment", login="github-actions[bot]"),
+        ]
+        with patch.object(pg, "_gh_paginate", return_value=comments), \
+                patch.object(pg, "_gh_request") as request:
+            result = pg.sync_duplicate_comment("o/r", 7, matches, "token")
+        self.assertEqual(result, "created")
+        request.assert_called_once_with(
+            "POST",
+            f"{pg.API_BASE}/repos/o/r/issues/7/comments",
+            "token",
+            {"body": pg.render_duplicate_comment(matches)},
+        )
+
+    def test_unchanged_body_needs_no_write(self):
+        matches = {8: {"statutes": ["海商法"], "files": []}}
+        comments = [self.bot_comment(pg.render_duplicate_comment(matches))]
+        with patch.object(pg, "_gh_paginate", return_value=comments), \
+                patch.object(pg, "_gh_request") as request:
+            self.assertEqual(pg.sync_duplicate_comment("o/r", 7, matches, "token"), "unchanged")
+            request.assert_not_called()
+
+    def test_updates_existing_bot_comment_and_clears_when_resolved(self):
+        matches = {8: {"statutes": ["海商法"], "files": []}}
+        existing = self.bot_comment(pg.DUPLICATE_COMMENT_MARKER + "\nstale")
+        with patch.object(pg, "_gh_paginate", return_value=[existing]), \
+                patch.object(pg, "_gh_request") as request:
+            self.assertEqual(pg.sync_duplicate_comment("o/r", 7, matches, "token"), "updated")
+            self.assertEqual(pg.sync_duplicate_comment("o/r", 7, {}, "token"), "updated")
+        self.assertEqual(
+            [(call.args[0], call.args[1], call.args[3]["body"])
+             for call in request.call_args_list],
+            [
+                ("PATCH", f"{pg.API_BASE}/repos/o/r/issues/comments/42",
+                 pg.render_duplicate_comment(matches)),
+                ("PATCH", f"{pg.API_BASE}/repos/o/r/issues/comments/42",
+                 pg.render_duplicate_comment({})),
+            ],
+        )
+
+    def test_no_match_without_existing_comment_is_silent_and_dry_run_writes_nothing(self):
+        with patch.object(pg, "_gh_paginate", return_value=[]), \
+                patch.object(pg, "_gh_request") as request:
+            self.assertEqual(pg.sync_duplicate_comment("o/r", 7, {}, "token"), "unchanged")
+            self.assertEqual(
+                pg.sync_duplicate_comment(
+                    "o/r", 7, {8: {"statutes": ["海商法"], "files": []}}, "token", dry_run=True
+                ),
+                "dry-run",
+            )
+            request.assert_not_called()
+
+
+class PrGovernanceWorkflowSecurityTests(unittest.TestCase):
+    def setUp(self):
+        self.path = ROOT / ".github" / "workflows" / "pr-governance.yml"
+        self.raw = self.path.read_bytes()
+        self.text = self.raw.decode("utf-8")
+
+    def test_utf8_no_bom_and_lf(self):
+        self.assertFalse(self.raw.startswith(b"\xef\xbb\xbf"))
+        self.assertNotIn(b"\r\n", self.raw)
+
+    def test_trigger_is_pull_request_target_with_open_non_draft_guard(self):
+        self.assertIn("pull_request_target:", self.text)
+        self.assertNotIn("\n  pull_request:\n", self.text)
+        self.assertNotIn("workflow_run:", self.text)
+        self.assertIn(
+            "types: [opened, synchronize, reopened, ready_for_review, edited, labeled, unlabeled]",
+            self.text,
+        )
+        self.assertIn("github.event_name != 'pull_request_target' ||", self.text)
+        self.assertIn("github.event.pull_request.state == 'open' &&", self.text)
+        self.assertIn("github.event.pull_request.draft == false", self.text)
+        self.assertIn("workflow_dispatch:", self.text)
+        group = self.text.split("\nconcurrency:\n")[1].split("\njobs:")[0]
+        self.assertIn("pr-governance-${{", group)
+        self.assertIn("github.event.pull_request.number ||", group)
+        self.assertIn("format('dispatch-{0}', github.run_id)", group)
+        self.assertIn("cancel-in-progress: false", group)
+
+    def test_checkout_is_trusted_main_and_never_pr_head(self):
+        self.assertIn("ref: main", self.text)
+        self.assertIn("persist-credentials: false", self.text)
+        self.assertIn("actions/checkout@v4", self.text)
+        self.assertNotIn("github.event.pull_request.head", self.text)
+        self.assertNotIn("refs/pull", self.text)
+        self.assertNotIn("pull_request.head", self.text)
+        self.assertNotIn("github.event.pull_request.title", self.text)
+        self.assertNotIn("github.event.pull_request.body", self.text)
+        self.assertIn("/scripts/repo_rsi_digest.py", self.text)
+        self.assertIn("/reports/national_300_skeleton_index.json", self.text)
+
+    def test_permissions_and_secrets_are_minimal(self):
+        permissions = self.text.split("\npermissions:\n")[1].split("\n\nconcurrency:")[0]
+        self.assertEqual(
+            [line.strip() for line in permissions.strip().splitlines()],
+            [
+                "contents: read",
+                "issues: write",
+                "pull-requests: write",
+                "statuses: write",
+            ],
+        )
+        self.assertNotIn("contents: write", self.text)
+        self.assertEqual(
+            set(re.findall(r"secrets\.([A-Za-z0-9_]+)", self.text)),
+            {"GITHUB_TOKEN"},
+        )
+
+    def test_run_script_interpolates_no_event_fields(self):
+        step = self.text.split(
+            "      - name: Label PR, warn on duplicate work and refresh merge-gate\n", 1
+        )[1]
+        script = step.split("        run: |\n", 1)[1]
+        self.assertIn('--governance-event "$GITHUB_EVENT_PATH"', script)
+        self.assertIn("--merge-gate-backfill", script)
+        self.assertIn('"${args[@]}"', script)
+        self.assertNotIn("${{", script)
+        self.assertNotIn("github.event", script)

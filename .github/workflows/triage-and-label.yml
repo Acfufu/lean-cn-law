@@ -7,13 +7,12 @@ name: Triage & Auto-Label Issues and PRs
 # - Reads untrusted event payloads exclusively from $GITHUB_EVENT_PATH in Python
 #   (never interpolated into shell commands).
 # - Non-destructive: only adds missing labels and never overwrites manual human edits.
+# PR events are handled by pr-governance.yml; this workflow keeps Issues, the
+# scheduled label reconciliation and the maintenance jobs.
 
 on:
   issues:
     types: [opened, edited]
-  workflow_run:
-    workflows: ["Verify Lean 4 Formalization & Corpus Sync"]
-    types: [requested]
   schedule:
     # Reconcile missing labels even for conflicting PRs that cannot start CI.
     - cron: "17,47 * * * *"
@@ -36,30 +35,16 @@ permissions:
   pull-requests: write
 
 concurrency:
-  # Keep the active label writer. Only supersede pending requests for the
-  # same PR. Fork runs often have no pull_requests entry. Scope their branch
-  # by source repository, never by branch name alone. Missing/ambiguous
-  # metadata, manual runs and scheduled reconciliation stay independent.
+  # Keep the active label writer. Scheduled reconciliation, manual runs and
+  # each issue stay independent.
   group: >-
     triage-and-label-${{
       github.event.issue.number ||
-      (github.event.workflow_run.event == 'pull_request' &&
-       github.event.workflow_run.pull_requests[0].number &&
-       !github.event.workflow_run.pull_requests[1].number &&
-       format('pr-{0}', github.event.workflow_run.pull_requests[0].number)) ||
-      (github.event.workflow_run.event == 'pull_request' &&
-       !github.event.workflow_run.pull_requests[0].number &&
-       github.event.workflow_run.head_repository.id && github.event.workflow_run.head_branch &&
-       format('source-{0}-{1}', github.event.workflow_run.head_repository.id, github.event.workflow_run.head_branch)) ||
       format('run-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
   triage:
-    if: >-
-      github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.event == 'pull_request' &&
-       !startsWith(github.event.workflow_run.display_title, 'Inactive PR #'))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout trusted main (never fork PR code)

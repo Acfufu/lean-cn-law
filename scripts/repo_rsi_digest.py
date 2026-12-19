@@ -20,6 +20,13 @@ Two primary modes:
    Parses YAML Issue Forms and paginated PR changed-file lists to non-destructively
    apply missing `dept:*`, `track:*`, `needs-owner-decision`, and `needs-legal-review`
    labels without ever overwriting manual maintainer edits.
+
+3. PR Governance (`--governance-event` / `--governance-item` / `--merge-gate-backfill`):
+   Used by `.github/workflows/pr-governance.yml` with built-in GITHUB_TOKEN.
+   Applies the same path-based labels on PR events, keeps the `merge-gate` commit
+   status in sync with blocking labels (`needs-legal-review`, `needs-owner-decision`,
+   `do-not-merge`) and maintains one idempotent warning comment about other open
+   PRs covering the same statute or overlapping files.
 """
 
 from __future__ import annotations
@@ -72,6 +79,17 @@ TRACK_LABELS: tuple[str, ...] = (TRACK_LEAN, TRACK_LEGAL, TRACK_CROSS)
 LABEL_OWNER_DECISION = "needs-owner-decision"
 LABEL_LEGAL_REVIEW = "needs-legal-review"
 LABEL_GOOD_FIRST_REVIEW = "good-first-review"
+LABEL_DO_NOT_MERGE = "do-not-merge"
+BLOCKING_LABELS: tuple[str, ...] = (
+    LABEL_LEGAL_REVIEW,
+    LABEL_OWNER_DECISION,
+    LABEL_DO_NOT_MERGE,
+)
+MERGE_GATE_CONTEXT = "merge-gate"
+DUPLICATE_COMMENT_MARKER = "<!-- pr-governance:duplicates -->"
+MAX_PATH_SEARCH_PROBES = 4
+MAX_DUPLICATE_CANDIDATE_FETCHES = 12
+GOVERNANCE_GATE_ONLY_ACTIONS: frozenset[str] = frozenset({"labeled", "unlabeled"})
 
 # Automation accounts excluded from human review, author and WIP statistics.
 # GraphQL can report bot logins without the REST `[bot]` suffix.
@@ -1296,7 +1314,7 @@ def compute_rsi_metrics(
         )
     if open_prs and (unlabeled_prs / len(open_prs)) >= 0.30:
         recs.append(
-            f"{unlabeled_prs}/{len(open_prs)} open PRs lack labels: verify `triage-and-label.yml` and backfill legacy PRs."
+            f"{unlabeled_prs}/{len(open_prs)} open PRs lack labels: verify `pr-governance.yml` / `triage-and-label.yml` and backfill legacy PRs."
         )
     if conflicting_prs >= 5:
         recs.append(
@@ -1774,48 +1792,18 @@ def run_triage_event(
         planned = classify_issue(title, body, existing)
         return apply_labels_to_item(repo, number, planned, token, dry_run=dry_run)
 
-    if event_name in {"workflow_run", "schedule"}:
+    if event_name == "schedule":
         # Read only trusted GitHub metadata. No PR checkout, caches or artifacts.
-        run = payload.get("workflow_run", {})
-        scheduled = event_name == "schedule"
-        if not scheduled and (run.get("event") != "pull_request" or not run.get("head_sha")):
-            return []
-        # A unique association avoids listing all open PRs on every push.
-        # Always check live metadata before classification. Fork events can
-        # omit associations, and several PRs can point at exactly the same SHA.
-        source = run.get("head_repository") or {}
-        owner = (source.get("owner") or {}).get("login")
-        branch = run.get("head_branch")
-        links = [] if scheduled else (run.get("pull_requests") or [])
-        number = links[0].get("number") if len(links) == 1 else None
-        if type(number) is int and number > 0:
-            pr, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
-            if pr.get("state") != "open" or pr.get("number") != number:
-                return []
-            prs = [pr]
-        else:
-            # Fork runs often have no PR number. Filter at the API boundary
-            # without trusting the branch name (or the result) as identity.
-            params = {"state": "open", "per_page": 100}
-            if not scheduled and owner and branch and source.get("id"):
-                params["head"] = f"{owner}:{branch}"
-            prs = _gh_paginate(f"{API_BASE}/repos/{repo}/pulls?{urlencode(params)}", token)
-        source_id = source.get("id")
+        prs = _gh_paginate(
+            f"{API_BASE}/repos/{repo}/pulls?{urlencode({'state': 'open', 'per_page': 100})}",
+            token,
+        )
         added: list[str] = []
         for pr in prs:
-            if pr["draft"]:
+            if pr.get("draft"):
                 continue
-            if scheduled:
-                if set(_extract_label_names(pr)) & set(TRACK_LABELS):
-                    continue
-            else:
-                head = pr["head"]
-                if head["sha"] != run["head_sha"]:
-                    continue
-                if source_id and (head.get("repo") or {}).get("id") != source_id:
-                    continue
-                if branch and head.get("ref") != branch:
-                    continue
+            if set(_extract_label_names(pr)) & set(TRACK_LABELS):
+                continue
             added.extend(run_triage_item(repo, int(pr["number"]), token, dry_run=dry_run))
         return added
 
@@ -1854,6 +1842,421 @@ def run_triage_item(
     else:
         planned = classify_issue(str(item.get("title", "")), str(item.get("body") or ""), existing)
     return apply_labels_to_item(repo, item_number, planned, token, dry_run=dry_run)
+
+
+# ---------------------------------------------------------------------------
+# PR Governance: merge-gate status, duplicate-work warning and event dispatch
+# ---------------------------------------------------------------------------
+
+
+@cache
+def _statute_index() -> tuple[re.Pattern[str], dict[str, tuple[str, str]]]:
+    """Map indexed statute names to (law_id, short_title) for title overlap checks."""
+    index = Path(__file__).resolve().parents[1] / "reports/national_300_skeleton_index.json"
+    aliases: dict[str, tuple[str, str]] = {}
+    for law in json.loads(index.read_text(encoding="utf-8"))["statutes"]:
+        entry = (str(law["law_id"]), str(law["short_title"]))
+        for title in (law["title_zh"], law["short_title"]):
+            aliases.setdefault(str(title), entry)
+    names = "|".join(map(re.escape, sorted(aliases, key=len, reverse=True)))
+    # Statute names run directly against neighboring CJK text on both sides
+    # (e.g. 修订药品管理法 / 药品管理法全部), so only ASCII word chars block a
+    # match. 宪法相关法 names a department, not 宪法.
+    return re.compile(rf"(?<![A-Za-z0-9_])(?:{names})"), aliases
+
+
+def find_statute_ids(text: str) -> dict[str, str]:
+    """Return {law_id: short_title} for statutes named in free text."""
+    if not text:
+        return {}
+    pattern, aliases = _statute_index()
+    masked = text.replace("宪法相关法", " ")
+    found: dict[str, str] = {}
+
+    def record(match: re.Match[str]) -> str:
+        law_id, short_title = aliases[match.group()]
+        found.setdefault(law_id, short_title)
+        return " "
+
+    pattern.sub(record, masked)
+    return found
+
+
+def merge_gate_status(labels: list[str] | set[str]) -> tuple[str, str]:
+    present = set(labels)
+    blocking = [label for label in BLOCKING_LABELS if label in present]
+    if blocking:
+        return "failure", "Blocked by label: " + ", ".join(blocking)
+    return "success", "No blocking labels"
+
+
+def post_merge_gate(
+    repo: str,
+    sha: str,
+    state: str,
+    description: str,
+    token: str,
+    *,
+    dry_run: bool = False,
+) -> None:
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise ValueError(f"invalid head commit sha: {sha!r}")
+    if state not in {"success", "failure"}:
+        raise ValueError(f"invalid merge-gate state: {state!r}")
+    if dry_run:
+        print(f"[dry-run] Would set {MERGE_GATE_CONTEXT}={state} on {sha[:12]}: {description}")
+        return
+    payload = {
+        "state": state,
+        "context": MERGE_GATE_CONTEXT,
+        "description": description[:140],
+    }
+    _gh_request("POST", f"{API_BASE}/repos/{repo}/statuses/{sha}", token, payload)
+    print(f"Set {MERGE_GATE_CONTEXT}={state} on {sha[:12]}: {description}")
+
+
+_OPEN_PR_METADATA_QUERY = """
+query($owner:String!, $name:String!, $cursor:String) {
+  repository(owner:$owner, name:$name) {
+    pullRequests(states:OPEN, first:100, after:$cursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        number
+        title
+        isDraft
+        headRefName
+        labels(first:30) { nodes { name } }
+        author { login }
+      }
+    }
+  }
+}
+"""
+
+
+def fetch_open_pr_metadata(repo: str, token: str) -> list[dict[str, Any]]:
+    """List open PR numbers, titles, labels and branches without their bodies."""
+    owner, _, name = repo.partition("/")
+    if not owner or not name:
+        raise ValueError(f"invalid repository: {repo!r}")
+    items: list[dict[str, Any]] = []
+    cursor: str | None = None
+    while True:
+        variables: dict[str, Any] = {"owner": owner, "name": name}
+        if cursor:
+            variables["cursor"] = cursor
+        data, _ = _gh_request(
+            "POST",
+            f"{API_BASE}/graphql",
+            token,
+            {"query": _OPEN_PR_METADATA_QUERY, "variables": variables},
+        )
+        if not isinstance(data, dict):
+            raise RuntimeError("Unexpected GraphQL response while listing open PRs")
+        if data.get("errors"):
+            raise RuntimeError(f"GitHub GraphQL error while listing open PRs: {data['errors']}")
+        connection = ((data.get("data") or {}).get("repository") or {}).get("pullRequests") or {}
+        for node in connection.get("nodes") or []:
+            if not isinstance(node, dict):
+                continue
+            number = node.get("number")
+            if type(number) is not int:
+                continue
+            labels = [
+                str(label["name"])
+                for label in ((node.get("labels") or {}).get("nodes") or [])
+                if isinstance(label, dict) and label.get("name")
+            ]
+            items.append(
+                {
+                    "number": number,
+                    "title": str(node.get("title") or ""),
+                    "draft": bool(node.get("isDraft")),
+                    "head_ref": str(node.get("headRefName") or ""),
+                    "labels": labels,
+                    "author": str((node.get("author") or {}).get("login") or ""),
+                }
+            )
+        page_info = connection.get("pageInfo") or {}
+        if not page_info.get("hasNextPage"):
+            break
+        cursor = page_info.get("endCursor")
+        if not cursor:
+            break
+    return items
+
+
+def _search_token(path: str) -> str:
+    token = _normalize_repo_path(path)
+    if token.endswith(".lean"):
+        # GitHub issue search does not match the ".lean" suffix inside phrases.
+        token = token[:-5]
+    token = token.replace('"', "").replace("\\", "").strip()
+    if len(token) > 160:
+        token = token.rsplit("/", 1)[-1]
+    return token
+
+
+def _path_search_probes(files: list[str]) -> list[str]:
+    normalized = sorted({_normalize_repo_path(path) for path in files if path})
+    ordered = [p for p in normalized if not p.startswith("site/")]
+    ordered += [p for p in normalized if p.startswith("site/")]
+    probes: list[str] = []
+    for path in ordered:
+        token = _search_token(path)
+        if token and token not in probes:
+            probes.append(token)
+        if len(probes) >= MAX_PATH_SEARCH_PROBES:
+            break
+    return probes
+
+
+def search_open_pr_numbers(repo: str, token: str, phrase: str) -> list[int]:
+    query = f'repo:{repo} is:pr is:open "{phrase}"'
+    url = f"{API_BASE}/search/issues?{urlencode({'q': query, 'per_page': 100})}"
+    data, _ = _gh_request("GET", url, token)
+    if not isinstance(data, dict):
+        raise RuntimeError("Unexpected search response while looking for overlapping PRs")
+    numbers: list[int] = []
+    for item in data.get("items") or []:
+        if not isinstance(item, dict):
+            continue
+        number = item.get("number")
+        login = str((item.get("user") or {}).get("login") or "")
+        if type(number) is int and number > 0 and not login.endswith("[bot]"):
+            numbers.append(number)
+    return numbers
+
+
+def find_path_overlaps(
+    repo: str,
+    current_number: int,
+    current_files: set[str],
+    excluded: set[int],
+    token: str,
+) -> dict[int, list[str]]:
+    """Find open PRs sharing changed files; search shortlists, files verify."""
+    probe_counts: Counter[int] = Counter()
+    for probe in _path_search_probes(sorted(current_files)):
+        try:
+            numbers = search_open_pr_numbers(repo, token, probe)
+        except RuntimeError as error:
+            print(f"Path-overlap search unavailable: {error}", file=sys.stderr)
+            break
+        for number in numbers:
+            if number != current_number and number not in excluded:
+                probe_counts[number] += 1
+    overlaps: dict[int, list[str]] = {}
+    ranked = sorted(probe_counts, key=lambda n: (-probe_counts[n], n))
+    for number in ranked[:MAX_DUPLICATE_CANDIDATE_FETCHES]:
+        try:
+            candidate_files = fetch_pr_files(repo, number, token)
+        except RuntimeError as error:
+            print(f"Skipping duplicate candidate #{number}: {error}", file=sys.stderr)
+            continue
+        shared = sorted(current_files & {_normalize_repo_path(f) for f in candidate_files})
+        if shared:
+            overlaps[number] = shared
+    return overlaps
+
+
+def _sanitize_inline(text: str, limit: int = 80) -> str:
+    cleaned = " ".join(str(text).replace("`", "'").split())
+    if len(cleaned) <= limit:
+        return cleaned
+    return cleaned[: limit - 3] + "..."
+
+
+def render_duplicate_comment(matches: dict[int, dict[str, Any]]) -> str:
+    lines = [DUPLICATE_COMMENT_MARKER, "### 跨 PR 撞题检查", ""]
+    if not matches:
+        lines.append("当前没有检测到同法条或同路径重叠的其他开放 PR；此提示会随本 PR 更新自动刷新。")
+        return "\n".join(lines) + "\n"
+    lines.extend(
+        [
+            "此 PR 打开或更新时检测到以下可能重叠的开放 PR（仅作协作提示，不阻塞合并）：",
+            "",
+        ]
+    )
+    for other in sorted(matches):
+        entry = matches[other]
+        reasons: list[str] = []
+        statutes = entry.get("statutes") or []
+        if statutes:
+            reasons.append("同法条 " + "、".join(f"《{name}》" for name in statutes))
+        shared_files = entry.get("files") or []
+        if shared_files:
+            shown = "、".join(f"`{_sanitize_inline(path)}`" for path in shared_files[:3])
+            suffix = " 等" if len(shared_files) > 3 else ""
+            reasons.append(f"同路径修改 {len(shared_files)} 个文件（{shown}{suffix}）")
+        lines.append(f"- #{other}：" + "；".join(reasons))
+    lines.extend(["", "如属重复工作，请先与相关 PR 作者对齐；如各自独立，可忽略本提示。"])
+    return "\n".join(lines) + "\n"
+
+
+def sync_duplicate_comment(
+    repo: str,
+    number: int,
+    matches: dict[int, dict[str, Any]],
+    token: str,
+    *,
+    dry_run: bool = False,
+) -> str:
+    """Create, update or clear the bot's duplicate-work comment idempotently."""
+    url = f"{API_BASE}/repos/{repo}/issues/{number}/comments?per_page=100"
+    comments = _gh_paginate(url, token)
+    existing: dict[str, Any] | None = None
+    for comment in comments:
+        if not isinstance(comment, dict):
+            continue
+        login = str((comment.get("user") or {}).get("login") or "")
+        body = str(comment.get("body") or "")
+        if login.endswith("[bot]") and body.startswith(DUPLICATE_COMMENT_MARKER):
+            existing = comment
+            break
+    if not matches and existing is None:
+        return "unchanged"
+    body = render_duplicate_comment(matches)
+    if existing is None:
+        if dry_run:
+            print(f"[dry-run] Would post duplicate-work warning on #{number}")
+            return "dry-run"
+        _gh_request(
+            "POST", f"{API_BASE}/repos/{repo}/issues/{number}/comments", token, {"body": body}
+        )
+        print(f"Posted duplicate-work warning on #{number}")
+        return "created"
+    comment_id = existing.get("id")
+    if str(existing.get("body") or "") == body or not isinstance(comment_id, int):
+        return "unchanged"
+    if dry_run:
+        print(f"[dry-run] Would update duplicate-work comment {comment_id} on #{number}")
+        return "dry-run"
+    _gh_request(
+        "PATCH", f"{API_BASE}/repos/{repo}/issues/comments/{comment_id}", token, {"body": body}
+    )
+    print(f"Updated duplicate-work comment on #{number}")
+    return "updated"
+
+
+def report_duplicate_work(
+    repo: str,
+    number: int,
+    title: str,
+    files: list[str],
+    token: str,
+    *,
+    dry_run: bool = False,
+) -> str:
+    own_statutes = find_statute_ids(title)
+    matches: dict[int, dict[str, Any]] = {}
+    excluded: set[int] = {number}
+    if own_statutes:
+        for pr in fetch_open_pr_metadata(repo, token):
+            other = pr["number"]
+            if other == number:
+                continue
+            if pr["head_ref"].startswith("bot/") or str(pr.get("author") or "").endswith("[bot]"):
+                excluded.add(other)
+                continue
+            shared = set(own_statutes) & set(find_statute_ids(pr["title"]))
+            if shared:
+                matches[other] = {
+                    "statutes": sorted(own_statutes[law_id] for law_id in shared),
+                    "files": [],
+                }
+    current_files = {_normalize_repo_path(path) for path in files if path}
+    if current_files:
+        for other, shared_files in find_path_overlaps(
+            repo, number, current_files, excluded, token
+        ).items():
+            entry = matches.setdefault(other, {"statutes": [], "files": []})
+            entry["files"] = shared_files
+    return sync_duplicate_comment(repo, number, matches, token, dry_run=dry_run)
+
+
+def govern_pr(
+    repo: str,
+    number: int,
+    token: str,
+    *,
+    action: str = "",
+    dry_run: bool = False,
+) -> list[str]:
+    """Run auto-labeling, merge-gate refresh and duplicate warning for one PR."""
+    pr, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
+    if not isinstance(pr, dict) or pr.get("state") != "open" or pr.get("draft"):
+        print(f"Skipping PR #{number}: not an open non-draft pull request.")
+        return []
+    head = pr.get("head") or {}
+    head_sha = str(head.get("sha") or "")
+    head_ref = str(head.get("ref") or "")
+    title = str(pr.get("title") or "")
+    existing = _extract_label_names(pr)
+    labels = set(existing)
+    added: list[str] = []
+    gate_only = action in GOVERNANCE_GATE_ONLY_ACTIONS
+    changed_files: list[str] = []
+    if not gate_only:
+        changed_files = fetch_pr_files(repo, number, token)
+        planned = classify_pr(changed_files, existing, head_ref=head_ref)
+        added = apply_labels_to_item(repo, number, planned, token, dry_run=dry_run)
+        labels.update(added)
+    state, description = merge_gate_status(labels)
+    post_merge_gate(repo, head_sha, state, description, token, dry_run=dry_run)
+    if not gate_only and not head_ref.startswith("bot/"):
+        report_duplicate_work(repo, number, title, changed_files, token, dry_run=dry_run)
+    return added
+
+
+def run_governance_event(
+    event_path: Path,
+    repo: str,
+    token: str,
+    *,
+    dry_run: bool = False,
+) -> list[str]:
+    """Run PR governance for a pull_request_target payload file."""
+    payload = json.loads(event_path.read_text(encoding="utf-8"))
+    pr = payload.get("pull_request")
+    number = payload.get("number")
+    if not isinstance(pr, dict) or type(number) is not int or number <= 0:
+        print("Event payload has no pull request; no action taken.")
+        return []
+    action = str(payload.get("action") or "")
+    return govern_pr(repo, number, token, action=action, dry_run=dry_run)
+
+
+def run_governance_item(
+    repo: str,
+    item_number: int,
+    token: str,
+    *,
+    dry_run: bool = False,
+) -> list[str]:
+    """Run full PR governance for one pull request number."""
+    return govern_pr(repo, item_number, token, action="", dry_run=dry_run)
+
+
+def run_merge_gate_backfill(repo: str, token: str, *, dry_run: bool = False) -> int:
+    """Refresh merge-gate statuses for all open non-draft pull requests."""
+    prs = _gh_paginate(f"{API_BASE}/repos/{repo}/pulls?state=open&per_page=100", token)
+    count = 0
+    for pr in prs:
+        if not isinstance(pr, dict) or pr.get("draft") or pr.get("state", "open") != "open":
+            continue
+        number = pr.get("number")
+        head_sha = str(((pr.get("head") or {}).get("sha")) or "")
+        if type(number) is not int:
+            continue
+        if not re.fullmatch(r"[0-9a-f]{40}", head_sha):
+            print(f"Skipping PR #{number}: invalid head sha", file=sys.stderr)
+            continue
+        state, description = merge_gate_status(_extract_label_names(pr))
+        post_merge_gate(repo, head_sha, state, description, token, dry_run=dry_run)
+        count += 1
+    print(f"merge-gate backfill: {count} open PRs")
+    return count
 
 
 _OPEN_QUERY = """
@@ -2738,9 +3141,16 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--baseline", type=Path, help="Compare queues with an earlier --json-out for the same repository")
     parser.add_argument("--max-pr-file-fetches", type=int, default=40, help="Cap live PR file-list API fetches")
     parser.add_argument("--triage-event", type=Path, help="Run GitHub Actions event triage from GITHUB_EVENT_PATH")
-    parser.add_argument("--event-name", default="", help="GitHub Actions event name (issues / workflow_run / schedule)")
+    parser.add_argument("--event-name", default="", help="GitHub Actions event name (issues / schedule)")
     parser.add_argument("--triage-item", type=int, help="Run triage on a single Issue or PR number")
-    parser.add_argument("--dry-run", action="store_true", help="Do not mutate GitHub labels")
+    parser.add_argument("--governance-event", type=Path, help="Run PR governance from a GITHUB_EVENT_PATH payload")
+    parser.add_argument("--governance-item", type=int, help="Run PR governance for one pull request number")
+    parser.add_argument(
+        "--merge-gate-backfill",
+        action="store_true",
+        help="Refresh merge-gate statuses for all open non-draft pull requests",
+    )
+    parser.add_argument("--dry-run", action="store_true", help="Do not mutate GitHub labels, comments or statuses")
     return parser
 
 
@@ -2749,7 +3159,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.baseline:
-        if args.triage_event is not None or args.triage_item is not None:
+        if (
+            args.triage_event is not None
+            or args.triage_item is not None
+            or args.governance_event is not None
+            or args.governance_item is not None
+            or args.merge_gate_backfill
+        ):
             parser.error("--baseline is for digest mode only")
         try:
             for output in (args.output, args.json_out):
@@ -2758,6 +3174,27 @@ def main(argv: list[str] | None = None) -> int:
             previous = json.loads(args.baseline.read_text(encoding="utf-8"))
         except (OSError, ValueError) as error:
             parser.error(f"--baseline: {error}")
+
+    governance_modes = [
+        args.governance_event is not None,
+        args.governance_item is not None,
+        args.merge_gate_backfill,
+    ]
+    if any(governance_modes):
+        if sum(governance_modes) != 1:
+            parser.error("choose only one of --governance-event, --governance-item, --merge-gate-backfill")
+        if args.triage_event is not None or args.triage_item is not None:
+            parser.error("triage and governance modes cannot be combined")
+        if args.governance_item is not None and args.governance_item <= 0:
+            parser.error("--governance-item must be a positive pull request number")
+        token = _resolve_github_token()
+        if args.governance_event is not None:
+            run_governance_event(args.governance_event, args.repo, token, dry_run=args.dry_run)
+        elif args.governance_item is not None:
+            run_governance_item(args.repo, args.governance_item, token, dry_run=args.dry_run)
+        else:
+            run_merge_gate_backfill(args.repo, token, dry_run=args.dry_run)
+        return 0
 
     if args.triage_event is not None:
         token = _resolve_github_token()
