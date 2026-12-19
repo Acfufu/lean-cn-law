@@ -55,6 +55,7 @@ on:
       - "CONTRIBUTING.md"
       - "CONTRIBUTING_EN.md"
       - ".github/workflows/pages.yml"
+      - "data/norm_verify_required_regressions.json"
   workflow_run:
     workflows:
       - "Sync Status & Generated Registries"

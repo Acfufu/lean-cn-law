@@ -346,7 +346,7 @@ def scope_question(root):
     witness = "scripts/norm_verify_witnesses.lean"
     generated = "CnLaw/Generated/Constitution/NormVerify.lean"
     registry = "scripts/norm_verify_registrations.json"
-    regressions = "scripts/tests/fixtures/norm_verify_required_regressions.json"
+    regressions = "data/norm_verify_required_regressions.json"
     if not all((root / p).is_file() for p in (model, witness, generated, registry, regressions)):
         return None
     # Exact reading projection from Discovery + ReviewReadings, reviewed separately
