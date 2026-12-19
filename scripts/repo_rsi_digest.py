@@ -87,8 +87,7 @@ BLOCKING_LABELS: tuple[str, ...] = (
 )
 MERGE_GATE_CONTEXT = "merge-gate"
 DUPLICATE_COMMENT_MARKER = "<!-- pr-governance:duplicates -->"
-MAX_PATH_SEARCH_PROBES = 4
-MAX_DUPLICATE_CANDIDATE_FETCHES = 12
+MAX_DUPLICATE_SWEEP_PAGES = 20
 GOVERNANCE_GATE_ONLY_ACTIONS: frozenset[str] = frozenset({"labeled", "unlabeled"})
 
 # Automation accounts excluded from human review, author and WIP statistics.
@@ -2036,52 +2035,44 @@ def fetch_open_pr_metadata(repo: str, token: str) -> list[dict[str, Any]]:
     return items
 
 
-def _search_token(path: str) -> str:
-    token = _normalize_repo_path(path)
-    if token.endswith(".lean"):
-        # GitHub issue search does not match the ".lean" suffix inside phrases.
-        token = token[:-5]
-    token = token.replace('"', "").replace("\\", "").strip()
-    if len(token) > 160:
-        token = token.rsplit("/", 1)[-1]
-    return token
+_OPEN_PR_FILES_QUERY = """
+query($owner:String!, $name:String!, $cursor:String) {
+  repository(owner:$owner, name:$name) {
+    pullRequests(states:OPEN, first:100, after:$cursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        number
+        headRefName
+        author { login }
+        changedFiles
+        files(first:100) {
+          totalCount
+          pageInfo { hasNextPage }
+          nodes { path }
+        }
+      }
+    }
+  }
+}
+"""
 
 
-def _ordered_search_tokens(files: list[str]) -> list[str]:
-    normalized = sorted({_normalize_repo_path(path) for path in files if path})
-    ordered = [p for p in normalized if not p.startswith("site/")]
-    ordered += [p for p in normalized if p.startswith("site/")]
-    tokens: list[str] = []
-    for path in ordered:
-        token = _search_token(path)
-        if token and token not in tokens:
-            tokens.append(token)
-    return tokens
-
-
-def _path_search_probes(files: list[str]) -> list[str]:
-    return _ordered_search_tokens(files)[:MAX_PATH_SEARCH_PROBES]
-
-
-def search_open_pr_numbers(repo: str, token: str, phrase: str) -> list[int]:
-    query = f'repo:{repo} is:pr is:open "{phrase}"'
-    url = f"{API_BASE}/search/issues?{urlencode({'q': query, 'per_page': 100})}"
-    data, _ = _gh_request("GET", url, token)
-    if not isinstance(data, dict):
-        raise RuntimeError("Unexpected search response while looking for overlapping PRs")
-    items = data.get("items") or []
-    total = data.get("total_count")
-    if data.get("incomplete_results") is True or (type(total) is int and total > len(items)):
-        raise RuntimeError("Path-overlap search returned incomplete or truncated results")
-    numbers: list[int] = []
-    for item in items:
-        if not isinstance(item, dict):
-            continue
-        number = item.get("number")
-        login = str((item.get("user") or {}).get("login") or "")
-        if type(number) is int and number > 0 and not login.endswith("[bot]"):
-            numbers.append(number)
-    return numbers
+def _sweep_node_files(files_conn: Any, changed_files: Any) -> tuple[list[str], bool]:
+    """Return one open PR's listed changed paths and whether the list is complete."""
+    if not isinstance(files_conn, dict):
+        return [], False
+    paths = [
+        str(entry["path"])
+        for entry in (files_conn.get("nodes") or [])
+        if isinstance(entry, dict) and entry.get("path")
+    ]
+    total = files_conn.get("totalCount")
+    complete = (
+        not (files_conn.get("pageInfo") or {}).get("hasNextPage")
+        and not (type(total) is int and total > len(paths))
+        and not (type(changed_files) is int and changed_files > len(paths))
+    )
+    return paths, complete
 
 
 def find_path_overlaps(
@@ -2091,39 +2082,75 @@ def find_path_overlaps(
     excluded: set[int],
     token: str,
 ) -> tuple[dict[int, list[str]], bool]:
-    """Find open PRs sharing changed files; also report whether the search was complete.
+    """Find open PRs sharing real changed files and whether the sweep was complete.
 
-    ``complete`` is False when any probe raised, results were truncated or the
-    probe/candidate caps skipped unverified work. Callers must keep an existing
-    warning instead of clearing it from an incomplete search.
+    GitHub issue search indexes title/body/comments only, never changed files,
+    so overlaps are checked against every open PR's real changed files (GraphQL
+    ``files`` connection).  ``complete`` is False when the sweep raised, hit its
+    page budget, or met a PR whose changed-file list was truncated (GitHub
+    returns at most 100 files per page); only the listed files of a truncated
+    PR are used as partial evidence.  Callers must keep an existing warning
+    instead of clearing it from an incomplete sweep.
     """
-    tokens = _ordered_search_tokens(sorted(current_files))
-    complete = len(tokens) <= MAX_PATH_SEARCH_PROBES
-    probe_counts: Counter[int] = Counter()
-    for probe in tokens[:MAX_PATH_SEARCH_PROBES]:
+    owner, _, name = repo.partition("/")
+    if not owner or not name:
+        raise ValueError(f"invalid repository: {repo!r}")
+    current = {_normalize_repo_path(path) for path in current_files if path}
+    overlaps: dict[int, list[str]] = {}
+    complete = True
+    cursor: str | None = None
+    for _ in range(MAX_DUPLICATE_SWEEP_PAGES):
+        variables: dict[str, Any] = {"owner": owner, "name": name}
+        if cursor:
+            variables["cursor"] = cursor
         try:
-            numbers = search_open_pr_numbers(repo, token, probe)
+            data, _ = _gh_request(
+                "POST",
+                f"{API_BASE}/graphql",
+                token,
+                {"query": _OPEN_PR_FILES_QUERY, "variables": variables},
+            )
         except RuntimeError as error:
-            print(f"Path-overlap search unavailable: {error}", file=sys.stderr)
+            print(f"Path-overlap sweep unavailable: {error}", file=sys.stderr)
             complete = False
             break
-        for number in numbers:
-            if number != current_number and number not in excluded:
-                probe_counts[number] += 1
-    overlaps: dict[int, list[str]] = {}
-    ranked = sorted(probe_counts, key=lambda n: (-probe_counts[n], n))
-    if len(ranked) > MAX_DUPLICATE_CANDIDATE_FETCHES:
-        complete = False
-    for number in ranked[:MAX_DUPLICATE_CANDIDATE_FETCHES]:
-        try:
-            candidate_files = fetch_pr_files(repo, number, token)
-        except RuntimeError as error:
-            print(f"Skipping duplicate candidate #{number}: {error}", file=sys.stderr)
+        if not isinstance(data, dict) or data.get("errors"):
+            print("Path-overlap sweep returned an error response.", file=sys.stderr)
             complete = False
-            continue
-        shared = sorted(current_files & {_normalize_repo_path(f) for f in candidate_files})
-        if shared:
-            overlaps[number] = shared
+            break
+        connection = ((data.get("data") or {}).get("repository") or {}).get("pullRequests")
+        if not isinstance(connection, dict) or not isinstance(connection.get("nodes"), list):
+            print("Path-overlap sweep returned an unexpected GraphQL response.", file=sys.stderr)
+            complete = False
+            break
+        for node in connection.get("nodes") or []:
+            if not isinstance(node, dict):
+                continue
+            number = node.get("number")
+            if type(number) is not int or number == current_number or number in excluded:
+                continue
+            author = node.get("author") if isinstance(node.get("author"), dict) else {}
+            if str(node.get("headRefName") or "").startswith("bot/") or str(
+                author.get("login") or ""
+            ).endswith("[bot]"):
+                continue
+            paths, files_complete = _sweep_node_files(node.get("files"), node.get("changedFiles"))
+            if not files_complete:
+                complete = False
+            shared = sorted(current & {_normalize_repo_path(path) for path in paths})
+            if shared:
+                overlaps[number] = shared
+        page_info = connection.get("pageInfo") or {}
+        if not page_info.get("hasNextPage"):
+            break
+        next_cursor = page_info.get("endCursor")
+        if not isinstance(next_cursor, str) or not next_cursor:
+            complete = False
+            break
+        cursor = next_cursor
+    else:
+        print("Path-overlap sweep exceeded its page budget.", file=sys.stderr)
+        complete = False
     return overlaps, complete
 
 
@@ -2181,8 +2208,8 @@ def sync_duplicate_comment(
 ) -> str:
     """Create, update or clear the bot's duplicate-work comment idempotently.
 
-    An incomplete search never clears or rewrites an existing reminder: the
-    previous evidence stays until a complete search confirms the outcome.
+    An incomplete sweep never clears or rewrites an existing reminder: the
+    previous evidence stays until a complete sweep confirms the outcome.
     """
     url = f"{API_BASE}/repos/{repo}/issues/{number}/comments?per_page=100"
     comments = _gh_paginate(url, token)
@@ -2198,7 +2225,7 @@ def sync_duplicate_comment(
     if not matches and existing is None:
         return "unchanged"
     if not complete and existing is not None:
-        print(f"Incomplete overlap search on #{number}; keeping the existing warning comment.")
+        print(f"Incomplete overlap sweep on #{number}; keeping the existing warning comment.")
         return "unchanged"
     body = render_duplicate_comment(matches, complete=complete)
     if existing is None:

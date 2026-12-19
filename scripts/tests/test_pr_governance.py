@@ -394,116 +394,112 @@ class OpenPrMetadataTests(unittest.TestCase):
 class DuplicateDetectionTests(unittest.TestCase):
     CURRENT_FILES = {"CnLaw/Semantics/CivilCommercial/Sea.lean", "docs/decisions.md"}
 
-    def test_path_probes_use_lean_stems_and_deprioritize_site_mirrors(self):
-        probes = pg._path_search_probes([
-            "CnLaw/Semantics/CivilCommercial/Sea.lean",
-            "site/docs/decisions.html",
-            "docs/decisions.md",
-        ])
-        self.assertEqual(
-            probes,
-            [
-                "CnLaw/Semantics/CivilCommercial/Sea",
-                "docs/decisions.md",
-                "site/docs/decisions.html",
-            ],
+    @staticmethod
+    def sweep_node(number, paths, *, head_ref="topic", login="alice", total=None,
+                   truncated=False, changed=None):
+        return {
+            "number": number,
+            "headRefName": head_ref,
+            "author": {"login": login} if login is not None else None,
+            "changedFiles": len(paths) if changed is None else changed,
+            "files": {
+                "totalCount": len(paths) if total is None else total,
+                "pageInfo": {"hasNextPage": truncated},
+                "nodes": [{"path": path} for path in paths],
+            },
+        }
+
+    @staticmethod
+    def sweep_page(nodes, *, has_next=False, cursor=None):
+        return (
+            {"data": {"repository": {"pullRequests": {
+                "pageInfo": {"hasNextPage": has_next, "endCursor": cursor},
+                "nodes": nodes,
+            }}}},
+            {},
         )
-        self.assertEqual(len(pg._path_search_probes(["a.md", "b.md", "c.md", "d.md", "e.md"])),
-                         pg.MAX_PATH_SEARCH_PROBES)
 
-    def test_search_failure_degrades_without_crashing(self):
-        with patch.object(
-            pg, "search_open_pr_numbers", side_effect=RuntimeError("rate limited")
-        ), patch.object(pg, "fetch_pr_files") as fetch:
-            overlaps, complete = pg.find_path_overlaps(
-                "o/r", 7, self.CURRENT_FILES, set(), "token"
-            )
-        self.assertEqual(overlaps, {})
-        self.assertFalse(complete)
-        fetch.assert_not_called()
-
-    def test_incomplete_or_truncated_search_results_are_rejected(self):
-        for payload in (
-            {"items": [], "incomplete_results": True, "total_count": 0},
-            {"items": [{"number": 7, "user": {"login": "alice"}}], "total_count": 3},
-        ):
-            with self.subTest(payload=payload):
-                with patch.object(pg, "_gh_request", return_value=(payload, {})):
-                    with self.assertRaises(RuntimeError):
-                        pg.search_open_pr_numbers("o/r", "token", "docs/decisions.md")
-        complete_payload = {
-            "items": [{"number": 7, "user": {"login": "alice"}}],
-            "incomplete_results": False,
-            "total_count": 1,
-        }
-        with patch.object(pg, "_gh_request", return_value=(complete_payload, {})):
-            self.assertEqual(
-                pg.search_open_pr_numbers("o/r", "token", "docs/decisions.md"), [7]
-            )
-
-    def test_search_results_skip_bot_authors(self):
-        items = {"items": [
-            {"number": 7, "user": {"login": "alice"}},
-            {"number": 8, "user": {"login": "lean-sync[bot]"}},
-            {"number": 9, "user": {"login": "bob"}},
-        ]}
-        with patch.object(pg, "_gh_request", return_value=(items, {})) as request:
-            numbers = pg.search_open_pr_numbers("o/r", "token", "docs/decisions.md")
-        self.assertEqual(numbers, [7, 9])
-        self.assertIn("/search/issues?", request.call_args.args[1])
-
-    def test_candidates_are_verified_against_real_changed_files(self):
-        probes = pg._path_search_probes(sorted(self.CURRENT_FILES))
-        self.assertEqual(len(probes), 2)
-        search_results = {probes[0]: [8, 9], probes[1]: [8, 10]}
-        changed = {
-            8: ["docs/decisions.md", "CnLaw/Semantics/CivilCommercial/Sea.lean"],
-            9: ["elsewhere.md"],
-            10: ["docs/decisions.md"],
-            11: ["docs/decisions.md"],
-        }
-        with patch.object(
-            pg, "search_open_pr_numbers",
-            side_effect=lambda repo, token, phrase: search_results[phrase],
-        ), patch.object(
-            pg, "fetch_pr_files", side_effect=lambda repo, n, token: changed[n]
-        ) as fetch:
+    def test_sweep_checks_every_open_prs_real_changed_files(self):
+        nodes = [
+            self.sweep_node(7, ["docs/decisions.md"]),
+            self.sweep_node(8, ["docs/decisions.md", "CnLaw/Semantics/CivilCommercial/Sea.lean", "x.md"]),
+            self.sweep_node(9, ["elsewhere.md"]),
+            self.sweep_node(10, ["./docs/decisions.md"]),
+            self.sweep_node(11, ["docs/decisions.md"]),
+            self.sweep_node(12, ["docs/decisions.md"], head_ref="bot/sync"),
+            self.sweep_node(13, ["docs/decisions.md"], login="dependabot[bot]"),
+        ]
+        with patch.object(pg, "_gh_request", return_value=self.sweep_page(nodes)) as request, \
+                patch.object(pg, "fetch_pr_files") as fetch:
             overlaps, complete = pg.find_path_overlaps("o/r", 7, self.CURRENT_FILES, {11}, "token")
         self.assertEqual(overlaps, {
             8: ["CnLaw/Semantics/CivilCommercial/Sea.lean", "docs/decisions.md"],
             10: ["docs/decisions.md"],
         })
         self.assertTrue(complete)
-        self.assertEqual([call.args[1] for call in fetch.call_args_list], [8, 9, 10])
+        fetch.assert_not_called()
+        self.assertEqual(request.call_args.args[:2], ("POST", f"{pg.API_BASE}/graphql"))
+        self.assertEqual(request.call_args.args[3]["variables"], {"owner": "o", "name": "r"})
 
-    def test_candidate_file_fetch_budget_is_bounded(self):
-        many = list(range(100, 130))
-        with patch.object(pg, "search_open_pr_numbers", return_value=many), \
-                patch.object(pg, "fetch_pr_files", return_value=[]) as fetch:
+    def test_sweep_paginates_open_prs_and_marks_truncated_file_lists_incomplete(self):
+        page1 = self.sweep_page(
+            [self.sweep_node(8, ["a.md", "docs/decisions.md"], total=150, truncated=True, changed=150)],
+            has_next=True,
+            cursor="c1",
+        )
+        page2 = self.sweep_page([self.sweep_node(9, ["elsewhere.md", "docs/decisions.md"])])
+        with patch.object(pg, "_gh_request", side_effect=[page1, page2]) as request:
+            overlaps, complete = pg.find_path_overlaps("o/r", 7, self.CURRENT_FILES, set(), "token")
+        # The listed first page of a truncated file list is still real evidence,
+        # but the sweep as a whole cannot certify that nothing was missed.
+        self.assertEqual(overlaps, {8: ["docs/decisions.md"], 9: ["docs/decisions.md"]})
+        self.assertFalse(complete)
+        self.assertEqual(
+            request.call_args_list[1].args[3]["variables"],
+            {"owner": "o", "name": "r", "cursor": "c1"},
+        )
+
+    def test_sweep_failure_degrades_without_crashing(self):
+        with patch.object(pg, "_gh_request", side_effect=RuntimeError("rate limited")) as request:
             overlaps, complete = pg.find_path_overlaps("o/r", 7, self.CURRENT_FILES, set(), "token")
         self.assertEqual(overlaps, {})
         self.assertFalse(complete)
-        self.assertEqual(len(fetch.call_args_list), pg.MAX_DUPLICATE_CANDIDATE_FETCHES)
+        request.assert_called_once()
 
-    def test_probe_budget_and_candidate_fetch_failures_mark_incomplete(self):
-        many_files = {"a.md", "b.md", "c.md", "d.md", "e.md"}
-        with patch.object(pg, "search_open_pr_numbers", return_value=[]) as search, \
-                patch.object(pg, "fetch_pr_files") as fetch:
-            overlaps, complete = pg.find_path_overlaps("o/r", 7, many_files, set(), "token")
+    def test_sweep_error_payload_or_missing_file_list_is_incomplete(self):
+        error_page = ({"errors": [{"message": "boom"}]}, {})
+        with patch.object(pg, "_gh_request", return_value=error_page):
+            overlaps, complete = pg.find_path_overlaps("o/r", 7, self.CURRENT_FILES, set(), "token")
         self.assertEqual(overlaps, {})
         self.assertFalse(complete)
-        self.assertEqual(search.call_count, pg.MAX_PATH_SEARCH_PROBES)
-        fetch.assert_not_called()
-        with patch.object(pg, "search_open_pr_numbers", return_value=[8, 9]), \
-                patch.object(
-                    pg, "fetch_pr_files",
-                    side_effect=[RuntimeError("boom"), ["docs/decisions.md"]],
-                ):
-            overlaps, complete = pg.find_path_overlaps(
-                "o/r", 7, {"docs/decisions.md"}, set(), "token"
-            )
+        with patch.object(pg, "_gh_request", return_value=({"data": {"repository": {}}}, {})):
+            overlaps, complete = pg.find_path_overlaps("o/r", 7, self.CURRENT_FILES, set(), "token")
+        self.assertEqual(overlaps, {})
         self.assertFalse(complete)
-        self.assertEqual(overlaps, {9: ["docs/decisions.md"]})
+        missing_files = self.sweep_node(8, ["docs/decisions.md"])
+        missing_files["files"] = None
+        with patch.object(pg, "_gh_request", return_value=self.sweep_page([missing_files])):
+            overlaps, complete = pg.find_path_overlaps("o/r", 7, self.CURRENT_FILES, set(), "token")
+        self.assertEqual(overlaps, {})
+        self.assertFalse(complete)
+
+    def test_sweep_page_budget_and_changed_files_mismatch_mark_incomplete(self):
+        pages = [
+            self.sweep_page([self.sweep_node(100 + index, ["x.md"])], has_next=True, cursor=f"c{index}")
+            for index in range(pg.MAX_DUPLICATE_SWEEP_PAGES)
+        ]
+        with patch.object(pg, "_gh_request", side_effect=pages * 2) as request:
+            overlaps, complete = pg.find_path_overlaps("o/r", 7, self.CURRENT_FILES, set(), "token")
+        self.assertEqual(overlaps, {})
+        self.assertFalse(complete)
+        self.assertEqual(request.call_count, pg.MAX_DUPLICATE_SWEEP_PAGES)
+        # changedFiles larger than the listed paths means the list is truncated
+        # even when the connection claims there is no next page.
+        mismatch = self.sweep_node(8, ["docs/decisions.md"], changed=150)
+        with patch.object(pg, "_gh_request", return_value=self.sweep_page([mismatch])):
+            overlaps, complete = pg.find_path_overlaps("o/r", 7, self.CURRENT_FILES, set(), "token")
+        self.assertEqual(overlaps, {8: ["docs/decisions.md"]})
+        self.assertFalse(complete)
 
     def test_report_matches_statutes_and_merges_path_overlaps(self):
         open_prs = [
@@ -546,6 +542,52 @@ class DuplicateDetectionTests(unittest.TestCase):
             {12: {"statutes": [], "files": files}},
         )
         self.assertIs(sync.call_args.kwargs["complete"], False)
+
+    def test_existing_reminder_survives_while_real_files_still_overlap(self):
+        # Regression: a text search returning zero hits for a shared path must
+        # not clear the warning while another open PR's real changed files
+        # still include that path.
+        existing = {
+            "id": 42,
+            "user": {"login": "github-actions[bot]"},
+            "body": pg.DUPLICATE_COMMENT_MARKER + "\nold warning",
+        }
+        nodes = [self.sweep_node(8, ["docs/decisions.md", "extra.md"])]
+        with patch.object(pg, "_gh_paginate", return_value=[existing]), \
+                patch.object(pg, "_gh_request", return_value=self.sweep_page(nodes)) as request:
+            result = pg.report_duplicate_work(
+                "o/r", 7, "docs: update", ["docs/decisions.md"], "token"
+            )
+        self.assertEqual(result, "updated")
+        patch_call = request.call_args_list[-1]
+        self.assertEqual(patch_call.args[0], "PATCH")
+        body = patch_call.args[3]["body"]
+        self.assertIn("- #8：同路径修改 1 个文件（`docs/decisions.md`）", body)
+        self.assertNotIn("当前没有检测到", body)
+
+    def test_reminder_cleared_only_after_complete_sweep_confirms_no_overlap(self):
+        existing = {
+            "id": 42,
+            "user": {"login": "github-actions[bot]"},
+            "body": pg.DUPLICATE_COMMENT_MARKER + "\nold warning",
+        }
+        nodes = [self.sweep_node(8, ["elsewhere.md"])]
+        with patch.object(pg, "_gh_paginate", return_value=[existing]), \
+                patch.object(pg, "_gh_request", return_value=self.sweep_page(nodes)) as request:
+            result = pg.report_duplicate_work(
+                "o/r", 7, "docs: update", ["docs/decisions.md"], "token"
+            )
+        self.assertEqual(result, "updated")
+        body = request.call_args_list[-1].args[3]["body"]
+        self.assertIn("当前没有检测到", body)
+        with patch.object(pg, "_gh_paginate", return_value=[existing]), \
+                patch.object(pg, "_gh_request", side_effect=RuntimeError("rate limited")) as request:
+            result = pg.report_duplicate_work(
+                "o/r", 7, "docs: update", ["docs/decisions.md"], "token"
+            )
+        self.assertEqual(result, "unchanged")
+        request.assert_called_once()
+
 
 
 class DuplicateCommentTests(unittest.TestCase):
