@@ -160,14 +160,16 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
    - **成员推荐与权限**。维护者可根据 PR、法学复核、有效 Issue 或 Discussion 推荐人选。贡献者墙记录只提供线索，Agent 发出具体邀请须有明确授权。
      - 扩大组织成员准入范围或调整 `triage`、`maintain` 权限须由维护者明确共决并记录。确认前沿用现行标准。
    - **按专业背景移交审查与 `CODEOWNERS` GitHub Teams 路由原则**：[`.github/CODEOWNERS`](../.github/CODEOWNERS) 严禁设置 `*` 通配符或将 Owner 挂到日常语义/文档路径以免造成邮件轰炸。高影响路径统一路由到 GitHub Teams（[Discussions #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739) 第二批）：核心 Lean 内核、校验脚本与工作流路由给 `@lean-cn-law/kernel-and-ci`，宪法与治理文件路由给 `@lean-cn-law/governance`，双语官网页路由给 `@lean-cn-law/site-and-docs`（两张微信群二维码另保留社区负责人）；八大法律部门语义子树、生成骨架、示例、findings、语料与 `docs/mapping/` 等日常路径不再设置 CODEOWNERS 路由，由自动打标与开放审查池承接。涉及实质法学口径分歧、疑难案例裁断或公开定性变更的 PR 与 Issue，仅移交给具备法学专业背景的维护者与领域专家；纯工程基建与条文清晰且通过独立审查的 PR 由工程维护者直接验证并合入。
+   - **法学伙伴协作（按需呼叫部门团队）**：日常语义路径移出 `CODEOWNERS` 后，遇到法条版本与适用前提、但书例外、实务口径分歧、缺陷归类或公开定性争议等需要法学判断的争点时，在 PR 评论或关联 Issue 显式 `@` 对应部门团队，并写清争点、涉及条文与期望首次反馈时间；团队名单、跨部门兜底（`@lean-cn-law/legal-review`）与超时跟进规则见[审查 Skill](../.agents/skills/lean-cn-law-pr-review/SKILL.md)第 5 步。受邀部门团队应及时首次回应（确认承接人与预计反馈时间）；超过约定时间无回应时，由审查者或维护者回帖跟进或协调搭档，不默认视为同意。
 
 2. **高信噪比分流纪律（自动打标与稀缺注意力保护）**
-   - `.github/workflows/triage-and-label.yml` 的打标作业（仅用内置 `GITHUB_TOKEN`、遵循 Fork 只读安全边界），自动为新 Issue（解析 YAML 表单部门下拉项）与 PR（按修改路径）贴上 `dept:*` 与专业轨道标签（`track:lean-engineering`、`track:legal-review`、`track:cross-disciplinary`）；
-   - 同一工作流在上游每小时第 17、47 分钟（UTC）另行检查组织看板 Project #1。归档作业只按 `Status` 选择 `Done / 已完成`，覆盖所有赛道的草稿卡、Issue 和 PR。归档保留字段，可从看板归档页恢复。恢复后若需留在看板上，请在下一轮前更改状态。
+   - `.github/workflows/pr-governance.yml` 直接响应非草稿 PR 事件（仅用内置 `GITHUB_TOKEN`、从受信任 `main` 稀疏检出脚本、绝不检出或执行 PR 代码），按修改路径补齐 `dept:*` 与专业轨道标签（`track:lean-engineering`、`track:legal-review`、`track:cross-disciplinary`）、维护带隐藏标记的跨 PR 撞题预警评论，并刷新 `merge-gate` 提交状态；`bot/` 分支不自动加标签。`.github/workflows/triage-and-label.yml` 保留新 Issue 标签（解析 YAML 表单部门下拉项）、定时对账、草稿提醒与项目归档；
+   - `.github/workflows/triage-and-label.yml` 在上游每小时第 17、47 分钟（UTC）另行检查组织看板 Project #1。归档作业只按 `Status` 选择 `Done / 已完成`，覆盖所有赛道的草稿卡、Issue 和 PR。归档保留字段，可从看板归档页恢复。恢复后若需留在看板上，请在下一轮前更改状态。
    - 启用前用有看板读取权限的 GitHub CLI 运行 `python scripts/archive_project_done.py` 预览。维护者在仓库 Actions secrets 中配置专用的 `PROJECT_ARCHIVE_TOKEN`，授予该组织 Projects 读写权限。未配置时跳过归档。停用时移除该密钥，不影响打标。
-   - 严守三类高信噪比人工标签边界：
+   - 严守四类高信噪比人工标签边界：
      - **`needs-owner-decision`**：（兼容既有自动化脚本保留的原标签名）**仅**用于需**全体 Maintainer 与负责人共同拍板**的战略方向、跨模块架构、公开定性调整、接口兼容性或发布取舍，由相关维护者与负责人直接达成共识并写入 [`docs/decisions.md`](decisions.md)，而非把事项单点丢给某一位特定 Owner；
      - **`needs-legal-review`**：精准标记需要法学专业人士介入裁断的口径分歧与待定性候选；
+     - **`do-not-merge`**：人工暂停合入，用于等待法学复核、作者答复或争议裁断等场景；贴有 `needs-legal-review`、`needs-owner-decision` 或 `do-not-merge` 时 `merge-gate` 状态为 `failure`，解除标签前须在 PR 评论说明依据并确认阻塞已消除；
      - **`good-first-review`**：标记边界清晰、适合新加入法学或工程贡献者首次练手的复核条目。
 
 3. **维护者与负责人常态治理与递归自我改进（RSI）闭环**
@@ -186,4 +188,4 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
 
 从[追踪表](../reports/national_300_semantic_audit/review-ledger.md)查候选、模型和意见。有 GitHub 访问权限时运行 `python scripts/review_ledger.py --pending`，列出 #442–449 尚未关联的评论。核对部门、条目和候选编号后，在 `results/national_300_semantic_audit/review_events.jsonl` 追加链接信息与意见摘要，保留既往记录。类型可用 `claim`（认领）、`opinion`（意见）、`objection`（异议）、`revision`（模型修订）、`decision`（复核处置）。后两者须关联经审查的 PR，并写明改变的前提和处理结果。认领或证明链接本身不决定法学定性。运行 `python scripts/review_ledger.py` 生成表格，再加 `--check` 校验。
 
-`python scripts/repo_rsi_digest.py --hours 168` 的审查队列区分旧版本批准、合并冲突与状态未知。合入前核实最新提交、审查对话及 CI。自动分流在 CI 请求后以主干代码处理，并定期补查缺少赛道标签的 PR。用 `--triage-item 编号 --dry-run` 预览。
+`python scripts/repo_rsi_digest.py --hours 168` 的审查队列区分旧版本批准、合并冲突与状态未知。合入前核实最新提交、审查对话及 CI。PR 自动分流在 PR 事件上以主干代码处理，并由定时任务补查缺少赛道标签的 PR；手动预览用 `python scripts/repo_rsi_digest.py --governance-item 编号 --dry-run`，全量刷新 `merge-gate` 用 `python scripts/repo_rsi_digest.py --merge-gate-backfill --dry-run`（或在 `pr-governance.yml` 的 `workflow_dispatch` 中保持默认 `dry_run=true`）。规则集把 `merge-gate` 设为必需检查前，它只是状态信号；`do-not-merge` 等阻塞标签的合入判断仍由维护者人工核对。
