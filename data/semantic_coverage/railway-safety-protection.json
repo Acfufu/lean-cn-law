@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_05_009",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_siting_split"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_siting_unclassified"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_patrol_routes"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_stop_ground_iff"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_stop_evidence"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_works_both"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_crossing_independence"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_no_laying"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_danger_routes"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_screening_separate"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_grazing_iff"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_grazing_edges"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_grazing_missing"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_interception_ground"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_dispersal_sequence"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_refusal_without_order"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_order_despite_negated_ground"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.Railway.SafetyProtection",
+    "theorem": "CnLaw.Semantics.Economic.Railway.SafetyProtection.rail_no_order_no_refusal"
+  }
+]

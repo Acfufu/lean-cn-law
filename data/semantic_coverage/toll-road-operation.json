@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_05_026",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.delivery_bar"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.delivery_bar_status"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.assigned_origin"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.investment_route"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.opening_conditions"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.assignment_matters"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.excluded_iff"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.term_requirements"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.filing_iff"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.filing_edges"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.filing_without_approval"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.station_paths"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.negotiation_pending"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.recovery_triggers"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.TollRoad.Operation",
+    "theorem": "CnLaw.Semantics.TollRoad.stop_with_unknown_contract"
+  }
+]

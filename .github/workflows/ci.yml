@@ -103,7 +103,8 @@ jobs:
         run: |
           printf '%s\0' \
             scripts/tests/test_site_build.py scripts/tests/test_repo_infra.py \
-            scripts/tests/test_human_readability.py scripts/tests/test_edition_links.py \
+            scripts/tests/test_repo_layout.py scripts/tests/test_human_readability.py \
+            scripts/tests/test_edition_links.py \
             scripts/tests/test_review_ledger.py scripts/tests/test_judicial_links.py \
             scripts/tests/test_ci_scope.py scripts/tests/test_legislation_coverage.py \
             scripts/tests/test_rsi_review_evidence.py scripts/tests/test_sync_contributors.py \

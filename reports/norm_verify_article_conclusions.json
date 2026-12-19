@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": "3d7645a17d0d0206325de0d93797d3b992a3b2bf",
-  "inputFingerprint": "8902622c93e81e5e7d50ca4170d108cd50fbc8f37021f478779db308f62e59a9",
+  "revision": "bcf76ae761c44880560c9c458cc5e40335d00d72",
+  "inputFingerprint": "f12e129571a5dcdb6baa981bd107b42ef219593c1540eec93069be57c6a8bffa",
   "selection": "discovered",
   "articles": [
     {
@@ -2598,6 +2598,150 @@
     {
       "law": "cn_02_016",
       "edition": "2025-10-28",
+      "article": 14,
+      "suffix": 0,
+      "snapshotSha256": "b1a7f0954972e7f84660a847aac91f7e9a1332808d27e8de1e3574a8d4d0fe5b",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_016",
+      "edition": "2025-10-28",
+      "article": 19,
+      "suffix": 0,
+      "snapshotSha256": "b1a7f0954972e7f84660a847aac91f7e9a1332808d27e8de1e3574a8d4d0fe5b",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_016",
+      "edition": "2025-10-28",
+      "article": 20,
+      "suffix": 0,
+      "snapshotSha256": "b1a7f0954972e7f84660a847aac91f7e9a1332808d27e8de1e3574a8d4d0fe5b",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_016",
+      "edition": "2025-10-28",
+      "article": 24,
+      "suffix": 0,
+      "snapshotSha256": "b1a7f0954972e7f84660a847aac91f7e9a1332808d27e8de1e3574a8d4d0fe5b",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_016",
+      "edition": "2025-10-28",
+      "article": 26,
+      "suffix": 0,
+      "snapshotSha256": "b1a7f0954972e7f84660a847aac91f7e9a1332808d27e8de1e3574a8d4d0fe5b",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_016",
+      "edition": "2025-10-28",
+      "article": 27,
+      "suffix": 0,
+      "snapshotSha256": "b1a7f0954972e7f84660a847aac91f7e9a1332808d27e8de1e3574a8d4d0fe5b",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_016",
+      "edition": "2025-10-28",
+      "article": 29,
+      "suffix": 0,
+      "snapshotSha256": "b1a7f0954972e7f84660a847aac91f7e9a1332808d27e8de1e3574a8d4d0fe5b",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_016",
+      "edition": "2025-10-28",
+      "article": 3,
+      "suffix": 0,
+      "snapshotSha256": "b1a7f0954972e7f84660a847aac91f7e9a1332808d27e8de1e3574a8d4d0fe5b",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_016",
+      "edition": "2025-10-28",
+      "article": 42,
+      "suffix": 0,
+      "snapshotSha256": "b1a7f0954972e7f84660a847aac91f7e9a1332808d27e8de1e3574a8d4d0fe5b",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_016",
+      "edition": "2025-10-28",
       "article": 9,
       "suffix": 0,
       "snapshotSha256": "b1a7f0954972e7f84660a847aac91f7e9a1332808d27e8de1e3574a8d4d0fe5b",
@@ -2764,6 +2908,118 @@
       "currentSnapshot": true,
       "owners": [
         "CnLaw.Semantics.Constitutional.VillageElection.Procedure"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_033",
+      "edition": "2025-10-28",
+      "article": 28,
+      "suffix": 0,
+      "snapshotSha256": "0b239e7cc312e813535ea57741412c91d630cdece9b0f0bf9bb19c196420e1e9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_033",
+      "edition": "2025-10-28",
+      "article": 29,
+      "suffix": 0,
+      "snapshotSha256": "0b239e7cc312e813535ea57741412c91d630cdece9b0f0bf9bb19c196420e1e9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_033",
+      "edition": "2025-10-28",
+      "article": 30,
+      "suffix": 0,
+      "snapshotSha256": "0b239e7cc312e813535ea57741412c91d630cdece9b0f0bf9bb19c196420e1e9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_033",
+      "edition": "2025-10-28",
+      "article": 35,
+      "suffix": 0,
+      "snapshotSha256": "0b239e7cc312e813535ea57741412c91d630cdece9b0f0bf9bb19c196420e1e9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_033",
+      "edition": "2025-10-28",
+      "article": 37,
+      "suffix": 0,
+      "snapshotSha256": "0b239e7cc312e813535ea57741412c91d630cdece9b0f0bf9bb19c196420e1e9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_033",
+      "edition": "2025-10-28",
+      "article": 38,
+      "suffix": 0,
+      "snapshotSha256": "0b239e7cc312e813535ea57741412c91d630cdece9b0f0bf9bb19c196420e1e9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_033",
+      "edition": "2025-10-28",
+      "article": 40,
+      "suffix": 0,
+      "snapshotSha256": "0b239e7cc312e813535ea57741412c91d630cdece9b0f0bf9bb19c196420e1e9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions"
       ],
       "status": "sourceUnavailable",
       "material": 0,
@@ -3287,6 +3543,6 @@
   "summary": {
     "covered": 82,
     "total": 23249,
-    "observedConclusions": 135
+    "observedConclusions": 151
   }
 }

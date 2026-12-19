@@ -13,12 +13,15 @@ To turn that insight into a repeatable engineering safeguard, the repository pro
 ## 1. Design Principles: Model-Only, Zero-Residue Isolation, Honest Classification
 
 1. **Strict `def`-vs-`theorem` scope isolation**: A balanced Lean 4 lexer masks line comments (`--`), nested block comments (`/- ... -/`), docstrings (`/-- ... -/`), string literals, and character literals (while preserving prime identifiers such as `x'` and `sv'`). Top-level declarations are segmented cleanly so mutations apply **exclusively inside `def` and `abbrev` bodies** (strictly after top-level `:=` or the first pattern-match `|`), never inside `theorem`, `lemma`, `example`, `structure`, `inductive`, type signatures, or display-only `IO`/`String` helpers.
-2. **Four structured legal-domain mutation operator families**:
+2. **Four core operator families + two extended `--file` operator families**:
    - `comparison_flip`: flips `<`↔`≤` and `>`↔`≥` to test whether statutory inclusive/exclusive endpoints ("以上 / 以下 / 不满 / 超过") are truly constrained by theorems.
    - `threshold_perturb`: perturbs statutory counts, durations, and monetary thresholds by `+1` / `-1`, shifts percentage/rate multipliers (such as `80%` or `3%`), and tests `0 → 1` on zero-value statutory guards (`gainFen = 0`).
    - `guard_branch_swap`: swaps boolean/propositional connectives (`&&`↔`||`, `∧`↔`∨`) and inverts balanced `if ... then ... else ...` branches.
    - `option_branch_omit`: degrades `some <expr>` returns to `none`, drops individual constructors from multi-branch or-patterns when a wildcard fallback exists (such as dropping one statutory applicant from an Article 110 list), and collapses pattern-match arms onto a closed fallback return value.
-3. **Zero in-place repository mutation & isolated downstream `.olean` checks**: The engine never edits files inside the repository. Every mutant compiles inside an ephemeral temporary directory via `lake env lean`. When `--check-downstream` is enabled, surviving mutants are compiled into a temporary `.olean` placed inside a read-only symlink mirror of `.lake/build/lib/lean` and passed via `LEAN_PATH` inside `lake env sh`, verifying direct downstream importers included in the check plan (including generated `NormVerify` entry points that directly import the mutated module, excluding aggregate roots) without touching `.lake/build`. If the generator input `scripts/norm_verify_witnesses.lean` directly imports the mutated module, it is listed separately in `downstream_unchecked_sources` and is not compiled independently.
+   - `fact_status_collapse` (enabled by default in `--file` mode): collapses `.undetermined` outcomes to `.negated` in `FactStatus.and`/`FactStatus.or`, `FactStatus.all`/`FactStatus.any`, and explicit `.undetermined` branches, swaps `and`/`or`, and drops operands—catching weak proofs that only characterize `= .established ↔ ...` without distinguishing `.negated` from `.undetermined`.
+   - `tuple_component_corrupt` (enabled by default in `--file` mode): swaps adjacent or outer components, duplicates the first component over the second, or collapses a secondary component to `.negated` on semantic tuple returns (skipping `LegalModel` source wrappers)—catching proofs that only constrain `.1` or rely on uniform examples.
+   - To preserve byte-exact reproducibility of the historical 8-department benchmark, `--benchmark` and `--check` stay strictly on the 4 core families. `--file` enables all 6 families by default (pass `--core-only` to restrict to the 4 core families, and `--fail-on-survived` to exit non-zero whenever any valid mutant survives or zero valid samples were evaluated).
+3. **Zero in-place repository mutation & isolated downstream `.olean` checks**: The engine never edits files inside the repository. Every mutant compiles inside an ephemeral temporary directory via `lake env lean`. When `--check-downstream` is enabled, surviving mutants are compiled into a temporary `.olean` placed inside a read-only symlink mirror of `.lake/build/lib/lean` and passed via `LEAN_PATH` inside `lake env sh`, verifying direct downstream importers included in the check plan (including generated `NormVerify` entry points that directly import the mutated module, excluding aggregate roots) without touching `.lake/build`. If the generator input `scripts/norm_verify_witnesses.lean` directly imports the mutated module, it is listed separately in `downstream_unchecked_sources` and is not compiled independently. Standalone files under `Tests/Semantics` that directly import the target are also checked. Prepare dependencies with `lake build CnLaw`. Each mutant reaching such a file incurs one additional compilation of the whole test file. Missing baseline dependencies abort the run and do not count as proof rejections.
 4. **Honest 3-way classification (no inflated kill rates)**:
    - `KILLED`: the mutated `def` elaborates cleanly as a valid alternative legal rule, and existing theorems (locally or in direct downstream importers) reject it. Exact rejecting theorem names are recorded.
    - `SURVIVED`: the mutated model compiles cleanly alongside all checked local and downstream theorems—raising an explicit **weak theorem-coverage alert**.
@@ -94,10 +97,11 @@ python3 scripts/semantic_mutation_check.py --check
 python3 scripts/semantic_mutation_check.py \
   --file CnLaw/Semantics/Social/LaborContract/Basic.lean --dry-run
 
-# 3. Run real Lean 4.36.0 mutation testing on one module (including isolated downstream checks)
+# 3. Run real Lean 4.36.0 mutation testing on one module (all 6 operator families + isolated downstream checks;
+#    add --fail-on-survived for non-zero exit on survivors, or --core-only for the 4 core families)
 python3 scripts/semantic_mutation_check.py \
   --file CnLaw/Semantics/Social/LaborContract/Basic.lean \
-  --max-mutants-per-module 24 --jobs 4 --check-downstream
+  --max-mutants-per-module 24 --jobs 4 --check-downstream --fail-on-survived
 
 # 4. Re-run the full 8-department benchmark and refresh committed outputs
 python3 scripts/semantic_mutation_check.py \

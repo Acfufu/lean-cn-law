@@ -1,0 +1,140 @@
+[
+  {
+    "law_id": "cn_04_009",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.cargo_clearance_pair"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.cargo_scope_pending"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.quarantine_port_routes"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.designated_cargo_only"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.unknown_quarantine_direction"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.sanitation_any_ground"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.sanitation_no_ground"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.conveyance_joint_isolation"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.foreign_refusal_order"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.foreign_order_limits"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.quarantine_certificate_basis"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.quarantine_certificate_alternatives"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.transit_evidence_exception"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.transit_supply_checks"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.transit_water_supervision"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.cargo_control_ground_eq"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.cargo_separate_storage_eq"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.cargo_movement_restriction_eq"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.cargo_storage_ground_pending"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.cargo_movement_bar"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.cargo_storage_stages"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.cargo_return_conditions"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Inspection.cargo_incomplete_not_impossible"
+  }
+]

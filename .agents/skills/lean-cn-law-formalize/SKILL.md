@@ -54,7 +54,7 @@ description: "Lean 4 法条形式化建模、漏洞反例证明、语义架构�
 - **纯 Lean 4.36.0**（严格对齐 [`lean-toolchain`](../../../lean-toolchain)）：零 Mathlib、零 `sorry`、零 `admit`、零 `native_decide`、零自定义 `axiom`、零模块顶层 `set_option maxRecDepth`、零编译告警；全部公开定理依赖严格限于 `{propext, Classical.choice, Quot.sound}`。
 - 金额统一采用整数“分”（`Nat` / `Int`），比例与份额采用正分母有理数，杜绝浮点近似；对返回 `Option` 的规则函数实行 fail-closed 防御性校验，并为 `none` 分支与临界值（0、1 分、恰好等于门槛、门槛 ±1）补充全称量化定理（拒绝空真）。
 - **法定自然月/年期间防呆**：凡法条原文按「三个月」「六个月」「一年」「二年」「三年」「五年」等公历月/年计期（而非原文直写「九十日」「一百八十日」），新建或改写语义模型须优先导入 [`CnLaw/Kernel/TimePeriod.lean`](../../../CnLaw/Kernel/TimePeriod.lean)（`Ymd`、`PeriodSpec`、`computePeriodEnd`），**严禁静默硬编码 `90`/`180`/`365`/`730`/`1095`/`1825` 天近似**；确需保留显式近似对照时须标注 `-- time-period-approx-ok: <具体理由>`，并通过 `python scripts/check_time_period_hygiene.py --check-topic --base origin/main` 检查。
-- **自动化边界与算子变异检验**：对关键分支，先从法源和人类给出的场景独立写出期望值，再核对模型输出及下游结果；优先运行确定性、零工作区污染的变异测试引擎 `python scripts/semantic_mutation_check.py --file <path/to/Module.lean> --check-downstream`（详见 [`docs/semantic-mutation-testing.md`](../../../docs/semantic-mutation-testing.md)）验证 `<`/`≤` 等临界条件一旦翻转会被既有定理捕获；超出自动算子范围的法定前提或例外缺失，再在隔离副本验证负控后恢复。若变异未被捕获（`SURVIVED`），补上独立约束或对照例并保留原规则（参见 [Discussion #1739](https://github.com/lean-cn-law/lean-cn-law/discussions/1739)）。
+- **自动化边界、三态与分量变异检验（必读清单）**：编写或修改法律语义模型前，先读 [`proof-and-modeling-checklist.md`](proof-and-modeling-checklist.md)（逐项覆盖 `FactStatus` 三态完整刻画、多分量输出防错接、强克莱尼口径、六类法条语义误区、金额与期间边界、映射作用域头与对抗自攻三问）。对关键分支，先从法源和人类给出的场景独立写出期望值，再核对模型输出及下游结果；优先运行确定性、零工作区污染的变异测试引擎 `python scripts/semantic_mutation_check.py --file <path/to/Module.lean> --check-downstream --fail-on-survived`（详见 [`docs/semantic-mutation-testing.md`](../../../docs/semantic-mutation-testing.md)，默认包含边界比较、阈值扰动、守卫互换、分支省略以及 `FactStatus` 三态塌缩与多分量错接 6 类算子）；超出自动算子范围的法定前提或例外缺失，再在隔离副本验证负控后恢复。若变异未被捕获（`SURVIVED`），补上独立约束或对照例并保留原规则（参见 [Discussion #1739](https://github.com/lean-cn-law/lean-cn-law/discussions/1739)）。
 
 ### 4. 配套规范核查、专用工具与版权防火墙
 - 宣称任何漏洞或空白前，自动核查 `corpus/`、本地 `local_refs/public_domain/`（若存在）或官方公开渠道中的配套司法解释、行政法规、部门规章与登记提交材料规范；
@@ -69,11 +69,11 @@ description: "Lean 4 法条形式化建模、漏洞反例证明、语义架构�
 
 ## 三、零冲突专题 PR 目录与热点隔离
 
-严格遵守专题 PR 隔离边界，避免多人并行合并冲突：
+严格遵守 [`ARCHITECTURE.md`](../../../ARCHITECTURE.md) 顶层目录契约（`python3 scripts/verification/repo_layout.py --check`）与专题 PR 隔离边界，避免多人并行合并冲突：
 
 - **语义模块路径**：`CnLaw/Semantics/<Dept>/<Topic>/<Module>.lean`
   - 可用 `<Dept>` 目录：`Constitution`（宪法本典）、`Constitutional`、`CivilCommercial`、`Administrative`、`Economic`、`Social`、`Ecology`、`Criminal`、`Procedural`、`Shared`（或全网扫描证明置于 `CnLaw/Findings/...`）。
-- **双语分片映射**（必须对称成对提供）：
+- **双语分片映射**（必须对称成对提供，且头部须写明精确模块与命名空间声明如 `模块 CnLaw.Semantics.<Dept>.<Topic>.<Module>，命名空间 <ActualNamespace>`，以便定理图谱绑定并由 `python scripts/theorem_map_build.py --check-topic --base "<base-ref>"` 核查）：
   - 中文：`docs/mapping/<dept>/<topic>.md`
   - 英文：`docs/en/mapping/<dept>/<topic>.md`
   - `<dept>` 对应目录：`constitutional`、`civil-commercial`、`administrative`、`economic`、`social`、`ecology`、`criminal`、`procedural`、`cross-department`。
@@ -100,8 +100,12 @@ description: "Lean 4 法条形式化建模、漏洞反例证明、语义架构�
 python -m pip install -r scripts/search-requirements.txt
 # 1) 提交前（工作区就绪时）：运行全量本地核验
 python scripts/verify_all.py --base "<base-ref>"
-# 2) 变更进入本地 HEAD 后、提请审查（Ready）前：运行增量语义架构门禁（仅检查 base..HEAD 已提交改动；追加或 amend 提交后须重跑）
+# 2) 变更进入本地 HEAD 后、提请审查（Ready）前：运行统一作者侧一键预检（整合映射绑定核查、
+#    语义架构门禁、NormVerify 只读校验、静态高频缺陷排查、可读性测试与定向变异测试）
+python scripts/preflight_pr.py --base "<base-ref>"
+# 如需分步单独复验增量门禁与映射绑定（仅检查 base..HEAD 已提交改动；追加或 amend 提交后须重跑）：
 python scripts/check_semantics_conformance.py --base "<base-ref>"
+python scripts/theorem_map_build.py --check-topic --base "<base-ref>"
 ```
 
 - 在 `main` 或同步分支上执行无基线核验时，`verify_all.py` 改用 `--no-base`，并额外执行 `python scripts/sync_registry.py --check-semantics-imports` 检查全仓语义模块可达性；`check_semantics_conformance.py` 不接受 `--no-base`，全仓盘点请用 `python scripts/check_semantics_conformance.py --inventory`。
@@ -112,7 +116,7 @@ python scripts/check_semantics_conformance.py --base "<base-ref>"
 在创建 PR（或转为 `Ready for review`）前，按 [`.github/PULL_REQUEST_TEMPLATE.md`](../../../.github/PULL_REQUEST_TEMPLATE.md) 与将命中的专项清单做简洁自检，不在 PR 正文预填独立审查结论：
 - **核心三底线（Intent / System / Safety）**：写明源需求（Issue/Discussion/卡片）与可证伪验收边界；反查受影响的文档、Skills、测试与解析器消费者保持同步；零版权书原文、零敏感信息、不手改全局热点与冻结归档。
 - **外发前冷读清洗（读者意识硬闸门）**：PR 标题、正文、Commit 与公开文档必须按 [`../lean-cn-law-clear-writing/SKILL.md`](../lean-cn-law-clear-writing/SKILL.md) 完成零上下文冷读清洗——严禁把私聊临时菜单代号（如“方案 A / 方案 1”“选项一”）、会话指示词（如“刚才说的”“按你推荐的”）、未附语境的裸 `#编号` 或内部黑话带进公开文案（草稿文件可直接用 `python scripts/tests/test_human_readability.py --check-draft <草稿路径>` 预检）。
-- **按改动命中的专项自查**：涉法条与 Lean 建模时自查原文忠实、反隐藏冲突、术语相对性、纯内核零 `sorry`/自定义公理、`verify_all.py --base` 与提交后的 `check_semantics_conformance.py --base`、深度语义覆盖实质门槛（拒绝仅照搬单句固定罚款的浅层占位模型）与双语映射成对同步；涉高影响基建路径时在 PR 正文写明**在途开放 PR 影响评估**与过渡方案（对照 [`../lean-cn-law-pr-review/high-impact.md`](../lean-cn-law-pr-review/high-impact.md)）。
+- **按改动命中的专项自查**：涉法条与 Lean 建模时对照 [`proof-and-modeling-checklist.md`](proof-and-modeling-checklist.md) 自查原文忠实、反隐藏冲突、术语相对性、`FactStatus` 三态完整刻画与多分量逐项锁死、纯内核零 `sorry`/自定义公理、`preflight_pr.py --base`（含 `verify_all.py --base`、`theorem_map_build.py --check-topic`、提交后的 `check_semantics_conformance.py --base` 与定向变异检验）、深度语义覆盖实质门槛（拒绝仅照搬单句固定罚款的浅层占位模型）与双语映射成对同步；涉高影响基建路径时在 PR 正文写明**在途开放 PR 影响评估**与过渡方案（对照 [`../lean-cn-law-pr-review/high-impact.md`](../lean-cn-law-pr-review/high-impact.md)）。
 
 ### 3. 送审与交付
 

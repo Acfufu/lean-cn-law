@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_03_004",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.book_exclusivity_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.book_publisher_performance"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.performer_additional_clearance"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.performer_unlimited_items"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.performer_or_recording_expiry"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.performance_economic_matches_recording"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.neighbouring_missing_dates"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.neighbouring_bad_dates"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.neighbouring_december_boundary"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.tv_video_both_clearances"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.tv_object_changes_requirements"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.tv_audiovisual_owner_only"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.protective_purpose_required"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.five_bypass_grounds"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.bypass_limits_both"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.bypass_bar_conditions"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.bypass_test_no_supply"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.information_edit_exception"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.information_supply_independent"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.information_public_supply_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.NeighbouringRights",
+    "theorem": "CnLaw.Semantics.NeighbouringRights.information_public_supply_status"
+  }
+]

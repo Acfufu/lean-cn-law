@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_07_021",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackSurveySync"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackSurveyNoTrigger"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackMonitoringChain"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackWorksCoverage"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackCultivationPair"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackGullyAlternatives"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackGullyBedRequired"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackShelterCutLimit"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackShelterLoss"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackCountyPlan"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackPlanConflict"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackPlanMissingData"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackProjectScope"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackFarmlandFunding"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackBudgetAndPooling"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackAboveCountyFinance"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackAboveCountyBoundary"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.PlanningMonitoring",
+    "theorem": "CnLaw.Semantics.BlackSoil.PlanningMonitoring.blackUnknownAuthority"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_020",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.training_roles_complete"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.school_professional_training_missing"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.regional_teacher_measures"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.allowance_teacher_routes"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.allowance_scope_exact"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.teacher_subsidy_criteria"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.teacher_subsidy_degree_independent"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.graduate_subsidy_threshold"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.graduate_subsidy_any_destination"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.teacher_subsidy_negated_iff"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.teacher_subsidy_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.rural_teacher_housing_criteria"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.vocational_allowance_housing"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.kindergarten_housing"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.housing_teacher_pending"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.teacher_health_measures"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.local_teacher_access"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.teacher_access_scope_pending"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.teacher_setting_exists"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Teachers.TrainingBenefits",
+    "theorem": "CnLaw.Semantics.Teachers.TrainingBenefits.teacher_settings_all_excluded"
+  }
+]

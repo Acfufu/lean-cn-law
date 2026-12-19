@@ -1,0 +1,20 @@
+## Biotechnology research, risk classification and incident reporting
+
+[Biosecurity Law of the PRC](https://www.mee.gov.cn/ywgz/fgbz/fl/202612/t20261209_1189054.shtml) (`cn_07_018`), [amended and effective 2024-04-26](https://www.forestry.gov.cn/c/www/szxx/559843.jhtml). Module `CnLaw.Semantics.Ecology.Biosecurity.Research`, namespace `CnLaw.Semantics.Biosecurity.Research`.
+
+On 2026-12-18 the cited provisions on the ministry website matched the fixed mirror `lexifina/china-law@8cfb75cf/法律/生物安全法`. The repeal list in [Article 1242 of the Ecological and Environmental Code](https://www.mee.gov.cn/ywgz/fgbz/fl/202603/t20260313_1146496.shtml), effective 2026-08-15, omits this law. The [2026-11-06 decision amending fifteen laws](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) leaves it unchanged. Searches for decisions after 2026-08-28 found no later amendment or repeal.
+
+| Article | Conditions and consequences | Theorems |
+| --- | --- | --- |
+| 35 | The entity must take preventive measures and establish systems for training, follow-up checks and periodic reporting. This checks only the named safeguards. An absent or uncertain entity qualification leaves performance unresolved. | `safeguards_iff` |
+| 36(1) | Both paragraphs of Article 38 apply to high and medium risk. An unknown class leaves both applicability and performance unresolved. | `scope_iff`, `unclassified` |
+| 37(1)–(2) | Compliance with safety rules, classification, monitoring changes and timely response are cumulative. Low risk falls outside both paragraphs of Article 38 but still requires timely response. | `ordinary_iff`, `low_still_requires_response` |
+| 38(1) | Domestic formation, lawful establishment and legal personality are cumulative. Approval or filing must satisfy the applicable procedure. Filing for medium-risk work cannot cure missing legal personality. | `entry_iff`, `filing_cannot_replace_person` |
+| 38(2) | Assessment, a risk control plan and an emergency plan are checked separately from authorization formalities. | `planning_iff` |
+| 39(1)–(2) | For listed important equipment or special biological factors, purchase or introduction meets the traceability trigger. Registration, traceability and filing with the relevant State Council department are cumulative. Individuals may neither buy nor possess them. Possession alone does not meet the first trigger. | `listed_iff`, `personal_purchase`, `trace_iff` |
+| 41 | When a relevant State Council department finds a risk while evaluating an application of biotechnology, it must take timely and effective remedial and control measures. The trigger preserves the finding regardless of performance. Both outputs remain unresolved if the actor is outside this scope or its status is unclear. | `application_iff`, `wrong_authority`, `application_trigger_status` |
+| 50 | For the laboratory’s founding entity, prompt control under the emergency plan and reporting under national rules are assessed independently. A duty is outstanding exactly when a risk is established and nonperformance is confirmed. Ruling out all risks or confirming performance rules out an omission. Other cases remain unresolved. For other or unidentified actors, the event is still assessed and both duties remain unresolved. | `incident_iff`, `other_risk`, `missing_control`, `incident_control_status`, `incident_report_status`, `incident_outside_founder` |
+
+Each check concerns one activity or event. Unverified or conflicting evidence leaves that fact unresolved. Classification, applicable procedures, list status, timeliness and effectiveness require external findings. The model does not decide whether a prohibited purchase requires subsequent filing.
+
+Article 14 supplies the monitoring framework. The existing Regime module covers Article 15 assessment triggers and Article 29 reporting. Article 37 alone does not impose automatic suspension and reporting whenever a risk appears. Articles 41 and 50 distinguish the department from the founding entity. No statutory defect is asserted.

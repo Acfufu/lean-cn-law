@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_07_025",
+    "article": "21",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.project_split"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "25",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.waste_iff"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.technology_iff"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.recovery_iff"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.return_paths"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.retirement_iff"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.conflicting_sequence"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.activities_absent"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.permit_scope"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.permit_review"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.permit_exception"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.readiness_iff"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "46",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.accident_trigger"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "46",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.response_iff"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "48",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.export_harm"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "48",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.export_no_harm_iff"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "48",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LicensingAndResponse.export_harm_undetermined_iff"
+  }
+]

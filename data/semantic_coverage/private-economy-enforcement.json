@@ -1,0 +1,158 @@
+[
+  {
+    "law_id": "cn_05_068",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.request_duty"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.request_gap_status"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.request_gap_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.reply_alone"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.proportion_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.other_measure_harm"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.imposed_first"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.mandatory_conflict"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.conflicting_harm"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.ordinary_check"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.ordinary_random_status"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.ordinary_publication_status"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.exception_pending"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.independent_checks"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.application_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.repair_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.liberty_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.minimal_disruption"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.excess_remedies"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.property_compensation_status"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.property_compensation_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.property_discipline"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.outside_restraint"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.remote_correction"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.other_remote_breach"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Enforcement",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Enforcement.overlapping_measures"
+  }
+]

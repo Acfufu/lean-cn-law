@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_02_043",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.sanction_first_response"
+  },
+  {
+    "law_id": "cn_02_043",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.sanction_second_response"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.founded_requires_adoption"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.defence_bar"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.decision_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "45",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.written_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.service_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.recusal_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.superior_difference"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.direct_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.sanction_direct_local"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.sanction_direct_higher"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.sanction_direct_unconfirmed"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.application_split"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.independent_protections"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.sanction_suspension_status"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.sanction_aggravation_status"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionProcedure.impact_required"
+  }
+]

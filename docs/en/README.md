@@ -14,8 +14,11 @@ Central navigation map for the `lean-cn-law` documentation system, strictly sepa
 ## 2. Engineering & Contributor Manuals (Timeless)
 - [`CONTRIBUTING_EN.md`](../../CONTRIBUTING_EN.md) — **3-Minute No-Code Lawyer/Student Guide (Human-in-the-Loop)**, collaboration rules, and Lean 4 / Python PR verification.
 - [`.agents/skills/README.md`](../../.agents/skills/README.md) — **Official Agent Skills Suite & 3-Sentence Prompt**: unified triage, legal review, high-autonomy Lean 4 formalization, domain/statute lead coordination, progressive diff-driven PR audit, RSI governance, and reader-aware clear writing.
-- [`docs/architecture.md`](../architecture.md) — Formal kernel, departmental layout (`CnLaw/Semantics/<Dept>/`), multi-interpretation, interpretive authority, and spatiotemporal validity overview.
+- [`ARCHITECTURE.md`](../../ARCHITECTURE.md) — **Canonical Repository Layout & Architectural Invariants** (Chinese with English summary): top-level directory contracts, casing rules, cross-layer boundaries, and CI layout checks.
+- [`docs/architecture.md`](../architecture.md) — Early four-layer formalization design and alignment notes with `lexifina/lean-us-law` and `lexifina/china-law`.
 - [`developer-guide.md`](developer-guide.md) — Toolchain setup, verification pipeline, sharded builds, offline citation index, and statute onboarding.
+- [`docs/runbooks/national-z3-replay.md`](../runbooks/national-z3-replay.md) — **Operational Runbooks (`docs/runbooks/`)**: weekly national Z3 boundary replay scope, failure triage, and local verification.
+- [`docs/tooling/`](../tooling/) — **Offline Tooling Contracts (`docs/tooling/`)**: model-boundary replay, Norm annotation agreement, and blind source sampling specs.
 - [`corpus-and-kernel-internals.md`](corpus-and-kernel-internals.md) — **Specialist Reference**: NPC catalogue reconciliation, pinned corpus positions & dotted articles, temporal organization/calendar/allocation kernels, and `NormVerify` incremental gates.
 - [`maintainer-playbook.md`](maintainer-playbook.md) — Flat co-ownership & active stewardship, PR triage, progressive diff-driven PR review overview, fork CI approval, CODEOWNERS routing, Maintainer & Lead RSI governance ([`scripts/repo_rsi_digest.py`](../../scripts/repo_rsi_digest.py)), and release management.
 - [`docs/external-identifiers.md`](../external-identifiers.md) — Cross-jurisdiction identifiers (`/cn/...`) and `awesome-formal-law` schema alignment.

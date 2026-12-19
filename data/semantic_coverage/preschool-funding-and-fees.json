@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_04_080",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.service_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.conflicting_evidence"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.application_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.application_not_status"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.maker_boundary"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.funding_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.split_steps"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.separate_delegations"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.investigation_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.investigation_actor"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.price_scope"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.unknown_garden"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.annual_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.annual_after_private_audit"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.subsidy_pivotal"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.attribution_pending"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.discipline_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.attributed_correction_eq_shortfall"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFees.correction_only"
+  }
+]

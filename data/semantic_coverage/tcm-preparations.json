@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_04_063",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.scope_difference"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.handling_iff"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.management_matters"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.breach_iff"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.both_absent"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.discretion_iff"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.disputed_role"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.seriousness_separate"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.detention_range_iff"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.missing_days"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.duration_edges"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.eligible_iff"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.practice_use_iff"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.knowledge_alone"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.collected_only_disagreement"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.tcm_separate_export"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.tcm_combined_export"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.tcm_collected_only_exports"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.classic_iff"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.simplified_iff"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations",
+    "theorem": "CnLaw.Semantics.TCM.Preparations.conditions_still_needed"
+  }
+]

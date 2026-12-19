@@ -4,6 +4,20 @@
 
 Ask your agent to pick an unclaimed lead with an observable outcome, search for both supporting and contrary decisions, and prepare a redacted evidence note. Identify AI assistance. Only publish or claim with authorization. Leave independent doctrinal review and disposition to people.
 
+## Prepare a departmental brief
+
+Run these commands from the repository root. The first prints ten criminal law leads in Chinese. The second prints all reference checks as JSON.
+
+```sh
+python -X utf8 scripts/export_expert_brief.py --department 刑法 --limit 10
+python -X utf8 scripts/export_expert_brief.py --queue reference --limit 0 --json
+```
+
+The brief rebuilds the deduplicated ledger and applies the review portal’s availability rules. Department counts precede the queue filter and the default limit of 100. Omit the department for all departments. This does not claim work or change a disposition.
+
+1. General questions (`review`) come first, followed by possible modelling errors flagged by the practice snapshot (`model`), then old agency names and broken references (`reference`). A model flag takes precedence but retains the reference warning. Check the applicable edition, date and replacement authority before drawing any conclusion about repeal.
+2. Within each group, prioritize leads marked as remaining risks or successful use, then high ledger priority, then recorded Lean evidence. Break ties by source-qualified ID. Only exact IDs link to the [practice snapshot](../../../reports/practice-review/README.md). Missing evidence is unknown. Both the snapshot and proof scope require independent review.
+
 ## Claim one factual question
 
 Check the [current ledger](../../../results/unified_defects_ledger.json), aliases, [review history](../../../reports/national_300_semantic_audit/review-ledger.md), open PRs, original thread and [Project #1](https://github.com/orgs/lean-cn-law/projects/1). A historical example may already be taken. To export a local question, choose an unused output path and check the returned ID. Exporting does not reserve work.

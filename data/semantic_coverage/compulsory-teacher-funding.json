@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_04_008",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.compulsory_fee_trigger"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.teacher_rank_separation"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.teacher_mean_exact"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.teacher_mean_negated_iff"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.teacher_mean_missing"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.teacher_mean_fen"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.teacher_special_allowance_eq"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.teacher_area_allowance_eq"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.teacher_allowances_both"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.teacher_scope_unconfirmed"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.school_financing_complete"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.school_funder_unverified"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.school_financing_open"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.special_school_strict"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.special_school_rate_negated_iff"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.special_school_rate_fen"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.special_school_rate_missing"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.school_fund_prohibitions"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.school_levy_independent"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.private_school_fee_priority"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.TeacherFunding.private_school_fee_reserved"
+  }
+]

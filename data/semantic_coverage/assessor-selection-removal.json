@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_02_044",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_positive_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_age_edges"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_occupation_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_occupation_negated_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_history_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_history_negated_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_screening_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_screening_raw_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_screening_occupation_pending"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_education_open"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_quota_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_quota_edges"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_initial_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_initial_edges"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_second_draw_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_fifth_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_fifth_edges"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_term_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_term_edges"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_referral_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_referral_scope"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.SelectionRemoval.assessor_bar_pending"
+  }
+]

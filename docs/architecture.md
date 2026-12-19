@@ -1,5 +1,7 @@
 # 技术架构与 `lexifina/lean-us-law` 对标说明
 
+> **文档定位说明**：全仓现行顶层目录契约、命名规则、跨层不变量与 CI 布局门禁已统一维护在根目录 [`ARCHITECTURE.md`](../ARCHITECTURE.md)。本文保留项目早期确立的“全条文自动骨架 + 精装语义 + 修法补丁”四层形式化设计以及与 `lexifina/lean-us-law`、`lexifina/china-law` 的对标说明，供技术背景参考。
+
 本仓库采用**“全条文自动骨架（Skeleton）+ 核心条款精装语义（Showroom）+ 修法补丁验证（Patch）”**的三层递进架构，在工程规范与数据模式上直接对标 [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law) 与 [`lexifina/china-law`](https://github.com/lexifina/china-law)。
 
 ---

@@ -1,11 +1,11 @@
-# Track E — 工程、数据与自动化专项清单
+# 工程与自动化专项清单
 
 > **仅当 PR 改动 Python 脚本、单测、CI/工作流、语料清单、JSON/JSONL 台账或生成器时读取本文件。**
 
 ## 一、脚本、测试与生成物隔离
 
 1. **Fail-Closed 与边界回归**：Python 变更具备 fail-closed 输入校验、明确错误退出与正反单元测试——涵盖异常路径、缺失字段与部分抓取/截断状态，绝不把“数据缺失或未抓全”静默当成“通过或为空”。
-2. **文件与环境卫生**：全量变更 UTF-8（无 BOM）+ LF（`\n`）换行，无硬编码本地绝对路径、无密钥/令牌泄露、无多余临时文件污染。
+2. **文件与环境卫生**：全量变更 UTF-8（无 BOM）+ LF（`\n`）换行，无硬编码本地绝对路径、无密钥/令牌泄露、无多余临时文件污染；新增文件与目录落点须符合 [`ARCHITECTURE.md`](../../../../ARCHITECTURE.md) 契约并通过 `python3 scripts/verification/repo_layout.py --check`（正式生产脚本严禁读取 `scripts/tests/` 或 `tests/` 测试样本）。
 3. **全局自动生成文件隔离**：常规专题 PR 严禁手改由自动化流水线统一刷新的全局文件（`CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`results/unified_defects_ledger.json`、`site/assets/{defects_ledger,contributors}.json`、`docs/{,en/}legal-mapping.md`、`docs/{,en/}STATUS.md`、`README*.md` 自动同步块、`site/{,en/}{index,docs/dashboard,defects/index,research/phase-3}.html`），并通过 `--check-topic --base <40位完整SHA>` 隔离校验。
 
 ## 二、CI 与 GitHub Actions 工作流（仅改动 `.github/workflows/` 或 `scripts/verification/` 时必查）

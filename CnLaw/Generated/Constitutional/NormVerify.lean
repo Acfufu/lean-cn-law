@@ -74,7 +74,29 @@ def CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12 : CnLawNormVe
 
 -- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",85,0,"3","市辖区、不设区的市的人民政府，经上一级人民政府批准，可以设立若干街道办事处，作为它的派出机关。"],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.DispatchedOrgans"],"spans":[[0,3],[4,9],[32,37]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",3,0,"2","居民委员会的设立、撤销、规模调整，由街道办事处提出，报不设区的市、市辖区的人民政府批准。"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[17,25],[26,43]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",3,0,"2","由街道办事处提出，报不设区的市、市辖区的人民政府批准。"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[0,8],[9,26]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",9,0,"1","居民委员会根据需要设人民调解、治安保卫、公共卫生、环境和物业管理、老年人和妇女儿童工作等委员会。"],"owners":["CnLaw.Semantics.Constitutional.GrassrootsAutonomy.Organizations"],"spans":[[2,5],[10,14],[15,19],[20,24],[25,32],[33,47]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",14,0,"1","由本社区全体有选举权的居民或者由每户派代表选举产生；根据居民意见，也可以由居民代表选举产生。"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[0,13],[15,25],[26,45]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",24,0,"1","居民会议或者居民代表会议"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[0,4],[6,12]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",24,0,"1","居民委员会成员出缺，可以通过居民会议或者居民代表会议补选。"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[14,18],[20,26]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",26,0,"2","十分之一以上的年满十八周岁居民、户的代表或者三分之一以上的居民代表"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[0,15],[16,20],[22,33]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",26,0,"2","有十分之一以上的年满十八周岁居民、户的代表或者三分之一以上的居民代表提议，应当召集居民会议。"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[1,16],[17,21],[23,34]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",27,0,"1","全体十八周岁以上的本社区居民或者户的代表"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[0,14],[16,20]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",27,0,"1","居民会议应当有全体十八周岁以上的本社区居民或者户的代表的过半数参加。"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[7,21],[23,27]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",42,0,"1","居民委员会开展本社区公益活动或者社区服务项目，可以向街道办事处以及不设区的市、市辖区的人民政府申请经费支持，也可以根据自愿原则向居民或者受益的驻社区单位筹集资金"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[64,66],[68,76]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",42,0,"1","居民或者受益的驻社区单位"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[0,2],[4,12]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_033","2025-10-28",9,0,"1","村民委员会根据需要设人民调解、治安保卫、公共卫生、人居环境、老年人和妇女儿童工作等委员会。村民委员会成员可以兼任下属委员会的成员。人口少的村的村民委员会可以不设下属委员会，由村民委员会成员分工负责有关工作。"],"owners":["CnLaw.Semantics.Constitutional.GrassrootsAutonomy.Organizations"],"spans":[[2,5],[10,14],[15,19],[20,24],[25,29],[30,44],[45,64],[65,102]],"unmappedClauses":[]}
 

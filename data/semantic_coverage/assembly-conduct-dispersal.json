@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_02_015",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_prohibited_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.procession_traffic_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.procession_reroute_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.procession_distinct_roles"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_departure_clear"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_departure_established_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_departure_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_order_breach_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_permit_ground"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_stop_grounds"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_other_only"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_danger_despite_unknown"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_order_authority"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_dispersal_steps"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_personal_refusal"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_notice_conflict"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_other_no_escalation"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_direct_grounds"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_nonparticipant"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.ConductDispersal",
+    "theorem": "CnLaw.Semantics.Assembly.ConductDispersal.assembly_independent_paths"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_02_050",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.exclusion_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.management_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.late_consultation"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.controls_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.distinct_zones"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.barred_zone_and_person"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.barrier_line_conditions"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.barrier_plan_approvals"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.barrier_checks"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.plan_without_consultation"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.establishment_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.passage_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.unresolved_actor"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.different_routes"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.emergency_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.war_requires_impact"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.closure_without_notice"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.participation_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.conflicting_roles"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderManagement",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderManagement.approval_and_notice"
+  }
+]

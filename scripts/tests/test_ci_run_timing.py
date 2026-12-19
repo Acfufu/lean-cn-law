@@ -35,6 +35,18 @@ class TimingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "duplicate job IDs"):
                 timing.report([run])
 
+    def test_success_without_jobs_is_not_zero_execution(self):
+        run = dict(id=1, event="push", conclusion="success", created_at=at("00:00:00"),
+                   updated_at=at("00:01:00"), jobs=[], cancelled_before_start=0)
+        with self.assertRaisesRegex(ValueError, "1: successful run has no jobs"):
+            timing.report([run])
+        cancelled = dict(run, conclusion="cancelled", cancelled_before_start=1)
+        self.assertIn("Observed job seconds: 0; unknown durations: 0; cancelled before start: 1",
+                      timing.report([cancelled]))
+        job = dict(id=2, name="verify", created_at=at("00:00:00"), started_at=at("00:00:01"),
+                   completed_at=at("00:00:01"), steps=[], cache=[])
+        self.assertIn("| success | 60 | — | 0 | 0 |", timing.report([dict(run, jobs=[job])]))
+
     def test_unknown_durations_do_not_become_zero(self):
         self.assertIsNone(timing.seconds(None, at("00:00:00")))
         self.assertIsNone(timing.seconds(at("01:00:00"), at("00:00:00")))

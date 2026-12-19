@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_04_073",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.equipment_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.halt_need"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.scope_pending"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.handheld_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.different_thresholds"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.serious_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.independent_grounds"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.warning_difference"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.warning_disagreement"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.coast_procedure_status"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.coast_procedure_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.coast_warning_pending"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.direct_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.exception_pivotal"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.urgent_agreement"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.restraint_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.referral_pending"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.equipment_stop_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.weapon_stop_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.cessation_alone"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.report_split"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.inconsistent_reports"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.immediate_report_status"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Weapons",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Weapons.written_report_status"
+  }
+]

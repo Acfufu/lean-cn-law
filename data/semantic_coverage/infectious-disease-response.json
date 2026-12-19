@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_04_015",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.publicReportDuty_eq_discovery_or"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.public_routes"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.verification_trigger"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.completion_iff"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.seconds_limit"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.verification_edges"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.missing_destination"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.notice_stages"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.mutualNoticeDuty_eq_relationship_or"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.mutual_iff"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.related_only"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.site_iff"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.area_limit"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.inconsistent_area"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.assistance_iff"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.wrong_recipient"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.advance_iff"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.concurrent_report"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Response",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Response.contradictory_receipt"
+  }
+]

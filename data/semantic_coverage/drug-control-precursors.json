@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_04_051",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.cultivation_iff"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.control_without_prohibition"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.response_split"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.committee_compliance"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.government_response_eq"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.village_response_eq"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.resident_response_eq"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.response_without_confirmed_discovery"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.removal_iff"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.inconsistent_refusal"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.common_activities"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.distinct_activities"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.incident_compliance"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.investigation_split"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.evidence_alone"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.inspection_iff"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.wrong_inspector"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.venue_independence"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.venue_unknown"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.collection_iff"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Precursors",
+    "theorem": "CnLaw.Semantics.DrugControl.Precursors.third_party_funds"
+  }
+]

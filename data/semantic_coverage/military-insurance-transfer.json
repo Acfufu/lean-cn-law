@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_06_021",
+    "article": "13",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.discharge_grant_iff"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.enlistment_pension_complete"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.enlistment_medical_independent"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_premium_both"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_inbound_joint"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.military_inbound_unverified"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_exit_either"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_exit_pending"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_exit_complete"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_exit_negated_iff"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_exit_unknown_event"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_exit_one_known"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_exit_discharge_complete"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_credit_missing"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_credit_sum"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_credit_edges"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_stop_any"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_subsidy_clear"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_stop_independent"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_uninsured_no_subsidy"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Transfer",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.Transfer.spouse_refusal_pending"
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_03_014",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.investor_prelicence_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.prelicence_actor_unconfirmed"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.branch_steps_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.branch_applicant_unconfirmed"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.branch_filing_sequence"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.branch_filing_without_approval"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.branch_bearer_basis"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.branch_misdirected_filing"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "21",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.proprietor_accounts_complete"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "21",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.proprietor_accounts_pending"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.proprietor_employee_complete"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.proprietor_hiring_unconfirmed"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.proprietor_pay_deficiency"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.proprietor_insurance_participation"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.proprietor_insurance_confirmed_both"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.proprietor_insurance_complete"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.proprietor_insurance_scope"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.proprietor_payroll_without_contribution"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.proprietor_named_rights_independent"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.proprietor_other_right_basis"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Operations.proprietor_rights_pending_source"
+  }
+]

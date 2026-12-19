@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_033",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_construction_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_outage_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_facility_ban_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_move_only"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_environment_independent"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_local_relay_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_operator_relay_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_relay_unverified"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_distinct_recipients"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_prediction_written_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_receipt_omission_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_anomaly_routes"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_predicted_place_only"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_anomaly_response_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_pre_submission_omission"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_pre_submission_omission_undetermined"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_pre_submission_omission_negated"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_pre_submission_trigger"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_review_conflict"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.QuakeMonitoring.Forecast",
+    "theorem": "CnLaw.Semantics.QuakeMonitoring.Forecast.quake_review_uncertain"
+  }
+]

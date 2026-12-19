@@ -1,0 +1,140 @@
+[
+  {
+    "law_id": "cn_02_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_filing_cutoff"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_missing_lead"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_extraordinary_materials"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_regular_filing"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_withdrawal_trigger"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_feedback_written"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_execution_cutoff"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_execution_neighbors"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_execution_missing"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_petition_complete"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_petition_neighbors"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_petition_listed_iff"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_petition_negated_iff"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_petition_unverified"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_unlisted_target"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_review_choice"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_answer_actor"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_answer_mismatch"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_report_alternatives"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_written_distribution"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_follow_up_routes"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_participation_scope"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure",
+    "theorem": "CnLaw.Semantics.NpcscRules.SessionProcedure.npcsc_unknown_forum"
+  }
+]

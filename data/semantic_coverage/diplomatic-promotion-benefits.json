@@ -1,0 +1,140 @@
+[
+  {
+    "law_id": "cn_04_054",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipPromo_routes"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipPromo_screen"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipPromo_delay"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipPromo_conflict"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipPromo_bar"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipPay_basis"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipSpouse_approval"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipSpouse_end"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipSpouse_recall"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipLeave_basis"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipLeave_grade"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipSpouse_staff"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipSpouse_workResult"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipSpouse_workStage"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipSpouse_return"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipSpouse_protection"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipSpouse_inconsistent"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipSpouse_visit"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipSpouse_benefits"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipSpouse_visitProvision"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipSpouse_distinct"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipChild_approval"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits",
+    "theorem": "CnLaw.Semantics.DiplomaticService.PromotionBenefits.dipChild_pending"
+  }
+]

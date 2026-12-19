@@ -1,0 +1,158 @@
+[
+  {
+    "law_id": "cn_02_016",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.scale_routes"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.scale_missing"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.scale_missing_established_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.approval_route"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.opinion_scope"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.turnout_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.turnout_unusable"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.request_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.recall_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.recall_invalid"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.petition_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.notice_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.notice_missing"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.notice_missing_established_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.assembly_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.resident_assembly_invalid"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.resident_assembly_empty_turnout"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.delegate_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.delegate_assembly_invalid"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.delegate_assembly_empty_turnout"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.two_thirds"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.distinct_bases"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.vacancy_route"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.remainder_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.no_remainder"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance",
+    "theorem": "CnLaw.Semantics.ResidentsCommittee.Governance.collection_iff"
+  }
+]

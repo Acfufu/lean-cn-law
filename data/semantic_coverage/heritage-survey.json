@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_04_056",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_county_endpoint"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_wrong_organizer"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_department_field"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_record_requirements"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_transfer_recipient"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_secrecy_boundary"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_sharing_without_access"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_local_criteria"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_list_authority_unknown"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_list_other_body"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_regional_route_status"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_region_approval"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_plan_before_approval"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_regional_safeguards"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_spatial_duty"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_spatial_performance"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_spatial_trigger"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_discipline_grounds"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_discipline_confirmed_staff"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_discipline_conditions"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_discipline_outside"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Survey",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Survey.heritage_discipline_conflict"
+  }
+]

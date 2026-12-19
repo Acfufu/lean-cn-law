@@ -228,6 +228,7 @@ class RepoInfraTests(unittest.TestCase):
         self.assertEqual(patterns.get("/site/"), ["@lean-cn-law/site-and-docs"])
         for route in (
             "/AGENTS.md",
+            "/ARCHITECTURE.md",
             "/GOVERNANCE.md",
             "/LICENSE",
             "/docs/decisions.md",

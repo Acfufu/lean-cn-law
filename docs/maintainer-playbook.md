@@ -29,6 +29,14 @@
 
 ---
 
+### 并行审查与协助修订
+
+1. **先看影响。** 优先处理阻碍多份 PR 的基建、数据和法学复核工具。调整公共规则前，抽查受影响的在途 PR，说明过渡安排。优先处理仍须满足全部审查与合入条件。
+2. **按证据提醒。** `scripts/nudge_stale_drafts.py` 默认在 CI 汇总成功且计时满 4 小时，或计时满 24 小时后提醒。计时取 PR 创建与最近推送两者中较晚的时间，缺少推送时间时用提交时间。标题、可见正文或标签中的 `保留草稿`、`请勿接管`、`WIP` 等可停止提醒。脚本无法据此判断作者是否已在评论中回应。
+3. **核实当前提交。** 核对退修对应的提交、作者回复和必需检查。只读摘要中的 `checks_detail=FAILURE` 要求当前提交汇总失败、两个必需检查各有唯一且明确的终态，至少一项失败或超时。`OTHER` 不足以认定失败。仅有冲突或普通评论时人工核实。提醒、分支可写或检查失败均不授予接管权限。获明确委托参与修订者保留作者署名，交由未参与修改者独审。
+4. **区分实现、证明和法源。** 以证明不足退修须列明核心承诺、可达输入和全部相关定理仍允许的错误结果。等强证明或范围外增强不阻塞。反复出现的问题先用正反例试验本地检查，评估误报、漏报和耗时，再讨论是否纳入 CI。外部 Fork 的差异须先完整审阅，执行待审代码时隔离凭证与写权限。
+5. **向反馈人说明结果。** 对邮件或口述意见先确认公开范围与署名，按[复核台账](review/README.md)记录，核对模型影响并回传修订结果。公开摘要引用可复算的快照，清楚区分机器线索与已确认结论。
+
 ## 一、PR 接收与分流规范
 
 1. **Draft PR 边界原则**
@@ -46,6 +54,8 @@
 5. **外部 Fork PR 的 GitHub Actions 核准**
    - 当贡献者从外部 Fork 推送修改或维护者向可写 Fork 分支追加修订提交时，GitHub Actions 可能显示 `action_required` 待审批状态。
    - **安全铁律**：先完整审阅该 Fork PR 的代码差异（确认无恶意工作流、篡改脚本或越权行为），再通过 `gh api -X POST repos/lean-cn-law/lean-cn-law/actions/runs/<run_id>/approve` 放行执行，严禁盲目审批未读代码。
+   - **隔离复验**。记录基线与待审提交的完整哈希。只在一次性隔离环境运行已审阅的代码，使用干净的用户目录和只读源码副本，构建输出另放临时目录。不要挂载宿主凭证、代理套接字、共享可写缓存或容器管理接口。预置依赖后断网，用合成标记确认宿主环境、Git 配置和挂载未透传。无法确认隔离时保留未核项，记录原因，不打印凭证。提交变化后重新核对差异。
+   - 从可信主干运行 `python -m unittest discover -s scripts/tests -p test_fork_isolation.py`。这项[离线回归](../scripts/tests/test_fork_isolation.py)核对两个验证作业、手动状态回写和分诊回调的工作流配置。核准前另核待审差异，确认验证脚本未获得令牌、回写作业不运行待审代码、分诊仅检出主干。关闭 Git 凭证持久化不能证明运行环境无凭证，配置检查和隔离实测分别记录。
 6. **高影响仓库基建变更的治理对称原则（含紧急维护豁免）**
    - 凡修改全仓级 CI 与工作流（`.github/workflows/`）、核心验证门禁脚本（如 `scripts/verify*`、`scripts/check_*`、`scripts/verification/`、`scripts/sync_registry.py`）、仓库目录架构、核心内核（`CnLaw/Kernel/`）或官方 Agent Skills（`.agents/skills/`）的 PR，**在合入前必须获得至少 1 名非作者独立审查者的复核确认（`VERDICT: CONVERGED`），禁止任何维护者或 Owner 零审查直接自合**。
    - 此类 PR 须在描述中明确说明**对在途开放 PR 的影响范围**；若引入新的强制校验门禁或目录结构迁移，应提供过渡窗口或迁移指引，避免突然阻塞大批在途社区 PR。
@@ -69,9 +79,9 @@ python scripts/preview_merge.py branch-a branch-b
 
 本节仅提供人类维护者视角的治理概览，**完整可执行细则、各专项清单与机器解析契约统一维护在 [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md)（单一数据源，不在本手册重复抄写，避免上下文膨胀与口径漂移）**：
 
-1. **一审只读独立、按 diff 渐进披露**：实质性 PR 转为 `Ready for review` 后，由一名未参与撰写的独立审查者（人工或独立只读子智能体）对照最新 40 位 `HEAD` 审查完整差异——必查三项核心底线（**`Intent` 意图对齐**、**`System` 全系统对齐**、**`Safety` 安全与宪法底线**），并**仅加载本次 diff 实际命中的专项清单**（`S` 法律语义 / `K` Lean 内核 / `E` 工程数据与 CI / `W` 对外出版与双语站点 / `G` 治理与 Agent 协作；触及高影响路径时额外加载独立 **`High-Impact`** 清单），杜绝对纯文档或纯工程 PR 机械套用无关维度。
+1. **一审只读独立、按 diff 渐进披露**：实质性 PR 转为 `Ready for review` 后，由一名未参与撰写的独立审查者（人工或独立只读子智能体）对照最新 40 位 `HEAD` 审查完整差异——必查三项核心底线（**意图对齐**、**全系统对齐**、**安全底线**），并**仅加载本次 diff 实际命中的专项清单**（法律语义 / Lean 内核 / 工程与自动化 / 文档与站点 / 治理与协作；触及高影响路径时额外加载独立**高影响基建**清单），杜绝对纯文档或纯工程 PR 机械套用无关维度。
 2. **法学维护者零代码转译**：凡改动 Lean 法律语义，审查者须先输出平实中文《法条—前提—结论对照表》；若读到实务反例争议，须从反例回查法定前提并重跑原反例与正面场景。
-3. **可选流程改进建议（Micro-RSI）、作者整改闭环与审合一体收口**：每轮审查顺带判断是否暴露重复协作摩擦或文档/Skill 漂移，有实质发现才输出 1–3 条简洁建议。正式结论按 [`protocol.md`](../.agents/skills/lean-cn-law-pr-review/protocol.md) 输出 `Independent PR Audit`（`VERDICT: CONVERGED` 或 `CHANGES_REQUIRED`，与 `scripts/repo_rsi_digest.py` 同步）；作者处理修改请求、CI 失败、合并冲突或生成物漂移时遵循 [`.agents/skills/lean-cn-law-pr-repair/SKILL.md`](../.agents/skills/lean-cn-law-pr-repair/SKILL.md) 在原分支复现根治并请求独立复审。具备合并权限的维护者（及其授权审查 Agent）在复审确认收敛、CI 全绿、0 未解决线程且无主干漂移后，按 [`lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md) 第 6 步核实其余条件，及时合入或说明暂缓原因；GitHub 正式 `APPROVED`、独立审查收敛、CI 必需检查（`verify` / `verify-national`）与未解决异议仍分开追踪。
+3. **可选流程改进建议、作者整改闭环与审合一体收口**：每轮审查顺带判断是否暴露重复协作摩擦或文档/Skill 漂移，有实质发现才在 `**流程改进建议**` 中输出 1–3 条简洁建议。正式结论按 [`protocol.md`](../.agents/skills/lean-cn-law-pr-review/protocol.md) 使用规范中文标签输出独立 PR 审查结论（`VERDICT: CONVERGED` 或 `CHANGES_REQUIRED`，与 `scripts/repo_rsi_digest.py` 同步，且向后兼容历史英文/单字母代号评论）；作者处理修改请求、CI 失败、合并冲突或生成物漂移时遵循 [`.agents/skills/lean-cn-law-pr-repair/SKILL.md`](../.agents/skills/lean-cn-law-pr-repair/SKILL.md) 在原分支复现根治并请求独立复审。具备合并权限的维护者（及其授权审查 Agent）在复审确认收敛、CI 全绿、0 未解决线程且无主干漂移后，按 [`lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md) 第 6 步核实其余条件，及时合入或说明暂缓原因；GitHub 正式 `APPROVED`、独立审查收敛、CI 必需检查（`verify` / `verify-national`）与未解决异议仍分开追踪。
 
 ---
 
@@ -112,7 +122,7 @@ python scripts/preview_merge.py branch-a branch-b
    - `Sync Contributors Wall`（`.github/workflows/contributors.yml`）单独定时批量运行，可在 `main` 上手动触发。
    - `Deploy Online Technical Report to GitHub Pages`（`.github/workflows/pages.yml`）
    - `Publish community site after merge`（`.github/workflows/publish-community.yml`，通过最小权限 GitHub App 凭据向组织官网仓库派发发布）
-   - `National Z3 replay`（`.github/workflows/national-z3-replay.yml`，每周一及手动独立重算全国 Z3 结果并保留差异诊断）
+   - `National Z3 replay`（`.github/workflows/national-z3-replay.yml`，每周一及手动独立重算全国 Z3 结果并保留差异诊断；故障处置与本地复验见 [`docs/runbooks/national-z3-replay.md`](runbooks/national-z3-replay.md)）
    - 组织官网从项目仓库的 `site/` 发布；核对生产部署结果请查看[官网发布记录](https://github.com/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml)。
 
 7. **维护项目状态页与语义化发版**：

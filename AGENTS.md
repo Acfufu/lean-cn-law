@@ -74,7 +74,8 @@
 | 撰写或润色文档、官网、PR/Issue/Discussion/评论与 Skill | [`.agents/skills/lean-cn-law-clear-writing/SKILL.md`](.agents/skills/lean-cn-law-clear-writing/SKILL.md) |
 
 - **技能总览与回放检验**：[`.agents/skills/README.md`](.agents/skills/README.md)
-- **架构、目录与开发指南**：[`docs/developer-guide.md`](docs/developer-guide.md)（English: [`docs/en/developer-guide.md`](docs/en/developer-guide.md)）
+- **顶层目录契约与架构不变量**：[`ARCHITECTURE.md`](ARCHITECTURE.md)（由 `scripts/verification/repo_layout.py` 强制校验）
+- **开发环境与操作指南**：[`docs/developer-guide.md`](docs/developer-guide.md)（English: [`docs/en/developer-guide.md`](docs/en/developer-guide.md)）
 - **维护者概览手册与发布运维**：[`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)（English: [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md)）
 - **阶段状态与中文决策记录**：[`docs/STATUS.md`](docs/STATUS.md)（[English](docs/en/STATUS.md)） / [`docs/decisions.md`](docs/decisions.md)
 - **社区参与与贡献方式**：[`CONTRIBUTING.md`](CONTRIBUTING.md) / [`CONTRIBUTING_EN.md`](CONTRIBUTING_EN.md)

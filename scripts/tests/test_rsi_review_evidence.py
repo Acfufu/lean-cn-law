@@ -290,6 +290,37 @@ AUDIT_V2_HIGH_IMPACT = f"""### Independent PR Audit (`{HEAD}`)
 
 <sub>Independent audit</sub>"""
 
+AUDIT_V2_ZH = f"""### 独立 PR 审查（`{HEAD}`）
+
+**审查范围**：工程与自动化、治理与协作
+
+- **意图对齐**：通过 — 对照需求说明并独立复验正反输入通过，确认无阻塞风险。
+- **全系统对齐**：通过 — 检索下游文档、技能与解析器消费者无断裂，不存在未核实项。
+- **安全底线**：通过 — 全程只读，未引入越权或敏感信息。
+- **工程与自动化**：通过 — 新增逻辑具备 fail-closed 边界和单元测试。
+- **治理与协作**：通过 — 遵循扁平共治与单一数据源边界。
+
+**VERDICT: CONVERGED**"""
+
+AUDIT_V2_ZH_HIGH_IMPACT = f"""### 独立 PR 审查（`{HEAD}`）
+
+**审查范围**：工程与自动化、治理与协作
+**高影响基建**：必查
+
+- **意图对齐**：通过 — 需求与验收例逐项核实通过。
+- **全系统对齐**：通过 — 下游调用方与测试基线均已对齐。
+- **安全底线**：通过 — 独立只读审查，无权限扩大。
+- **工程与自动化**：通过 — 边界校验和正反回归全部通过。
+- **治理与协作**：通过 — 保持直观中文标签并兼容既有历史评论。
+- **高影响基建**：通过 — 已核对在途开放 PR 路径重叠与过渡兼容性，确认无阻塞风险。
+
+**流程改进建议**
+- 后续可将审查模板契约校验纳入常规文档可读性测试。
+
+**VERDICT: CONVERGED**
+
+<sub>独立审查</sub>"""
+
 
 class ReviewEvidenceV2Tests(unittest.TestCase):
     def review(self, *, login="sample-reviewer", kind="User", state="COMMENTED", head=HEAD, body=AUDIT_V2):
@@ -768,3 +799,164 @@ class ReviewEvidenceV2Tests(unittest.TestCase):
                     "open_prs": [{"number": 99, "draft": False, "author": "sample-author", "labels": [], **meta}],
                 })
                 self.assertEqual(m.backlog_triage["converged_blocked_by_stale_cr"], [])
+
+    def test_v2_chinese_labels_converge_and_preserve_strict_contracts(self):
+        all_five_zh = f"""### 独立 PR 审查 (`{HEAD}`)
+
+**审查范围**：法律语义、Lean 内核、工程与自动化、文档与站点、治理与协作
+
+| 法条 | 前提 | 结论 |
+| --- | --- | --- |
+| 示例 | 条件 | 结论 |
+
+- **意图对齐**：通过 — 已核验需求来源与可证伪验收条件，无阻塞问题。
+- **全系统对齐**：通过 — 已同步检索下游脚本、文档与测试，无未核实缺口。
+- **安全底线**：通过 — 独立只读，遵守宪法与版权红线。
+- **法律语义**：通过 — 应核 1 项，已核 1 项，未核 0 项。
+- **Lean 内核**：通过 — 纯内核零公理扩展，边界定理覆盖完备。
+- **工程与自动化**：通过 — 正反单测全绿。
+- **文档与站点**：通过 — 中英双语同步且渲染正常。
+- **治理与协作**：通过 — 符合读者意识与单一数据源约定。
+
+**VERDICT: CONVERGED**"""
+
+        for body in (
+            AUDIT_V2_ZH,
+            AUDIT_V2_ZH_HIGH_IMPACT,
+            all_five_zh,
+            AUDIT_V2_ZH.replace("工程与自动化、治理与协作", "工程与自动化，治理与协作"),
+            AUDIT_V2_ZH.replace("工程与自动化、治理与协作", "工程与自动化, 治理与协作"),
+            AUDIT_V2_ZH.replace("**：", "**: "),
+            all_five_zh.replace("Lean 内核", "Lean内核"),
+            AUDIT_V2_ZH_HIGH_IMPACT.replace("**流程改进建议**", "### 流程改进建议"),
+        ):
+            with self.subTest(valid_zh=body[:60]):
+                self.assertEqual(rsi._audit_verdict(body, HEAD), "CONVERGED")
+
+        # Ordinary non-high-impact vs high-impact path verification with Chinese labels
+        pr_ordinary = rsi._review_metadata(
+            self.node(self.review(body=AUDIT_V2_ZH)),
+            files=["docs/ROADMAP.md"],
+            files_complete=True,
+        )
+        self.assertTrue(pr_ordinary["independent_converged_head"])
+        self.assertEqual(pr_ordinary["high_impact_audit"], "NOT_REQUIRED")
+
+        pr_hi_missing = rsi._review_metadata(
+            self.node(self.review(body=AUDIT_V2_ZH)),
+            files=[".agents/skills/lean-cn-law-pr-review/protocol.md"],
+            files_complete=True,
+        )
+        self.assertFalse(pr_hi_missing["independent_converged_head"])
+        self.assertEqual(pr_hi_missing["high_impact_audit"], "MISSING")
+        self.assertEqual(rsi.review_stage(pr_hi_missing), "High-impact audit required")
+
+        pr_hi_ok = rsi._review_metadata(
+            self.node(self.review(body=AUDIT_V2_ZH_HIGH_IMPACT)),
+            files=[".agents/skills/lean-cn-law-pr-review/protocol.md"],
+            files_complete=True,
+        )
+        self.assertTrue(pr_hi_ok["independent_converged_head"])
+        self.assertEqual(pr_hi_ok["high_impact_audit"], "VERIFIED")
+        self.assertEqual(rsi.review_stage(pr_hi_ok), "Independent audit converged")
+
+        # Invalid Chinese audit contracts must NEVER converge
+        invalid_zh = [
+            AUDIT_V2_ZH.replace(HEAD, OLD),
+            AUDIT_V2_ZH.replace(HEAD, HEAD[:12]),
+            AUDIT_V2_ZH.replace("工程与自动化、治理与协作", ""),
+            AUDIT_V2_ZH.replace("工程与自动化、治理与协作", "工程与自动化、"),
+            AUDIT_V2_ZH.replace("工程与自动化、治理与协作", "工程与自动化、未知专项"),
+            AUDIT_V2_ZH.replace("工程与自动化、治理与协作", "工程与自动化、工程与自动化"),
+            # Cross-alias duplicate in Scope or bullets must be rejected
+            AUDIT_V2_ZH.replace("工程与自动化、治理与协作", "工程与自动化、E"),
+            AUDIT_V2_ZH.replace("- **治理与协作**：通过", "- **E**: PASS — 跨别名重复。\n- **治理与协作**：通过"),
+            # Duplicate headers across Chinese and English
+            AUDIT_V2_ZH.replace("**审查范围**：工程与自动化、治理与协作", "**审查范围**：工程与自动化、治理与协作\n**Scope**: E, G"),
+            AUDIT_V2_ZH_HIGH_IMPACT.replace("**高影响基建**：必查", "**高影响基建**：必查\n**High-Impact**: REQUIRED"),
+            # Disallowed non-omitted High-Impact values or header/item mismatch
+            AUDIT_V2_ZH.replace("**审查范围**：工程与自动化、治理与协作", "**审查范围**：工程与自动化、治理与协作\n**高影响基建**：无需"),
+            AUDIT_V2_ZH.replace("**审查范围**：工程与自动化、治理与协作", "**审查范围**：工程与自动化、治理与协作\n**高影响基建**：必查"),
+            AUDIT_V2_ZH_HIGH_IMPACT.replace("**高影响基建**：必查\n", ""),
+            # Missing or empty rationale after 通过
+            AUDIT_V2_ZH.replace("- **意图对齐**：通过 — 对照需求说明并独立复验正反输入通过，确认无阻塞风险。", "- **意图对齐**：通过"),
+            AUDIT_V2_ZH.replace("- **意图对齐**：通过 — 对照需求说明并独立复验正反输入通过，确认无阻塞风险。", "- **意图对齐**：通过 — ..."),
+            # Trailing or duplicated 流程改进建议 / smuggled audit item
+            AUDIT_V2_ZH_HIGH_IMPACT.replace("**流程改进建议**", "**VERDICT: CONVERGED**\n\n**流程改进建议**"),
+            AUDIT_V2_ZH_HIGH_IMPACT.replace("**流程改进建议**", "**流程改进建议**\n- 项一。\n\n**Micro-RSI**"),
+            AUDIT_V2_ZH_HIGH_IMPACT.replace(
+                "- 后续可将审查模板契约校验纳入常规文档可读性测试。",
+                "- **法律语义**：通过 — 隐藏在流程改进建议中。",
+            ),
+            # Word starting with 通过 without delimiter must fail
+            AUDIT_V2_ZH.replace("通过 — 对照", "通过测试但未完成"),
+        ]
+        for body in invalid_zh:
+            with self.subTest(invalid_zh=body):
+                self.assertNotEqual(rsi._audit_verdict(body, HEAD), "CONVERGED")
+
+        # Fail-closed BLOCK (阻塞) and UNVERIFIED (未核实) semantics in Chinese
+        zh_block = AUDIT_V2_ZH.replace(
+            "- **全系统对齐**：通过 — 检索下游文档、技能与解析器消费者无断裂，不存在未核实项。",
+            "- **全系统对齐**：阻塞 — 遗漏解析器兼容。",
+        )
+        self.assertEqual(rsi._audit_verdict(zh_block, HEAD), "CHANGES_REQUIRED")
+
+        zh_unverified = AUDIT_V2_ZH.replace(
+            "- **意图对齐**：通过 — 对照需求说明并独立复验正反输入通过，确认无阻塞风险。",
+            "- **意图对齐**：未核实 — 缺少原 Issue 验收条件。",
+        )
+        self.assertIsNone(rsi._audit_verdict(zh_unverified, HEAD))
+
+        self.assertEqual(
+            rsi._audit_verdict(AUDIT_V2_ZH.replace("通过 — 对照", "通过 / 阻塞 — 对照"), HEAD),
+            "CHANGES_REQUIRED",
+        )
+        self.assertIsNone(
+            rsi._audit_verdict(AUDIT_V2_ZH.replace("通过 — 对照", "通过 | 未核实 — 对照"), HEAD),
+        )
+        self.assertEqual(
+            rsi._audit_verdict(
+                AUDIT_V2_ZH_HIGH_IMPACT.replace(
+                    "- 后续可将审查模板契约校验纳入常规文档可读性测试。",
+                    "- **法律语义**：阻塞 — 隐藏在流程改进建议中的阻塞项。",
+                ),
+                HEAD,
+            ),
+            "CHANGES_REQUIRED",
+        )
+        self.assertIsNone(
+            rsi._audit_verdict(
+                AUDIT_V2_ZH.replace("- **工程与自动化**：", "  - **工程与自动化**：未核实 — 待核\n- **工程与自动化**："),
+                HEAD,
+            ),
+        )
+        self.assertEqual(
+            rsi._audit_verdict(
+                AUDIT_V2_ZH.replace("- **安全底线**：", "* **安全底线**：阻塞 — 越权改动\n- **安全底线**："),
+                HEAD,
+            ),
+            "CHANGES_REQUIRED",
+        )
+
+        # Reviewer A's Chinese 未核实 cannot be cleared by Reviewer B's legacy or Chinese PASS;
+        # only Reviewer A posting a full converged audit (including 高影响基建 on high-impact paths) clears it.
+        blocked_by_a = self.node(
+            self.review(login="a", body=zh_unverified),
+            self.review(login="b", body=AUDIT_V2_HIGH_IMPACT),
+        )
+        self.assertFalse(
+            rsi._review_metadata(blocked_by_a, files=["docs/ROADMAP.md"], files_complete=True)["independent_converged_head"]
+        )
+        cleared_by_a_hi = self.node(
+            self.review(login="a", body=zh_unverified),
+            self.review(login="b", body=AUDIT_V2_HIGH_IMPACT),
+            self.review(login="a", body=AUDIT_V2_ZH_HIGH_IMPACT),
+        )
+        meta_cleared = rsi._review_metadata(
+            cleared_by_a_hi,
+            files=[".agents/skills/lean-cn-law-pr-review/protocol.md"],
+            files_complete=True,
+        )
+        self.assertTrue(meta_cleared["independent_converged_head"])
+        self.assertEqual(meta_cleared["high_impact_audit"], "VERIFIED")

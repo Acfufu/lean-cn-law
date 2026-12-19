@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_09_008",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_panel_routes"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_sole_consent"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_sole_valid_selection"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_sole_designation"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_sole_joint"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_recusal_grounds"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_motion_window"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_motion_missing"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_motion_edges"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "29",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_recusal_authority"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "30",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_public_duty"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_notice_timeliness"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_notice_complete"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_notice_edges"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "32",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_settlement_options"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_default_routes"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_default_independent"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_inconsistent_attendance"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "45",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_service_timeliness"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "45",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_award_service"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "45",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.Hearing.rural_service_edges"
+  }
+]

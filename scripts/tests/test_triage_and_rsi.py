@@ -57,6 +57,7 @@ class CodeownersPolicyTests(unittest.TestCase):
                 "/site/assets/wechat-group-qr.png": ["@lean-cn-law/site-and-docs", "@crazywoola"],
                 "/site/wechat/uplocal/qrcode.png": ["@lean-cn-law/site-and-docs", "@crazywoola"],
                 "/AGENTS.md": ["@lean-cn-law/governance"],
+                "/ARCHITECTURE.md": ["@lean-cn-law/governance"],
                 "/GOVERNANCE.md": ["@lean-cn-law/governance"],
                 "/LICENSE": ["@lean-cn-law/governance"],
                 "/docs/decisions.md": ["@lean-cn-law/governance"],
@@ -1564,6 +1565,43 @@ class RSIGitHubRetryAndBotFilterTests(unittest.TestCase):
             }}]},
         }
         return head, node
+
+    def test_required_failure_needs_unambiguous_current_head_checks(self) -> None:
+        for case in ("failure", "timeout", "queued", "running", "missing", "unknown",
+                     "duplicate", "truncated", "optional", "stale", "pending", "approval"):
+            with self.subTest(case=case):
+                _, node = self._review_node()
+                commit = node["commits"]["nodes"][0]["commit"]
+                rollup = commit["statusCheckRollup"]
+                rollup["state"] = "FAILURE"
+                contexts = rollup["contexts"]
+                first, second = contexts["nodes"]
+                first["conclusion"] = "FAILURE"
+                if case == "timeout":
+                    first["conclusion"] = "TIMED_OUT"
+                elif case in ("queued", "running"):
+                    second.update(status="QUEUED" if case == "queued" else "IN_PROGRESS", conclusion=None)
+                elif case == "missing":
+                    contexts["nodes"].pop()
+                elif case == "unknown":
+                    second["conclusion"] = None
+                elif case == "duplicate":
+                    contexts["nodes"].append(dict(first, conclusion="SUCCESS"))
+                elif case == "truncated":
+                    contexts["pageInfo"]["hasNextPage"] = True
+                elif case == "optional":
+                    contexts["nodes"].append(dict(first, name="optional"))
+                    first["conclusion"] = "SUCCESS"
+                elif case == "stale":
+                    commit["oid"] = "d" * 40
+                elif case == "pending":
+                    rollup["state"] = "PENDING"
+                elif case == "approval":
+                    second["conclusion"] = "ACTION_REQUIRED"
+                meta = rsi._review_metadata(node)
+                self.assertEqual(meta["checks"], "RECHECK")
+                expected = "FAILURE" if case in ("failure", "timeout") else "OTHER"
+                self.assertEqual(meta["checks_detail"], "ACTION_REQUIRED" if case == "approval" else expected)
 
     def test_ignored_bot_reviews_are_excluded_from_human_review_statistics(self) -> None:
         head, _ = self._review_node()

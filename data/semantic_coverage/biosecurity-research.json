@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_07_018",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.safeguards_iff"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.ordinary_iff"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.scope_iff"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.entry_iff"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.filing_cannot_replace_person"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.planning_iff"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.unclassified"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.low_still_requires_response"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "39",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.listed_iff"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "39",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.personal_purchase"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "39",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.trace_iff"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.application_iff"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.wrong_authority"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.application_trigger_status"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.incident_iff"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.other_risk"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.missing_control"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.incident_control_status"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.incident_report_status"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.Research",
+    "theorem": "CnLaw.Semantics.Biosecurity.Research.incident_outside_founder"
+  }
+]

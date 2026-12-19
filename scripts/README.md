@@ -9,6 +9,11 @@
 | `reporting/` | 全国 Norm 位置缺口与张力证据查询 |
 | `tests/` | 工具回归测试与数据夹具 |
 
+本目录仅保留当前 `README.md`，其余工程工具契约与运维手册统一维护在 [`docs/`](../docs/README.md)：
+- 运维值守手册：[`docs/runbooks/national-z3-replay.md`](../docs/runbooks/national-z3-replay.md)
+- 离线工具契约：[`docs/tooling/model-boundaries.md`](../docs/tooling/model-boundaries.md)、[`docs/tooling/norm-annotation-agreement.md`](../docs/tooling/norm-annotation-agreement.md)、[`docs/tooling/norm-blind-sample.md`](../docs/tooling/norm-blind-sample.md)
+- 公开初审交接流程：[`docs/review/cross-review.md`](../docs/review/cross-review.md)
+
 根目录对应同名 Python 文件是薄兼容入口，原调用命令和外部集成暂不改变。不再并行维护两份实现。其余历史 Python 工具按职责逐步迁移；不要因批量重命名扰动无关专题。
 
 通用 Lean 元编程和编译后读数工具已放进 `CnLawNormVerify/` 下的显式工具模块，Python 编译并调用正式模块。历史 `norm_verify_witnesses.lean` 与判断回放 `judgments/` 属于既有审核证据，继续保留真实回归并分批迁出；新或改写的 scripts Lean 文件由增量门禁拒绝。不得把法律判断改名为工程辅助函数以绕过审阅。
@@ -34,7 +39,7 @@ python scripts/reporting/ci_run_timing.py --offline runs.json
 
 - 每个编号只取一次，排除重跑和其他工作流。报告按事件和运行结论分别统计，便于按变更范围和时段分批比较。取消运行保留实际可见时间，缺时间或时间倒置记为破折号。百分位用最近秩，样本少时 P95 可能就是最大值。
 - Elapsed 为运行创建至最后更新。Wait 为作业创建至启动。Pre-verify gap 为当前流水线 scope、核心、回归分片及 advisory 中最后一个未跳过的作业结束至汇总启动的间隔，全国库独立计算。Job sum 累加并行作业执行秒数，不能用作端到端耗时或账单。耗时前十按作业及步骤名称累计。
-- 取消且 runner ID 为 0、没有任何步骤的作业单独计数，不把排队时间加进执行量。缺少这一计数的旧取消快照需重新采集。Observed job seconds 只累计有效时间，请同时查看未知时长数量。取消前的实际执行量可用于估算资源成本，不能全部视作可避免的浪费。
+- 取消且 runner ID 为 0、没有任何步骤的作业单独计数，不把排队时间加进执行量。缺少这一计数的旧取消快照需重新采集。成功运行若没有任何可统计作业，在线统计与离线回放均报错，须重新核对快照。实际起止时间相同的作业仍计为 0 秒。Observed job seconds 只累计有效时间，请同时查看未知时长数量。取消前的实际执行量可用于估算资源成本，不能全部视作可避免的浪费。
 - 默认不读日志。可选 `--logs` 仅为含已知缓存步骤的作业读取日志。按主键一致、恢复其他键、明确未命中和证据不足分别统计 exact、partial、miss、unknown。恢复率分母排除未知。快照只含运行、作业和步骤元数据及缓存分类，不保存原始日志或键值。仅用于观察，不影响合入、审查或缓存复用。
 
 ### CI 回归并行

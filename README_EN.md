@@ -28,9 +28,9 @@ Current progress at a glance (full breakdowns on the [Progress Dashboard](https:
 | Dimension | Progress | Overview |
 |---|---|---|
 | **300 National Laws: Baseline Formalization** | `██████████` **100%** | All **300 / 300** active national laws structured and screened (**23,256** articles, **48,546** rules), plus **584** State Council administrative regulations |
-| **Topic-Level Modeling (Lean 4)** | `██████████` **97.7%** | **293 / 300** national laws have a rule model and proof for at least one topic (each law counts once), plus 36 judicial interpretations, 18 administrative regulations, and 39 departmental and local rules (24,444 public Lean proofs in total). |
-| **Article-Level Machine Verification** | `█░░░░░░░░░` **0.35%** | **82 / 23,249** active numbered articles passed full verbatim text-to-rule machine verification (135 article groups checked; partial or uncertain items excluded). |
-| **Defect Discovery & Human Legal Review** | `█░░░░░░░░░` **2.2%** | **16** confirmed by legal review · **721** machine-screened candidates awaiting review (**511** backed by Lean 4 proofs) |
+| **Topic-Level Modeling (Lean 4)** | `██████████` **98.0%** | **294 / 300** national laws have a rule model and proof for at least one topic (each law counts once), plus 36 judicial interpretations, 18 administrative regulations, and 39 departmental and local rules (26,036 public Lean proofs in total). |
+| **Article-Level Machine Verification** | `█░░░░░░░░░` **0.35%** | **82 / 23,249** active numbered articles passed full verbatim text-to-rule machine verification (151 article groups checked; partial or uncertain items excluded). |
+| **Defect Discovery & Human Legal Review** | `█░░░░░░░░░` **2.2%** | **16** confirmed by legal review · **723** machine-screened candidates awaiting review (**513** backed by Lean 4 proofs) |
 <!-- status-summary:end -->
 
 ---
@@ -247,14 +247,14 @@ One commit, a single comment, a discussion reply, or a legal review counts—lis
   <a href="https://github.com/congwen-dotcom" title="@congwen-dotcom"><img src="https://avatars.githubusercontent.com/u/319395646?v=4&amp;s=96" width="52" height="52" alt="@congwen-dotcom" /></a>
   <a href="https://github.com/crazywoola" title="@crazywoola"><img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=96" width="52" height="52" alt="@crazywoola" /></a>
   <a href="https://github.com/cuplerGan" title="@cuplerGan"><img src="https://avatars.githubusercontent.com/u/270274574?v=4&amp;s=96" width="52" height="52" alt="@cuplerGan" /></a>
-  <a href="https://github.com/cydjohn" title="@cydjohn"><img src="https://avatars.githubusercontent.com/u/3670895?u=0c3d4adf3bb369a2222fea770592ae3365954282&amp;v=4&amp;s=96" width="52" height="52" alt="@cydjohn" /></a>
+  <a href="https://github.com/cydjohn" title="@cydjohn"><img src="https://avatars.githubusercontent.com/u/3670895?v=4&amp;s=96" width="52" height="52" alt="@cydjohn" /></a>
   <a href="https://github.com/Egbertjing" title="@Egbertjing"><img src="https://avatars.githubusercontent.com/u/91329273?u=fb76936d2db4877a273c7c303d6c092237e6e7cf&amp;v=4&amp;s=96" width="52" height="52" alt="@Egbertjing" /></a>
   <a href="https://github.com/Foamfish01" title="@Foamfish01"><img src="https://avatars.githubusercontent.com/u/198755113?v=4&amp;s=96" width="52" height="52" alt="@Foamfish01" /></a>
   <a href="https://github.com/Furinaaa-Cancan" title="@Furinaaa-Cancan"><img src="https://avatars.githubusercontent.com/u/178565715?v=4&amp;s=96" width="52" height="52" alt="@Furinaaa-Cancan" /></a>
   <a href="https://github.com/Fzufixer" title="@Fzufixer"><img src="https://avatars.githubusercontent.com/u/147059765?v=4&amp;s=96" width="52" height="52" alt="@Fzufixer" /></a>
   <a href="https://github.com/GarrisonDivision" title="@GarrisonDivision"><img src="https://avatars.githubusercontent.com/u/143795476?v=4&amp;s=96" width="52" height="52" alt="@GarrisonDivision" /></a>
   <a href="https://github.com/gugu1031" title="@gugu1031"><img src="https://avatars.githubusercontent.com/u/286720428?v=4&amp;s=96" width="52" height="52" alt="@gugu1031" /></a>
-  <a href="https://github.com/HammudLee" title="@HammudLee"><img src="https://avatars.githubusercontent.com/u/317372354?u=a6a7011f76b3ecfdeacb9991a2813dc06c493bd3&amp;v=4&amp;s=96" width="52" height="52" alt="@HammudLee" /></a>
+  <a href="https://github.com/HammudLee" title="@HammudLee"><img src="https://avatars.githubusercontent.com/u/317372354?v=4&amp;s=96" width="52" height="52" alt="@HammudLee" /></a>
   <a href="https://github.com/haotw" title="@haotw"><img src="https://avatars.githubusercontent.com/u/192416240?v=4&amp;s=96" width="52" height="52" alt="@haotw" /></a>
   <a href="https://github.com/HDH666" title="@HDH666"><img src="https://avatars.githubusercontent.com/u/64251988?v=4&amp;s=96" width="52" height="52" alt="@HDH666" /></a>
   <a href="https://github.com/howtoenter" title="@howtoenter"><img src="https://avatars.githubusercontent.com/u/89368772?v=4&amp;s=96" width="52" height="52" alt="@howtoenter" /></a>
@@ -271,11 +271,11 @@ One commit, a single comment, a discussion reply, or a legal review counts—lis
   <a href="https://github.com/LianghongMo" title="@LianghongMo"><img src="https://avatars.githubusercontent.com/u/119024240?v=4&amp;s=96" width="52" height="52" alt="@LianghongMo" /></a>
   <a href="https://github.com/linbing110" title="@linbing110"><img src="https://avatars.githubusercontent.com/u/202642616?v=4&amp;s=96" width="52" height="52" alt="@linbing110" /></a>
   <a href="https://github.com/Luminous50" title="@Luminous50"><img src="https://avatars.githubusercontent.com/u/367756206?v=4&amp;s=96" width="52" height="52" alt="@Luminous50" /></a>
-  <a href="https://github.com/luwenkai1997" title="@luwenkai1997"><img src="https://avatars.githubusercontent.com/u/36141363?u=1d979d3c3df6398c788d19ac7263534d543804da&amp;v=4&amp;s=96" width="52" height="52" alt="@luwenkai1997" /></a>
+  <a href="https://github.com/luwenkai1997" title="@luwenkai1997"><img src="https://avatars.githubusercontent.com/u/36141363?v=4&amp;s=96" width="52" height="52" alt="@luwenkai1997" /></a>
   <a href="https://github.com/maix00" title="@maix00"><img src="https://avatars.githubusercontent.com/u/59402841?v=4&amp;s=96" width="52" height="52" alt="@maix00" /></a>
   <a href="https://github.com/mengmengjiang1999" title="@mengmengjiang1999"><img src="https://avatars.githubusercontent.com/u/37472162?v=4&amp;s=96" width="52" height="52" alt="@mengmengjiang1999" /></a>
   <a href="https://github.com/messyqokee" title="@messyqokee"><img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=96" width="52" height="52" alt="@messyqokee" /></a>
-  <a href="https://github.com/Mikkalis2" title="@Mikkalis2"><img src="https://avatars.githubusercontent.com/u/348165494?u=3eeb1f33c69699eb6521f02250e6007408e48bd0&amp;v=4&amp;s=96" width="52" height="52" alt="@Mikkalis2" /></a>
+  <a href="https://github.com/Mikkalis2" title="@Mikkalis2"><img src="https://avatars.githubusercontent.com/u/348165494?v=4&amp;s=96" width="52" height="52" alt="@Mikkalis2" /></a>
   <a href="https://github.com/Mu-scorpio" title="@Mu-scorpio"><img src="https://avatars.githubusercontent.com/u/110591757?u=8dd8fcab6a647e661d01da51aa95eea0cce69e8a&amp;v=4&amp;s=96" width="52" height="52" alt="@Mu-scorpio" /></a>
   <a href="https://github.com/myYangyunfan" title="@myYangyunfan"><img src="https://avatars.githubusercontent.com/u/285261534?v=4&amp;s=96" width="52" height="52" alt="@myYangyunfan" /></a>
   <a href="https://github.com/new-master" title="@new-master"><img src="https://avatars.githubusercontent.com/u/23660492?u=8a2d29631417bc633a76cb1bd56fc33f1918238f&amp;v=4&amp;s=96" width="52" height="52" alt="@new-master" /></a>
@@ -323,7 +323,7 @@ One commit, a single comment, a discussion reply, or a legal review counts—lis
   <a href="https://github.com/ZeYyX711" title="@ZeYyX711"><img src="https://avatars.githubusercontent.com/u/110070843?u=f4f7c468f87e8d2b97fcb56207a477661c8db539&amp;v=4&amp;s=96" width="52" height="52" alt="@ZeYyX711" /></a>
   <a href="https://github.com/Zhen1999" title="@Zhen1999"><img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=96" width="52" height="52" alt="@Zhen1999" /></a>
   <a href="https://github.com/zhoukirk" title="@zhoukirk"><img src="https://avatars.githubusercontent.com/u/197412012?v=4&amp;s=96" width="52" height="52" alt="@zhoukirk" /></a>
-  <a href="https://github.com/ziwangprincex" title="@ziwangprincex"><img src="https://avatars.githubusercontent.com/u/148463879?u=2fe828869db76aee34278537f5745a8ff83589ca&amp;v=4&amp;s=96" width="52" height="52" alt="@ziwangprincex" /></a>
+  <a href="https://github.com/ziwangprincex" title="@ziwangprincex"><img src="https://avatars.githubusercontent.com/u/148463879?v=4&amp;s=96" width="52" height="52" alt="@ziwangprincex" /></a>
   <a href="https://github.com/ztygemini-tech" title="@ztygemini-tech"><img src="https://avatars.githubusercontent.com/u/262260210?v=4&amp;s=96" width="52" height="52" alt="@ztygemini-tech" /></a>
   <a href="https://github.com/zzr20060225-design" title="@zzr20060225-design"><img src="https://avatars.githubusercontent.com/u/370580185?v=4&amp;s=96" width="52" height="52" alt="@zzr20060225-design" /></a>
 </p>

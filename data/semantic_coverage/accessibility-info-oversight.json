@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_06_029",
+    "article": "32",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.fiscal_media_scope"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "32",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.progressive_dual_test"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "32",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.digital_funding_unresolved"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.local_floor_complete"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.local_floor_no_offset"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.access_inspection_outcomes"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.joint_access_inspection"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.county_inspection_need"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.access_actor_unknown"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.access_assessment_commission"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.assessment_public_steps"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.government_access_reports"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.access_correction_ground"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.access_order_basis"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.access_criticism_sequence"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.access_impossible_expiry"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.access_missing_power"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.access_before_expiry"
+  }
+]

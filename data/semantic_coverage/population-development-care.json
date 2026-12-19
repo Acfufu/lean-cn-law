@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_04_039",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.national_plan_inclusion"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.local_plan_bases"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.county_plan_superior_basis"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.scheme_organization_iff"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.planning_government_scope_iff"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.scheme_outside_government_scope"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.scheme_all_focuses"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.scheme_infant_omission"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.infant_facilities_iff"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.infant_family_care_iff"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.family_care_outside_government_scope"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.central_care_limits"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.planning_county_limits"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.planning_actor_conflict"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.institution_service_matrix"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.contraceptive_guidance_iff"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.care_provider_limits"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationDevelopment.PlanningAndCare.service_and_suitability"
+  }
+]

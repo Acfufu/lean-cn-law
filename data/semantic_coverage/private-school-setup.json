@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_04_040",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_sponsor_branches"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_identity_pending"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_school_status_eq"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_approval_dual_scope"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_copy_independent"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_vocational_copy_eq"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_preparation_components"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_donation_uncertain"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_after_preparation_iff"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_direct_two_tests"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_direct_eligibility_eq"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_direct_materials_eq"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_certificate_contrast"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_tax_distinction"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_land_routes"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_tax_without_land"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_reorganization_steps"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_reply_intervals"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_reply_invalid"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_change_sequence"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Setup",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Setup.setup_change_no_substitution"
+  }
+]

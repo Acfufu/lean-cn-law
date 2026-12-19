@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_05_065",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.annual_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.purchase_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.purchase_authority"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.release_market_eq"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.release_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.forecast_only"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.planning_levels"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.emergency_capacity"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.routine_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.dispatch_gap"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.national_steps"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.local_routes"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.city_does_not_settle_county"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.fluctuation_cause_eq"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.reporting_duty"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.report_gap"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.unverified_department"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.EmergencyReserves",
+    "theorem": "CnLaw.Semantics.FoodSecurity.EmergencyReserves.forecast_without_fluctuation"
+  }
+]

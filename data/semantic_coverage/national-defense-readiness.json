@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_02_031",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_task_readings"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_performance_bundle"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_stewardship_iff"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_asset_unconfirmed"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_stock_criteria_result"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_stock_criteria_iff"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_stock_wartime_independent"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_stock_conditions"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_stock_purpose"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_stock_purpose_of_criteria"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.mobilization_preparation_independent"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.mobilization_outstanding_task"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.mobilization_scope_pending"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_supply_quality"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_single_task_contrast"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_quality_without_secrecy"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_assistance_routes"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Readiness",
+    "theorem": "CnLaw.Semantics.NationalDefense.Readiness.defense_unlisted_pending"
+  }
+]

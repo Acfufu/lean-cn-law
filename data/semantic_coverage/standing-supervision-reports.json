@@ -1,0 +1,140 @@
+[
+  {
+    "law_id": "cn_02_039",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_preparation_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_lead_times"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_missing_days"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_lead_edges"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_meeting_sequence"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_reversed_dates"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_presenter_paths"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_special_reply"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_inspection_referral"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_inspection_contents"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_inspection_reply"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_missing_inspection"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_resolution_period"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_review_triggers"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_review_scope"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_no_refusal"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_review_referral"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_transfer_steps"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_transfer_duty_status"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_transfer_duty_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_transfer_timely_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_transfer_timely_negated_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Reports",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Reports.oversight_transfer_pending"
+  }
+]

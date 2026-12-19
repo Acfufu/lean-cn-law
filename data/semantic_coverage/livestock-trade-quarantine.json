@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_05_037",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.unlicensed_documents"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.licence_conflict"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.import_checks_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.missing_assessment"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.breeding_papers_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.pedigree_boundary"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.buyer_delivery_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.standards_and_ban"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.missing_mark"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.sale_checks_papers"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.sale_checks_mark_ban"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.papers_with_ban"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.mark_cannot_replace_quarantine"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.transport_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.inspection_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.repeat_ban_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.bee_transit_with_certificate"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.uncertain_paper"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.outside_scope"
+  }
+]

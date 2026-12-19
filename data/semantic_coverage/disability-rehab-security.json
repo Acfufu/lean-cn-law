@@ -1,0 +1,158 @@
+[
+  {
+    "law_id": "cn_06_004",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.training_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "47",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.hardship_routes"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "47",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.insurance_target_exact"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "47",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.pending_rules"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.unknown_relief"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.household_target_exact"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.household_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.household_limits"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.medical_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.nursing_target_exact"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.nursing_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.maintenance_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.contradictory_support"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.abuse_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.abuse_scope"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.listed_standard"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.unlisted_standard"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.retrofit_scope_exact"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.priority_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.listed_service_exact"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.service_pair"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.service_unknown"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.transport_separate"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.guide_dog_result_exact"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.guide_noncompliance"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.guide_pending"
+  }
+]

@@ -28,9 +28,9 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 | 核心维度 | 当前进度 | 说明 |
 |---|---|---|
 | **全国 300 部法律基础形式化** | `██████████` **100%** | 全部 **300 / 300 部**现行全国性法律完成结构化建模与全网排查（覆盖 **23,256 条**法条、**48,546 条**规则），同步完成 **584 部**国务院行政法规排查 |
-| **专题深度建模（Lean 4）** | `██████████` **97.7%** | **293 / 300** 部全国性法律已有至少一个专题的规则模型与数学证明（每部法律只计一次），另覆盖 36 件司法解释、18 部行政法规与 39 件部门规章与地方细则，累计 24,444 项公开 Lean 证明。 |
-| **逐条机器对齐核验** | `█░░░░░░░░░` **0.35%** | 已完成 **82 / 23,249** 条现行法条的逐条原文对照与规则核验（已检视 135 组条文；仅计完整通过项，不含部分通过或待确认条文）。 |
-| **疑似漏洞发现与人工复核** | `█░░░░░░░░░` **2.2%** | 已人工复核确认 **16 项** · 机器筛出待复核 **721 项**（其中 **511 项**已附 Lean 4 证明） |
+| **专题深度建模（Lean 4）** | `██████████` **98.0%** | **294 / 300** 部全国性法律已有至少一个专题的规则模型与数学证明（每部法律只计一次），另覆盖 36 件司法解释、18 部行政法规与 39 件部门规章与地方细则，累计 26,036 项公开 Lean 证明。 |
+| **逐条机器对齐核验** | `█░░░░░░░░░` **0.35%** | 已完成 **82 / 23,249** 条现行法条的逐条原文对照与规则核验（已检视 151 组条文；仅计完整通过项，不含部分通过或待确认条文）。 |
+| **疑似漏洞发现与人工复核** | `█░░░░░░░░░` **2.2%** | 已人工复核确认 **16 项** · 机器筛出待复核 **723 项**（其中 **513 项**已附 Lean 4 证明） |
 <!-- status-summary:end -->
 
 ---
@@ -247,14 +247,14 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   <a href="https://github.com/congwen-dotcom" title="@congwen-dotcom"><img src="https://avatars.githubusercontent.com/u/319395646?v=4&amp;s=96" width="52" height="52" alt="@congwen-dotcom" /></a>
   <a href="https://github.com/crazywoola" title="@crazywoola"><img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=96" width="52" height="52" alt="@crazywoola" /></a>
   <a href="https://github.com/cuplerGan" title="@cuplerGan"><img src="https://avatars.githubusercontent.com/u/270274574?v=4&amp;s=96" width="52" height="52" alt="@cuplerGan" /></a>
-  <a href="https://github.com/cydjohn" title="@cydjohn"><img src="https://avatars.githubusercontent.com/u/3670895?u=0c3d4adf3bb369a2222fea770592ae3365954282&amp;v=4&amp;s=96" width="52" height="52" alt="@cydjohn" /></a>
+  <a href="https://github.com/cydjohn" title="@cydjohn"><img src="https://avatars.githubusercontent.com/u/3670895?v=4&amp;s=96" width="52" height="52" alt="@cydjohn" /></a>
   <a href="https://github.com/Egbertjing" title="@Egbertjing"><img src="https://avatars.githubusercontent.com/u/91329273?u=fb76936d2db4877a273c7c303d6c092237e6e7cf&amp;v=4&amp;s=96" width="52" height="52" alt="@Egbertjing" /></a>
   <a href="https://github.com/Foamfish01" title="@Foamfish01"><img src="https://avatars.githubusercontent.com/u/198755113?v=4&amp;s=96" width="52" height="52" alt="@Foamfish01" /></a>
   <a href="https://github.com/Furinaaa-Cancan" title="@Furinaaa-Cancan"><img src="https://avatars.githubusercontent.com/u/178565715?v=4&amp;s=96" width="52" height="52" alt="@Furinaaa-Cancan" /></a>
   <a href="https://github.com/Fzufixer" title="@Fzufixer"><img src="https://avatars.githubusercontent.com/u/147059765?v=4&amp;s=96" width="52" height="52" alt="@Fzufixer" /></a>
   <a href="https://github.com/GarrisonDivision" title="@GarrisonDivision"><img src="https://avatars.githubusercontent.com/u/143795476?v=4&amp;s=96" width="52" height="52" alt="@GarrisonDivision" /></a>
   <a href="https://github.com/gugu1031" title="@gugu1031"><img src="https://avatars.githubusercontent.com/u/286720428?v=4&amp;s=96" width="52" height="52" alt="@gugu1031" /></a>
-  <a href="https://github.com/HammudLee" title="@HammudLee"><img src="https://avatars.githubusercontent.com/u/317372354?u=a6a7011f76b3ecfdeacb9991a2813dc06c493bd3&amp;v=4&amp;s=96" width="52" height="52" alt="@HammudLee" /></a>
+  <a href="https://github.com/HammudLee" title="@HammudLee"><img src="https://avatars.githubusercontent.com/u/317372354?v=4&amp;s=96" width="52" height="52" alt="@HammudLee" /></a>
   <a href="https://github.com/haotw" title="@haotw"><img src="https://avatars.githubusercontent.com/u/192416240?v=4&amp;s=96" width="52" height="52" alt="@haotw" /></a>
   <a href="https://github.com/HDH666" title="@HDH666"><img src="https://avatars.githubusercontent.com/u/64251988?v=4&amp;s=96" width="52" height="52" alt="@HDH666" /></a>
   <a href="https://github.com/howtoenter" title="@howtoenter"><img src="https://avatars.githubusercontent.com/u/89368772?v=4&amp;s=96" width="52" height="52" alt="@howtoenter" /></a>
@@ -271,11 +271,11 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   <a href="https://github.com/LianghongMo" title="@LianghongMo"><img src="https://avatars.githubusercontent.com/u/119024240?v=4&amp;s=96" width="52" height="52" alt="@LianghongMo" /></a>
   <a href="https://github.com/linbing110" title="@linbing110"><img src="https://avatars.githubusercontent.com/u/202642616?v=4&amp;s=96" width="52" height="52" alt="@linbing110" /></a>
   <a href="https://github.com/Luminous50" title="@Luminous50"><img src="https://avatars.githubusercontent.com/u/367756206?v=4&amp;s=96" width="52" height="52" alt="@Luminous50" /></a>
-  <a href="https://github.com/luwenkai1997" title="@luwenkai1997"><img src="https://avatars.githubusercontent.com/u/36141363?u=1d979d3c3df6398c788d19ac7263534d543804da&amp;v=4&amp;s=96" width="52" height="52" alt="@luwenkai1997" /></a>
+  <a href="https://github.com/luwenkai1997" title="@luwenkai1997"><img src="https://avatars.githubusercontent.com/u/36141363?v=4&amp;s=96" width="52" height="52" alt="@luwenkai1997" /></a>
   <a href="https://github.com/maix00" title="@maix00"><img src="https://avatars.githubusercontent.com/u/59402841?v=4&amp;s=96" width="52" height="52" alt="@maix00" /></a>
   <a href="https://github.com/mengmengjiang1999" title="@mengmengjiang1999"><img src="https://avatars.githubusercontent.com/u/37472162?v=4&amp;s=96" width="52" height="52" alt="@mengmengjiang1999" /></a>
   <a href="https://github.com/messyqokee" title="@messyqokee"><img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=96" width="52" height="52" alt="@messyqokee" /></a>
-  <a href="https://github.com/Mikkalis2" title="@Mikkalis2"><img src="https://avatars.githubusercontent.com/u/348165494?u=3eeb1f33c69699eb6521f02250e6007408e48bd0&amp;v=4&amp;s=96" width="52" height="52" alt="@Mikkalis2" /></a>
+  <a href="https://github.com/Mikkalis2" title="@Mikkalis2"><img src="https://avatars.githubusercontent.com/u/348165494?v=4&amp;s=96" width="52" height="52" alt="@Mikkalis2" /></a>
   <a href="https://github.com/Mu-scorpio" title="@Mu-scorpio"><img src="https://avatars.githubusercontent.com/u/110591757?u=8dd8fcab6a647e661d01da51aa95eea0cce69e8a&amp;v=4&amp;s=96" width="52" height="52" alt="@Mu-scorpio" /></a>
   <a href="https://github.com/myYangyunfan" title="@myYangyunfan"><img src="https://avatars.githubusercontent.com/u/285261534?v=4&amp;s=96" width="52" height="52" alt="@myYangyunfan" /></a>
   <a href="https://github.com/new-master" title="@new-master"><img src="https://avatars.githubusercontent.com/u/23660492?u=8a2d29631417bc633a76cb1bd56fc33f1918238f&amp;v=4&amp;s=96" width="52" height="52" alt="@new-master" /></a>
@@ -323,7 +323,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   <a href="https://github.com/ZeYyX711" title="@ZeYyX711"><img src="https://avatars.githubusercontent.com/u/110070843?u=f4f7c468f87e8d2b97fcb56207a477661c8db539&amp;v=4&amp;s=96" width="52" height="52" alt="@ZeYyX711" /></a>
   <a href="https://github.com/Zhen1999" title="@Zhen1999"><img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=96" width="52" height="52" alt="@Zhen1999" /></a>
   <a href="https://github.com/zhoukirk" title="@zhoukirk"><img src="https://avatars.githubusercontent.com/u/197412012?v=4&amp;s=96" width="52" height="52" alt="@zhoukirk" /></a>
-  <a href="https://github.com/ziwangprincex" title="@ziwangprincex"><img src="https://avatars.githubusercontent.com/u/148463879?u=2fe828869db76aee34278537f5745a8ff83589ca&amp;v=4&amp;s=96" width="52" height="52" alt="@ziwangprincex" /></a>
+  <a href="https://github.com/ziwangprincex" title="@ziwangprincex"><img src="https://avatars.githubusercontent.com/u/148463879?v=4&amp;s=96" width="52" height="52" alt="@ziwangprincex" /></a>
   <a href="https://github.com/ztygemini-tech" title="@ztygemini-tech"><img src="https://avatars.githubusercontent.com/u/262260210?v=4&amp;s=96" width="52" height="52" alt="@ztygemini-tech" /></a>
   <a href="https://github.com/zzr20060225-design" title="@zzr20060225-design"><img src="https://avatars.githubusercontent.com/u/370580185?v=4&amp;s=96" width="52" height="52" alt="@zzr20060225-design" /></a>
 </p>

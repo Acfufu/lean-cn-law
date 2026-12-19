@@ -86,7 +86,7 @@ Each law counts once. Extending an existing model to cover exceptions, interacti
    - **Verbatim grounding**: Quote only verified statutory text matching `corpus/` and official PRC databases.
    - **Cross-norm verification**: For any new finding, cite the applicable judicial interpretations, administrative regulations, departmental rules, and registration specifications checked; identify what is resolved, partially addressed, or left open (or record the source searched and date if none apply).
    - **Exact arithmetic**: Represent currency in integer fen (`Nat`) and shares/ratios with positive-denominator rationals—never floating-point arithmetic.
-   - **Defensive guards & universal proofs**: Reject invalid inputs fail-closed for `Option`-returning rules and prove universal theorems for both `none` branches and exact boundary cases (zero, 1-fen, and threshold edges).
+   - **Defensive guards, three-valued specs & universal proofs**: Reject invalid inputs fail-closed for `Option`-returning rules and prove universal theorems for both `none` branches and exact boundary cases (zero, 1-fen, and threshold edges). For `FactStatus` three-valued rules and multi-component outputs, characterize both `.established` and `.negated` branches (or prove full value equality) and pin every output component; see the [author modeling and proof checklist](.agents/skills/lean-cn-law-formalize/proof-and-modeling-checklist.md).
    - **The No-Hiding Rule**: When positively formalizing a statute, never silently patch around a boundary gap, cliff, penalty inversion, deadlock, cross-law clash, or multi-interpretation ambiguity by adding unstated preconditions. Model the conflict faithfully (using `CnLaw/Kernel/Interpretation.lean` for competing doctrinal readings), prove the counterexample or divergence theorem, and register it into the defect review queue.
    - **Legal Term Relativity**: Identical Chinese legal terms (e.g., 善意, 占有, 亲属, 重大损失) can carry distinct doctrinal meanings across statutes or departments. Scope definitions to their statute/article namespace rather than merging unrelated terms into one conflated global type unless expressly cross-referenced by law.
    - **Pure kernel proofs**: Zero `sorry`, `admit`, `native_decide`, custom `axiom` declarations, or module-level `set_option maxRecDepth`.
@@ -94,13 +94,17 @@ Each law counts once. Extending an existing model to cover exceptions, interacti
    - Install the pinned Lean toolchain (`v4.36.0` in [`lean-toolchain`](lean-toolchain)) and Python 3.10+. Install the boundary solver with `python -m pip install -r scripts/search-requirements.txt`.
    - Update `CnLaw/Generated/`, `reports/`, `results/`, and generated site HTML pages only via scripts. If you edit site-rendered doc pages (`ROADMAP.md`, `CONTRIBUTING_EN.md`, `developer-guide.md`, `maintainer-playbook.md`, `audit-log.md`), run `python scripts/build_site.py --exclude-phase3` to refresh their HTML pages.
    - If CI reports out-of-date generated files, download `generated-files-patch` from the run summary, apply `generated-files.patch` with `git apply`, and commit.
-   - On a topic branch, run full verification and the incremental semantics conformance gate from the repository root in **two stages**—before committing and after committing changes to local `HEAD` before marking the PR `Ready for review` (replace `<base-ref>` with the local commit or ref you want to compare against):
+   - On a topic branch, run full verification and the unified author preflight from the repository root in **two stages**—before committing and after committing changes to local `HEAD` before marking the PR `Ready for review` (replace `<base-ref>` with the local commit or ref you want to compare against):
      ```sh
      # 1) Before committing (or after editing the working tree): run full local verification
      python scripts/verify_all.py --base "<base-ref>"
-     # 2) After committing changes to local HEAD and before marking Ready: run the incremental semantics gate
-     #    (inspects only committed base..HEAD changes; re-run after amending or adding commits)
+     # 2) After committing changes to local HEAD and before marking Ready: run unified author preflight
+     #    (runs mapping scope binding check, semantics conformance gate, NormVerify read-only checks,
+     #     static pitfall lint, readability guard, and targeted mutation testing)
+     python scripts/preflight_pr.py --base "<base-ref>"
+     # Or run the incremental gates individually (inspects committed base..HEAD changes; re-run after amend/push):
      python scripts/check_semantics_conformance.py --base "<base-ref>"
+     python scripts/theorem_map_build.py --check-topic --base "<base-ref>"
      ```
      For verification on `main` without a comparison base, run `python scripts/verify_all.py --no-base` and `python scripts/sync_registry.py --check-semantics-imports` (`check_semantics_conformance.py` is an incremental diff gate and does not accept `--no-base`; use `--inventory` for a repository-wide inventory).
    - Place new judgment calibration proofs inside the owning `CnLaw/Semantics/`, `CnLaw/Examples/`, or `CnLawNormVerify/` module. Legacy `scripts/judgments/*.lean` files remain for existing regression coverage on a deletion-only migration basis (CI blocks new or rewritten `.lean` files under `scripts/`; see [`scripts/README.md`](scripts/README.md)). To re-run an existing legacy replay, run `lake build` followed by `lake env lean --run scripts/judgments/<filename>.lean`.

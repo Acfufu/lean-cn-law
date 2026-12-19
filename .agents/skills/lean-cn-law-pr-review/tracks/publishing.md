@@ -1,4 +1,4 @@
-# Track W — 对外出版、双语站点与读者体验专项清单
+# 文档与站点专项清单
 
 > **仅当 PR 改动面向外部人类读者的文档或网站（`README*`、`site/`、`docs/{,en/}mapping/`、`docs/{,en/}findings*`、`docs/{,en/}amendment*`、`docs/public/` 或双语指南页面）时读取本文件。**
 

@@ -1,4 +1,4 @@
-# High-Impact 高影响基础设施附加核查清单
+# 高影响基建附加核查清单
 
 > **仅当 PR 触及高影响基础设施路径时读取本文件。** 这些路径一旦出错会批量阻塞全社区在途 PR 或削弱全仓门禁，范围同步 [`scripts/repo_rsi_digest.py`](../../../scripts/repo_rsi_digest.py) 的 `is_high_impact_infra_path()`：`.github/workflows/`、`scripts/verify*`、`scripts/check_*`、`scripts/verification/`、`scripts/sync_registry.py`、`CnLaw/Kernel/`、`.agents/skills/`，以及仓库目录架构调整。
 

@@ -1,0 +1,152 @@
+[
+  {
+    "law_id": "cn_04_011",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_change_delivery"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_change_unverified"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_change_trigger"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_original_gap"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_secure_channel"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_medium_security"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_reception_requirements"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_transfer_without_test"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_offsite_scope"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_backup_duty"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_backup_unresolved"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_inspection_power"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_incident_report"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_hazard_only"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_leak_without_prior_finding"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_remedy_trigger"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_response_unverified"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_order_pending"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_order_wrong_actor"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_order_before_damage"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_order_trigger"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_complaint_gap"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_complaint_receipt"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_complaint_trigger"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurity",
+    "theorem": "CnLaw.Semantics.Archives.TransferSecurity.archives_complaint_unverified"
+  }
+]

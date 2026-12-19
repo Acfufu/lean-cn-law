@@ -1,0 +1,19 @@
+## When a supporter refuses and a family dispute follows
+
+Module `CnLaw.Semantics.Social.ElderFamily.SupportAndRelief`, namespace `CnLaw.Semantics.Social.ElderFamily.SupportAndRelief`.
+
+[Law of the People’s Republic of China on Protection of the Rights and Interests of the Elderly](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_3c63a2ea4deb48c3810cfe7390a591e8.html) (`cn_06_012`). The [third amendment](https://www.caac.gov.cn/XXGK/XXGK/FLFG/201901/t20190110_193990.html) took effect on 2018-12-29. The [list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) dated 2026-08-28 records that version. A search for later decisions through 2026-12-18 found no further change or repeal. The cited passages match the pinned mirror `lexifina/china-law@8cfb75cf/法律/老年人权益保障法`.
+
+The older person’s status is established in advance. Each assessment concerns one relationship and one matter. A negative finding concerns only the stated condition. Conflicting evidence on a fact is supplied as unknown.
+
+| Article | Facts and limits | Proofs |
+| --- | --- | --- |
+| 17(1) | For land contracted by the older person, the supporter may cultivate it or entrust cultivation to another. Entitlement to proceeds depends only on whether the older person contracted the land, regardless of the supporter’s identity or performance. Trees, livestock and actual payment are outside scope. | `cultivation_iff`, `yield_despite_default`, `yield_eq_contracted_land` |
+| 18(2) | Family members living apart must visit or contact the older person regularly. Regularity is assessed externally across both forms of contact. The duty remains whether contact is regular or its frequency is unknown. | `contact_lapse_iff`, `frequency_open`, `contact_duty_eq_apart` |
+| 19(1) | Refusal on either inheritance waiver or any other ground triggers the prohibition. Ruling out the former alone leaves the result open if the latter is unknown. | `refusal_iff`, `incomplete_grounds` |
+| 19(3) | A demand by a supporter for work beyond the older person’s capacity suffices even before work starts. Unconfirmed or inapplicable supporter status leaves both refusal and labour findings open. | `labor_iff`, `outside_supporter` |
+| 21(1–2) | Children and other relatives may not interfere in married life. Remarriage or another marital change does not end any supporter’s existing duty. Refusal attributed to a change known not to have occurred remains unresolved. | `kin_interference_iff`, `change_and_refusal`, `inconsistent_change` |
+| 23(2) | An adult younger sibling must have been supported by the older sibling, have means to help, and the older sibling must be aged and have no statutory supporter. Refusal by an existing supporter does not establish absence. | `sibling_iff`, `supporter_evidence`, `refusal_not_absence` |
+| 75(1–2) | For disputes between the older person and a family member over support, maintenance, housing, property or another verified covered matter, eligibility for mediation and direct suit is identical. Neither requires prior mediation. Unless eligibility is established, the duty to criticise and educate remains undetermined. The mediator must criticise and educate a member at fault during mediation. Methods, court acceptance and advance enforcement are outside scope. | `direct_suit_iff`, `mediation_fault`, `no_prior_mediation`, `mediation_eq_direct_suit`, `family_routes_negated_iff`, `family_routes_unresolved`, `education_from_disputes_iff`, `education_without_access`, `education_with_access` |
+
+The [agreement model](care-and-access.md) already tests waiver and remarriage together. The [housing and performance model](elder-support-housing-performance.md) covers supporter status, assistance by a supporter’s spouse, housing, property due by inheritance or gift, supervision and reminders to perform. No separate registration here for Articles 14, 15, 16, 20, 22 or 24.

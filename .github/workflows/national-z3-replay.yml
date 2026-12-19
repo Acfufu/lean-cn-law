@@ -89,7 +89,7 @@ jobs:
               fi
             done
             if [[ "$REPLAY" != success ]]; then
-              printf '\nOpen the first failed step and download the national-z3-replay-diagnostics artifact.\n'
+              printf '\nOpen the first failed step and download the national-z3-replay-diagnostics artifact. See `docs/runbooks/national-z3-replay.md` for triage and local replay.\n'
             fi
           } | tee "$diagnostics/status.md" >> "$GITHUB_STEP_SUMMARY"
 

@@ -449,7 +449,7 @@ class DownstreamDiscoveryTests(unittest.TestCase):
     def test_real_bridge_uses_generated_witness_entry(self) -> None:
         self.assertEqual(
             smc.discover_direct_importers("CnLaw/Semantics/Shared/StatutoryTimePeriodBridge.lean"),
-            ["CnLaw/Generated/CivilCommercial/NormVerify.lean"],
+            ["CnLaw/Generated/CivilCommercial/NormVerify.lean", "Tests/Semantics/CreditorRevocationDeadline.lean"],
         )
 
     def test_fragment_body_is_checked_through_generated_entry(self) -> None:
@@ -480,6 +480,9 @@ class DownstreamDiscoveryTests(unittest.TestCase):
             "CnLaw/Kernel/K.lean": direct,
             "CnLawNormVerify/N.lean": direct,
             "scripts/judgments/witness.lean": direct,
+            "Tests/Semantics/Outputs.lean": direct,
+            "Tests/Semantics/Other.lean": "import CnLaw.Semantics.TargetExtra\n",
+            "Tests/Fixtures/Broken.lean": direct,
             "CnLaw/Semantics/Comments.lean": f"/- outer /- nested -/\n{direct}-/\n-- {direct}",
             "CnLaw/Semantics/String.lean": f'def text := "\n{direct}"\n',
             "CnLaw/Semantics/Prefix.lean": f"import {module}Extra\nimport {module}.Child\nimport {module}'\n",
@@ -502,10 +505,17 @@ class DownstreamDiscoveryTests(unittest.TestCase):
             expected = [
                 "CnLaw/Semantics/A.lean", "CnLaw/Semantics/B.lean", "CnLaw/Findings/F.lean",
                 "CnLaw/Examples/E.lean", "CnLaw/Generated/G.lean", "CnLaw/Kernel/K.lean",
-                "CnLawNormVerify/N.lean", "scripts/judgments/witness.lean",
+                "CnLawNormVerify/N.lean", "Tests/Semantics/Outputs.lean", "scripts/judgments/witness.lean",
             ]
             self.assertEqual(smc.discover_direct_importers("CnLaw/Semantics/Target.lean", root), expected)
             self.assertEqual(smc.discover_direct_importers("CnLaw/Semantics/Target.lean", root), expected)
+
+    def test_public_output_regressions_are_direct_consumers(self) -> None:
+        consumer = "Tests/Semantics/ReviewOutputs.lean"
+        for module in ("CivilCommercial/Contracts/ConstructionAuditAppraisal",
+                       "Procedural/Extradition/ExtraditionReview"):
+            self.assertIn(consumer, smc.discover_direct_importers(f"CnLaw/Semantics/{module}.lean"))
+        self.assertNotIn(consumer, smc.discover_direct_importers("CnLaw/Kernel/Organization.lean"))
 
     def test_real_normverify_and_judgment_consumers(self) -> None:
         cases = (
@@ -527,7 +537,7 @@ class DownstreamDiscoveryTests(unittest.TestCase):
             self.assertEqual(rc, 0)
             compile_lean.assert_not_called()
             payload = json.loads(out.read_text(encoding="utf-8"))
-            self.assertEqual(payload["downstream_importers"], ["CnLaw/Generated/CivilCommercial/NormVerify.lean"])
+            self.assertEqual(payload["downstream_importers"], ["CnLaw/Generated/CivilCommercial/NormVerify.lean", "Tests/Semantics/CreditorRevocationDeadline.lean"])
             self.assertEqual(payload["downstream_unchecked_sources"], ["scripts/norm_verify_witnesses.lean"])
             self.assertNotIn("baseline_ok", payload)
             self.assertIn("Not compiled independently", stdout.getvalue())
@@ -1316,6 +1326,143 @@ class CommittedBenchmarkSyncTests(unittest.TestCase):
             with patch.object(smc, "OUT_JSON", json_file), patch.object(smc, "OUT_REPORT", report_file):
                 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                     self.assertEqual(smc.main(["--check"]), 1)
+
+
+class ExtendedOperatorsTests(unittest.TestCase):
+    SAMPLE_FACT_AND_TUPLE = """\
+namespace DemoThreeValued
+
+def checkPair (a b c : FactStatus) : FactStatus × FactStatus :=
+  let first := a.and b
+  let second := FactStatus.all [a, b, c]
+  match a with
+  | .undetermined => (.undetermined, second)
+  | _ => (first, second)
+
+theorem only_first_established (a b c : FactStatus) :
+    (checkPair a b c).1 = .established ↔ a = .established ∧ b = .established := by
+  sorry
+
+end DemoThreeValued
+"""
+
+    def test_core_only_excludes_extended_operators_by_default(self) -> None:
+        _, core_mutants = smc.generate_mutants_for_source(self.SAMPLE_FACT_AND_TUPLE, "CnLaw/Demo.lean")
+        self.assertFalse(any(m.operator in smc.EXTENDED_OPERATOR_ORDER for m in core_mutants))
+
+    def test_prefix_and_dot_notation_produce_one_mutant_per_edit(self) -> None:
+        for op, swap in [("and", "or"), ("or", "and")]:
+            for form in ("FactStatus.{} a b", "CnLaw.Organization.FactStatus.{} a b", "a.{} b"):
+                with self.subTest(op=op, form=form):
+                    body = form.format(op)
+                    signature = "def rule (a b : FactStatus) : FactStatus := "
+                    src = signature + body
+                    _, mutants = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+                    outputs = [smc.apply_mutant(src, m).removeprefix(signature) for m in mutants]
+                    self.assertCountEqual(outputs, [
+                        "a", "b", form.format(swap),
+                        f"(match ({body}) with | .undetermined => .negated | v => v)",
+                    ])
+
+    def test_extended_generates_fact_status_collapse_and_tuple_corrupt_mutants(self) -> None:
+        _, ext_mutants = smc.generate_mutants_for_source(
+            self.SAMPLE_FACT_AND_TUPLE, "CnLaw/Demo.lean", include_extended=True
+        )
+        ops = {m.operator for m in ext_mutants}
+        self.assertIn("fact_status_collapse", ops)
+        self.assertIn("tuple_component_corrupt", ops)
+        sub_ops = {m.sub_operator for m in ext_mutants}
+        self.assertIn("fact_and_collapse_undetermined", sub_ops)
+        self.assertIn("fact_undetermined_to_negated", sub_ops)
+        self.assertIn("fact_all_drop_elem", sub_ops)
+        self.assertIn("tuple_swap_adjacent", sub_ops)
+        self.assertIn("tuple_duplicate_first", sub_ops)
+        self.assertIn("tuple_component_to_negated", sub_ops)
+        # Ensure pattern LHS `| .undetermined =>` and theorem body are never mutated
+        for m in ext_mutants:
+            self.assertEqual(m.decl_name, "checkPair")
+            self.assertNotIn("| .undetermined", m.original)
+            # Round-trip exact span check
+            applied = smc.apply_mutant(self.SAMPLE_FACT_AND_TUPLE, m)
+            self.assertNotEqual(applied, self.SAMPLE_FACT_AND_TUPLE)
+
+    def test_legal_model_wrapper_pair_is_not_corrupted_as_value_tuple(self) -> None:
+        src = (
+            "@[legal_model] def art1 : LegalModel (FactStatus → FactStatus) :=\n"
+            "  ⟨{ source := s, methods := [.literal] },\n"
+            "   fun a => a.and .established⟩\n"
+        )
+        _, ext_mutants = smc.generate_mutants_for_source(src, "CnLaw/DemoModel.lean", include_extended=True)
+        self.assertFalse(any(m.operator == "tuple_component_corrupt" for m in ext_mutants), ext_mutants)
+        self.assertTrue(any(m.operator == "fact_status_collapse" for m in ext_mutants), ext_mutants)
+
+    def test_fail_on_survived_flag_returns_nonzero_when_survivors_exist(self) -> None:
+        fake_res = {
+            "summary": {
+                "killed": 1,
+                "valid_total": 2,
+                "kill_rate": 0.5,
+                "killed_local": 1,
+                "killed_downstream": 0,
+                "survived": 1,
+                "invalid": 0,
+            },
+            "mutants": [
+                {
+                    "mutant_id": "M-01",
+                    "line": 10,
+                    "decl_name": "rule",
+                    "operator": "fact_status_collapse",
+                    "sub_operator": "fact_and_collapse_undetermined",
+                    "original": "a.and b",
+                    "replacement": "(match (a.and b) with | .undetermined => .negated | v => v)",
+                    "status": "SURVIVED",
+                }
+            ],
+            "downstream_importers": [],
+            "downstream_unchecked_sources": [],
+        }
+        with patch.object(smc, "run_module_mutation", return_value=fake_res):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(smc.main(["--file", "CnLaw/Demo.lean", "--fail-on-survived"]), 1)
+                self.assertEqual(smc.main(["--file", "CnLaw/Demo.lean"]), 0)
+
+    def test_fail_on_survived_flag_returns_nonzero_when_zero_valid_samples(self) -> None:
+        cases = [
+            ("zero_candidates", 0, 0, 0, 1),
+            ("all_invalid", 2, 0, 2, 1),
+            ("all_killed", 2, 2, 0, 0),
+        ]
+        for label, cands, killed, invalid, expected_rc in cases:
+            fake_res = {
+                "candidates_generated": cands,
+                "summary": {
+                    "killed": killed,
+                    "valid_total": killed,
+                    "kill_rate": 1.0 if killed else 0.0,
+                    "killed_local": killed,
+                    "killed_downstream": 0,
+                    "survived": 0,
+                    "invalid": invalid,
+                },
+                "mutants": [],
+                "downstream_importers": [],
+                "downstream_unchecked_sources": [],
+            }
+            with self.subTest(case=label), patch.object(smc, "run_module_mutation", return_value=fake_res):
+                with tempfile.TemporaryDirectory() as tmp:
+                    output = Path(tmp) / "report.json"
+                    args = ["--file", "CnLaw/Demo.lean", "--json-out", str(output)]
+                    with contextlib.redirect_stdout(io.StringIO()) as log:
+                        self.assertEqual(smc.main(args), 0)
+                    self.assertEqual("no valid samples" in log.getvalue(), killed == 0)
+                    self.assertEqual(json.loads(output.read_text(encoding="utf-8")), fake_res)
+                    output.unlink()
+                    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
+                        self.assertEqual(smc.main([*args, "--fail-on-survived"]), expected_rc)
+                    self.assertEqual(json.loads(output.read_text(encoding="utf-8")), fake_res)
+                if expected_rc:
+                    self.assertIn("at least 1 valid mutant sample", err.getvalue())
 
 
 if __name__ == "__main__":

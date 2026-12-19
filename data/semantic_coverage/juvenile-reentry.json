@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_06_013",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_testing_consent"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_survey_independent"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_survey_permitted"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_case_authority"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_separation_failure"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_custody_scope"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_schooling_scope"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_community_only"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_support_missing"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_notice_independent"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_notice_gap_eq_not"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_support_unconfirmed_relation"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_pickup_switch"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_pickup_uncertain"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_pickup_omission"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "57",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_local_support_gap"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_equal_scope"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_open_field"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_correction_ground"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_discipline_conditions"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.JuvenileReentry.Protection",
+    "theorem": "CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_refusal_without_order"
+  }
+]

@@ -52,7 +52,7 @@
       <a class="toc-back" href="../index.html">← 返回门户首页</a>
       <div class="toc-heading">目录</div>
       <ul class="toc-list">
-          <li><a href="#sec-1">一、目录结构与变更边界</a></li>
+          <li><a href="#sec-1">一、目录契约与变更边界</a></li>
           <li><a href="#sec-2">二、开发环境与一键校验流水线</a></li>
           <li><a href="#sec-3">三、新增法规与第三阶段批量流水线开发</a></li>
           <li><a href="#sec-4">四、常见工程排障与约定</a></li>
@@ -70,51 +70,11 @@
         <h1>仓库架构与开发者指南</h1>
         <p class="article-lead">面向开发与形式化贡献者的目录结构、Lean 4.36.0 环境配置、一键校验流水线与新增中国法律 5 步指南。</p>
       </header>
-      <blockquote><p><strong>定位说明</strong>：仓库最高原则与不可妥协红线见根目录 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/AGENTS.md" target="_blank" rel="noopener"><code>AGENTS.md</code></a>；PR 审查与发布维护实操见 <a href="maintainer-playbook.html"><code>docs/maintainer-playbook.md</code></a>；阶段快照与维护者决策见 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/STATUS.md" target="_blank" rel="noopener"><code>docs/STATUS.md</code></a> 与 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/decisions.md" target="_blank" rel="noopener"><code>docs/decisions.md</code></a>。本文档属于仓库普通文档系统，提供目录结构、工具链环境、全量校验流水线以及新增一部中国法律的标准开发步骤。</p></blockquote>
+      <blockquote><p><strong>定位说明</strong>：仓库最高原则与不可妥协红线见根目录 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/AGENTS.md" target="_blank" rel="noopener"><code>AGENTS.md</code></a>；顶层目录正交契约与架构不变量见根目录 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener"><code>ARCHITECTURE.md</code></a>；PR 审查与发布维护实操见 <a href="maintainer-playbook.html"><code>docs/maintainer-playbook.md</code></a>；阶段快照与维护者决策见 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/STATUS.md" target="_blank" rel="noopener"><code>docs/STATUS.md</code></a> 与 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/decisions.md" target="_blank" rel="noopener"><code>docs/decisions.md</code></a>。本文档聚焦工具链环境、全量校验流水线以及新增一部中国法律的标准开发步骤。</p></blockquote>
 <hr>
-<h2 id="sec-1">一、目录结构与变更边界</h2>
-<pre><code>lean-cn-law/
-├── .agents/skills/         # 官方 Agent Skills 套件与索引（面向所有兼容 AI 助手）
-├── corpus/                 # 官方规范性文本逐字原文 + manifest.json（仅通过 fetch_corpus.py 更新）
-├── CnLaw/
-│   ├── Kernel/             # 手写核心原语（Basic, Fault, Norm, Index, Edition, TemporalValidity, LawSource, LegalModel, TextPosition, TimePeriod, StatutoryHolidayCalendar, Allocation, VotingThreshold, RulePair, ThresholdChange, Organization, Interpretation, InterpretiveAuthority 等）
-│   ├── Generated/          # scripts/build_skeleton.py 自动生成（按法律部门分目录），严禁手改！
-│   ├── Semantics/          # 手写深度语义建模与修法补丁定理（按 8 大目录 CnLaw/Semantics/&lt;Dept&gt;/ 维护）
-│   ├── Findings/           # 全网扫描与深度证成的机器证明汇总模块
-│   ├── Examples/           # 跨法条冲突、边界示例与演示模块
-│   └── AxiomAudit.lean     # 全量公开定理 #print axioms 审计文件（自动同步，专题 PR 勿手改）
-├── CnLawNational/          # 独立 Lake 库：全国 300 部法律 Layer-1 骨架（S/）与 Layer-2 Norm IR（N/）
-├── scripts/
-│   ├── civil_source_specs.json # 民法典及民事司法解释官方来源、文号、版本与 SHA-256 锁定配置
-│   ├── civil_sources.py    # 民事司法解释规格加载与 fail-closed 完整性校验
-│   ├── court_sources.py    # 最高法/政府官网限定正文抓取与 SHA-256 锁定器
-│   ├── fetch_corpus.py     # 拉取官方条文并生成 SHA-256 清单
-│   ├── parsers.py          # 多格式解析器（单文件、逐条目录及无条号批复）
-│   ├── build_skeleton.py   # 生成 Lean 骨架、分块引用证明（allRefsOk_append）、reports/ 与 results/（含 --check）
-│   ├── build_defect_ledger.py # 汇总跨来源线索并构建去重复核总清单 results/unified_defects_ledger.json（含 --check / --check-topic）
-│   ├── build_site.py       # 合成双语研究报告、进度仪表盘、疑似漏洞复核中心与在线项目文档（含 --check / --check-topic）
-│   ├── build_review.py     # 生成在线及离线复核页、试点页
-│   ├── generation/site_output.py # 按需写入文件、生成 Pages 发布目录并检查本地链接
-│   ├── repo_rsi_digest.py  # 维护者协同治理体检（RSI）摘要与高信噪比 Issue/PR 标签分流引擎
-│   ├── board_repo_reconcile.py # 只读对账 Project #1 卡片与主干落地证据（提交祖先校验，仅建议看板下一步）
-│   ├── sync_contributors.py # 汇总提交、PR、Issue、评论、Discussion 及公开 Project #1 卡片的作者，刷新网站与双语 README 贡献者墙
-│   ├── test_labor_corpus.py # 官网抓取范围及局部废止回归测试
-│   ├── tests/              # 官网正文抽取、民事语料防篡改、贡献者同步与仓库基建单元测试（目录布局见 scripts/README.md，含 generation/、verification/、reporting/）
-│   ├── check_semantics_conformance.py # Semantics 架构、法源、版别与 scripts/**/*.lean 边界的增量门禁（驱动 CnLawNormVerify/Conformance.lean）
-│   ├── verify.py           # 核心核验套件（语料、测试、Lean 构建、CnLawNormVerify/Inventory.lean 清单与公理审计）
-│   └── verify_all.py       # 本地全量验收入口，复用 CI 核验阶段
-├── reports/                # 骨架审计统计 JSON（自动生成）
-├── results/                # 对齐 lexifina/lean-us-law SCHEMA.md 的结构化缺陷表（自动生成）
-├── docs/                   # 中英双语研究文档、分片映射（mapping/）、专题笔记（topics/&lt;dept&gt;/）、开发者指南与维护者手册（含 docs/en/）
-├── site/                   # 中英双语在线门户、assets/{app.js, contributors.json}、分期报告与科普页面
-├── build/site/             # 由 --output-dir 生成的 Pages 发布目录，Git 忽略
-├── Main.lean               # 可执行审计入口（lake exe cnlaw-audit）
-├── LICENSE                 # Apache License 2.0
-├── NOTICE                  # 官方规范性文本公有领域版权说明（著作权法第5条第1项）
-├── .gitattributes          # 统一 LF 换行（防止 Windows CRLF 破坏 --check 与 lean-toolchain）
-├── lakefile.toml           # Lake 构建清单（纯 Lean 4，无外部包依赖）
-├── lake-manifest.json      # 锁定零外部包依赖清单
-└── .github/                # CI 验证（ci.yml）、Pages 部署（pages.yml）、贡献者同步（contributors.yml）与 Issue/PR 模板</code></pre>
+<h2 id="sec-1">一、目录契约与变更边界</h2>
+<p>全仓顶层目录职责、命名规则、跨层导入边界与 CI 布局适应度门禁（<code>scripts/verification/repo_layout.py</code>）统一维护在根目录 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener"><strong><code>ARCHITECTURE.md</code></strong></a>，Python 工具目录布局见 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/scripts/README.md" target="_blank" rel="noopener"><code>scripts/README.md</code></a>，此处不再重复抄录完整目录树。日常开发重点记住五组核心落点：</p>
+<ul><li><strong>形式化源码与非库测试</strong>：手写核心原语在 <code>CnLaw/Kernel/</code>、深度语义建模在 <code>CnLaw/Semantics/&lt;Dept&gt;/</code>、全网发现证明在 <code>CnLaw/Findings/</code>、独立核验层在 <code>CnLawNormVerify/</code>、非库 Lean 回归与样本归顶层测试目录（正统一至小写 <code>tests/</code>）；</li><li><strong>权威语料与手工登记</strong>：官方原文原件在 <code>corpus/</code>（仅由 <code>fetch_corpus.py</code> 锁定），语义覆盖分片等手工输入事实在 <code>data/</code>；</li><li><strong>机器数据与人类文档</strong>：纯机器结构化数据在 <code>results/</code>（对齐 <code>lexifina/lean-us-law</code> <code>SCHEMA.md</code>），面向人类阅读的指南、分片映射（<code>mapping/</code>）、专题笔记（<code>topics/</code>）、法学复核（<code>review/</code>）、运维手册（<code>runbooks/</code>）、工具契约（<code>tooling/</code>）与新审计报告（<code>reports/</code>）归 <code>docs/</code>；旧顶层 <code>reports/</code> 已冻结禁止新增文件；</li><li><strong>工程脚本与静态站点</strong>：Python 管线与工具单测在 <code>scripts/</code>（含 <code>scripts/tests/</code>），双语官网门户在 <code>site/</code>（发布预演输出到 Git 忽略的 <code>build/site/</code>）；</li><li><strong>平台配置与官方技能</strong>：<code>.github/</code> 仅保留 GitHub 平台识别的模板、CODEOWNERS 与工作流；<code>.agents/skills/</code> 存放官方 Agent Skills。</li></ul>
 <p><strong>严禁手改文件</strong>：<code>CnLaw/Generated/*.lean</code>、<code>CnLaw/Generated/**/*.lean</code>、<code>CnLaw.lean</code>、<code>CnLaw/AxiomAudit.lean</code>、<code>CnLawNational/AxiomAudit.lean</code>、<code>CnLawNormVerify/AxiomAudit.lean</code>、<code>reports/skeleton_audit.json</code>、<code>results/*</code>、<code>site/assets/defects_ledger.json</code>、<code>site/defects/*.html</code>、<code>site/en/defects/*.html</code>、<code>site/research/*.html</code>、<code>site/docs/*.html</code>（除手写 <code>about-lean.html</code> 外）、<code>data/theorem_map_article_texts.json</code>、<code>data/theorem_map_coverage_snapshot.json</code>、<code>site/assets/theorem-map/{progress,explain}-data.js</code>、<code>site/{,en/}theorem-map/index.html</code>，以及 <code>README*.md</code>、<code>docs/{,en/}STATUS.md</code>、<code>docs/{,en/}legal-mapping.md</code> 和 <code>site/{,en/}index.html</code> 中由自动化脚本维护的标记区块。</p>
 <hr>
 <blockquote><p><strong>进阶专题参考（按需查阅）</strong>：全国法律目录对账、固定文本版本与点号条文、组织沿革与跨规范权限、通用法律公历与时效内核、历史引用废止依据，以及 <code>NormVerify</code> 绑定与门禁深度细则，已独立整理至 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/corpus-and-kernel-internals.md" target="_blank" rel="noopener"><strong>《语料版本、内核原语与 NormVerify 架构参考》</strong></a>，避免打断初次环境配置与开发上手流程。</p></blockquote>

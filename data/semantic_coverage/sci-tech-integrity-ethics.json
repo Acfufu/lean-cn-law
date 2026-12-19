@@ -1,0 +1,158 @@
+[
+  {
+    "law_id": "cn_04_019",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.integrity_record_approval"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.ethics_review_omission"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.ethics_mechanism_alone"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.ethics_mechanism_status"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.ethics_case_review_status"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "104",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.false_result_paths"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "104",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.circulation_truth_pending"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "105",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.funded_report_compliance"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "105",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.funded_report_scope"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "107",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.ethics_common_harms"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "107",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.integrity_ethics_split"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "107",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.integrity_only_disagreement"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "107",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.serious_database_iff"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.ethics_order_funds"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.ethics_orders_scope"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.ethics_order_divergence"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.ethics_joint_correction"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.ethics_either_correction"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.circulation_measures"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.circulation_no_act"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.false_result_fine_status"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.false_result_confiscation_status"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.false_result_revocation_status"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "113",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.correction_before_seriousness"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "113",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.management_scope_pending"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "113",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics",
+    "theorem": "CnLaw.Semantics.SciTechProgress.IntegrityEthics.management_correction_status"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_030",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_prohibition_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_designation_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_maker_steps"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_dealer_steps"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_sale_match"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_ammo_distinct"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_ammo_status"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_unit_storage"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_custody_scope"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_detain_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_carry_duty"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_report_trigger"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_immediacy"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_employer_pending"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_civil_collection"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_civil_surrender_duty"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_scrap_collection"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_disposal_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_surrender_uncertain"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.ManufactureCustody",
+    "theorem": "CnLaw.Semantics.FirearmsControl.ManufactureCustody.firearm_scrap_surrender_duty"
+  }
+]

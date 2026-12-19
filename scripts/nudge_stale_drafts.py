@@ -48,6 +48,11 @@ HEX_SHA_RE = re.compile(r"^[0-9a-fA-F]{8,40}$")
 # Case-insensitive opt-out markers checked across labels, title, and visible body.
 OPT_OUT_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("DO NOT MERGE", re.compile(r"(?<![A-Za-z0-9])do[\s-]+not[\s-]+merge(?![A-Za-z0-9])", re.IGNORECASE)),
+    ("保留草稿", re.compile(r"保留草稿|勿接管|负控")),
+    ("do not take over", re.compile(
+        r"(?<![A-Za-z0-9])do[\s-]+not[\s-]+(?:take[\s-]*over|(?:mark[\s-]+)?ready)(?![A-Za-z0-9])",
+        re.IGNORECASE,
+    )),
     ("WIP", re.compile(r"(?<![A-Za-z0-9])wip(?![A-Za-z0-9])", re.IGNORECASE)),
     ("negative control", re.compile(r"(?<![A-Za-z0-9])negative[\s-]+control(?![A-Za-z0-9])", re.IGNORECASE)),
     ("keep-draft", re.compile(r"(?<![A-Za-z0-9])keep[\s-]+draft(?![A-Za-z0-9])", re.IGNORECASE)),
@@ -289,12 +294,12 @@ def build_nudge_comment(
 
     if trigger == "ci_green":
         reason_line = (
-            f"本 PR 当前仍为 `Draft`（草稿）状态，最新提交 `{head_sha8}` 的 CI 检查已全部通过，"
-            f"且距提交已超过 **{hours_str} 小时**（{hours_str}h）。"
+            f"本 PR 当前仍为 `Draft`（草稿）状态，最新提交 `{head_sha8}` 的 CI 汇总状态为 `SUCCESS`，"
+            f"且本次提醒计时已达 **{hours_str} 小时**（{hours_str}h）。"
         )
     else:
         reason_line = (
-            f"本 PR 当前仍为 `Draft`（草稿）状态，距最新提交 `{head_sha8}` 已静默超过 "
+            f"本 PR 仍为 `Draft`（草稿），最新提交为 `{head_sha8}`。本次提醒计时已达 "
             f"**{hours_str} 小时**（{hours_str}h）。"
         )
 
@@ -328,7 +333,7 @@ def build_nudge_comment(
         f"- **当前状态 / Current status**：{ci_text}；{merge_text}。",
         (
             f"- **下一步操作 / Next step**：依据 [`AGENTS.md`]({agents_url}) 第四条第 2 款，"
-            "维护者尊重草稿状态，**不会自动审查或合入仍处于 Draft 状态的 PR**。"
+            "提醒仅依据时间与检查状态，不表示作者未回复，也不授权接管。维护者尊重草稿状态，**不会自动审查或合入仍处于 Draft 状态的 PR**。"
             "如本次改动已完工、准备进入独立审查，请点击页面下方的 **Ready for review** 按钮，或在终端执行："
         ),
         "  ```sh",
@@ -336,7 +341,7 @@ def build_nudge_comment(
         "  ```",
         (
             "- **若仍在开发中 / Still in progress**：如果本 PR 尚未完工、暂不送审，"
-            "只需在标题或正文中注明 `WIP`、`DO NOT MERGE` 或 `keep-draft`（或添加同名标签），即可关闭后续提醒。"
+            "只需在标题或正文中注明 `保留草稿`、`WIP`、`DO NOT MERGE` 或 `keep-draft`（或添加同名标签），即可关闭后续提醒。"
         ),
         "",
         f"<sub>自动化提醒：同一提交仅发送一次；仅当推送新提交且距上次提醒满 {renudge_str} 小时后才会再次检查。</sub>",
@@ -508,7 +513,7 @@ def evaluate_draft_pr(
     detail = (
         f"CI-green draft idle for {format_hours(age_hours)}h"
         if trigger == "ci_green"
-        else f"Silent draft idle for {format_hours(age_hours)}h (CI={ci_state})"
+        else f"Draft reminder age: {format_hours(age_hours)}h (CI={ci_state})"
     )
     return DraftNudgeDecision(
         number=number,

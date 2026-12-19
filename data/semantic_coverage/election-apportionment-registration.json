@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_02_002",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.local_increment_capacity"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.provincial_quota_limits"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.prefecture_quota_limits"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.county_quota_limits"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.county_unused_increment"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.township_quota_limits"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.quota_redetermination_trigger"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.quota_refiling_window"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.quota_refiling_pending"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.urban_rural_denominators"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.urban_rural_one_person"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.constituency_alternatives"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.district_weight_review"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.district_equal_headcounts"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.voter_roll_move_status"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.voter_roll_grounds"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.voter_roll_inclusion"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.voter_move_conflict"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.voter_judgment_cutoff"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.voter_judgment_missing"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.voter_suit_last_window"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration.voter_calendar_margin"
+  }
+]

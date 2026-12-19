@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_02_001",
+    "article": "70",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.ethnicTownship_posts_iff"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "70",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.rural_qualification_boundary"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "70",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.ordinary_township_posts_status"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "70",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.town_posts_iff"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "72",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.government_term_matches_congress"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "72",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.government_term_edges"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "77",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.county_chief_both_roles"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "77",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.local_head_roles_by_unit"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "77",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.head_evidence_missing"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "78",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.major_decision_meeting_iff"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "78",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.county_chief_cannot_replace_meeting"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "79",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.department_change_requirements"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "79",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.department_merger_filing"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "83",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.municipality_city_directions"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "83",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.department_direction_by_unit"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "83",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.department_direction_scope"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "85",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.province_dispatch_necessity"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "85",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.region_dispatch_approver"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "85",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.county_office_approval_area"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "85",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure",
+    "theorem": "CnLaw.Semantics.LocalOrganization.GovernmentStructure.street_office_direct_superior"
+  }
+]

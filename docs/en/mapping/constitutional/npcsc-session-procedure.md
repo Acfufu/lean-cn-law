@@ -1,0 +1,22 @@
+## Motions, reports and replies to interpellations in the Standing Committee of the National People’s Congress
+
+Module `CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure` · Namespace `CnLaw.Semantics.NpcscRules.SessionProcedure`
+
+[《中华人民共和国全国人民代表大会常务委员会议事规则》](https://www.hmo.gov.cn/2026/08/21/ARTIN8oeMqeizcyhnc952f5I260821.shtml) · `cn_02_012` · Second amendment on 2022-06-24 · [Effective 2022-06-25](https://www.12371.cn/2022/06/25/ARTI1656154793786421.shtml)
+
+On 2026-12-18 the quoted passages on the government page matched the pinned mirror (`lexifina/china-law@8cfb75cf/法律/全国人民代表大会常务委员会议事规则`).
+
+| Article | Facts and result | Proofs |
+| --- | --- | --- |
+| 19.1–3 | For ordinary meetings, filing 9 days in advance falls short, 10 meets the minimum and 11 suffices. A meeting convened at short notice under the temporary convocation exception removes only the lead time. Both text and explanation must accompany the motion. Unknown lead time without confirmation that the exception applies leaves timing unresolved. | `npcsc_filing_cutoff`, `npcsc_missing_lead`, `npcsc_extraordinary_materials`, `npcsc_regular_filing` |
+| 30 | Deliberation ends immediately if the motion is on the agenda, the sponsor requests withdrawal before submission to a vote and the Council of Chairpersons consents. A request alone is insufficient. | `npcsc_withdrawal_trigger` |
+| 35.1 | The receiving organ must study and handle the comments and report back to the Standing Committee in writing. Oral feedback alone falls short. | `npcsc_feedback_written` |
+| 35.2 | For an implementation report under an adopted resolution, compare the reporting day with the deadline in that resolution. Filing 1 day before or on the deadline meets the cutoff, 1 day later misses it. Either day unknown leaves the result open. | `npcsc_execution_cutoff`, `npcsc_execution_neighbors`, `npcsc_execution_missing` |
+| 40 | For the State Council, its departments, the National Commission of Supervision, the Supreme People’s Court and the Supreme People’s Procuratorate, at least 10 Standing Committee members must jointly submit a written interpellation during a meeting and state the addressee, question and content. Any confirmed failure gives a negative result. Otherwise, any unverified condition leaves the result open. Unlisted targets always remain undetermined. | `npcsc_petition_complete`, `npcsc_petition_neighbors`, `npcsc_petition_listed_iff`, `npcsc_petition_negated_iff`, `npcsc_petition_unverified`, `npcsc_unlisted_target` |
+| 41 | Compare the actual referral with the decision of the Council of Chairpersons. Review by the relevant special committee and review at a Standing Committee meeting are distinct. | `npcsc_review_choice` |
+| 42.1–2 | Check the separately decided reply mode. The head of the organ replies orally at either meeting. After a reply at its meeting the special committee reports to either the Standing Committee or the Council of Chairpersons. A written reply by the organ needs its head’s signature and circulation to both Standing Committee members and the relevant special committee. | `npcsc_answer_actor`, `npcsc_answer_mismatch`, `npcsc_report_alternatives`, `npcsc_written_distribution`, `npcsc_follow_up_routes` |
+| 42.3 | When the special committee reviews the interpellation, members who raised it may attend and speak. The paragraph leaves other identities or settings unresolved in this model. | `npcsc_participation_scope`, `npcsc_unknown_forum` |
+
+Article 19 uses the meeting day minus the filing day. Negative values indicate later filing. Article 35 compares day indices from the same epoch for the cutoff only. Dates, starting points and extensions are determined externally. Articles 33–35 set no common advance filing period for work reports. [Article 15 of the Supervision Law](https://rd.yj.gov.cn/col/col1339764/art/2026/art_65d4edc8a9cf4c8bbc1e22f07d86ea05.html) separately addresses consultation, submission and distribution of special work reports 20, 10 and 7 days before the meeting respectively. These steps are outside the model.
+
+An unknown or conflicting decision leaves the route comparison open. Follow-up depends on the actual reply. An oral reply at a Standing Committee meeting triggers neither additional check. Unknown facts remain open, though a known missing requirement can defeat a conjunction. No check determines the validity of a meeting or motion.

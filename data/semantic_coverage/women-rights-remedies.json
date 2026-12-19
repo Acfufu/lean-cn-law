@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_06_007",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.reduction_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.forged_alone"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.compensation_suit_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.claim_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.other_burden"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.housing_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "72",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.charge_duty_by_receipt"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "72",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.charge_lapse_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "72",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.secrecy_still_required"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.response_lapse_by_performance"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.reply_independent"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.supervision_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.outside_oversight"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.oversight_limits"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.help_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "76",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.hotline_duty_by_receipt"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "76",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.hotline_lapse_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "76",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.uncertain_timeliness"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "77",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.advice_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "77",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.public_suit_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "77",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.one_ground"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "77",
+    "module": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.residual_severity"
+  }
+]

@@ -3,7 +3,7 @@
 
 This offline comparison reports coverage and exact content disagreements for human
 adjudication. It establishes neither legal correctness nor annotator independence.
-See norm_annotation_agreement.md for the input contract and counting rules.
+See docs/tooling/norm-annotation-agreement.md for the input contract and counting rules.
 """
 import argparse
 from collections import Counter

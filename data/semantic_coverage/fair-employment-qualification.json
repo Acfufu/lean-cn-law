@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_06_019",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.fair_provision_requirements"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.minority_care_omission"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.ethnic_rights_equal_input"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.minority_care_duty_input"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.ethnic_care_no_substitution"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.agency_fairness_without_care_ruling"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.carrier_work_bar_criteria"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.carrier_release_either"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.carrier_refusal_independent"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.carrier_risk_without_prohibition"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.carrier_uncertain_clearance"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.preparation_target_eq"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.preparation_delivery_criteria"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.preparation_outside_authority"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.training_benefit_target_eq"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.unemployed_training_benefit_iff"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.training_rules_pending"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "50",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.rural_training_target_eq"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "50",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.rural_training_delivery_iff"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "50",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.rural_training_subsidy_distinction"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.certificate_system_scope"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.FairAccess",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.FairAccess.certificate_unlisted_interest"
+  }
+]

@@ -76,7 +76,7 @@ python -m unittest discover -s scripts/tests -p test_norm_annotation_agreement.p
 `as_of`、`source`、`refs`、`kind`、`who`、`what`、`quote`。可选字段仍为 `when`、`amt`、
 `scope`、`cond`、`exc`、`external_facts`。`model` 和 `prompt` 仅保留提交者填写的来源说明；
 它们既不是人工身份凭证，也不能证明两份标注相互独立。
-完整规则实例见 [left.json](tests/fixtures/norm_annotation_agreement/left.json)。
+完整规则实例见 [left.json](../../scripts/tests/fixtures/norm_annotation_agreement/left.json)。
 
 ### 清单、日期和位置
 

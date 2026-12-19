@@ -107,6 +107,8 @@ def report(runs):
         raise ValueError("expected distinct runs")
     groups = defaultdict(list)
     for run in runs:
+        if run["conclusion"] == "success" and not run["jobs"]:
+            raise ValueError(f"{run['id']}: successful run has no jobs; refresh the snapshot")
         if run["conclusion"] == "cancelled" and "cancelled_before_start" not in run:
             raise ValueError("refresh cancelled snapshots without runner evidence")
         groups[run["event"], run["conclusion"]].append(run)

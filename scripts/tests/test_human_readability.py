@@ -411,6 +411,26 @@ class HumanReadabilityGuardTests(unittest.TestCase):
         pr_tpl = (ROOT / ".github/PULL_REQUEST_TEMPLATE.md").read_text(encoding="utf-8")
         self.assertIn("方案 A / 方案 1", pr_tpl)
 
+        # Standard PR review output template must use self-explanatory Chinese labels,
+        # not bare single-letter track codes (S/K/E/W/G) or unexplained English headers.
+        pr_protocol = (ROOT / ".agents/skills/lean-cn-law-pr-review/protocol.md").read_text(encoding="utf-8")
+        sec1 = pr_protocol.split("## 一、", 1)[1].split("## 二、", 1)[0]
+        for expected in (
+            "### 独立 PR 审查（`<40位小写十六进制HEAD SHA>`）",
+            "**审查范围**：",
+            "**高影响基建**：必查",
+            "- **意图对齐**：通过",
+            "- **全系统对齐**：通过",
+            "- **安全底线**：通过",
+            "- **工程与自动化**：通过",
+            "- **治理与协作**：通过",
+            "- **高影响基建**：通过",
+            "**流程改进建议**",
+        ):
+            self.assertIn(expected, sec1, f"Missing Chinese review label {expected!r} in protocol.md Section 1")
+        for forbidden in ("**Scope**:", "**High-Impact**:", "**Micro-RSI**", "- **S**:", "- **K**:", "- **E**:", "- **W**:", "- **G**:"):
+            self.assertNotIn(forbidden, sec1, f"Cryptic shorthand {forbidden!r} leaked back into protocol.md Section 1")
+
     def test_draft_numbered_options_and_ordinary_chinese(self) -> None:
         for draft in (
             "改用选项一。", "以方案三为准。", "改用选项一即可。", "采用方案二：合并登记。",

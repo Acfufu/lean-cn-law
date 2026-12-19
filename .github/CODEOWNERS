@@ -24,6 +24,7 @@
 # Constitution, governance & strategic decision files
 # Placed LAST so GitHub's last-matching-pattern rule keeps these overrides intact.
 /AGENTS.md @lean-cn-law/governance
+/ARCHITECTURE.md @lean-cn-law/governance
 /GOVERNANCE.md @lean-cn-law/governance
 /LICENSE @lean-cn-law/governance
 /docs/decisions.md @lean-cn-law/governance

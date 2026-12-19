@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_04_060",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.assistance_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.response_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.inspection_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.embargo_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.registration_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.inspection_without_registration"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.safeguards_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.video_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.retention_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.retention_limits"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.retention_short"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.counterterrorism_review_status"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.personnel_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.review_before_finding"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.counterterrorism_notice_status"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.warning_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.notice_independent"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.activation_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.police_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.suspicion_only"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.reporting_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Prevention",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Prevention.before_appointment"
+  }
+]

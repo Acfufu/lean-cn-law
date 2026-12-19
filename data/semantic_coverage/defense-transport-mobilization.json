@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_061",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.requisition_listed_threshold"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.requisition_open_resource"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.requisition_open_status"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.requisition_wrong_actor"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.transport_referral_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.transport_priority_omission"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.transport_priority_omission_status"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.priority_assignment_unconfirmed"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.priority_without_mobilization"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.deployment_preparation_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.deployment_equipment_missing"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.transport_plan_complete"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.target_preparation_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.transport_plan_partial_evidence"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.key_target_response_pair"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.unprepared_target_both_triggers"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.target_damage_without_warning"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.other_facility_both_steps"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.support_welfare_participation"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.Mobilization.support_welfare_membership_unconfirmed"
+  }
+]

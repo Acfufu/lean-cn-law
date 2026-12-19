@@ -17,7 +17,9 @@ from verification import ci_scope
 class ScopeTests(unittest.TestCase):
     def test_documentation_boundary(self):
         for path in ("README.md", "README_EN.md", "CONTRIBUTING.md", "CONTRIBUTING_EN.md",
+                     "AGENTS.md", "ARCHITECTURE.md", "GOVERNANCE.md",
                      "docs/developer-guide.md", "docs/en/maintainer-playbook.md",
+                     "docs/runbooks/national-z3-replay.md", "docs/tooling/model-boundaries.md",
                      "docs/topics/中文 标题.md", "site/docs/contributing.html", "site/en/docs/roadmap.html",
                      ".agents/skills/README.md", ".agents/skills/lean-cn-law-pr-review/SKILL.md",
                      ".agents/skills/lean-cn-law-pr-review/tracks/semantics.md"):
@@ -438,6 +440,7 @@ class WorkflowTests(unittest.TestCase):
             "scripts/tests/test_pr_governance.py",
             "scripts/tests/test_reader_navigation.py",
             "scripts/tests/test_repo_infra.py",
+            "scripts/tests/test_repo_layout.py",
             "scripts/tests/test_review_ledger.py",
             "scripts/tests/test_review_pages.py",
             "scripts/tests/test_rsi_review_evidence.py",

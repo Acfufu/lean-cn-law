@@ -1,0 +1,22 @@
+## Border zones, ports and emergency measures
+
+Module `CnLaw.Semantics.Constitutional.LandBorders.BorderManagement`, namespace `CnLaw.Semantics.LandBorders.BorderManagement`.
+
+[Land Borders Law of the People’s Republic of China](https://gat.ln.gov.cn/gat/jffw_141458/gatjzfz/lngacrjzww/flfg/2025031408470084635/index.shtml) (`cn_02_050`), adopted 2021-10-23, effective 2022-01-01 under Article 62. The quoted passages match the pinned mirror `lexifina/china-law@8cfb75cf/法律/陆地国界法`. The [national legislature’s list](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=7) records the 2021 law. No subsequent amendment or repeal was found in searches covering the period after 2026-08-28 through 2026-12-18. The [2026-11-06 decision](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not amend this law.
+
+| Article | Rule and limit | Proofs |
+| --- | --- | --- |
+| 24(2–3) | Designating, changing or revoking a restricted zone requires a joint military and border provincial or autonomous region government proposal, prior consultation with relevant State Council departments before submission, and approval by both the State Council and Central Military Commission. Later consultation cannot establish prior consultation. | `exclusion_iff`, `late_consultation` |
+| 42(2) | For the same three operations on a management area, the border province or autonomous region government proposes and seeks views from both relevant State Council departments and military authorities before submission. State Council approval alone does not establish publication. Restricted zones require separate military commission approval. | `management_iff`, `approval_and_notice` |
+| 24(1), 42(1) | Transit or residence in a management area falls under special controls. Within a restricted zone, the prohibition applies to unrelated persons. It does not apply to related persons and remains undetermined if the relationship is unknown. | `controls_iff`, `distinct_zones`, `barred_zone_and_person` |
+| 25(1,3) | For a state barrier on the boundary line, check defence needs and prior consultation with the land neighbour. Separately check whether both the State Council and the Central Military Commission approved the plan. Neither check affects the other. | `barrier_line_conditions`, `barrier_plan_approvals`, `barrier_checks`, `plan_without_consultation` |
+| 35(1–2) | To establish a port, the state must consult the land neighbour first and select a suitable site near the boundary. Establishment and closure also require compliance with laws, regulations and applicable treaties, plus diplomatic notification. | `establishment_iff` |
+| 36 | Relevant State Council departments may establish a residents’ passage after consultation with counterpart departments or on grounds of statutory need. A wrong or unknown actor leaves competence unresolved while grounds remain testable. Need alone does not satisfy the port rule. | `passage_iff`, `unresolved_actor`, `different_routes` |
+| 47(1) | Nearby war or armed conflict must potentially affect border defence security and stability. A major event must seriously threaten national security or border residents’ personal or property safety. Also test serious threats to the border from four listed hazards and other serious impacts. Any ground supports discretion without proving diplomatic notice of closure. | `emergency_iff`, `war_requires_impact`, `closure_without_notice` |
+| 47(2) | A relevant State Council department, military authority or local government needs a specific legal mandate to participate, together with emergency grounds. Check one body in one capacity. No confirmed category or conflicting confirmations leave participation unresolved. | `participation_iff`, `conflicting_roles` |
+
+Each check concerns one matter. Missing or conflicting evidence for a fact leaves it unresolved. A failed condition only concerns that test. The need to accommodate residents’ travel and maintain border security and stability is assessed externally as a whole. Treaty applicability, location, threats and specific mandates also require external evidence.
+
+The tests cover selected conditions. They do not decide interests to be balanced under Articles 24 and 25, travel documents, temporary port opening, or who can independently order closure. Article 47 distinguishes state discretion from implementation. Independent comparison with reviewed source records and legal review remain pending. No legislative defect is claimed.
+
+---

@@ -86,7 +86,7 @@
    - **逐字核对原文**：所有新增或修订条文引用必须以 `corpus/` 与国家官方数据库原文为准，禁止编造或删改。
    - **配套规范检索**：提交新发现时，写明核对过的生效司法解释、行政法规、部门规章及登记规范与对应条款，说明已解决、部分回应或尚未回应的具体场景；未查到适用条款时注明检索来源与日期。
    - **精确算术表达**：金额统一使用整数“分”（`Nat`），比例/继承份额采用正分母有理数，杜绝浮点近似。
-   - **防御性校验与全称定理**：对外公开的函数（尤其是返回 `Option` 的规则判定）应拦截非法输入，并为 `none` 分支与零值/临界边界补充全称量化定理（避免空真与遗漏分支）。
+   - **防御性校验、三态刻画与全称定理**：对外公开的函数（尤其是返回 `Option` 的规则判定）应拦截非法输入，并为 `none` 分支与零值/临界边界补充全称量化定理（避免空真与遗漏分支）；使用 `FactStatus` 三值逻辑或多分量输出时，须同时刻画肯定与否定分支（或证明完整返回值等式）并逐分量锁死，详见[形式化建模与证明自查清单](.agents/skills/lean-cn-law-formalize/proof-and-modeling-checklist.md)。
    - **反隐藏冲突铁律（No-Hiding Rule）**：正面形式化建模时若发现边界真空、罚则/算术倒挂、程序死锁、跨法冲突或多重解释分歧，**严禁通过擅自添设原文之外的前置条件绕过冲突**；须忠实建模、显性证明反例或分歧定理（多解释情形使用 `CnLaw/Kernel/Interpretation.lean`），并登记入缺陷复核队列。
    - **法律术语相对性（Legal Term Relativity）**：同一中文法律术语（如善意、占有、亲属、重大损失等）在不同部门法与具体法律中可能具有不同外延；除非制定法明文转致，须按所属法律与条文限定作用域，禁止合并为单一全局共享类型。
    - **纯内核零妥协**：严禁出现 `sorry`、`admit`、`native_decide`、自定义 `axiom` 或模块顶层 `set_option maxRecDepth`。
@@ -94,12 +94,16 @@
    - 确保已安装与 [`lean-toolchain`](lean-toolchain) 一致的 Lean `v4.36.0` 与 Python 3.10+。运行 `python -m pip install -r scripts/search-requirements.txt` 安装边界求解器。
    - `CnLaw/Generated/`、`reports/`、`results/` 与自动生成的站点 HTML 页面只通过脚本更新；若修改了由 `build_site.py` 渲染的文档页面（如 `ROADMAP.md`、`CONTRIBUTING.md`、`developer-guide.md`、`maintainer-playbook.md`、`audit-log.md`），请运行 `python scripts/build_site.py --exclude-phase3` 同步对应 HTML。
    - 若 CI 提示生成文件未同步，可从运行摘要下载 `generated-files-patch`，在 PR 分支根目录用 `git apply` 应用并提交。
-   - 在专题分支上分**提交前**与**变更进入本地 `HEAD` 后、提请审查（Ready）前**两阶段在仓库根目录运行全量核验与增量语义架构门禁（`<base-ref>` 替换为本次 PR 要比较的本地基线提交或引用）：
+   - 在专题分支上分**提交前**与**变更进入本地 `HEAD` 后、提请审查（Ready）前**两阶段在仓库根目录运行全量核验与一键作者侧预检（`<base-ref>` 替换为本次 PR 要比较的本地基线提交或引用）：
      ```sh
      # 1) 提交前（或每次更新工作区后）：运行全量本地核验
      python scripts/verify_all.py --base "<base-ref>"
-     # 2) 变更进入本地 HEAD 后、提请审查（Ready）前：运行增量语义架构门禁（仅检查 base..HEAD 已提交改动；追加或 amend 提交后须重跑）
+     # 2) 变更进入本地 HEAD 后、提请审查（Ready）前：运行统一作者侧一键预检
+     #    （串联映射作用域绑定核查、语义架构门禁、NormVerify 只读校验、静态高频缺陷排查、可读性检查与定向变异测试）
+     python scripts/preflight_pr.py --base "<base-ref>"
+     # 如需分步单独运行增量架构门禁或映射绑定核查（仅检查 base..HEAD 已提交改动；追加或 amend 提交后须重跑）：
      python scripts/check_semantics_conformance.py --base "<base-ref>"
+     python scripts/theorem_map_build.py --check-topic --base "<base-ref>"
      ```
      在 `main` 上执行无基线核验时，改用 `python scripts/verify_all.py --no-base` 与 `python scripts/sync_registry.py --check-semantics-imports`（`check_semantics_conformance.py` 为增量差异门禁，不接受 `--no-base`；全仓盘点请使用 `--inventory`）。
    - 新的判例校准或回归证明应直接置于所属 `CnLaw/Semantics/`、`CnLaw/Examples/` 或 `CnLawNormVerify/` 模块；历史 `scripts/judgments/*.lean` 仅作存量回归保留（支持删除式迁出，CI 增量门禁拒绝在 `scripts/` 下新增或改写 `.lean` 文件，详见 [`scripts/README.md`](scripts/README.md)）。单独复测存量回放可执行 `lake build` 后运行 `lake env lean --run scripts/judgments/<文件名>.lean`。

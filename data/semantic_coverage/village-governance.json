@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_02_033",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_prior_iff"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_referral_open"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_shares_iff"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_share_edges"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_petition_iff"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_vote_iff"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_bad_counts"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_vote_edges"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_monthly_iff"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_publicity_routes"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_short_display"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_display_missing"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_display_edges"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_posting_quarterly_iff"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_posting_duration_iff"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_supervisor_iff"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_review_scope"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_audit_iff"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_fifth_edges"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_exit_before"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.VillageGovernance.Decisions",
+    "theorem": "CnLaw.Semantics.VillageGovernance.village_exit_unknown"
+  }
+]

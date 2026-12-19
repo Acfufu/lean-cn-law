@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_064",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_operation_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_governance_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_operation_without_annual_system"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_protection_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_manager_scope"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_activity_review_pivotal"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_evaluation_roles"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_no_evaluation_result"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_evaluation_manager_pending"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_evaluation_government_pending"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_evaluation_government_status"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_evaluation_manager_status"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_digital_service_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_mobile_service_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_digital_mobile_independent"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_site_scope_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_site_service_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_site_pending"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_local_scope"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations.culture_worker_area_facilities"
+  }
+]

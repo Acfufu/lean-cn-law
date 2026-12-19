@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_02_026",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.invalid_roster"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.judge_selection_quota_iff"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.judge_discipline_quota_iff"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.quota_edges"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.quota_difference"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.general_placement"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.two_levels"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.ordinary_route"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.no_ground_iff"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.proposal_iff"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.approval_matters"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.kin_edges"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.peer_readings"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.same_division"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.adjacent_only"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.outside_family"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.local_firm"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.paid_service_readings"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.counsel"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.all_uses"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.assessment_and_proposal"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Recusal.participation"
+  }
+]

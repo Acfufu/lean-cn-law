@@ -1,6 +1,6 @@
 # 多份公开初审意见交接
 
-`cross_review.py` 接收 [review_exchange 导出的同批问题](../docs/review/README.md)和逐人逐题的公开初审标注。本地生成每题一行的 `results.jsonl` 和保留全部结构化标注的 `replay.json`。以原有 `review_exchange.py import` 生成试点页面可导入的待核备料。
+`cross_review.py` 接收 [review_exchange 导出的同批问题](README.md)和逐人逐题的公开初审标注。本地生成每题一行的 `results.jsonl` 和保留全部结构化标注的 `replay.json`。以原有 `review_exchange.py import` 生成试点页面可导入的待核备料。
 
 ## 用一条真实导出题回放
 
@@ -56,7 +56,7 @@ python scripts/review_exchange.py import "$demo/questions.jsonl" "$demo/handoff/
 [交叉复核工作台](https://lean-cn-law.com/cross-review.html)按批次展示原题和逐人意见。原有的[按问题复核](https://lean-cn-law.com/review.html)与[三题一轮试点](https://lean-cn-law.com/pilot.html)入口仍可用于人工判断和备料导入。
 
 1. 运行 `review_exchange.py export` 导出当前可用题，按上文完成公开标注，再运行 `cross_review.py`。
-2. 为该批选一个简短的 ASCII 目录名，限小写字母、数字和分隔各段的连字符，最长 48 字符。将未改动的导出 `questions.jsonl` 和汇总生成的 `replay.json` 放入 `docs/review/cross-review/<批次名>/`。保持 UTF-8 和 LF，摘要按文件原始字节核对。模拟批次名须以 `demo-` 开头，已发布的[三题模拟批次](../docs/review/cross-review/demo-labor/)可用于了解目录结构。
+2. 为该批选一个简短的 ASCII 目录名，限小写字母、数字和分隔各段的连字符，最长 48 字符。将未改动的导出 `questions.jsonl` 和汇总生成的 `replay.json` 放入 `docs/review/cross-review/<批次名>/`。保持 UTF-8 和 LF，摘要按文件原始字节核对。模拟批次名须以 `demo-` 开头，已发布的[三题模拟批次](cross-review/demo-labor/)可用于了解目录结构。
 3. 运行 `python scripts/build_review.py --check`。每批两个文件合计最多 1 MB，整份发布索引最多 5 MB。请缩小单批的题量和备料体积，并限制同时发布的批次数。
 
 构建核对完整题包摘要，按记录中的名册、轮次和结构化标注复算汇总摘要。该目录只需这两个交换文件。来源文件的原始标注字节须由贡献者另行保留，回放中的原标注摘要是提交人自报的记录。参与者、角色和模型均为自报。只要批次内有题变更或下架，整批就会标为失效并从可选批次中移出。构建和 `--check` 会列出失效的批次名。需要更新时，按当前题面重新导出并核对意见后回放。
@@ -65,7 +65,7 @@ python scripts/review_exchange.py import "$demo/questions.jsonl" "$demo/handoff/
 
 浏览原题时，有版本施行日期的题会显示该日期。原题和已有证据链接就在引文下方。判断选项不同的题归入「分歧」，选项相同但存在反例或明确异议的题显示「有待核事项」。
 
-如需白话导读，可在同一批次放置可选的 `prompts.json`。以[三题演示](../docs/review/cross-review/demo-labor/prompts.json)为例，每项用当前题包中唯一的 `key` 对应一句中性的阅读问题。文件为非空 JSON 对象，UTF-8 无 BOM、LF 换行，最多 64,000 字节。每条为单行可打印文本，首尾不留空格，最多 120 个字符。过期、重复或有歧义的键会阻止构建。请在审查时对照原题逐条核实导读是否忠实。
+如需白话导读，可在同一批次放置可选的 `prompts.json`。以[三题演示](cross-review/demo-labor/prompts.json)为例，每项用当前题包中唯一的 `key` 对应一句中性的阅读问题。文件为非空 JSON 对象，UTF-8 无 BOM、LF 换行，最多 64,000 字节。每条为单行可打印文本，首尾不留空格，最多 120 个字符。过期、重复或有歧义的键会阻止构建。请在审查时对照原题逐条核实导读是否忠实。
 
 导读只用于问题树和题头，页面仍展示原题的主张与条文摘录。没有导读时以原题标题为题头。导读随站点索引或便携快照交付，不参与模型调用、意见导出、题包及回放摘要。GitHub 两份摘要的核对只涵盖题包和回放。更新导读后要重新构建页面。
 

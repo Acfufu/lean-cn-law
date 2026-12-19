@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_004",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.national_routes"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.local_filings"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.registration_distinction"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.planning_authority"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.planning_limits"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.restriction_trigger"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.exchange_requirements"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.exchange_scope"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "77",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.embargo_conditions"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "77",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.conflicting_title"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.exit_documents"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.escalation_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.count_edges"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.share_edges"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.invalid_counts"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.forbidden_exhibits"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.uncertain_manifest"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.approval_switch"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.showExit_review_and_selected_approval"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Permissions",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Permissions.original_examiner"
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_02_003",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.tribunal_basis_iff"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.tribunal_missing_factor"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.tribunal_parent_document"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.division_layout_scope"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.spc_president_election_iff"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.spc_election_vs_appointment"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.circuit_director_route"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.circuit_unidentified_authority"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.local_recall_eq_elected"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.local_replacement_referral"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.local_recall_distinction"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.spc_quota_consultation"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.local_quota_controls"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.quota_identity_conflict"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.assistant_judge_conditions"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment.assistant_selection_limit"
+  }
+]

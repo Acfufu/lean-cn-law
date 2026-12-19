@@ -1,0 +1,140 @@
+[
+  {
+    "law_id": "cn_04_035",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_aid_request_iff"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_aid_scope"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_award_routes"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_fund_and_loans"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_aid_either_result"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_aid_both_result"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_aid_opposite_iff"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_aid_disagreement"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_request_before_receipt"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_activity_limits"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_activity_harm"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_activity_out_of_scope"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_group_location"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_group_out_of_scope"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_group_requirements"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_group_management_pending"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_graduation_iff"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_credits_and_term"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_certificate_iff"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_unknown_issuer"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_graduate_certificate_pending"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_degree_request_iff"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRights",
+    "theorem": "CnLaw.Semantics.HigherEducation.StudentRights.campus_self_study_standard"
+  }
+]

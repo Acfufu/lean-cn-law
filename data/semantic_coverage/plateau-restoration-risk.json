@@ -1,0 +1,170 @@
+[
+  {
+    "law_id": "cn_07_023",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_river_limits"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_extraction_iff"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_mine_restoration"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_mine_supervision"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_mine_subject_pending"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_operating_supervision"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_restoration_gap"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_plan_deficit_iff"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_control_not_plan"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_hazard_pair"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_geology_trigger"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_geology_deficit"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_geology_pending"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_monitoring_trigger"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_monitoring_chain"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_baseline_missing"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_avoidance_requirement"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_mitigation_iff"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_avoidance_independent"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_route_unknown"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_approval_deficit"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_border_deficit"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_border_assignment"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_alien_ban_iff"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_release_separate"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_approval_unknown"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_regional_pair"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.RestorationRisk",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.RestorationRisk.plateau_provincial_scope"
+  }
+]

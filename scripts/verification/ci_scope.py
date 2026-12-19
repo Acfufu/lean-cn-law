@@ -16,7 +16,7 @@ def is_document(path: str) -> bool:
         return False
     if path in {
         "README.md", "README_EN.md", "CONTRIBUTING.md", "CONTRIBUTING_EN.md",
-        "AGENTS.md", "GOVERNANCE.md", ".github/PULL_REQUEST_TEMPLATE.md",
+        "AGENTS.md", "ARCHITECTURE.md", "GOVERNANCE.md", ".github/PULL_REQUEST_TEMPLATE.md",
     }:
         return True
     # Official Agent Skill Markdown files run doc/infra/brief/RSI-evidence checks

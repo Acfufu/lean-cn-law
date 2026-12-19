@@ -103,6 +103,11 @@ class OptOutGuardTests(unittest.TestCase):
             ("normal title", "", ["negative control"]),
             ("normal title", "", ["keep-draft"]),
             ("WIP草稿：等待法学复核", "", []),
+            ("保留草稿，等待复核", "", []),
+            ("normal title", "请勿接管，作者自行处理", []),
+            ("normal title", "", ["do-not-take-over"]),
+            ("normal title", "", ["负控"]),
+            ("normal title", "Do not mark ready", []),
         ]
         for title, body, labels in cases:
             with self.subTest(title=title, body=body, labels=labels):
@@ -110,6 +115,17 @@ class OptOutGuardTests(unittest.TestCase):
                 decision = nudge.evaluate_draft_pr(pr, now=NOW)
                 self.assertEqual(decision.action, "skip")
                 self.assertEqual(decision.reason, "opt_out")
+
+    def test_reminder_describes_elapsed_time_without_inferring_author_silence(self) -> None:
+        pr = _make_pr(hours_ago=24, ci_state="PENDING")
+        pr["updatedAt"] = _iso(NOW)
+        decision = nudge.evaluate_draft_pr(pr, now=NOW)
+        self.assertEqual(decision.action, "nudge")
+        body = decision.comment_body or ""
+        self.assertIn("24 小时", body)
+        self.assertIn("进行中", body)
+        self.assertNotIn("静默", body)
+        self.assertIn("不授权接管", body)
 
     def test_word_boundaries_and_html_comments_do_not_false_opt_out(self) -> None:
         # Words containing 'wip' as substring and HTML template comments must not opt out.

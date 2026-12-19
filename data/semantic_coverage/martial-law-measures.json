@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_02_028",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_dispatch_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_measures_split"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_traffic_and_curfew"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_curfew_decision"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_missing_papers_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_goods_roles"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_officer_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_hold_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_hold_negated_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_hold_expired"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_hold_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_hold_end"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_hold_unknown"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_passage_hold"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_equipment_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_equipment_negated_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_equipment_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_weapons_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_weapons_negated_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_weapons_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.Measures.martial_force_separation"
+  }
+]

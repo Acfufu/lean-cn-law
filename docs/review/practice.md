@@ -16,6 +16,20 @@ python scripts/review_exchange.py export --focus 84a30619789e --limit 1 -o pract
 
 导出只供本地备料。核对返回的 ID，若无结果，回查旧编号、认领、异议和处置记录。历史样本不代表当前可领。
 
+## 按部门准备复核简报
+
+在仓库根目录运行以下命令。第一条列出刑法前十条，第二条按 JSON 导出全部引用待核项到标准输出。
+
+```sh
+python -X utf8 scripts/export_expert_brief.py --department 刑法 --limit 10
+python -X utf8 scripts/export_expert_brief.py --queue reference --limit 0 --json
+```
+
+简报按当前检出的源码重建去重台账，沿用复核页的可选条件，保留完整来源编号。分组数先按部门统计，再筛选队列，默认最多列出 100 条。省略部门时涵盖全部部门。输出不认领题目，不修改人工处置。
+
+1. 先核对一般争点（`review`），再排查实务初筛提示的模型误报（`model`），最后核对旧机构名称和悬空引用（`reference`）。同时命中后两项时列入建模组并保留引用提示。引用提示不能证明规范已废止，仍须逐项查版本、适用时点与替代依据。
+2. 组内依次优先实务初筛提示风险仍存或已被利用、台账高优先级、有 Lean 证明记录的条目，最后按来源编号排序。仅在完整编号一致时引用[实务快照](../../reports/practice-review/README.md)。缺记录表示未知。初筛和证明记录都需要复核，不能替代法学判断。
+
 ## 认领与交接
 
 1. 在 [Project #1](https://github.com/orgs/lean-cn-law/projects/1)、原帖、开放 PR 和[复核追踪](../../reports/national_300_semantic_audit/review-ledger.md)按编号、法条及事实分支查重。有人在查时先协调不同地区、年份或相反证据。优先找有可观察结果的题，例如处罚额、是否受理、股权能否回购。

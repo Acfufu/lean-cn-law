@@ -1,0 +1,152 @@
+[
+  {
+    "law_id": "cn_05_055",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.standard_application_independent"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.standard_voice_independent"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.procurement_domestic_test"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.procurement_competition_test"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.procurement_barrier_without_origin"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.unverified_enterprise_treatment"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.remittance_missing_class"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.remittance_investor_scope"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.remittance_award_outbound"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.remittance_award_directions"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.remittance_ordinary_directions"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.forced_transfer_elements"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.forced_transfer_without_infringement"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.investment_secrecy_duty"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.investment_illegal_supply"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.investment_confidentiality_facts"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.investment_unknown_actor"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.investment_staff_leak"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.investment_staff_crime"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.investment_staff_discipline_facts"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.investment_staff_criminal_facts"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.investment_staff_conflict"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.investment_secret_owner_pending"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.investment_supply_owner_pending"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Protection",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Protection.investment_agency_no_attribution"
+  }
+]

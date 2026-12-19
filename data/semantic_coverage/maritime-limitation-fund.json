@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_09_005",
+    "article": "101",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.cutoff"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "102",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.pre_venue"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "102",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.pending_venue"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "105",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.publicity_iff"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "106",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.objection_limits"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "106",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.missing_dates"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "106",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.ruling_limits"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "106",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.ruling_unknown"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "107",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.distinct_routes"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "108",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.fund_events"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "108",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.fund_permitted_forms"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "112",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.registration_limits"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "112",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.uncertain_claim"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "112",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.different_clocks"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "117",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.meeting_iff"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "118",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.distribution_routes"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "118",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.fund_distribution_consistent"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "118",
+    "module": "CnLaw.Semantics.Procedural.Maritime.LimitationFund",
+    "theorem": "CnLaw.Semantics.Maritime.LimitationFund.fund_distribution_conflict"
+  }
+]

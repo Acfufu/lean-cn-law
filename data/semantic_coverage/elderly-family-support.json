@@ -1,0 +1,152 @@
+[
+  {
+    "law_id": "cn_06_012",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.cultivation_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.yield_despite_default"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.yield_eq_contracted_land"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.contact_lapse_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.frequency_open"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.contact_duty_eq_apart"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.refusal_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.incomplete_grounds"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.labor_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.outside_supporter"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.kin_interference_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.change_and_refusal"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.inconsistent_change"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.sibling_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.supporter_evidence"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.refusal_not_absence"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.direct_suit_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.mediation_fault"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.no_prior_mediation"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.mediation_eq_direct_suit"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.family_routes_negated_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.family_routes_unresolved"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.education_from_disputes_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.education_without_access"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.education_with_access"
+  }
+]

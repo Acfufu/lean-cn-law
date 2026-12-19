@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_02_004",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.spp_personnel_routes"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.spp_personnel_scope_unresolved"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.local_chief_approval_chain"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.local_chief_awaits_approval"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.local_nonchief_proposal"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.provincial_branch_four_posts"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.procuratorate_unknown_post"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.procuratorate_replacement_limits"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.replacement_missing_post"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.prosecutor_appointment_not_replacement"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.procuratorate_quota_requirements"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.local_quota_dynamic_pending"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.prosecutor_selection_checks"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.prosecutor_first_review_boundary"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.assistant_selection_before_appointment"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.selected_assistant_not_automatically_appointed"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.assistant_scope_unresolved"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.assistant_eligibility_eq"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Personnel",
+    "theorem": "CnLaw.Semantics.Procuratorate.Personnel.assistant_completion_eq"
+  }
+]

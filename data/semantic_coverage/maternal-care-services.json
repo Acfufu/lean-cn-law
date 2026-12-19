@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_06_011",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.premarital_service_scope_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "11",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.premarital_applicant_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "11",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.premarital_applicant_pending"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.maternity_service_scope_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.maternity_newborn_pending"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.maternity_newborn_status_of_eligible"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.repeat_pregnancy_both_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.repeat_pregnancy_late_exam"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.repeat_pregnancy_unknown_history"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.repeat_pregnancy_exam_negated_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.repeat_pregnancy_exam_pending_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.delivery_safeguards_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.delivery_scope_pending"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.birth_certificate_compliance_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.birth_certificate_negated_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.birth_certificate_pending_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.birth_certificate_other_actor"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.birth_certificate_conflicting_roles"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.home_birth_procedure_pending"
+  }
+]

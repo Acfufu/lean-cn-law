@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_05_038",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.cold_chain_checks_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.cold_chain_open_tail"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_handling_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_mixing_ban"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_presale_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_presale_unresolved"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_label_details"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_additive_omission"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_packed_missing_origin"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.online_produce_both_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.online_produce_separation"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.online_produce_seller_result"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.online_produce_platform_result"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_mark_eligible_misuse"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_mark_application_result"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_mark_misuse_result"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_bio_omission_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_quarantine_omission_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_special_labels_independent"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.OriginLabeling",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_special_labels_pending"
+  }
+]

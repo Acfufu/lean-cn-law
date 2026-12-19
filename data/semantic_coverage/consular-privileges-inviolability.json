@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_02_019",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_consent_given_iff"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_consent_absent_iff"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_presumption_iff"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_records_during_emergency"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_correspondence_iff"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_bag_request_limit"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_bag_return_iff"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_bag_missing_request"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_custody_exceptions"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_custody_unverified"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_officer_declines"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_staff_refusal_divergence"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_staff_expert_witness"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_treaty_reservation"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_bilateral_only"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_parallel_treaties"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_parallel_unresolved"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_staff_treaty_override"
+  }
+]

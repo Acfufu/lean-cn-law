@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_05_034",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_site_prerequisites"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_distance_order_iff"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_missing_papers"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_safety_duties"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_preparedness_iff"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_plans_cannot_substitute"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_maritime_notice"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_periodic_reporting"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_ship_report_iff"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_stop_work_iff"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_distinct_consents"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_patrol_grounds"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_hazard_omission"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_inspection_access"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_inspector_record_iff"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Ports.HazardSafety",
+    "theorem": "CnLaw.Semantics.Ports.HazardSafety.port_refusal_steps"
+  }
+]

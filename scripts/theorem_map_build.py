@@ -16,6 +16,7 @@ import glob
 import json
 import math
 import re
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -783,13 +784,280 @@ def build_theorem_map(root: Path = ROOT) -> tuple[list[tuple[Path, str]], dict[s
     return outputs, stats
 
 
+_RAW_DEFECT_ENUM_RE = re.compile(
+    r"\b(legislativeDefect|interpretiveGap|constructiveLeave|falsePositive)\b"
+)
+_VERIFY_STAGE_TOPIC_RE = re.compile(r"verify_all\.py[^\n]*--stage\s+topic\b")
+_LEAN_NS_RE = re.compile(r"^\s*namespace\s+([A-Za-z_][A-Za-z0-9_.']*)", re.M)
+
+
+def _extract_doc_declared_scopes(text: str, by_name: dict[str, int]) -> tuple[tuple[str, ...], tuple[str, ...], bool]:
+    """Return (doc_scopes, row_scopes, has_theorem_table) using the same rules as `parse_mapping_docs`."""
+    def _scopes_on_line(line: str, *, row: bool = False, pending: bool = False) -> tuple[str, ...]:
+        scopes: list[str] = []
+        previous_end = None
+        for match in CNLAW.finditer(line):
+            prefix = line[: match.start()]
+            if match[0] not in by_name and (
+                SCOPE_LEAD.search(prefix)
+                or (pending and not prefix.strip(" -*\t`"))
+                or (row and ROW_SCOPE_LEAD.search(prefix))
+                or (previous_end is not None and SCOPE_LIST_SEP.fullmatch(prefix[previous_end:]))
+            ):
+                scopes.append(match[0])
+                previous_end = match.end()
+        return tuple(dict.fromkeys(scopes))
+
+    lines = text.splitlines()
+    declared: list[str] = []
+    row_declared: list[str] = []
+    pending = False
+    for line in lines:
+        if not line.strip():
+            continue
+        if not line.startswith("|"):
+            declared.extend(_scopes_on_line(line, pending=pending))
+        pending = not line.startswith("|") and bool(MODULE_HEADING.search(line))
+
+    has_theorem_table = False
+    idx = 0
+    while idx < len(lines):
+        line = lines[idx]
+        if line.startswith("|") and idx + 1 < len(lines) and TABLE_SEP.match(lines[idx + 1]):
+            row_declared.extend(TABLE_SCOPE.findall(line))
+            row_idx = idx + 2
+            while row_idx < len(lines) and lines[row_idx].startswith("|"):
+                row = lines[row_idx]
+                row_idx += 1
+                row_declared.extend(_scopes_on_line(row, row=True))
+                cells = [c.strip() for c in row.strip().strip("|").split("|")]
+                for cell in cells:
+                    tokens = BT.findall(cell)
+                    if tokens:
+                        rem = BT.sub("", cell)
+                        if SEP.match(rem) or COLON.match(cell):
+                            if any(t not in ("none", "true", "false", "some") for t in tokens):
+                                has_theorem_table = True
+            idx = row_idx
+            continue
+        idx += 1
+
+    return tuple(dict.fromkeys(declared)), tuple(dict.fromkeys(row_declared)), has_theorem_table
+
+
+def _topic_changed_paths(root: Path, base: str) -> list[str]:
+    """List repo-relative added/modified paths from `base` (committed + uncommitted + untracked)."""
+    base_sha = subprocess.check_output(
+        ["git", "rev-parse", "--verify", "--end-of-options", f"{base}^{{commit}}"],
+        cwd=root,
+        text=True,
+    ).strip()
+    committed_and_wt = subprocess.check_output(
+        ["git", "diff", "--name-only", "--diff-filter=AM", base_sha],
+        cwd=root,
+        text=True,
+    ).splitlines()
+    untracked = subprocess.check_output(
+        ["git", "ls-files", "--others", "--exclude-standard"],
+        cwd=root,
+        text=True,
+    ).splitlines()
+    paths = sorted({p.strip().replace("\\", "/") for p in (*committed_and_wt, *untracked) if p.strip()})
+    return paths
+
+
+def check_topic_mapping_bindings(
+    root: Path,
+    base: str,
+    *,
+    changed_paths: list[str] | None = None,
+) -> tuple[list[str], dict[str, Any]]:
+    """Fail-closed incremental validation of changed mapping docs & semantic coverage shards.
+
+    Catches the exact post-merge theorem-map defects that bypass regular Lean builds:
+    1. Missing `模块 ...` / `命名空间 ...` scope declaration (`SCOPE_LEAD`) in Chinese mapping docs
+    2. Zero theorem bindings (e.g., module path != Lean `namespace`, causing 0/N silent loss)
+    3. Cross-law theorem binding theft / collision outside declared scope
+    4. Changed `data/semantic_coverage/*.json` theorems missing from live Lean declarations or
+       dropped by the PR's changed Chinese mapping doc
+    5. Mapping hygiene regressions (`verify_all.py --stage topic` missing `--base`, raw English
+       defect enum names leaked into Chinese mapping docs)
+    """
+    import sync_registry  # noqa: E402
+
+    paths = _topic_changed_paths(root, base) if changed_paths is None else sorted(changed_paths)
+    zh_mappings = [
+        p for p in paths
+        if p.startswith("docs/mapping/") and p.endswith(".md") and Path(p).name != "README.md" and (root / p).is_file()
+    ]
+    en_mappings = [
+        p for p in paths
+        if p.startswith("docs/en/mapping/") and p.endswith(".md") and Path(p).name != "README.md" and (root / p).is_file()
+    ]
+    cov_shards = [
+        p for p in paths
+        if p.startswith("data/semantic_coverage/") and p.endswith(".json") and (root / p).is_file()
+    ]
+    changed_lean = [
+        p for p in paths
+        if (p.startswith("CnLaw/Semantics/") or p.startswith("CnLaw/Findings/"))
+        and p.endswith(".lean")
+        and (root / p).is_file()
+    ]
+
+    summary: dict[str, Any] = {
+        "zh_mappings_checked": len(zh_mappings),
+        "en_mappings_checked": len(en_mappings),
+        "coverage_shards_checked": len(cov_shards),
+        "bound_by_doc": {},
+    }
+    if not zh_mappings and not en_mappings and not cov_shards:
+        return [], summary
+
+    live_theorems = sorted(set(sync_registry.discover_public_theorems(root)))
+    by_name = {name: idx for idx, name in enumerate(live_theorems)}
+    short_to: dict[str, list[int]] = defaultdict(list)
+    for idx, name in enumerate(live_theorems):
+        short_to[name.split(".")[-1]].append(idx)
+
+    entries, _ = parse_mapping_docs(root, live_theorems, by_name, short_to)
+
+    topic_namespaces: set[str] = set()
+    for rel in changed_lean:
+        src = (root / rel).read_text(encoding="utf-8", errors="replace")
+        for ns in _LEAN_NS_RE.findall(src):
+            topic_namespaces.add(ns)
+
+    errors: list[str] = []
+
+    for rel in zh_mappings:
+        text = (root / rel).read_text(encoding="utf-8")
+        doc_scope, row_scope, has_table = _extract_doc_declared_scopes(text, by_name)
+        all_scopes = tuple(dict.fromkeys((*doc_scope, *row_scope)))
+        bound_names = sorted(live_theorems[idx] for idx, entry in entries.items() if entry["doc"] == rel)
+        summary["bound_by_doc"][rel] = len(bound_names)
+
+        if has_table and not all_scopes:
+            hint = f" (detected Lean namespaces: {sorted(topic_namespaces)[:4]})" if topic_namespaces else ""
+            errors.append(
+                f"{rel}: missing explicit scope declaration (`模块 ...` / `命名空间 ...`) required by "
+                f"theorem_map_build.py{hint}; add `模块 CnLaw.Semantics.<...>，命名空间 <Namespace>` near the top."
+            )
+
+        if has_table and len(bound_names) == 0:
+            hint = f"; detected Lean namespaces in PR: {sorted(topic_namespaces)[:4]}" if topic_namespaces else ""
+            errors.append(
+                f"{rel}: theorem_map_build.py bound 0 theorems (declared scope={list(all_scopes)}{hint}). "
+                f"Ensure `命名空间` matches the actual Lean `namespace` enclosing the public theorems."
+            )
+
+        if all_scopes and bound_names:
+            explicit_full = set(CNLAW.findall(text))
+            prefixes = tuple(s + "." for s in all_scopes)
+            foreign = [
+                n for n in bound_names
+                if not n.startswith(prefixes) and n not in explicit_full
+            ]
+            if foreign:
+                errors.append(
+                    f"{rel}: bound theorems outside declared scope {list(all_scopes)} "
+                    f"(cross-law collision risk): {foreign[:5]}"
+                )
+
+    # Hygiene checks across both Chinese and English changed mapping docs
+    for rel in (*zh_mappings, *en_mappings):
+        text = (root / rel).read_text(encoding="utf-8")
+        in_fence = False
+        for lineno, line in enumerate(text.splitlines(), 1):
+            stripped = line.lstrip()
+            if stripped.startswith(("```", "~~~")):
+                in_fence = not in_fence
+                continue
+            if _VERIFY_STAGE_TOPIC_RE.search(line) and not any(
+                flag in line for flag in ("--base", "--ci", "--no-base")
+            ):
+                errors.append(
+                    f"{rel}:{lineno}: `verify_all.py --stage topic` is missing `--base origin/main`."
+                )
+            if not in_fence and rel.startswith("docs/mapping/"):
+                m = _RAW_DEFECT_ENUM_RE.search(line)
+                if m:
+                    errors.append(
+                        f"{rel}:{lineno}: raw English defect enum {m.group(1)!r} in Chinese mapping doc; "
+                        f"use plain Chinese wording (立法技术瑕疵 / 待补解释空白 / 立法有意留白)."
+                    )
+
+    # Check changed coverage shards against live theorems and PR mapping bindings
+    bound_set = {live_theorems[idx] for idx in entries}
+    for rel in cov_shards:
+        try:
+            payload = json.loads((root / rel).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"{rel}: invalid JSON: {exc}")
+            continue
+        if not isinstance(payload, list):
+            errors.append(f"{rel}: expected a JSON array of coverage records")
+            continue
+        missing_live: list[str] = []
+        unbound: list[str] = []
+        for item in payload:
+            if not isinstance(item, dict):
+                continue
+            thm = item.get("theorem")
+            if not isinstance(thm, str) or not thm:
+                continue
+            if thm not in by_name:
+                missing_live.append(thm)
+            elif zh_mappings and thm not in bound_set:
+                unbound.append(thm)
+        if missing_live:
+            errors.append(f"{rel}: registered theorems absent from live Lean declarations: {missing_live[:5]}")
+        if unbound:
+            errors.append(
+                f"{rel}: {len(unbound)} registered theorem(s) were not bound by any Chinese mapping doc "
+                f"(first 5: {unbound[:5]}); check `模块`/`命名空间` header and table theorem names."
+            )
+
+    return errors, summary
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build or verify the production theorem-map data assets")
-    parser.add_argument("--check", action="store_true", help="Validate sources and verify generated assets are current")
-    parser.add_argument("--write", action="store_true", help="Validate sources and write generated assets")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--check", action="store_true", help="Validate sources and verify generated assets are current")
+    mode.add_argument("--write", action="store_true", help="Validate sources and write generated assets")
+    mode.add_argument(
+        "--check-topic",
+        action="store_true",
+        help="Incrementally validate changed docs/mapping/ scope headers, theorem bindings, and coverage shards",
+    )
+    parser.add_argument(
+        "--base",
+        help="Comparison Git commit or ref (required with --check-topic)",
+    )
     args = parser.parse_args(argv)
-    if args.check == args.write:
-        parser.error("choose exactly one of --check or --write")
+    if args.check_topic:
+        if not args.base:
+            parser.error("--check-topic requires --base <commit-or-ref>")
+        try:
+            errors, summary = check_topic_mapping_bindings(ROOT, args.base)
+        except (subprocess.CalledProcessError, OSError, TheoremMapError) as exc:
+            print(f"Topic mapping binding check failed: {exc}", file=sys.stderr)
+            return 1
+        if errors:
+            for err in errors:
+                print(f"ERROR: {err}", file=sys.stderr)
+            return 1
+        print(
+            f"Topic mapping binding check passed "
+            f"(zh_mappings={summary['zh_mappings_checked']}, "
+            f"en_mappings={summary['en_mappings_checked']}, "
+            f"coverage_shards={summary['coverage_shards_checked']}, "
+            f"bound={summary['bound_by_doc']})."
+        )
+        return 0
+    if args.base:
+        parser.error("--base is only valid with --check-topic")
     try:
         outputs, stats = build_theorem_map(ROOT)
         if args.write:

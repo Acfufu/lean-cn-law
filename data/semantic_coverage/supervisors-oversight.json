@@ -1,0 +1,140 @@
+[
+  {
+    "law_id": "cn_02_049",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.annual_basis"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.unreliable_record"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.notice_and_review"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.reward_iff"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.recommendation_effect"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.interference_report"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.contact_report"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.different_reporters"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.interference_registration_eq"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.contact_registration_eq"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.self_recusal"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.authority_decision"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.witness_request"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.recusal_request_eq"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.recusal_request_unverified"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.transfer_bar_iff"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.recusal_without_transfer"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.listed_iff"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.criminal_threshold"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.after_accident"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.listed_treatment_eq"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.other_responsibility"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Oversight",
+    "theorem": "CnLaw.Semantics.Supervisors.Oversight.unresolved_liability"
+  }
+]
