@@ -505,7 +505,7 @@ class DownstreamDiscoveryTests(unittest.TestCase):
             expected = [
                 "CnLaw/Semantics/A.lean", "CnLaw/Semantics/B.lean", "CnLaw/Findings/F.lean",
                 "CnLaw/Examples/E.lean", "CnLaw/Generated/G.lean", "CnLaw/Kernel/K.lean",
-                "CnLawNormVerify/N.lean", "tests/semantics/Outputs.lean", "scripts/judgments/witness.lean",
+                "CnLawNormVerify/N.lean", "scripts/judgments/witness.lean", "tests/semantics/Outputs.lean",
             ]
             self.assertEqual(smc.discover_direct_importers("CnLaw/Semantics/Target.lean", root), expected)
             self.assertEqual(smc.discover_direct_importers("CnLaw/Semantics/Target.lean", root), expected)
