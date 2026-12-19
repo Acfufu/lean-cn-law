@@ -960,3 +960,111 @@ class ReviewEvidenceV2Tests(unittest.TestCase):
         )
         self.assertTrue(meta_cleared["independent_converged_head"])
         self.assertEqual(meta_cleared["high_impact_audit"], "VERIFIED")
+
+    def test_chinese_status_tokens_and_micro_objections_fail_closed(self):
+        hi_line = "- **高影响基建**：通过 — 已核对在途开放 PR 路径重叠与过渡兼容性，确认无阻塞风险。"
+        hi_files = [".agents/skills/lean-cn-law-pr-review/protocol.md"]
+        ordinary_files = ["docs/ROADMAP.md"]
+
+        # Explicit Chinese status words (including bracketed forms) must behave like
+        # their em-dash / English counterparts on the single-parse layer.
+        for status, expected in (
+            ("未核实（缺原文）", None),
+            ("未核实(缺原文)", None),
+            ("阻塞（缺原文）", "CHANGES_REQUIRED"),
+            ("通过 — 未核实", None),
+            ("通过，阻塞", "CHANGES_REQUIRED"),
+            ("通过 — 未核实（缺原文）", None),
+            ("通过 — UNVERIFIED", None),
+        ):
+            body = AUDIT_V2_ZH_HIGH_IMPACT.replace(hi_line, "- **高影响基建**：" + status)
+            with self.subTest(status=status):
+                self.assertEqual(rsi._audit_details(body, HEAD), (expected, "v2", False))
+                self.assertEqual(rsi._audit_verdict(body, HEAD), expected)
+
+        # Ordinary negated Chinese prose in a PASS rationale still converges.
+        for status in (
+            "通过 — 已核实，无阻塞风险",
+            "通过 — 已核实，不存在未核实项",
+            "通过 — 已核实，无未核实缺口",
+        ):
+            body = AUDIT_V2_ZH_HIGH_IMPACT.replace(hi_line, "- **高影响基建**：" + status)
+            with self.subTest(status=status):
+                self.assertEqual(rsi._audit_details(body, HEAD), ("CONVERGED", "v2", True))
+
+        # Whole-PR aggregation: another reviewer's full pass cannot clear these objections.
+        for status in ("未核实 — 缺原文", "未核实（缺原文）", "通过 — 未核实"):
+            body = AUDIT_V2_ZH_HIGH_IMPACT.replace(hi_line, "- **高影响基建**：" + status)
+            with self.subTest(status=status):
+                meta = rsi._review_metadata(
+                    self.node(
+                        self.review(login="first", body=body),
+                        self.review(login="second", body=AUDIT_V2_ZH_HIGH_IMPACT),
+                    ),
+                    files=hi_files,
+                    files_complete=True,
+                )
+                self.assertFalse(meta["independent_converged_head"])
+                self.assertNotEqual(meta.get("high_impact_audit"), "VERIFIED")
+
+        blocked = AUDIT_V2_ZH_HIGH_IMPACT.replace(hi_line, "- **高影响基建**：通过，阻塞")
+        meta_block = rsi._review_metadata(
+            self.node(
+                self.review(login="first", body=blocked),
+                self.review(login="second", body=AUDIT_V2_ZH_HIGH_IMPACT),
+            ),
+            files=hi_files,
+            files_complete=True,
+        )
+        self.assertFalse(meta_block["independent_converged_head"])
+        self.assertNotEqual(rsi.review_stage(meta_block), "Independent audit converged")
+
+        # Only the same reviewer posting a full converged audit clears the objection.
+        blocked_bracket = AUDIT_V2_ZH_HIGH_IMPACT.replace(hi_line, "- **高影响基建**：未核实（缺原文）")
+        cleared = rsi._review_metadata(
+            self.node(
+                self.review(login="first", body=blocked_bracket),
+                self.review(login="second", body=AUDIT_V2_ZH_HIGH_IMPACT),
+                self.review(login="first", body=AUDIT_V2_ZH_HIGH_IMPACT),
+            ),
+            files=hi_files,
+            files_complete=True,
+        )
+        self.assertTrue(cleared["independent_converged_head"])
+        self.assertEqual(cleared["high_impact_audit"], "VERIFIED")
+
+        # Mixed-format micro suggestions carrying explicit status words must not converge;
+        # plain advisory suggestions keep converging.
+        for word, expected in (("BLOCK", "CHANGES_REQUIRED"), ("UNVERIFIED", None), ("PASS", "")):
+            body = AUDIT_V2.replace(
+                "\n**VERDICT: CONVERGED**",
+                f"\n**流程改进建议**\n- **回归检查**: {word} — 入口遗漏。\n\n**VERDICT: CONVERGED**",
+            )
+            with self.subTest(word=word):
+                self.assertEqual(rsi._audit_details(body, HEAD), (expected, "v2", False))
+                meta = rsi._review_metadata(
+                    self.node(self.review(login="reviewer", body=body)),
+                    files=ordinary_files,
+                    files_complete=True,
+                )
+                self.assertFalse(meta["independent_converged_head"])
+
+        for status, expected in (("未核实 — 缺原文", None), ("阻塞（缺原文）", "CHANGES_REQUIRED")):
+            body = AUDIT_V2_ZH_HIGH_IMPACT.replace(
+                "- 后续可将审查模板契约校验纳入常规文档可读性测试。",
+                f"- **回归检查**：{status}",
+            )
+            with self.subTest(status=status):
+                self.assertEqual(rsi._audit_details(body, HEAD), (expected, "v2", False))
+
+        plain = AUDIT_V2.replace(
+            "\n**VERDICT: CONVERGED**",
+            "\n**流程改进建议**\n- 后续可补充回归测试。\n\n**VERDICT: CONVERGED**",
+        )
+        self.assertEqual(rsi._audit_details(plain, HEAD), ("CONVERGED", "v2", False))
+        plain_meta = rsi._review_metadata(
+            self.node(self.review(login="reviewer", body=plain)),
+            files=ordinary_files,
+            files_complete=True,
+        )
+        self.assertTrue(plain_meta["independent_converged_head"])
