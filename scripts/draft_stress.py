@@ -16,6 +16,9 @@ import operator
 import os
 from pathlib import Path
 import re
+import sys
+import unicodedata
+from urllib.parse import quote
 
 from china_law_mirror import PINNED_COMMIT
 from draft_references import CLAUSE, identity, locators
@@ -381,6 +384,33 @@ def unique_keys(pairs):
     return out
 
 
+def output_key(path):
+    # samefile cannot see aliases of new files on default macOS volumes.
+    if sys.platform == "darwin":
+        return Path(unicodedata.normalize("NFD", str(path)).casefold())
+    return path
+
+
+def validate_outputs(parser, inputs, outputs):
+    # Check before building the dict: equal keys would silently drop an artifact.
+    occupied = [path.resolve() for path in inputs]
+    for path in outputs:
+        dest = path.resolve()
+        if path.is_symlink() or (dest.exists() and not dest.is_file()):
+            parser.error(f"unsafe output path {path}")
+        key = output_key(dest)
+        for other in occupied:
+            other_key = output_key(other)
+            if (key.is_relative_to(other_key) or other_key.is_relative_to(key)
+                    or (dest.exists() and other.exists() and dest.samefile(other))):
+                parser.error(f"unsafe output path {path} conflicts with {other}")
+        occupied.append(dest)
+
+
+def report_link(target, parent):
+    return quote(Path(os.path.relpath(target.resolve(), parent.resolve())).as_posix())
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--before", type=Path, help="UTF-8 numbered earlier text")
@@ -400,6 +430,10 @@ def main(argv=None):
     if not args.before and not args.schedule:
         p.error("supply texts or a schedule")
     files = {k: path for k in ("before", "after", "schedule") if (path := getattr(args, k))}
+    result_path = args.out / "result.json"
+    report_path = args.report if args.report is not None else args.out / "report.md"
+    replay_path = args.replay if args.replay is not None else args.out / "Replay.lean"
+    validate_outputs(p, files.values(), (result_path, report_path, replay_path))
     raw = {k: path.read_bytes() for k, path in files.items()}
     data = {"comparisons": [], "empty_intervals": []}
     if args.before:
@@ -411,21 +445,15 @@ def main(argv=None):
     data["z3_version"] = require_z3().get_version_string()
     certificate, names = render(data)
     data["claims"] = len(names)
-    result_path = args.out / "result.json"
-    report_path = args.report if args.report is not None else args.out / "report.md"
-    replay_path = args.replay if args.replay is not None else args.out / "Replay.lean"
     outputs = {
         result_path: json.dumps(data, ensure_ascii=False, indent=2) + "\n",
         report_path: report(data,
-                            result_link=os.path.relpath(result_path, report_path.parent),
-                            replay_link=os.path.relpath(replay_path, report_path.parent)),
+                            result_link=report_link(result_path, report_path.parent),
+                            replay_link=report_link(replay_path, report_path.parent)),
         replay_path: certificate,
     }
     if args.verify_lean:
         replay(certificate, names)
-    for path in outputs:
-        if path.is_symlink() or path.resolve() in {f.resolve() for f in files.values()}:
-            p.error(f"unsafe output path {path}")
     for path, text in outputs.items():
         payload = text.encode("utf-8")
         if args.check:

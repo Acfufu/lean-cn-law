@@ -212,6 +212,18 @@ class ScopeClassificationTests(unittest.TestCase, FakeTreeMixin):
             for field in (exception.reason, exception.alternative_check, exception.not_covered):
                 self.assertTrue(field.strip())
 
+    def test_migrated_pilot_retains_gap_while_draft_replay_has_ci(self) -> None:
+        pilot = "tests/fixtures/norm-pilot/NormPilotCheck.lean"
+        draft = "tests/fixtures/draft-schedule/Replay.lean"
+        with tempfile.TemporaryDirectory() as tmp:
+            result = scope.classify(self.make_tree(tmp, {
+                pilot: "example : True := trivial\n",
+                draft: "example : True := trivial\n",
+            }))
+            self.assertIn(pilot, {obj.rel for obj in result.in_scope("research-artifact")})
+            self.assertIn(draft, {obj.rel for obj in result.in_scope("lean-tests")})
+            self.assertIn("GAP  research-artifact:", scope.render_scope_ledger(result))
+
     def test_new_location_is_reported_by_path(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = self.make_tree(tmp, {"Plugins/Orphan.lean": "theorem o : True := trivial\n"})

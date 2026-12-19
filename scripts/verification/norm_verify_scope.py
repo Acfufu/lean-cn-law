@@ -127,7 +127,8 @@ SCOPES: dict[str, Scope] = {
         Scope(
             name="research-artifact",
             coverage=(
-                "docs/research/interpretation-impact/**/*.lean "
+                "docs/research/interpretation-impact/**/*.lean, "
+                "tests/fixtures/norm-pilot/NormPilotCheck.lean "
                 "(results/**/*.lean stays classified here if reintroduced)"
             ),
             manifest=None,
@@ -135,10 +136,9 @@ SCOPES: dict[str, Scope] = {
             reason=(
                 "Committed research sources outside every lean_lib root: the "
                 "docs/research/interpretation-impact/** package, which carries its own "
-                "replay.py/verify.py for manual runs. Any results/**/*.lean would classify "
-                "here too, though the former draft report replays now live under "
-                "tests/fixtures/ and classify as lean-tests. No build target or CI step "
-                "references any of them."
+                "replay.py/verify.py for manual runs, and the relocated NormPilotCheck.lean. "
+                "Neither has a build target or CI replay. Any results/**/*.lean would "
+                "classify here too."
             ),
             alternative_check=(
                 "none recorded — their public theorems are outside all three manifests and are "
@@ -154,9 +154,12 @@ SCOPES: dict[str, Scope] = {
             reason=(
                 "Test Lean sources outside every lean_lib root: compile-time example checks, an "
                 "executable judgment replay, and a synthetic review-proof fixture that is not "
-                "legal or compiler evidence. None is a build target of the library."
+                "legal or compiler evidence. The draft replays are checked separately from "
+                "the unreplayed Norm pilot. None is a build target of the library."
             ),
             alternative_check=(
+                "scripts/verification/verify.py checks and replays the draft-labor and "
+                "draft-schedule fixtures. "
                 "scripts/tests/test_creditor_revocation_deadline.py builds the imported bridge "
                 "and compiles Tests/Semantics/CreditorRevocationDeadline.lean; "
                 "scripts/tests/test_review_outputs.py builds the dependencies and checks "
@@ -406,6 +409,8 @@ def _classify_one(rel: str, advisory: bool) -> str | None:
         return "core"
     if rel == "CnLawNational.lean" or rel.startswith("CnLawNational/"):
         return "national"
+    if rel == "tests/fixtures/norm-pilot/NormPilotCheck.lean":
+        return "research-artifact"
     if rel == "scripts/norm_verify_witnesses.lean":
         return "generator-source"
     if rel.startswith("scripts/judgments/"):

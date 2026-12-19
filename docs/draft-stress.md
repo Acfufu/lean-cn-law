@@ -14,7 +14,7 @@ python scripts/draft_stress.py --title 中华人民共和国劳动合同法 --be
 python scripts/draft_stress.py --schedule scripts/tests/fixtures/draft_schedule.json --out results/draft_schedule --report docs/reports/draft-schedule.md --replay tests/fixtures/draft-schedule/Replay.lean --check --verify-lean
 ```
 
-如果要检测您自己的修法草案，只需把输入路径换为草案文件、将 `--out` 指向一个全新的输出目录并去掉 `--check`。程序默认在目标目录写入三份产物：`result.json`（完整机器证据）、`report.md`（人类可读体检报告）与 `Replay.lean`（自动生成的 Lean 4 算术验证脚本）；也可用 `--report PATH` 与 `--replay PATH` 将报告与回放脚本另存到指定路径——上面两套内置示例即将报告放入 `docs/reports/`、回放脚本放入 `tests/fixtures/`，`--out` 目录下仅保留 `result.json`——报告正文末尾的相对链接会按实际落点计算。其中：
+检测自己的修法草案时，把输入路径换为草案文件，将 `--out` 指向全新目录，并去掉示例中的 `--check`、`--report` 和 `--replay` 及后两者的路径，以免覆盖示例产物。三个输出文件必须互不相同，且不能与输入文件重合。macOS 上比较路径时忽略大小写。程序默认在目标目录写入三份产物：`result.json`（完整机器证据）、`report.md`（人类可读体检报告）与 `Replay.lean`（自动生成的 Lean 4 算术验证脚本）；也可用 `--report PATH` 与 `--replay PATH` 将报告与回放脚本另存到指定路径——上面两套内置示例即将报告放入 `docs/reports/`、回放脚本放入 `tests/fixtures/`，`--out` 目录下仅保留 `result.json`——报告正文末尾的相对链接会按实际落点计算。其中：
 
 - `--check` 会从输入重新计算，并与三份产物各自的实际路径逐字节比对；
 - `--verify-lean` 会调用项目锁定的 Lean 4.36.0 工具链重放所有生成命题，并逐条审计公理白名单（仅允许 Lean 标准逻辑公理）。
