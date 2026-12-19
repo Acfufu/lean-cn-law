@@ -56,6 +56,8 @@ python3 scripts/norm_verify_advisory.py
 python3 scripts/preflight_pr.py --base "$base"
 ```
 
+**送审前独立复审检查点**：先检查独立复审记录。记录缺失、与当前差异不符或仍有未核实项时，暂停送审，按[提交前复审指引](../../../docs/review/pre-submit-review.md)处理。无法启动独立子 Agent 时，请另一位未参与编写的审查者复核。
+
 ## 4. 推回原分支并交接
 
 确认有推送授权、核验通过、原 PR 仍开放且远端分支未变化。将 `remote` 和 `branch` 设为核实过的来源仓库远端名和分支名，执行 `git push "$remote" "HEAD:refs/heads/$branch"` 快进推送。远端有更新时先审阅新增差异并重新核验，避免覆盖他人提交。若有后续 PR 以本分支为基线，保留分支直到依赖迁移。
