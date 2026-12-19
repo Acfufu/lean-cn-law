@@ -96,17 +96,8 @@
     "reports/skeleton_audit.json",
     "reports/statute_catalog_20260312.json"
   ],
-  "results_non_data_files": [
-    "results/draft_labor/Replay.lean",
-    "results/draft_labor/report.md",
-    "results/draft_schedule/Replay.lean",
-    "results/draft_schedule/report.md",
-    "results/norm_pilot/NormPilotCheck.lean"
-  ],
-  "data_generated_snapshots": [
-    "data/theorem_map_article_texts.json",
-    "data/theorem_map_coverage_snapshot.json"
-  ],
+  "results_non_data_files": [],
+  "data_generated_snapshots": [],
   "docs_lean_files": [
     "docs/research/interpretation-impact/scope/Scope.lean",
     "docs/research/interpretation-impact/v1/Audit.lean",

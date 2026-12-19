@@ -40,8 +40,6 @@ on:
       - "scripts/topic_base.py"
       - "corpus/manifest.json"
       - "data/semantic_coverage/**"
-      - "data/theorem_map_article_texts.json"
-      - "data/theorem_map_coverage_snapshot.json"
       - "results/**"
       - "reports/skeleton_audit.json"
       - "reports/national_310_benchmarks.json"

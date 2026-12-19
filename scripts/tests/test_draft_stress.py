@@ -179,7 +179,9 @@ class SolverTests(unittest.TestCase):
     def test_parsed_full_demos(self):
         out, corpus = ROOT / "results/draft_labor", ROOT / "corpus"
         d.main(["--before", str(corpus / "labor_contract_law_2007.md"), "--after", str(corpus / "labor_contract_law.md"),
-                "--title", "中华人民共和国劳动合同法", "--out", str(out), "--check"])
+                "--title", "中华人民共和国劳动合同法", "--out", str(out),
+                "--report", str(ROOT / "docs/reports/draft-labor.md"),
+                "--replay", str(ROOT / "tests/fixtures/draft-labor/Replay.lean"), "--check"])
         obj = json.loads((out / "result.json").read_bytes())
         self.assertEqual(set(obj["changes"]), {"57", "63", "66", "92"})
         named = [r for r in obj["impacted"] if r["source_type"] == "judicial" and r["basis"] == "named_only"]
@@ -188,7 +190,9 @@ class SolverTests(unittest.TestCase):
         self.assertEqual([(c["first"], c["stop"]) for c in obj["comparisons"]],
                          [(50000000, 200000000), (100000, 500000), (500001, 1000001)])
         d.main(["--schedule", str(ROOT / "scripts/tests/fixtures/draft_schedule.json"),
-                "--out", str(ROOT / "results/draft_schedule"), "--check"])
+                "--out", str(ROOT / "results/draft_schedule"),
+                "--report", str(ROOT / "docs/reports/draft-schedule.md"),
+                "--replay", str(ROOT / "tests/fixtures/draft-schedule/Replay.lean"), "--check"])
 
     def test_unknown_is_not_silently_skipped(self):
         z3 = d.require_z3()

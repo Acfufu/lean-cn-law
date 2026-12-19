@@ -126,13 +126,19 @@ SCOPES: dict[str, Scope] = {
         ),
         Scope(
             name="research-artifact",
-            coverage="results/**/*.lean, docs/research/interpretation-impact/**/*.lean",
+            coverage=(
+                "docs/research/interpretation-impact/**/*.lean "
+                "(results/**/*.lean stays classified here if reintroduced)"
+            ),
             manifest=None,
             obligation="none recorded",
             reason=(
-                "Committed research sources outside every lean_lib root: results/** report replays "
-                "and the docs/research/interpretation-impact/** package, which carries its own "
-                "replay.py/verify.py for manual runs. No build target or CI step references either."
+                "Committed research sources outside every lean_lib root: the "
+                "docs/research/interpretation-impact/** package, which carries its own "
+                "replay.py/verify.py for manual runs. Any results/**/*.lean would classify "
+                "here too, though the former draft report replays now live under "
+                "tests/fixtures/ and classify as lean-tests. No build target or CI step "
+                "references any of them."
             ),
             alternative_check=(
                 "none recorded — their public theorems are outside all three manifests and are "

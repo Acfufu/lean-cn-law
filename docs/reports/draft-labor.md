@@ -50,5 +50,5 @@
 - [司法解释《最高人民法院关于审理涉船员纠纷案件若干问题的规定》第008条.md 第 13 行（mirror_active）](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E5%8F%B8%E6%B3%95%E8%A7%A3%E9%87%8A/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E5%85%B3%E4%BA%8E%E5%AE%A1%E7%90%86%E6%B6%89%E8%88%B9%E5%91%98%E7%BA%A0%E7%BA%B7%E6%A1%88%E4%BB%B6%E8%8B%A5%E5%B9%B2%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%84%E5%AE%9A/%E7%AC%AC008%E6%9D%A1.md#L13) → 全法（仅指向法名）
 
 
-本次共生成 **3 条**待重放 Lean 4 算术命题，输入摘要、变动位置与证据详见 [result.json](result.json) 与 [Replay.lean](Replay.lean)。
+本次共生成 **3 条**待重放 Lean 4 算术命题，输入摘要、变动位置与证据详见 [result.json](../../results/draft_labor/result.json) 与 [Replay.lean](../../tests/fixtures/draft-labor/Replay.lean)。
 提示：仅生成 `Replay.lean` 本身不代表已通过内核校验，请附加 `--verify-lean` 参数完成公理审计与内核重放。

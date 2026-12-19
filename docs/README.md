@@ -62,7 +62,7 @@
 | [`docs/findings-for-public.md`](findings-for-public.md) | 现行登记发现与法学三类定性总表（同步渲染至在线站点） |
 | [`docs/legal-mapping.md`](legal-mapping.md) | 法条条文 ↔ Lean 4 定理全量双向映射索引（专题增量请写入 [`docs/mapping/`](mapping/README.md) 分片目录） |
 | [`docs/amendment-proposals.md`](amendment-proposals.md) | 候选修法补丁与 2026 年《企业破产法》二审稿事前压力测试对照 |
-| [`docs/draft-stress.md`](draft-stress.md) | **立法草案事前压力测试引擎（命令行原型）**：新旧草案条文对照、下游引用回查、Z3 分段表断崖求解与 Lean 4 算术重放（附[《劳动合同法》回放](../results/draft_labor/report.md)与[合成分段表示例](../results/draft_schedule/report.md)） |
+| [`docs/draft-stress.md`](draft-stress.md) | **立法草案事前压力测试引擎（命令行原型）**：新旧草案条文对照、下游引用回查、Z3 分段表断崖求解与 Lean 4 算术重放（附[《劳动合同法》回放](reports/draft-labor.md)与[合成分段表示例](reports/draft-schedule.md)） |
 | [`docs/interpretation-crosscheck.md`](interpretation-crosscheck.md) | 配套司法解释与登记发现的双向复核清单 |
 | [`docs/judicial-links.md`](judicial-links.md) | **两高司法解释条号联核与跨版本对齐**：727 个两高目录关联 393 项候选（附[24 项优先初读](judicial-triage.md)、[跨版本历史条号说明](edition-links.md)、[联核总表](../reports/judicial_links.md)与[定位变化表](../reports/edition_links.md)） |
 | [`docs/rule-pairs.md`](rule-pairs.md) | 跨法条逻辑冲突与 Z3 + Lean 自动反例见证记录 |

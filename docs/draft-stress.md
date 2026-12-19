@@ -1,6 +1,6 @@
 # 立法草案事前压力测试（Legislative Pre-Flight）
 
-[命令行引擎](../scripts/draft_stress.py) · [《劳动合同法》修法回放](../results/draft_labor/report.md) · [合成分段表断崖示例](../results/draft_schedule/report.md) · [English](en/draft-stress.md)
+[命令行引擎](../scripts/draft_stress.py) · [《劳动合同法》修法回放](reports/draft-labor.md) · [合成分段表断崖示例](reports/draft-schedule.md) · [English](en/draft-stress.md)
 
 一部法律或税费档位表在正式生效前，能否像飞机进风洞一样先做一次数学体检？本工具就是这样一个“立法前风洞”的命令行原型：只需输入修订前后的两份完整条文（或新旧两张分段计算表），引擎便会自动定位变动条文，反向查出全国性法律、行政法规与两高司法解释中哪些下游条款引用了它们，并用 Z3 搜索门槛变化区间、空区间或“多赚反亏”断崖，再交由 Lean 4 内核逐条重放验证算术命题。
 
@@ -10,13 +10,13 @@
 
 ```sh
 python -m pip install -r scripts/search-requirements.txt
-python scripts/draft_stress.py --title 中华人民共和国劳动合同法 --before corpus/labor_contract_law_2007.md --after corpus/labor_contract_law.md --out results/draft_labor --check --verify-lean
-python scripts/draft_stress.py --schedule scripts/tests/fixtures/draft_schedule.json --out results/draft_schedule --check --verify-lean
+python scripts/draft_stress.py --title 中华人民共和国劳动合同法 --before corpus/labor_contract_law_2007.md --after corpus/labor_contract_law.md --out results/draft_labor --report docs/reports/draft-labor.md --replay tests/fixtures/draft-labor/Replay.lean --check --verify-lean
+python scripts/draft_stress.py --schedule scripts/tests/fixtures/draft_schedule.json --out results/draft_schedule --report docs/reports/draft-schedule.md --replay tests/fixtures/draft-schedule/Replay.lean --check --verify-lean
 ```
 
-如果要检测您自己的修法草案，只需把输入路径换为草案文件、将 `--out` 指向一个全新的输出目录并去掉 `--check`。程序会在目标目录写入三份产物：`report.md`（人类可读体检报告）、`result.json`（完整机器证据）与 `Replay.lean`（自动生成的 Lean 4 算术验证脚本）。其中：
+如果要检测您自己的修法草案，只需把输入路径换为草案文件、将 `--out` 指向一个全新的输出目录并去掉 `--check`。程序默认在目标目录写入三份产物：`result.json`（完整机器证据）、`report.md`（人类可读体检报告）与 `Replay.lean`（自动生成的 Lean 4 算术验证脚本）；也可用 `--report PATH` 与 `--replay PATH` 将报告与回放脚本另存到指定路径——上面两套内置示例即将报告放入 `docs/reports/`、回放脚本放入 `tests/fixtures/`，`--out` 目录下仅保留 `result.json`——报告正文末尾的相对链接会按实际落点计算。其中：
 
-- `--check` 会从输入重新计算，并与目标目录中已有的三份文件逐字节比对；
+- `--check` 会从输入重新计算，并与三份产物各自的实际路径逐字节比对；
 - `--verify-lean` 会调用项目锁定的 Lean 4.36.0 工具链重放所有生成命题，并逐条审计公理白名单（仅允许 Lean 标准逻辑公理）。
 
 需要说明的是，命令返回成功只表示计算与所选核验流程执行完毕，报告正文里仍可能包含待解决的断崖、空区间或下游引用冲突；若生成 0 条命题，说明本次改动中暂未提取到可自动重放的算术判断。

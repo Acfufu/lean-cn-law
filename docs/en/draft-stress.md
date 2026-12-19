@@ -1,6 +1,6 @@
 # Legislative Draft Pre-Flight Stress Test
 
-[CLI engine](../../scripts/draft_stress.py) · [Labor Contract Law replay](../../results/draft_labor/report.md) · [Synthetic schedule cliff demo](../../results/draft_schedule/report.md) · [中文](../draft-stress.md)
+[CLI engine](../../scripts/draft_stress.py) · [Labor Contract Law replay](../reports/draft-labor.md) · [Synthetic schedule cliff demo](../reports/draft-schedule.md) · [中文](../draft-stress.md)
 
 Before a statutory amendment or revised tax/benefit schedule becomes law, can we test it in a mathematical wind tunnel? This command-line prototype does exactly that: feed it a consolidated before-and-after draft (or a pair of piecewise integer schedules, or both), and it locates every edited article, traces downstream statutes, regulations, and judicial interpretations that cite those provisions, solves for shifted numeric bands, empty intervals, or "earn more, net less" cliffs with Z3, and replays every arithmetic claim inside Lean 4.
 
@@ -10,11 +10,11 @@ Install the pinned Z3 dependency from the repository root, then run either of th
 
 ```sh
 python -m pip install -r scripts/search-requirements.txt
-python scripts/draft_stress.py --title 中华人民共和国劳动合同法 --before corpus/labor_contract_law_2007.md --after corpus/labor_contract_law.md --out results/draft_labor --check --verify-lean
-python scripts/draft_stress.py --schedule scripts/tests/fixtures/draft_schedule.json --out results/draft_schedule --check --verify-lean
+python scripts/draft_stress.py --title 中华人民共和国劳动合同法 --before corpus/labor_contract_law_2007.md --after corpus/labor_contract_law.md --out results/draft_labor --report docs/reports/draft-labor.md --replay tests/fixtures/draft-labor/Replay.lean --check --verify-lean
+python scripts/draft_stress.py --schedule scripts/tests/fixtures/draft_schedule.json --out results/draft_schedule --report docs/reports/draft-schedule.md --replay tests/fixtures/draft-schedule/Replay.lean --check --verify-lean
 ```
 
-To test a draft of your own, swap in your input files, point `--out` to a fresh directory, and omit `--check`. The engine writes three synchronized artifacts: `report.md` (human-readable diagnostic report), `result.json` (structured evidence), and `Replay.lean` (generated Lean 4 verification file). Passing `--check` recomputes and byte-compares all three files; passing `--verify-lean` runs the pinned Lean 4.36.0 toolchain and verifies that every theorem depends exclusively on standard logical axioms. A zero exit code confirms that computation and the selected checks succeeded—it does not mean the draft is conflict-free, and zero generated claims simply means no replayable arithmetic judgment was extracted.
+To test a draft of your own, swap in your input files, point `--out` to a fresh directory, and omit `--check`. By default the engine writes three synchronized artifacts under `--out`: `result.json` (structured evidence), `report.md` (human-readable diagnostic report), and `Replay.lean` (generated Lean 4 verification file). Pass `--report PATH` and/or `--replay PATH` to store the report or replay script elsewhere—the two bundled demos keep reports in `docs/reports/` and replays in `tests/fixtures/`, leaving only `result.json` under `--out`—and the relative links at the end of the report follow the actual destinations. Passing `--check` recomputes and byte-compares each of the three artifacts at its resolved path; passing `--verify-lean` runs the pinned Lean 4.36.0 toolchain and verifies that every theorem depends exclusively on standard logical axioms. A zero exit code confirms that computation and the selected checks succeeded—it does not mean the draft is conflict-free, and zero generated claims simply means no replayable arithmetic judgment was extracted.
 
 ## Two built-in demonstrations
 
