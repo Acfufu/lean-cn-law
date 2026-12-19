@@ -50,13 +50,14 @@ UNKNOWN_COMMIT = ("not_resolved", "not_fetched", "absent_locally", "no", "no_sha
 TRANSPORT_ERRORS = (RuntimeError, OSError, HTTPException, json.JSONDecodeError)
 
 # Board cards cite issues and pull requests from the repository's shared numbering
-# sequence; 1 and a stray "#12" in prose are treated as text, not as a citable work item.
+# sequence. A bare single-digit `#N` in prose stays text, and `#1` is below the floor
+# everywhere; a reference that names its repository — a work-item URL, an
+# `owner/repo/pull/N` (or `repo/pull/N`) path, or `repo#N` shorthand — shares the URL's
+# one-digit range.
 MIN_REF_NUMBER = 2
 _TITLE_PR_RE = re.compile(r"^\[PR #(\d+)\]")
-_REF_RE = re.compile(
-    r"(?:(?<![A-Za-z0-9./-])(?<![A-Za-z0-9]_)lean-cn-law/lean-cn-law/(?:pull|issues)/|#)(\d{2,10})(?!\d)",
-    re.I,
-)
+# Bare `#N` in prose needs two digits so a stray `#7` stays text.
+_REF_RE = re.compile(r"#(\d{2,10})(?!\d)")
 # Consume the whole URL before scanning prose: neither fragments nor paths on other hosts are PRs.
 # Stop before Markdown containers, emphasis (`*`, `~~`), and line-break backslashes so formatted URLs stay readable.
 _URL_RE = re.compile(
@@ -73,13 +74,18 @@ _GH_URL_RE = re.compile(
 _SELF = "/".join(x.lower() for x in DEFAULT_REPO.split("/", 1))
 _ORG_OWNER = _SELF.split("/")[0]
 # GitHub also renders a work item in another repository as `owner/repo#123`, or `repo#123` when the
-# owner is the current organization. Neither form contains a URL, so `_REF_RE`'s bare `#123` branch
-# would read the number as a citation of *this* repository and prove landing from the wrong object.
-# An ASCII boundary also recognizes an owner immediately after Chinese prose or Markdown emphasis.
+# owner is the current organization; without the `github.com/` host, an `owner/repo/pull/123` (or
+# `/issues/123`) path names a repository the same way. None of these forms contains a URL, so the
+# bare `#123` branch in `_REF_RE` would read the number as a citation of *this* repository and
+# prove landing from the wrong object. An ASCII boundary also recognizes an owner immediately after
+# Chinese prose or Markdown emphasis. Naming a repository lifts the bare-`#N` two-digit floor, so a
+# one-digit number resolves here just as it does in a full work-item URL.
 _XREF_RE = re.compile(
     r"(?<![A-Za-z0-9./#-])(?<![A-Za-z0-9]_)"
     r"(?:(?P<owner>[A-Za-z0-9][A-Za-z0-9._-]{0,38})/(?P<owned_repo>[A-Za-z0-9_.-]{1,100})"
-    r"|(?P<repo>[A-Za-z0-9.-][A-Za-z0-9_.-]{0,99}))#(?P<num>\d{2,10})(?!\d)"
+    r"|(?P<repo>[A-Za-z0-9.-][A-Za-z0-9_.-]{0,99}))"
+    r"(?:#|/(?:pull|issues)/)(?P<num>\d{1,10})(?!\d)",
+    re.I,
 )
 _XREF_NOT_A_REPO = {"pr", "prs", "pull", "pulls", "issue", "issues", "fix", "fixes", "fixed", "close",
                     "closes", "closed", "see", "ref", "refs", "todo", "vs", "e.g", "i.e", "etc"}

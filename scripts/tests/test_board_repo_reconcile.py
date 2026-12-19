@@ -783,6 +783,49 @@ class RepositoryIdentity(unittest.TestCase):
         self.assertEqual(got["refs"], [1756])
         self.assertEqual(got["external"], [])
 
+    def test_one_digit_sibling_shorthand_matches_its_full_url(self):
+        bodies = ("上游语料见 https://github.com/lean-cn-law/cn-law-files/pull/2",
+                  "上游语料见 cn-law-files#2",
+                  "上游语料见 lean-cn-law/cn-law-files/pull/2",
+                  "上游语料见 cn-law-files/pull/2")
+        for body in bodies:
+            with self.subTest(body=body):
+                got = rec.parse_refs("[PR #1756] 复核", body)
+                self.assertEqual(got["refs"], [1756])
+                self.assertEqual(got["external"], ["lean-cn-law/cn-law-files#2"])
+        self.assertEqual(rec.parse_refs("专题", "见 other/repo/pull/42")["external"],
+                         ["other/repo#42"], "a foreign repository path is equally recognized")
+        node = card(1, "Issue", title="[PR #1756] 复核", body=bodies[1], number=1780)
+        pulls = {1756: pull(1756), 2: pull(2, merged=False, state="open", merge="")}
+        self.assertEqual(rec.wanted_pulls([node]), [1756], "the sibling number is not fetched as our #2")
+        row = one(node, pulls)
+        self.assertEqual(row["referenced_prs"], [1756], "our same-number pull request is never read")
+        self.assertEqual(row["external_refs"], ["lean-cn-law/cn-law-files#2"])
+        self.assertIn("sibling_repo_reference", row["why"])
+        self.assertEqual(row["recommended_action"], "manual_review")
+
+    def test_one_digit_own_shorthand_keeps_the_cited_legal_review_hold(self):
+        bodies = ("关联 https://github.com/lean-cn-law/lean-cn-law/pull/7",
+                  "关联 lean-cn-law/lean-cn-law#7",
+                  "关联 lean-cn-law/lean-cn-law/pull/7")
+        pulls = {1756: pull(1756), 7: pull(7, labels=[rec.LABEL_LEGAL_REVIEW])}
+        outcomes = []
+        for body in bodies:
+            with self.subTest(body=body):
+                node = card(2, "DraftIssue", title="[PR #1756] 复核", body=body)
+                self.assertEqual(rec.wanted_pulls([node]), [7, 1756])
+                row = one(node, pulls)
+                self.assertEqual(row["referenced_prs"], [7, 1756])
+                self.assertTrue(row["legal_review_open"])
+                self.assertIn("cited_pr_needs_legal_review", row["hold_reason"])
+                self.assertEqual(row["recommended_action"], "no_action")
+                outcomes.append((row["recommended_action"], row["hold_reason"]))
+        self.assertEqual(outcomes[0], outcomes[1], "the shorthand must match its full URL")
+        self.assertEqual(outcomes[1], outcomes[2],
+                         "the repo-qualified path must match its full URL")
+        self.assertEqual(rec.parse_refs("专题", "另见 #2 与 #7 的判定")["refs"], [],
+                         "bare single-digit numbers in prose remain text")
+
     def test_a_word_before_a_number_is_not_read_as_a_repository(self):
         for prose in ("PR#1756 已落地", "Fixes#1756", "scripts/x.py#1756", "README.md#1756",
                       "登记入 docs/STATUS.md#1756"):
