@@ -87,5 +87,5 @@ docs/ (人类文档：指南、映射、专题、研究、复核、运维、工�
 
 - **门禁脚本**：[`scripts/verification/repo_layout.py`](scripts/verification/repo_layout.py)（`python3 scripts/verification/repo_layout.py --check` / `--report`）
 - **单向棘轮基线**：[`scripts/verification/repo_layout_ratchet.json`](scripts/verification/repo_layout_ratchet.json)（允许刷新已登记的过渡存量，严禁新增越界文件；相对目标分支（`HEAD^1`）棘轮做子集比较、严禁扩大白名单，存量迁走或删除后若仍滞留白名单亦报错，确保历史债务只减不增）
-- **回归测试与 CI 接入**：[`scripts/tests/test_repo_layout.py`](scripts/tests/test_repo_layout.py)，同时运行于 `verify` 全量回归与 `docs_only` 快速通道，并断言本文件覆盖全部已声明顶层目录以防文档漂移。
+- **回归测试与 CI 接入**：[`scripts/tests/test_repo_layout.py`](scripts/tests/test_repo_layout.py)，同时运行于 `verify` 全量回归与 `docs_only` 快速通道，并断言本文件覆盖全部已声明顶层目录以防文档漂移；该门禁亦接入 `verify_all.py --stage topic`（`verify` 全量回归与 `docs_only` 快速通道均执行）。
 - **分期清债路线与历史演进**：见 [`docs/decisions.md`](docs/decisions.md) 与 [Discussion #3149](https://github.com/lean-cn-law/lean-cn-law/discussions/3149)。

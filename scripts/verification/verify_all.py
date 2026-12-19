@@ -14,6 +14,7 @@ STAGES = {
     "topic": (
         ("sync_registry.py", "--check-topic"),
         ("build_defect_ledger.py", "--check-topic"),
+        ("verification/repo_layout.py", "--check"),
     ),
     "regenerate": (
         ("build_skeleton.py",),
@@ -77,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
 
     def execute(spec):
         script, *options = spec
-        if base and "--check-topic" in options:
+        if base and ("--check-topic" in options or script == "verification/repo_layout.py"):
             options.extend(("--base", base))
         command = [sys.executable, f"scripts/{script}", *options]
         print("+", *command, flush=True)

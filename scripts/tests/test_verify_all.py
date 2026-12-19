@@ -35,6 +35,7 @@ class VerifyAllTests(unittest.TestCase):
         self.assertEqual(local, [
             ("scripts/sync_registry.py", "--check-topic"),
             ("scripts/build_defect_ledger.py", "--check-topic"),
+            ("scripts/verification/repo_layout.py", "--check"),
             ("scripts/build_site.py", "--check-topic", "--check-links"),
             ("scripts/check_time_period_hygiene.py", "--check-topic"),
             ("scripts/search_boundaries.py", "--check"),
@@ -64,14 +65,14 @@ class VerifyAllTests(unittest.TestCase):
             ]
             observed = self.commands()
             if light:
-                self.assertCountEqual(observed[:2], local[:2])
-                self.assertEqual(observed[2:4], generated)
-                self.assertCountEqual(observed[4:], local[2:6])
+                self.assertCountEqual(observed[:3], local[:3])
+                self.assertEqual(observed[3:5], generated)
+                self.assertCountEqual(observed[5:], local[3:7])
             else:
                 self.assertEqual(observed[:2], generated)
-                self.assertCountEqual(observed[2:4], local[:2])
-                self.assertCountEqual(observed[4:8], local[2:6])
-                self.assertEqual(observed[8:], local[6:-3] + [
+                self.assertCountEqual(observed[2:5], local[:3])
+                self.assertCountEqual(observed[5:9], local[3:7])
+                self.assertEqual(observed[9:], local[7:-3] + [
                     ("scripts/verify.py", "--external-regressions"),
                     ("scripts/verify_national.py",),
                     ("scripts/verify_norm_verify_audit.py",),
@@ -87,10 +88,15 @@ class VerifyAllTests(unittest.TestCase):
         )
         self.assertEqual([cmd[0] for cmd in self.commands() if "--base" in cmd],
                          ["scripts/sync_registry.py", "scripts/build_defect_ledger.py",
+                          "scripts/verification/repo_layout.py",
                           "scripts/build_site.py", "scripts/check_time_period_hygiene.py"])
         for cmd in self.commands():
             if "--check-topic" in cmd:
                 self.assertEqual(cmd[-2:], ("--base", "a" * 40))
+        self.assertEqual(
+            [cmd for cmd in self.commands() if cmd[0] == "scripts/verification/repo_layout.py"],
+            [("scripts/verification/repo_layout.py", "--check", "--base", "a" * 40)],
+        )
         self.run.reset_mock()
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as missing:
             verify_all.main([])
@@ -107,11 +113,12 @@ class VerifyAllTests(unittest.TestCase):
                  cwd=verify_all.ROOT, text=True)
             for n in (2, 1, 2, 1)
         ])
-        self.assertCountEqual(self.commands()[:2], [
+        self.assertCountEqual(self.commands()[:3], [
             ("scripts/sync_registry.py", "--check-topic", "--base", "a" * 40),
             ("scripts/build_defect_ledger.py", "--check-topic", "--base", "a" * 40),
+            ("scripts/verification/repo_layout.py", "--check", "--base", "a" * 40),
         ])
-        self.assertCountEqual(self.commands()[2:], [
+        self.assertCountEqual(self.commands()[3:], [
             ("scripts/build_site.py", "--check-topic", "--check-links", "--base", "a" * 40),
             ("scripts/check_time_period_hygiene.py", "--check-topic", "--base", "a" * 40),
             ("scripts/search_boundaries.py", "--check"),
@@ -140,6 +147,17 @@ class VerifyAllTests(unittest.TestCase):
         )
         for cmd in self.commands():
             self.assertEqual(cmd[2:], ("--base", "c" * 40))
+
+    def test_push_topic_layout_check_relies_on_default_base(self) -> None:
+        with patch.dict(os.environ, GITHUB_EVENT_NAME="push"):
+            self.assertEqual(verify_all.main(["--stage", "topic", "--ci"]), 0)
+        self.git.assert_not_called()
+        self.assertCountEqual(self.commands(), [
+            ("scripts/sync_registry.py", "--check-topic"),
+            ("scripts/build_defect_ledger.py", "--check-topic"),
+            ("scripts/verification/repo_layout.py", "--check"),
+        ])
+        self.assertEqual([cmd for cmd in self.commands() if "--base" in cmd], [])
 
     def test_pr_without_merge_checkout_fails_before_checks(self) -> None:
         self.git.side_effect = subprocess.CalledProcessError(128, "git")
