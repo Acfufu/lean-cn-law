@@ -24,6 +24,17 @@
 - **理由 / 适用范围**：减少 CODEOWNERS 对具体个人的依赖与分配不均，高影响路径由可轮换的团队按负载均衡指派。`scripts/tests/test_triage_and_rsi.py` 与 `scripts/tests/test_repo_infra.py` 锁定新路由表，`docs/{,en/}maintainer-playbook.md` 同步更新；规则集拆分与 `require_code_owner_review` 等门禁在第二批后续 PR 另行落地。
 - **出处**：[Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739)
 
+## 2026-12-19 · 治理架构升级第二批：独立 PR 治理工作流与法学协作路由同步
+
+- **主导/共识**：治理架构升级提案 [Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739) 第二批落地，与上一条 GitHub Teams 分工及 `CODEOWNERS` 精简配套
+- **决定**：
+  1. **独立 PR 治理工作流**：由 `.github/workflows/pr-governance.yml` 直接响应非草稿 PR 事件，使用内置 `GITHUB_TOKEN` 与受信任 `main` 稀疏检出完成自动标签、跨 PR 撞题预警和 `merge-gate` 提交状态刷新；`triage-and-label.yml` 不再订阅 `Verify` 的 `workflow_run`，保留 Issue 标签、定时对账、草稿提醒与项目归档（工作流改动见 [PR #3203](https://github.com/lean-cn-law/lean-cn-law/pull/3203)）。手动调度默认 `dry_run=true`，可先预览再写入。
+  2. **`merge-gate` 与 `do-not-merge` 标签**：PR 带有 `needs-legal-review`、`needs-owner-decision` 或新增的 `do-not-merge` 标签时 `merge-gate` 为 `failure`，否则为 `success`；`do-not-merge` 用于人工暂停合入，解除前须说明依据并确认阻塞已消除。在规则集将其设为必需检查之前，`merge-gate` 只是状态信号，不阻塞合并。
+  3. **三档分级合入与审查 Skill 同步**：审查入口 `.agents/skills/lean-cn-law-pr-review/SKILL.md` 及其治理、高影响专项清单同步记入正式 `APPROVE`、Auto-Merge（Squash）、阻塞标签与三档规则。规则集切换后，常规件最少 1 个正式批准，高影响路径启用 `require_code_owner_review`（至少 1 位对应团队成员批准），贴有阻塞标签的 PR 由 `merge-gate` 必需检查阻止合并；最少批准数对 `@YinkaiYu` 本人豁免，仍走 PR 与全部必需检查。规则集拆分与平台门禁在第二批后续变更另行落地，切换前由维护者按同一口径人工核对。
+  4. **法学伙伴协作与 Teams 呼叫**：日常语义路径已移出 `CODEOWNERS`，需要法教义学、建模前提或实务口径判断时，在 PR 评论或关联 Issue 显式 `@` 对应部门团队（`@lean-cn-law/dept-constitutional`、`@lean-cn-law/dept-civil-commercial`、`@lean-cn-law/dept-administrative`、`@lean-cn-law/dept-economic`、`@lean-cn-law/dept-social`、`@lean-cn-law/dept-ecology`、`@lean-cn-law/dept-criminal`、`@lean-cn-law/dept-procedural`），跨部门或归属不确定时呼叫 `@lean-cn-law/legal-review`；受邀团队应及时首次回应，超过约定时间无回应时由审查者或维护者回帖跟进，不默认视为同意。
+- **理由 / 适用范围**：把 PR 标签与状态刷新从等待 CI 完成后的事件改为 10 秒级直接响应；阻塞标签在规则集切换后由平台防误合；法学协作从个人 `CODEOWNERS` 邮件改为按需呼叫，并在审查 Skill 中写明响应与跟进责任。`docs/{,en/}maintainer-playbook.md` 同步更新。
+- **出处**：[Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739)、[PR #3203](https://github.com/lean-cn-law/lean-cn-law/pull/3203)
+
 ## 2026-12-17 · 跨学科社区最宽松平等署名原则（恢复 Issue / Discussion / 评论全渠道纳入贡献者墙）
 
 - **主导/共识**：`@YinkaiYu` 明确长期治理原则（回退 [PR #2358](https://github.com/lean-cn-law/lean-cn-law/pull/2358) 对贡献者墙采集范围的收窄并向 `@maix00` 同步说明）

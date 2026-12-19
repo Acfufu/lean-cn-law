@@ -11,9 +11,9 @@
    - 同一套执行步骤、审查清单或回执规范只在唯一权威位置维护，其他入口仅作简短概览与跳转链接，杜绝 `docs/` 与 `.agents/skills/` 互相抄写导致日后口径漂移。
 3. **扁平平等共治与语言边界**：
    - 每一位 Maintainer 及部门/单法/技术/社区负责人均与 GitHub Owner 处于同等共治地位，不把日常治理、RSI 巡检或方向决策单点推给某一位特定 Owner；公开文档与技能中不使用将单一成员设为最高决策者的个人等级化头衔（直接写具体 GitHub 账号或姓名），也不把历史兼容标签 `needs-owner-decision` 误写为单人审批队列；
-   - 区分“社区独立审查约定”与“GitHub 平台分支规则必需检查”（当前平台强制 `verify`、`verify-national` 与评审线程清零，不自动要求 `APPROVED` 计数）；
+   - 区分“社区独立审查约定”与“GitHub 平台分支规则必需检查”：当前平台强制 `verify`、`verify-national` 与评审线程清零，不自动要求 `APPROVED` 计数；[Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739) 第二批规划的三档分级规则集（常规件最少 1 个 `Approve`、高影响路径 `require_code_owner_review` 与 `merge-gate` 必需检查）尚未启用，切换后同步更新本清单；
    - 面向外部人类读者的 `README`、官网门户、贡献指南与公开/研究报告保持中英双语；面向 AI Agent 与内部维护协作的文档（如 `docs/decisions.md`、PR 审查细则）保持精炼中文单语。
 4. **命令真实性、链接完整与平台同步**：
    - 文档中所有 `python scripts/...` 示例命令与参数须和对应脚本真实 `argparse` 参数一致，可直接执行或清晰标出占位参数；
    - 全部 `.agents/skills/**/*.md` 与 `.github/PULL_REQUEST_TEMPLATE.md` 的相对路径、本仓 `blob/main/` 链接、标题锚点与 UTF-8/LF 卫生通过 `python -m unittest scripts/tests/test_contribution_brief.py scripts/tests/test_repo_infra.py`；
-   - 改动审查协议或入口工作流时，核对新增必填证据是否已在输出模板中给出填写位置或就近提示，确认 `scripts/repo_rsi_digest.py` 解析契约与 `.agents/skills/README.md` 回放用例同步更新；改动 `docs/decisions.md` 时不篡改 `docs/audit-log.md` 或冻结历史归档；改动 `.github/CODEOWNERS` 时确认无全局 `*` 通配符且通过 `test_triage_and_rsi.py`。
+   - 改动审查协议或入口工作流时，核对新增必填证据是否已在输出模板中给出填写位置或就近提示，确认 `scripts/repo_rsi_digest.py` 解析契约与 `.agents/skills/README.md` 回放用例同步更新；改动 `docs/decisions.md` 时不篡改 `docs/audit-log.md` 或冻结历史归档；改动 `.github/CODEOWNERS` 时确认无全局 `*` 通配符且通过 `test_triage_and_rsi.py`；改动 `pr-governance.yml` 或标签与 `merge-gate` 语义时同步核对 `docs/{,en/}maintainer-playbook.md` 与审查入口的阻塞标签说明。
