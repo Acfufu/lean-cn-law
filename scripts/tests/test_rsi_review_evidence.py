@@ -1129,6 +1129,69 @@ class ReviewEvidenceV2Tests(unittest.TestCase):
             body = AUDIT_V2_ZH_HIGH_IMPACT.replace(original, line)
             self.assertEqual(rsi._audit_verdict(body, HEAD), "CONVERGED")
 
+    def test_wrapped_objections_survive_both_review_orders(self):
+        suggestion = "- 后续可将审查模板契约校验纳入常规文档可读性测试。"
+        for label in ("**回归检查**", "__回归检查__"):
+            for wrap in ("\n  ", "  \n  "):
+                for status, expected in (
+                    ("阻塞！缺回放", "CHANGES_REQUIRED"), ("未核实（缺原文）", None),
+                    ("BLOCK — missing replay", "CHANGES_REQUIRED"), ("UNVERIFIED — missing source", None),
+                ):
+                    item = f"- {label}：{wrap}{status}"
+                    with self.subTest(item=item):
+                        body = AUDIT_V2_ZH_HIGH_IMPACT.replace(suggestion, item)
+                        self.assertEqual(rsi._audit_details(body, HEAD), (expected, "v2", False))
+                        self.assert_objection_in_both_orders(body)
+                        legacy = AUDIT.replace("**VERDICT:", item + "\n\n**VERDICT:")
+                        self.assertEqual(rsi._audit_verdict(legacy, HEAD), expected)
+
+    def test_continuations_only_extend_the_objection_scan(self):
+        key = "- **高影响基建**："
+        original = next(line for line in AUDIT_V2_ZH_HIGH_IMPACT.splitlines() if line.startswith(key))
+        for value, expected in (
+            ("通过 — 已核对。\n  另有风险：\n  **未核实**！", None),
+            ("通过 — 已核对。\nBLOCK — missing replay", "CHANGES_REQUIRED"),
+            ("通过 — 已确认无\n  **阻塞**风险。", "CONVERGED"),
+            ("通过 — 无法确认无\n  **阻塞**风险。", "CHANGES_REQUIRED"),
+            ("通过 — 已核对。\n\n  阻塞！缺回放", "CHANGES_REQUIRED"),
+            ("通过\n  已核对。", ""),
+            ("\n  通过 — 已核对。", ""),
+        ):
+            with self.subTest(value=value):
+                body = AUDIT_V2_ZH_HIGH_IMPACT.replace(original, key + value)
+                self.assertEqual(rsi._audit_verdict(body, HEAD), expected)
+
+        for suffix in (
+            "\n- 示例 BLOCK", "\n  1) 示例 UNVERIFIED", "\n### 示例 BLOCK", "\n| BLOCK | 示例 |",
+            "\n\n示例 BLOCK", "\n\n      BLOCK", "\n  <!-- BLOCK -->",
+            "\n  > BLOCK", "\n  ~~~\n  BLOCK\n  ~~~", "\n    <pre>UNVERIFIED</pre>",
+        ):
+            with self.subTest(suffix=suffix):
+                body = AUDIT_V2_ZH_HIGH_IMPACT.replace(original, original + suffix)
+                self.assertIn(rsi._audit_verdict(body, HEAD), ("", "CONVERGED"))
+
+    def test_visible_autolink_and_indented_code_are_distinct(self):
+        suggestion = "- 后续可将审查模板契约校验纳入常规文档可读性测试。"
+        item = "- **回归检查**：\n  <https://example.org/replay> BLOCK — missing replay"
+        nested = "      - **回归检查**：\n        BLOCK"
+        for value in (item, "- 外层\n  - 内层\n\n" + nested):
+            with self.subTest(value=value):
+                body = AUDIT_V2_ZH_HIGH_IMPACT.replace(suggestion, value)
+                self.assertEqual(rsi._audit_verdict(body, HEAD), "CHANGES_REQUIRED")
+                self.assert_objection_in_both_orders(body)
+        for prefix in ("- 示例\n\n", "- 示例\n\n      text\n"):
+            body = AUDIT_V2_ZH_HIGH_IMPACT.replace(suggestion, prefix + nested)
+            self.assertEqual(rsi._audit_verdict(body, HEAD), "")
+
+    def test_lazy_continuations_keep_their_parent_indent(self):
+        suggestion = "- 后续可将审查模板契约校验纳入常规文档可读性测试。"
+        for parent, indent in (("- 外层", ""), ("- 外层\n  - 内层", "  ")):
+            for gap, expected in (("\n", "CHANGES_REQUIRED"), ("\n\n", "")):
+                item = f"{parent}{gap}{indent}补充说明\n\n{indent}    - **回归检查**：BLOCK"
+                with self.subTest(item=item):
+                    body = AUDIT_V2_ZH_HIGH_IMPACT.replace(suggestion, item)
+                    self.assertEqual(rsi._audit_verdict(body, HEAD), expected)
+
     def test_chinese_status_tokens_and_micro_objections_fail_closed(self):
         hi_line = "- **高影响基建**：通过 — 已核对在途开放 PR 路径重叠与过渡兼容性，确认无阻塞风险。"
         hi_files = [".agents/skills/lean-cn-law-pr-review/protocol.md"]

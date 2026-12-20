@@ -2107,14 +2107,64 @@ def _bullet_objection(text: str) -> str | None:
     return "UNVERIFIED" if unverified else None
 
 
+_AUDIT_NEXT_BLOCK = re.compile(r"^(?:(?:[-*+]|\d+[.)]|#{1,6})(?:[ \t]|$)|>|\|.*\|)")
+
+
+def _bullet_text(lines: list[str], index: int, rest: str, content_indent: int) -> str:
+    """Join visible prose for objections only. Positive evidence stays line-based."""
+    parts = [rest]
+    blank = False
+    for i in range(index + 1, len(lines)):
+        line = lines[i].expandtabs(4)
+        text = line.lstrip(" ")
+        if not text:
+            blank = True
+            continue
+        if (
+            _AUDIT_NEXT_BLOCK.match(text) or _AUDIT_VERDICT.match(text) or _AUDIT_SIGNATURE.fullmatch(text)
+            or text in _AUDIT_V2_MICRO_RSI or text.startswith(_V2_SCOPE_PREFIXES + _V2_HIGH_IMPACT_PREFIXES)
+        ):
+            break
+        if blank:
+            # After a blank, lazy continuation ends. A new paragraph must
+            # belong to this item and not be an indented code example.
+            if not content_indent <= len(line) - len(text) < content_indent + 4:
+                break
+            parts.append("。")
+            blank = False
+        parts.append(text)
+    return " ".join(parts).lstrip(" \t\u3000:：")
+
+
 def _scan_visible_bullet_objections(lines: list[str]) -> tuple[bool, bool, bool]:
     """Return (block, unverified, noncanonical) independently of positive evidence."""
     has_block = has_unverified = has_noncanonical = False
-    for line in lines:
+    # A blank followed by four extra spaces starts code at the current
+    # list depth. Ignore even bold-looking keys until the code ends.
+    indents = [0]
+    after_blank_or_code = False
+    for index, line in enumerate(lines):
+        expanded = line.expandtabs(4)
+        text = expanded.lstrip(" ")
+        if not text:
+            after_blank_or_code = True
+            continue
+        indent = len(expanded) - len(text)
+        # Less-indented prose can still continue the same list paragraph.
+        if after_blank_or_code or _AUDIT_NEXT_BLOCK.match(text):
+            while indent < indents[-1]:
+                indents.pop()
+        if after_blank_or_code and indent >= indents[-1] + 4:
+            continue
+        after_blank_or_code = False
+        marker = _AUDIT_LIST_START.match(text)
+        if not marker:
+            continue
+        indents.append(indent + marker.start(1))
         key = _AUDIT_BOLD_KEY.match(line)
         if not key:
             continue
-        rest = line[key.end():].lstrip(" \t\u3000:：")
+        rest = _bullet_text(lines, index, line[key.end():], indents[-1])
         objection = _bullet_objection(rest)
         has_block |= objection == "BLOCK"
         has_unverified |= objection == "UNVERIFIED"
@@ -2179,8 +2229,8 @@ def _audit_details(body: str, head: str) -> tuple[str | None, str | None, bool]:
     if incomplete:
         return (None, None, False)
 
-    lines = [line.lstrip("\x00").rstrip(" \t\x00") for line in visible.split("\n")]
-    lines = [line for line in lines if line.strip()]
+    visible_lines = [line.lstrip("\x00").rstrip(" \t\x00") for line in visible.split("\n")]
+    lines = [line for line in visible_lines if line.strip()]
     if lines and _AUDIT_SIGNATURE.fullmatch(lines[-1]):
         lines.pop()
     verdicts = [line for line in lines if _AUDIT_VERDICT.match(line)]
@@ -2206,7 +2256,7 @@ def _audit_details(body: str, head: str) -> tuple[str | None, str | None, bool]:
             micro_lines = []
 
         # Check both sections before interpreting any item as positive evidence.
-        has_block, has_unverified, _ = _scan_visible_bullet_objections(body_lines)
+        has_block, has_unverified, _ = _scan_visible_bullet_objections(visible_lines)
         duplicate_item = bad_pass = False
         for line in micro_lines:
             stripped = line.lstrip(" \t")
@@ -2304,8 +2354,7 @@ def _audit_details(body: str, head: str) -> tuple[str | None, str | None, bool]:
         return ("", "v2", False)
 
     if proto == "v1":
-        body_lines = lines[1:-1] if (len(lines) >= 2 and lines[-1] in verdicts) else lines[1:]
-        v1_has_block, v1_has_unverified, v1_has_noncanonical_bullet = _scan_visible_bullet_objections(body_lines)
+        v1_has_block, v1_has_unverified, v1_has_noncanonical_bullet = _scan_visible_bullet_objections(visible_lines)
         if v1_has_block:
             return ("CHANGES_REQUIRED", "v1", False)
         if v1_has_unverified:
