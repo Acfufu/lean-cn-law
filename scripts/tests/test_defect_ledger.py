@@ -320,21 +320,34 @@ end Two
 
     def test_two_bucket_partition_and_confirmed_taxonomy(self) -> None:
         s = self.summary
-        self.assertEqual(set(self.ledger["buckets"].keys()), {"confirmed", "candidate_to_review"})
+        resolved_fp = [e for e in self.items if e["review_bucket"] == "resolved_false_positive"]
+        expected_buckets = {"confirmed", "candidate_to_review"} | ({"resolved_false_positive"} if resolved_fp else set())
+        self.assertEqual(set(self.ledger["buckets"].keys()), expected_buckets)
         for item in self.items:
-            self.assertIn(item["review_bucket"], {"confirmed", "candidate_to_review"})
+            self.assertIn(item["review_bucket"], expected_buckets)
 
         confirmed = [e for e in self.items if e["review_bucket"] == "confirmed"]
         candidates = [e for e in self.items if e["review_bucket"] == "candidate_to_review"]
         self.assertEqual(len(confirmed), s["confirmed_total"])
+        self.assertEqual(len(resolved_fp), int(s.get("resolved_false_positive_total", 0)))
         self.assertEqual(len(candidates), s["candidate_to_review_total"])
-        self.assertEqual(len(confirmed) + len(candidates), s["total_deduplicated"])
+        self.assertEqual(len(confirmed) + len(resolved_fp) + len(candidates), s["total_deduplicated"])
         self.assertEqual(len(self.items), s["total_deduplicated"])
 
-        # Confirmed bucket must match results/summary.json exactly
+        # Core Channel 1 confirmed subset must match results/summary.json; additional confirmed items
+        # may come from verified human decision events in review_events.jsonl.
         core_summary = json.loads((ROOT / "results" / "summary.json").read_text(encoding="utf-8"))
-        self.assertEqual(s["confirmed_total"], int(core_summary["total_faults"]))
-        self.assertEqual(s["confirmed_by_taxonomy"], core_summary["by_taxonomy"])
+        core_confirmed = [
+            e for e in confirmed
+            if "core_deep_audit" in e["source_channels"] and not e.get("adjudication")
+        ]
+        self.assertEqual(len(core_confirmed), int(core_summary["total_faults"]))
+        core_tax = {
+            k: sum(1 for e in core_confirmed if e.get("taxonomy") == k)
+            for k in ("legislativeDefect", "interpretiveGap", "constructiveLeave")
+        }
+        self.assertEqual(core_tax, core_summary["by_taxonomy"])
+        self.assertGreaterEqual(s["confirmed_total"], int(core_summary["total_faults"]))
         self.assertEqual(sum(s["confirmed_by_taxonomy"].values()), s["confirmed_total"])
 
         # Proof counts partition cleanly
@@ -624,6 +637,261 @@ end CnLaw.Semantics.DemoLaw
                 found[0]["lean_theorems"],
                 ["CnLaw.Semantics.DemoLaw.art12_penalty_inversion_witness"],
             )
+
+    def test_review_decision_events_advance_ledger_and_fail_closed(self) -> None:
+        import build_review
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "results").mkdir(parents=True)
+            (root / "results" / "faults.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "id": "111111111111",
+                            "citation_zh": "《劳动合同法》第47条",
+                            "kind": "non-monotone-cliff",
+                            "reviewStatus": "confirmed",
+                            "taxonomy": "legislativeDefect",
+                            "explanation_zh": "核心既有确认样本。",
+                            "lean_file": "CnLaw/Semantics/Demo.lean",
+                            "lean_decl": "CnLaw.Semantics.Demo.core_thm",
+                        }
+                    ],
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            sem_dir = root / "reports" / "national_300_semantic_audit"
+            sem_dir.mkdir(parents=True)
+            sem_rows = [
+                {
+                    "id": "aaaaaaaaaaaa",
+                    "short_title": "矿产资源法",
+                    "articles": [64],
+                    "department": "生态环境法",
+                    "category": "arithmetic_or_penalty_inversion",
+                    "severity": "high",
+                    "headline": "矿产资源法第64条罚款上限倒挂",
+                    "analysis": "十万元临界点倒挂。",
+                },
+                {
+                    "id": "bbbbbbbbbbbb",
+                    "short_title": "刑法",
+                    "articles": [69],
+                    "department": "刑法",
+                    "category": "arithmetic_or_penalty_inversion",
+                    "severity": "high",
+                    "headline": "刑法第69条并罚吸收比较",
+                    "analysis": "拘役与有期徒刑月数比较。",
+                },
+                {
+                    "id": "cccccccccccc",
+                    "short_title": "仲裁法",
+                    "articles": [67, 82],
+                    "department": "诉讼与非诉讼程序法",
+                    "category": "logical_contradiction_or_deadlock",
+                    "severity": "high",
+                    "headline": "仲裁法第67条盖章与临时仲裁衔接",
+                    "analysis": "临时仲裁裁决书盖章要件。",
+                },
+                {
+                    "id": "dddddddddddd",
+                    "short_title": "慈善法",
+                    "articles": [41],
+                    "department": "社会法",
+                    "category": "ambiguity_or_gap",
+                    "severity": "standard",
+                    "headline": "慈善法第41条捐赠地连接点",
+                    "analysis": "互联网承诺捐赠地。",
+                },
+            ]
+            (sem_dir / "survived_candidates.jsonl").write_text(
+                "\n".join(json.dumps(r, ensure_ascii=False) for r in sem_rows) + "\n",
+                encoding="utf-8",
+            )
+            data_dir = root / "results" / "national_300_semantic_audit"
+            data_dir.mkdir(parents=True)
+            (data_dir / "proof_index_part_a.json").write_text(
+                json.dumps(
+                    {
+                        "summary": {
+                            "total_candidates": 4,
+                            "lean_proved_new": 2,
+                            "lean_proved_existing": 0,
+                            "doctrinal_review_only": 2,
+                        },
+                        "items": [
+                            {
+                                "candidate_id": "aaaaaaaaaaaa",
+                                "proof_status": "lean_proved_new",
+                                "lean_file": "CnLaw/Findings/NationalAudit/Ecology.lean",
+                                "theorems": ["CnLaw.Findings.NationalAudit.Ecology.mineral_cliff"],
+                            },
+                            {
+                                "candidate_id": "bbbbbbbbbbbb",
+                                "proof_status": "lean_proved_new",
+                                "lean_file": "CnLaw/Findings/NationalAudit/Criminal.lean",
+                                "theorems": ["CnLaw.Findings.NationalAudit.Criminal.art69_merge"],
+                            },
+                            {
+                                "candidate_id": "cccccccccccc",
+                                "proof_status": "doctrinal_review_only",
+                                "lean_file": "",
+                                "theorems": [],
+                            },
+                            {
+                                "candidate_id": "dddddddddddd",
+                                "proof_status": "doctrinal_review_only",
+                                "lean_file": "",
+                                "theorems": [],
+                            },
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            events_path = data_dir / "review_events.jsonl"
+
+            def write_events(rows: list[dict]) -> None:
+                events_path.write_text(
+                    "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n",
+                    encoding="utf-8",
+                )
+
+            # 1. Opinions and claims alone NEVER change confirmed/candidate counts.
+            base_events = [
+                {"issue": 446, "comment": 1001, "ids": ["dddddddddddd"], "kind": "opinion", "note": "仅讨论意见"},
+                {"issue": 447, "comment": 1002, "ids": ["aaaaaaaaaaaa"], "kind": "claim", "note": "仅认领复核"},
+            ]
+            write_events(base_events)
+            l0 = bdl.build_ledger(root)
+            self.assertEqual(set(l0["buckets"].keys()), {"confirmed", "candidate_to_review"})
+            self.assertEqual(l0["summary"]["confirmed_total"], 1)
+            self.assertEqual(l0["summary"]["candidate_to_review_total"], 4)
+            self.assertNotIn("resolved_false_positive_total", l0["summary"])
+            self.assertEqual(l0["summary"]["review_progress_pct"], 20.0)
+
+            # 2. Valid human decision events advance confirmed, falsePositive, and department rollups.
+            valid_decisions = [
+                *base_events,
+                {
+                    "issue": 447,
+                    "comment": 2001,
+                    "ids": ["aaaaaaaaaaaa"],
+                    "kind": "decision",
+                    "disposition": "legislativeDefect",
+                    "reviewer": "@ecology-lead",
+                    "note": "经独立法学复核确认第64条罚款上限倒挂",
+                },
+                {
+                    "issue": 448,
+                    "comment": 2002,
+                    "ids": ["bbbbbbbbbbbb"],
+                    "kind": "decision",
+                    "disposition": "falsePositive",
+                    "reviewer": "@criminal-lead",
+                    "note": "经独立法学复核判定属刑种评价前提偏差",
+                },
+                {
+                    "issue": 449,
+                    "comment": 2003,
+                    "ids": ["cccccccccccc"],
+                    "kind": "decision",
+                    "disposition": "constructiveLeave",
+                    "reviewer": "@procedural-lead",
+                    "note": "经独立法学复核确认临时仲裁规则属有意留白",
+                },
+            ]
+            write_events(valid_decisions)
+            l1 = bdl.build_ledger(root, include_source_proofs=True)
+            s1 = l1["summary"]
+            self.assertEqual(set(l1["buckets"].keys()), {"confirmed", "candidate_to_review", "resolved_false_positive"})
+            self.assertEqual(s1["total_deduplicated"], 5)
+            self.assertEqual(s1["confirmed_total"], 3)
+            self.assertEqual(s1["confirmed_by_taxonomy"], {
+                "legislativeDefect": 2,
+                "interpretiveGap": 0,
+                "constructiveLeave": 1,
+            })
+            self.assertEqual(s1["resolved_false_positive_total"], 1)
+            self.assertEqual(s1["adjudicated_total"], 4)
+            self.assertEqual(s1["candidate_to_review_total"], 1)
+            self.assertEqual(s1["review_progress_pct"], 80.0)
+
+            by_pid = {item["primary_id"]: item for item in l1["items"]}
+            self.assertEqual(by_pid["aaaaaaaaaaaa"]["review_bucket"], "confirmed")
+            self.assertEqual(by_pid["aaaaaaaaaaaa"]["taxonomy"], "legislativeDefect")
+            self.assertEqual(by_pid["aaaaaaaaaaaa"]["adjudication"]["reviewer"], "@ecology-lead")
+            self.assertEqual(by_pid["bbbbbbbbbbbb"]["review_bucket"], "resolved_false_positive")
+            self.assertEqual(by_pid["bbbbbbbbbbbb"]["taxonomy"], "falsePositive")
+            self.assertEqual(by_pid["cccccccccccc"]["review_bucket"], "confirmed")
+            self.assertEqual(by_pid["cccccccccccc"]["taxonomy"], "constructiveLeave")
+            self.assertEqual(by_pid["dddddddddddd"]["review_bucket"], "candidate_to_review")
+            self.assertNotIn("adjudication", by_pid["dddddddddddd"])
+
+            by_dept = {d["department"]: d for d in l1["by_department"]}
+            self.assertEqual((by_dept["生态环境法"]["confirmed"], by_dept["生态环境法"]["candidate_to_review"]), (1, 0))
+            self.assertEqual(
+                (by_dept["刑法"]["confirmed"], by_dept["刑法"]["resolved_false_positive"], by_dept["刑法"]["candidate_to_review"]),
+                (0, 1, 0),
+            )
+            self.assertEqual((by_dept["诉讼与非诉讼程序法"]["confirmed"], by_dept["诉讼与非诉讼程序法"]["candidate_to_review"]), (1, 0))
+            self.assertEqual((by_dept["社会法"]["confirmed"], by_dept["社会法"]["candidate_to_review"]), (1, 1))
+
+            # check_topic_ledger and build_review.questions both accept adjudicated buckets cleanly.
+            (root / bdl.LEDGER_OUTPUT_REL).write_text(bdl.render_ledger_json(root), encoding="utf-8", newline="\n")
+            self.assertEqual(bdl.check_topic_ledger(root), 0)
+            groups = build_review.questions(l1, [], [], [], [])
+            q_by_id = {row["id"]: row for grp in groups for row in grp}
+            self.assertEqual(q_by_id["aaaaaaaaaaaa"]["status"], "confirmed")
+            self.assertFalse(build_review.is_open(q_by_id["aaaaaaaaaaaa"]))
+            self.assertEqual(q_by_id["bbbbbbbbbbbb"]["status"], "decision")
+            self.assertFalse(build_review.is_open(q_by_id["bbbbbbbbbbbb"]))
+            self.assertTrue(build_review.is_open(q_by_id["dddddddddddd"]))
+
+            # 3. Unproved legislativeDefect succeeds only with an explicit reviewed PR.
+            unproved_ld = {
+                "issue": 446,
+                "comment": 2004,
+                "ids": ["dddddddddddd"],
+                "kind": "decision",
+                "disposition": "legislativeDefect",
+                "reviewer": "@social-lead",
+                "note": "附新证明 PR 确认立法技术瑕疵",
+            }
+            write_events([unproved_ld])
+            with self.assertRaises(ValueError):
+                bdl.build_ledger(root)
+            write_events([dict(unproved_ld, pr=3100)])
+            l_pr = bdl.build_ledger(root)
+            self.assertEqual(l_pr["summary"]["confirmed_total"], 2)
+
+            # 4. Fail-closed rejections: unknown id, wrong dept issue, missing reviewer, conflicting dispositions.
+            bad_cases = [
+                [{"issue": 447, "comment": 3001, "ids": ["ffffffffffff"], "kind": "decision",
+                  "disposition": "falsePositive", "reviewer": "@lead", "note": "未知编号"}],
+                [{"issue": 443, "comment": 3002, "ids": ["aaaaaaaaaaaa"], "kind": "decision",
+                  "disposition": "falsePositive", "reviewer": "@lead", "note": "部门议题错配"}],
+                [{"issue": 447, "comment": 3003, "ids": ["aaaaaaaaaaaa"], "kind": "decision",
+                  "disposition": "falsePositive", "note": "缺少复核人"}],
+                [{"issue": 447, "comment": 3004, "ids": ["aaaaaaaaaaaa"], "kind": "opinion",
+                  "disposition": "falsePositive", "note": "意见不可夹带定性"}],
+                [
+                    {"issue": 447, "comment": 3005, "ids": ["aaaaaaaaaaaa"], "kind": "decision",
+                     "disposition": "legislativeDefect", "reviewer": "@a", "note": "定性一"},
+                    {"issue": 447, "comment": 3006, "ids": ["aaaaaaaaaaaa"], "kind": "decision",
+                     "disposition": "falsePositive", "reviewer": "@b", "note": "冲突定性二"},
+                ],
+                [{"issue": 446, "comment": 3007, "ids": ["111111111111"], "kind": "decision",
+                  "disposition": "constructiveLeave", "reviewer": "@lead", "note": "与核心既有定性冲突"}],
+            ]
+            for case in bad_cases:
+                with self.subTest(case=case):
+                    write_events(case)
+                    with self.assertRaises(ValueError):
+                        bdl.build_ledger(root)
 
 
 if __name__ == "__main__":

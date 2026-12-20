@@ -14,6 +14,52 @@ OUTPUT = REPORT / "review-ledger.md"
 REPO = "https://github.com/lean-cn-law/lean-cn-law"
 STAGES = {"claim": "认领", "opinion": "意见", "objection": "异议",
           "revision": "模型修订", "decision": "复核处置"}
+DECISION_DISPOSITIONS = {
+    "legislativeDefect": "立法技术瑕疵",
+    "interpretiveGap": "待补解释空白",
+    "constructiveLeave": "立法有意留白",
+    "falsePositive": "模型前提偏差或误报",
+}
+DEPT_ISSUES = frozenset(range(442, 450))
+
+
+def event_source_url(event):
+    link_issue = event.get("source_issue", event["issue"])
+    return f"{REPO}/issues/{link_issue}#issuecomment-{event['comment']}"
+
+
+def validate_event_shape(event):
+    if not isinstance(event, dict):
+        raise ValueError(f"Invalid event {event}")
+    kind = event.get("kind")
+    ids = event.get("ids")
+    note = event.get("note")
+    if (kind not in STAGES or not isinstance(ids, list) or not ids
+            or not all(isinstance(cid, str) and cid.strip() for cid in ids)
+            or len(set(ids)) != len(ids)
+            or not isinstance(note, str) or not note.strip()):
+        raise ValueError(f"Invalid event {event}")
+    for key in ("issue", "comment", "pr", "source_issue"):
+        if key in ("issue", "comment") or key in event:
+            if type(event.get(key)) is not int or event[key] <= 0:
+                raise ValueError(f"Invalid {key}")
+    if "source_issue" in event and event["source_issue"] in DEPT_ISSUES and event["source_issue"] != event["issue"]:
+        raise ValueError(f"Wrong department source_issue {event['source_issue']}")
+    if kind == "revision" and not event.get("pr"):
+        raise ValueError("Model revisions require a reviewed PR")
+    if kind != "decision" and any(k in event for k in ("disposition", "reviewer", "source_url")):
+        raise ValueError(f"Only decision events may declare disposition, reviewer or source_url: {event}")
+    if kind == "decision":
+        disposition = event.get("disposition")
+        if not isinstance(disposition, str) or disposition not in DECISION_DISPOSITIONS:
+            raise ValueError(f"Decision requires valid disposition: {event}")
+        reviewer = event.get("reviewer")
+        if not isinstance(reviewer, str) or not reviewer.strip():
+            raise ValueError(f"Decision requires reviewer attribution: {event}")
+        source_url = event.get("source_url")
+        if source_url is not None:
+            if not isinstance(source_url, str) or source_url != event_source_url(event):
+                raise ValueError(f"Decision source_url mismatch: {source_url!r}")
 
 
 def read_lines(path):
@@ -120,18 +166,18 @@ def group_events(rows, index):
     grouped = defaultdict(list)
     seen = set()
     for event in rows:
+        validate_event_shape(event)
         kind = event["kind"]
-        if kind not in STAGES or not event["ids"] or not event["note"].strip():
-            raise ValueError(f"Invalid event {event}")
-        if kind in ("revision", "decision") and not event.get("pr"):
-            raise ValueError("Model revisions and dispositions require a reviewed PR")
-        for key in ("issue", "comment", "pr"):
-            if key != "pr" or key in event:
-                if type(event[key]) is not int or event[key] <= 0:
-                    raise ValueError(f"Invalid {key}")
+        if kind == "decision" and event["disposition"] == "legislativeDefect" and not event.get("pr"):
+            for cid in event["ids"]:
+                row = index.get(cid)
+                if row is not None and not (row.get("lean_file") and row.get("theorems")):
+                    raise ValueError(
+                        f"Confirming legislativeDefect without an existing Lean proof requires a reviewed PR: {cid}"
+                    )
         for cid in event["ids"]:
             key = (cid, event["comment"], kind, event.get("pr"))
-            if index[cid]["issue"] != event["issue"] or key in seen:
+            if cid not in index or index[cid]["issue"] != event["issue"] or key in seen:
                 raise ValueError(f"Wrong department or duplicate {key}")
             seen.add(key)
             grouped[cid].append(event)
@@ -181,9 +227,11 @@ def render(index, grouped):
             ref = f"[证明](../../{row['lean_file']}#L{row['proof_line']})"
         history = []
         for e in grouped.get(cid, []):
-            url = f"{REPO}/issues/{e['issue']}#issuecomment-{e['comment']}"
+            url = event_source_url(e)
+            disp = f"〔{DECISION_DISPOSITIONS[e['disposition']]}〕" if e["kind"] == "decision" else ""
+            reviewer = f"（{e['reviewer'].strip()}）" if e["kind"] == "decision" else ""
             link = f" [PR #{e['pr']}]({REPO}/pull/{e['pr']})" if "pr" in e else ""
-            history.append(f"[{STAGES[e['kind']]}]({url}) {e['note']}{link}")
+            history.append(f"[{STAGES[e['kind']]}]({url}){disp}{reviewer} {e['note']}{link}")
         law = row["law"].strip("《》")
         out.append(f"| [{number}]({name}?plain=1#L{line}) | `{cid}` | {law}{row['article']} | {ref} | "
                    + " / ".join(history).replace("|", "\\|") + " |")

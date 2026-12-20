@@ -39,9 +39,11 @@ description: "独立审查或复审 lean-cn-law 的 PR，核对高影响变更�
 | **工程与自动化** | Python 脚本、单测、CI 工作流、语料清单与解析器、JSON/JSONL 台账：`scripts/`、`.github/workflows/`、`results/`、`data/` | [`tracks/engineering.md`](tracks/engineering.md) |
 | **文档与站点** | 面向外部人类读者的文档、双语一致、官网与公开报告：`README*`、`site/`、`docs/{,en/}mapping/`、`docs/{,en/}findings*`、`docs/{,en/}amendment*` | [`tracks/publishing.md`](tracks/publishing.md) |
 | **治理与协作** | 仓库宪法、架构契约、扁平治理、决策日志、文档与 Agent Skills 规范：`AGENTS.md`、`ARCHITECTURE.md`、`GOVERNANCE.md`、`docs/decisions.md`、`docs/{,en/}maintainer-playbook.md`、`CONTRIBUTING*`、`.agents/skills/`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/CODEOWNERS` | [`tracks/governance.md`](tracks/governance.md) |
-| **高影响基建** | **独立于审查范围**：触及高影响基础设施路径（`ARCHITECTURE.md`、`.github/workflows/`、`scripts/verify*`、`scripts/check_*`、`scripts/verification/`、`scripts/sync_registry.py`、`CnLaw/Kernel/`、`.agents/skills/` 或目录结构调整） | [`high-impact.md`](high-impact.md) |
+| **高影响基建** | **独立于审查范围**：触及高影响基础设施路径（`ARCHITECTURE.md`、`.github/workflows/`、`scripts/verify*`、`scripts/check_*`、`scripts/verification/`、`scripts/sync_registry.py`、`scripts/audit_high_impact_merges.py`、`CnLaw/Kernel/`、`.agents/skills/` 或目录结构调整） | [`high-impact.md`](high-impact.md) |
 
 ### 按主张做对抗式审查
+
+审计工具自身也须独立审查。修改 `scripts/audit_high_impact_merges.py` 时按上表的高影响基建要求核对，精确路径与 `scripts/repo_rsi_digest.py` 的 `HIGH_IMPACT_INFRA_EXACT` 保持一致。
 
 作者的勾选仅供定位。即使沿用旧模板或没有勾选，也按完整差异对照上表选专项。混合变更合并核对，逐项说明哪些主张得到支持、哪些被反例推翻、哪些仍缺证。
 

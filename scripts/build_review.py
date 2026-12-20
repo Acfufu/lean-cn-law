@@ -133,8 +133,9 @@ def attach_events(by_id, events):
         row = by_id[rid]
         for event in history:
             kind = event["kind"]
+            link_issue = event.get("source_issue", event["issue"])
             link = dict(kind=kind, note=event["note"],
-                        source=f"issues/{event['issue']}#issuecomment-{event['comment']}")
+                        source=f"issues/{link_issue}#issuecomment-{event['comment']}")
             if event.get("pr"):
                 link["pr"] = event["pr"]
             links = row.setdefault("links", [])
@@ -211,7 +212,7 @@ def questions(ledger, semantic, pairs, numeric, texts):
     for item in ledger["items"]:
         ids = [s["id"] for s in item["source_ids"]]
         primary = item["primary_id"]
-        if primary not in ids or item["review_bucket"] not in {"confirmed", "candidate_to_review"}:
+        if primary not in ids or item["review_bucket"] not in {"confirmed", "candidate_to_review", "resolved_false_positive"}:
             raise ValueError(f"Unknown ledger entry {primary}")
         parts = [sources.pop(rid) for rid in ids if rid in sources]
         # Put each question in one place even if it appears in several scans.
@@ -253,6 +254,8 @@ def questions(ledger, semantic, pairs, numeric, texts):
             row["evidence"]["extra"] = extra
         if item["review_bucket"] == "confirmed":
             row["status"] = "confirmed"
+        elif item["review_bucket"] == "resolved_false_positive":
+            row["status"] = "decision"
         groups[group].append(row)
     for row in sources.values():
         if row["dep"] != "行政法规":
@@ -346,7 +349,7 @@ def scope_question(root):
     witness = "scripts/norm_verify_witnesses.lean"
     generated = "CnLaw/Generated/Constitution/NormVerify.lean"
     registry = "scripts/norm_verify_registrations.json"
-    regressions = "scripts/tests/fixtures/norm_verify_required_regressions.json"
+    regressions = "data/norm_verify_required_regressions.json"
     if not all((root / p).is_file() for p in (model, witness, generated, registry, regressions)):
         return None
     # Exact reading projection from Discovery + ReviewReadings, reviewed separately

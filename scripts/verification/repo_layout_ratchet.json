@@ -1,8 +1,6 @@
 {
-  "_comment": "Monotonic repository layout debt ratchet (ARCHITECTURE.md & Discussion #3149). Existing legacy paths may be updated in place; new violations are blocked by CI, and stale entries must be deleted as each Phase 2-5 migration PR clears them. pending_case_collisions temporarily holds `Tests` until the prerequisite lowercase `tests/` unification PR merges.",
-  "pending_case_collisions": [
-    "Tests"
-  ],
+  "_comment": "Monotonic repository layout debt ratchet (ARCHITECTURE.md & Discussion #3149). Existing legacy paths may be updated in place; new violations are blocked by CI, and stale entries must be deleted as each Phase 2-5 migration PR clears them.",
+  "pending_case_collisions": [],
   "frozen_reports_files": [
     "reports/admin_regs_static_audit.md",
     "reports/admin_regs_upstream_errata.md",
@@ -96,17 +94,8 @@
     "reports/skeleton_audit.json",
     "reports/statute_catalog_20260312.json"
   ],
-  "results_non_data_files": [
-    "results/draft_labor/Replay.lean",
-    "results/draft_labor/report.md",
-    "results/draft_schedule/Replay.lean",
-    "results/draft_schedule/report.md",
-    "results/norm_pilot/NormPilotCheck.lean"
-  ],
-  "data_generated_snapshots": [
-    "data/theorem_map_article_texts.json",
-    "data/theorem_map_coverage_snapshot.json"
-  ],
+  "results_non_data_files": [],
+  "data_generated_snapshots": [],
   "docs_lean_files": [
     "docs/research/interpretation-impact/scope/Scope.lean",
     "docs/research/interpretation-impact/v1/Audit.lean",
@@ -206,8 +195,6 @@
     "docs/semantic-mutation-testing.md"
   ],
   "production_test_fixture_refs": [
-    "scripts/build_review.py",
-    "scripts/evaluate_semantic_agents.py",
-    "scripts/generation/build_norm_verify.py"
+    "scripts/evaluate_semantic_agents.py"
   ]
 }

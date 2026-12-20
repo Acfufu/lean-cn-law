@@ -1,0 +1,20 @@
+## Civil Code Arts. 154–157: malicious collusion, no binding force from the outset, partial invalidity and restitution/compensation
+
+The [Civil Code of the PRC](https://www.npc.gov.cn/npc/c30834/202006/75ba6483b8344591abd07917e1d25cc8.shtml) (adopted 2020-05-28, effective 2021-01-01, `cn_03_001`), Articles 154–157: malicious collusion harming another's lawful rights renders a juristic act invalid; an invalid or revoked act has no binding force from the outset; partial invalidity leaves the other parts valid where unaffected; consequences after invalidity, revocation or confirmed non-effectiveness include restitution, compensation at value, fault-based damages and priority for special statutory provisions.
+
+Module `CnLaw.Semantics.CivilCommercial.GeneralProvisions.InvalidConsequences` · namespace `CnLaw.Semantics.CivilCommercial.InvalidConsequences`.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 154 | Where the actor and counterparty maliciously collude and harm another's lawful rights, the juristic act is invalid; both elements must hold. | `art154_malicious_collusion_iff`, `art154_malicious_collusion_exact`, `art154_malicious_collusion_negated_iff`, `art154_malicious_collusion_edges` |
+| Article 155 | An invalid or revoked juristic act has no binding force from the outset. | `art155_no_binding_force_iff`, `art155_no_binding_force_exact`, `art155_no_binding_force_negated_iff`, `art155_edges` |
+| Article 156 | Where part of the act is invalid without affecting the validity of the other parts, the other parts remain valid; if the invalidity affects other parts, this sentence does not establish their validity. | `art156_partial_invalid_iff`, `art156_partial_invalid_exact`, `art156_partial_invalid_negated_iff`, `art156_edges` |
+| Article 157 | After invalidity, revocation or confirmed non-effectiveness, property obtained shall be returned; if return is impossible or unnecessary, compensation at value is due; a party at fault compensates the other's loss caused by the act; special statutory provisions govern. Three components record restitution, value compensation and fault liability (requiring both fault and loss caused by the act). | `art157_consequences_iff`, `art157_consequences_exact`, `art157_consequences_negated_iff`, `art157_edges`, `art157_loss_edges` |
+
+**Outside this module.** Findings of malicious collusion and harm to another's lawful rights; which parts are invalid and whether they affect other parts; whether property can be or need be returned; fault, loss, apportionment among jointly at-fault parties and the amount of value compensation; the content of special statutory provisions; third-party protection and other claims after invalidity.
+
+**Scope note.** Article 157 treats “special statutory provisions” as a precondition for the general rules not to apply directly and separates restitution, value compensation and fault liability; the third component expressly requires both fault and loss caused by the act, and fault alone does not establish compensation liability; Article 155's “no binding force from the outset” does not itself elaborate third-party protection or retroactivity; Article 156 requires that invalidity not affect other parts for the remaining parts to stay valid. None of these are stated as legislative defects.
+
+**Verification.** `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.InvalidConsequences`; `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module; `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/InvalidConsequences.lean --check-downstream` kills 8/8 exhaustive mutants (0 survived); `#print axioms` for its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/civil_code_general.md`; national coverage entries are in [`data/semantic_coverage/civil-invalid-consequences.json`](../../../../data/semantic_coverage/civil-invalid-consequences.json).

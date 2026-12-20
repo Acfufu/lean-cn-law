@@ -127,7 +127,7 @@ Art. 89(7–12): `lake build CnLaw.Generated.NormVerify` checks the six 2018 sou
 
 现有立法法等生成法条模块位于模型的上游（例如 Semantics/Constitutional/Legislation/Authority 导入 Generated/Constitutional/LegislationLaw）。核验叶模块位于模型下游，因此单独生成以避免循环导入。每个回归调用及审查过的证明段在登记中有唯一归属。
 
-核验生成入口的保留性：`scripts/tests/fixtures/norm_verify_required_regressions.json` 保存已审查的函数及完整参数登记基线，生成器逐项检查其仍在当前登记中（允许按法律重新归属，也允许新增核验）。移除或改变已审查调用须同步审查基线；不能仅凭生成文件新鲜度通过。生成的每组回归要求结果列表非空且每项为真。仍由独立 advisory 构建执行。
+核验生成入口的保留性：`data/norm_verify_required_regressions.json` 保存已审查的函数及完整参数登记基线，生成器逐项检查其仍在当前登记中（允许按法律重新归属，也允许新增核验）。移除或改变已审查调用须同步审查基线；不能仅凭生成文件新鲜度通过。生成的每组回归要求结果列表非空且每项为真。仍由独立 advisory 构建执行。
 
 ### 模型作者接口试点：宪法第96条第二款
 

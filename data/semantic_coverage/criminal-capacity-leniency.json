@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "18",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency",
+    "theorem": "CnLaw.Semantics.CriminalCapacityLeniency.art18_no_liability_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "18",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency",
+    "theorem": "CnLaw.Semantics.CriminalCapacityLeniency.art18_measures_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "18",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency",
+    "theorem": "CnLaw.Semantics.CriminalCapacityLeniency.art18_intermittent_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "18",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency",
+    "theorem": "CnLaw.Semantics.CriminalCapacityLeniency.art18_diminished_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "18",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency",
+    "theorem": "CnLaw.Semantics.CriminalCapacityLeniency.art18_intoxicated_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "19",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency",
+    "theorem": "CnLaw.Semantics.CriminalCapacityLeniency.art19_eligible_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "19",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency",
+    "theorem": "CnLaw.Semantics.CriminalCapacityLeniency.art19_leniency_iff"
+  }
+]

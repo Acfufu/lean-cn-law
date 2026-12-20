@@ -50,7 +50,13 @@ def classify(pr: dict) -> dict:
     if author.casefold() != merger.casefold():
         return dict(row, status="NOT_SELF_MERGED")
     files = pr.get("files") or {}
-    paths = [item["path"] for item in files.get("nodes") or []]
+    nodes = files.get("nodes")
+    if not isinstance(nodes, list) or any(
+        not isinstance(item, dict) or not isinstance(item.get("path"), str) or not item["path"]
+        for item in nodes
+    ):
+        return dict(row, status="INCOMPLETE")
+    paths = [item["path"] for item in nodes]
     matched = [path for path in paths if rsi.is_high_impact_infra_path(path)]
     if not matched:
         complete = paths and files.get("pageInfo", {}).get("hasNextPage") is False
@@ -63,6 +69,8 @@ def classify(pr: dict) -> dict:
     merged = timestamp(pr["mergedAt"])
     before = []
     for review in reviews["nodes"]:
+        if not isinstance(review, dict) or not review.get("state"):
+            return dict(row, status="INCOMPLETE")
         if review["state"] == "PENDING":
             continue
         if not review.get("submittedAt"):
@@ -70,7 +78,7 @@ def classify(pr: dict) -> dict:
         submitted = timestamp(review["submittedAt"])
         if submitted > merged:
             continue
-        if (submitted == merged or not review.get("updatedAt")
+        if (submitted == merged or not review.get("url") or not review.get("updatedAt")
                 or timestamp(review["updatedAt"]) >= merged or review["state"] == "DISMISSED"
                 or not (review.get("author") or {}).get("login")
                 or not (review.get("commit") or {}).get("oid")):

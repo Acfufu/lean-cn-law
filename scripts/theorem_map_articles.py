@@ -30,8 +30,8 @@ from parsers import (  # noqa: E402
 
 SCHEMA = "theorem-map-article-texts/v1"
 SNAPSHOT_SCHEMA = "theorem-map-coverage-snapshot/v1"
-MANIFEST_REL = "data/theorem_map_article_texts.json"
-SNAPSHOT_REL = "data/theorem_map_coverage_snapshot.json"
+MANIFEST_REL = "results/theorem_map_article_texts.json"
+SNAPSHOT_REL = "results/theorem_map_coverage_snapshot.json"
 COVERAGE_REL = "data/semantic_coverage"
 SKELETON_REL = "reports/national_300_skeleton_index.json"
 SHA256_RE = re.compile(r"[0-9a-f]{64}")

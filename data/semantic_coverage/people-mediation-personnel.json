@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_09_009",
+    "article": "8",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.count_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "8",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.count_conflict"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "8",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.incomplete_count"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "9",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.election_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "9",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.election_unknown"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "9",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.term_exact"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "13",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.role_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.eligible_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.hired_knowledge"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.conduct_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.mediation_committee_response_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.mediation_response_on_conduct"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.serious_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.outside_work"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.severity_conflict"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.severity_pending"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "19",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.panel_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "19",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.roster_missing"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.duties_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Personnel",
+    "theorem": "CnLaw.Semantics.PeopleMediation.Personnel.mediation_duties_pending"
+  }
+]

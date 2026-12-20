@@ -15,6 +15,6 @@ class CreditorRevocationDeadlineTests(unittest.TestCase):
             cwd=ROOT, check=True,
         )
         subprocess.run(
-            ["lake", "env", "lean", "Tests/Semantics/CreditorRevocationDeadline.lean"],
+            ["lake", "env", "lean", "tests/semantics/CreditorRevocationDeadline.lean"],
             cwd=ROOT, check=True,
         )

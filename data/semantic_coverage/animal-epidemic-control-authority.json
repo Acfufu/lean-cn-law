@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_05_027",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.revision_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.dogKeeping_vaccination_eq"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.dogKeeping_application_eq"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.dog_both"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.keeper_unverified"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.immediate_route"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.other_reporter"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.ordinary_or_unknown"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.major_route"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.early_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.publication_national_eq"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.regional_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.recognition_without_publication"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.first_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.unknown_category"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.second_duties"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.zone_scope"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.zoning_unknown"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.cross_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.region_limits"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.direction_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority.release_iff"
+  }
+]

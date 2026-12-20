@@ -309,7 +309,7 @@ https://www.court.gov.cn/zixun/xiangqing/519391.html
 
 ```bash
 lake build CnLaw.Examples.PropertyOvercharge
-lake env lean --run Tests/Judgments/PropertyOvercharge.lean
+lake env lean --run tests/judgments/PropertyOvercharge.lean
 ```
 
 157440分是裁判公开确认的金额输入，不是模型从

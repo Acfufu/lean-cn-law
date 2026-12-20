@@ -68,6 +68,41 @@ class ReaderNavigationTests(unittest.TestCase):
             self.assertIn('class="progress-ledger"', details)
             self.assertIn('href="../defects/index.html?bucket=candidate_to_review"', page)
 
+    def test_dismissed_is_reviewed_but_not_confirmed(self):
+        from unittest.mock import patch
+        import sync_registry
+
+        metrics = sync_registry.collect_live_metrics()
+        ledger = metrics["defect_ledger"]
+        ledger["summary"].update(
+            total_deduplicated=5, confirmed_total=3, resolved_false_positive_total=1,
+            adjudicated_total=4, candidate_to_review_total=1, candidate_with_lean_proof=1,
+            candidate_doctrinal_only=0, confirmed_by_taxonomy={"legislativeDefect": 3},
+        )
+        dept = ledger["by_department"][0]
+        dept.update(total=5, confirmed=3, resolved_false_positive=1,
+                    candidate_to_review=1, candidate_with_lean_proof=1)
+        ledger["by_department"] = [dept]
+        metrics["defect_ledger"] = None
+        with (patch.object(sync_registry, "collect_live_metrics", return_value=metrics),
+              patch("build_defect_ledger.build_ledger", return_value=ledger)):
+            data = build_site._load_dashboard_data()
+        for lang, equation, dismissal in (
+            ("zh", "已复核 4 + 待人工复核 1 = 5", "排除误报 1"),
+            ("en", "4 reviewed + 1 awaiting review = 5", "1 dismissed"),
+        ):
+            with self.subTest(lang=lang):
+                page = build_site.render_dashboard_page(lang, data=data)
+                center = build_site.render_defects_center_page(lang, data=data)
+                self.assertIn(equation, page)
+                self.assertIn(dismissal, page)
+                self.assertIn(dismissal, center)
+                self.assertIn("80.0% (4 / 5)", center)
+                self.assertIn('id="tabCountConfirmed">3<', center)
+                self.assertIn('data-bucket="resolved_false_positive"', center)
+                self.assertIn('id="tabCountDismissed">1<', center)
+                self.assertIn(dismissal, sync_registry.render_portal_progress_html(data["metrics"], lang=lang))
+
     def test_dashboard_comparisons_and_mobile_labels(self):
         for root in (SITE, SITE / "en"):
             page = (root / "docs/dashboard.html").read_text(encoding="utf-8")

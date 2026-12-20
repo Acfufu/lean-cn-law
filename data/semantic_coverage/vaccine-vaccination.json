@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_04_069",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.reception_trigger"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.trace_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.retention_missing"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.retention_invalid"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.retention_boundary"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.qualification_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.independent_filing"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.nonprogramme_qualification_eq"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.nonprogramme_filing_eq"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.fee_boundary"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.missing_fee"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.exclusion_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.disclosure_matters"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.reaction_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.conflicting_reaction"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.cannot_exclude_route"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.funding_routes"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.unknown_category"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.coverage_limits"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.insurance_payment_limit_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.Vaccination.quality_routes"
+  }
+]

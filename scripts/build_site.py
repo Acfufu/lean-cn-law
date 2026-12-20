@@ -33,6 +33,7 @@ import html
 import json
 import re
 import sys
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -1303,12 +1304,13 @@ def _load_dashboard_data(root: Path = ROOT) -> dict:
     import sync_registry
 
     metrics = sync_registry.collect_live_metrics(root)
-    pub = sync_registry._public_ledger_metrics(metrics)
     ledger = metrics.get("defect_ledger")
     if ledger is None:
         import build_defect_ledger
 
         ledger = build_defect_ledger.build_ledger(root)
+        metrics["defect_ledger"] = ledger
+    pub = sync_registry._public_ledger_metrics(metrics)
 
     theorem_lines: dict[str, int] = {}
     for module in sorted({r["module"] for r in metrics["semantic_coverage"]["records"]}):
@@ -1385,6 +1387,12 @@ def semantic_evidence(coverage: dict, lines: dict[str, int], zh: bool) -> str:
     return f'<details class="evidence-drawer"><summary>{summary}</summary><ul>' + "".join(rows) + "</ul></details>"
 
 
+def _dismissals(count: int, zh: bool) -> str:
+    if not count:
+        return ""
+    return f"、排除误报 {count} 项" if zh else f", {count} dismissed as false positives"
+
+
 def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = None) -> str:
     """Render minimalist book-editorial Progress Dashboard (site/{,en/}docs/dashboard.html)."""
     from urllib.parse import quote as url_quote
@@ -1403,8 +1411,20 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
     nnorm = (m.get("national_norms") or {}).get("totals", {})
 
     conf_tax = ls.get("confirmed_by_taxonomy", {})
+    dismissed = ls.get("resolved_false_positive_total", 0)
+    reviewed = ls["confirmed_total"] + dismissed
     raw_ch = ls.get("raw_channel_counts", {})
     dedup_ch = ls.get("channel_dedup_presence", {})
+    core_items = [
+        item for item in ledger.get("items", [])
+        if "core_deep_audit" in item.get("source_channels", [])
+    ]
+    core_confirmed_items = [item for item in core_items if item.get("review_bucket") == "confirmed"]
+    core_conf_total = len(core_confirmed_items) if core_items else int(m.get("confirmed_findings", ls["confirmed_total"]))
+    core_conf_tax = Counter(item.get("taxonomy") for item in core_confirmed_items if item.get("taxonomy")) if core_items else conf_tax
+    core_dismissed = sum(item["review_bucket"] == "resolved_false_positive" for item in core_items)
+    core_reviewed = core_conf_total + core_dismissed
+    core_under_review = max(0, raw_ch.get("core_deep_audit", 0) - core_reviewed)
     deep_width = max(0.0, min(100.0, p["deep_nat_pct"]))
     coverage = m["semantic_coverage"]
     evidence = semantic_evidence(coverage, data["theorem_lines"], zh)
@@ -1431,7 +1451,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         )
         coverage_rows.append((label, f"{nat_laws} / {nat_laws}", f"{nat_arts:,}", f"{nat_norms:,}",
                               deep_nat, nat_laws - deep_nat))
-        review_rows.append((label, d["confirmed"], d["candidate_to_review"],
+        review_rows.append((label, d["confirmed"] + d.get("resolved_false_positive", 0), d["candidate_to_review"],
                             d["candidate_with_lean_proof"], links))
 
     total = "全国性法律合计" if zh else "National total"
@@ -1439,7 +1459,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                           f"{p['baseline_articles_done']:,}", f"{p['baseline_rules']:,}",
                           coverage["covered"], coverage["uncovered"]))
     review_center = "复核中心" if zh else "Review center"
-    review_rows.append((total, ls["confirmed_total"], ls["candidate_to_review_total"],
+    review_rows.append((total, reviewed, ls["candidate_to_review_total"],
                         ls["candidate_with_lean_proof"], f'<a href="../defects/index.html">{review_center} →</a>'))
     from sync_registry import normverify_article_detail
     normverify_article_html = ("<p><strong>" +
@@ -1500,7 +1520,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                     '1. 重点法规深度形式化复核',
                     f"{raw_ch.get('core_deep_audit', 0)}",
                     f"{dedup_ch.get('core_deep_audit', 0)}",
-                    f"{ls['confirmed_total']} 项已复核（立法技术瑕疵 {conf_tax.get('legislativeDefect', 0)}、解释空白 {conf_tax.get('interpretiveGap', 0)}、有意留白 {conf_tax.get('constructiveLeave', 0)}）+ {raw_ch.get('core_deep_audit', 0) - ls['confirmed_total']} 项复核纠偏中，全部附纯内核证明",
+                    f"{core_reviewed} 项已复核（立法技术瑕疵 {core_conf_tax.get('legislativeDefect', 0)}、解释空白 {core_conf_tax.get('interpretiveGap', 0)}、有意留白 {core_conf_tax.get('constructiveLeave', 0)}{_dismissals(core_dismissed, zh)}）+ {core_under_review} 项复核纠偏中，全部附纯内核证明",
                 ),
                 (
                     '2. 300 部法律双模型语义对照排查',
@@ -1542,7 +1562,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                     '跨来源合并去重总计',
                     f"<strong>{ls['raw_total_before_dedup']}</strong>",
                     f"<strong>{ls['total_deduplicated']}</strong>",
-                    f"精确去重合并 {ls['deduplicated_merged_count']} 项重复线索 → <strong>已复核 {ls['confirmed_total']} + 待人工复核 {ls['candidate_to_review_total']} = {ls['total_deduplicated']} 项</strong>（总计 <strong>{ls['total_with_lean_proof']} 项</strong>附 Lean 4 数学证明）",
+                    f"精确去重合并 {ls['deduplicated_merged_count']} 项重复线索 → <strong>已复核 {reviewed} + 待人工复核 {ls['candidate_to_review_total']} = {ls['total_deduplicated']} 项</strong>（总计 <strong>{ls['total_with_lean_proof']} 项</strong>附 Lean 4 数学证明）",
                 ),
             ], numeric=(1, 2), layout="channels",
         )
@@ -1582,7 +1602,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
             <div class="dashboard-fact-label">全国性法律深度语义建模<br>每部法律至少登记一个专题</div>
           </div>
           <div>
-            <div class="dashboard-fact-value is-crimson">{ls['confirmed_total']} / {ls['total_deduplicated']}</div>
+            <div class="dashboard-fact-value is-crimson">{reviewed} / {ls['total_deduplicated']}</div>
             <div class="dashboard-fact-label">已复核 / 去重后总数<br>待复核 {ls['candidate_to_review_total']} 项，其中 {ls['candidate_with_lean_proof']} 项附证明</div>
           </div>
           <div>
@@ -1620,7 +1640,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                 <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:{review_width}%"></span></div>
                 <span class="progress-ledger-pct">{p['review_pct']:.1f}%</span>
               </div>
-              <p class="progress-ledger-detail">跨来源去重后总计 {ls['total_deduplicated']} 项：已复核 {ls['confirmed_total']} 项（立法技术瑕疵 {conf_tax.get('legislativeDefect', 0)}、解释空白 {conf_tax.get('interpretiveGap', 0)}、有意留白 {conf_tax.get('constructiveLeave', 0)}）；机器筛出待人工复核 {ls['candidate_to_review_total']} 项，其中 {ls['candidate_with_lean_proof']} 项已附 Lean 4 数学证明。</p>
+              <p class="progress-ledger-detail">跨来源去重后总计 {ls['total_deduplicated']} 项：已复核 {reviewed} 项（立法技术瑕疵 {conf_tax.get('legislativeDefect', 0)}、解释空白 {conf_tax.get('interpretiveGap', 0)}、有意留白 {conf_tax.get('constructiveLeave', 0)}{_dismissals(dismissed, zh)}）；机器筛出待人工复核 {ls['candidate_to_review_total']} 项，其中 {ls['candidate_with_lean_proof']} 项已附 Lean 4 数学证明。</p>
             </div>
           </div>
           </div>
@@ -1712,7 +1732,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                 '1. Core Statute Deep Audit',
                 f"{raw_ch.get('core_deep_audit', 0)}",
                 f"{dedup_ch.get('core_deep_audit', 0)}",
-                f"{ls['confirmed_total']} reviewed ({conf_tax.get('legislativeDefect', 0)} drafting defects, {conf_tax.get('interpretiveGap', 0)} interpretive gaps, {conf_tax.get('constructiveLeave', 0)} deliberate policy choices) + {raw_ch.get('core_deep_audit', 0) - ls['confirmed_total']} under recalibration; all Lean-proved",
+                f"{core_reviewed} reviewed ({core_conf_tax.get('legislativeDefect', 0)} drafting defects, {core_conf_tax.get('interpretiveGap', 0)} interpretive gaps, {core_conf_tax.get('constructiveLeave', 0)} deliberate policy choices{_dismissals(core_dismissed, zh)}) + {core_under_review} under recalibration; all Lean-proved",
             ),
             (
                 '2. 300-Law Dual-LLM Semantic Screening',
@@ -1754,7 +1774,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                 'Deduplicated Total Across All Sources',
                 f"<strong>{ls['raw_total_before_dedup']}</strong>",
                 f"<strong>{ls['total_deduplicated']}</strong>",
-                f"{ls['deduplicated_merged_count']} cross-source duplicates merged cleanly → <strong>{ls['confirmed_total']} reviewed + {ls['candidate_to_review_total']} awaiting review = {ls['total_deduplicated']}</strong> (<strong>{ls['total_with_lean_proof']}</strong> backed by Lean 4 proofs)",
+                f"{ls['deduplicated_merged_count']} cross-source duplicates merged cleanly → <strong>{reviewed} reviewed + {ls['candidate_to_review_total']} awaiting review = {ls['total_deduplicated']}</strong> (<strong>{ls['total_with_lean_proof']}</strong> backed by Lean 4 proofs)",
             ),
         ], numeric=(1, 2), layout="channels",
     )
@@ -1794,7 +1814,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
             <div class="dashboard-fact-label">National laws with a model<br>At least one registered topic per law</div>
           </div>
           <div>
-            <div class="dashboard-fact-value is-crimson">{ls['confirmed_total']} / {ls['total_deduplicated']}</div>
+            <div class="dashboard-fact-value is-crimson">{reviewed} / {ls['total_deduplicated']}</div>
             <div class="dashboard-fact-label">Reviewed / total<br>{ls['candidate_to_review_total']} awaiting review ({ls['candidate_with_lean_proof']} Lean-proved)</div>
           </div>
           <div>
@@ -1832,7 +1852,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                 <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:{review_width}%"></span></div>
                 <span class="progress-ledger-pct">{p['review_pct']:.1f}%</span>
               </div>
-              <p class="progress-ledger-detail">{ls['total_deduplicated']} deduplicated entries across all automated sources: {ls['confirmed_total']} reviewed ({conf_tax.get('legislativeDefect', 0)} legislative defects, {conf_tax.get('interpretiveGap', 0)} interpretive gaps, {conf_tax.get('constructiveLeave', 0)} deliberate policy choices) and {ls['candidate_to_review_total']} machine-screened candidates awaiting human legal review ({ls['candidate_with_lean_proof']} backed by Lean 4 mathematical proofs).</p>
+              <p class="progress-ledger-detail">{ls['total_deduplicated']} deduplicated entries across all automated sources: {reviewed} reviewed ({conf_tax.get('legislativeDefect', 0)} legislative defects, {conf_tax.get('interpretiveGap', 0)} interpretive gaps, {conf_tax.get('constructiveLeave', 0)} deliberate policy choices{_dismissals(dismissed, zh)}) and {ls['candidate_to_review_total']} machine-screened candidates awaiting human legal review ({ls['candidate_with_lean_proof']} backed by Lean 4 mathematical proofs).</p>
             </div>
           </div>
           </div>
@@ -1912,6 +1932,8 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
     p = data["pub"]
     review_width = max(3.0, min(100.0, p["review_pct"]))
     conf_tax = ls.get("confirmed_by_taxonomy", {})
+    dismissed = ls.get("resolved_false_positive_total", 0)
+    reviewed = ls["confirmed_total"] + dismissed
 
     if zh:
         title = "疑似漏洞复核中心"
@@ -1926,8 +1948,8 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
         )
         progress_label = "人工复核进度"
         progress_detail = (
-            f"已复核 <strong>{ls['confirmed_total']} 项</strong>"
-            f"（立法技术瑕疵 {conf_tax.get('legislativeDefect', 0)} · 需要进一步解释 {conf_tax.get('interpretiveGap', 0)} · 有意留白 {conf_tax.get('constructiveLeave', 0)}）。"
+            f"已复核 <strong>{reviewed} 项</strong>"
+            f"（立法技术瑕疵 {conf_tax.get('legislativeDefect', 0)} · 需要进一步解释 {conf_tax.get('interpretiveGap', 0)} · 有意留白 {conf_tax.get('constructiveLeave', 0)}{_dismissals(dismissed, zh)}）。"
             f"待复核 <strong>{ls['candidate_to_review_total']} 项</strong>，其中 {ls['candidate_with_lean_proof']} 项已附数学证明，"
             f"{ls['candidate_doctrinal_only']} 项未附证明。"
             '<a href="../docs/dashboard.html">查看完整进度 →</a>'
@@ -1973,9 +1995,9 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
         )
         progress_label = "Human review progress"
         progress_detail = (
-            f"<strong>{ls['confirmed_total']}</strong> reviewed "
+            f"<strong>{reviewed}</strong> reviewed "
             f"({conf_tax.get('legislativeDefect', 0)} drafting defects · {conf_tax.get('interpretiveGap', 0)} gaps in interpretation · "
-            f"{conf_tax.get('constructiveLeave', 0)} cases of intentional discretion). "
+            f"{conf_tax.get('constructiveLeave', 0)} cases of intentional discretion{_dismissals(dismissed, zh)}). "
             f"Of the <strong>{ls['candidate_to_review_total']}</strong> awaiting review, "
             f"{ls['candidate_with_lean_proof']} have a mathematical proof and {ls['candidate_doctrinal_only']} do not. "
             '<a href="../docs/dashboard.html">View progress →</a>'
@@ -2007,6 +2029,16 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
             '<a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>'
         )
+
+    dismissed_tab = ""
+    if dismissed:
+        tab_conf = "已确认" if zh else "Confirmed"
+        label = "已排除误报" if zh else "Dismissed"
+        dismissed_tab = f"""
+        <button class="defects-tab" type="button" aria-pressed="false" data-bucket="resolved_false_positive">
+          <span>{label}</span>
+          <span class="defects-tab-count" id="tabCountDismissed">{dismissed}</span>
+        </button>"""
 
     review_callout = (
         '<div class="review-callout">'
@@ -2068,7 +2100,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
           <div class="progress-ledger-body">
             <div class="progress-ledger-meter">
               <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:{review_width}%"></span></div>
-              <span class="progress-ledger-pct">{p['review_pct']:.1f}% ({ls['confirmed_total']} / {ls['total_deduplicated']})</span>
+              <span class="progress-ledger-pct">{p['review_pct']:.1f}% ({reviewed} / {ls['total_deduplicated']})</span>
             </div>
             <p class="progress-ledger-detail">{progress_detail}</p>
           </div>
@@ -2086,7 +2118,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
         <button class="defects-tab" type="button" aria-pressed="false" data-bucket="confirmed">
           <span>{tab_conf}</span>
           <span class="defects-tab-count" id="tabCountConfirmed">{ls['confirmed_total']}</span>
-        </button>
+        </button>{dismissed_tab}
         <button class="defects-tab" type="button" aria-pressed="false" data-bucket="candidate_to_review">
           <span>{tab_cand}</span>
           <span class="defects-tab-count" id="tabCountCandidate">{ls['candidate_to_review_total']}</span>

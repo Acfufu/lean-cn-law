@@ -81,7 +81,7 @@
    - 新增或改动 `docs/mapping/<dept>/<topic>.md` 时，必须对称更新 `docs/en/mapping/<dept>/<topic>.md`；
    - `data/semantic_coverage/<topic>.json` 中的 `module`、`theorem` 必须真实存在于对应 Lean 文件，且与已有主干分片不重复登记同一部法律的同一条文（除非属于明确的新增补充）；
    - 中文面向读者与法律人的映射正文使用中文法学表述，不裸露 `legislativeDefect` / `interpretiveGap` / `constructiveLeave` / `falsePositive` 等英文代码枚举。
-3. **专题核验命令必须带 `--base`**：运行 `python scripts/verify_all.py --stage topic --base origin/main` 时务必传入显式 `--base`（不传 `--base` 会仅检查工作区已改文件或与 CI 增量范围不一致）。
+3. **专题核验命令必须带 `--base`**：运行 `python scripts/verify_all.py --stage topic --base origin/main` 时务必传入显式 `--base`（不传 `--base` 会仅检查工作区已改文件或与 CI 增量范围不一致）；该阶段同时包含 `scripts/verification/repo_layout.py --check` 目录布局门禁。
 
 ---
 

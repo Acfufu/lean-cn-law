@@ -30,7 +30,7 @@ Run the independent replay from the repository root.
 
 lake build CnLaw.Examples.PropertyOvercharge
 
-lake env lean --run Tests/Judgments/PropertyOvercharge.lean
+lake env lean --run tests/judgments/PropertyOvercharge.lean
 -/
 
 namespace CnLaw.Judgments.PropertyOvercharge

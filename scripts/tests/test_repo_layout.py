@@ -187,12 +187,34 @@ class RepoLayoutSyntheticRuleTests(unittest.TestCase):
             ["L9-docs-en-subdir"],
         )
         self.assertEqual(
+            # docs/ side stays blocked; docs/en/ mirror is allowed because docs/new-flat.md is tracked.
             self._rules(_minimal_paths() + ["docs/new-flat.md", "docs/en/new-flat.md"]),
-            ["L9-docs-root-flat", "L9-docs-root-flat"],
+            ["L9-docs-root-flat"],
+        )
+        self.assertEqual(
+            # Orphan English root file without a tracked docs/<name> counterpart is rejected.
+            self._rules(_minimal_paths() + ["docs/en/orphan.md"]),
+            ["L9-docs-root-flat"],
         )
         self.assertEqual(
             self._rules(_minimal_paths() + ["docs/en/runbooks/replay.md", "docs/en/reports/audit.md"]),
             [],
+        )
+
+    def test_l9_docs_en_pairing_allowance_keeps_grandfathered_mirrors_ratcheted(self) -> None:
+        ratchet = _empty_ratchet(legacy_docs_root_files=["docs/norm-verify-pilot.md"])
+        paired = _minimal_paths() + ["docs/norm-verify-pilot.md", "docs/en/norm-verify-pilot.md"]
+        # zh side is whitelisted by the ratchet; en mirror is allowed via pairing.
+        self.assertEqual(self._rules(paired, ratchet=ratchet), [])
+
+        # Grandfathered mirrors already in the ratchet must still be tracked so stale entries fail.
+        grandfathered = _empty_ratchet(
+            legacy_docs_root_files=["docs/norm-verify-pilot.md", "docs/en/norm-verify-pilot.md"]
+        )
+        self.assertEqual(self._rules(paired, ratchet=grandfathered), [])
+        self.assertEqual(
+            self._rules(_minimal_paths() + ["docs/norm-verify-pilot.md"], ratchet=grandfathered),
+            ["L9-docs-root-flat"],
         )
 
     def test_l10_blocks_production_scripts_reading_test_fixtures_but_ignores_docstrings(self) -> None:

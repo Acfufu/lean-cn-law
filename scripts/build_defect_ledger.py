@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Deterministic unified 2-bucket defect ledger engine for LEAN-CHINA-LAW.
+"""Deterministic unified defect ledger engine for LEAN-CHINA-LAW.
 
-Ingests and deduplicates all 7 defect discovery channels into exactly two
-public review buckets:
+Ingests and deduplicates all 7 defect discovery channels into two initial
+review buckets. A review decision can move an entry into a third bucket:
   1. `confirmed`            (已人工复核实锤 — doctrinally adjudicated items)
   2. `candidate_to_review`  (机器筛出待人工复核 — deduplicated machine-screened
                              candidates awaiting human legal review, each tagged
                              with `has_lean_proof`, exact Lean module/theorems,
                              department, verbatim quote, and review links)
+  3. `resolved_false_positive` (已排除误报 — reviewed and dismissed)
 
 The 7 ingested channels are:
   1. `core_deep_audit`        — results/faults.json (results/summary.json)
@@ -707,7 +708,7 @@ def _make_review_urls(department: str, citation: str, item_id: str, review_bucke
     dept_issue_url = f"{GITHUB_REPO}/issues/{issue_num}"
     title_param = url_quote(f"[法学复核] {citation} ({item_id})", safe="")
     form_url = f"{GITHUB_REPO}/issues/new?template=legal_review.yml&title={title_param}"
-    primary = form_url if review_bucket == "confirmed" else dept_issue_url
+    primary = form_url if review_bucket in {"confirmed", "resolved_false_positive"} else dept_issue_url
     return {
         "review_url": primary,
         "department_issue_url": dept_issue_url,
@@ -1153,8 +1154,106 @@ def _make_entry(inc: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+BUCKET_SORT_RANK: dict[str, int] = {
+    "confirmed": 0,
+    "candidate_to_review": 1,
+    "resolved_false_positive": 2,
+}
+
+
+def _apply_review_decisions(root: Path, entries: list[dict[str, Any]]) -> None:
+    """Apply validated human legal-review decision events from review_events.jsonl.
+
+    Offline checks validate the fields, not the identity or authority of the
+    reviewer. Maintainers must check attribution against the source comment.
+    Only explicit ``kind == "decision"`` events with a named reviewer,
+    source comment reference, rationale, and valid 4-way
+    ``disposition`` advance ledger buckets. Opinions, claims, objections, and
+    revisions never change adjudication status.
+    """
+    from review_ledger import event_source_url, read_lines, validate_event_shape
+
+    events_path = root / "results" / "national_300_semantic_audit" / "review_events.jsonl"
+    if not events_path.is_file():
+        return
+    events = read_lines(events_path)
+    decisions: list[dict[str, Any]] = []
+    for event in events:
+        validate_event_shape(event)
+        if event["kind"] == "decision":
+            decisions.append(event)
+    if not decisions:
+        return
+
+    sem_by_id: dict[str, dict[str, Any]] = {}
+    primary_by_id: dict[str, dict[str, Any]] = {}
+    for entry in entries:
+        primary_by_id[entry["primary_id"]] = entry
+        for sid in entry["source_ids"]:
+            if sid["channel"] == "national_semantic_300":
+                sem_by_id[sid["id"]] = entry
+
+    seen_event_keys: set[tuple[str, int, int | None]] = set()
+    decided_by_entry: dict[str, str] = {}
+    for event in decisions:
+        disposition = event["disposition"]
+        for cid in event["ids"]:
+            dedup_key = (cid, event["comment"], event.get("pr"))
+            if dedup_key in seen_event_keys:
+                raise ValueError(f"Duplicate decision event: {dedup_key}")
+            seen_event_keys.add(dedup_key)
+
+            entry = sem_by_id.get(cid) or primary_by_id.get(cid)
+            if entry is None:
+                raise ValueError(f"Decision event references unknown ledger candidate: {cid}")
+
+            expected_issue = DEPARTMENT_META.get(entry["department"], {}).get("issue_number")
+            if expected_issue != event["issue"]:
+                raise ValueError(
+                    f"Decision event issue #{event['issue']} does not match department {entry['department']} "
+                    f"(#{expected_issue}) for {cid}"
+                )
+
+            if disposition == "legislativeDefect" and not event.get("pr") and not entry["has_lean_proof"]:
+                raise ValueError(
+                    f"Confirming legislativeDefect without an existing Lean proof requires a reviewed PR: {cid}"
+                )
+
+            if entry["review_bucket"] == "confirmed" and "adjudication" not in entry:
+                if entry.get("taxonomy") != disposition:
+                    raise ValueError(
+                        f"Decision disposition {disposition!r} conflicts with confirmed core taxonomy "
+                        f"{entry.get('taxonomy')!r} for {entry['id']}"
+                    )
+
+            prev_disposition = decided_by_entry.get(entry["id"])
+            if prev_disposition is not None and prev_disposition != disposition:
+                raise ValueError(
+                    f"Conflicting decision dispositions for {entry['id']}: "
+                    f"{prev_disposition!r} vs {disposition!r}"
+                )
+            decided_by_entry[entry["id"]] = disposition
+
+            if disposition == "falsePositive":
+                entry["review_bucket"] = "resolved_false_positive"
+                entry["taxonomy"] = "falsePositive"
+            else:
+                entry["review_bucket"] = "confirmed"
+                entry["taxonomy"] = disposition
+
+            adjudication: dict[str, Any] = {
+                "disposition": disposition,
+                "reviewer": event["reviewer"].strip(),
+                "note": event["note"].strip(),
+                "source_url": event_source_url(event),
+            }
+            if "pr" in event:
+                adjudication["pr"] = event["pr"]
+            entry["adjudication"] = adjudication
+
+
 def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> dict[str, Any]:
-    """Build the complete deduplicated 2-bucket defect ledger deterministically."""
+    """Build the complete deduplicated defect ledger deterministically."""
     from review_ledger import apply_proof_scopes
 
     proof_by_cand, z3_resolved_a = _load_proof_indices(root)
@@ -1733,6 +1832,11 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
             deep_exposed_new_unique += 1
 
     # ------------------------------------------------------------------
+    # Apply verified human legal-review decision events (fail-closed)
+    # ------------------------------------------------------------------
+    _apply_review_decisions(root, entries)
+
+    # ------------------------------------------------------------------
     # Finalize entries: attach review URLs, Lean GitHub URLs, strip internal fields, sort deterministically
     # ------------------------------------------------------------------
     dept_rank = {d: i for i, d in enumerate(DEPARTMENT_ORDER)}
@@ -1745,7 +1849,7 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
 
     entries.sort(
         key=lambda e: (
-            0 if e["review_bucket"] == "confirmed" else 1,
+            BUCKET_SORT_RANK.get(e["review_bucket"], 9),
             0 if e["has_lean_proof"] else 1,
             0 if e["priority"] == "high" else 1,
             dept_rank.get(e["department"], 99),
@@ -1756,6 +1860,7 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
     )
 
     confirmed = [e for e in entries if e["review_bucket"] == "confirmed"]
+    resolved_fp = [e for e in entries if e["review_bucket"] == "resolved_false_positive"]
     candidates = [e for e in entries if e["review_bucket"] == "candidate_to_review"]
 
     confirmed_by_taxonomy = Counter(e["taxonomy"] for e in confirmed if e.get("taxonomy"))
@@ -1767,23 +1872,25 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
     for dept in DEPARTMENT_ORDER:
         d_entries = [e for e in entries if e["department"] == dept]
         d_conf = sum(1 for e in d_entries if e["review_bucket"] == "confirmed")
-        d_cand = len(d_entries) - d_conf
+        d_fp = sum(1 for e in d_entries if e["review_bucket"] == "resolved_false_positive")
+        d_cand = sum(1 for e in d_entries if e["review_bucket"] == "candidate_to_review")
         d_cand_proved = sum(1 for e in d_entries if e["review_bucket"] == "candidate_to_review" and e["has_lean_proof"])
         meta = DEPARTMENT_META[dept]
-        by_department.append(
-            {
-                "department": dept,
-                "department_en": meta["en"],
-                "slug": meta["slug"],
-                "issue_number": meta["issue_number"],
-                "issue_url": f"{GITHUB_REPO}/issues/{meta['issue_number']}",
-                "total": len(d_entries),
-                "confirmed": d_conf,
-                "candidate_to_review": d_cand,
-                "candidate_with_lean_proof": d_cand_proved,
-                "candidate_doctrinal_only": d_cand - d_cand_proved,
-            }
-        )
+        dept_row: dict[str, Any] = {
+            "department": dept,
+            "department_en": meta["en"],
+            "slug": meta["slug"],
+            "issue_number": meta["issue_number"],
+            "issue_url": f"{GITHUB_REPO}/issues/{meta['issue_number']}",
+            "total": len(d_entries),
+            "confirmed": d_conf,
+            "candidate_to_review": d_cand,
+            "candidate_with_lean_proof": d_cand_proved,
+            "candidate_doctrinal_only": d_cand - d_cand_proved,
+        }
+        if resolved_fp:
+            dept_row["resolved_false_positive"] = d_fp
+        by_department.append(dept_row)
 
     channel_dedup_counts = {
         ch: sum(1 for e in entries if ch in e["source_channels"]) for ch in CHANNEL_ORDER
@@ -1791,46 +1898,59 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
 
     total_raw = sum(channel_raw_counts.values())
     total_dedup = len(entries)
-    review_progress_pct = round((len(confirmed) / max(1, total_dedup)) * 100.0, 2)
+    adjudicated_total = len(confirmed) + len(resolved_fp)
+    review_progress_pct = round((adjudicated_total / max(1, total_dedup)) * 100.0, 2)
+
+    buckets: dict[str, dict[str, str]] = {
+        "confirmed": {
+            "label_zh": "已人工复核确认",
+            "label_en": "Confirmed & Doctrinally Adjudicated",
+        },
+        "candidate_to_review": {
+            "label_zh": "机器筛出待人工复核",
+            "label_en": "Machine-Screened Candidates Awaiting Review",
+        },
+    }
+    if resolved_fp:
+        buckets["resolved_false_positive"] = {
+            "label_zh": "已复核排除（误报/前提偏差）",
+            "label_en": "Reviewed & Dismissed (False Positive)",
+        }
+
+    summary: dict[str, Any] = {
+        "total_deduplicated": total_dedup,
+        "confirmed_total": len(confirmed),
+        "confirmed_by_taxonomy": {
+            "legislativeDefect": int(confirmed_by_taxonomy.get("legislativeDefect", 0)),
+            "interpretiveGap": int(confirmed_by_taxonomy.get("interpretiveGap", 0)),
+            "constructiveLeave": int(confirmed_by_taxonomy.get("constructiveLeave", 0)),
+        },
+        "candidate_to_review_total": len(candidates),
+        "candidate_with_lean_proof": candidates_with_lean,
+        "candidate_doctrinal_only": candidates_doctrinal_only,
+        "total_with_lean_proof": total_with_lean,
+        "review_progress_pct": review_progress_pct,
+        "raw_channel_counts": channel_raw_counts,
+        "raw_total_before_dedup": total_raw,
+        "deduplicated_merged_count": total_raw - total_dedup,
+        "channel_dedup_presence": channel_dedup_counts,
+        "semantic_300_proved_raw": sem_proved_raw,
+        "semantic_300_doctrinal_only_raw": sem_doctrinal_raw,
+        "z3_300_proved_raw": z3_proved_raw,
+        "admin_regs_z3_proved_raw": admin_z3_proved_raw,
+        "ji_static_proved_raw": ji_static_proved_raw,
+        "ji_static_mechanical_raw": ji_static_mechanical_raw,
+        "deep_semantics_exposed_scanned": channel_raw_counts["deep_semantics_exposed"],
+        "deep_semantics_exposed_new_unique": deep_exposed_new_unique,
+    }
+    if resolved_fp:
+        summary["resolved_false_positive_total"] = len(resolved_fp)
+        summary["adjudicated_total"] = adjudicated_total
 
     return {
         "schema_version": SCHEMA_VERSION,
-        "buckets": {
-            "confirmed": {
-                "label_zh": "已人工复核确认",
-                "label_en": "Confirmed & Doctrinally Adjudicated",
-            },
-            "candidate_to_review": {
-                "label_zh": "机器筛出待人工复核",
-                "label_en": "Machine-Screened Candidates Awaiting Review",
-            },
-        },
-        "summary": {
-            "total_deduplicated": total_dedup,
-            "confirmed_total": len(confirmed),
-            "confirmed_by_taxonomy": {
-                "legislativeDefect": int(confirmed_by_taxonomy.get("legislativeDefect", 0)),
-                "interpretiveGap": int(confirmed_by_taxonomy.get("interpretiveGap", 0)),
-                "constructiveLeave": int(confirmed_by_taxonomy.get("constructiveLeave", 0)),
-            },
-            "candidate_to_review_total": len(candidates),
-            "candidate_with_lean_proof": candidates_with_lean,
-            "candidate_doctrinal_only": candidates_doctrinal_only,
-            "total_with_lean_proof": total_with_lean,
-            "review_progress_pct": review_progress_pct,
-            "raw_channel_counts": channel_raw_counts,
-            "raw_total_before_dedup": total_raw,
-            "deduplicated_merged_count": total_raw - total_dedup,
-            "channel_dedup_presence": channel_dedup_counts,
-            "semantic_300_proved_raw": sem_proved_raw,
-            "semantic_300_doctrinal_only_raw": sem_doctrinal_raw,
-            "z3_300_proved_raw": z3_proved_raw,
-            "admin_regs_z3_proved_raw": admin_z3_proved_raw,
-            "ji_static_proved_raw": ji_static_proved_raw,
-            "ji_static_mechanical_raw": ji_static_mechanical_raw,
-            "deep_semantics_exposed_scanned": channel_raw_counts["deep_semantics_exposed"],
-            "deep_semantics_exposed_new_unique": deep_exposed_new_unique,
-        },
+        "buckets": buckets,
+        "summary": summary,
         "by_department": by_department,
         "channels": CHANNEL_LABELS,
         "topics": TOPIC_LABELS,
@@ -1843,11 +1963,11 @@ def render_ledger_json(root: Path = ROOT) -> str:
 
 
 def check_topic_ledger(root: Path = ROOT, *, base: str | None = None) -> int:
-    """Validate unified 2-bucket ledger generation deterministically in isolation.
+    """Validate unified ledger generation deterministically in isolation.
 
     Topic PRs do not need to edit ``results/unified_defects_ledger.json`` (post-merge
     ``sync-status.yml`` refreshes it centrally). Always verifies deterministic build and
-    the exact 2-bucket partition invariant; when ``base`` is given, rejects stale partial
+    the partition into confirmed, pending, and dismissed entries; when ``base`` is given, rejects stale partial
     edits to ``results/unified_defects_ledger.json``.
     """
     out_path = root / LEDGER_OUTPUT_REL
@@ -1860,8 +1980,9 @@ def check_topic_ledger(root: Path = ROOT, *, base: str | None = None) -> int:
         return 1
     ledger = json.loads(rendered)
     s = ledger["summary"]
-    if s["confirmed_total"] + s["candidate_to_review_total"] != s["total_deduplicated"]:
-        print("Unified defect ledger 2-bucket partition invariant violated", file=sys.stderr)
+    resolved_fp = int(s.get("resolved_false_positive_total", 0))
+    if s["confirmed_total"] + resolved_fp + s["candidate_to_review_total"] != s["total_deduplicated"]:
+        print("Unified defect ledger bucket partition invariant violated", file=sys.stderr)
         return 1
     if base is not None:
         rel = LEDGER_OUTPUT_REL.as_posix()
