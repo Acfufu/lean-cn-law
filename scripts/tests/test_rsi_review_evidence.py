@@ -972,6 +972,11 @@ class ReviewEvidenceV2Tests(unittest.TestCase):
             ("通过 — *阻塞*！请修正", "CHANGES_REQUIRED"),
             ("通过 — _未核实_！缺原文", None),
             ("通过 — ***未核实***、__阻塞__！", "CHANGES_REQUIRED"),
+            ("通过 — **_阻塞_**！请修正", "CHANGES_REQUIRED"),
+            ("通过 — __*未核实*__！缺原文", None),
+            ("通过 — _**未核实**_", None),
+            ("通过 — 无**_阻塞_**风险。", "CONVERGED"),
+            ("通过 — 不存在__*未核实*__项。", "CONVERGED"),
             ("通过 — 无*阻塞*风险。", "CONVERGED"),
             ("通过 — 未核实！请补证", None),
             ("通过 — 无阻塞风险，已排除未核实项。", "CONVERGED"),
@@ -979,6 +984,26 @@ class ReviewEvidenceV2Tests(unittest.TestCase):
         ):
             body = AUDIT_V2_ZH_HIGH_IMPACT.replace(original, key + status)
             with self.subTest(status=status):
+                self.assertEqual(rsi._audit_verdict(body, HEAD), expected)
+                for order in ((body, AUDIT_V2_ZH_HIGH_IMPACT), (AUDIT_V2_ZH_HIGH_IMPACT, body)):
+                    meta = rsi._review_metadata(
+                        self.node(*(self.review(login=str(i), body=text) for i, text in enumerate(order))),
+                        files=[".agents/skills/lean-cn-law-pr-review/protocol.md"],
+                        files_complete=True,
+                    )
+                    self.assertEqual(meta["independent_converged_head"], expected == "CONVERGED")
+
+    def test_advisory_objections_with_noncanonical_label_separators(self):
+        original = "- 后续可将审查模板契约校验纳入常规文档可读性测试。"
+        for bullet, expected in (
+            ("- **回归检查**　阻塞！缺原文", "CHANGES_REQUIRED"),
+            ("- **回归检查**（阻塞！缺原文）", "CHANGES_REQUIRED"),
+            ("1. **回归检查**　未核实！缺证据", None),
+            ("* **回归检查**(__*未核实*__)", None),
+            ("- 建议**后续**补充测试。", "CONVERGED"),
+        ):
+            body = AUDIT_V2_ZH_HIGH_IMPACT.replace(original, bullet)
+            with self.subTest(bullet=bullet):
                 self.assertEqual(rsi._audit_verdict(body, HEAD), expected)
                 for order in ((body, AUDIT_V2_ZH_HIGH_IMPACT), (AUDIT_V2_ZH_HIGH_IMPACT, body)):
                     meta = rsi._review_metadata(

@@ -1904,7 +1904,10 @@ _AUDIT_CONFLICT = re.compile(r"(?<![A-Z0-9a-z])(?:BLOCK|FAIL|CHANGES_REQUIRED)(?
 _AUDIT_UNVERIFIED = re.compile(r"(?<![A-Z0-9a-z])UNVERIFIED(?![A-Z0-9a-z])")
 _AUDIT_ANY_CONFLICT = re.compile(r"(?<![A-Z0-9a-z])(?:BLOCK|FAIL|CHANGES_REQUIRED|UNVERIFIED)(?![A-Z0-9a-z])")
 _AUDIT_TOP_BULLET = re.compile(r"^- \*\*([^*]+)\*\*(?:：[ \t]*|:[ \t]+|[ \t]+)(.*)$")
-_AUDIT_ANY_BULLET = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+\*\*([^*]+)\*\*(?:[:：][ \t]*|[ \t]+)(.*)$")
+# Scan noncanonical separators for objections without relaxing positive evidence.
+_AUDIT_ANY_BULLET = re.compile(
+    r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+\*\*([^*]+)\*\*(?:[:：][ \t\u3000]*|[ \t\u3000]+|(?=[（(]))(.*)$"
+)
 _AUDIT_LIST_START = re.compile(r"^ {0,3}(?:[-*+]|\d+[.)])[ \t]+(.*)$")
 _V2_STATUS_MAP: dict[str, str] = {
     "PASS": "PASS",
@@ -1928,7 +1931,7 @@ _AUDIT_SLASH_UNVERIFIED = re.compile(
 def _zh_objection_token(word: str) -> re.Pattern:
     # Bold, italic or combined emphasis may wrap the token, but the
     # surrounding text (including a negation) is outside the markup.
-    emphasis = r"(?:\*{1,3}|_{1,3})?"
+    emphasis = r"[*_]*"
     return re.compile(r"(?<![\w*])" + emphasis + word + emphasis + r"(?![\w*])")
 
 
