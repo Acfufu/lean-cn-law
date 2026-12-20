@@ -1906,10 +1906,12 @@ _AUDIT_ANY_CONFLICT = re.compile(r"(?<![A-Z0-9a-z])(?:BLOCK|FAIL|CHANGES_REQUIRE
 _AUDIT_TOP_BULLET = re.compile(r"^- \*\*([^*]+)\*\*(?:：[ \t]*|:[ \t]+|[ \t]+)(.*)$")
 # Scan the entire suffix for objections, even when the separator isn't
 # recognized by the item grammar. Only _AUDIT_TOP_BULLET can supply a pass.
-_AUDIT_BOLD_KEY = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+\*\*([^*]+)\*\*")
-_AUDIT_ANY_BULLET = re.compile(
-    _AUDIT_BOLD_KEY.pattern + r"(?:[:：][ \t\u3000]*|[ \t\u3000]+|(?=[（(]))(.*)$"
+_AUDIT_BOLD_KEY = re.compile(
+    r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+(?:\*\*[^*]+\*\*|__(?:(?!__).)+__)"
 )
+# A formatted key followed by a separator is an item, even if it cannot
+# supply a positive audit. Keep ordinary emphasized prose out of this rule.
+_AUDIT_ANY_BULLET = re.compile(_AUDIT_BOLD_KEY.pattern + r"(?=[\W_]).*")
 _AUDIT_LIST_START = re.compile(r"^ {0,3}(?:[-*+]|\d+[.)])[ \t]+(.*)$")
 _V2_STATUS_MAP: dict[str, str] = {
     "PASS": "PASS",
@@ -1932,10 +1934,15 @@ _AUDIT_SLASH_UNVERIFIED = re.compile(
 # Only suppress a token after a clear local denial, never across clauses.
 _AUDIT_ZH_STATUS = re.compile(r"(?<![^\W_])(阻塞|未核实)(?![^\W_])")
 _AUDIT_ZH_DENIAL = re.compile(r"(?:不存在|未发现|没有|已排除|(?<!有)无|非)$")
-# A second negative or uncertainty can reverse an otherwise clear denial.
+# Quotes and inline filenames do not end a clause. Split before removing
+# spaces so sentence-final periods and dots inside a name stay distinct.
+_AUDIT_ZH_CLAUSE_BREAK = re.compile(r"[，。；！？,;!?]|\.(?![a-zA-Z0-9])")
+# Modal phrases scope over the clause, regardless of the verification verb.
+# A lone negative character needs a local predicate: it can also be part
+# of an unrelated word (不同, 疑点) elsewhere in an affirmative rationale.
 _AUDIT_ZH_QUALIFIER = re.compile(
-    r"(?:[非不未没难否]|不是|不能|无法|未能|难以|未必|没有)"
-    r"(?:确认|核实|验证|认定|断言|确定|证明|说明|保证|判定)?$"
+    r"无法|无从|没法|不能|未能|尚未|并未|未曾|难以|未必|不敢|不可|不足以|是否|存疑|尚待|有待"
+    r"|(?:[非不未没难否]|不是|没有)(?:确认|核实|验证|认定|断言|确定|证明|证实|说明|保证|判定)?$"
 )
 _AUDIT_V2_SCOPE = re.compile(r"^\*\*(?:Scope|审查范围)\*\*[:：][ \t]*(.*)$")
 _AUDIT_V2_SCOPE_SPLIT = re.compile(r"[,，、]")
@@ -2086,13 +2093,14 @@ def _bullet_objection(text: str) -> str | None:
     # Search only the gap since the last token, even in a long list.
     start = 0
     for match in _AUDIT_ZH_STATUS.finditer(text):
-        # A Chinese clause need not have whitespace before its negation.
-        # Ignore formatting in this gap only, preserving punctuation.
-        prefix = re.sub(r"[\s*_]+", "", text[start:match.start()])
+        clause = _AUDIT_ZH_CLAUSE_BREAK.split(text[start:match.start()])[-1]
+        prefix = re.sub(r"[\s*_]+", "", clause)
         start = match.end()
         denial = _AUDIT_ZH_DENIAL.search(prefix)
-        if denial and not _AUDIT_ZH_QUALIFIER.search(prefix, 0, denial.start()):
-            continue
+        if denial:
+            context = prefix[:denial.start()].rstrip("：“‘「『（【《:('\"[")
+            if not _AUDIT_ZH_QUALIFIER.search(context):
+                continue
         if match.group(1) == "阻塞":
             return "BLOCK"
         unverified = True
@@ -2226,23 +2234,18 @@ def _audit_details(body: str, head: str) -> tuple[str | None, str | None, bool]:
             elif stripped.startswith(_V2_DISALLOWED_HEADERS):
                 invalid = True
             elif _AUDIT_ANY_BULLET.fullmatch(line) or stripped.startswith(("- **", "* **", "+ **")):
-                mb_any = _AUDIT_ANY_BULLET.fullmatch(line)
                 mb_top = _AUDIT_TOP_BULLET.fullmatch(line)
-                if not mb_any:
-                    # Preserve objections on malformed or unclosed bold labels.
+                if not mb_top:
+                    # Explicit objections on noncanonical items were scanned above.
+                    # Preserve the fallback for malformed or unclosed bold labels.
                     if not _AUDIT_BOLD_KEY.match(line):
                         objection = _bullet_objection(stripped)
                         has_block |= objection == "BLOCK"
                         has_unverified |= objection == "UNVERIFIED"
                     invalid = True
                     continue
-                if not mb_top:
-                    # Indented or non-'-' list markers cannot supply positive evidence,
-                    # but still propagate explicit BLOCK/UNVERIFIED objections.
-                    invalid = True
-                raw_key = mb_any.group(1).strip()
-                key = _V2_KEY_ALIASES.get(raw_key)
-                rest = mb_any.group(2).strip()
+                key = _V2_KEY_ALIASES.get(mb_top.group(1).strip())
+                rest = mb_top.group(2).strip()
                 ms = _AUDIT_V2_STATUS.match(rest)
                 if not ms:
                     invalid = True
@@ -2257,7 +2260,7 @@ def _audit_details(body: str, head: str) -> tuple[str | None, str | None, bool]:
                     invalid = True
                 elif key in items:
                     duplicate_item = True
-                elif mb_top:
+                else:
                     items[key] = status
 
         if has_block:

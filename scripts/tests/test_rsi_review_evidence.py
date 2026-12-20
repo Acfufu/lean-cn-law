@@ -1068,6 +1068,67 @@ class ReviewEvidenceV2Tests(unittest.TestCase):
                     body = AUDIT_V2_ZH_HIGH_IMPACT.replace(original, value)
                     self.assertEqual(rsi._audit_verdict(body, HEAD), expected)
 
+    def test_advisory_key_emphasis_does_not_change_objections(self):
+        original = "- 后续可将审查模板契约校验纳入常规文档可读性测试。"
+        for label in ("**回归检查**", "__回归检查__", "__source_check__"):
+            for status, expected in (
+                ("：阻塞！缺原文", "CHANGES_REQUIRED"),
+                ("【未核实】缺原文", None),
+                (": BLOCK — missing source", "CHANGES_REQUIRED"),
+                ("——UNVERIFIED — missing source", None),
+                ("【通过】已核对", ""),
+            ):
+                with self.subTest(label=label, status=status):
+                    body = AUDIT_V2_ZH_HIGH_IMPACT.replace(original, "- " + label + status)
+                    self.assertEqual(rsi._audit_verdict(body, HEAD), expected)
+                    if expected != "":
+                        self.assert_objection_in_both_orders(body)
+        for label in ("__高影响基建__", "**高影响基建__"):
+            body = AUDIT_V2_ZH_HIGH_IMPACT.replace("- **高影响基建**：", "- " + label + "：")
+            self.assertNotEqual(rsi._audit_verdict(body, HEAD), "CONVERGED")
+
+    def assert_objection_in_both_orders(self, body):
+        for order in ((body, AUDIT_V2_ZH_HIGH_IMPACT), (AUDIT_V2_ZH_HIGH_IMPACT, body)):
+            meta = rsi._review_metadata(
+                self.node(*(self.review(login=str(i), body=text) for i, text in enumerate(order))),
+                files=[".agents/skills/lean-cn-law-pr-review/protocol.md"],
+                files_complete=True,
+            )
+            self.assertFalse(meta["independent_converged_head"])
+            self.assertTrue(meta["has_current_head_objection"])
+            self.assertNotEqual(meta.get("high_impact_audit"), "VERIFIED")
+
+    def test_uncertainty_scope_does_not_depend_on_the_verification_verb(self):
+        key = "- **高影响基建**："
+        original = next(line for line in AUDIT_V2_ZH_HIGH_IMPACT.splitlines() if line.startswith(key))
+        for phrase in (
+            "无法证实无", "尚未证实不存在", "未能证实没有", "不能据此推断不存在", "难以独立断定无",
+            "未能从 ci.yml 判断无", "无法根据本轮结果（含复核）证明无",
+        ):
+            for token in ("**阻塞**", "__未核实__"):
+                with self.subTest(phrase=phrase, token=token):
+                    line = key + f"通过 — {phrase} {token} 风险。"
+                    body = AUDIT_V2_ZH_HIGH_IMPACT.replace(original, line)
+                    self.assert_objection_in_both_orders(body)
+                    expected = "CHANGES_REQUIRED" if token == "**阻塞**" else None
+                    self.assertEqual(rsi._audit_verdict(body, HEAD), expected)
+        for claim in ("“无 **阻塞** 风险”", "「不存在 __未核实__ 项」"):
+            for verb in ("未证实", "无法确认"):
+                with self.subTest(claim=claim, verb=verb):
+                    line = key + f"通过 — {verb}{claim}。"
+                    self.assert_objection_in_both_orders(AUDIT_V2_ZH_HIGH_IMPACT.replace(original, line))
+            line = key + f"通过 — 已确认{claim}。"
+            body = AUDIT_V2_ZH_HIGH_IMPACT.replace(original, line)
+            self.assertEqual(rsi._audit_verdict(body, HEAD), "CONVERGED")
+        for phrase in (
+            "曾无法核对原数据. 现已证实无", "早前无法判断；当前已确认无",
+            "已证实无", "可以据此推断不存在", "先前无法核实，现已确认无", "此前未通过。复核后不存在",
+            "逐项核对疑点后确认无", "已确认不同平台均无", "已核对未成年人条款且确认无",
+        ):
+            line = key + f"通过 — {phrase} **阻塞** 风险。"
+            body = AUDIT_V2_ZH_HIGH_IMPACT.replace(original, line)
+            self.assertEqual(rsi._audit_verdict(body, HEAD), "CONVERGED")
+
     def test_chinese_status_tokens_and_micro_objections_fail_closed(self):
         hi_line = "- **高影响基建**：通过 — 已核对在途开放 PR 路径重叠与过渡兼容性，确认无阻塞风险。"
         hi_files = [".agents/skills/lean-cn-law-pr-review/protocol.md"]
