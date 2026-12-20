@@ -1,10 +1,10 @@
 # 提交前独立复审检查点
 
-作者在把 Draft 转为 Ready for review，或向原 PR 分支推回实质性修订并请求复审之前，先完成一次只读的独立复审检查。本页说明检查点的定位与边界、处置规则、复审者要求、审查标准与本地预检、架构合规三问、记录格式与调用模板。
+实质性变更在首次直接创建 Ready PR、把 Draft 转为 Ready 或向原 PR 分支推回实质性修订并请求复审前，作者都要核对独立复审记录。协作中仍可创建或更新 Draft。
 
 ## 一、定位与边界
 
-- 本检查点位于正式送审之前：把 Draft 转为 Ready for review，或向原 PR 分支推回实质性修订并请求复审。尚在协作中的 Draft 可以正常创建，不要求在创建或更新 Draft 前完成检查。检查只做只读复审，核对本次变更是否违反既定要求，帮助作者在送审前补齐证据与记录。
+- 作者自检后，由未参与编写的审查者只读复核实际差异，核对本次变更是否违反既定要求，帮助作者在送审前补齐证据与记录。
 - 本检查点与合入前的社区独立审查（[`lean-cn-law-pr-review`](../../.agents/skills/lean-cn-law-pr-review/SKILL.md)，产出 `VERDICT: CONVERGED`）分别记账、不互相替代。合入前的社区独立审查仍按该技能与[独立 PR 审查输出格式与机审规则](../../.agents/skills/lean-cn-law-pr-review/protocol.md)执行。
 - **一套审查标准，两次独立审查**：作者侧独立复审直接复用目标分支现行的 [`lean-cn-law-pr-review`](../../.agents/skills/lean-cn-law-pr-review/SKILL.md) Skill，不另立审查清单；两次审查可以有不同的职责、执行成本和收敛要求，但判断一个问题是否构成实质性违规的标准与社区审查一致，沿用 [`protocol.md` 的「证明义务与阻塞项的完成条件」](../../.agents/skills/lean-cn-law-pr-review/protocol.md#证明义务与阻塞项的完成条件)。架构合规三问（第五节）作为重点提醒保留。
 - 不新增或改动任何 CI Job。本地预检复用 `scripts/verification/repo_layout.py`（`--report --base`）与既有 `scripts/preflight_pr.py`。
@@ -28,7 +28,7 @@
 - 结论为「需修改」时逐条看问题清单：确认违反既定要求的，修订后做一轮定向复核；属于判断分歧或范围外增强建议的，按上表处置，不阻断送审。
 - 结论为「未核实」时不自动阻塞送审：在记录中写明未核实的内容、缺失证据与已核范围；作者能补齐证据的可做一轮定向复核，否则按「已完成复审但仍存在判断分歧」保留证据，随送审交由社区判断。不要为了消除「未核实」反复修改。
 - 修订后默认进行一轮定向复核；仍有分歧时保留证据交由社区判断，不为凑出问题或凑出通过反复搜索。
-- 差异变化后旧记录失效：更新复审记录，或只就变化部分做一轮定向复核后更新。差异变化后允许定向复核，避免每次微小修订都重跑完整审查。
+- 基线、待审提交或实际差异指纹变化后，不能直接沿用旧记录。核对变化对证据的影响，按需只对变化部分做一轮定向复核并更新记录。
 
 ## 三、复审者
 
@@ -41,11 +41,28 @@
 
 复审者加载目标分支现行的 [`lean-cn-law-pr-review`](../../.agents/skills/lean-cn-law-pr-review/SKILL.md) Skill，按本次实际差异核查核心三底线（意图对齐、全系统对齐、安全底线）与命中的专项清单：[法律语义](../../.agents/skills/lean-cn-law-pr-review/tracks/semantics.md)、[Lean 内核](../../.agents/skills/lean-cn-law-pr-review/tracks/lean.md)、[工程与自动化](../../.agents/skills/lean-cn-law-pr-review/tracks/engineering.md)、[治理与协作](../../.agents/skills/lean-cn-law-pr-review/tracks/governance.md)、[文档与站点](../../.agents/skills/lean-cn-law-pr-review/tracks/publishing.md)；只读本次实际命中的专项，完整入口见 Skill 第 3 步。判断是否构成实质性违规，以 [`protocol.md` 的「证明义务与阻塞项的完成条件」](../../.agents/skills/lean-cn-law-pr-review/protocol.md#证明义务与阻塞项的完成条件)为准。本检查点的记录按第六节填写，不要求输出社区审查的 `VERDICT` 格式。
 
-把 `base` 设为本次 PR 的合并基点（目标分支提交或完整 40 位 SHA），`head` 设为待送审的完整 40 位提交 SHA。先列出变更路径、适用规则与待核项，再复用现有脚本做本地预检：
+作者提供目标分支当前提交 `target`、待送审提交 `head` 及两者的合并基点 `base`，都用完整 40 位 SHA。审查标准取自 `target`。变更清单、预检和指纹共用同一对 `base` 与 `head`。预检脚本读取本地 `HEAD` 和工作树，复审者先在指定工作树根目录用 Bash 核对快照，即使复用已有结果也要核对。
+
+```bash
+(
+  set -euo pipefail
+  target='<目标分支提交>'
+  base='<合并基点>'
+  head='<待送审提交>'
+  test "$(git rev-parse --verify HEAD)" = "$head"
+  test "$(git merge-base "$target" "$head")" = "$base"
+  changes=$(git status --porcelain=v1 --untracked-files=all --ignore-submodules=none)
+  test -z "$changes"
+  git diff --name-status "$base...$head"
+  git diff --full-index "$base...$head" | git hash-object --stdin
+)
+```
+
+任一命令失败、提交不符或存在暂存、未暂存、未跟踪的改动时，停止取数，请准备方提供匹配的干净快照。复审者不切换分支、不清理工作树。核对成功后，先列出适用规则与待核项。只复用能追溯到相同基线、待审提交和差异的核验结果。
 
 | 用途 | 命令 |
 |---|---|
-| 查看变更路径 | `git diff --name-status <base>...HEAD` |
+| 查看变更路径 | `git diff --name-status <base>...<head>` |
 | 目录契约 L1–L11、棘轮计数与违规（规则见 [`ARCHITECTURE.md`](../../ARCHITECTURE.md)） | `python3 scripts/verification/repo_layout.py --report --base <base>` |
 | 作者侧待核项一键预检 | `python3 scripts/preflight_pr.py --base <base>` |
 | 按改动范围补充的定向核验 | `python3 scripts/verify_all.py --stage topic --base <base>`（或 `--stage checks --base <base>` 等阶段） |
@@ -77,13 +94,7 @@
 - 结论：通过／需修改／未核实
 ```
 
-实际差异指纹按以下命令计算：
-
-```bash
-git diff --full-index <base>...<head> | git hash-object --stdin
-```
-
-送审前重新计算并比对差异指纹；差异变化后旧记录失效，按第二节更新复审记录或做一轮定向复核。
+在「架构检查证据」中写明待审提交的完整 SHA、核验命令和实际结果。第四节命令成功时，最后一行是实际差异指纹。出具记录前和正式送审前，分别对照当时的目标分支和待送审提交重新核对快照。即使指纹相同，也要比对基线和待审提交。若有变化，按第二节更新记录。
 
 填写示例（把尖括号中的内容替换为本次实际值）：
 
@@ -91,7 +102,7 @@ git diff --full-index <base>...<head> | git hash-object --stdin
 - 审查者：只读独立子 Agent（未参与本次编写）
 - 基线提交：<base 的完整 40 位提交哈希>
 - 实际差异指纹：<上面指纹命令的输出>
-- 架构检查证据：`python3 scripts/verification/repo_layout.py --report --base <base>` 报 0 违规；`python3 scripts/preflight_pr.py --base <base>` 通过；`python3 scripts/verify_all.py --stage topic --base <base>` 通过
+- 架构检查证据：待审提交 <head 的完整 40 位提交哈希>。`python3 scripts/verification/repo_layout.py --report --base <base>` 报 0 违规，`python3 scripts/preflight_pr.py --base <base>` 通过，`python3 scripts/verify_all.py --stage topic --base <base>` 通过。
 - 结论：通过
 
 提交前独立复审检查点，不替代合入前社区独立审查。
@@ -105,8 +116,9 @@ git diff --full-index <base>...<head> | git hash-object --stdin
 
 ```text
 你是本次变更的独立复审者，未参与本次编写。请只读复核，不得修改、暂存、提交或推送任何文件。
-工作树：<工作树路径>；分支：<分支名>；基线提交（base）：<40 位提交哈希>；待复审提交（head）：<40 位提交哈希>。
-先阅读目标分支现行的审查入口 .agents/skills/lean-cn-law-pr-review/SKILL.md 与 .agents/skills/lean-cn-law-pr-review/protocol.md（可用 git show <base>:<路径> 查看），按其中的核心三底线与本次实际差异命中的专项清单核对。
+工作树：<工作树路径>，目标分支：<分支名>，目标分支提交（target）：<40 位提交哈希>，合并基点（base）：<40 位提交哈希>，待复审提交（head）：<40 位提交哈希>。
+先在指定工作树根目录按 docs/review/pre-submit-review.md 第四节核对快照。确认 git rev-parse --verify HEAD 等于 head，git merge-base <target> <head> 等于 base，git status --porcelain=v1 --untracked-files=all --ignore-submodules=none 成功且无输出。任一检查失败即停止，请准备方提供正确快照，不切换或清理工作树。
+用 git diff --name-status <base>...<head> 列出变更。阅读目标分支现行的审查入口 .agents/skills/lean-cn-law-pr-review/SKILL.md 与 .agents/skills/lean-cn-law-pr-review/protocol.md（可用 git show <target>:<路径> 查看），按其中的核心三底线与本次实际差异命中的专项清单核对。
 
 按目标分支生效的社区审查标准，只读复核实际差异，允许零发现。
 
@@ -118,8 +130,7 @@ git diff --full-index <base>...<head> | git hash-object --stdin
 
 完成本次核对即可结束，不为凑问题继续搜索。作者修订后默认进行一轮定向复核，仍有分歧时保留证据交由社区判断。
 
-尽量复用作者已完成的预检结果，重点核查机器检查未覆盖的判断；仅在需要确认具体疑点时才独立复验以下命令并记录实际输出：
-- git diff --name-status <base>...HEAD
+仅复用与本次 base、head 和实际差异一致的预检结果，重点核查机器检查未覆盖的判断。需要确认具体疑点时再独立复验以下命令并记录实际输出。
 - python3 scripts/verification/repo_layout.py --report --base <base>
 - python3 scripts/preflight_pr.py --base <base>
 - 按改动范围补充定向核验，例如 python3 scripts/verify_all.py --stage topic --base <base>
@@ -134,7 +145,7 @@ git diff --full-index <base>...<head> | git hash-object --stdin
 - 架构检查证据：
 - 结论：通过／需修改／未核实
 问题清单每条标明「违反既定要求」「待社区判断的分歧」或「范围外增强建议」，并给出可验证的依据与明确的完成条件；没有发现时如实写零发现。
-其中实际差异指纹由 git diff --full-index <base>...<head> | git hash-object --stdin 计算。
+在架构检查证据中写明 head 的完整 SHA。出具记录前再次核对快照和指纹，使用第四节的 git diff --full-index <base>...<head> | git hash-object --stdin，任一命令失败或版本变化时停止，不沿用旧记录。
 本记录仅作提交前独立复审检查点，不替代合入前社区独立审查，不要输出 VERDICT: CONVERGED。
 ```
 

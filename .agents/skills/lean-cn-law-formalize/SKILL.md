@@ -118,7 +118,7 @@ python scripts/theorem_map_build.py --check-topic --base "<base-ref>"
 - **外发前冷读清洗（读者意识硬闸门）**：PR 标题、正文、Commit 与公开文档必须按 [`../lean-cn-law-clear-writing/SKILL.md`](../lean-cn-law-clear-writing/SKILL.md) 完成零上下文冷读清洗——严禁把私聊临时菜单代号（如“方案 A / 方案 1”“选项一”）、会话指示词（如“刚才说的”“按你推荐的”）、未附语境的裸 `#编号` 或内部黑话带进公开文案（草稿文件可直接用 `python scripts/tests/test_human_readability.py --check-draft <草稿路径>` 预检）。
 - **按改动命中的专项自查**：涉法条与 Lean 建模时对照 [`proof-and-modeling-checklist.md`](proof-and-modeling-checklist.md) 自查原文忠实、反隐藏冲突、术语相对性、`FactStatus` 三态完整刻画与多分量逐项锁死、纯内核零 `sorry`/自定义公理、`preflight_pr.py --base`（含 `verify_all.py --base`、`theorem_map_build.py --check-topic`、提交后的 `check_semantics_conformance.py --base` 与定向变异检验）、深度语义覆盖实质门槛（拒绝仅照搬单句固定罚款的浅层占位模型）与双语映射成对同步；涉高影响基建路径时在 PR 正文写明**在途开放 PR 影响评估**与过渡方案（对照 [`../lean-cn-law-pr-review/high-impact.md`](../lean-cn-law-pr-review/high-impact.md)）。
 
-**送审前独立复审检查点**：正式送审前先检查独立复审记录。记录缺失时暂停送审；记录与实际差异不一致时先更新复审记录；确认违反既定要求时，修订后做定向复核；仍有判断分歧时，保留证据交由社区判断；范围外的增强建议不阻塞送审。无法启动独立子 Agent 时，请另一位未参与编写的审查者复核。详见[提交前复审指引](../../../docs/review/pre-submit-review.md)。
+**送审前独立复审检查点**。实质性变更在首次直接创建 Ready PR、把 Draft 转为 Ready 或向原 PR 分支推回实质性修订并请求复审前，按[提交前复审指引](../../../docs/review/pre-submit-review.md)核对独立复审记录。缺记录时暂停送审，版本不符时先核对变化并更新记录。无法启动独立子 Agent 时，请另一位未参与编写的审查者复核。确认违规时修订后定向复核，仍有分歧则保留证据交由社区判断。范围外的增强建议不阻塞送审。协作中仍可创建或更新 Draft。
 
 ### 3. 送审与交付
 
