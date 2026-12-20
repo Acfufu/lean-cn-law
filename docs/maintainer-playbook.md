@@ -173,14 +173,16 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
    - **法学伙伴协作（按需呼叫部门团队）**：日常语义路径移出 `CODEOWNERS` 后，遇到法条版本与适用前提、但书例外、实务口径分歧、缺陷归类或公开定性争议等需要法学判断的争点时，在 PR 评论或关联 Issue 显式 `@` 对应部门团队，并写清争点、涉及条文与期望首次反馈时间；团队名单、跨部门兜底（`@lean-cn-law/legal-review`）与超时跟进规则见[审查 Skill](../.agents/skills/lean-cn-law-pr-review/SKILL.md)第 5 步。受邀部门团队应及时首次回应（确认承接人与预计反馈时间）；超过约定时间无回应时，由审查者或维护者回帖跟进或协调搭档，不默认视为同意。
 
 2. **高信噪比分流纪律（自动打标与稀缺注意力保护）**
-   - `.github/workflows/pr-governance.yml` 直接响应非草稿 PR 事件（仅用内置 `GITHUB_TOKEN`、从受信任 `main` 稀疏检出脚本、绝不检出或执行 PR 代码），按修改路径补齐 `dept:*` 与专业轨道标签（`track:lean-engineering`、`track:legal-review`、`track:cross-disciplinary`）、维护带隐藏标记的跨 PR 撞题预警评论，并刷新 `merge-gate` 提交状态；`bot/` 分支不自动加标签。`.github/workflows/triage-and-label.yml` 保留新 Issue 标签（解析 YAML 表单部门下拉项）、定时对账、草稿提醒与项目归档；
+   - `.github/workflows/pr-governance.yml` 部署后直接响应非草稿 PR 事件（仅用内置 `GITHUB_TOKEN`、从受信任 `main` 稀疏检出脚本、绝不检出或执行 PR 代码），按修改路径补齐 `dept:*` 与专业轨道标签（`track:lean-engineering`、`track:legal-review`、`track:cross-disciplinary`）、维护带隐藏标记的跨 PR 撞题预警评论，并刷新 `merge-gate` 提交状态；`bot/` 分支不自动加标签。`.github/workflows/triage-and-label.yml` 保留新 Issue 标签（解析 YAML 表单部门下拉项）、定时对账、草稿提醒与项目归档；
    - `.github/workflows/triage-and-label.yml` 在上游每小时第 17、47 分钟（UTC）另行检查组织看板 Project #1。归档作业只按 `Status` 选择 `Done / 已完成`，覆盖所有赛道的草稿卡、Issue 和 PR。归档保留字段，可从看板归档页恢复。恢复后若需留在看板上，请在下一轮前更改状态。
    - 启用前用有看板读取权限的 GitHub CLI 运行 `python scripts/archive_project_done.py` 预览。维护者在仓库 Actions secrets 中配置专用的 `PROJECT_ARCHIVE_TOKEN`，授予该组织 Projects 读写权限。未配置时跳过归档。停用时移除该密钥，不影响打标。
    - 严守四类高信噪比人工标签边界：
      - **`needs-owner-decision`**：（兼容既有自动化脚本保留的原标签名）**仅**用于需**全体 Maintainer 与负责人共同拍板**的战略方向、跨模块架构、公开定性调整、接口兼容性或发布取舍，由相关维护者与负责人直接达成共识并写入 [`docs/decisions.md`](decisions.md)，而非把事项单点丢给某一位特定 Owner；
      - **`needs-legal-review`**：精准标记需要法学专业人士介入裁断的口径分歧与待定性候选；
-     - **`do-not-merge`**：人工暂停合入，用于等待法学复核、作者答复或争议裁断等场景；贴有 `needs-legal-review`、`needs-owner-decision` 或 `do-not-merge` 时 `merge-gate` 状态为 `failure`，解除标签前须在 PR 评论说明依据并确认阻塞已消除；
+     - **`do-not-merge`**：人工暂停合入，用于等待法学复核、作者答复或争议裁断等场景。解除标签前须在 PR 评论说明依据并确认阻塞已消除。
      - **`good-first-review`**：标记边界清晰、适合新加入法学或工程贡献者首次练手的复核条目。
+
+   **暂停与恢复合入**。若已启用 Auto-Merge，先用 `gh pr merge <pr> --disable-auto` 停用。用 `gh pr view <pr> --json state,headRefOid,autoMergeRequest` 确认 PR 仍开放、提交未变且 `autoMergeRequest` 为空，再贴阻塞标签。若无法确认，立即通知维护者核查，不能假定已暂停。工作流未部署时人工检查标签。部署后核对当前提交的 `merge-gate`，有任一阻塞标签时应为 `failure`，移除全部阻塞标签后应为 `success`。只有目标分支规则集要求该检查时，平台才强制执行。解除全部阻塞后，复核最新提交、标签和检查结果，再决定是否恢复合入。
 
 3. **维护者与负责人常态治理与递归自我改进（RSI）闭环**
    - 仓库治理是**全体维护者、负责人及其授权 Agent 的共同日常职责**，绝不默认积压给单一维护者。维护者在日常提出审并 PR、跟进 Issue/Discussion、整理 Project #1、排查 CI 或兄弟仓库、调整流程与沉淀决策等任一需求时，协作 Agent 均可通过 [`AGENTS.md`](../AGENTS.md) 与本手册自然衔接到[独立审查](../.agents/skills/lean-cn-law-pr-review/SKILL.md)、[部门统筹](../.agents/skills/lean-cn-law-domain-lead/SKILL.md)及[共治与 RSI 技能](../.agents/skills/lean-cn-law-governance-rsi/SKILL.md)，覆盖 **PR 审合一体清淤、路线图防跑偏、Project #1 对账归档、Open Issues 零晾晒、Open Discussions 收拢、组织兄弟仓库与自动化体检、成员推荐与权限核对** 七项常态职责。
