@@ -12,6 +12,7 @@ from unittest.mock import call, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import verify_all  # noqa: E402
+from verification import repo_layout  # noqa: E402
 
 
 class VerifyAllTests(unittest.TestCase):
@@ -35,7 +36,7 @@ class VerifyAllTests(unittest.TestCase):
         self.assertEqual(local, [
             ("scripts/sync_registry.py", "--check-topic"),
             ("scripts/build_defect_ledger.py", "--check-topic"),
-            ("scripts/verification/repo_layout.py", "--check"),
+            ("scripts/verification/repo_layout.py", "--check", "--base", ""),
             ("scripts/build_site.py", "--check-topic", "--check-links"),
             ("scripts/check_time_period_hygiene.py", "--check-topic"),
             ("scripts/search_boundaries.py", "--check"),
@@ -46,6 +47,8 @@ class VerifyAllTests(unittest.TestCase):
             ("scripts/verify_norm_verify_audit.py",),
         ])
         self.run.reset_mock()
+        # Push CI keeps the layout ratchet against HEAD^1, unlike local --no-base.
+        push_topic = local[:2] + [("scripts/verification/repo_layout.py", "--check")]
         workflow = (verify_all.ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         for light in (True, False):
             self.run.reset_mock()
@@ -65,12 +68,12 @@ class VerifyAllTests(unittest.TestCase):
             ]
             observed = self.commands()
             if light:
-                self.assertCountEqual(observed[:3], local[:3])
+                self.assertCountEqual(observed[:3], push_topic)
                 self.assertEqual(observed[3:5], generated)
                 self.assertCountEqual(observed[5:], local[3:7])
             else:
                 self.assertEqual(observed[:2], generated)
-                self.assertCountEqual(observed[2:5], local[:3])
+                self.assertCountEqual(observed[2:5], push_topic)
                 self.assertCountEqual(observed[5:9], local[3:7])
                 self.assertEqual(observed[9:], local[7:-3] + [
                     ("scripts/verify.py", "--external-regressions"),
@@ -147,6 +150,19 @@ class VerifyAllTests(unittest.TestCase):
         )
         for cmd in self.commands():
             self.assertEqual(cmd[2:], ("--base", "c" * 40))
+
+    def test_no_base_skips_parent_lookup_but_keeps_layout_check(self) -> None:
+        self.assertEqual(verify_all.main(["--stage", "topic", "--no-base"]), 0)
+        self.git.assert_not_called()
+        layout = next(cmd for cmd in self.commands() if cmd[0] == "scripts/verification/repo_layout.py")
+        self.assertIn("--check", layout)
+        with patch.object(repo_layout, "tracked_paths", return_value=[]), \
+                patch.object(repo_layout, "load_base_ratchet") as load, \
+                patch.object(repo_layout, "check_layout", return_value=[]) as check:
+            self.assertEqual(repo_layout.main(layout[1:]), 0)
+        load.assert_not_called()
+        check.assert_called_once()
+        self.assertIsNone(check.call_args.kwargs["base_ratchet"])
 
     def test_push_topic_layout_check_relies_on_default_base(self) -> None:
         with patch.dict(os.environ, GITHUB_EVENT_NAME="push"):

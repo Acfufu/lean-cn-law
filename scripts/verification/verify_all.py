@@ -78,7 +78,12 @@ def main(argv: list[str] | None = None) -> int:
 
     def execute(spec):
         script, *options = spec
-        if base and ("--check-topic" in options or script == "verification/repo_layout.py"):
+        if script == "verification/repo_layout.py":
+            # Omitting --base means HEAD^1 for layout (including push CI).
+            # Only an explicit local --no-base disables the parent comparison.
+            if base or args.no_base:
+                options.extend(("--base", base or ""))
+        elif base and "--check-topic" in options:
             options.extend(("--base", base))
         command = [sys.executable, f"scripts/{script}", *options]
         print("+", *command, flush=True)
