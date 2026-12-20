@@ -1739,7 +1739,10 @@ def _gh_paginate(url: str, token: str, *, updated_since: datetime | None = None)
 def fetch_pr_files(repo: str, number: int, token: str) -> list[str]:
     url = f"{API_BASE}/repos/{repo}/pulls/{number}/files?per_page=100"
     entries = _gh_paginate(url, token)
-    return [str(entry["filename"]) for entry in entries if isinstance(entry, dict) and "filename" in entry]
+    return [
+        entry["filename"] for entry in entries
+        if isinstance(entry, dict) and isinstance(entry.get("filename"), str) and entry["filename"]
+    ]
 
 
 def fetch_repo_labels(repo: str, token: str) -> set[str]:
@@ -1991,6 +1994,8 @@ def fetch_open_pr_metadata(repo: str, token: str) -> list[dict[str, Any]]:
     if not owner or not name:
         raise ValueError(f"invalid repository: {repo!r}")
     items: list[dict[str, Any]] = []
+    seen_numbers: set[int] = set()
+    cursors: set[str] = set()
     cursor: str | None = None
     while True:
         variables: dict[str, Any] = {"owner": owner, "name": name}
@@ -2006,13 +2011,17 @@ def fetch_open_pr_metadata(repo: str, token: str) -> list[dict[str, Any]]:
             raise RuntimeError("Unexpected GraphQL response while listing open PRs")
         if data.get("errors"):
             raise RuntimeError(f"GitHub GraphQL error while listing open PRs: {data['errors']}")
-        connection = ((data.get("data") or {}).get("repository") or {}).get("pullRequests") or {}
-        for node in connection.get("nodes") or []:
-            if not isinstance(node, dict):
-                continue
-            number = node.get("number")
-            if type(number) is not int:
-                continue
+        connection = ((data.get("data") or {}).get("repository") or {}).get("pullRequests")
+        if not isinstance(connection, dict) or not isinstance(connection.get("nodes"), list):
+            raise RuntimeError("Missing open PR metadata page")
+        for node in connection["nodes"]:
+            if (not isinstance(node, dict) or type(node.get("number")) is not int
+                    or not isinstance(node.get("title"), str)):
+                raise RuntimeError("Incomplete open PR metadata")
+            number = node["number"]
+            if number in seen_numbers:
+                raise RuntimeError("Repeated PR in open PR metadata")
+            seen_numbers.add(number)
             labels = [
                 str(label["name"])
                 for label in ((node.get("labels") or {}).get("nodes") or [])
@@ -2029,11 +2038,14 @@ def fetch_open_pr_metadata(repo: str, token: str) -> list[dict[str, Any]]:
                 }
             )
         page_info = connection.get("pageInfo") or {}
-        if not page_info.get("hasNextPage"):
+        if page_info.get("hasNextPage") is False:
             break
         cursor = page_info.get("endCursor")
-        if not cursor:
-            break
+        if page_info.get("hasNextPage") is not True or not isinstance(cursor, str) or not cursor:
+            raise RuntimeError("Incomplete open PR metadata pagination")
+        if cursor in cursors:
+            raise RuntimeError("Repeated cursor in open PR metadata")
+        cursors.add(cursor)
     return items
 
 
@@ -2061,18 +2073,18 @@ query($owner:String!, $name:String!, $cursor:String) {
 
 def _sweep_node_files(files_conn: Any, changed_files: Any) -> tuple[list[str], bool]:
     """Return one open PR's listed changed paths and whether the list is complete."""
-    if not isinstance(files_conn, dict):
+    if not isinstance(files_conn, dict) or not isinstance(files_conn.get("nodes"), list):
         return [], False
+    nodes = files_conn["nodes"]
     paths = [
-        str(entry["path"])
-        for entry in (files_conn.get("nodes") or [])
-        if isinstance(entry, dict) and entry.get("path")
+        entry["path"] for entry in nodes
+        if isinstance(entry, dict) and isinstance(entry.get("path"), str) and entry["path"]
     ]
     total = files_conn.get("totalCount")
     complete = (
-        not (files_conn.get("pageInfo") or {}).get("hasNextPage")
-        and not (type(total) is int and total > len(paths))
-        and not (type(changed_files) is int and changed_files > len(paths))
+        (files_conn.get("pageInfo") or {}).get("hasNextPage") is False
+        and type(total) is int and type(changed_files) is int
+        and total == changed_files == len(nodes) == len(set(paths))
     )
     return paths, complete
 
@@ -2099,6 +2111,7 @@ def find_path_overlaps(
         raise ValueError(f"invalid repository: {repo!r}")
     current = {_normalize_repo_path(path) for path in current_files if path}
     overlaps: dict[int, list[str]] = {}
+    seen_numbers: set[int] = set()
     complete = True
     cursor: str | None = None
     for _ in range(MAX_DUPLICATE_SWEEP_PAGES):
@@ -2125,11 +2138,15 @@ def find_path_overlaps(
             print("Path-overlap sweep returned an unexpected GraphQL response.", file=sys.stderr)
             complete = False
             break
-        for node in connection.get("nodes") or []:
-            if not isinstance(node, dict):
+        for node in connection["nodes"]:
+            if not isinstance(node, dict) or type(node.get("number")) is not int:
+                complete = False
                 continue
-            number = node.get("number")
-            if type(number) is not int or number == current_number or number in excluded:
+            number = node["number"]
+            if number in seen_numbers:
+                complete = False
+            seen_numbers.add(number)
+            if number == current_number or number in excluded:
                 continue
             author = node.get("author") if isinstance(node.get("author"), dict) else {}
             if str(node.get("headRefName") or "").startswith("bot/") or str(
@@ -2139,14 +2156,14 @@ def find_path_overlaps(
             paths, files_complete = _sweep_node_files(node.get("files"), node.get("changedFiles"))
             if not files_complete:
                 complete = False
-            shared = sorted(current & {_normalize_repo_path(path) for path in paths})
+            shared = current & {_normalize_repo_path(path) for path in paths}
             if shared:
-                overlaps[number] = shared
+                overlaps[number] = sorted(shared.union(overlaps.get(number, ())))
         page_info = connection.get("pageInfo") or {}
-        if not page_info.get("hasNextPage"):
+        if page_info.get("hasNextPage") is False:
             break
         next_cursor = page_info.get("endCursor")
-        if not isinstance(next_cursor, str) or not next_cursor:
+        if page_info.get("hasNextPage") is not True or not isinstance(next_cursor, str) or not next_cursor:
             complete = False
             break
         cursor = next_cursor
@@ -2199,6 +2216,13 @@ def render_duplicate_comment(
     return "\n".join(lines) + "\n"
 
 
+def _overlap_snapshot(pr: dict[str, Any]) -> tuple[Any, ...]:
+    """Only inputs that can change the PR's title or file comparison."""
+    head, base = pr.get("head") or {}, pr.get("base") or {}
+    return (pr.get("number"), pr.get("title"), head.get("sha"), head.get("ref"),
+            base.get("sha"), base.get("ref"), pr.get("changed_files"))
+
+
 def sync_duplicate_comment(
     repo: str,
     number: int,
@@ -2207,12 +2231,9 @@ def sync_duplicate_comment(
     *,
     complete: bool = True,
     dry_run: bool = False,
+    source_pr: dict[str, Any] | None = None,
 ) -> str:
-    """Create, update or clear the bot's duplicate-work comment idempotently.
-
-    An incomplete sweep never clears or rewrites an existing reminder: the
-    previous evidence stays until a complete sweep confirms the outcome.
-    """
+    """Preserve positive evidence on incomplete sweeps and reject stale writes."""
     url = f"{API_BASE}/repos/{repo}/issues/{number}/comments?per_page=100"
     comments = _gh_paginate(url, token)
     existing: dict[str, Any] | None = None
@@ -2227,9 +2248,19 @@ def sync_duplicate_comment(
     if not matches and existing is None:
         return "unchanged"
     if not complete and existing is not None:
-        print(f"Incomplete overlap sweep on #{number}; keeping the existing warning comment.")
-        return "unchanged"
+        # A previously cleared comment contains no positive evidence to preserve.
+        if not matches or existing.get("body") != render_duplicate_comment({}):
+            print(f"Incomplete overlap sweep on #{number}; keeping the existing warning comment.")
+            return "unchanged"
     body = render_duplicate_comment(matches, complete=complete)
+    if source_pr is not None and not dry_run:
+        # Manual and event jobs can overlap. Recheck after both the sweep and
+        # comment pagination, before creating or replacing any reminder.
+        live, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
+        if (not isinstance(live, dict) or live.get("state") != "open" or live.get("draft")
+                or _overlap_snapshot(live) != _overlap_snapshot(source_pr)):
+            print(f"Skipping stale overlap report for #{number}.")
+            return "unchanged"
     if existing is None:
         if dry_run:
             print(f"[dry-run] Would post duplicate-work warning on #{number}")
@@ -2260,6 +2291,7 @@ def report_duplicate_work(
     token: str,
     *,
     dry_run: bool = False,
+    source_pr: dict[str, Any] | None = None,
 ) -> str:
     own_statutes = find_statute_ids(title)
     matches: dict[int, dict[str, Any]] = {}
@@ -2287,8 +2319,13 @@ def report_duplicate_work(
         for other, shared_files in overlaps.items():
             entry = matches.setdefault(other, {"statutes": [], "files": []})
             entry["files"] = shared_files
+    if source_pr is not None:
+        # The current PR is excluded from the GraphQL sweep. Its own REST
+        # listing can also be truncated or repeat paths across pages.
+        count = source_pr.get("changed_files")
+        complete = complete and type(count) is int and count == len(files) == len(current_files)
     return sync_duplicate_comment(
-        repo, number, matches, token, complete=complete, dry_run=dry_run
+        repo, number, matches, token, complete=complete, dry_run=dry_run, source_pr=source_pr
     )
 
 
@@ -2325,7 +2362,7 @@ def govern_pr(
     else:
         reconcile_merge_gate(repo, number, token)
     if not gate_only and not head_ref.startswith("bot/"):
-        report_duplicate_work(repo, number, title, changed_files, token, dry_run=dry_run)
+        report_duplicate_work(repo, number, title, changed_files, token, dry_run=dry_run, source_pr=pr)
     return added
 
 

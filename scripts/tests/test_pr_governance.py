@@ -161,8 +161,60 @@ class GovernOrchestrationTests(unittest.TestCase):
             dry_run=False,
         )
         dup.assert_called_once_with(
-            "o/r", 7, "核验《海商法》", files, "token", dry_run=False
+            "o/r", 7, "核验《海商法》", files, "token", dry_run=False, source_pr=pr
         )
+
+    def test_only_fresh_complete_evidence_can_clear_an_existing_reminder(self):
+        initial = dict(make_pr(), changed_files=1, base={"sha": SHA2})
+        warning = DuplicateCommentTests.bot_comment(pg.render_duplicate_comment(
+            {8: {"statutes": [], "files": ["prior.md"]}}
+        ))
+        for case, live, paths in (
+            ("unchanged", initial, ["a.md"]),
+            ("head", {**initial, "head": {"sha": SHA2, "ref": "topic"}}, ["a.md"]),
+            ("base", {**initial, "base": {"sha": SHA}}, ["a.md"]),
+            ("title", {**initial, "title": "核验《海商法》"}, ["a.md"]),
+            ("closed", {**initial, "state": "closed"}, ["a.md"]),
+            ("draft", {**initial, "draft": True}, ["a.md"]),
+            ("empty page", initial, []),
+            ("truncated", dict(initial, changed_files=2), ["a.md"]),
+            ("duplicate page", dict(initial, changed_files=2), ["a.md", "a.md"]),
+        ):
+            start = dict(initial, changed_files=live["changed_files"])
+            reads = iter([start])
+            writes = []
+
+            def request(method, url, token, payload=None):
+                if method == "GET":
+                    return next(reads, live), {}
+                writes.append((method, payload["body"]))
+                return {}, {}
+
+            with (
+                self.subTest(case=case),
+                patch.object(pg, "_gh_request", side_effect=request),
+                patch.object(pg, "fetch_pr_files", return_value=paths),
+                patch.object(pg, "apply_labels_to_item", return_value=[]),
+                patch.object(pg, "reconcile_merge_gate", return_value="success"),
+                patch.object(pg, "find_path_overlaps", return_value=({}, True)),
+                patch.object(pg, "_gh_paginate", return_value=[warning]),
+            ):
+                pg.govern_pr("o/r", 7, "token")
+                expected = [("PATCH", pg.render_duplicate_comment({}))] if case == "unchanged" else []
+                self.assertEqual(writes, expected)
+
+    def test_malformed_current_file_cannot_clear_existing_evidence(self):
+        pr = dict(make_pr(), changed_files=1)
+        existing = DuplicateCommentTests.bot_comment(pg.DUPLICATE_COMMENT_MARKER + "\nold warning")
+        with (
+            patch.object(pg, "_gh_request", return_value=(pr, {})) as request,
+            patch.object(pg, "_gh_paginate", side_effect=[[{"filename": None}], [existing]]),
+            patch.object(pg, "apply_labels_to_item", return_value=[]),
+            patch.object(pg, "reconcile_merge_gate", return_value="success"),
+            patch.object(pg, "find_path_overlaps", return_value=({}, True)),
+        ):
+            pg.govern_pr("o/r", 7, "token")
+        self.assertEqual([c.args[0] for c in request.call_args_list], ["GET"])
 
     def test_dry_run_propagates_to_writes(self):
         pr = make_pr()
@@ -385,6 +437,27 @@ class OpenPrMetadataTests(unittest.TestCase):
         self.assertNotIn("cursor", first[3]["variables"])
         self.assertEqual(second[3]["variables"]["cursor"], "c1")
 
+    def test_missing_title_page_or_cursor_cannot_certify_no_overlap(self):
+        for conn in ({}, {"nodes": [], "pageInfo": {"hasNextPage": True, "endCursor": None}}):
+            data = {"data": {"repository": {"pullRequests": conn}}}
+            with self.subTest(conn=conn), patch.object(pg, "_gh_request", return_value=(data, {})):
+                with self.assertRaises(RuntimeError):
+                    pg.fetch_open_pr_metadata("o/r", "token")
+
+    def test_repeated_metadata_pages_do_not_prove_completeness(self):
+        def page(number, more):
+            return {"data": {"repository": {"pullRequests": {
+                "pageInfo": {"hasNextPage": more, "endCursor": "cursor"},
+                "nodes": [{"number": number, "title": "topic"}],
+            }}}}, {}
+
+        for second in (page(7, False), page(8, True)):
+            with self.subTest(second=second), patch.object(
+                pg, "_gh_request", side_effect=[page(7, True), second, page(9, False)]
+            ):
+                with self.assertRaises(RuntimeError):
+                    pg.fetch_open_pr_metadata("o/r", "token")
+
     def test_graphql_errors_raise(self):
         with patch.object(pg, "_gh_request", return_value=({"errors": [{"message": "boom"}]}, {})):
             with self.assertRaises(RuntimeError):
@@ -482,6 +555,32 @@ class DuplicateDetectionTests(unittest.TestCase):
             overlaps, complete = pg.find_path_overlaps("o/r", 7, self.CURRENT_FILES, set(), "token")
         self.assertEqual(overlaps, {})
         self.assertFalse(complete)
+
+    def test_missing_page_evidence_is_not_a_clean_sweep(self):
+        empty = self.sweep_node(8, [])
+        for page in (
+            {"nodes": [empty]},
+            {"nodes": [None], "pageInfo": {"hasNextPage": False}},
+            {"nodes": [{**empty, "files": {}}], "pageInfo": {"hasNextPage": False}},
+            {"nodes": [{**empty, "changedFiles": 1, "files": {
+                "totalCount": 1, "nodes": [{"path": "a.md"}, {"path": "a.md"}],
+                "pageInfo": {"hasNextPage": False},
+            }}], "pageInfo": {"hasNextPage": False}},
+        ):
+            response = {"data": {"repository": {"pullRequests": page}}}
+            with self.subTest(page=page), patch.object(pg, "_gh_request", return_value=(response, {})):
+                _, complete = pg.find_path_overlaps("o/r", 7, {"b.md"}, set(), "token")
+                self.assertFalse(complete)
+
+    def test_repeated_pr_in_path_sweep_keeps_hits_but_cannot_clear(self):
+        pages = [
+            self.sweep_page([self.sweep_node(8, ["x.md"])], has_next=True, cursor="c1"),
+            self.sweep_page([self.sweep_node(8, ["y.md"])]),
+        ]
+        with patch.object(pg, "_gh_request", side_effect=pages):
+            overlaps, complete = pg.find_path_overlaps("o/r", 7, {"x.md"}, set(), "token")
+        self.assertFalse(complete)
+        self.assertEqual(overlaps, {8: ["x.md"]})
 
     def test_sweep_page_budget_and_changed_files_mismatch_mark_incomplete(self):
         pages = [
@@ -689,6 +788,18 @@ class DuplicateCommentTests(unittest.TestCase):
             [("PATCH", f"{pg.API_BASE}/repos/o/r/issues/comments/42",
               pg.render_duplicate_comment({}))],
         )
+
+    def test_partial_hit_replaces_a_previous_all_clear_then_preserves_evidence(self):
+        matches = {8: {"statutes": ["海商法"], "files": []}}
+        partial = pg.render_duplicate_comment(matches, complete=False)
+        existing = self.bot_comment(pg.render_duplicate_comment({}))
+        with patch.object(pg, "_gh_paginate", return_value=[existing]), patch.object(pg, "_gh_request") as request:
+            self.assertEqual(pg.sync_duplicate_comment("o/r", 7, matches, "token", complete=False), "updated")
+            existing["body"] = partial
+            self.assertEqual(pg.sync_duplicate_comment("o/r", 7, {}, "token", complete=False), "unchanged")
+            request.assert_called_once_with(
+                "PATCH", f"{pg.API_BASE}/repos/o/r/issues/comments/42", "token", {"body": partial}
+            )
 
     def test_incomplete_search_without_existing_comment_marks_result_partial(self):
         matches = {8: {"statutes": ["海商法"], "files": []}}
