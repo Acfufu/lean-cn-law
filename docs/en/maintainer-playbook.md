@@ -200,4 +200,14 @@ For a forwarded note, confirm the exact publishable wording and attribution with
 
 Use the [ledger](../../reports/national_300_semantic_audit/review-ledger.md) to look up a candidate, its model and comments. Run `python scripts/review_ledger.py --pending` with GitHub access to list unlinked comments on #442–449. Verify the cited department and candidate ID before recording a link and a brief paraphrase in `results/national_300_semantic_audit/review_events.jsonl`. Keep earlier events. Use `claim`, `opinion`, `objection`, `revision` or `decision`. The last two require a reviewed PR reference. Include the changed premise and disposition in the note. A link to a claim or proof alone leaves the legal classification open. Regenerate with `python scripts/review_ledger.py`, then run it with `--check`.
 
-The review queue in `python scripts/repo_rsi_digest.py --hours 168` distinguishes stale approvals, conflicts and unknown states. Check the latest commit, threads and CI. PR triage runs on PR events with trusted main code, and a scheduled job backfills missing track labels; preview a single PR with `python scripts/repo_rsi_digest.py --governance-item NUMBER --dry-run`, or backfill `merge-gate` for all open non-draft PRs with `python scripts/repo_rsi_digest.py --merge-gate-backfill --dry-run` (or run `pr-governance.yml`'s `workflow_dispatch` with its default `dry_run=true`). Until the ruleset requires `merge-gate`, it is advisory; maintainers still check blocking labels such as `do-not-merge` manually.
+The review queue in `python scripts/repo_rsi_digest.py --hours 168` distinguishes stale approvals, conflicts and unknown states. Check the latest commit, threads and CI.
+
+**Before the dedicated workflow is deployed**, `triage-and-label.yml` starts triage when a Verify run is requested. Use `python scripts/repo_rsi_digest.py --triage-item NUMBER --dry-run` to preview labels for one item.
+
+**Once `pr-governance.yml` is deployed**, non-draft PR events trigger governance directly. A scheduled job still checks for missing track labels.
+
+- Use `python scripts/repo_rsi_digest.py --governance-item NUMBER --dry-run` to preview actions for one PR.
+- Use `python scripts/repo_rsi_digest.py --merge-gate-backfill --dry-run` to preview status updates for all open non-draft PRs.
+- For the same preview in a manual run, select `backfill_merge_gate` and keep the default `dry_run=true`.
+
+These previews leave GitHub unchanged. Until the ruleset requires `merge-gate`, maintainers must still check blocking labels such as `do-not-merge` manually.

@@ -200,4 +200,14 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
 
 从[追踪表](../reports/national_300_semantic_audit/review-ledger.md)查候选、模型和意见。有 GitHub 访问权限时运行 `python scripts/review_ledger.py --pending`，列出 #442–449 尚未关联的评论。核对部门、条目和候选编号后，在 `results/national_300_semantic_audit/review_events.jsonl` 追加链接信息与意见摘要，保留既往记录。类型可用 `claim`（认领）、`opinion`（意见）、`objection`（异议）、`revision`（模型修订）、`decision`（复核处置）。后两者须关联经审查的 PR，并写明改变的前提和处理结果。认领或证明链接本身不决定法学定性。运行 `python scripts/review_ledger.py` 生成表格，再加 `--check` 校验。
 
-`python scripts/repo_rsi_digest.py --hours 168` 的审查队列区分旧版本批准、合并冲突与状态未知。合入前核实最新提交、审查对话及 CI。PR 自动分流在 PR 事件上以主干代码处理，并由定时任务补查缺少赛道标签的 PR；手动预览用 `python scripts/repo_rsi_digest.py --governance-item 编号 --dry-run`，全量刷新 `merge-gate` 用 `python scripts/repo_rsi_digest.py --merge-gate-backfill --dry-run`（或在 `pr-governance.yml` 的 `workflow_dispatch` 中保持默认 `dry_run=true`）。规则集把 `merge-gate` 设为必需检查前，它只是状态信号；`do-not-merge` 等阻塞标签的合入判断仍由维护者人工核对。
+`python scripts/repo_rsi_digest.py --hours 168` 的审查队列区分旧版本批准、合并冲突与状态未知。合入前核实最新提交、审查对话及 CI。
+
+**独立治理工作流部署前**，`triage-and-label.yml` 在 Verify 工作流收到运行请求时触发分流。用 `python scripts/repo_rsi_digest.py --triage-item 编号 --dry-run` 预览指定 Issue 或 PR 的标签。
+
+**部署 `pr-governance.yml` 后**，非草稿 PR 事件直接触发治理，定时任务继续补查缺少赛道标签的 PR。
+
+- 用 `python scripts/repo_rsi_digest.py --governance-item 编号 --dry-run` 预览单个 PR 的处理结果。
+- 用 `python scripts/repo_rsi_digest.py --merge-gate-backfill --dry-run` 预览所有开放非草稿 PR 的状态回填。
+- 手动调度时选中 `backfill_merge_gate` 并保留默认的 `dry_run=true` 也可预览同一批状态。
+
+以上预览均不写入 GitHub。规则集将 `merge-gate` 设为必需检查前，维护者仍须人工核对 `do-not-merge` 等阻塞标签。

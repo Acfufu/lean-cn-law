@@ -112,7 +112,11 @@
 <h2 id="sec-8">法学复核追踪</h2>
 <p>收到转交意见，先与本人确认可公开的文字和署名方式。把公开链接、处置理由和后续修订回传给本人。私下交流和工具备料留在台账之外，独立意见和正式采纳按<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/review/README.md" target="_blank" rel="noopener">复核规范</a>核实。疑似误报要追查共享前提，复跑原例和正例，列出受影响编号、应保持不变的对照组及未决异议。</p>
 <p>从<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/national_300_semantic_audit/review-ledger.md" target="_blank" rel="noopener">追踪表</a>查候选、模型和意见。有 GitHub 访问权限时运行 <code>python scripts/review_ledger.py --pending</code>，列出 #442–449 尚未关联的评论。核对部门、条目和候选编号后，在 <code>results/national_300_semantic_audit/review_events.jsonl</code> 追加链接信息与意见摘要，保留既往记录。类型可用 <code>claim</code>（认领）、<code>opinion</code>（意见）、<code>objection</code>（异议）、<code>revision</code>（模型修订）、<code>decision</code>（复核处置）。后两者须关联经审查的 PR，并写明改变的前提和处理结果。认领或证明链接本身不决定法学定性。运行 <code>python scripts/review_ledger.py</code> 生成表格，再加 <code>--check</code> 校验。</p>
-<p><code>python scripts/repo_rsi_digest.py --hours 168</code> 的审查队列区分旧版本批准、合并冲突与状态未知。合入前核实最新提交、审查对话及 CI。PR 自动分流在 PR 事件上以主干代码处理，并由定时任务补查缺少赛道标签的 PR；手动预览用 <code>python scripts/repo_rsi_digest.py --governance-item 编号 --dry-run</code>，全量刷新 <code>merge-gate</code> 用 <code>python scripts/repo_rsi_digest.py --merge-gate-backfill --dry-run</code>（或在 <code>pr-governance.yml</code> 的 <code>workflow_dispatch</code> 中保持默认 <code>dry_run=true</code>）。规则集把 <code>merge-gate</code> 设为必需检查前，它只是状态信号；<code>do-not-merge</code> 等阻塞标签的合入判断仍由维护者人工核对。</p>
+<p><code>python scripts/repo_rsi_digest.py --hours 168</code> 的审查队列区分旧版本批准、合并冲突与状态未知。合入前核实最新提交、审查对话及 CI。</p>
+<p><strong>独立治理工作流部署前</strong>，<code>triage-and-label.yml</code> 在 Verify 工作流收到运行请求时触发分流。用 <code>python scripts/repo_rsi_digest.py --triage-item 编号 --dry-run</code> 预览指定 Issue 或 PR 的标签。</p>
+<p><strong>部署 <code>pr-governance.yml</code> 后</strong>，非草稿 PR 事件直接触发治理，定时任务继续补查缺少赛道标签的 PR。</p>
+<ul><li>用 <code>python scripts/repo_rsi_digest.py --governance-item 编号 --dry-run</code> 预览单个 PR 的处理结果。</li><li>用 <code>python scripts/repo_rsi_digest.py --merge-gate-backfill --dry-run</code> 预览所有开放非草稿 PR 的状态回填。</li><li>手动调度时选中 <code>backfill_merge_gate</code> 并保留默认的 <code>dry_run=true</code> 也可预览同一批状态。</li></ul>
+<p>以上预览均不写入 GitHub。规则集将 <code>merge-gate</code> 设为必需检查前，维护者仍须人工核对 <code>do-not-merge</code> 等阻塞标签。</p>
     </article>
   </main>
 
