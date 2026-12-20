@@ -961,6 +961,33 @@ class ReviewEvidenceV2Tests(unittest.TestCase):
         self.assertTrue(meta_cleared["independent_converged_head"])
         self.assertEqual(meta_cleared["high_impact_audit"], "VERIFIED")
 
+    def test_chinese_objections_remain_visible_across_punctuation(self):
+        key = "- **高影响基建**："
+        original = next(line for line in AUDIT_V2_ZH_HIGH_IMPACT.splitlines() if line.startswith(key))
+        for status, expected in (
+            ("通过（阻塞！请修正）", "CHANGES_REQUIRED"),
+            ("通过 — 未核实、阻塞！", "CHANGES_REQUIRED"),
+            ("通过 — **阻塞**? 必须复核", "CHANGES_REQUIRED"),
+            ("通过 — 『未核实』", None),
+            ("通过 — *阻塞*！请修正", "CHANGES_REQUIRED"),
+            ("通过 — _未核实_！缺原文", None),
+            ("通过 — ***未核实***、__阻塞__！", "CHANGES_REQUIRED"),
+            ("通过 — 无*阻塞*风险。", "CONVERGED"),
+            ("通过 — 未核实！请补证", None),
+            ("通过 — 无阻塞风险，已排除未核实项。", "CONVERGED"),
+            ("通过 — 无**阻塞**风险。", "CONVERGED"),
+        ):
+            body = AUDIT_V2_ZH_HIGH_IMPACT.replace(original, key + status)
+            with self.subTest(status=status):
+                self.assertEqual(rsi._audit_verdict(body, HEAD), expected)
+                for order in ((body, AUDIT_V2_ZH_HIGH_IMPACT), (AUDIT_V2_ZH_HIGH_IMPACT, body)):
+                    meta = rsi._review_metadata(
+                        self.node(*(self.review(login=str(i), body=text) for i, text in enumerate(order))),
+                        files=[".agents/skills/lean-cn-law-pr-review/protocol.md"],
+                        files_complete=True,
+                    )
+                    self.assertEqual(meta["independent_converged_head"], expected == "CONVERGED")
+
     def test_chinese_status_tokens_and_micro_objections_fail_closed(self):
         hi_line = "- **高影响基建**：通过 — 已核对在途开放 PR 路径重叠与过渡兼容性，确认无阻塞风险。"
         hi_files = [".agents/skills/lean-cn-law-pr-review/protocol.md"]

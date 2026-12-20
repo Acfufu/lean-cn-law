@@ -1925,13 +1925,15 @@ _AUDIT_SLASH_UNVERIFIED = re.compile(
 )
 # Standalone Chinese status words embedded in a PASS rationale count as objections;
 # negated prose such as 无阻塞风险 / 不存在未核实项 has no standalone token and stays PASS.
-_AUDIT_ZH_TOKEN_SEP = r"[\s\u3000—–\-:：。，,.;；/／|｜（()）\[\]【】]"
-_AUDIT_ZH_BLOCK = re.compile(
-    r"(?:^|" + _AUDIT_ZH_TOKEN_SEP + r")(?:\*\*|__)?阻塞(?:\*\*|__)?(?=$|" + _AUDIT_ZH_TOKEN_SEP + r")"
-)
-_AUDIT_ZH_UNVERIFIED = re.compile(
-    r"(?:^|" + _AUDIT_ZH_TOKEN_SEP + r")(?:\*\*|__)?未核实(?:\*\*|__)?(?=$|" + _AUDIT_ZH_TOKEN_SEP + r")"
-)
+def _zh_objection_token(word: str) -> re.Pattern:
+    # Bold, italic or combined emphasis may wrap the token, but the
+    # surrounding text (including a negation) is outside the markup.
+    emphasis = r"(?:\*{1,3}|_{1,3})?"
+    return re.compile(r"(?<![\w*])" + emphasis + word + emphasis + r"(?![\w*])")
+
+
+_AUDIT_ZH_BLOCK = _zh_objection_token("阻塞")
+_AUDIT_ZH_UNVERIFIED = _zh_objection_token("未核实")
 _AUDIT_V2_SCOPE = re.compile(r"^\*\*(?:Scope|审查范围)\*\*[:：][ \t]*(.*)$")
 _AUDIT_V2_SCOPE_SPLIT = re.compile(r"[,，、]")
 _AUDIT_V2_HIGH_IMPACT = re.compile(r"^\*\*(?:High-Impact|高影响基建)\*\*[:：][ \t]*(.*)$")
