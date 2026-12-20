@@ -139,6 +139,33 @@ class GovernOrchestrationTests(unittest.TestCase):
                     "token", dry_run=False,
                 )
 
+    def test_queued_full_and_gate_only_events_converge_in_either_order(self):
+        # The preceding run is scanning a stale PR. Both waiting events
+        # must operate on the new live head, regardless of dispatch order.
+        for refresh in pg.GOVERNANCE_GATE_ONLY_ACTIONS:
+            for actions in itertools.permutations(("synchronize", refresh)):
+                live = make_pr(sha=SHA2, labels=["documentation"])
+
+                def apply(repo, number, planned, token, *, dry_run):
+                    live["labels"].extend({"name": name} for name in planned)
+                    return planned
+
+                with (
+                    self.subTest(actions=actions),
+                    patch.object(pg, "_gh_request", return_value=(live, {})),
+                    patch.object(pg, "fetch_pr_files", return_value=["AGENTS.md"]) as files,
+                    patch.object(pg, "apply_labels_to_item", side_effect=apply),
+                    patch.object(pg, "post_merge_gate") as gate,
+                    patch.object(pg, "report_duplicate_work") as overlap,
+                ):
+                    for action in actions:
+                        path = event_path(self, {"action": action, "number": 7, "pull_request": make_pr()})
+                        pg.run_governance_event(path, "o/r", "token")
+                    files.assert_called_once()
+                    overlap.assert_called_once()
+                    self.assertIn(pg.LABEL_OWNER_DECISION, pg._extract_label_names(live))
+                    self.assertEqual(gate.call_args.args[1:3], (SHA2, "failure"))
+
     def test_opened_event_labels_gates_and_warns(self):
         pr = make_pr(title="核验《海商法》")
         labeled = make_pr(title="核验《海商法》", labels=["needs-legal-review"])
@@ -855,11 +882,16 @@ class PrGovernanceWorkflowSecurityTests(unittest.TestCase):
         self.assertIn("github.event.pull_request.state == 'open' &&", self.text)
         self.assertIn("github.event.pull_request.draft == false", self.text)
         self.assertIn("workflow_dispatch:", self.text)
+
+    def test_label_refresh_cannot_displace_pending_full_governance(self):
+        # The default queue replaces the one pending run even when the
+        # in-progress job is protected. Both event types use this group.
         group = self.text.split("\nconcurrency:\n")[1].split("\njobs:")[0]
         self.assertIn("pr-governance-${{", group)
         self.assertIn("github.event.pull_request.number ||", group)
         self.assertIn("format('dispatch-{0}', github.run_id)", group)
-        self.assertIn("cancel-in-progress: false", group)
+        self.assertRegex(group, r"(?m)^  queue: max[ \t]*$")
+        self.assertRegex(group, r"(?m)^  cancel-in-progress: false[ \t]*$")
 
     def test_checkout_is_trusted_main_and_never_pr_head(self):
         self.assertIn("ref: main", self.text)

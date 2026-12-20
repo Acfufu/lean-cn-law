@@ -43,13 +43,15 @@ permissions:
   statuses: write
 
 concurrency:
-  # Serialize PR-event writes per PR. Manual runs stay independent; their
-  # merge-gate writes re-read the live head and labels before and after each
-  # write and reconcile any drift, so concurrent label events still converge.
+  # A label-only refresh must not replace a waiting full classification
+  # (e.g. synchronize during an overlap scan). Keep the per-PR writer
+  # serialized and retain pending runs up to the Actions queue limit.
+  # Manual runs have their own groups. All runs reconcile live gate state.
   group: >-
     pr-governance-${{
       github.event.pull_request.number ||
       format('dispatch-{0}', github.run_id) }}
+  queue: max
   cancel-in-progress: false
 
 jobs:
