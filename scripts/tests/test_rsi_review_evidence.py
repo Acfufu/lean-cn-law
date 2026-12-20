@@ -1013,6 +1013,61 @@ class ReviewEvidenceV2Tests(unittest.TestCase):
                     )
                     self.assertEqual(meta["independent_converged_head"], expected == "CONVERGED")
 
+    def test_bold_key_suffix_is_scanned_independently_of_separator(self):
+        original = "- 后续可将审查模板契约校验纳入常规文档可读性测试。"
+        for marker, suffix, expected in (
+            ("-", "——阻塞！缺原文", "CHANGES_REQUIRED"),
+            ("1.", "【阻塞】请补回归", "CHANGES_REQUIRED"),
+            ("+", "【未核实】缺原文", None),
+            ("*", "→「**未核实**」", None),
+            ("2)", "…UNVERIFIED / BLOCK", "CHANGES_REQUIRED"),
+            ("-", "建议后续完善。", "CONVERGED"),
+        ):
+            bullet = f"{marker} **证据**{suffix}"
+            body = AUDIT_V2_ZH_HIGH_IMPACT.replace(original, bullet)
+            with self.subTest(bullet=bullet):
+                self.assertEqual(rsi._audit_verdict(body, HEAD), expected)
+                for order in ((body, AUDIT_V2_ZH_HIGH_IMPACT), (AUDIT_V2_ZH_HIGH_IMPACT, body)):
+                    meta = rsi._review_metadata(
+                        self.node(*(self.review(login=str(i), body=text) for i, text in enumerate(order))),
+                        files=[".agents/skills/lean-cn-law-pr-review/protocol.md"],
+                        files_complete=True,
+                    )
+                    self.assertEqual(meta["independent_converged_head"], expected == "CONVERGED")
+                    self.assertEqual(meta["has_current_head_objection"], expected != "CONVERGED")
+
+        # Noncanonical separators cannot provide positive evidence.
+        for value in ("【通过】已确认", "——PASS — verified"):
+            text = AUDIT_V2_ZH_HIGH_IMPACT.replace("**高影响基建**：通过", "**高影响基建**" + value)
+            self.assertNotEqual(rsi._audit_verdict(text, HEAD), "CONVERGED")
+
+    def test_chinese_denials_apply_to_a_single_status_across_emphasis(self):
+        key = "- **高影响基建**："
+        original = next(line for line in AUDIT_V2_ZH_HIGH_IMPACT.splitlines() if line.startswith(key))
+        for gap in ("", " ", "　"):
+            for sentence, expected in (
+                ("已确认无{0}**阻塞**{0}风险。", "CONVERGED"),
+                ("不存在{0}__*未核实*__{0}项。", "CONVERGED"),
+                ("存在{0}**阻塞**{0}风险。", "CHANGES_REQUIRED"),
+                ("仍有{0}_未核实_{0}事项。", None),
+                ("并非无{0}**阻塞**{0}风险。", "CHANGES_REQUIRED"),
+                ("无{0}*阻塞*{0}风险，但 **未核实**！", None),
+                ("无{0}**阻塞**{0}风险。另项：**阻塞**！", "CHANGES_REQUIRED"),
+                ("本次未发现{0}**阻塞**{0}风险。", "CONVERGED"),
+                ("本次不存在{0}**未核实**{0}项。", "CONVERGED"),
+                ("当前无{0}**阻塞**{0}风险。", "CONVERGED"),
+                ("仅有非{0}**阻塞**{0}建议。", "CONVERGED"),
+                ("并非{0}无{0}**阻塞**{0}风险。", "CHANGES_REQUIRED"),
+                ("尚不能{0}确认无{0}**阻塞**{0}风险。", "CHANGES_REQUIRED"),
+                ("无。{0}**阻塞**！", "CHANGES_REQUIRED"),
+                ("无法确认无{0}**阻塞**{0}风险。", "CHANGES_REQUIRED"),
+                ("没有{0}***未核实***{0}项。", "CONVERGED"),
+            ):
+                value = key + "通过 — " + sentence.format(gap)
+                with self.subTest(value=value):
+                    body = AUDIT_V2_ZH_HIGH_IMPACT.replace(original, value)
+                    self.assertEqual(rsi._audit_verdict(body, HEAD), expected)
+
     def test_chinese_status_tokens_and_micro_objections_fail_closed(self):
         hi_line = "- **高影响基建**：通过 — 已核对在途开放 PR 路径重叠与过渡兼容性，确认无阻塞风险。"
         hi_files = [".agents/skills/lean-cn-law-pr-review/protocol.md"]
