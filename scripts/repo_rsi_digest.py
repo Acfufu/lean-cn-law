@@ -1736,13 +1736,45 @@ def _gh_paginate(url: str, token: str, *, updated_since: datetime | None = None)
     return items
 
 
-def fetch_pr_files(repo: str, number: int, token: str) -> list[str]:
+@dataclass(frozen=True)
+class PrFileChanges:
+    """One destination per REST file record, plus the paths removed by renames."""
+
+    destinations: tuple[str, ...]
+    renamed_from: dict[str, str]
+    count: int
+
+    @property
+    def paths(self) -> list[str]:
+        return list(dict.fromkeys((*self.destinations, *self.renamed_from.values())))
+
+    def complete_for(self, expected: object) -> bool:
+        return type(expected) is int and expected == self.count == len(set(self.destinations))
+
+
+def _pr_file_changes(entries: list[Any]) -> PrFileChanges:
+    destinations: list[str] = []
+    renamed_from: dict[str, str] = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        name = entry.get("filename")
+        path = _normalize_repo_path(name) if isinstance(name, str) else ""
+        if entry.get("status") == "renamed":
+            old = entry.get("previous_filename")
+            previous = _normalize_repo_path(old) if isinstance(old, str) else ""
+            if not previous or not path or previous == path:
+                raise ValueError("Missing or invalid rename endpoint in PR files")
+            renamed_from[path] = previous
+        if path:
+            destinations.append(path)
+    return PrFileChanges(tuple(destinations), renamed_from, len(entries))
+
+
+def fetch_pr_files(repo: str, number: int, token: str) -> list[Any]:
+    """Fetch one REST record per file. A rename can contribute two affected paths."""
     url = f"{API_BASE}/repos/{repo}/pulls/{number}/files?per_page=100"
-    entries = _gh_paginate(url, token)
-    return [
-        entry["filename"] for entry in entries
-        if isinstance(entry, dict) and isinstance(entry.get("filename"), str) and entry["filename"]
-    ]
+    return _gh_paginate(url, token)
 
 
 def fetch_repo_labels(repo: str, token: str) -> set[str]:
@@ -1816,8 +1848,8 @@ def run_triage_event(
         number = int(pr["number"])
         existing = _extract_label_names(pr)
         head_ref = str((pr.get("head") or {}).get("ref", ""))
-        changed_files = fetch_pr_files(repo, number, token)
-        planned = classify_pr(changed_files, existing, head_ref=head_ref)
+        changed_files = _pr_file_changes(fetch_pr_files(repo, number, token))
+        planned = classify_pr(changed_files.paths, existing, head_ref=head_ref)
         return apply_labels_to_item(repo, number, planned, token, dry_run=dry_run)
 
     print(f"Event {event_name!r} is not handled by triage; no action taken.")
@@ -1841,8 +1873,8 @@ def run_triage_item(
         if pr_meta.get("draft") or pr_meta.get("state") == "closed":
             return []
         head_ref = str((pr_meta.get("head") or {}).get("ref", ""))
-        changed_files = fetch_pr_files(repo, item_number, token)
-        planned = classify_pr(changed_files, existing, head_ref=head_ref)
+        changed_files = _pr_file_changes(fetch_pr_files(repo, item_number, token))
+        planned = classify_pr(changed_files.paths, existing, head_ref=head_ref)
     else:
         planned = classify_issue(str(item.get("title", "")), str(item.get("body") or ""), existing)
     return apply_labels_to_item(repo, item_number, planned, token, dry_run=dry_run)
@@ -2062,7 +2094,7 @@ query($owner:String!, $name:String!, $cursor:String) {
         files(first:100) {
           totalCount
           pageInfo { hasNextPage }
-          nodes { path }
+          nodes { path changeType }
         }
       }
     }
@@ -2087,6 +2119,18 @@ def _sweep_node_files(files_conn: Any, changed_files: Any) -> tuple[list[str], b
         and total == changed_files == len(nodes) == len(set(paths))
     )
     return paths, complete
+
+
+def _renamed_sources(repo: str, number: int, paths: set[str], renamed: set[str], token: str) -> set[str]:
+    """GraphQL omits the prior name. Require matching REST records before clearing a warning."""
+    data, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}/files?per_page=100", token)
+    if not isinstance(data, list):
+        raise ValueError("Invalid PR file list")
+    files = _pr_file_changes(data)
+    if (not files.complete_for(len(paths)) or set(files.destinations) != paths
+            or set(files.renamed_from) != renamed):
+        raise ValueError("PR file list changed during rename lookup")
+    return set(files.renamed_from.values())
 
 
 def find_path_overlaps(
@@ -2114,6 +2158,8 @@ def find_path_overlaps(
     seen_numbers: set[int] = set()
     complete = True
     cursor: str | None = None
+    # Bound extra REST calls separately. No per-PR requests for ordinary changes.
+    rename_budget = MAX_DUPLICATE_SWEEP_PAGES
     for _ in range(MAX_DUPLICATE_SWEEP_PAGES):
         variables: dict[str, Any] = {"owner": owner, "name": name}
         if cursor:
@@ -2156,7 +2202,22 @@ def find_path_overlaps(
             paths, files_complete = _sweep_node_files(node.get("files"), node.get("changedFiles"))
             if not files_complete:
                 complete = False
-            shared = current & {_normalize_repo_path(path) for path in paths}
+            touched = {_normalize_repo_path(path) for path in paths}
+            if files_complete:
+                renamed = {
+                    _normalize_repo_path(entry["path"]) for entry in node["files"]["nodes"]
+                    if entry.get("changeType") == "RENAMED"
+                }
+                if renamed and rename_budget:
+                    rename_budget -= 1
+                    try:
+                        touched.update(_renamed_sources(repo, number, touched, renamed, token))
+                    except (RuntimeError, ValueError) as error:
+                        print(f"Rename lookup incomplete on #{number}: {error}", file=sys.stderr)
+                        complete = False
+                elif renamed:
+                    complete = False
+            shared = current & touched
             if shared:
                 overlaps[number] = sorted(shared.union(overlaps.get(number, ())))
         page_info = connection.get("pageInfo") or {}
@@ -2287,7 +2348,7 @@ def report_duplicate_work(
     repo: str,
     number: int,
     title: str,
-    files: list[str],
+    files: PrFileChanges,
     token: str,
     *,
     dry_run: bool = False,
@@ -2310,7 +2371,7 @@ def report_duplicate_work(
                     "statutes": sorted(own_statutes[law_id] for law_id in shared),
                     "files": [],
                 }
-    current_files = {_normalize_repo_path(path) for path in files if path}
+    current_files = set(files.paths)
     complete = True
     if current_files:
         overlaps, complete = find_path_overlaps(
@@ -2322,8 +2383,7 @@ def report_duplicate_work(
     if source_pr is not None:
         # The current PR is excluded from the GraphQL sweep. Its own REST
         # listing can also be truncated or repeat paths across pages.
-        count = source_pr.get("changed_files")
-        complete = complete and type(count) is int and count == len(files) == len(current_files)
+        complete = complete and files.complete_for(source_pr.get("changed_files"))
     return sync_duplicate_comment(
         repo, number, matches, token, complete=complete, dry_run=dry_run, source_pr=source_pr
     )
@@ -2348,10 +2408,9 @@ def govern_pr(
     existing = _extract_label_names(pr)
     added: list[str] = []
     gate_only = action in GOVERNANCE_GATE_ONLY_ACTIONS
-    changed_files: list[str] = []
     if not gate_only:
-        changed_files = fetch_pr_files(repo, number, token)
-        planned = classify_pr(changed_files, existing, head_ref=head_ref)
+        changed_files = _pr_file_changes(fetch_pr_files(repo, number, token))
+        planned = classify_pr(changed_files.paths, existing, head_ref=head_ref)
         added = apply_labels_to_item(repo, number, planned, token, dry_run=dry_run)
     if dry_run:
         # Preview from the labels that would exist after this run without writing.
@@ -3322,8 +3381,11 @@ def fetch_live_snapshot(
         files: list[str] = []
         files_complete = False
         if file_fetches < max_pr_file_fetches:
-            files = fetch_pr_files(repo, int(pr["number"]), token)
-            files_complete = len(files) < 3000
+            changes = _pr_file_changes(fetch_pr_files(repo, int(pr["number"]), token))
+            files = changes.paths
+            # REST caps records, not the number of paths touched by renames.
+            expected = pr.get("changed_files", changes.count)
+            files_complete = changes.count < 3000 and changes.complete_for(expected)
             file_fetches += 1
         node = pr_nodes.get((pr["number"], (pr.get("head") or {}).get("sha")))
         meta = (
@@ -3359,7 +3421,7 @@ def fetch_live_snapshot(
     for pr in merged_recent:
         files = []
         if file_fetches < max_pr_file_fetches + 20:
-            files = fetch_pr_files(repo, int(pr["number"]), token)
+            files = _pr_file_changes(fetch_pr_files(repo, int(pr["number"]), token)).paths
             file_fetches += 1
         merged_out.append(
             {

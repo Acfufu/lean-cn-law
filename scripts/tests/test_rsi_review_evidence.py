@@ -626,7 +626,7 @@ class ReviewEvidenceV2Tests(unittest.TestCase):
             with self.subTest(budget=budget, fetched=fetched):
                 with patch.object(rsi, "_gh_paginate", side_effect=[rest, [], []]), patch.object(
                     rsi, "_gh_request", return_value=(graphql, {})
-                ), patch.object(rsi, "fetch_pr_files", return_value=fetched):
+                ), patch.object(rsi, "fetch_pr_files", return_value=[{"filename": p} for p in fetched]):
                     snap = rsi.fetch_live_snapshot(rsi.DEFAULT_REPO, "test-token", max_pr_file_fetches=budget)
                 pr = snap["open_prs"][0]
                 self.assertFalse(pr["independent_converged_head"])
@@ -649,7 +649,7 @@ class ReviewEvidenceV2Tests(unittest.TestCase):
         rest = [{"number": n, "head": {"sha": HEAD}} for n in pr_nums]
         with patch.object(rsi, "_gh_paginate", side_effect=[rest, [], []]), patch.object(
             rsi, "_gh_request", return_value=(graphql, {})
-        ), patch.object(rsi, "fetch_pr_files", return_value=["docs/ROADMAP.md"]):
+        ), patch.object(rsi, "fetch_pr_files", return_value=[{"filename": "docs/ROADMAP.md"}]):
             snapshot = rsi.fetch_live_snapshot(rsi.DEFAULT_REPO, "test-token", max_pr_file_fetches=40)
         by_num = {pr["number"]: pr for pr in snapshot["open_prs"]}
         self.assertTrue(by_num[40]["files_complete"])

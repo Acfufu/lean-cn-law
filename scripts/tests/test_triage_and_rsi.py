@@ -618,7 +618,7 @@ class RSIDigestTests(unittest.TestCase):
         ]
         with patch.object(rsi, "datetime", wraps=datetime) as clock, patch.object(
             rsi, "_gh_paginate", side_effect=[[], [], rows]
-        ) as paginate, patch.object(rsi, "fetch_pr_files", return_value=["CnLaw.lean"]) as files:
+        ) as paginate, patch.object(rsi, "fetch_pr_files", return_value=[{"filename": "CnLaw.lean"}]) as files:
             clock.now.return_value = now
             snapshot = rsi.fetch_live_snapshot(rsi.DEFAULT_REPO, "token", max_pr_file_fetches=0)
         self.assertEqual(paginate.call_args.kwargs["updated_since"],

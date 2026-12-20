@@ -16,6 +16,14 @@ SHA = "a" * 40
 SHA2 = "b" * 40
 
 
+def file_rows(paths):
+    return [{"filename": path} for path in paths]
+
+
+def changes(paths):
+    return pg._pr_file_changes(file_rows(paths))
+
+
 def law_id(short_title):
     _, aliases = pg._statute_index()
     for _, (law, short) in aliases.items():
@@ -153,7 +161,7 @@ class GovernOrchestrationTests(unittest.TestCase):
                 with (
                     self.subTest(actions=actions),
                     patch.object(pg, "_gh_request", return_value=(live, {})),
-                    patch.object(pg, "fetch_pr_files", return_value=["AGENTS.md"]) as files,
+                    patch.object(pg, "fetch_pr_files", return_value=file_rows(["AGENTS.md"])) as files,
                     patch.object(pg, "apply_labels_to_item", side_effect=apply),
                     patch.object(pg, "post_merge_gate") as gate,
                     patch.object(pg, "report_duplicate_work") as overlap,
@@ -174,7 +182,7 @@ class GovernOrchestrationTests(unittest.TestCase):
         with patch.object(pg, "_gh_request", side_effect=[
                     (pr, {}), (labeled, {}), (labeled, {}),
                 ]), \
-                patch.object(pg, "fetch_pr_files", return_value=files), \
+                patch.object(pg, "fetch_pr_files", return_value=file_rows(files)), \
                 patch.object(pg, "apply_labels_to_item", return_value=["needs-legal-review"]) as label, \
                 patch.object(pg, "post_merge_gate") as gate, \
                 patch.object(pg, "report_duplicate_work", return_value="created") as dup:
@@ -188,8 +196,50 @@ class GovernOrchestrationTests(unittest.TestCase):
             dry_run=False,
         )
         dup.assert_called_once_with(
-            "o/r", 7, "核验《海商法》", files, "token", dry_run=False, source_pr=pr
+            "o/r", 7, "核验《海商法》", changes(files), "token", dry_run=False, source_pr=pr
         )
+
+    def test_rename_and_delete_add_escalate_equally_in_both_directions(self):
+        for protected, label in (
+            ("GOVERNANCE.md", pg.LABEL_OWNER_DECISION),
+            ("docs/en/amendment-proposals.md", pg.LABEL_LEGAL_REVIEW),
+        ):
+            for old, new in itertools.permutations((protected, "docs/archive/example.md")):
+                for entries in (
+                    [{"filename": new, "status": "renamed", "previous_filename": old}],
+                    [{"filename": new, "status": "added"}, {"filename": old, "status": "removed"}],
+                ):
+                    pr = dict(make_pr(), changed_files=len(entries))
+                    def apply(repo, number, labels, token, *, dry_run):
+                        pr["labels"].extend({"name": name} for name in labels)
+                        return labels
+
+                    with (
+                        self.subTest(entries=entries),
+                        patch.object(pg, "_gh_paginate", return_value=entries),
+                        patch.object(pg, "_gh_request", return_value=(pr, {})),
+                        patch.object(pg, "apply_labels_to_item", side_effect=apply),
+                        patch.object(pg, "post_merge_gate") as gate,
+                        patch.object(pg, "find_path_overlaps", return_value=({}, True)) as sweep,
+                        patch.object(pg, "sync_duplicate_comment") as sync,
+                    ):
+                        added = pg.govern_pr("o/r", 7, "token", action="synchronize")
+                    self.assertIn(label, added)
+                    self.assertEqual(gate.call_args.args[2], "failure")
+                    self.assertEqual(sweep.call_args.args[2], {old, new})
+                    self.assertTrue(sync.call_args.kwargs["complete"])
+
+    def test_rename_record_count_and_missing_source(self):
+        row = {"filename": "b.md", "previous_filename": "a.md", "status": "renamed"}
+        chain = pg._pr_file_changes([row, dict(row, filename="c.md", previous_filename="b.md")])
+        self.assertEqual(set(chain.paths), {"a.md", "b.md", "c.md"})
+        self.assertTrue(chain.complete_for(2))
+        self.assertFalse(chain.complete_for(3))
+        self.assertFalse(pg._pr_file_changes([row, row]).complete_for(2))
+        self.assertEqual(pg._pr_file_changes([dict(row, status="copied")]).paths, ["b.md"])
+        with patch.object(pg, "_gh_paginate", return_value=[dict(row, previous_filename=None)]):
+            with self.assertRaises(ValueError):
+                pg._pr_file_changes(pg.fetch_pr_files("o/r", 7, "token"))
 
     def test_only_fresh_complete_evidence_can_clear_an_existing_reminder(self):
         initial = dict(make_pr(), changed_files=1, base={"sha": SHA2})
@@ -220,7 +270,7 @@ class GovernOrchestrationTests(unittest.TestCase):
             with (
                 self.subTest(case=case),
                 patch.object(pg, "_gh_request", side_effect=request),
-                patch.object(pg, "fetch_pr_files", return_value=paths),
+                patch.object(pg, "fetch_pr_files", return_value=file_rows(paths)),
                 patch.object(pg, "apply_labels_to_item", return_value=[]),
                 patch.object(pg, "reconcile_merge_gate", return_value="success"),
                 patch.object(pg, "find_path_overlaps", return_value=({}, True)),
@@ -247,7 +297,7 @@ class GovernOrchestrationTests(unittest.TestCase):
         pr = make_pr()
         path = event_path(self, {"action": "synchronize", "number": 7, "pull_request": {"number": 7}})
         with patch.object(pg, "_gh_request", return_value=(pr, {})), \
-                patch.object(pg, "fetch_pr_files", return_value=["docs/x.md"]), \
+                patch.object(pg, "fetch_pr_files", return_value=file_rows(["docs/x.md"])), \
                 patch.object(pg, "apply_labels_to_item", return_value=[]) as label, \
                 patch.object(pg, "post_merge_gate") as gate, \
                 patch.object(pg, "report_duplicate_work", return_value="dry-run") as dup:
@@ -259,7 +309,7 @@ class GovernOrchestrationTests(unittest.TestCase):
     def test_bot_branch_skips_duplicate_check_and_never_mutates_labels(self):
         pr = make_pr(ref="bot/sync-status", labels=["track:lean-engineering"])
         with patch.object(pg, "_gh_request", return_value=(pr, {})), \
-                patch.object(pg, "fetch_pr_files", return_value=["scripts/x.py"]), \
+                patch.object(pg, "fetch_pr_files", return_value=file_rows(["scripts/x.py"])), \
                 patch.object(pg, "apply_labels_to_item", return_value=[]) as label, \
                 patch.object(pg, "post_merge_gate") as gate, \
                 patch.object(pg, "report_duplicate_work") as dup:
@@ -541,6 +591,31 @@ class DuplicateDetectionTests(unittest.TestCase):
         self.assertEqual(request.call_args.args[:2], ("POST", f"{pg.API_BASE}/graphql"))
         self.assertEqual(request.call_args.args[3]["variables"], {"owner": "o", "name": "r"})
 
+    def test_overlap_with_old_path_on_another_pr_requires_matching_rest_data(self):
+        node = self.sweep_node(8, ["new.md"])
+        node["files"]["nodes"][0]["changeType"] = "RENAMED"
+        row = {"status": "renamed", "filename": "new.md", "previous_filename": "old.md"}
+        for response, expected, complete in (
+            (([row], {}), {8: ["old.md"]}, True),
+            (([dict(row, filename="drift.md")], {}), {}, False),
+            (([dict(row, previous_filename=None)], {}), {}, False),
+            (([dict(row, status="added")], {}), {}, False),
+            (RuntimeError("unavailable"), {}, False),
+        ):
+            with self.subTest(response=response), patch.object(
+                pg, "_gh_request", side_effect=[self.sweep_page([node]), response]
+            ) as request:
+                result = pg.find_path_overlaps("o/r", 7, {"old.md"}, set(), "token")
+                self.assertEqual(result, (expected, complete))
+                self.assertIn("changeType", request.call_args_list[0].args[3]["query"])
+                self.assertEqual(request.call_args.args[0], "GET")
+        with patch.object(pg, "MAX_DUPLICATE_SWEEP_PAGES", 1), patch.object(
+            pg, "_gh_request", side_effect=[self.sweep_page([node, dict(node, number=9)]), ([row], {})]
+        ):
+            overlaps, complete = pg.find_path_overlaps("o/r", 7, {"new.md"}, set(), "token")
+            self.assertEqual(overlaps, {8: ["new.md"], 9: ["new.md"]})
+            self.assertFalse(complete)
+
     def test_sweep_paginates_open_prs_and_marks_truncated_file_lists_incomplete(self):
         page1 = self.sweep_page(
             [self.sweep_node(8, ["a.md", "docs/decisions.md"], total=150, truncated=True, changed=150)],
@@ -646,7 +721,7 @@ class DuplicateDetectionTests(unittest.TestCase):
                 patch.object(pg, "find_path_overlaps",
                              return_value=({8: shared, 12: shared}, True)) as path, \
                 patch.object(pg, "sync_duplicate_comment", return_value="created") as sync:
-            result = pg.report_duplicate_work("o/r", 7, "核验《海商法》", files, "token")
+            result = pg.report_duplicate_work("o/r", 7, "核验《海商法》", changes(files), "token")
         self.assertEqual(result, "created")
         self.assertEqual(sync.call_args.args[2], {
             8: {"statutes": ["海商法"], "files": shared},
@@ -660,7 +735,7 @@ class DuplicateDetectionTests(unittest.TestCase):
         with patch.object(pg, "fetch_open_pr_metadata") as metadata, \
                 patch.object(pg, "find_path_overlaps", return_value=({12: files}, False)), \
                 patch.object(pg, "sync_duplicate_comment", return_value="created") as sync:
-            result = pg.report_duplicate_work("o/r", 7, "docs: update", files, "token")
+            result = pg.report_duplicate_work("o/r", 7, "docs: update", changes(files), "token")
         self.assertEqual(result, "created")
         metadata.assert_not_called()
         self.assertEqual(
@@ -682,7 +757,7 @@ class DuplicateDetectionTests(unittest.TestCase):
         with patch.object(pg, "_gh_paginate", return_value=[existing]), \
                 patch.object(pg, "_gh_request", return_value=self.sweep_page(nodes)) as request:
             result = pg.report_duplicate_work(
-                "o/r", 7, "docs: update", ["docs/decisions.md"], "token"
+                "o/r", 7, "docs: update", changes(["docs/decisions.md"]), "token"
             )
         self.assertEqual(result, "updated")
         patch_call = request.call_args_list[-1]
@@ -701,7 +776,7 @@ class DuplicateDetectionTests(unittest.TestCase):
         with patch.object(pg, "_gh_paginate", return_value=[existing]), \
                 patch.object(pg, "_gh_request", return_value=self.sweep_page(nodes)) as request:
             result = pg.report_duplicate_work(
-                "o/r", 7, "docs: update", ["docs/decisions.md"], "token"
+                "o/r", 7, "docs: update", changes(["docs/decisions.md"]), "token"
             )
         self.assertEqual(result, "updated")
         body = request.call_args_list[-1].args[3]["body"]
@@ -709,7 +784,7 @@ class DuplicateDetectionTests(unittest.TestCase):
         with patch.object(pg, "_gh_paginate", return_value=[existing]), \
                 patch.object(pg, "_gh_request", side_effect=RuntimeError("rate limited")) as request:
             result = pg.report_duplicate_work(
-                "o/r", 7, "docs: update", ["docs/decisions.md"], "token"
+                "o/r", 7, "docs: update", changes(["docs/decisions.md"]), "token"
             )
         self.assertEqual(result, "unchanged")
         request.assert_called_once()
