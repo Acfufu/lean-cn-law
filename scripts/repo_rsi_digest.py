@@ -655,6 +655,32 @@ def _extract_label_names(item: dict[str, Any]) -> list[str]:
     return out
 
 
+def _governance_label_names(item: Any, *, context: str = "PR") -> list[str]:
+    """Validate label data for merge-gate decisions instead of defaulting to empty.
+
+    ``_extract_label_names`` is lenient for digest statistics. Governance must
+    tell "confirmed no labels" (an explicit empty list) apart from missing or
+    malformed label data, which can never justify a ``merge-gate`` success.
+    """
+    if not isinstance(item, dict):
+        raise RuntimeError(f"{context}: metadata is not an object")
+    labels = item.get("labels")
+    if not isinstance(labels, list):
+        raise RuntimeError(f"{context}: missing or invalid labels list")
+    names: list[str] = []
+    for entry in labels:
+        if isinstance(entry, str):
+            name = entry
+        elif isinstance(entry, dict):
+            name = entry.get("name")
+        else:
+            name = None
+        if not isinstance(name, str) or not name.strip():
+            raise RuntimeError(f"{context}: invalid label entry {entry!r}")
+        names.append(name)
+    return names
+
+
 def _parse_iso_dt(value: str | None) -> datetime | None:
     if not isinstance(value, str) or not value:
         return None
@@ -1783,6 +1809,11 @@ def fetch_repo_labels(repo: str, token: str) -> set[str]:
     return {str(entry["name"]) for entry in entries if isinstance(entry, dict) and "name" in entry}
 
 
+def fetch_open_pull_rows(repo: str, token: str) -> list[Any]:
+    """List open pull requests. Used for backfill candidates and shared-commit scope."""
+    return _gh_paginate(f"{API_BASE}/repos/{repo}/pulls?state=open&per_page=100", token)
+
+
 def apply_labels_to_item(
     repo: str,
     number: int,
@@ -1954,12 +1985,79 @@ def post_merge_gate(
 MERGE_GATE_RECONCILE_ROUNDS = 3
 
 
-def _merge_gate_snapshot(pr: Any) -> tuple[str, str, str] | None:
-    """Return ``(head_sha, state, description)`` for an open non-draft PR."""
+def _scope_label_sets(
+    repo: str,
+    number: int,
+    head_sha: str,
+    target_labels: list[str],
+    token: str,
+    *,
+    scope_rows: list[Any] | None = None,
+) -> list[list[str]]:
+    """Label sets of every open non-draft PR whose head commit is ``head_sha``.
+
+    GitHub commit statuses attach to the commit SHA, so all PRs pointing at
+    that commit share one ``merge-gate`` context.  A success decision must
+    account for blocking labels on every one of them, not only the PR being
+    processed; any malformed row fails loudly instead of being skipped.
+    """
+    label_sets = [target_labels]
+    rows = fetch_open_pull_rows(repo, token) if scope_rows is None else scope_rows
+    for row in rows:
+        if not isinstance(row, dict):
+            raise RuntimeError("Open PR listing entry is not an object")
+        other = row.get("number")
+        if type(other) is not int or other <= 0:
+            raise RuntimeError("Open PR listing entry has no valid number")
+        if other == number:
+            continue
+        state = row.get("state")
+        draft = row.get("draft")
+        if state in {"closed", "merged"}:
+            continue
+        if state != "open" or draft not in (True, False):
+            raise RuntimeError(f"Open PR listing entry #{other} has invalid state or draft")
+        if draft:
+            continue
+        head = row.get("head")
+        row_sha = head.get("sha") if isinstance(head, dict) else None
+        if not isinstance(row_sha, str) or not re.fullmatch(r"[0-9a-f]{40}", row_sha):
+            raise RuntimeError(f"Open PR listing entry #{other} has no valid head sha")
+        if row_sha != head_sha:
+            continue
+        label_sets.append(_governance_label_names(row, context=f"Open PR #{other}"))
+    return label_sets
+
+
+def _merge_gate_snapshot(
+    repo: str,
+    number: int,
+    pr: Any,
+    token: str,
+    *,
+    labels: list[str] | None = None,
+    scope_rows: list[Any] | None = None,
+) -> tuple[str, str, str] | None:
+    """Return ``(head_sha, state, description)`` for an open non-draft PR.
+
+    A PR that already carries a blocking label is ``failure`` on its own;
+    otherwise blocking labels of every open non-draft PR sharing its head
+    commit are merged in (see ``_scope_label_sets``).
+    """
     if not isinstance(pr, dict) or pr.get("state") != "open" or pr.get("draft"):
         return None
     head_sha = str(((pr.get("head") or {}).get("sha")) or "")
-    state, description = merge_gate_status(_extract_label_names(pr))
+    if labels is None:
+        labels = _governance_label_names(pr, context=f"PR #{number}")
+    state, description = merge_gate_status(labels)
+    if state == "failure":
+        return head_sha, state, description
+    combined: list[str] = []
+    for label_set in _scope_label_sets(
+        repo, number, head_sha, labels, token, scope_rows=scope_rows
+    ):
+        combined.extend(label_set)
+    state, description = merge_gate_status(combined)
     return head_sha, state, description
 
 
@@ -1970,31 +2068,42 @@ def reconcile_merge_gate(
     *,
     dry_run: bool = False,
     max_rounds: int = MERGE_GATE_RECONCILE_ROUNDS,
+    scope_rows: list[Any] | None = None,
 ) -> str | None:
     """Write merge-gate from live PR state, then re-read and repair any drift.
 
     Every writer (PR event and manual backfill) goes through this single
     read-write-recheck loop, so a stale snapshot can never leave the last word:
     if the head commit or the labels changed during the write, the next round
-    re-reads them and writes again. Persistent drift fails the run loudly.
+    re-reads them and writes again.  Event runs re-list open pull requests once
+    per round only when the target PR itself has no blocking label (the only
+    case that can write success); backfill passes one listing for the whole
+    sweep to stay within API limits.  Persistent drift fails the run loudly.
     Dry runs only preview from one live read and never write or re-check.
     """
     pr, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
     for _ in range(max_rounds):
-        current = _merge_gate_snapshot(pr)
-        if current is None:
+        if not isinstance(pr, dict) or pr.get("state") != "open" or pr.get("draft"):
             print(f"Skipping merge-gate for PR #{number}: not an open non-draft pull request.")
             return None
-        head_sha, state, description = current
+        head_sha = str(((pr.get("head") or {}).get("sha")) or "")
         if not re.fullmatch(r"[0-9a-f]{40}", head_sha):
             print(f"Skipping merge-gate for PR #{number}: invalid head sha", file=sys.stderr)
             return None
+        target_labels = _governance_label_names(pr, context=f"PR #{number}")
+        round_scope = scope_rows
+        if round_scope is None and merge_gate_status(target_labels)[0] != "failure":
+            round_scope = fetch_open_pull_rows(repo, token)
+        pending = _merge_gate_snapshot(
+            repo, number, pr, token, labels=target_labels, scope_rows=round_scope
+        )
+        head_sha, state, description = pending
         post_merge_gate(repo, head_sha, state, description, token, dry_run=dry_run)
         if dry_run:
             return state
         pr, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
-        after = _merge_gate_snapshot(pr)
-        if after == current or after is None:
+        after = _merge_gate_snapshot(repo, number, pr, token, scope_rows=round_scope)
+        if after == pending or after is None:
             return state
     raise RuntimeError(
         f"merge-gate for PR #{number} kept drifting after {max_rounds} writes"
@@ -2405,19 +2514,30 @@ def govern_pr(
     head = pr.get("head") or {}
     head_ref = str(head.get("ref") or "")
     title = str(pr.get("title") or "")
-    existing = _extract_label_names(pr)
+    existing = _governance_label_names(pr, context=f"PR #{number}")
     added: list[str] = []
     gate_only = action in GOVERNANCE_GATE_ONLY_ACTIONS
     if not gate_only:
         changed_files = _pr_file_changes(fetch_pr_files(repo, number, token))
+        if not head_ref.startswith("bot/") and not changed_files.complete_for(
+            pr.get("changed_files")
+        ):
+            raise RuntimeError(
+                f"PR #{number} file list is incomplete: {changed_files.count} record(s), "
+                f"{len(set(changed_files.destinations))} unique destination(s), "
+                f"changed_files={pr.get('changed_files')!r}; refusing to classify "
+                "or write merge-gate"
+            )
         planned = classify_pr(changed_files.paths, existing, head_ref=head_ref)
         added = apply_labels_to_item(repo, number, planned, token, dry_run=dry_run)
     if dry_run:
         # Preview from the labels that would exist after this run without writing.
-        state, description = merge_gate_status([*existing, *added])
-        post_merge_gate(
-            repo, str(head.get("sha") or ""), state, description, token, dry_run=True
+        snapshot = _merge_gate_snapshot(
+            repo, number, pr, token, labels=[*existing, *added]
         )
+        if snapshot is not None:
+            head_sha, state, description = snapshot
+            post_merge_gate(repo, head_sha, state, description, token, dry_run=True)
     else:
         reconcile_merge_gate(repo, number, token)
     if not gate_only and not head_ref.startswith("bot/"):
@@ -2457,11 +2577,12 @@ def run_governance_item(
 def run_merge_gate_backfill(repo: str, token: str, *, dry_run: bool = False) -> int:
     """Refresh merge-gate statuses for all open non-draft pull requests.
 
-    The paginated list is only used to enumerate candidates; each PR's head and
-    labels are re-read live right before and after its status write, so a label
-    event racing with the backfill can never be overwritten by a stale snapshot.
+    The paginated listing supplies the candidate numbers and the sibling-label
+    scope reused across the sweep. Each PR's own head and labels are re-read
+    live right before and after its status write, so a label event on that PR
+    racing with the backfill can never be overwritten by a stale snapshot.
     """
-    prs = _gh_paginate(f"{API_BASE}/repos/{repo}/pulls?state=open&per_page=100", token)
+    prs = fetch_open_pull_rows(repo, token)
     numbers: list[int] = []
     for pr in prs:
         number = pr.get("number") if isinstance(pr, dict) else None
@@ -2469,7 +2590,9 @@ def run_merge_gate_backfill(repo: str, token: str, *, dry_run: bool = False) -> 
             numbers.append(number)
     count = 0
     for number in numbers:
-        if reconcile_merge_gate(repo, number, token, dry_run=dry_run) is not None:
+        if reconcile_merge_gate(
+            repo, number, token, dry_run=dry_run, scope_rows=prs
+        ) is not None:
             count += 1
     print(f"merge-gate backfill: {count} open PRs")
     return count

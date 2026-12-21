@@ -42,24 +42,57 @@ permissions:
   pull-requests: write
   statuses: write
 
-concurrency:
-  # A label-only refresh must not replace a waiting full classification
-  # (e.g. synchronize during an overlap scan). Keep the per-PR writer
-  # serialized and retain pending runs up to the Actions queue limit.
-  # Manual runs have their own groups. All runs reconcile live gate state.
-  group: >-
-    pr-governance-${{
-      github.event.pull_request.number ||
-      format('dispatch-{0}', github.run_id) }}
-  queue: max
-  cancel-in-progress: false
-
 jobs:
-  govern:
+  resolve:
+    # Normalize a manual PR number so single-item dispatches share the
+    # concurrency group of pull_request_target runs for the same PR.
     if: >-
-      github.event_name != 'pull_request_target' ||
-      (github.event.pull_request.state == 'open' &&
-       github.event.pull_request.draft == false)
+      github.event_name == 'workflow_dispatch' &&
+      github.event.inputs.backfill_merge_gate != 'true'
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      scope: ${{ steps.normalize.outputs.scope }}
+    steps:
+      - name: Normalize PR number for the shared concurrency group
+        id: normalize
+        env:
+          INPUT_PR_NUMBER: ${{ github.event.inputs.pr_number }}
+        run: |
+          scope=""
+          if [ -n "$INPUT_PR_NUMBER" ]; then
+            scope=$(python3 - "$INPUT_PR_NUMBER" <<'PY'
+          import sys
+          try:
+              number = int(sys.argv[1])
+          except ValueError:
+              number = 0
+          print(number if number > 0 else "")
+          PY
+          )
+          fi
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+
+  govern:
+    needs: resolve
+    if: >-
+      (github.event_name != 'pull_request_target' ||
+       (github.event.pull_request.state == 'open' &&
+        github.event.pull_request.draft == false)) &&
+      (needs.resolve.result == 'success' || needs.resolve.result == 'skipped')
+    concurrency:
+      # A label-only refresh must not replace a waiting full classification
+      # (e.g. synchronize during an overlap scan). Keep the per-PR writer
+      # serialized and retain pending runs up to the Actions queue limit.
+      # Single-item manual runs share the normalized PR number group with
+      # event runs; backfill and other dispatches use their own group.
+      group: >-
+        pr-governance-${{
+          github.event.pull_request.number ||
+          needs.resolve.outputs.scope ||
+          format('dispatch-{0}', github.run_id) }}
+      queue: max
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - name: Checkout trusted main (never fork PR code)

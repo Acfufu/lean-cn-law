@@ -1,8 +1,10 @@
 """Offline regression tests for PR governance: merge-gate, duplicate warning, workflow."""
 import json
 import itertools
+import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -128,6 +130,7 @@ class GovernOrchestrationTests(unittest.TestCase):
                 pr = make_pr(labels=["needs-legal-review"])
                 with patch.object(pg, "_gh_request", return_value=(pr, {})) as request, \
                         patch.object(pg, "fetch_pr_files") as fetch, \
+                        patch.object(pg, "fetch_open_pull_rows", return_value=[]), \
                         patch.object(pg, "apply_labels_to_item") as label, \
                         patch.object(pg, "post_merge_gate") as gate, \
                         patch.object(pg, "report_duplicate_work") as dup:
@@ -152,7 +155,10 @@ class GovernOrchestrationTests(unittest.TestCase):
         # must operate on the new live head, regardless of dispatch order.
         for refresh in pg.GOVERNANCE_GATE_ONLY_ACTIONS:
             for actions in itertools.permutations(("synchronize", refresh)):
-                live = make_pr(sha=SHA2, labels=["documentation"])
+                live = dict(
+                    make_pr(sha=SHA2, labels=["documentation"]),
+                    changed_files=1,
+                )
 
                 def apply(repo, number, planned, token, *, dry_run):
                     live["labels"].extend({"name": name} for name in planned)
@@ -162,6 +168,7 @@ class GovernOrchestrationTests(unittest.TestCase):
                     self.subTest(actions=actions),
                     patch.object(pg, "_gh_request", return_value=(live, {})),
                     patch.object(pg, "fetch_pr_files", return_value=file_rows(["AGENTS.md"])) as files,
+                    patch.object(pg, "fetch_open_pull_rows", return_value=[]),
                     patch.object(pg, "apply_labels_to_item", side_effect=apply),
                     patch.object(pg, "post_merge_gate") as gate,
                     patch.object(pg, "report_duplicate_work") as overlap,
@@ -175,7 +182,7 @@ class GovernOrchestrationTests(unittest.TestCase):
                     self.assertEqual(gate.call_args.args[1:3], (SHA2, "failure"))
 
     def test_opened_event_labels_gates_and_warns(self):
-        pr = make_pr(title="核验《海商法》")
+        pr = dict(make_pr(title="核验《海商法》"), changed_files=1)
         labeled = make_pr(title="核验《海商法》", labels=["needs-legal-review"])
         files = ["CnLaw/Semantics/CivilCommercial/Sea.lean"]
         path = event_path(self, {"action": "opened", "number": 7, "pull_request": {"number": 7}})
@@ -183,6 +190,7 @@ class GovernOrchestrationTests(unittest.TestCase):
                     (pr, {}), (labeled, {}), (labeled, {}),
                 ]), \
                 patch.object(pg, "fetch_pr_files", return_value=file_rows(files)), \
+                patch.object(pg, "fetch_open_pull_rows", return_value=[]), \
                 patch.object(pg, "apply_labels_to_item", return_value=["needs-legal-review"]) as label, \
                 patch.object(pg, "post_merge_gate") as gate, \
                 patch.object(pg, "report_duplicate_work", return_value="created") as dup:
@@ -218,6 +226,7 @@ class GovernOrchestrationTests(unittest.TestCase):
                         self.subTest(entries=entries),
                         patch.object(pg, "_gh_paginate", return_value=entries),
                         patch.object(pg, "_gh_request", return_value=(pr, {})),
+                        patch.object(pg, "fetch_open_pull_rows", return_value=[]),
                         patch.object(pg, "apply_labels_to_item", side_effect=apply),
                         patch.object(pg, "post_merge_gate") as gate,
                         patch.object(pg, "find_path_overlaps", return_value=({}, True)) as sweep,
@@ -253,9 +262,6 @@ class GovernOrchestrationTests(unittest.TestCase):
             ("title", {**initial, "title": "核验《海商法》"}, ["a.md"]),
             ("closed", {**initial, "state": "closed"}, ["a.md"]),
             ("draft", {**initial, "draft": True}, ["a.md"]),
-            ("empty page", initial, []),
-            ("truncated", dict(initial, changed_files=2), ["a.md"]),
-            ("duplicate page", dict(initial, changed_files=2), ["a.md", "a.md"]),
         ):
             start = dict(initial, changed_files=live["changed_files"])
             reads = iter([start])
@@ -280,24 +286,104 @@ class GovernOrchestrationTests(unittest.TestCase):
                 expected = [("PATCH", pg.render_duplicate_comment({}))] if case == "unchanged" else []
                 self.assertEqual(writes, expected)
 
-    def test_malformed_current_file_cannot_clear_existing_evidence(self):
-        pr = dict(make_pr(), changed_files=1)
-        existing = DuplicateCommentTests.bot_comment(pg.DUPLICATE_COMMENT_MARKER + "\nold warning")
-        with (
-            patch.object(pg, "_gh_request", return_value=(pr, {})) as request,
-            patch.object(pg, "_gh_paginate", side_effect=[[{"filename": None}], [existing]]),
-            patch.object(pg, "apply_labels_to_item", return_value=[]),
-            patch.object(pg, "reconcile_merge_gate", return_value="success"),
-            patch.object(pg, "find_path_overlaps", return_value=({}, True)),
+    def test_incomplete_current_file_list_aborts_before_classification_and_status(self):
+        # The files API caps at 3000 records: the 3001st changed file can be
+        # an escalation path such as docs/decisions.md.  Any incomplete or
+        # duplicate listing must abort before labels, merge-gate or comment
+        # sync instead of silently classifying a partial patch.
+        for case, expected, paths in (
+            ("empty page", 1, []),
+            ("truncated", 2, ["a.md"]),
+            ("duplicate destinations", 2, ["a.md", "a.md"]),
+            ("missing filename", 1, [None]),
         ):
-            pg.govern_pr("o/r", 7, "token")
-        self.assertEqual([c.args[0] for c in request.call_args_list], ["GET"])
+            for dry_run in (False, True):
+                pr = dict(make_pr(), changed_files=expected)
+                writes = []
+
+                def request(method, url, token, payload=None):
+                    if method == "GET":
+                        return pr, {}
+                    writes.append((method, url, payload))
+                    return {}, {}
+
+                rows = [{"filename": name} for name in paths]
+                with (
+                    self.subTest(case=case, dry_run=dry_run),
+                    patch.object(pg, "_gh_request", side_effect=request),
+                    patch.object(pg, "fetch_pr_files", return_value=rows),
+                    patch.object(pg, "apply_labels_to_item") as label,
+                    patch.object(pg, "report_duplicate_work") as dup,
+                ):
+                    with self.assertRaisesRegex(RuntimeError, "file list is incomplete"):
+                        pg.govern_pr("o/r", 7, "token", dry_run=dry_run)
+                self.assertEqual(writes, [])
+                label.assert_not_called()
+                dup.assert_not_called()
+
+    def test_complete_current_file_list_writes_failure_with_final_status_payload(self):
+        regular = [{"filename": f"docs/notes/{i}.md"} for i in range(2999)]
+        rows = regular + [{"filename": "docs/decisions.md"}]
+        pr = dict(make_pr(), changed_files=3000)
+        writes = []
+
+        def request(method, url, token, payload=None):
+            if method == "GET":
+                return pr, {}
+            writes.append((method, url, payload))
+            return {}, {}
+
+        def apply(repo, number, planned, token, *, dry_run):
+            pr["labels"].extend({"name": name} for name in planned)
+            return planned
+
+        with (
+            patch.object(pg, "_gh_request", side_effect=request),
+            patch.object(pg, "fetch_pr_files", return_value=rows),
+            patch.object(pg, "fetch_open_pull_rows", return_value=[]),
+            patch.object(pg, "apply_labels_to_item", side_effect=apply),
+            patch.object(pg, "report_duplicate_work") as dup,
+        ):
+            added = pg.govern_pr("o/r", 7, "token", action="synchronize")
+        self.assertIn(pg.LABEL_OWNER_DECISION, added)
+        dup.assert_called_once()
+        self.assertEqual(
+            writes,
+            [("POST", f"{pg.API_BASE}/repos/o/r/statuses/{SHA}", {
+                "state": "failure",
+                "context": "merge-gate",
+                "description": f"Blocked by label: {pg.LABEL_OWNER_DECISION}",
+            })],
+        )
+
+    def test_malformed_current_file_aborts_and_keeps_existing_evidence(self):
+        pr = dict(make_pr(), changed_files=1)
+        writes = []
+
+        def request(method, url, token, payload=None):
+            if method == "GET":
+                return pr, {}
+            writes.append((method, url, payload))
+            return {}, {}
+
+        with (
+            patch.object(pg, "_gh_request", side_effect=request),
+            patch.object(pg, "fetch_pr_files", return_value=[{"filename": None}]),
+            patch.object(pg, "apply_labels_to_item") as label,
+            patch.object(pg, "report_duplicate_work") as dup,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "file list is incomplete"):
+                pg.govern_pr("o/r", 7, "token")
+        self.assertEqual(writes, [])
+        label.assert_not_called()
+        dup.assert_not_called()
 
     def test_dry_run_propagates_to_writes(self):
-        pr = make_pr()
+        pr = dict(make_pr(), changed_files=1)
         path = event_path(self, {"action": "synchronize", "number": 7, "pull_request": {"number": 7}})
         with patch.object(pg, "_gh_request", return_value=(pr, {})), \
                 patch.object(pg, "fetch_pr_files", return_value=file_rows(["docs/x.md"])), \
+                patch.object(pg, "fetch_open_pull_rows", return_value=[]), \
                 patch.object(pg, "apply_labels_to_item", return_value=[]) as label, \
                 patch.object(pg, "post_merge_gate") as gate, \
                 patch.object(pg, "report_duplicate_work", return_value="dry-run") as dup:
@@ -310,6 +396,7 @@ class GovernOrchestrationTests(unittest.TestCase):
         pr = make_pr(ref="bot/sync-status", labels=["track:lean-engineering"])
         with patch.object(pg, "_gh_request", return_value=(pr, {})), \
                 patch.object(pg, "fetch_pr_files", return_value=file_rows(["scripts/x.py"])), \
+                patch.object(pg, "fetch_open_pull_rows", return_value=[]), \
                 patch.object(pg, "apply_labels_to_item", return_value=[]) as label, \
                 patch.object(pg, "post_merge_gate") as gate, \
                 patch.object(pg, "report_duplicate_work") as dup:
@@ -345,7 +432,7 @@ class MergeGateBackfillTests(unittest.TestCase):
             make_pr(labels=["needs-legal-review"]),
             make_pr(draft=True),
             make_pr(number=8, sha=SHA2),
-            make_pr(number=9, sha="bad"),
+            make_pr(number=9, sha="c" * 40),
             make_pr(number=10, state="closed"),
             make_pr(labels=["needs-legal-review"]),
         ]
@@ -403,6 +490,7 @@ class ReconcileMergeGateTests(unittest.TestCase):
             (make_pr(labels=["do-not-merge"]), {}),
         ]
         with patch.object(pg, "_gh_request", side_effect=sequence) as request, \
+                patch.object(pg, "fetch_open_pull_rows", return_value=[]), \
                 patch.object(pg, "post_merge_gate") as gate:
             result = pg.reconcile_merge_gate("o/r", 7, "token")
         self.assertEqual(result, "failure")
@@ -419,6 +507,7 @@ class ReconcileMergeGateTests(unittest.TestCase):
             (make_pr(), {}),
         ]
         with patch.object(pg, "_gh_request", side_effect=sequence), \
+                patch.object(pg, "fetch_open_pull_rows", return_value=[]), \
                 patch.object(pg, "post_merge_gate") as gate:
             result = pg.reconcile_merge_gate("o/r", 7, "token")
         self.assertEqual(result, "success")
@@ -434,6 +523,7 @@ class ReconcileMergeGateTests(unittest.TestCase):
             (make_pr(sha=SHA2), {}),
         ]
         with patch.object(pg, "_gh_request", side_effect=sequence), \
+                patch.object(pg, "fetch_open_pull_rows", return_value=[]), \
                 patch.object(pg, "post_merge_gate") as gate:
             result = pg.reconcile_merge_gate("o/r", 7, "token")
         self.assertEqual(result, "success")
@@ -449,7 +539,9 @@ class ReconcileMergeGateTests(unittest.TestCase):
         ])
         with patch.object(
                     pg, "_gh_request", side_effect=lambda *a: (next(snapshots), {})
-                ), patch.object(pg, "post_merge_gate") as gate:
+                ), \
+                patch.object(pg, "fetch_open_pull_rows", return_value=[]), \
+                patch.object(pg, "post_merge_gate") as gate:
             with self.assertRaises(RuntimeError):
                 pg.reconcile_merge_gate("o/r", 7, "token")
         self.assertEqual(gate.call_count, pg.MERGE_GATE_RECONCILE_ROUNDS)
@@ -465,11 +557,249 @@ class ReconcileMergeGateTests(unittest.TestCase):
     def test_dry_run_previews_once_without_reread(self):
         pr = make_pr(labels=["needs-owner-decision"])
         with patch.object(pg, "_gh_request", return_value=(pr, {})) as request, \
+                patch.object(pg, "fetch_open_pull_rows", return_value=[]), \
                 patch.object(pg, "post_merge_gate") as gate:
             result = pg.reconcile_merge_gate("o/r", 7, "token", dry_run=True)
         self.assertEqual(result, "failure")
         self.assertEqual(request.call_count, 1)
         self.assertTrue(gate.call_args.kwargs["dry_run"])
+
+
+class SharedCommitScopeTests(unittest.TestCase):
+    def _refresh(self, pulls, number, statuses):
+        def request(method, url, token, payload=None):
+            if method == "GET":
+                return dict(pulls[int(url.rsplit("/", 1)[1])]), {}
+            statuses.append((url.rsplit("/", 1)[1], payload["state"], payload["description"]))
+            return {}, {}
+
+        with patch.object(
+                    pg, "fetch_open_pull_rows",
+                    side_effect=lambda repo, token: [dict(pull) for pull in pulls.values()],
+                ), patch.object(pg, "_gh_request", side_effect=request):
+            pg.govern_pr("o/r", number, "token", action="labeled")
+
+    def test_shared_commit_orders_unblock_and_commit_separation(self):
+        pulls = {
+            7: make_pr(number=7, labels=["do-not-merge"], ref="branch-a"),
+            8: make_pr(number=8, labels=[], ref="branch-b"),
+        }
+        for order in ((7, 8), (8, 7)):
+            with self.subTest(phase="shared blocked", order=order):
+                statuses = []
+                for number in order:
+                    self._refresh(pulls, number, statuses)
+                self.assertEqual(statuses[-1][1:], ("failure", "Blocked by label: do-not-merge"))
+
+        pulls[7]["labels"] = []
+        for order in ((7, 8), (8, 7)):
+            with self.subTest(phase="unblocked", order=order):
+                statuses = []
+                for number in order:
+                    self._refresh(pulls, number, statuses)
+                self.assertEqual(statuses[-1][1:], ("success", "No blocking labels"))
+
+        pulls[7]["labels"] = [{"name": "do-not-merge"}]
+        pulls[8]["head"] = {"sha": SHA2, "ref": "branch-b"}
+        for order in ((7, 8), (8, 7)):
+            with self.subTest(phase="separated commits", order=order):
+                statuses = []
+                for number in order:
+                    self._refresh(pulls, number, statuses)
+                latest = {}
+                for sha, state, description in statuses:
+                    latest[sha] = (state, description)
+                self.assertEqual(latest[SHA], ("failure", "Blocked by label: do-not-merge"))
+                self.assertEqual(latest[SHA2], ("success", "No blocking labels"))
+
+    def test_backfill_shared_commit_uses_union_of_blocking_labels(self):
+        for order in ((7, 8), (8, 7)):
+            pulls = {
+                7: make_pr(number=7, labels=["do-not-merge"], ref="branch-a"),
+                8: make_pr(number=8, labels=[], ref="branch-b"),
+            }
+            rows = [dict(pulls[number]) for number in order]
+            statuses = []
+
+            def request(method, url, token, payload=None):
+                if method == "GET":
+                    return pulls[int(url.rsplit("/", 1)[1])], {}
+                statuses.append((url.rsplit("/", 1)[1], payload["state"]))
+                return {}, {}
+
+            with self.subTest(order=order), \
+                    patch.object(pg, "fetch_open_pull_rows", return_value=rows), \
+                    patch.object(pg, "_gh_request", side_effect=request):
+                self.assertEqual(pg.run_merge_gate_backfill("o/r", "token"), 2)
+            self.assertEqual(len(statuses), 2)
+            self.assertTrue(all(state == "failure" for _, state in statuses))
+            self.assertEqual({sha for sha, _ in statuses}, {SHA})
+
+    def test_target_labels_still_apply_when_listing_lags_behind(self):
+        pr = make_pr(number=7, labels=["do-not-merge"])
+        statuses = []
+
+        def request(method, url, token, payload=None):
+            if method == "GET":
+                return pr, {}
+            statuses.append((url.rsplit("/", 1)[1], payload["state"]))
+            return {}, {}
+
+        with patch.object(pg, "fetch_open_pull_rows", return_value=[]), \
+                patch.object(pg, "_gh_request", side_effect=request):
+            pg.govern_pr("o/r", 7, "token", action="labeled")
+        self.assertEqual(statuses, [(SHA, "failure")])
+
+
+class LabelValidationTests(unittest.TestCase):
+    def test_strict_label_names_distinguish_empty_list_from_missing_data(self):
+        self.assertEqual(pg._governance_label_names({"labels": []}), [])
+        self.assertEqual(
+            pg._governance_label_names({"labels": [{"name": "a"}, "b"]}),
+            ["a", "b"],
+        )
+        for bad in (
+            {}, {"labels": None}, {"labels": "a"}, {"labels": [{}]},
+            {"labels": [{"name": ""}]}, {"labels": [{"name": "  "}]},
+            {"labels": [None]}, {"labels": [{"name": None}]},
+        ):
+            with self.subTest(item=bad):
+                with self.assertRaises(RuntimeError):
+                    pg._governance_label_names(bad)
+        with self.assertRaises(RuntimeError):
+            pg._governance_label_names([])
+
+    def test_explicit_empty_and_blocker_labels_still_work_in_event_and_preview(self):
+        for labels, state in (([], "success"), (["do-not-merge"], "failure")):
+            for dry_run in (False, True):
+                pr = dict(make_pr(labels=labels), changed_files=1)
+                writes = []
+
+                def request(method, url, token, payload=None):
+                    if method == "GET":
+                        return pr, {}
+                    writes.append((method, url, payload))
+                    return {}, {}
+
+                with (
+                    self.subTest(labels=labels, dry_run=dry_run),
+                    patch.object(pg, "_gh_request", side_effect=request),
+                    patch.object(pg, "fetch_pr_files", return_value=file_rows(["docs/x.md"])),
+                    patch.object(pg, "fetch_open_pull_rows", return_value=[]),
+                    patch.object(pg, "apply_labels_to_item", return_value=[]),
+                    patch.object(pg, "report_duplicate_work") as dup,
+                ):
+                    pg.govern_pr("o/r", 7, "token", dry_run=dry_run)
+                status_writes = [
+                    write for write in writes if write[1].endswith(f"/statuses/{SHA}")
+                ]
+                self.assertEqual(len(status_writes), 0 if dry_run else 1)
+                if not dry_run:
+                    self.assertEqual(status_writes[0][2]["state"], state)
+                dup.assert_called_once()
+
+    def test_missing_or_malformed_labels_abort_in_event_gate_only_preview_and_backfill(self):
+        variants = {
+            "missing": lambda pr: pr.pop("labels"),
+            "none": lambda pr: pr.__setitem__("labels", None),
+            "empty object": lambda pr: pr.__setitem__("labels", [{}]),
+            "empty name": lambda pr: pr.__setitem__("labels", [{"name": ""}]),
+            "blank name": lambda pr: pr.__setitem__("labels", [{"name": " "}]),
+        }
+        for variant, mutate in variants.items():
+            for entry in ("event", "gate-only", "preview", "backfill"):
+                pr = dict(make_pr(), changed_files=1)
+                mutate(pr)
+                writes = []
+
+                def request(method, url, token, payload=None):
+                    if method == "GET":
+                        return pr, {}
+                    writes.append((method, url, payload))
+                    return {}, {}
+
+                with self.subTest(variant=variant, entry=entry):
+                    if entry == "backfill":
+                        with patch.object(pg, "_gh_paginate", return_value=[make_pr()]), \
+                                patch.object(pg, "_gh_request", side_effect=request), \
+                                patch.object(pg, "post_merge_gate") as gate:
+                            with self.assertRaises(RuntimeError):
+                                pg.run_merge_gate_backfill("o/r", "token")
+                        gate.assert_not_called()
+                    else:
+                        action = "labeled" if entry == "gate-only" else "synchronize"
+                        with patch.object(pg, "_gh_request", side_effect=request), \
+                                patch.object(pg, "fetch_pr_files",
+                                             return_value=file_rows(["docs/x.md"])), \
+                                patch.object(pg, "fetch_open_pull_rows", return_value=[]), \
+                                patch.object(pg, "apply_labels_to_item") as label, \
+                                patch.object(pg, "report_duplicate_work") as dup:
+                            with self.assertRaises(RuntimeError):
+                                pg.govern_pr(
+                                    "o/r", 7, "token", action=action,
+                                    dry_run=entry == "preview",
+                                )
+                        label.assert_not_called()
+                        dup.assert_not_called()
+                    self.assertEqual(writes, [])
+
+    def test_same_commit_sibling_with_invalid_labels_never_writes_success(self):
+        for variant in ("missing", "empty object", "empty name"):
+            for dry_run in (False, True):
+                pr = dict(make_pr(labels=[]), changed_files=1)
+                sibling = make_pr(number=8, labels=["do-not-merge"], ref="other")
+                if variant == "missing":
+                    sibling.pop("labels")
+                elif variant == "empty object":
+                    sibling["labels"] = [{}]
+                else:
+                    sibling["labels"] = [{"name": ""}]
+                writes = []
+
+                def request(method, url, token, payload=None):
+                    if method == "GET":
+                        return pr, {}
+                    writes.append((method, url, payload))
+                    return {}, {}
+
+                with self.subTest(variant=variant, dry_run=dry_run), \
+                        patch.object(pg, "_gh_request", side_effect=request), \
+                        patch.object(pg, "fetch_pr_files",
+                                     return_value=file_rows(["docs/x.md"])), \
+                        patch.object(pg, "fetch_open_pull_rows",
+                                     return_value=[pr, sibling]), \
+                        patch.object(pg, "apply_labels_to_item", return_value=[]), \
+                        patch.object(pg, "report_duplicate_work"):
+                    with self.assertRaises(RuntimeError):
+                        pg.govern_pr("o/r", 7, "token", action="synchronize",
+                                     dry_run=dry_run)
+                self.assertEqual(writes, [])
+
+    def test_scope_skips_drafts_closed_and_other_commits_but_fails_on_malformed_rows(self):
+        rows = [
+            make_pr(number=8, draft=True, labels=["do-not-merge"]),
+            make_pr(number=9, state="closed", labels=["do-not-merge"]),
+            make_pr(number=10, sha=SHA2, ref="other", labels=["do-not-merge"]),
+        ]
+        self.assertEqual(
+            pg._scope_label_sets("o/r", 7, SHA, ["documentation"], "token", scope_rows=rows),
+            [["documentation"]],
+        )
+        rows.append(make_pr(number=11, labels=["do-not-merge"], ref="sibling"))
+        self.assertEqual(
+            pg._scope_label_sets("o/r", 7, SHA, ["documentation"], "token", scope_rows=rows),
+            [["documentation"], ["do-not-merge"]],
+        )
+        for bad_row in (
+            "not an object",
+            {"state": "open", "draft": False, "head": {"sha": SHA}, "labels": []},
+            make_pr(number=8, state="weird"),
+            {**make_pr(number=8), "draft": "no"},
+            make_pr(number=8, sha="bad"),
+        ):
+            with self.subTest(row=bad_row):
+                with self.assertRaises(RuntimeError):
+                    pg._scope_label_sets("o/r", 7, SHA, [], "token", scope_rows=[bad_row])
 
 
 class OpenPrMetadataTests(unittest.TestCase):
@@ -960,13 +1290,57 @@ class PrGovernanceWorkflowSecurityTests(unittest.TestCase):
 
     def test_label_refresh_cannot_displace_pending_full_governance(self):
         # The default queue replaces the one pending run even when the
-        # in-progress job is protected. Both event types use this group.
-        group = self.text.split("\nconcurrency:\n")[1].split("\njobs:")[0]
+        # in-progress job is protected. PR events and normalized single-PR
+        # manual dispatches share the same per-PR concurrency group.
+        jobs = self.text.split("\njobs:\n", 1)[1]
+        self.assertTrue(jobs.startswith("  resolve:\n"))
+        resolve, govern = jobs.split("\n  govern:\n", 1)
+        self.assertIn("permissions: {}", resolve)
+        self.assertIn("scope: ${{ steps.normalize.outputs.scope }}", resolve)
+        self.assertIn("needs: resolve", govern)
+        self.assertIn(
+            "(needs.resolve.result == 'success' || needs.resolve.result == 'skipped')",
+            govern,
+        )
+        group = govern.split("\n    concurrency:\n", 1)[1].split("\n    runs-on:", 1)[0]
         self.assertIn("pr-governance-${{", group)
         self.assertIn("github.event.pull_request.number ||", group)
+        self.assertIn("needs.resolve.outputs.scope ||", group)
         self.assertIn("format('dispatch-{0}', github.run_id)", group)
-        self.assertRegex(group, r"(?m)^  queue: max[ \t]*$")
-        self.assertRegex(group, r"(?m)^  cancel-in-progress: false[ \t]*$")
+        self.assertRegex(group, r"(?m)^      queue: max[ \t]*$")
+        self.assertRegex(group, r"(?m)^      cancel-in-progress: false[ \t]*$")
+
+    def test_resolve_normalizes_manual_pr_number_for_the_shared_group(self):
+        jobs = self.text.split("\njobs:\n", 1)[1]
+        resolve = jobs.split("\n  govern:\n", 1)[0]
+        self.assertIn("github.event_name == 'workflow_dispatch' &&", resolve)
+        self.assertIn("github.event.inputs.backfill_merge_gate != 'true'", resolve)
+        raw_script = resolve.split("        run: |\n", 1)[1]
+        code = "\n".join(line[10:] for line in raw_script.splitlines())
+        self.assertNotIn("github.event", code)
+        self.assertNotIn("${{", code)
+        for raw, expected in (
+            ("42", "42"),
+            ("0042", "42"),
+            (" 7 ", "7"),
+            ("", ""),
+            ("abc", ""),
+            ("0", ""),
+            ("-5", ""),
+            ("7; echo hi", ""),
+        ):
+            with self.subTest(input=raw), tempfile.TemporaryDirectory() as folder:
+                output = Path(folder) / "out"
+                output.write_text("", encoding="utf-8")
+                env = {
+                    "PATH": os.environ["PATH"],
+                    "INPUT_PR_NUMBER": raw,
+                    "GITHUB_OUTPUT": str(output),
+                }
+                subprocess.run(["bash", "-c", code], check=True, env=env, timeout=30)
+                self.assertEqual(
+                    output.read_text(encoding="utf-8"), f"scope={expected}\n"
+                )
 
     def test_checkout_is_trusted_main_and_never_pr_head(self):
         self.assertIn("ref: main", self.text)
@@ -981,7 +1355,7 @@ class PrGovernanceWorkflowSecurityTests(unittest.TestCase):
         self.assertIn("/reports/national_300_skeleton_index.json", self.text)
 
     def test_permissions_and_secrets_are_minimal(self):
-        permissions = self.text.split("\npermissions:\n")[1].split("\n\nconcurrency:")[0]
+        permissions = self.text.split("\npermissions:\n")[1].split("\njobs:\n")[0]
         self.assertEqual(
             [line.strip() for line in permissions.strip().splitlines()],
             [

@@ -89,13 +89,31 @@ class ForkIsolationTests(unittest.TestCase):
             return
 
         header, jobs = split_jobs(governance)
-        self.assertEqual(set(jobs), {"govern"})
+        self.assertEqual(set(jobs), {"resolve", "govern"})
         self.assertIn("\n  pull_request_target:\n", header)
         self.assertNotRegex(header, r"(?m)^  (pull_request|workflow_run):")
         self.assertEqual(workflow_permissions(header), [
             "permissions:\n  contents: read\n  issues: write\n  pull-requests: write\n  statuses: write"
         ])
+        resolve = jobs["resolve"]
+        self.assertNotRegex(resolve, r"\buses:")
+        self.assertNotRegex(resolve, r"(?i)\bsecrets\b|github\s*(?:\.\s*token|\[)|toJSON\(\s*github\s*\)")
+        self.assertNotRegex(resolve, r"(?i)\b(?:git checkout|git fetch|gh pr checkout)\b")
+        self.assertNotRegex(resolve, r"\$\{\{\s*github\.event\.pull_request\b")
+        self.assertIn("permissions: {}", resolve)
         job = jobs["govern"]
+        self.assertIn("needs: resolve", job)
+        conc_start = job.index("\n    concurrency:\n")
+        conc_end = job.index("\n    runs-on:", conc_start)
+        concurrency = job[conc_start:conc_end]
+        self.assertIn("pr-governance-${{", concurrency)
+        self.assertIn("github.event.pull_request.number ||", concurrency)
+        self.assertIn("needs.resolve.outputs.scope ||", concurrency)
+        self.assertIn("format('dispatch-{0}', github.run_id)", concurrency)
+        self.assertIn("queue: max", concurrency)
+        self.assertIn("cancel-in-progress: false", concurrency)
+        self.assertNotIn("github.event.pull_request.head", concurrency)
+        job = job[:conc_start] + job[conc_end:]
         self.check_label_job(job)
         checkout = job.split("uses: actions/checkout@")[1].split("\n      - ")[0]
         self.assertEqual(re.findall(r"^            (.+)$", checkout, re.M),
@@ -159,6 +177,13 @@ class ForkIsolationTests(unittest.TestCase):
                  "            /**\n"),
                 (self.governance, check_governance, "secrets.GITHUB_TOKEN", "secrets.PAT"),
                 (self.governance, check_governance, "        run: |", "        run: |\n          gh pr checkout 1"),
+                (self.governance, check_governance, "github.event.pull_request.number ||",
+                 "github.run_id ||"),
+                (self.governance, check_governance, "needs.resolve.outputs.scope ||",
+                 "github.run_id ||"),
+                (self.governance, check_governance, "queue: max", "queue: single"),
+                (self.governance, check_governance, "permissions: {}", "permissions: write-all"),
+                (self.governance, check_governance, "needs: resolve", "needs: other"),
             ])
         for text, check, before, after in cases:
             with self.subTest(change=before):
