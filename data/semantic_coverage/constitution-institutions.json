@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_01_001",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers",
+    "theorem": "CnLaw.Semantics.Constitution.stateLegislativePower_iff"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Congress",
+    "theorem": "CnLaw.Semantics.Constitution.Congress.mayExtendTerm_iff"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "61",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Congress",
+    "theorem": "CnLaw.Semantics.Constitution.Congress.proposalGround_iff"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "64",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.LegislativePowers",
+    "theorem": "CnLaw.Semantics.Constitution.LegislativePowers.adoptedByVote_matches_threshold"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "67",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers",
+    "theorem": "CnLaw.Semantics.Constitution.holdsArt67Function_iff"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "67",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers",
+    "theorem": "CnLaw.Semantics.Constitution.statutoryInterpretation_competent"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "67",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers",
+    "theorem": "CnLaw.Semantics.Constitution.statutoryInterpretation_iff"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "89",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers",
+    "theorem": "CnLaw.Semantics.Constitution.art89Grant_missing"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "89",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers",
+    "theorem": "CnLaw.Semantics.Constitution.art89Grant_wrongActor"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "89",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers",
+    "theorem": "CnLaw.Semantics.Constitution.art89OtherPower_established_iff"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "101",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Personnel",
+    "theorem": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.governmentAuthority_iff"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "101",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Personnel",
+    "theorem": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.jurisdiction_eq_of_judicialAuthority_established"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "101",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Personnel",
+    "theorem": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.procuratorApproval_iff"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "101",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Personnel",
+    "theorem": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.sameProcuratorStages"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "124",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.SupervisionCommissions",
+    "theorem": "CnLaw.Semantics.Constitution.SupervisionCommissions.amendmentDateBoundary"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "124",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.SupervisionCommissions",
+    "theorem": "CnLaw.Semantics.Constitution.SupervisionCommissions.courtRenumbering"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "124",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.SupervisionCommissions",
+    "theorem": "CnLaw.Semantics.Constitution.SupervisionCommissions.localTerm_iff"
+  },
+  {
+    "law_id": "cn_01_001",
+    "article": "124",
+    "module": "CnLaw.Semantics.Constitution.StateInstitutions.SupervisionCommissions",
+    "theorem": "CnLaw.Semantics.Constitution.SupervisionCommissions.nationalTerm_iff"
+  }
+]
