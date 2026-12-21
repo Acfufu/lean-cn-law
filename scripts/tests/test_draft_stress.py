@@ -1,6 +1,7 @@
 """Draft preflight regressions, including complete offline reconstruction of both demos."""
 
 import importlib.util
+import io
 import json
 from pathlib import Path
 import sys
@@ -179,7 +180,9 @@ class SolverTests(unittest.TestCase):
     def test_parsed_full_demos(self):
         out, corpus = ROOT / "results/draft_labor", ROOT / "corpus"
         d.main(["--before", str(corpus / "labor_contract_law_2007.md"), "--after", str(corpus / "labor_contract_law.md"),
-                "--title", "中华人民共和国劳动合同法", "--out", str(out), "--check"])
+                "--title", "中华人民共和国劳动合同法", "--out", str(out),
+                "--report", str(ROOT / "docs/reports/draft-labor.md"),
+                "--replay", str(ROOT / "tests/fixtures/draft-labor/Replay.lean"), "--check"])
         obj = json.loads((out / "result.json").read_bytes())
         self.assertEqual(set(obj["changes"]), {"57", "63", "66", "92"})
         named = [r for r in obj["impacted"] if r["source_type"] == "judicial" and r["basis"] == "named_only"]
@@ -188,7 +191,61 @@ class SolverTests(unittest.TestCase):
         self.assertEqual([(c["first"], c["stop"]) for c in obj["comparisons"]],
                          [(50000000, 200000000), (100000, 500000), (500001, 1000001)])
         d.main(["--schedule", str(ROOT / "scripts/tests/fixtures/draft_schedule.json"),
-                "--out", str(ROOT / "results/draft_schedule"), "--check"])
+                "--out", str(ROOT / "results/draft_schedule"),
+                "--report", str(ROOT / "docs/reports/draft-schedule.md"),
+                "--replay", str(ROOT / "tests/fixtures/draft-schedule/Replay.lean"), "--check"])
+
+    def test_migrated_output_paths_cannot_clobber_each_other_or_inputs(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "schedule.json"
+            original = (ROOT / "scripts/tests/fixtures/draft_schedule.json").read_bytes()
+            source.write_bytes(original)
+            alias = root / "alias"
+            alias.hardlink_to(source)
+            out = root / "out"
+            result = out / "result.json"
+            args = ["--schedule", str(source), "--out", str(out)]
+            for report, replay in (
+                (result, root / "proof"),
+                (root / "report", result),
+                (root / "same", root / "same"),
+                (root / "out" / ".." / "same", root / "same"),
+                (alias, root / "proof"),
+                (root / "report", source),
+                (result / "report", root / "proof"),
+            ):
+                for mode in ([], ["--check"]):
+                    with self.subTest(report=report, replay=replay, mode=mode):
+                        with patch("sys.stderr", new_callable=io.StringIO) as err:
+                            with self.assertRaises(SystemExit) as exc:
+                                d.main(args + ["--report", str(report), "--replay", str(replay)] + mode)
+                        self.assertEqual(exc.exception.code, 2)
+                        self.assertIn("unsafe output path", err.getvalue())
+                        self.assertEqual(source.read_bytes(), original)
+                        self.assertEqual(set(root.iterdir()), {source, alias})
+
+    @unittest.skipUnless(sys.platform == "darwin", "macOS output names")
+    def test_migrated_output_case_alias_before_creation(self):
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp) / "new"
+            with patch("sys.stderr", new_callable=io.StringIO), self.assertRaises(SystemExit):
+                d.main(["--schedule", str(ROOT / "scripts/tests/fixtures/draft_schedule.json"),
+                        "--out", str(out), "--report", str(out / "Result.JSON")])
+            self.assertFalse(out.exists())
+
+    def test_migrated_output_links_round_trip(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            report = root / "docs" / "report.md"
+            args = ["--schedule", str(ROOT / "scripts/tests/fixtures/draft_schedule.json"),
+                    "--out", str(root / "my data"), "--report", str(report),
+                    "--replay", str(root / "proof#1" / "Replay.lean")]
+            d.main(args)
+            text = report.read_text(encoding="utf-8")
+            self.assertIn("](../my%20data/result.json)", text)
+            self.assertIn("](../proof%231/Replay.lean)", text)
+            d.main(args + ["--check"])
 
     def test_unknown_is_not_silently_skipped(self):
         z3 = d.require_z3()

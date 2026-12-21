@@ -1,0 +1,56 @@
+[
+ {
+  "law_id": "cn_05_058",
+  "article": "9",
+  "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.no_unique_date"
+ },
+ {
+  "law_id": "cn_05_058",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.late_iff"
+ },
+ {
+  "law_id": "cn_05_058",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.order_open"
+ },
+ {
+  "law_id": "cn_05_058",
+  "article": "11",
+  "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.no_checked_evidence"
+ },
+ {
+  "law_id": "cn_05_058",
+  "article": "11",
+  "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.refusal_excluded"
+ },
+ {
+  "law_id": "cn_05_058",
+  "article": "11",
+  "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.checked_without_decision"
+ },
+ {
+  "law_id": "cn_05_058",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.no_application_right"
+ },
+ {
+  "law_id": "cn_05_058",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.no_processing"
+ },
+ {
+  "law_id": "cn_05_058",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.termination_separates_filing"
+ }
+]

@@ -1,0 +1,68 @@
+[
+ {
+  "law_id": "cn_03_021",
+  "article": "25",
+  "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.application_negated_iff"
+ },
+ {
+  "law_id": "cn_03_021",
+  "article": "25",
+  "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.application_established_iff"
+ },
+ {
+  "law_id": "cn_03_021",
+  "article": "51",
+  "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.processing_negated_iff"
+ },
+ {
+  "law_id": "cn_03_021",
+  "article": "51",
+  "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.dissolution_before_notice_resolution"
+ },
+ {
+  "law_id": "cn_03_021",
+  "article": "26",
+  "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.removal_established_iff"
+ },
+ {
+  "law_id": "cn_03_021",
+  "article": "26",
+  "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.removal_negated_iff"
+ },
+ {
+  "law_id": "cn_03_021",
+  "article": "26",
+  "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.year_end_conditions"
+ },
+ {
+  "law_id": "cn_03_021",
+  "article": "27",
+  "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.continuation_negated_iff"
+ },
+ {
+  "law_id": "cn_03_021",
+  "article": "28",
+  "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.allocation_confirmations"
+ },
+ {
+  "law_id": "cn_03_021",
+  "article": "28",
+  "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.allocation_negations"
+ },
+ {
+  "law_id": "cn_03_021",
+  "article": "28",
+  "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.withdrawal_settlement_transition"
+ }
+]

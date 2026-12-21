@@ -13,5 +13,5 @@
 - **新表（`after`）检出反向跌落**：输入从 `9,999` 增至 `10,000` 时，输出反而从 `9,699` 降至 `9,000`。
 - **新旧表首次分叉**：最小差异输入为 `10,000`，旧表输出 `9,700`，新表输出 `9,000`。
 
-本次共生成 **8 条**待重放 Lean 4 算术命题，输入摘要、变动位置与证据详见 [result.json](result.json) 与 [Replay.lean](Replay.lean)。
+本次共生成 **8 条**待重放 Lean 4 算术命题，输入摘要、变动位置与证据详见 [result.json](../../results/draft_schedule/result.json) 与 [Replay.lean](../../tests/fixtures/draft-schedule/Replay.lean)。
 提示：仅生成 `Replay.lean` 本身不代表已通过内核校验，请附加 `--verify-lean` 参数完成公理审计与内核重放。

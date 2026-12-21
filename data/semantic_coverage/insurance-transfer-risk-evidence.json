@@ -1,0 +1,74 @@
+[
+ {
+  "law_id": "cn_03_010",
+  "article": "49",
+  "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.notice_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_03_010",
+  "article": "49",
+  "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.notice_failure_negated_iff"
+ },
+ {
+  "law_id": "cn_03_010",
+  "article": "49",
+  "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.transfer_defence_negated_iff"
+ },
+ {
+  "law_id": "cn_03_010",
+  "article": "50",
+  "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.termination_bar_negated_iff"
+ },
+ {
+  "law_id": "cn_03_010",
+  "article": "49",
+  "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.transfer_increase_negated_iff"
+ },
+ {
+  "law_id": "cn_03_010",
+  "article": "49",
+  "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.transfer_termination_negated_iff"
+ },
+ {
+  "law_id": "cn_03_010",
+  "article": "52",
+  "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.risk_notice_negated_iff"
+ },
+ {
+  "law_id": "cn_03_010",
+  "article": "52",
+  "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.risk_increase_negated_iff"
+ },
+ {
+  "law_id": "cn_03_010",
+  "article": "52",
+  "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.risk_termination_negated_iff"
+ },
+ {
+  "law_id": "cn_03_010",
+  "article": "52",
+  "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.risk_defence_negated_iff"
+ },
+ {
+  "law_id": "cn_03_010",
+  "article": "50",
+  "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.voyage_separates_options"
+ },
+ {
+  "law_id": "cn_03_010",
+  "article": "49",
+  "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.cargo_exception_resolves_defence"
+ }
+]

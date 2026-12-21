@@ -1,0 +1,152 @@
+[
+  {
+    "law_id": "cn_04_053",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art41p2_excludes_defense_combat"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art10_peacetime_armed_police_iff"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art10_joint_and_wartime_split"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art10_local_government_always_negated"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art11_art14_below_county_negated"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art11_duty_target_unit_iff"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art14_duty_target_unit_iff"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art14_duty_target_unit_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art15_major_event_demand"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art19p1i2_patrol_check_iff"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art20_control_and_transfer_iff"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art24_vs_art25_credential_presenter_split"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art25_post_duty_return_and_fee_independent_of_loss"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art25_loss_requires_compensation"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art25_loss_undetermined"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art36_vs_art45_uniform_item_split"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art41_internal_strictly_broader_than_external"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art45_armed_police_cannot_self_sanction"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art45_detention_days_valid_iff"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art45_fine_endpoints_exact"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art45_fine_range_well_formed"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art45_fine_monotone"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art45_zero_gain_fine_collapse"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art45_positive_gain_strictly_positive_fine"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice",
+    "theorem": "CnLaw.Semantics.ArmedPolice.art46_criminal_liability_iff"
+  }
+]

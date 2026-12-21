@@ -11,35 +11,35 @@
     }
   },
   "summary": {
-    "total_deduplicated": 739,
+    "total_deduplicated": 741,
     "confirmed_total": 16,
     "confirmed_by_taxonomy": {
       "legislativeDefect": 4,
       "interpretiveGap": 7,
       "constructiveLeave": 5
     },
-    "candidate_to_review_total": 723,
-    "candidate_with_lean_proof": 513,
+    "candidate_to_review_total": 725,
+    "candidate_with_lean_proof": 515,
     "candidate_doctrinal_only": 210,
-    "total_with_lean_proof": 529,
-    "review_progress_pct": 2.17,
+    "total_with_lean_proof": 531,
+    "review_progress_pct": 2.16,
     "raw_channel_counts": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 36,
       "national_static_300": 137,
-      "deep_semantics_exposed": 51,
+      "deep_semantics_exposed": 53,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
-    "raw_total_before_dedup": 814,
+    "raw_total_before_dedup": 816,
     "deduplicated_merged_count": 75,
     "channel_dedup_presence": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 32,
       "national_static_300": 134,
-      "deep_semantics_exposed": 45,
+      "deep_semantics_exposed": 47,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
@@ -49,8 +49,8 @@
     "admin_regs_z3_proved_raw": 95,
     "ji_static_proved_raw": 71,
     "ji_static_mechanical_raw": 9,
-    "deep_semantics_exposed_scanned": 51,
-    "deep_semantics_exposed_new_unique": 23
+    "deep_semantics_exposed_scanned": 53,
+    "deep_semantics_exposed_new_unique": 25
   },
   "by_department": [
     {
@@ -95,10 +95,10 @@
       "slug": "administrative",
       "issue_number": 444,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
-      "total": 160,
+      "total": 162,
       "confirmed": 0,
-      "candidate_to_review": 160,
-      "candidate_with_lean_proof": 114,
+      "candidate_to_review": 162,
+      "candidate_with_lean_proof": 116,
       "candidate_doctrinal_only": 46
     },
     {
@@ -7261,6 +7261,51 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalZ3Discoveries.lean"
     },
     {
+      "id": "deep_semantics_exposed:be329b92d9dc",
+      "primary_id": "be329b92d9dc",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "兵役法",
+      "articles": [
+        27,
+        54
+      ],
+      "citation_zh": "《兵役法》第27条、第54条",
+      "department": "行政法",
+      "department_en": "Administrative Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "第二至四款均不适用时，致残但按等级无相应安置方式，两种读法的兜底结论相反",
+      "summary_zh": "第二至四款均不适用时，致残但按等级无相应安置方式，两种读法的兜底结论相反。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Administrative/MilitaryService/ConscriptionAndNcoResettlement.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Administrative/MilitaryService/ConscriptionAndNcoResettlement.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.MilitaryService.disability_readings_diverge"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "be329b92d9dc"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%85%B5%E5%BD%B9%E6%B3%95%E3%80%8B%E7%AC%AC27%E6%9D%A1%E3%80%81%E7%AC%AC54%E6%9D%A1%20%28be329b92d9dc%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/MilitaryService/ConscriptionAndNcoResettlement.lean"
+    },
+    {
       "id": "national_semantic_300:3a24049225a6",
       "primary_id": "3a24049225a6",
       "review_bucket": "candidate_to_review",
@@ -9789,6 +9834,51 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E7%94%B5%E4%BF%A1%E6%9D%A1%E4%BE%8B%E3%80%8B%EF%BC%882016-02-06%EF%BC%89%E7%AC%AC70%E6%9D%A1%E7%AC%AC1%E6%AC%BE%20%282925578fdf47%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/AdminRegsZ3Discoveries.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:b290bc7c0e74",
+      "primary_id": "b290bc7c0e74",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "电影产业促进法",
+      "articles": [
+        51
+      ],
+      "citation_zh": "《电影产业促进法》第51条",
+      "department": "行政法",
+      "department_en": "Administrative Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "违法所得超过五十万元时，并罚读法下没有同一罚款数额能同时满足两档",
+      "summary_zh": "违法所得超过五十万元时，并罚读法下没有同一罚款数额能同时满足两档。 定额上限低于倍数下限；违法所得恰为五十万元时，两档交集仅为五十万元。 此结论仅限于上述读法，不计算两笔罚款之和。 两种读法确实分歧：违法所得一百万元、拟罚一百万元时， 替换读法允许，并罚读法因超出五十万元定额上限而不允许。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Administrative/FilmIndustry/Penalties.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Administrative/FilmIndustry/Penalties.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.FilmIndustry.art51_cumulative_unsatisfiable",
+        "CnLaw.Semantics.FilmIndustry.art51_readings_diverge"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "b290bc7c0e74"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E7%94%B5%E5%BD%B1%E4%BA%A7%E4%B8%9A%E4%BF%83%E8%BF%9B%E6%B3%95%E3%80%8B%E7%AC%AC51%E6%9D%A1%20%28b290bc7c0e74%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/FilmIndustry/Penalties.lean"
     },
     {
       "id": "national_semantic_300:29edd307e42e",

@@ -54,7 +54,7 @@ class NormReviewQuestionTests(unittest.TestCase):
 
     def test_approval_and_sources(self):
         regs = "scripts/norm_verify_registrations.json"
-        checks = "scripts/tests/fixtures/norm_verify_required_regressions.json"
+        checks = "data/norm_verify_required_regressions.json"
 
         def snapshots(text, copies):
             doc = json.loads(text)

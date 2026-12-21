@@ -1,0 +1,24 @@
+## Contrary evidence, inquiry deadlines and employment protection in occupational disease diagnosis
+
+[Official text in Chinese](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250902_4189399.html) · version effective 2018-12-29 · `cn_06_015`
+
+Module and namespace are both `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence`.
+
+A positive diagnosis can rule out an omission while evidence about the causal link remains open. Proofs of the positive branches alone would allow unresolved contrary evidence to count as established or a missing duration to count as a missed deadline. The proofs use the [existing model](../../../../CnLaw/Semantics/Social/OccupationalDisease/Diagnosis.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 44](../../../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L14) | Disqualification suffices. Exclusion on location alone requires ruling out the employer, registration and habitual residence locations. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.venue_negated_iff` |
+| [Art. 46](../../../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L19) | Confirmed absence of contrary evidence triggers this ground. Confirmed presence defeats it. Uncertainty settles neither branch. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.diagnosis_ground` |
+| [Art. 46](../../../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L24) | The omission is excluded exactly when contrary evidence is established or the diagnosis has already been made. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.omission_negated_iff` |
+| [Art. 46](../../../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L29) | A confirmed failure of physician participation, qualification or signature, institutional review or seal defeats the certificate check. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.certificate_negated_iff` |
+| [Art. 47](../../../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L34) | The inquiry option tracks need. A disproved need or absent request defeats the duty to organise an inquiry. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.inquiry_and_organisation` |
+| [Art. 47](../../../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L39) | Organisation requires need, request and at most ten counted days. A missing duration alone cannot prove failure. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.organisation_deadline` |
+| [Art. 48](../../../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L48) | Exclude the dispute and both failures of supply due to dissolution or bankruptcy to rule out referral. Receipt is a separate input. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.referral_and_receipt` |
+| [Art. 48](../../../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L54) | Receipt and at most thirty counted days establish timely determination. Nonreceipt or a longer duration excludes that combination. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.determination_deadline` |
+| [Art. 48](../../../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L63) | With both duties triggered, equal durations from 11 through 30 days fail the inquiry deadline but satisfy the determination deadline. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.deadlines_diverge` |
+| [Art. 55](../../../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L69) | The ban is excluded exactly when suspected status fails or both diagnosis and observation periods are ruled out. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.bar_negated_iff` |
+| [Art. 55](../../../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L74) | An excluded ban or confirmed absence of both employer actions rules out a breach of this provision. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.prohibited_acts_negated_iff` |
+| [Art. 55](../../../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L80) | For a suspected patient under observation, the ban applies without a breach when neither action occurred, whatever the diagnosis period status. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.observation_without_action` |
+
+The model uses the 2018 text. Professionals assess evidence against the necessary link between occupational hazards and clinical manifestations. Durations are supplied externally. Failure of a combined duty and timing check need not mean lateness. Exclusion of one employment protection does not authorise termination.

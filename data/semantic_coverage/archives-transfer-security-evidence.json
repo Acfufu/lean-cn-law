@@ -1,0 +1,68 @@
+[
+ {
+  "law_id": "cn_04_011",
+  "article": "16",
+  "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.delivery_negated_iff"
+ },
+ {
+  "law_id": "cn_04_011",
+  "article": "38",
+  "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.originals_gap_negated_iff"
+ },
+ {
+  "law_id": "cn_04_011",
+  "article": "39",
+  "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.transport_negated_iff"
+ },
+ {
+  "law_id": "cn_04_011",
+  "article": "39",
+  "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.reception_negated_iff"
+ },
+ {
+  "law_id": "cn_04_011",
+  "article": "39",
+  "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.backup_negations"
+ },
+ {
+  "law_id": "cn_04_011",
+  "article": "39",
+  "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.backup_scope_without_rule"
+ },
+ {
+  "law_id": "cn_04_011",
+  "article": "42",
+  "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.inspection_negated_iff"
+ },
+ {
+  "law_id": "cn_04_011",
+  "article": "44",
+  "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.incident_negated_iff"
+ },
+ {
+  "law_id": "cn_04_011",
+  "article": "45",
+  "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.order_gap_negated_iff"
+ },
+ {
+  "law_id": "cn_04_011",
+  "article": "46",
+  "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.handling_gap_negated_iff"
+ },
+ {
+  "law_id": "cn_04_011",
+  "article": "46",
+  "module": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.receipt_before_handling"
+ }
+]

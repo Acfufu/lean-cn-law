@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "6",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction",
+    "theorem": "CnLaw.Semantics.CriminalSpatialJurisdiction.art6_territorial_nexus_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "6",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction",
+    "theorem": "CnLaw.Semantics.CriminalSpatialJurisdiction.art6_applicability_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "6",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction",
+    "theorem": "CnLaw.Semantics.CriminalSpatialJurisdiction.art6_special_exception_blocks"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "7",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction",
+    "theorem": "CnLaw.Semantics.CriminalSpatialJurisdiction.art7_applicability_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "7",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction",
+    "theorem": "CnLaw.Semantics.CriminalSpatialJurisdiction.art7_may_decline_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "7",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction",
+    "theorem": "CnLaw.Semantics.CriminalSpatialJurisdiction.art7_state_official_blocks_decline"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "8",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction",
+    "theorem": "CnLaw.Semantics.CriminalSpatialJurisdiction.art8_may_apply_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "8",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction",
+    "theorem": "CnLaw.Semantics.CriminalSpatialJurisdiction.art8_local_law_exception"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "9",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction",
+    "theorem": "CnLaw.Semantics.CriminalSpatialJurisdiction.art9_may_exercise_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "10",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction",
+    "theorem": "CnLaw.Semantics.CriminalSpatialJurisdiction.art10_pursuit_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "10",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction",
+    "theorem": "CnLaw.Semantics.CriminalSpatialJurisdiction.art10_foreign_trial_does_not_bar"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "11",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction",
+    "theorem": "CnLaw.Semantics.CriminalSpatialJurisdiction.art11_diplomatic_route_iff"
+  }
+]

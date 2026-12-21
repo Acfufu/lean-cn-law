@@ -1,0 +1,62 @@
+[
+ {
+  "law_id": "cn_05_049",
+  "article": "2",
+  "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.taxpayer_negated_iff"
+ },
+ {
+  "law_id": "cn_05_049",
+  "article": "4",
+  "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.indirect_negated_iff"
+ },
+ {
+  "law_id": "cn_05_049",
+  "article": "5",
+  "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.improper_negated_iff"
+ },
+ {
+  "law_id": "cn_05_049",
+  "article": "5",
+  "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.excess_negated_iff"
+ },
+ {
+  "law_id": "cn_05_049",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.relief_negated_iff"
+ },
+ {
+  "law_id": "cn_05_049",
+  "article": "5",
+  "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.both_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_049",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.both_pending_iff"
+ },
+ {
+  "law_id": "cn_05_049",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.excess_with_unresolved_facility"
+ },
+ {
+  "law_id": "cn_05_049",
+  "article": "26",
+  "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.damage_negated_iff"
+ },
+ {
+  "law_id": "cn_05_049",
+  "article": "26",
+  "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.causation_changes_outcome_iff"
+ }
+]

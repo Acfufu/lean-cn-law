@@ -1,0 +1,74 @@
+[
+ {
+  "law_id": "cn_06_015",
+  "article": "44",
+  "module": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence",
+  "theorem": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.venue_negated_iff"
+ },
+ {
+  "law_id": "cn_06_015",
+  "article": "46",
+  "module": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence",
+  "theorem": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.diagnosis_ground"
+ },
+ {
+  "law_id": "cn_06_015",
+  "article": "46",
+  "module": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence",
+  "theorem": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.omission_negated_iff"
+ },
+ {
+  "law_id": "cn_06_015",
+  "article": "46",
+  "module": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence",
+  "theorem": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.certificate_negated_iff"
+ },
+ {
+  "law_id": "cn_06_015",
+  "article": "47",
+  "module": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence",
+  "theorem": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.inquiry_and_organisation"
+ },
+ {
+  "law_id": "cn_06_015",
+  "article": "47",
+  "module": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence",
+  "theorem": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.organisation_deadline"
+ },
+ {
+  "law_id": "cn_06_015",
+  "article": "48",
+  "module": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence",
+  "theorem": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.referral_and_receipt"
+ },
+ {
+  "law_id": "cn_06_015",
+  "article": "48",
+  "module": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence",
+  "theorem": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.determination_deadline"
+ },
+ {
+  "law_id": "cn_06_015",
+  "article": "48",
+  "module": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence",
+  "theorem": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.deadlines_diverge"
+ },
+ {
+  "law_id": "cn_06_015",
+  "article": "55",
+  "module": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence",
+  "theorem": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.bar_negated_iff"
+ },
+ {
+  "law_id": "cn_06_015",
+  "article": "55",
+  "module": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence",
+  "theorem": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.prohibited_acts_negated_iff"
+ },
+ {
+  "law_id": "cn_06_015",
+  "article": "55",
+  "module": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence",
+  "theorem": "CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.observation_without_action"
+ }
+]

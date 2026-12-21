@@ -1,0 +1,62 @@
+[
+ {
+  "law_id": "cn_04_027",
+  "article": "17",
+  "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.common_failure"
+ },
+ {
+  "law_id": "cn_04_027",
+  "article": "17",
+  "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.suspension_is_decisive"
+ },
+ {
+  "law_id": "cn_04_027",
+  "article": "18",
+  "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.known_partnership_failure"
+ },
+ {
+  "law_id": "cn_04_027",
+  "article": "18",
+  "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.missing_partner_count"
+ },
+ {
+  "law_id": "cn_04_027",
+  "article": "18",
+  "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.missing_partner_experience"
+ },
+ {
+  "law_id": "cn_04_027",
+  "article": "19",
+  "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.individual_failure"
+ },
+ {
+  "law_id": "cn_04_027",
+  "article": "19",
+  "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.missing_years_both"
+ },
+ {
+  "law_id": "cn_04_027",
+  "article": "22",
+  "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.branch_failure"
+ },
+ {
+  "law_id": "cn_04_027",
+  "article": "22",
+  "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.short_staff_dominates"
+ },
+ {
+  "law_id": "cn_04_027",
+  "article": "22",
+  "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.unknown_form"
+ }
+]

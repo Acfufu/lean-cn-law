@@ -5,6 +5,15 @@
 
 ---
 
+## 2026-12-21 · 禁止「自开自认同」：共决与决策记录须有独立第三方附议
+
+- **主导/共识**：仓库负责人提案（[PR #3545](https://github.com/lean-cn-law/lean-cn-law/pull/3545)），由未参与提案与编写的独立第三方审查者在 PR 上签认后作为共决生效
+- **决定**：
+  1. **在 `AGENTS.md` 第四条第 5 项写入红线**：涉及治理约定、项目方向、公开结论或兼容性承诺的取舍，不得由同一账号（含其授权 Agent）既提出提案又自行认定「已采纳」或「已达成共识」；须在 Issue、Discussion 或对应 PR 上取得未参与提案与编写的独立第三方（其他维护者、负责人或社区审查者）的明确附议并留痕，方可视为共决并写入 `docs/decisions.md` 或据此修改治理文件。
+  2. **未获第三方附议不得落账**：未获独立第三方附议的提案只能停留在讨论阶段，不得以「已采纳」名义落账、修改治理文件或据以合入；审查者核对共决记录与「已采纳」声明时须确认附议记录可追溯。
+- **理由 / 适用范围**：避免提案方自行认定共识，使共决记录与治理约定具备可核验的独立第三方背书，并堵住同一账号自提自决的路径。适用于 `docs/decisions.md` 各条目与治理文件中的「已采纳 / 已共决」声明；不改变合入前独立审查与平台必需检查。
+- **出处**：[`AGENTS.md`](../AGENTS.md)
+
 ## 2026-12-21 · 作者送审前独立复审检查点（独立复审记录与社区独立审查分别记账）
 
 - **主导/共识**：[PR #3436](https://github.com/lean-cn-law/lean-cn-law/pull/3436) 提案，衔接 [Discussion #3149 跟进清单第 4 项](https://github.com/lean-cn-law/lean-cn-law/discussions/3149#discussioncomment-20550314)；采纳 laazy 在 [PR #3436 评审意见](https://github.com/lean-cn-law/lean-cn-law/pull/3436#issuecomment-7882304427)中的重设计建议（衔接 [Discussion #3066](https://github.com/lean-cn-law/lean-cn-law/discussions/3066) 回放实验与 [PR #3254](https://github.com/lean-cn-law/lean-cn-law/pull/3254) 确立的共用审查判据）；经仓库负责人确认采纳并在此留存共决记录。

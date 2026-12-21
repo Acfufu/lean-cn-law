@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "154",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.InvalidConsequences",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InvalidConsequences.art154_malicious_collusion_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "155",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.InvalidConsequences",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InvalidConsequences.art155_no_binding_force_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "156",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.InvalidConsequences",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InvalidConsequences.art156_partial_invalid_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "157",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.InvalidConsequences",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InvalidConsequences.art157_consequences_iff"
+  }
+]

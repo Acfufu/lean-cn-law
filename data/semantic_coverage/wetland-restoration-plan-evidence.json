@@ -1,0 +1,68 @@
+[
+ {
+  "law_id": "cn_07_020",
+  "article": "14",
+  "module": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.grade_exclusions"
+ },
+ {
+  "law_id": "cn_07_020",
+  "article": "34",
+  "module": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.listing_and_national_exclusion"
+ },
+ {
+  "law_id": "cn_07_020",
+  "article": "40",
+  "module": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.restoration_exclusions"
+ },
+ {
+  "law_id": "cn_07_020",
+  "article": "40",
+  "module": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.priority_with_rescue_pending"
+ },
+ {
+  "law_id": "cn_07_020",
+  "article": "42",
+  "module": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.plan_outcomes"
+ },
+ {
+  "law_id": "cn_07_020",
+  "article": "42",
+  "module": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.consultation_negated_iff"
+ },
+ {
+  "law_id": "cn_07_020",
+  "article": "42",
+  "module": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.review_negated_iff"
+ },
+ {
+  "law_id": "cn_07_020",
+  "article": "43",
+  "module": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.implementation_negated_iff"
+ },
+ {
+  "law_id": "cn_07_020",
+  "article": "43",
+  "module": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.aftercare_exclusions"
+ },
+ {
+  "law_id": "cn_07_020",
+  "article": "43",
+  "module": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.oversight_iff"
+ },
+ {
+  "law_id": "cn_07_020",
+  "article": "43",
+  "module": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.oversight_without_publication"
+ }
+]

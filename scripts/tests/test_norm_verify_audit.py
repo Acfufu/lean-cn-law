@@ -41,6 +41,31 @@ EXPECTED_AUDITED = {
     "NormSemanticsPilot.ExactTimePeriod.art194p2_exact_bound_unit_aligned",
     "NormSemanticsPilot.ExactTimePeriod.art194p2_exact_strictly_exceeds_legacy_180",
     "NormSemanticsPilot.ExactTimePeriod.art194_exact_calendar_and_residual_witness",
+    # Independent expectations from InterpretationImpact.lean, including both row ranges.
+    "Impact.Fee.facts_exact",
+    "Impact.Fee.applies_iff",
+    "Impact.Fee.quantify_eq",
+    "Impact.Fee.rewrite_eq",
+    "Impact.Fee.routes_exact",
+    "Impact.Fee.equivalent_all",
+    "Impact.Fee.restricted_overlap",
+    "Impact.Fee.transfer",
+    "Impact.Fee.amount_transfer",
+    "Impact.Fee.unpaid_reuse",
+    *(f"Impact.Fee.row{i}" for i in range(1, 27)),
+    "Impact.Fee.contractControl",
+    "Impact.Fee.linkExact",
+    "Impact.Fee.sourceRoute",
+    "Impact.Legacy.inputs_exact",
+    "Impact.Legacy.sameDomain",
+    "Impact.Legacy.control_route",
+    "Impact.Legacy.routes_exact",
+    "Impact.Legacy.windowAt",
+    "Impact.Legacy.clock_exact",
+    "Impact.Legacy.waiverSteps",
+    "Impact.Legacy.waiverReuse",
+    "Impact.Legacy.acceptSteps",
+    *(f"Impact.Legacy.row{i}" for i in range(27, 50)),
 }
 
 
@@ -211,6 +236,18 @@ class ScopeClassificationTests(unittest.TestCase, FakeTreeMixin):
             self.assertTrue(exception.group.strip())
             for field in (exception.reason, exception.alternative_check, exception.not_covered):
                 self.assertTrue(field.strip())
+
+    def test_migrated_pilot_retains_gap_while_draft_replay_has_ci(self) -> None:
+        pilot = "tests/fixtures/norm-pilot/NormPilotCheck.lean"
+        draft = "tests/fixtures/draft-schedule/Replay.lean"
+        with tempfile.TemporaryDirectory() as tmp:
+            result = scope.classify(self.make_tree(tmp, {
+                pilot: "example : True := trivial\n",
+                draft: "example : True := trivial\n",
+            }))
+            self.assertIn(pilot, {obj.rel for obj in result.in_scope("research-artifact")})
+            self.assertIn(draft, {obj.rel for obj in result.in_scope("lean-tests")})
+            self.assertIn("GAP  research-artifact:", scope.render_scope_ledger(result))
 
     def test_new_location_is_reported_by_path(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -629,6 +666,7 @@ KERNEL_RUN_ARTIFACTS = tuple(
     ROOT / ".lake" / "build" / "lib" / "lean" / rel
     for rel in (
         "CnLawNormVerify/Comparison.olean",
+        "CnLawNormVerify/InterpretationImpact.olean",
         "CnLawNormVerify/Pairing.olean",
         "CnLaw/Generated/CivilCommercial/NormVerify.olean",
     )

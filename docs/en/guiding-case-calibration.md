@@ -11,7 +11,7 @@ To put our models through that stress test, this calibration suite replays **12 
 A calibration loop is valuable only when it tells the truth about what a model confirms, where its preconditions must be tightened, and where judicial judgment takes over. Every replayed case is classified into one of four outcomes:
 
 1. **`model_confirmed` (5 cases — #5, #15, #40, #54, #219)**: Feeding the adjudicated facts into our active statutory model reproduces both the SPC's holding and its negative control boundary—often because later legislation or judicial interpretations directly codified the Guiding Case itself.
-2. **`scope_refined` (3 cases — #6, #28, #179)**: Replaying the case shows that passing literal or surface-label inputs triggers a concrete false positive (even matching an overturned trial judgment!), while applying the Guiding Case's substantive qualification aligns the model cleanly with the final ruling.
+2. **`scope_refined` (3 cases — #6, #28, #179)**: Relying on a label alone can trigger the wrong branch. Each replay compares selected outputs before and after the input is corrected. Case #179 checks only the double-wage period. It cannot reconstruct the full judgment.
 3. **`discretion_boundary_confirmed` (3 cases — #1, #63, #190)**: The model matches the judgment given the court's evaluative finding and proves via counterfactual theorems that flipping that single open-texture input reverses the legal outcome—confirming that the model keeps judicial discretion honestly external.
 4. **`statutory_tension_evidenced` (1 case — #73)**: Composing two real statutory modules on the same case timeline exposes both a genuine cross-statute accrual conflict resolved by the SPC and a real interface edge where early bankruptcy claim filing precedes statutory deemed termination.
 
@@ -25,9 +25,9 @@ Guiding Case #28 drew a bright substantive line: third-party advancement mitigat
 
 ### 2. False-Positive Guard: Substance Over Document Title in Written Employment Agreements (Guiding Case #179)
 
-In *Nie Meilan v. Beijing Linshi Brothers* (Guiding Case #179), the parties signed a written "Tea Business Cooperation Agreement" on hire day (`2016-04-08`) that spelled out the employee's role and RMB 10,000 monthly base pay. Treating the document as not a "written labor contract" purely because of its title, the trial court awarded 11 months of double-wage penalties (RMB 103,144.90); the appellate court reversed.
+The [Supreme People's Court account of Guiding Case #179](https://www.court.gov.cn/fabu/xiangqing/364631.html) separates the agreement from its performance. On 8 April 2016, the parties agreed on a project manager role, management duties and a pay structure including base pay and performance pay. RMB 10,000 was the monthly base used in bank transfers. Attendance affected actual pay. The published contract terms give no such figure.
 
-Replaying the exact Gregorian calendar in `FirstHireDoubleWage.assess` proves both sides: a naive formalist input (`signedOn = none`) reproduces the overturned trial award (`.payable ⟨11, []⟩` plus deemed open-ended tenure), whereas calibrating `signedOn = some 736062` under Guiding Case #179 returns `.noPeriod`. The arithmetic engine is exact—provided substance-over-form contract classification happens before calling it.
+The court found an employment relationship from the terms and performance. It accepted the agreement as a written labor contract despite some missing terms. The appeal preserved the employment finding and set aside the RMB 103,144.90 double-wage differential. Holding all other inputs fixed, `FirstHireDoubleWage.assess` yields `.payable ⟨11, []⟩` for `signedOn = none` and `.noPeriod` for `some 736062`. The caller supplies the contract classification. This comparison checks the period only and cannot establish the award amount or the trial court’s reasoning.
 
 ### 3. Cross-Statute Tension: Bankruptcy Deemed Termination Meets Construction Priority Deadlines (Guiding Case #73)
 

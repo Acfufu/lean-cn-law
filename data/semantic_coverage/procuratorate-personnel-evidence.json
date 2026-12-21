@@ -1,0 +1,62 @@
+[
+ {
+  "law_id": "cn_02_004",
+  "article": "37",
+  "module": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.national_negated_iff"
+ },
+ {
+  "law_id": "cn_02_004",
+  "article": "38",
+  "module": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.local_chief_negated_iff"
+ },
+ {
+  "law_id": "cn_02_004",
+  "article": "38",
+  "module": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.local_nonchief_negated_iff"
+ },
+ {
+  "law_id": "cn_02_004",
+  "article": "38",
+  "module": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.branch_negated_iff"
+ },
+ {
+  "law_id": "cn_02_004",
+  "article": "38",
+  "module": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.report_and_approval_gap"
+ },
+ {
+  "law_id": "cn_02_004",
+  "article": "39",
+  "module": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.replacement_negated_iff"
+ },
+ {
+  "law_id": "cn_02_004",
+  "article": "41",
+  "module": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.quota_negated_iff"
+ },
+ {
+  "law_id": "cn_02_004",
+  "article": "41",
+  "module": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.independent_quota_failures"
+ },
+ {
+  "law_id": "cn_02_004",
+  "article": "42",
+  "module": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.selection_negated_iff"
+ },
+ {
+  "law_id": "cn_02_004",
+  "article": "42",
+  "module": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.unresolved_first_appointment"
+ }
+]

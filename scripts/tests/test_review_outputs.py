@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-CONTRACTS = ROOT / "Tests/Semantics/ReviewOutputs.lean"
+CONTRACTS = ROOT / "tests/semantics/ReviewOutputs.lean"
 
 
 class ReviewOutputTests(unittest.TestCase):

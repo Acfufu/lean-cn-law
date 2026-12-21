@@ -14,6 +14,22 @@ def NormSemanticsPilot.snapshot_cn_09_009 : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_09_009","2010-08-28",7,0,"1","人民调解委员会是依法设立的调解民间纠纷的群众性组织。"],"owners":["CnLaw.Semantics.Procedural.PeopleMediation.Organization"],"spans":[[0,7],[13,19]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_09_009","2010-08-28",9,0,"1","村民委员会、居民委员会的人民调解委员会委员由村民会议或者村民代表会议、居民会议推选产生；企业事业单位设立的人民调解委员会委员由职工大会、职工代表大会或者工会组织推选产生。"],"owners":["CnLaw.Semantics.Procedural.PeopleMediation.Personnel"],"spans":[[0,5],[6,11],[22,26],[28,34],[35,39],[44,50],[63,67],[68,74],[76,80]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_09_009","2010-08-28",15,0,"1.1","（一）偏袒一方当事人的；"],"owners":["CnLaw.Semantics.Procedural.PeopleMediation.Personnel"],"spans":[[3,10]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_09_009","2010-08-28",15,0,"1.2","（二）侮辱当事人的；"],"owners":["CnLaw.Semantics.Procedural.PeopleMediation.Personnel"],"spans":[[3,8]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_09_009","2010-08-28",15,0,"1.3","（三）索取、收受财物或者牟取其他不正当利益的；"],"owners":["CnLaw.Semantics.Procedural.PeopleMediation.Personnel"],"spans":[[3,5],[6,10],[12,21]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_09_009","2010-08-28",15,0,"1.4","（四）泄露当事人的个人隐私、商业秘密的。"],"owners":["CnLaw.Semantics.Procedural.PeopleMediation.Personnel"],"spans":[[9,13],[14,18]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_09_009","2010-08-28",24,0,"1.1","（一）如实陈述纠纷事实；"],"owners":["CnLaw.Semantics.Procedural.PeopleMediation.Personnel"],"spans":[[3,11]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_09_009","2010-08-28",24,0,"1.2","（二）遵守调解现场秩序，尊重人民调解员；"],"owners":["CnLaw.Semantics.Procedural.PeopleMediation.Personnel"],"spans":[[3,11],[12,19]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_09_009","2010-08-28",24,0,"1.3","（三）尊重对方当事人行使权利。"],"owners":["CnLaw.Semantics.Procedural.PeopleMediation.Personnel"],"spans":[[3,14]],"unmappedClauses":[]}
+
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Procedural.PeopleMediation.Organization","key":["cn_09_009","2010-08-28",7,0,"1","人民调解委员会是依法设立的调解民间纠纷的群众性组织。","CnLaw.Organization.OrgType","subject"]}
 
 #guard (fun results : List Bool => !results.isEmpty && results.all id)

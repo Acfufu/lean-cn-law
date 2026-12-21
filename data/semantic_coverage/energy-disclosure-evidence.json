@@ -1,0 +1,62 @@
+[
+ {
+  "law_id": "cn_07_024",
+  "article": "36",
+  "module": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.supply_negated_iff"
+ },
+ {
+  "law_id": "cn_07_024",
+  "article": "43",
+  "module": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.network_negated_iff"
+ },
+ {
+  "law_id": "cn_07_024",
+  "article": "45",
+  "module": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.costs_negated_iff"
+ },
+ {
+  "law_id": "cn_07_024",
+  "article": "65",
+  "module": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.reporting_negated_iff"
+ },
+ {
+  "law_id": "cn_07_024",
+  "article": "65",
+  "module": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.second_recipient_controls"
+ },
+ {
+  "law_id": "cn_07_024",
+  "article": "72",
+  "module": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.initial_confirmations"
+ },
+ {
+  "law_id": "cn_07_024",
+  "article": "72",
+  "module": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.initial_negations"
+ },
+ {
+  "law_id": "cn_07_024",
+  "article": "72",
+  "module": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.fine_negated_iff"
+ },
+ {
+  "law_id": "cn_07_024",
+  "article": "72",
+  "module": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.fine_tracks_own_ground"
+ },
+ {
+  "law_id": "cn_07_024",
+  "article": "72",
+  "module": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.supplier_cannot_supply_network_ground"
+ }
+]

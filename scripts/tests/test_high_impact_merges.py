@@ -53,6 +53,53 @@ class TestMergeAudit(unittest.TestCase):
         node = pr(review(), review(state="CHANGES_REQUESTED"))
         self.assertEqual(audit.classify(node)["status"], "CHECK_EVIDENCE")
 
+    def test_auditor_is_in_scope(self):
+        node = pr()
+        node["files"]["nodes"] = [{"path": "scripts/audit_high_impact_merges.py"}]
+        self.assertEqual(audit.classify(node)["status"], "NO_PREMERGE_REVIEW")
+        node["files"]["nodes"][0]["path"] += ".bak"
+        self.assertEqual(audit.classify(node)["status"], "OUT_OF_SCOPE")
+
+    def test_high_impact_guidance_matches_audit(self):
+        docs = Path(__file__).resolve().parents[2] / ".agents/skills/lean-cn-law-pr-review"
+        guide = (docs / "SKILL.md").read_text(encoding="utf-8")
+        checklist = (docs / "high-impact.md").read_text(encoding="utf-8")
+        rows = [line for line in guide.splitlines() if line.startswith("| **高影响基建** |")]
+        self.assertEqual(len(rows), 1)
+        for path in sorted(audit.rsi.HIGH_IMPACT_INFRA_EXACT):
+            with self.subTest(path=path):
+                self.assertIn(f"`{path}`", rows[0])
+                self.assertIn(f"`{path}`", checklist)
+        self.assertIn("`- **高影响基建**`", checklist)
+        self.assertNotIn("按上表 `High-Impact`", guide)
+
+    def test_incomplete_nodes(self):
+        for key in ("state", "url"):
+            item = review()
+            del item[key]
+            self.assertEqual(audit.classify(pr(item))["status"], "INCOMPLETE")
+        for group in ("files", "reviews"):
+            node = pr(review())
+            node[group]["nodes"].append(None)
+            self.assertEqual(audit.classify(node)["status"], "INCOMPLETE")
+
+    def test_high_impact_review_format(self):
+        legacy = f"""### Independent 3-Track Audit (`{HEAD}`)
+- **Track 1 法源与条件** PASS　核对示例条文。
+- **Track 2 工程与内核** PASS　核对示例测试。
+- **Track 3 双语与链接** PASS　核对示例链接。
+**VERDICT: CONVERGED**"""
+        missing = "\n".join(line for line in BODY.splitlines() if "High-Impact" not in line)
+        self.assertEqual(audit.rsi._audit_details(legacy, HEAD)[0], "CONVERGED")
+        self.assertEqual(audit.rsi._audit_details(missing, HEAD)[0], "CONVERGED")
+        for body in (legacy, missing):
+            self.assertEqual(audit.classify(pr(review(body=body)))["status"], "CHECK_EVIDENCE")
+        later = "2026-12-01T10:30:00Z"
+        note = review(body="Thanks", updatedAt=later, submittedAt=later)
+        self.assertEqual(audit.classify(pr(review(), note))["status"], "CHECK_EVIDENCE")
+        inline = BODY.replace("PASS — example\n**VERDICT", "PASS — 豁免记录见示例链接。\n**VERDICT")
+        self.assertEqual(audit.classify(pr(review(body=inline)))["status"], "EVIDENCE_FOUND")
+
     def test_uncertain_timeline(self):
         for change in [dict(updatedAt=AFTER), dict(submittedAt=MERGED), dict(author=None),
                        dict(state="DISMISSED"), dict(submittedAt=None)]:

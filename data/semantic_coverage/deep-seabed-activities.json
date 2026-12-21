@@ -1,0 +1,158 @@
+[
+  {
+    "law_id": "cn_07_017",
+    "article": "7",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.seabed_plan_status"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "7",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.seabed_application_plan_status"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "7",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.application_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "7",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.missing_emergency_plan"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "7",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.late_application"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.exclusive_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.performance_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.relic_without_exclusivity"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.protection_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.seabed_trigger_status"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.emergency_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.missing_alarm"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.notice_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.monitoring_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.seabed_survey_deposit_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.seabed_contract_deposit_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.seabed_schedule_pending"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.two_forms_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.uncertain_schedule"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.custody_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.report_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.monitoring_without_report"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "21",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.inspect_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "21",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.unlisted_pending"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.cooperation_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.Activities",
+    "theorem": "CnLaw.Semantics.DeepSeabed.Activities.power_without_inspection"
+  }
+]

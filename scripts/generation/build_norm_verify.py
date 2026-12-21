@@ -18,7 +18,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 REGISTRATIONS = ROOT / "scripts/norm_verify_registrations.json"
-REQUIRED_REGRESSIONS = ROOT / "scripts/tests/fixtures/norm_verify_required_regressions.json"
+REQUIRED_REGRESSIONS = ROOT / "data/norm_verify_required_regressions.json"
 WITNESSES = ROOT / "scripts/norm_verify_witnesses.lean"
 OUTPUT = ROOT / "CnLaw/Generated/NormVerify.lean"
 LEAN_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)+")
@@ -1329,7 +1329,7 @@ def full_article_conclusion(units: dict[str,str], mappings: list[dict], records:
 
     mapped = set()
     possible = set()
-    unresolved_location = False
+    unresolved_paths: set[str] = set()
     for path, quote, row in direct_mappings(mappings):
         actual = positions(path,quote,row["spans"])
         mapped |= actual
@@ -1337,13 +1337,25 @@ def full_article_conclusion(units: dict[str,str], mappings: list[dict], records:
             candidate = candidate_positions(path,quote,row["spans"])
             possible |= candidate
             if not candidate:
-                unresolved_location = True
+                unresolved_paths.add(path)
         for item in row.get("ambiguous",[]):
             for start in item["starts"]:
                 candidate = candidate_positions(path,quote,[[start,start+len(item["term"])]])
                 possible |= candidate
                 if not candidate:
-                    unresolved_location = True
+                    unresolved_paths.add(path)
+    unresolved_location = bool(unresolved_paths)
+    # The pinned paragraph sequence, not text uniqueness across the article,
+    # locates a citation. A child shares its parent's uncertainty boundary.
+    # Without a trusted address neither kind of gap can be called definite.
+    unresolved_ranges = []
+    unresolved_positions = set()
+    for path in sorted(unresolved_paths):
+        paragraph = path.partition(".")[0] if path in unit_offsets and units[path] else "0"
+        start = unit_offsets[paragraph]
+        end = start + len(units[paragraph])
+        unresolved_ranges.append({"path":path,"start":start,"end":end})
+        unresolved_positions.update(range(start, end))
     extracted = set()
     definite = []
     for record in records:
@@ -1353,11 +1365,12 @@ def full_article_conclusion(units: dict[str,str], mappings: list[dict], records:
             extracted |= located
         # Uniquely located actual record with no mapped material at all
         # is a definite model-coverage gap, unless unresolved mapping
-        # placement might account for it. Partial or ambiguous spans alone
-        # are review candidates, not automatic legal disagreement.
+        # placement in this same paragraph (or its parent/child unit) might
+        # account for it. Partial or ambiguous spans alone are review
+        # candidates, not automatic legal disagreement.
         substantial = located & material
-        if (substantial and not record["verified"] and not unresolved_location
-                and not (substantial & (mapped | possible))):
+        if (substantial and not record["verified"]
+                and not (substantial & (mapped | possible | unresolved_positions))):
             definite.append({"path":record["path"],"quote":record["quote"],
                              "reason":"whole actual record lacks mapped material"})
     checked_mapping_positions = set()
@@ -1440,6 +1453,8 @@ def full_article_conclusion(units: dict[str,str], mappings: list[dict], records:
             "unmappedSourceSpans":gaps(material-mapped),
             "ambiguousSourceSpans":gaps(material & possible),
             "unresolvedMappingLocation":unresolved_location,
+            "unresolvedMappingPaths":sorted(unresolved_paths),
+            "unresolvedMappingRanges":unresolved_ranges,
             "definiteOmissions":definite,
             "unverifiedSourceSpans":gaps(material-extracted),
             "normExtractionReview":extraction_reviews,
@@ -1633,11 +1648,17 @@ def complete_article_errors(previous: list[dict], current: list[dict], affected:
         # a separate review finding, with no claim of complete coverage.
         # Bounded candidates exclude only their own coordinates; the unresolved
         # flag is reserved for placement that cannot even be bounded this way.
-        if (row["status"] == "partial" and row.get("readableRecords")
-                and not row.get("unresolvedMappingLocation")):
+        # Only the paragraphs whose own citation placement is unresolved are
+        # excused; reports that predate the per-paragraph ranges keep the
+        # old article-wide suppression.
+        unresolved = row.get("unresolvedMappingRanges")
+        legacy_blocked = unresolved is None and bool(row.get("unresolvedMappingLocation"))
+        if row["status"] == "partial" and row.get("readableRecords") and not legacy_blocked:
             gaps = row.get("unmappedSourceSpans", [])
             ambiguous = {i for span in row.get("ambiguousSourceSpans", [])
                          for i in range(span["start"], span["end"])}
+            ambiguous |= {i for span in unresolved or []
+                          for i in range(span["start"], span["end"])}
             certain = []
             for span in gaps:
                 runs = _text_runs(set(range(span["start"], span["end"])) - ambiguous)

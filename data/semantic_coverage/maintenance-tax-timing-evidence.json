@@ -1,0 +1,74 @@
+[
+ {
+  "law_id": "cn_05_057",
+  "article": "1",
+  "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.taxpayer_negated_iff"
+ },
+ {
+  "law_id": "cn_05_057",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.discretion_negated_iff"
+ },
+ {
+  "law_id": "cn_05_057",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.reporting_gap_negated_iff"
+ },
+ {
+  "law_id": "cn_05_057",
+  "article": "7",
+  "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.timing_established_iff"
+ },
+ {
+  "law_id": "cn_05_057",
+  "article": "7",
+  "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.timing_negated_iff"
+ },
+ {
+  "law_id": "cn_05_057",
+  "article": "7",
+  "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.paired_established_iff"
+ },
+ {
+  "law_id": "cn_05_057",
+  "article": "7",
+  "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.paired_negated_iff"
+ },
+ {
+  "law_id": "cn_05_057",
+  "article": "7",
+  "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.partial_dates_reveal_failure"
+ },
+ {
+  "law_id": "cn_05_057",
+  "article": "8",
+  "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.agent_negated_iff"
+ },
+ {
+  "law_id": "cn_05_057",
+  "article": "8",
+  "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.vat_gap_established_iff"
+ },
+ {
+  "law_id": "cn_05_057",
+  "article": "8",
+  "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.vat_gap_negated_iff"
+ },
+ {
+  "law_id": "cn_05_057",
+  "article": "8",
+  "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.consumption_gap_negated_iff"
+ }
+]

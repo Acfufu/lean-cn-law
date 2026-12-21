@@ -55,9 +55,9 @@
    - 当贡献者从外部 Fork 推送修改或维护者向可写 Fork 分支追加修订提交时，GitHub Actions 可能显示 `action_required` 待审批状态。
    - **安全铁律**：先完整审阅该 Fork PR 的代码差异（确认无恶意工作流、篡改脚本或越权行为），再通过 `gh api -X POST repos/lean-cn-law/lean-cn-law/actions/runs/<run_id>/approve` 放行执行，严禁盲目审批未读代码。
    - **隔离复验**。记录基线与待审提交的完整哈希。只在一次性隔离环境运行已审阅的代码，使用干净的用户目录和只读源码副本，构建输出另放临时目录。不要挂载宿主凭证、代理套接字、共享可写缓存或容器管理接口。预置依赖后断网，用合成标记确认宿主环境、Git 配置和挂载未透传。无法确认隔离时保留未核项，记录原因，不打印凭证。提交变化后重新核对差异。
-   - 从可信主干运行 `python -m unittest discover -s scripts/tests -p test_fork_isolation.py`。这项[离线回归](../scripts/tests/test_fork_isolation.py)核对两个验证作业、手动状态回写和分诊回调的工作流配置。核准前另核待审差异，确认验证脚本未获得令牌、回写作业不运行待审代码、分诊仅检出主干。关闭 Git 凭证持久化不能证明运行环境无凭证，配置检查和隔离实测分别记录。
+   - 从可信主干运行 `python -m unittest discover -s scripts/tests -p test_fork_isolation.py`。这项[离线回归](../scripts/tests/test_fork_isolation.py)核对两个验证作业、手动状态回写和打标作业，覆盖 Verify 回调与独立 PR 治理工作流两种布局。核准前另核待审差异，确认验证脚本未获得令牌、回写作业不运行待审代码、分诊仅检出主干。关闭 Git 凭证持久化不能证明运行环境无凭证，配置检查和隔离实测分别记录。
 6. **高影响仓库基建变更的治理对称原则（含紧急维护豁免）**
-   - 凡修改全仓级 CI 与工作流（`.github/workflows/`）、核心验证门禁脚本（如 `scripts/verify*`、`scripts/check_*`、`scripts/verification/`、`scripts/sync_registry.py`）、仓库目录架构、核心内核（`CnLaw/Kernel/`）或官方 Agent Skills（`.agents/skills/`）的 PR，**在合入前必须获得至少 1 名非作者独立审查者的复核确认（`VERDICT: CONVERGED`），禁止任何维护者或 Owner 零审查直接自合**。
+   - 凡修改全仓级 CI 与工作流（`.github/workflows/`）、核心验证门禁脚本（如 `scripts/verify*`、`scripts/check_*`、`scripts/verification/`、`scripts/sync_registry.py`、`scripts/audit_high_impact_merges.py`）、仓库目录架构、核心内核（`CnLaw/Kernel/`）或官方 Agent Skills（`.agents/skills/`）的 PR，**在合入前必须获得至少 1 名非作者独立审查者的复核确认（`VERDICT: CONVERGED`），禁止任何维护者或 Owner 零审查直接自合**。
    - 此类 PR 须在描述中明确说明**对在途开放 PR 的影响范围**；若引入新的强制校验门禁或目录结构迁移，应提供过渡窗口或迁移指引，避免突然阻塞大批在途社区 PR。
    - **紧急维护显式豁免**：**`@YinkaiYu`** 在紧急维护或直接统筹维护场景下不受“等待非作者复核”强制约束，但在变更影响在途 PR 时仍须写明影响说明（详见 [`docs/decisions.md`](decisions.md) 与 [`.agents/skills/lean-cn-law-pr-review/high-impact.md`](../.agents/skills/lean-cn-law-pr-review/high-impact.md)）。
 

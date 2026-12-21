@@ -11,7 +11,8 @@
   var TAXONOMY_LABELS = {
     legislativeDefect: isEn ? "Legislative Defect" : "立法技术瑕疵",
     interpretiveGap: isEn ? "Interpretive Gap" : "待补解释空白",
-    constructiveLeave: isEn ? "Constructive Leave" : "立法有意留白"
+    constructiveLeave: isEn ? "Constructive Leave" : "立法有意留白",
+    falsePositive: isEn ? "False Positive / Premise Flaw" : "模型前提偏差或误报"
   };
 
   var practice = document.getElementById("filterPractice");
@@ -46,7 +47,7 @@
     try {
       var params = new URLSearchParams(window.location.search || "");
       var b = params.get("bucket");
-      if (b === "confirmed" || b === "candidate_to_review" || b === "all") state.bucket = b;
+      if (b === "confirmed" || b === "candidate_to_review" || b === "resolved_false_positive" || b === "all") state.bucket = b;
       var d = params.get("dept");
       if (d) state.department = d;
       var p = params.get("proof");
@@ -121,9 +122,13 @@
 
   function renderItemHtml(item) {
     var isConfirmed = item.review_bucket === "confirmed";
-    var bucketBadge = isConfirmed
+    var isDismissed = item.review_bucket === "resolved_false_positive";
+    var isReviewed = isConfirmed || isDismissed;
+    var bucketBadge = isReviewed
       ? '<span class="defect-badge is-confirmed">' +
-        (isEn ? "Reviewed" : "已复核") +
+        (isDismissed
+          ? (isEn ? "Dismissed" : "已复核排除")
+          : (isEn ? "Reviewed" : "已复核")) +
         (item.taxonomy && TAXONOMY_LABELS[item.taxonomy]
           ? " · " + esc(TAXONOMY_LABELS[item.taxonomy])
           : "") +
@@ -192,11 +197,11 @@
         "</ul>";
     }
 
-    var primaryBtnLabel = isConfirmed
+    var primaryBtnLabel = isReviewed
       ? (isEn ? "Comment on this finding →" : "补充或质疑这条结论 →")
       : (isEn ? "Review this question →" : "核对这条线索 →");
 
-    var formLinkHtml = !isConfirmed && item.review_form_url
+    var formLinkHtml = !isReviewed && item.review_form_url
       ? '<a class="defect-secondary-link" href="' +
         esc(item.review_form_url) +
         '" target="_blank" rel="noopener">' +
@@ -383,8 +388,10 @@
     var tabAll = document.getElementById("tabCountAll");
     var tabConf = document.getElementById("tabCountConfirmed");
     var tabCand = document.getElementById("tabCountCandidate");
+    var tabDismissed = document.getElementById("tabCountDismissed");
     if (tabAll) tabAll.textContent = String(s.total_deduplicated || 0);
     if (tabConf) tabConf.textContent = String(s.confirmed_total || 0);
+    if (tabDismissed) tabDismissed.textContent = String(s.resolved_false_positive_total || 0);
     if (tabCand) tabCand.textContent = String(s.candidate_to_review_total || 0);
 
     var deptSel = document.getElementById("filterDept");

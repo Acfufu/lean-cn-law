@@ -21,7 +21,7 @@
    - `fact_status_collapse`（`--file` 默认开启，三值逻辑塌缩与连接词变异）：在 `FactStatus.and`/`FactStatus.or`、`FactStatus.all`/`FactStatus.any` 与 `.undetermined` 返回分支上执行三态塌缩（把 `.undetermined` 塌缩为 `.negated`）、互换合取/析取以及删去单边操作数，专门拦截“只证明 `= .established ↔ ...` 而未刻画否定/待核分支”的弱证明。
    - `tuple_component_corrupt`（`--file` 默认开启，多分量元组错接变异）：对语义函数返回的多分量元组 `(e₁, e₂, ...)` 尝试互换相邻/首尾分量、用首分量覆盖次分量或将次分量塌缩为 `.negated`（自动跳过 `LegalModel` 等法源包装对），专门拦截“只锁首分量或仅用全同算例充数”的弱证明。
    - 为保证历史 8 大法律部门实测基准可逐字节复现，`--benchmark` 与 `--check` 仍严格保持上述 4 类核心算子；`--file` 模式默认启用全部 6 类算子（可通过 `--core-only` 切回 4 类核心算子，并可配合 `--fail-on-survived` 在出现任意 `SURVIVED` 或零有效样本时返回非零退出码）。
-3. **零污染临时目录编译与下游 `.olean` 覆盖检验**：引擎从不在仓库内原地修改任何文件。所有变异源码均写入系统临时目录编译；开启 `--check-downstream` 时，引擎仅在临时目录构造只读符号链接镜像覆盖单个变异模块的 `.olean`，再通过 `LEAN_PATH` 隔离复编纳入检查计划的直接下游模块（包括直接导入被变异模块的生成 `NormVerify` 入口，不计聚合根），完全不触动仓库的 `.lake/build`。生成器输入 `scripts/norm_verify_witnesses.lean` 若直接导入被变异模块，仅在 `downstream_unchecked_sources` 中单列，不独立编译。 直接导入目标的 `Tests/Semantics` 独立回归也会复编。运行前用 `lake build CnLaw` 准备依赖。每个到达该回归的变异都要额外编译整份测试文件。基线缺依赖时中止，不能计为证明检出。
+3. **零污染临时目录编译与下游 `.olean` 覆盖检验**：引擎从不在仓库内原地修改任何文件。所有变异源码均写入系统临时目录编译；开启 `--check-downstream` 时，引擎仅在临时目录构造只读符号链接镜像覆盖单个变异模块的 `.olean`，再通过 `LEAN_PATH` 隔离复编纳入检查计划的直接下游模块（包括直接导入被变异模块的生成 `NormVerify` 入口，不计聚合根），完全不触动仓库的 `.lake/build`。生成器输入 `scripts/norm_verify_witnesses.lean` 若直接导入被变异模块，仅在 `downstream_unchecked_sources` 中单列，不独立编译。 直接导入目标的 `tests/semantics` 独立回归也会复编。运行前用 `lake build CnLaw` 准备依赖。每个到达该回归的变异都要额外编译整份测试文件。基线缺依赖时中止，不能计为证明检出。
 4. **诚实的三分法分类（杜绝虚增击杀率）**：
    - `KILLED`：变异后的模型作为替代法律规则通过自身类型与终止性检查，随后被本模块定理（`local`）或直接下游模块定理（`downstream`）拒绝，并记录精确的拦截定理名。
    - `SURVIVED`：变异后的模型在原模块及全部已检查下游模块中编译通过——发出**弱证明覆盖预警**，提示需要补充独立边界锚定理。

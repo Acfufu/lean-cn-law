@@ -36,7 +36,7 @@ docs/ (人类文档：指南、映射、专题、研究、复核、运维、工�
 | `docs/` | lowercase | 全仓面向人类阅读的文档、映射、专题、研究、复核、运维与审计报告 | `.md`（按子目录分工） | 人类维护（`docs/reports/`、`legal-mapping.md` 与 `STATUS.md` 自动区由脚本生成） |
 | `site/` | lowercase | 面向公众与法学界的双语静态官网（`lean-cn-law.com`） | HTML / CSS / JS / 静态资源 | `scripts/build_site.py` 生成；`v0.1`/`v0.2.0` 归档不可篡改 |
 | `scripts/` | lowercase | Python 工程驱动、校验门禁、生成管线与工具单测（`scripts/tests/`） | `.py` / `.sh` / 配置 + 唯一 `README.md` | 工程与内核维护；禁新增 `.lean`、除 `README.md` 外禁 `.md` |
-| `tests/` | lowercase | 非 Lake 库的 Lean 回归测试与测试样本（`semantics/`、`judgments/`、`fixtures/`） | `.lean` 及配套测试样本 | 人工编写；严禁与大写 `Tests/` 并存 |
+| `tests/` | lowercase | 非 Lake 库的 Lean 回归测试与测试样本（`semantics/`、`judgments/`、`fixtures/`） | `.lean` 及配套测试样本 | 人工编写；全仓仅保留小写 `tests/`（历史大写 `Tests/` 已并入，不得再建） |
 | `.github/` | 平台保留 | GitHub 平台识别的自动化工作流与社区健康元数据 | 仅 `CODEOWNERS`、`PULL_REQUEST_TEMPLATE.md`、`ISSUE_TEMPLATE/`、`workflows/`、`actions/` | 治理与 CI 团队维护；禁放业务或运维 `.md` |
 | `.agents/` | 平台保留 | 官方 Agent Skills 套件（`.agents/skills/`） | `SKILL.md` 及按需拆分子文档 | 治理团队维护；入口守 160 行预算 |
 | `reports/` | 过渡态（已冻结） | 历史审计报告、专家复核包与旧机器 JSON 索引的只读过渡区 | 仅限既有棘轮白名单路径 | **严禁新增文件**；分期拆迁至 `results/` 与 `docs/reports/` 后撤除 |
@@ -60,7 +60,7 @@ docs/ (人类文档：指南、映射、专题、研究、复核、运维、工�
 | `docs/research/` | 实证研究文稿 | 阶段性学术研究报告与复现说明 |
 | `docs/en/` | 英文读者镜像 | 面向外部人类读者的英文指南、映射、专题与状态页 |
 
-`docs/` 与 `docs/en/` 根目录仅保留既有的仓库级核心手册与兼容入口，通过棘轮禁止继续新增扁平 `.md`。
+`docs/` 与 `docs/en/` 根目录仅保留既有的仓库级核心手册与兼容入口，通过棘轮禁止继续新增扁平 `.md`。`docs/` 根已有同名文件时，允许新增对应的 `docs/en/` 英文译文。
 
 ### 为什么测试分在 `tests/` 与 `scripts/tests/` 两处
 
@@ -87,5 +87,5 @@ docs/ (人类文档：指南、映射、专题、研究、复核、运维、工�
 
 - **门禁脚本**：[`scripts/verification/repo_layout.py`](scripts/verification/repo_layout.py)（`python3 scripts/verification/repo_layout.py --check` / `--report`）
 - **单向棘轮基线**：[`scripts/verification/repo_layout_ratchet.json`](scripts/verification/repo_layout_ratchet.json)（允许刷新已登记的过渡存量，严禁新增越界文件；相对目标分支（`HEAD^1`）棘轮做子集比较、严禁扩大白名单，存量迁走或删除后若仍滞留白名单亦报错，确保历史债务只减不增）
-- **回归测试与 CI 接入**：[`scripts/tests/test_repo_layout.py`](scripts/tests/test_repo_layout.py)，同时运行于 `verify` 全量回归与 `docs_only` 快速通道，并断言本文件覆盖全部已声明顶层目录以防文档漂移。
+- **回归测试与 CI 接入**：[`scripts/tests/test_repo_layout.py`](scripts/tests/test_repo_layout.py)，同时运行于 `verify` 全量回归与 `docs_only` 快速通道，并断言本文件覆盖全部已声明顶层目录以防文档漂移；该门禁亦接入 `verify_all.py --stage topic`（`verify` 全量回归与 `docs_only` 快速通道均执行）。
 - **分期清债路线与历史演进**：见 [`docs/decisions.md`](docs/decisions.md) 与 [Discussion #3149](https://github.com/lean-cn-law/lean-cn-law/discussions/3149)。

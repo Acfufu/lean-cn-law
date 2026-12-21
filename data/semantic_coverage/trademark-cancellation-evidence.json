@@ -1,0 +1,62 @@
+[
+ {
+  "law_id": "cn_03_002",
+  "article": "49",
+  "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.application_established_iff"
+ },
+ {
+  "law_id": "cn_03_002",
+  "article": "49",
+  "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.application_negated_iff"
+ },
+ {
+  "law_id": "cn_03_002",
+  "article": "49",
+  "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.duration_does_not_establish_filing_date"
+ },
+ {
+  "law_id": "cn_03_002",
+  "article": "55",
+  "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.unchallenged_negated_iff"
+ },
+ {
+  "law_id": "cn_03_002",
+  "article": "55",
+  "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.termination_established_iff"
+ },
+ {
+  "law_id": "cn_03_002",
+  "article": "55",
+  "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.termination_negated_iff"
+ },
+ {
+  "law_id": "cn_03_002",
+  "article": "55",
+  "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.publication_day_switch"
+ },
+ {
+  "law_id": "cn_03_002",
+  "article": "47",
+  "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.invalidity_scope"
+ },
+ {
+  "law_id": "cn_03_002",
+  "article": "47",
+  "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.prior_contract_and_return"
+ },
+ {
+  "law_id": "cn_03_002",
+  "article": "47",
+  "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.no_manifest_unfairness"
+ }
+]

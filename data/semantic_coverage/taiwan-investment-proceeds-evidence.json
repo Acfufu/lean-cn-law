@@ -1,0 +1,56 @@
+[
+ {
+  "law_id": "cn_05_018",
+  "article": "5",
+  "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.disposition_negated_iff"
+ },
+ {
+  "law_id": "cn_05_018",
+  "article": "5",
+  "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.residual_controls_succession"
+ },
+ {
+  "law_id": "cn_05_018",
+  "article": "5",
+  "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.transfer_only_iff"
+ },
+ {
+  "law_id": "cn_05_018",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.investment_negated_iff"
+ },
+ {
+  "law_id": "cn_05_018",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.pending_form_iff"
+ },
+ {
+  "law_id": "cn_05_018",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.remittance_negated_iff"
+ },
+ {
+  "law_id": "cn_05_018",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.remittance_both_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_018",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.other_income_settles_funds"
+ },
+ {
+  "law_id": "cn_05_018",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.pending_acquisition_separates_routes"
+ }
+]

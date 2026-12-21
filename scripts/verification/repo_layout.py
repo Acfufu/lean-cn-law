@@ -270,6 +270,7 @@ def check_layout(
     """Validate all L1-L11 layout invariants and monotonic ratchet buckets."""
     violations: list[Violation] = []
     pending_case = set(ratchet["pending_case_collisions"])
+    tracked = set(paths)
 
     # L1: Zero case-folding collisions across all tracked paths & directory prefixes.
     seen_prefixes: dict[str, set[str]] = {}
@@ -423,6 +424,7 @@ def check_layout(
     # L8 & L9: docs/ no new .lean files, canonical subdirs only, and flat root .md ratchet.
     docs_lean: set[str] = set()
     legacy_docs_root: set[str] = set()
+    grandfathered_root = set(ratchet["legacy_docs_root_files"])
     for rel in sorted(paths):
         if not rel.startswith("docs/"):
             continue
@@ -445,7 +447,11 @@ def check_layout(
             elif sub == "en":
                 if len(parts) == 3:
                     if parts[2] not in CANONICAL_DOCS_ROOT_FILES:
-                        legacy_docs_root.add(rel)
+                        # Pairing allowance: a new English mirror docs/en/<name> is
+                        # allowed when its Chinese source docs/<name> is already
+                        # tracked; grandfathered mirrors stay in the ratchet bucket.
+                        if f"docs/{parts[2]}" not in tracked or rel in grandfathered_root:
+                            legacy_docs_root.add(rel)
                 elif parts[2] not in ALLOWED_DOCS_EN_SUBDIRS:
                     violations.append(
                         Violation(
@@ -469,7 +475,7 @@ def check_layout(
             "L9-docs-root-flat",
             legacy_docs_root,
             set(ratchet["legacy_docs_root_files"]),
-            "Do not add new flat files at docs/ or docs/en/ root; place under docs/{runbooks,tooling,review,reports,mapping,topics,research}/.",
+            "Do not add new flat files at docs/ or docs/en/ root (an English mirror docs/en/<name> paired with an existing docs/<name> is allowed); place under docs/{runbooks,tooling,review,reports,mapping,topics,research}/.",
             "Stale entry in legacy_docs_root_files — remove from ratchet.",
         )
     )
