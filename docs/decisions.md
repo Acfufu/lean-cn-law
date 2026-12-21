@@ -5,6 +5,16 @@
 
 ---
 
+## 2026-12-21 · 作者送审前独立复审检查点（独立复审记录与社区独立审查分别记账）
+
+- **主导/共识**：[PR #3436](https://github.com/lean-cn-law/lean-cn-law/pull/3436) 提案，衔接 [Discussion #3149 跟进清单第 4 项](https://github.com/lean-cn-law/lean-cn-law/discussions/3149#discussioncomment-20550314)；采纳 laazy 在 [PR #3436 评审意见](https://github.com/lean-cn-law/lean-cn-law/pull/3436#issuecomment-7882304427)中的重设计建议（衔接 [Discussion #3066](https://github.com/lean-cn-law/lean-cn-law/discussions/3066) 回放实验与 [PR #3254](https://github.com/lean-cn-law/lean-cn-law/pull/3254) 确立的共用审查判据）；经仓库负责人确认采纳并在此留存共决记录。
+- **决定**：
+  1. **在 `AGENTS.md` 第四条写入送审前独立复审检查点**：实质性变更在首次直接创建 Ready PR、把 Draft 转为 Ready 或向原 PR 分支推回实质性修订并请求复审前，作者须先完成[提交前独立复审指引](review/pre-submit-review.md)，确认独立复审记录完整且与当前差异一致；记录缺失时暂停送审，协作中仍可创建或更新 Draft。
+  2. **统一审查标准并嵌入五段判据**：指引要求复审者加载目标分支现行的 `lean-cn-law-pr-review` Skill 与 [`protocol.md`](../.agents/skills/lean-cn-law-pr-review/protocol.md)「证明义务与阻塞项的完成条件」；可直接复制的调用模板嵌入五段判据——其中三段取自 [PR #3254](https://github.com/lean-cn-law/lean-cn-law/pull/3254) 确立的 `protocol.md` 判据，另两段取自上述 laazy 评审意见（按目标分支生效的社区审查标准，只读复核实际差异，允许零发现；完成本次核对即可结束，不为凑问题继续搜索，修订后默认进行一轮定向复核，仍有分歧时保留证据交由社区判断）。
+  3. **作者侧入口同步且与社区审查分别记账**：`lean-cn-law-formalize` 与 `lean-cn-law-pr-repair` 两条 Skill 写入逐字同一的短指令，`ready.md` 同步同一处置口径；复审记录标注为「提交前独立复审检查点」，不按社区审查输出 `VERDICT: CONVERGED`，与合入前社区独立审查分别记账、不互相替代；不新增或修改 CI Job。
+- **理由 / 适用范围**：为降低社区正式评审阶段的返修率，同时控制额外返工成本——强制执行作者侧独立复审，但允许复审完成后仍存在待社区判断的分歧（保留证据交由社区判断），范围外的增强建议不阻塞送审（[Discussion #3066](https://github.com/lean-cn-law/lean-cn-law/discussions/3066) 回放实验结论）。适用于实质性变更送审前的作者侧独立复审；社区合入前独立审查的标准、职责与门禁不变。
+- **出处**：[PR #3436](https://github.com/lean-cn-law/lean-cn-law/pull/3436)、[laazy 评审意见](https://github.com/lean-cn-law/lean-cn-law/pull/3436#issuecomment-7882304427)、[PR #3254](https://github.com/lean-cn-law/lean-cn-law/pull/3254)、[Discussion #3149](https://github.com/lean-cn-law/lean-cn-law/discussions/3149)、[Discussion #3066](https://github.com/lean-cn-law/lean-cn-law/discussions/3066)
+
 ## 2026-12-19 · 根目录 `ARCHITECTURE.md` 目录契约、CI 布局适应度门禁与分期清债棘轮
 
 - **主导/共识**：仓库架构治理提案 [Discussion #3149](https://github.com/lean-cn-law/lean-cn-law/discussions/3149)（衔接 `@crazywoola` 全仓目录审计与测试分片修复）
