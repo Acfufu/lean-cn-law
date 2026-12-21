@@ -566,6 +566,90 @@ class ReconcileMergeGateTests(unittest.TestCase):
 
 
 class SharedCommitScopeTests(unittest.TestCase):
+    def test_backfill_rechecks_sibling_labels_in_both_orders(self):
+        for order in ((7, 8), (8, 7)):
+            for was_blocked in (False, True):
+                labels = ["do-not-merge"]
+                rows = {7: make_pr(labels=labels if was_blocked else []), 8: make_pr(number=8)}
+                live = {7: make_pr(labels=[] if was_blocked else labels), 8: make_pr(number=8)}
+
+                def request(method, url, token):
+                    self.assertEqual(method, "GET")
+                    return live[int(url.rsplit("/", 1)[1])], {}
+
+                with (
+                    self.subTest(order=order, was_blocked=was_blocked),
+                    patch.object(pg, "fetch_open_pull_rows", return_value=[rows[i] for i in order]),
+                    patch.object(pg, "_gh_request", side_effect=request),
+                    patch.object(pg, "post_merge_gate") as post,
+                ):
+                    self.assertEqual(pg.run_merge_gate_backfill("o/r", "token"), 2)
+                    expected = "success" if was_blocked else "failure"
+                    self.assertEqual([c.args[2] for c in post.call_args_list], [expected, expected])
+
+    def test_sibling_label_change_during_write_is_reconciled(self):
+        for backfill in (False, True):
+            initial = [make_pr(), make_pr(number=8)]
+            live = {row["number"]: row for row in initial}
+            states = []
+
+            def write(repo, sha, state, *args, **kwargs):
+                states.append(state)
+                live[8] = make_pr(number=8, labels=["do-not-merge"])
+
+            def request(method, url, token):
+                return live[int(url.rsplit("/", 1)[1])], {}
+
+            with (
+                self.subTest(backfill=backfill),
+                patch.object(pg, "fetch_open_pull_rows", side_effect=lambda *_: list(live.values())),
+                patch.object(pg, "_gh_request", side_effect=request),
+                patch.object(pg, "post_merge_gate", side_effect=write),
+            ):
+                pg.reconcile_merge_gate("o/r", 7, "token", scope_rows=initial if backfill else None)
+                self.assertEqual(states, ["success", "failure"])
+
+    def test_backfill_rechecks_new_sibling_without_relisting_for_every_pr(self):
+        rows = [make_pr(), make_pr(number=8, sha=SHA2)]
+        live = {7: rows[0], 8: rows[1], 9: make_pr(number=9, labels=["do-not-merge"])}
+
+        def request(method, url, token):
+            return live[int(url.rsplit("/", 1)[1])], {}
+
+        with (
+            patch.object(pg, "fetch_open_pull_rows", side_effect=[rows, list(live.values())]) as pages,
+            patch.object(pg, "_gh_request", side_effect=request),
+            patch.object(pg, "post_merge_gate") as post,
+        ):
+            self.assertEqual(pg.run_merge_gate_backfill("o/r", "token"), 2)
+            self.assertEqual(pages.call_count, 2)
+            self.assertEqual({c.args[1]: c.args[2] for c in post.call_args_list}, {SHA: "failure", SHA2: "success"})
+
+    def test_backfill_reselects_sibling_when_first_member_leaves_shared_commit(self):
+        for gone in (make_pr(state="closed"), make_pr(draft=True), make_pr(sha=SHA2)):
+            initial = make_pr()
+            blocker = make_pr(number=9, labels=["do-not-merge"])
+            live = {7: initial, 9: blocker}
+
+            def listing(*args):
+                if live[7] is initial:
+                    live[7] = dict(initial)
+                    return [initial]
+                live[7] = gone
+                return [initial, blocker]
+
+            def request(method, url, token):
+                return live[int(url.rsplit("/", 1)[1])], {}
+
+            with (
+                self.subTest(gone=gone),
+                patch.object(pg, "fetch_open_pull_rows", side_effect=listing),
+                patch.object(pg, "_gh_request", side_effect=request),
+                patch.object(pg, "post_merge_gate") as post,
+            ):
+                self.assertEqual(pg.run_merge_gate_backfill("o/r", "token"), 1)
+                self.assertEqual([c.args[1:3] for c in post.call_args_list], [(SHA, "success"), (SHA, "failure")])
+
     def _refresh(self, pulls, number, statuses):
         def request(method, url, token, payload=None):
             if method == "GET":
@@ -1298,6 +1382,10 @@ class PrGovernanceWorkflowSecurityTests(unittest.TestCase):
         self.assertIn("permissions: {}", resolve)
         self.assertIn("scope: ${{ steps.normalize.outputs.scope }}", resolve)
         self.assertIn("needs: resolve", govern)
+        # PR events and backfill intentionally skip resolve. Without a
+        # status function, Actions implicitly applies success() to govern.
+        condition = govern.split("    if: >-", 1)[1].split("    concurrency:", 1)[0].strip()
+        self.assertTrue(condition.startswith("!cancelled() &&"))
         self.assertIn(
             "(needs.resolve.result == 'success' || needs.resolve.result == 'skipped')",
             govern,

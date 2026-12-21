@@ -2029,6 +2029,26 @@ def _scope_label_sets(
     return label_sets
 
 
+def _live_backfill_scope(
+    repo: str, number: int, head_sha: str, token: str, rows: list[Any]
+) -> list[Any]:
+    """Use the bulk listing for discovery only, never as live sibling labels."""
+    refreshed = []
+    for row in rows:
+        other = row.get("number") if isinstance(row, dict) else None
+        head = row.get("head") if isinstance(row, dict) else None
+        if (
+            type(other) is int and other > 0 and other != number
+            and isinstance(head, dict) and head.get("sha") == head_sha
+        ):
+            row, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{other}", token)
+            if not isinstance(row, dict) or row.get("number") != other:
+                raise RuntimeError(f"Cannot confirm shared commit scope for PR #{other}")
+        # Keep every row for the same strict validation as the event path.
+        refreshed.append(row)
+    return refreshed
+
+
 def _merge_gate_snapshot(
     repo: str,
     number: int,
@@ -2052,6 +2072,8 @@ def _merge_gate_snapshot(
     state, description = merge_gate_status(labels)
     if state == "failure":
         return head_sha, state, description
+    if scope_rows is not None:
+        scope_rows = _live_backfill_scope(repo, number, head_sha, token, scope_rows)
     combined: list[str] = []
     for label_set in _scope_label_sets(
         repo, number, head_sha, labels, token, scope_rows=scope_rows
@@ -2069,16 +2091,17 @@ def reconcile_merge_gate(
     dry_run: bool = False,
     max_rounds: int = MERGE_GATE_RECONCILE_ROUNDS,
     scope_rows: list[Any] | None = None,
+    expected_head: str | None = None,
 ) -> str | None:
     """Write merge-gate from live PR state, then re-read and repair any drift.
 
     Every writer (PR event and manual backfill) goes through this single
     read-write-recheck loop, so a stale snapshot can never leave the last word:
     if the head commit or the labels changed during the write, the next round
-    re-reads them and writes again.  Event runs re-list open pull requests once
-    per round only when the target PR itself has no blocking label (the only
-    case that can write success); backfill passes one listing for the whole
-    sweep to stay within API limits.  Persistent drift fails the run loudly.
+    re-reads them and writes again. Event runs refresh the open list before
+    and after a write. Backfill refreshes only same-commit siblings from its
+    listing. A target with blocking labels needs no sibling lookups. When
+    reconciling a particular commit, return None if its representative left.
     Dry runs only preview from one live read and never write or re-check.
     """
     pr, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
@@ -2090,19 +2113,17 @@ def reconcile_merge_gate(
         if not re.fullmatch(r"[0-9a-f]{40}", head_sha):
             print(f"Skipping merge-gate for PR #{number}: invalid head sha", file=sys.stderr)
             return None
-        target_labels = _governance_label_names(pr, context=f"PR #{number}")
-        round_scope = scope_rows
-        if round_scope is None and merge_gate_status(target_labels)[0] != "failure":
-            round_scope = fetch_open_pull_rows(repo, token)
-        pending = _merge_gate_snapshot(
-            repo, number, pr, token, labels=target_labels, scope_rows=round_scope
-        )
+        if expected_head is not None and head_sha != expected_head:
+            return None
+        pending = _merge_gate_snapshot(repo, number, pr, token, scope_rows=scope_rows)
         head_sha, state, description = pending
         post_merge_gate(repo, head_sha, state, description, token, dry_run=dry_run)
         if dry_run:
             return state
         pr, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
-        after = _merge_gate_snapshot(repo, number, pr, token, scope_rows=round_scope)
+        after = _merge_gate_snapshot(repo, number, pr, token, scope_rows=scope_rows)
+        if expected_head is not None and (after is None or after[0] != expected_head):
+            return None
         if after == pending or after is None:
             return state
     raise RuntimeError(
@@ -2574,13 +2595,33 @@ def run_governance_item(
     return govern_pr(repo, item_number, token, action="", dry_run=dry_run)
 
 
+def _backfill_members(rows: list[Any]) -> dict[str, set[int]]:
+    """Group the active PR numbers by the commit whose status they share."""
+    members: dict[str, set[int]] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise RuntimeError("Invalid PR entry in shared-commit backfill")
+        if row.get("state") in {"closed", "merged"}:
+            continue
+        if row.get("state") != "open" or type(row.get("draft")) is not bool:
+            raise RuntimeError("Invalid PR state in shared-commit backfill")
+        if row["draft"]:
+            continue
+        number = row.get("number")
+        head = row.get("head")
+        sha = head.get("sha") if isinstance(head, dict) else None
+        if type(number) is not int or number <= 0 or not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha):
+            raise RuntimeError("Invalid PR identity in shared-commit backfill")
+        members.setdefault(sha, set()).add(number)
+    return members
+
+
 def run_merge_gate_backfill(repo: str, token: str, *, dry_run: bool = False) -> int:
     """Refresh merge-gate statuses for all open non-draft pull requests.
 
-    The paginated listing supplies the candidate numbers and the sibling-label
-    scope reused across the sweep. Each PR's own head and labels are re-read
-    live right before and after its status write, so a label event on that PR
-    racing with the backfill can never be overwritten by a stale snapshot.
+    Re-read siblings around each write. A second listing detects PRs that
+    joined or left a shared commit during the sweep without paginating all
+    open PRs for every candidate.
     """
     prs = fetch_open_pull_rows(repo, token)
     numbers: list[int] = []
@@ -2594,6 +2635,18 @@ def run_merge_gate_backfill(repo: str, token: str, *, dry_run: bool = False) -> 
             repo, number, token, dry_run=dry_run, scope_rows=prs
         ) is not None:
             count += 1
+    if not dry_run and count:
+        before = _backfill_members(prs)
+        latest = fetch_open_pull_rows(repo, token)
+        for sha, members in _backfill_members(latest).items():
+            previous = before.get(sha, set())
+            if previous == members or not (previous or members.intersection(numbers)):
+                continue
+            for number in sorted(members):
+                if reconcile_merge_gate(
+                    repo, number, token, scope_rows=latest, expected_head=sha
+                ) is not None:
+                    break
     print(f"merge-gate backfill: {count} open PRs")
     return count
 
