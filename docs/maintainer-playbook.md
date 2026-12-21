@@ -182,7 +182,7 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
      - **`do-not-merge`**：人工暂停合入，用于等待法学复核、作者答复或争议裁断等场景。解除标签前须在 PR 评论说明依据并确认阻塞已消除。
      - **`good-first-review`**：标记边界清晰、适合新加入法学或工程贡献者首次练手的复核条目。
 
-   **暂停与恢复合入**。若已启用 Auto-Merge，先用 `gh pr merge <pr> --disable-auto` 停用。用 `gh pr view <pr> --json state,headRefOid,autoMergeRequest` 确认 PR 仍开放、提交未变且 `autoMergeRequest` 为空，再贴阻塞标签。若无法确认，立即通知维护者核查，不能假定已暂停。工作流未部署时人工检查标签。部署后核对当前提交的 `merge-gate`，有任一阻塞标签时应为 `failure`，移除全部阻塞标签后应为 `success`。只有目标分支规则集要求该检查时，平台才强制执行。解除全部阻塞后，复核最新提交、标签和检查结果，再决定是否恢复合入。
+   **暂停与恢复合入**：已启用 Auto-Merge 的 PR，在贴阻塞标签前须先停用并确认提交未变；具体命令、工作流部署前后的 `merge-gate` 核对与恢复合入条件见[审查 Skill](../.agents/skills/lean-cn-law-pr-review/SKILL.md)第 5 步。
 
 3. **维护者与负责人常态治理与递归自我改进（RSI）闭环**
    - 仓库治理是**全体维护者、负责人及其授权 Agent 的共同日常职责**，绝不默认积压给单一维护者。维护者在日常提出审并 PR、跟进 Issue/Discussion、整理 Project #1、排查 CI 或兄弟仓库、调整流程与沉淀决策等任一需求时，协作 Agent 均可通过 [`AGENTS.md`](../AGENTS.md) 与本手册自然衔接到[独立审查](../.agents/skills/lean-cn-law-pr-review/SKILL.md)、[部门统筹](../.agents/skills/lean-cn-law-domain-lead/SKILL.md)及[共治与 RSI 技能](../.agents/skills/lean-cn-law-governance-rsi/SKILL.md)，覆盖 **PR 审合一体清淤、路线图防跑偏、Project #1 对账归档、Open Issues 零晾晒、Open Discussions 收拢、组织兄弟仓库与自动化体检、成员推荐与权限核对** 七项常态职责。
