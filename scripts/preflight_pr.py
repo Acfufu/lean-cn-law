@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import semantic_mutation_check as mutation  # noqa: E402
+from mapping_semantics import scan_mapping_semantics  # noqa: E402
 
 FORBIDDEN_TOPIC_HOTSPOTS: frozenset[str] = frozenset(
     {
@@ -129,12 +130,29 @@ def collect_git_changes(root: Path, base_sha: str) -> dict[str, list[str]]:
         ).splitlines()
         if p.strip()
     ]
+    # Keep the older gates' endpoint diff. Mapping evidence follows the
+    # PR snapshot, including both sides of renames and removed translations.
+    def mapping_paths(*args: str) -> set[str]:
+        raw = subprocess.check_output(
+            ["git", *args, "-z", "--", "docs/mapping", "docs/en/mapping"], cwd=root,
+        )
+        return set(raw.decode("utf-8").split("\0")) - {""}
+
+    diff = ("diff", "--no-renames", "--name-only")
+    from semantic_crosscheck import committed_scope
+
+    _, _, topic = committed_scope(root, base_sha)
+    mapping = {path for path in topic if path.startswith(("docs/mapping/", "docs/en/mapping/"))}
+    mapping.update(mapping_paths(*diff, "--cached"))
+    mapping.update(mapping_paths(*diff))
+    mapping.update(mapping_paths("ls-files", "--others", "--exclude-standard"))
     all_changed = sorted(set(committed) | set(unstaged) | set(staged) | set(untracked))
     uncommitted = sorted(set(unstaged) | set(staged) | set(untracked))
     return {
         "committed": sorted(set(committed)),
         "uncommitted": uncommitted,
         "all": all_changed,
+        "mapping": sorted(mapping),
     }
 
 
@@ -343,7 +361,7 @@ def check_mutations(root: Path, modules: list[str], max_mutants: int, jobs: int,
             rc, _ = _run_subprocess([
                 sys.executable, "scripts/semantic_mutation_check.py", "--file", rel,
                 "--max-mutants-per-module", str(max_mutants), "--jobs", str(jobs),
-                "--check-downstream", "--json-out", str(output),
+                "--author-priority", "--check-downstream", "--json-out", str(output),
             ], root)
             if rc:
                 errors.append(f"{rel}: mutation check failed (exit {rc})")
@@ -382,6 +400,24 @@ def check_mutations(root: Path, modules: list[str], max_mutants: int, jobs: int,
     return CheckResult("semantic_mutation", "PASS", f"All sampled mutants killed across {len(modules)} module(s)")
 
 
+def check_semantic_evidence(root: Path, base_sha: str, path: Path) -> CheckResult:
+    """Optional offline replay. Never load a provider from a contributor's evidence."""
+    import semantic_crosscheck as cross
+
+    try:
+        # Cover deletions, renames, untracked and non-ASCII names as well as additions.
+        dirty = subprocess.check_output(
+            ["git", "status", "--porcelain", "-z", "--untracked-files=all", "--",
+             "docs/mapping", "docs/en/mapping", "CnLaw/Semantics"], cwd=root,
+        )
+        if dirty:
+            raise ValueError("commit or isolate mapping and semantic changes before replay")
+        report = cross.replay(cross.snapshot(root, base_sha), path, "author")
+        return CheckResult(**cross.summary(report))
+    except (OSError, ValueError, TypeError, LookupError, RecursionError, subprocess.SubprocessError) as exc:
+        return CheckResult("semantic_crosscheck_author", "FAIL", f"Cannot replay supplied evidence: {exc}")
+
+
 def run_preflight(
     root: Path,
     base: str,
@@ -393,6 +429,7 @@ def run_preflight(
     max_mutants: int = 24,
     jobs: int = 4,
     pr_body_file: Path | None = None,
+    semantic_evidence: Path | None = None,
 ) -> tuple[int, list[CheckResult]]:
     base_sha = resolve_base_sha(root, base)
     changes = collect_git_changes(root, base_sha)
@@ -409,6 +446,9 @@ def run_preflight(
     results: list[CheckResult] = []
     results.append(check_hygiene(root, changes, allow_hotspots=allow_hotspots))
     results.append(scan_static_pitfalls(root, all_paths))
+    results.append(CheckResult(**scan_mapping_semantics(root, changes["mapping"])))
+    if semantic_evidence is not None:
+        results.append(check_semantic_evidence(root, base_sha, semantic_evidence))
 
     py = sys.executable
 
@@ -529,6 +569,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--max-mutants", type=int, default=24, help="Max stratified mutants per module (default: 24)")
     parser.add_argument("--jobs", type=int, default=4, help="Parallel Lean workers for mutation testing (default: 4)")
+    parser.add_argument("--semantic-evidence", type=Path, help="Replay author evidence.json offline against HEAD")
     parser.add_argument("--pr-body-file", type=Path, default=None, help="Optional PR description draft for cold-reader check")
     parser.add_argument("--json-out", type=Path, default=None, help="Optional path to write JSON summary")
     args = parser.parse_args(argv)
@@ -544,6 +585,7 @@ def main(argv: list[str] | None = None) -> int:
             max_mutants=args.max_mutants,
             jobs=args.jobs,
             pr_body_file=args.pr_body_file,
+            semantic_evidence=args.semantic_evidence,
         )
     except (subprocess.CalledProcessError, OSError) as exc:
         print(f"Preflight failed to resolve repository state: {exc}", file=sys.stderr)

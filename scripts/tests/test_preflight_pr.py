@@ -233,6 +233,28 @@ class PreflightOrchestrationTests(unittest.TestCase):
                 result = preflight_pr.check_mutations(ROOT, ["Rule.lean"], 24, 2, False)
                 self.assertEqual(result.status, "FAIL")
 
+    def test_bilingual_contrast_is_visible_but_non_blocking(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paths = ["docs/mapping/topic/demo.md", "docs/en/mapping/topic/demo.md"]
+            for rel, text in zip(paths, ["结果待核", "Result is negated."]):
+                target = root / rel
+                target.parent.mkdir(parents=True)
+                header = "个人罚款(元)" if rel == paths[0] else "Individual fine (CNY)"
+                target.write_text(f"| Article | Rule | {header} |\n|---|---|---|\n"
+                                  f"| Art. 2 | {text} | 1–3 |\n", encoding="utf-8", newline="\n")
+            changes = {"all": paths, "mapping": paths, "committed": paths, "uncommitted": []}
+            with (
+                patch.object(preflight_pr, "resolve_base_sha", return_value="a" * 40),
+                patch.object(preflight_pr, "collect_git_changes", return_value=changes),
+                patch.object(preflight_pr, "_run_subprocess", return_value=(0, "")),
+            ):
+                code, results = preflight_pr.run_preflight(root, "origin/main", fast=True, fail_on_survived=True)
+            self.assertEqual(code, 0, results)
+            check = next(r for r in results if r.name == "mapping_semantics")
+            self.assertEqual(check.status, "WARN")
+            self.assertIn("outcome", check.items[0])
+
     def test_run_preflight_fast_chains_all_expected_checks(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -253,6 +275,7 @@ class PreflightOrchestrationTests(unittest.TestCase):
                     preflight_pr,
                     "collect_git_changes",
                     return_value={
+                        "mapping": [],
                         "committed": ["CnLaw/Semantics/Social/Demo/Rule.lean"],
                         "uncommitted": [],
                         "all": ["CnLaw/Semantics/Social/Demo/Rule.lean"],
@@ -263,6 +286,8 @@ class PreflightOrchestrationTests(unittest.TestCase):
                 code, results = preflight_pr.run_preflight(root, "origin/main", fast=True)
 
             self.assertEqual(code, 0, results)
+            self.assertIn(("mapping_semantics", "SKIP"), [(r.name, r.status) for r in results])
+            self.assertTrue(any("--author-priority" in cmd and "--check-downstream" in cmd for cmd in seen_cmds))
             joined_cmds = [" ".join(c) for c in seen_cmds]
             self.assertTrue(any("verify_all.py --stage topic --base" in c for c in joined_cmds))
             self.assertTrue(any("theorem_map_build.py --check-topic --base" in c for c in joined_cmds))

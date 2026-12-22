@@ -1359,10 +1359,97 @@ end DemoThreeValued
                     src = signature + body
                     _, mutants = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
                     outputs = [smc.apply_mutant(src, m).removeprefix(signature) for m in mutants]
+                    neutral = ".established" if op == "and" else ".negated"
+                    rhs = body.removesuffix(" b") + " " + neutral
+                    lhs = body.removesuffix("a b") + neutral + " b" if "FactStatus." in form else "b"
                     self.assertCountEqual(outputs, [
-                        "a", "b", form.format(swap),
+                        rhs, lhs, form.format(swap),
                         f"(match ({body}) with | .undetermined => .negated | v => v)",
                     ])
+
+    def test_complete_branch_results_only_and_inline_patterns(self):
+        src = (
+            "def f (x : FactStatus) : FactStatus := match x with "
+            "| .negated => .undetermined | .undetermined => .established | _ => FactStatus.negated\n"
+            "def g (x y : Bool) : FactStatus := if x || y then .undetermined else .negated\n"
+            "def h (x : Bool) : String := if x then \".negated\" else \"FactStatus.established\"\n"
+            "def other (x : Bool) : Other := if x then .negated else .established\n"
+            "-- FactStatus then .negated else .undetermined\n"
+            "theorem ok : f .negated = .undetermined := by rfl\n"
+        )
+        _, ms = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+        edits = [(m.start_offset, m.original, m.replacement) for m in ms
+                 if m.sub_operator in {"fact_undetermined_to_negated", "fact_decided_to_undetermined"}]
+        self.assertCountEqual(edits, [
+            (src.index(".undetermined"), ".undetermined", ".negated"),
+            (src.index(".established"), ".established", ".undetermined"),
+            (src.index("FactStatus.negated"), "FactStatus.negated", "FactStatus.undetermined"),
+            (src.index(".undetermined", src.index("def g")), ".undetermined", ".negated"),
+            (src.index(".negated", src.index("def g")), ".negated", ".undetermined"),
+        ])
+        _, core = smc.generate_mutants_for_source(src, "Demo.lean")
+        self.assertFalse(any(m.operator in smc.EXTENDED_OPERATOR_ORDER for m in core))
+
+    def test_pipeline_bars_are_not_pattern_delimiters(self):
+        src = (
+            "def f (x : Option FactStatus) := (x.map (fun v => v)) |>.getD .undetermined\n"
+            "def g (x : Option FactStatus) := x.getD <| .undetermined\n"
+            "def h (x : FactStatus) := match x with | .undetermined => "
+            "(some x) |>.getD .undetermined | _ => x\n"
+        )
+        _, mutants = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+        offsets = [m.start_offset for m in mutants if m.sub_operator == "fact_undetermined_to_negated"]
+        self.assertCountEqual(offsets, [src.index(".undetermined"),
+                                        src.index(".undetermined", src.index("def g")),
+                                        src.rindex(".undetermined")])
+
+    def test_multiline_operators_and_list_swaps(self):
+        for op, swap, args in [("all", "any", "[a, b]"), ("any", "all", "[a, b]"),
+                               ("and", "or", "a b"), ("or", "and", "a b")]:
+            for head in (["FactStatus."] if "[" in args else ["FactStatus.", "a."]):
+                with self.subTest(op=op, head=head):
+                    tail = "b" if head == "a." else args
+                    src = f"def f (a b : FactStatus) : FactStatus := {head}{op}\n  {tail}\n"
+                    _, ms = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+                    outputs = [smc.apply_mutant(src, m) for m in ms]
+                    self.assertEqual(outputs.count(src.replace("." + op, "." + swap)), 1)
+                    self.assertEqual(len(outputs), len(set(outputs)))
+                    for m in ms:
+                        self.assertEqual(src[m.start_offset:m.end_offset], m.original)
+
+    def test_author_priority_reserves_other_kinds_and_refills(self):
+        def generate(count):
+            src = "".join(f"def f{i} : FactStatus := .undetermined\n" for i in range(25))
+            src += "".join(f"def g{i} (a b : FactStatus) : FactStatus := a.and b\n" for i in range(count))
+            return smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)[1]
+
+        for count, preferred in [(0, 24), (1, 20), (10, 9)]:
+            candidates = generate(count)
+            chosen = smc.select_author_mutants(candidates, 24, id_prefix="T")
+            self.assertEqual([m.mutant_id for m in chosen], [f"T-{i:02d}" for i in range(1, 25)])
+            self.assertEqual(len({m.fingerprint for m in chosen}), 24)
+            self.assertEqual(sum(m.original == ".undetermined" for m in chosen), preferred)
+            self.assertEqual(chosen, smc.select_author_mutants(candidates, 24, id_prefix="T"))
+            for cap in (0, 1, 2, len(candidates)):
+                self.assertEqual(smc.select_author_mutants(candidates, cap),
+                                 smc.select_stratified_mutants(candidates, cap))
+        rest = [m for m in generate(10) if m.original != ".undetermined"]
+        self.assertEqual(smc.select_author_mutants(rest, 24), smc.select_stratified_mutants(rest, 24))
+
+    def test_author_priority_cli_is_explicit_and_exclusive(self):
+        args = ["--file", "Demo.lean", "--author-priority"]
+        with contextlib.redirect_stderr(io.StringIO()):
+            for bad in [["--core-only"], ["--prefer-base", "f" * 40]]:
+                with self.assertRaises(SystemExit):
+                    smc.main(args + bad)
+            with self.assertRaises(SystemExit):
+                smc.main(["--benchmark", "--author-priority"])
+        with tempfile.TemporaryDirectory() as tmp, patch.object(smc, "ROOT", Path(tmp)):
+            Path(tmp, "Demo.lean").write_text("def f : FactStatus := .undetermined\n", encoding="utf-8")
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                self.assertEqual(smc.main(args + ["--dry-run"]), 0)
+            self.assertIn("1 selected", output.getvalue())
 
     def test_extended_generates_fact_status_collapse_and_tuple_corrupt_mutants(self) -> None:
         _, ext_mutants = smc.generate_mutants_for_source(

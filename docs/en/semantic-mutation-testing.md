@@ -113,6 +113,10 @@ python3 -m unittest discover -s scripts/tests -p test_semantic_mutation_check.py
 
 Contributors are warmly invited to extend [`scripts/semantic_mutation_check.py`](../../scripts/semantic_mutation_check.py) with additional legal-domain mutation operators (such as `min`↔`max` floor/cap swaps, rounding-direction flips, calendar-day `±1` start-point shifts, and automated boundary-anchor suggestions for surviving mutants).
 
+### Author preflight sampling
+
+Use `--author-priority` with `--file` and omit `--core-only`. Extended operators can turn a definite result into an undetermined one, replace an operand with a neutral value, swap multiline conjunctions and disjunctions, or swap all and any on lists. Author preflight reserves 9 of the default 24 slots for changes from undetermined to negated. Either pool fills unused slots in the other. CI still prioritizes changed ranges.
+
 ### Incremental PR sampling
 
 In single-file mode, `--prefer-base <full commit SHA>` prioritizes definitions intersecting Git diff hunks and fills any remaining slots from the same module. Deletions use the preceding line as an anchor. Proof-only changes or no matching candidates fall back to module sampling. The results do not measure changed-line coverage.

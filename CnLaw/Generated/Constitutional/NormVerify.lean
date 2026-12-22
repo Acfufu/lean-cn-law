@@ -137,6 +137,58 @@ def CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12 : CnLawNormVe
 
 -- @norm-verify-text-mapping {"key":["cn_02_033","2025-10-28",25,0,"2","村民会议由村民委员会召集。"],"owners":["CnLaw.Semantics.Constitutional.VillageElection.Procedure"],"spans":[[5,10]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",1,0,"1","为了促进民族团结进步，铸牢中华民族共同体意识，推进中华民族共同体建设，推动实现中华民族伟大复兴，根据宪法，制定本法。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[2,10],[11,22],[23,34],[35,47]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",2,0,"1","民族团结进步事业坚持中国共产党的全面领导，高举中国特色社会主义伟大旗帜，坚持马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观，全面贯彻习近平新时代中国特色社会主义思想，巩固各民族团结奋斗的共同思想政治基础，坚定不移走中国特色解决民族问题的正确道路，为强国建设、民族复兴凝聚力量。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[10,20],[75,95],[98,114],[120,135]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",3,0,"1","铸牢中华民族共同体意识，应当引导各族人民牢固树立休戚与共、荣辱与共、生死与共、命运与共的共同体理念，增强中华民族凝聚力。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[24,28],[29,33],[34,38],[39,43]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",4,0,"1","推进中华民族共同体建设，应当统筹经济、政治、文化、社会和生态文明建设，全面实现各民族共同繁荣发展，确保各族人民共同当家做主人，构筑中华民族共有精神家园，促进各民族全方位互嵌和广泛交往交流交融，共同守护人与自然和谐共生的生态家园，推动中华民族成为认同度更高、凝聚力更强的命运共同体。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[16,18],[19,21],[22,24],[25,27],[28,34],[35,48],[49,62],[63,75],[76,95],[96,113]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",5,0,"2","中华人民共和国各民族一律平等。禁止对任何民族的歧视和压迫。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[0,14],[23,25],[26,28]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",6,0,"1","中华民族共同体意识是民族团结之本。国家坚持增进共同性、尊重和包容差异性，促进各民族守望相助、和谐共处，维护中华民族大团结。禁止破坏民族团结和制造民族分裂的行为。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[0,16],[21,26],[27,35],[63,69],[70,76]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",7,0,"1","国家推动各民族共同团结奋斗、共同繁荣发展，促进物质文明、政治文明、精神文明、社会文明、生态文明协调发展，全面推进中华民族发展进步。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[23,27],[28,32],[33,37],[38,42],[43,47]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",8,0,"1","国家坚持和完善民族区域自治制度，维护国家统一和民族团结。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[2,15],[16,22],[23,27]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",9,0,"1","国家坚持依法治理民族事务，依法保障各族群众合法权益，加强宪法法律宣传教育，增强各族群众的国家意识、公民意识、法治意识，维护社会主义法治的统一、尊严和权威，在法治轨道上推进民族事务治理体系和治理能力现代化。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[4,12],[13,25],[26,36],[44,48],[49,53],[54,58],[59,76]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",10,0,"1","中华人民共和国公民有维护国家统一和全国各民族团结的义务，应当维护国家主权、安全、发展利益。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[32,36],[37,39],[40,44]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",10,0,"2","民族团结进步事业不受外部势力的干涉。坚决反对一切以民族、宗教、人权等借口对中华人民共和国实施污蔑抹黑、遏制打压、渗透破坏等行为。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[28,30],[31,36],[46,50],[51,55],[56,63]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",11,0,"1","国家坚持以社会主义核心价值观为引领，深化爱国主义、集体主义、社会主义教育，引导各族群众弘扬以爱国主义为核心的民族精神和以改革创新为核心的时代精神，坚定对伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义的认同。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[76,80],[81,85],[86,90],[91,96],[97,105]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",12,0,"1","国家组织开展中国共产党史、新中国史、改革开放史、社会主义发展史、中华民族发展史宣传教育，引导各族群众牢固树立正确的国家观、历史观、民族观、文化观、宗教观。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[6,12],[13,17],[18,23],[24,31],[32,39],[57,60],[61,64],[65,68],[69,72],[73,76]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",12,0,"2","中华人民共和国公民应当增强国家观念，传承和弘扬爱国主义精神，维护国旗、国歌、国徽等国家象征和标志的尊严。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[32,34],[35,37],[38,48]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",13,0,"3","各级人民政府应当加强对反映中华民族共同体形成和发展的文物古迹、传统建筑、名城名镇名村、历史街区、传统村落以及非物质文化遗产等各类文化资源的发掘、保护和合理利用。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[26,30],[31,35],[36,42],[43,47],[48,52],[54,68],[69,71],[72,74],[75,79]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",14,0,"2","各级人民政府应当鼓励和支持在公共设施、规划及建筑设计、景区展陈、地名命名和公众活动等方面，表现和展示中华文化符号和中华民族形象。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[14,18],[19,26],[27,31],[32,36],[37,41]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",14,0,"3","中华人民共和国公民应当维护中华民族的形象，尊重中华民族形成和发展的历史，不得进行侮辱、贬损和亵渎。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[40,42],[43,45],[46,48]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",15,0,"4","国家机关、社会团体、企业事业组织和其他社会组织，在公共场合需要同时使用国家通用语言文字和少数民族语言文字的，应当在位置、顺序等方面突出国家通用语言文字。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[0,4],[5,9],[10,16],[17,23]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",15,0,"5","国家尊重和保障少数民族语言文字的学习和使用，推动少数民族语言文字的规范化、标准化和信息化建设，支持少数民族古籍的保护、整理、研究和利用。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[56,58],[59,61],[62,64],[65,67]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",16,0,"1","各级各类学校及其他教育机构应当将铸牢中华民族共同体意识的要求贯穿教育全过程，融入课堂教学、社会实践、主题教育和网络教育相结合的教育体系。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[40,44],[45,49],[50,54],[55,59]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",17,0,"1","国家推动中国自主的中华民族共同体史料体系、话语体系、理论体系建设，支持高等学校、科研机构等单位加强对中华民族共同体重大基础性问题的研究，阐释中华民族和中华文明多元一体格局的历史与内涵，揭示中华民族形成和发展的道理、学理、哲理。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[16,20],[21,25],[26,30]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",18,0,"1","国家将铸牢中华民族共同体意识教育纳入国民教育、干部教育、社会教育体系。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[18,22],[23,27],[28,32]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",18,0,"2","各级人民政府应当充分利用中华优秀传统文化资源、红色资源和体现中国特色社会主义建设成就的各类资源，因地制宜采取多种形式，广泛开展铸牢中华民族共同体意识教育。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[12,22],[23,27],[28,47]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",19,0,"1","报刊、广播、电视等新闻媒体和出版单位、网络服务提供者应当开展有关铸牢中华民族共同体意识、推进中华民族共同体建设的宣传报道、成就展示等工作。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[9,13],[14,18],[19,26]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",20,0,"2","未成年人的父母或者其他监护人应当依法履行家庭教育责任，教育和引导未成年人热爱中国共产党、热爱祖国、热爱人民、热爱中华民族，树立中华民族一家亲的观念，不得向未成年人灌输不利于民族团结进步的观念。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[36,43],[44,48],[49,53],[54,60]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",21,0,"1","国家支持香港特别行政区、澳门特别行政区开展中华民族历史、中华文化和国情教育，引导香港特别行政区同胞、澳门特别行政区同胞自觉维护国家主权、安全、发展利益。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[40,59]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",22,0,"1","县级以上人民政府应当统筹经济社会发展规划和公共资源配置"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[12,20],[21,27]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",23,0,"3","地方各级人民政府"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[0,8]],"unmappedClauses":[]}
@@ -153,11 +205,67 @@ def CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12 : CnLawNormVe
 
 -- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",26,0,"3","各级各类学校及其他教育机构应当结合学校和学生的特点，促进各族学生共同学习、共同生活、共同成长进步"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[32,36],[37,41],[42,48]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",27,0,"1","各级人民政府应当支持学校、群团组织和其他社会组织，利用中华民族共同体形成和发展的历史文化资源，开展青少年跨区域社会实践、研学游学和参观考察等交流活动，增强民族自豪感和自信心。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[10,12],[13,17],[18,24],[55,59],[60,64],[65,74]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",28,0,"1","各级人民政府应当鼓励和支持志愿者和志愿服务组织，在各类志愿服务活动中促进各族群众的交流合作和友爱互助。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[13,16],[17,23]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",29,0,"2","各级人民政府应当支持图书馆、博物馆、文化馆（站）、纪念馆、美术馆、科技馆、工人文化宫、青少年宫等公共文化服务单位，开展反映中华民族历史和国家繁荣发展等方面内容的展示和交流活动。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[10,13],[14,17],[18,24],[25,28],[29,32],[33,36],[37,42],[43,56]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",29,0,"3","各级人民政府应当依托中华民族丰富的文化、体育等各类资源，鼓励和支持举办各族群众喜闻乐见、共同参与的中华民族传统节日、民俗文化、体育赛事等交流活动。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[49,57],[58,62],[63,72]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",30,0,"2","县级以上人民政府民族工作部门应当会同文化和旅游、文物等部门，依托中华民族共同体理论和史料，规范展陈展示、讲解等内容。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[18,23],[24,29]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",31,0,"2","网络运营者应当加强对其用户发布的信息的管理，发现含有前款规定的破坏民族团结进步内容的信息的，应当依法立即停止传输该信息，采取消除等处置措施，防止信息扩散，保存有关记录，并向有关主管部门报告。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[50,59],[60,69],[70,76],[77,83],[85,94]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",32,0,"1","国家贯彻新发展理念，支持民族地区全面深化改革开放、全面融入国家发展战略、提升自我发展能力，加快民族地区高质量发展，推进各民族共同富裕，推动各民族共同迈向社会主义现代化。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[16,24],[25,35],[36,44],[51,56],[62,66]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",33,0,"1","县级以上人民政府及其有关部门制定和实施经济社会发展领域的规划计划、政策措施，应当有利于铸牢中华民族共同体意识、推进中华民族共同体建设，有利于维护国家统一、反对分裂，有利于改善民生、凝聚人心。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[40,66],[67,81],[82,94]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",34,0,"2","国家支持民族地区结合区域主体功能定位，统筹发展和安全，在维护国家边疆安全、资源能源安全、粮食安全和生态安全等方面担起使命责任、充分发挥作用。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[30,36],[37,43],[44,48],[49,53]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",35,0,"1","国务院有关部门和县级以上地方人民政府应当加强交通、能源、水利、信息、物流等基础设施建设，推进民族地区与其他地区之间的互联互通。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[22,24],[25,27],[28,30],[31,33],[34,43]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",36,0,"2","国务院有关部门和县级以上地方人民政府应当支持民族地区立足资源禀赋并利用现代科学技术，发展农林牧渔业、农副食品加工业、纺织业、文化旅游业，以及传统工艺、传统医药等特色优势产业，发展壮大新型农村集体经济，推进乡村全面振兴和城乡融合发展。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[44,49],[50,57],[58,61],[62,67],[70,74],[75,86]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",37,0,"1","国务院有关部门和县级以上地方人民政府应当推动就业、教育、医疗等方面公共服务资源的合理配置，增强基本公共服务均衡性和可及性，促进民族地区各级各类教育协调发展，提高民族地区公共服务保障能力。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[22,24],[28,39]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",38,0,"1","国务院有关部门和县级以上地方人民政府应当统筹优化农业、生态、城镇等各类空间布局，加强民族地区的生态环境保护和自然资源的可持续利用，引导各族群众共同维护中华民族永续发展的生态空间。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[24,26],[30,39]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",39,0,"2","国务院有关部门和边境地区县级以上地方人民政府应当加强沿边城镇体系建设，健全开发开放政策，推进开发开放平台和产业平台设施建设，增强产业支撑能力，支持边境贸易，发展边境旅游，鼓励跨境经济合作。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[73,77],[80,84],[87,93]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",40,0,"2","国家保护公民婚姻自由。任何组织和个人不得以民族身份、风俗习惯、宗教信仰等为由干涉婚姻自由。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[0,10],[21,25],[26,30],[31,38]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",41,0,"1","坚持和完善党委统一领导、政府依法管理、统一战线工作部门牵头协调、民族工作部门履职尽责、各部门通力合作、全社会共同参与的民族工作格局，健全民族工作协调机制。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[5,11],[12,18],[19,31],[32,42],[43,50],[51,58]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",41,0,"2","中央统一战线工作部门、国务院民族工作部门负责全国铸牢中华民族共同体意识、促进民族团结进步等工作的统筹协调和督促落实。地方各级统一战线工作部门、民族工作部门负责本地区铸牢中华民族共同体意识、促进民族团结进步等工作的协调推动、组织实施和督促落实。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[0,20],[58,77]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",42,0,"1","中央和国家机关各部门、地方各机关各部门在各自职责范围内开展铸牢中华民族共同体意识、促进民族团结进步工作。各机关对在本单位内发生的破坏民族团结进步的行为应当及时予以制止。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[0,10],[11,19],[52,83]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",43,0,"1","各级人民代表大会和县级以上人民代表大会常务委员会依照法定职权，在各项工作中落实铸牢中华民族共同体意识、推进中华民族共同体建设的要求。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[0,8],[9,24]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",44,0,"1","工会、共产主义青年团、妇女联合会、工商业联合会、文学艺术界联合会、作家协会、科学技术协会、归国华侨联合会、台湾同胞联谊会、残疾人联合会和其他群团组织，应当发挥各自优势，面向所联系的领域开展铸牢中华民族共同体意识工作，团结所联系的群体为中华民族共同体建设贡献力量。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[0,2],[3,10],[11,16],[17,23],[24,32],[33,37],[38,44],[45,52],[53,60],[61,67],[68,74]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",45,0,"2","行业协会、商会、学会和基金会等社会组织，应当将铸牢中华民族共同体意识的要求，体现在行业自律规范、职业道德准则或者组织章程中，结合业务工作促进民族团结进步。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[0,4],[5,7],[8,10],[11,19],[41,47],[48,54],[56,60]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",46,0,"1","宗教团体、宗教院校和宗教活动场所，应当开展铸牢中华民族共同体意识宣传教育，坚持我国宗教中国化方向，引导宗教与社会主义社会相适应，引导宗教教职人员、信教群众弘扬爱国主义传统，促进民族和睦、宗教和顺、社会和谐。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[0,4],[5,9],[10,16]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",47,0,"1","基层人民政府应当对居民委员会、村民委员会开展铸牢中华民族共同体意识工作给予指导、支持和帮助。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[9,14],[15,20]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",48,0,"1","军队依照本法和有关法律规定，结合国防活动开展铸牢中华民族共同体意识宣传教育，充分利用自身资源保障中华民族共同体建设，巩固和发展军政军民团结，维护国家统一和安全。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[14,37],[38,57],[58,69],[70,79]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",49,0,"1","国家将铸牢中华民族共同体意识的要求贯穿干部的培养、选拔、使用和管理全过程，加强民族地区干部队伍建设，重视培养和使用少数民族干部。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[25,27],[31,33]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",50,0,"1","县级以上人民政府应当将铸牢中华民族共同体意识、促进民族团结进步工作纳入国民经济和社会发展规划及年度计划，将相关工作经费列入预算"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[35,46],[47,51],[61,63]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",51,0,"1","国家将民族事务纳入共建共治共享的社会治理机制，加强组织协调和基层治理力量，强化科技支撑，提升社会治理效能。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[9,22],[25,36],[39,43]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",52,0,"1","国务院有关部门和地方各级人民政府应当贯彻总体国家安全观，健全民族领域重大事项请示报告制度，加强对民族领域重大风险隐患的排查、识别、评估、预警和处置，提升防范化解风险的能力，维护国家安全和社会稳定。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[59,61],[62,64],[65,67],[68,70],[71,73]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",53,0,"1","地方各级人民政府和有关机关应当加强矛盾纠纷预防和化解能力建设，发挥多元化纠纷解决机制的作用，准确认定纠纷的性质，依法处理和化解纠纷，维护民族团结。任何组织和个人不得以民族身份、风俗习惯、宗教信仰等为由，故意引发或者激化矛盾，扰乱公共秩序。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[0,72],[83,87],[88,92],[93,100]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",54,0,"1","公民对破坏民族团结进步的行为有权进行投诉和举报，对国家机关及其工作人员不履行或者不正确履行铸牢中华民族共同体意识、促进民族团结进步法定职责的行为有权进行检举。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[18,23],[76,78]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",55,0,"2","对在民族团结进步事业中做出突出贡献的集体和个人，按照国家有关规定给予表彰、奖励。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[18,20],[21,23]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",57,0,"1","国家机关及其工作人员不履行或者不正确履行本法规定职责的，或者对本法第五十八条、第五十九条、第六十条、第六十一条规定的违法行为未及时予以制止并依法予以处理的，由其主管部门或者有关机关责令改正；造成不良后果或者影响的，对负有责任的领导人员和直接责任人员依法给予处分；构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[33,38],[39,44],[45,49],[50,55],[95,106],[107,130],[131,136],[137,145]],"unmappedClauses":[]}
 

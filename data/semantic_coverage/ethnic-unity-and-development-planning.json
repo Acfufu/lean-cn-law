@@ -1,0 +1,650 @@
+[
+  {
+    "law_id": "cn_02_055",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples.art1_alignment_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples.art2_compliance_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples.art3_concepts_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples.art3_omitting_one_concept_negates"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples.art4_building_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples.art5_p1_citizen_equality_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples.art5_prohibition_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples.art5_discrimination_violates_regardless_of_citizenship"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples.art6_balance_and_prohibition_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples.art7_civilizations_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples.art8_mandate_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples.art9_rule_of_law_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples.art10_citizen_duty_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples.art10_non_citizen_external_act_triggers_p2"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art11_five_identities_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art12_education_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art13_p1p2_culture_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art13_p3_duties_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art14_p3_violation_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art15_p1_obstruct_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art15_p2_school_language_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art15_p3_bilingual_document_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art15_p4_public_bilingual_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art15_p3_missing_common_version_negates"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art15_p5_minority_language_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art16_school_compliance_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art17_research_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art18_education_systems_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art19_media_duty_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art20_guardian_duty_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art20_instilling_detrimental_negates_compliance"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome.art21_group_dispatch_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art27_youth_exchange_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art28_volunteer_support_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art29_cultural_exchange_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art30_p2_exhibition_norm_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art32_high_quality_dev_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art33_three_conducive_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art33_below_county_undetermined"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art34_regional_security_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art35_infrastructure_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art36_specialty_industry_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art37_public_service_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art38_spatial_ecology_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art39_border_development_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art39_non_border_county_gov_not_in_scope"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity.art40_marriage_interference_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art41_p2_tier_duties_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art42_in_unit_stop_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art43_township_congress_vs_standing_committee"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art43_body_tier_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art44_mass_org_duty_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "45",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art45_p2_social_org_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art46_religious_body_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art47_grassroots_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art48_military_tasks_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art49_cadre_talent_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art51_social_governance_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art52_risk_prevention_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art53_conflict_provocation_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art55_award_eligibility_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art56_calendar_readings_disagree"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art56_invalid_date_fail_closed"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art56_full_three_valued_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards.art65_commencement_temporal_boundary"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art2_scope_five_year_outline_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art3_guidance_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art4_plan_hierarchy_unique_lead"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art5_principles_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art6_mechanisms_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art7_formulation_authority_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art8_required_contents_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art8_missing_safeguards_negates"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art9_laws_and_methods_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art10_preliminary_research_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art11_constraints_and_options_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art12_public_participation_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art13_expert_secrecy_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art14_modern_means_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art14_innovation_and_support_boundary_witness"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art15_draft_submission_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation.art15_missing_arg_report_negates"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art16_npc_submission_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art17_pre_submission_research_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art18_preliminary_review_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art18_without_deputies_negates"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art19_without_presidium_approval_negates"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art22_implementation_chain_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art23_annual_plan_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art24_plan_alignment_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art25_macro_policy_synergy_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art26_policy_subordination_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art27_central_fiscal_budget_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art28_dynamic_monitoring_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art29_npc_supervision_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art30_midterm_evaluation_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art30_missing_pre_research_negates"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art31_summary_evaluation_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art32_eval_execution_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art33_oversight_mandate_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art34_performance_reference_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art35_liability_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art35_non_state_functionary_excluded"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art36_tier_boundaries"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art37_sar_alignment_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art38_commencement_boundary"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art38_enacted_2026_03_12_boundaries"
+  }
+]

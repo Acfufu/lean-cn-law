@@ -1,0 +1,74 @@
+name: Converged PR Candidate Report
+
+on:
+  schedule:
+    # Periodically report converged Ready PR candidates (read-only; does not merge).
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      max_candidates:
+        description: 'Maximum eligible candidates to highlight in summary'
+        type: string
+        default: '25'
+      pr_number:
+        description: 'Optional single PR number to inspect'
+        type: string
+        default: ''
+
+# Read-only permissions: outputs candidate queue for maintainer review and Merge Queue evaluation.
+permissions:
+  actions: read
+  checks: read
+  contents: read
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: converged-pr-candidate-report
+  cancel-in-progress: true
+
+jobs:
+  report-converged-candidates:
+    if: github.repository == 'lean-cn-law/lean-cn-law'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout trusted main snapshot (read-only)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate read-only converged PR candidate report
+        id: report
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_MAX_CANDIDATES: ${{ inputs.max_candidates }}
+          INPUT_PR_NUMBER: ${{ inputs.pr_number }}
+        run: |
+          set -euo pipefail
+          args=(
+            --repo "$GITHUB_REPOSITORY"
+            --no-high-impact
+            --summary-md "$GITHUB_STEP_SUMMARY"
+          )
+          max_candidates="${INPUT_MAX_CANDIDATES:-25}"
+          if ! [[ "$max_candidates" =~ ^[0-9]+$ ]]; then
+            echo "Invalid max_candidates: $max_candidates" >&2
+            exit 1
+          fi
+          args+=(--max-merges "$max_candidates")
+          if [[ -n "${INPUT_PR_NUMBER:-}" ]]; then
+            if ! [[ "$INPUT_PR_NUMBER" =~ ^[0-9]+$ ]]; then
+              echo "Invalid pr_number: $INPUT_PR_NUMBER" >&2
+              exit 1
+            fi
+            args+=(--pr "$INPUT_PR_NUMBER")
+          fi
+          python3 scripts/auto_merge_converged.py "${args[@]}"

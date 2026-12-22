@@ -113,6 +113,10 @@ python3 -m unittest discover -s scripts/tests -p test_semantic_mutation_check.py
 
 欢迎社区协作者在 [`scripts/semantic_mutation_check.py`](../scripts/semantic_mutation_check.py) 基础上继续扩展更多法律领域算子（例如 `min`↔`max` 封顶/保底互换、除数/取整方向切换、日期起算点 `±1` 偏移，以及针对幸存变异的自动边界锚定理补全）。
 
+### 作者自审选点
+
+单文件模式下，`--file` 可配合 `--author-priority` 使用，不能同时指定 `--core-only`。扩展算子可把明确结果改为待核、用中性值替换操作数、互换跨行的合取与析取，或互换列表的 all 与 any。默认作者预检在 24 个名额中为待核改否定预留 9 个。任一组不足时由另一组补足。CI 仍按变更范围优先抽样。
+
 ### PR 增量抽样
 
 单文件模式指定 `--prefer-base <完整提交 SHA>` 时，优先从与 Git 差异行相交的定义中分层抽样，剩余额度由同模块其他定义补足。纯删除以删除位置的前一行为锚点。只改证明或没有匹配候选时仍按模块抽样，因此结果不代表变更行覆盖率。

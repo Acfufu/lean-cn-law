@@ -86,7 +86,7 @@
    - **逐字核对原文**：所有新增或修订条文引用必须以 `corpus/` 与国家官方数据库原文为准，禁止编造或删改。
    - **配套规范检索**：提交新发现时，写明核对过的生效司法解释、行政法规、部门规章及登记规范与对应条款，说明已解决、部分回应或尚未回应的具体场景；未查到适用条款时注明检索来源与日期。
    - **精确算术表达**：金额统一使用整数“分”（`Nat`），比例/继承份额采用正分母有理数，杜绝浮点近似。
-   - **防御性校验、三态刻画与全称定理**：对外公开的函数（尤其是返回 `Option` 的规则判定）应拦截非法输入，并为 `none` 分支与零值/临界边界补充全称量化定理（避免空真与遗漏分支）；使用 `FactStatus` 三值逻辑或多分量输出时，须同时刻画肯定与否定分支（或证明完整返回值等式）并逐分量锁死，详见[形式化建模与证明自查清单](.agents/skills/lean-cn-law-formalize/proof-and-modeling-checklist.md)。
+   - **防御性校验、三态刻画与全称定理**：对外公开的函数（尤其是返回 `Option` 的规则判定）应拦截非法输入，并为 `none` 分支与零值/临界边界补充全称量化定理（避免空真与遗漏分支）；使用 `FactStatus` 时，若否定和待核影响不同处理，或另有边界证明要求，须在适用域内证明相应区别。若只承诺筛选肯定项，其他状态无需区分且无另证要求，证明肯定充要即可。多分量输出须逐项约束所承诺的性质，也可证明完整返回值等式。详见[形式化建模与证明自查清单](.agents/skills/lean-cn-law-formalize/proof-and-modeling-checklist.md)。
    - **反隐藏冲突铁律（No-Hiding Rule）**：正面形式化建模时若发现边界真空、罚则/算术倒挂、程序死锁、跨法冲突或多重解释分歧，**严禁通过擅自添设原文之外的前置条件绕过冲突**；须忠实建模、显性证明反例或分歧定理（多解释情形使用 `CnLaw/Kernel/Interpretation.lean`），并登记入缺陷复核队列。
    - **法律术语相对性（Legal Term Relativity）**：同一中文法律术语（如善意、占有、亲属、重大损失等）在不同部门法与具体法律中可能具有不同外延；除非制定法明文转致，须按所属法律与条文限定作用域，禁止合并为单一全局共享类型。
    - **纯内核零妥协**：严禁出现 `sorry`、`admit`、`native_decide`、自定义 `axiom` 或模块顶层 `set_option maxRecDepth`。
@@ -105,6 +105,10 @@
      python scripts/check_semantics_conformance.py --base "<base-ref>"
      python scripts/theorem_map_build.py --check-topic --base "<base-ref>"
      ```
+     作者预检默认在每个语义模块的 24 个变异名额中，优先抽取 9 个把待核改成否定的候选，其余名额按算子和定义轮转。任一组不足时由另一组补足。单文件复现使用 `python scripts/semantic_mutation_check.py --file <路径> --author-priority --check-downstream`。对存活变异先找能改变公开输出的输入，排除等价或不可达分支。
+
+     预检还按唯一条款或定理对齐变更涉及的双语映射行，提示明确的状态、条件连接、义务与数量边界差异。`mapping_semantics` 仅供复核。未配对、缺少共同信号或未提示的内容仍需逐条对照原文和模型。
+
      在 `main` 上执行无基线核验时，改用 `python scripts/verify_all.py --no-base` 与 `python scripts/sync_registry.py --check-semantics-imports`（`check_semantics_conformance.py` 为增量差异门禁，不接受 `--no-base`；全仓盘点请使用 `--inventory`）。
    - 新的判例校准或回归证明应直接置于所属 `CnLaw/Semantics/`、`CnLaw/Examples/` 或 `CnLawNormVerify/` 模块；历史 `scripts/judgments/*.lean` 仅作存量回归保留（支持删除式迁出，CI 增量门禁拒绝在 `scripts/` 下新增或改写 `.lean` 文件，详见 [`scripts/README.md`](scripts/README.md)）。单独复测存量回放可执行 `lake build` 后运行 `lake env lean --run scripts/judgments/<文件名>.lean`。
 3. **独立审查与文档索引**
