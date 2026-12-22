@@ -25,31 +25,16 @@ ANTI_BYPASS_GUARDED_INFRA = (
 sys.path.insert(0, str(ROOT / "scripts"))
 
 
-def complete_source_articles(source: dict):
+def complete_source_articles(source: dict, root: Path | None = None):
     """Read independently pinned source articles; no model quotation as authority."""
-    text = source.get("complete_text")
-    if text is None:
-        return []
-    from parsers import parse_single_markdown
-    manifest = (ROOT / text["manifest"]).resolve()
-    file = (manifest.parent / text["file"]).resolve()
-    if not (manifest.is_relative_to(ROOT / "corpus") and file.is_relative_to(ROOT / "corpus")):
-        raise ValueError("Complete source evidence must be in the corpus")
-    [row] = [r for r in json.loads(manifest.read_text(encoding="utf-8"))
-             if r["file"] == text["file"]]
-    if (row.get("law_id"), row.get("edition"), row.get("kind")) != (
-            source["law"], source["edition"], "consolidated_edition"):
-        raise ValueError(f"Complete source does not attest the registered law edition: {file}")
-    raw = file.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != row["body_sha256"]:
-        raise ValueError(f"Complete source digest mismatch: {file}")
-    return parse_single_markdown(source["law"], file, file.relative_to(ROOT).as_posix(), source_bytes=raw)
+    from norm_verify_registrations import complete_source_articles as _complete_source_articles
+    return _complete_source_articles(source, root=ROOT if root is None else root)
 
 
-def complete_source_rows(source: dict) -> list[str]:
+def complete_source_rows(source: dict, root: Path | None = None) -> list[str]:
     """Lean source anchors for the independent structural check."""
     from parsers import lean_article_id, child_paths, ITEM_RE, parse_cn_numeral
-    articles = complete_source_articles(source)
+    articles = complete_source_articles(source, root=root)
     q = lambda x: json.dumps(x, ensure_ascii=False)
     result = []
     for article in articles:
@@ -71,9 +56,47 @@ def complete_source_rows(source: dict) -> list[str]:
     return result
 
 
-def structural_snapshot_inputs() -> tuple[list[str], str, str]:
-    """Reuse independently reviewed snapshot metadata; import skeletons only."""
-    records = json.loads((ROOT / "scripts/norm_verify_registrations.json").read_text(encoding="utf-8"))["sources"]
+def render_chunked_complete_sources(
+    complete_rows: list[str],
+    *,
+    chunk_size: int = 32,
+) -> tuple[str, str]:
+    """Emit bounded top-level `private def` chunks so Lean's LCNF codegen stays O(1) depth."""
+    if not complete_rows:
+        return "", "[]"
+    defs: list[str] = []
+    names: list[str] = []
+    for idx in range(0, len(complete_rows), chunk_size):
+        name = f"_completeChunk_{idx // chunk_size}"
+        names.append(name)
+        body = ",\n".join(complete_rows[idx:idx + chunk_size])
+        defs.append(
+            f"private def {name} : List NormSemanticsPilot.CompleteSourceEvidence := [\n{body}]\n"
+        )
+    defs.append(
+        "private def _allCompleteSources : List NormSemanticsPilot.CompleteSourceEvidence := "
+        f"List.flatten [{', '.join(names)}]\n"
+    )
+    return "\n".join(defs) + "\n", "_allCompleteSources"
+
+
+def structural_snapshot_driver_inputs(
+    relevant_laws: set[str] | None = None,
+    *,
+    registrations: dict | None = None,
+    root: Path | None = None,
+) -> tuple[list[str], str, str, str]:
+    """Return `(imports, structures_expr, prelude_defs, complete_sources_arg)` for `Audit.lean`."""
+    from norm_verify_registrations import load_registrations
+    active_root = ROOT if root is None else root
+    reg_data = (
+        load_registrations(active_root / "scripts/norm_verify_registrations.json", root=active_root)
+        if registrations is None
+        else registrations
+    )
+    records = reg_data["sources"]
+    if relevant_laws is not None:
+        records = [s for s in records if s["law"] in relevant_laws]
     imports, values, complete = set(), [], []
     for source in records:
         statute, fingerprint = source["statute"], source["fingerprint"]
@@ -84,11 +107,63 @@ def structural_snapshot_inputs() -> tuple[list[str], str, str]:
         quote = lambda key: json.dumps(source[key], ensure_ascii=False)
         values.append(f"⟨⟨{quote('law')}, {quote('edition')}⟩, {statute}, "
                       f"{quote('effective')}, {fingerprint}, {quote('sha256')}⟩")
-        complete.extend(complete_source_rows(source))
+        complete.extend(complete_source_rows(source, root=active_root))
+    prelude, complete_ref = render_chunked_complete_sources(complete)
+    return sorted(imports), "[" + ", ".join(values) + "]", prelude, complete_ref
+
+
+def structural_snapshot_inputs(
+    relevant_laws: set[str] | None = None,
+    *,
+    registrations: dict | None = None,
+    root: Path | None = None,
+) -> tuple[list[str], str, str]:
+    """Reuse independently reviewed snapshot metadata; import skeletons only.
+
+    When `relevant_laws` is a set of registered `law_id`s, only those statutes'
+    skeleton imports, `SourceStructure` records, and `complete_text` evidence rows
+    are inlined into `Audit.lean`. `None` loads all registered sources fail-closed.
+    """
+    from norm_verify_registrations import load_registrations
+    active_root = ROOT if root is None else root
+    reg_data = (
+        load_registrations(active_root / "scripts/norm_verify_registrations.json", root=active_root)
+        if registrations is None
+        else registrations
+    )
+    records = reg_data["sources"]
+    if relevant_laws is not None:
+        records = [s for s in records if s["law"] in relevant_laws]
+    imports, values, complete = set(), [], []
+    for source in records:
+        statute, fingerprint = source["statute"], source["fingerprint"]
+        for decl in (statute, fingerprint):
+            if not all(part.isidentifier() for part in decl.split(".")):
+                raise ValueError(f"Invalid structural source declaration: {decl}")
+            imports.add(decl.rsplit(".", 1)[0])
+        quote = lambda key: json.dumps(source[key], ensure_ascii=False)
+        values.append(f"⟨⟨{quote('law')}, {quote('edition')}⟩, {statute}, "
+                      f"{quote('effective')}, {fingerprint}, {quote('sha256')}⟩")
+        complete.extend(complete_source_rows(source, root=active_root))
     # Bound elaboration depth without changing the Lean proof budget.
     chunks = ["[" + ",\n".join(complete[i:i+64]) + "]" for i in range(0,len(complete),64)]
     rendered_complete = "(List.flatten [" + ",\n".join(chunks) + "])"
     return sorted(imports), "[" + ", ".join(values) + "]", rendered_complete
+
+
+def inventory_module_batches(modules: list[str], max_batch_size: int = 120) -> list[list[str]]:
+    """Group `--inventory` modules by top-level department in bounded chunks."""
+    by_group: dict[str, list[str]] = {}
+    for mod in sorted(modules):
+        parts = mod.split(".")
+        key = parts[2] if len(parts) > 2 and parts[:2] == ["CnLaw", "Semantics"] else "Other"
+        by_group.setdefault(key, []).append(mod)
+    batches: list[list[str]] = []
+    for key in sorted(by_group):
+        group_mods = by_group[key]
+        for idx in range(0, len(group_mods), max_batch_size):
+            batches.append(group_mods[idx:idx + max_batch_size])
+    return batches
 
 
 def registered_law_catalog_inputs(root: Path = ROOT) -> str:
@@ -482,9 +557,73 @@ def main(argv: list[str] | None = None):
         raise ValueError("Unsupported module name in Semantics change")
     # Central owners must be visible even if a parallel definition does not
     # import the pre-existing owner. The checked set remains the diff only.
-    structural_imports, structures, complete_sources = structural_snapshot_inputs()
+    from norm_verify_registrations import load_registrations, referenced_laws_in_closure
+    owners = edition_owner_candidates()
+    organization_owners = organization_owner_candidates()
+    registrations = load_registrations(ROOT / "scripts/norm_verify_registrations.json", root=ROOT)
     registered_catalog = registered_law_catalog_inputs()
-    imports = audit_imports(modules, structural_imports, args.base, inventory=args.inventory)
+
+    if args.inventory:
+        batches = inventory_module_batches(modules)
+        batch_plans: list[tuple[list[str], list[str], str, str, str]] = []
+        all_build_targets: set[str] = set(owners) | set(organization_owners)
+        for batch_mods in batches:
+            rel_laws = referenced_laws_in_closure(batch_mods, registrations["sources"], root=ROOT)
+            s_imports, s_values, s_prelude, s_complete = structural_snapshot_driver_inputs(
+                relevant_laws=rel_laws,
+                registrations=registrations,
+            )
+            b_imports = sorted(set(batch_mods) | owners | organization_owners | set(s_imports))
+            all_build_targets.update(b_imports)
+            batch_plans.append((batch_mods, b_imports, s_values, s_prelude, s_complete))
+        for build_batch in module_build_batches(sorted(all_build_targets)):
+            subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *build_batch],
+                           cwd=ROOT, check=True)
+        total_errors = 0
+        with tempfile.TemporaryDirectory() as tmp:
+            for idx, (batch_mods, b_imports, s_values, s_prelude, s_complete) in enumerate(batch_plans):
+                driver = Path(tmp) / f"Audit_{idx:03d}.lean"
+                driver.write_text(
+                    "".join(f"import {m}\n" for m in b_imports)
+                    + "import CnLawNormVerify.Conformance\n\n"
+                    + s_prelude
+                    + "set_option maxHeartbeats 4000000 in\n"
+                    + "#eval auditSemantics " + module_argument(batch_mods)
+                    + ' "." true false ' + s_values + ' ' + s_complete
+                    + f" (registeredCatalog := {registered_catalog})\n",
+                    encoding="utf-8",
+                )
+                proc = subprocess.run(
+                    ["lake", "env", "lean", str(driver)],
+                    cwd=ROOT,
+                    check=False,
+                    stdout=subprocess.PIPE,
+                    text=True,
+                    encoding="utf-8",
+                )
+                for line in proc.stdout.splitlines(keepends=True):
+                    if line.startswith("Semantics architecture: "):
+                        continue
+                    if line.startswith("ERROR "):
+                        total_errors += 1
+                    sys.stdout.write(line)
+                if proc.returncode:
+                    raise subprocess.CalledProcessError(proc.returncode, proc.args, output=proc.stdout)
+        print(f"Semantics architecture: {len(modules)} module(s), {total_errors} structural issue(s) (not a legal verdict)")
+        return 0
+
+    changed_owners = changed_edition_candidates(modules, owners, args.base)
+    reverse_deps = edition_reverse_dependents(changed_owners)
+    relevant_laws = referenced_laws_in_closure(
+        set(modules) | reverse_deps,
+        registrations["sources"],
+        root=ROOT,
+    )
+    structural_imports, structures, complete_prelude, complete_sources = structural_snapshot_driver_inputs(
+        relevant_laws=relevant_laws,
+        registrations=registrations,
+    )
+    imports = sorted(set(modules) | owners | organization_owners | reverse_deps | set(structural_imports))
     for batch in module_build_batches(imports):
         subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *batch],
                        cwd=ROOT, check=True)
@@ -493,10 +632,10 @@ def main(argv: list[str] | None = None):
         # Imports, proofs and incremental PR checks keep their normal budgets.
         driver = Path(tmp) / "Audit.lean"
         driver.write_text("".join(f"import {m}\n" for m in imports)
-                          + "import CnLawNormVerify.Conformance\n"
-                          + ("set_option maxHeartbeats 4000000 in\n" if args.inventory else "")
+                          + "import CnLawNormVerify.Conformance\n\n"
+                          + complete_prelude
                           + "#eval auditSemantics " + module_argument(modules)
-                          + (' "." true true' if advisory_transition else ' "." true false' if args.inventory else ' "." false false')
+                          + (' "." true true' if advisory_transition else ' "." false false')
                           + ' ' + structures + ' ' + complete_sources + (" true" if new_gate_advisory else "")
                           + f" (registeredCatalog := {registered_catalog})"
                           + (" (antiBypassAdvisory := true)" if anti_bypass_advisory else "") + "\n",

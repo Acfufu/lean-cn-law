@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_03_008",
+    "article": "64",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.TakeoverAndExit",
+    "theorem": "CnLaw.Semantics.CommercialBank.TakeoverAndExit.bank_takeover_conditions"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.TakeoverAndExit",
+    "theorem": "CnLaw.Semantics.CommercialBank.TakeoverAndExit.bank_takeover_day"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "69",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.TakeoverAndExit",
+    "theorem": "CnLaw.Semantics.CommercialBank.TakeoverAndExit.bank_dissolution_application"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.TakeoverAndExit",
+    "theorem": "CnLaw.Semantics.CommercialBank.TakeoverAndExit.bank_exit_revocation"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.TakeoverAndExit",
+    "theorem": "CnLaw.Semantics.CommercialBank.TakeoverAndExit.bank_exit_declaration"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.TakeoverAndExit",
+    "theorem": "CnLaw.Semantics.CommercialBank.TakeoverAndExit.bank_exit_alternatives"
+  }
+]

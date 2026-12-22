@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_05_040",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.direct_yes"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.direct_no"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.direct_pending"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.current_and_excess"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.prior_in_window"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.prior_outside"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.prior_positive"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.shared_ceiling"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.last_year_fen"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.indirect_yes"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.indirect_no"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.indirect_pending"
+  }
+]

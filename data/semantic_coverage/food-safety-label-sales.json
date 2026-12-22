@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_052",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelSales",
+    "theorem": "CnLaw.Semantics.FoodSafety.LabelSales.nutrition_omission"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelSales",
+    "theorem": "CnLaw.Semantics.FoodSafety.LabelSales.nutrition_standard_priority"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelSales",
+    "theorem": "CnLaw.Semantics.FoodSafety.LabelSales.bulk_label_gap"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelSales",
+    "theorem": "CnLaw.Semantics.FoodSafety.LabelSales.additive_media_gap"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelSales",
+    "theorem": "CnLaw.Semantics.FoodSafety.LabelSales.food_mismatch_bar"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelSales",
+    "theorem": "CnLaw.Semantics.FoodSafety.LabelSales.additive_absence_vs_mismatch"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelSales",
+    "theorem": "CnLaw.Semantics.FoodSafety.LabelSales.food_notice_effect"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelSales",
+    "theorem": "CnLaw.Semantics.FoodSafety.LabelSales.food_notices_coexist"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelSales",
+    "theorem": "CnLaw.Semantics.FoodSafety.LabelSales.consumer_food_promotion"
+  }
+]

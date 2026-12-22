@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_09_002",
+    "article": "4",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_interference_sources"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "5",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_basis_both"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_review_components"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_wrong_object"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "10",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_debate_denial"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "10",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_debate_unconfirmed_party"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "11",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_supervision_object"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "11",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_supervision_not_interference"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "17",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_national_conditions"
+  }
+]

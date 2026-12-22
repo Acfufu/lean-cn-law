@@ -1,0 +1,19 @@
+## Related-party adjustments and property safeguards in tax collection
+
+Module `CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards`, namespace `CnLaw.Semantics.TaxCollection.PropertySafeguards`.
+
+The [Tax Collection and Administration Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5195081/content.html) (`cn_05_012`) follows the [amendment](https://slhp.ezhou.gov.cn/zwgk/zc/qt/202110/t20211022_434577.html) promulgated and effective on 2015-04-24. The quoted statutory passages match the pinned mirror `lexifina/china-law@8cfb75cf/法律/税收征收管理法`. As of 2026-12-19, the search found a [draft released for comment](https://www.chinatax.gov.cn/chinatax/n810219/n810780/c5253346/content.html) after first review on 2026-11-06 and no subsequent adoption.
+
+| Provision | Facts and consequences | Theorems |
+| --- | --- | --- |
+| 36 | Covered related-party dealings require arm’s-length pricing. Adjustment also requires a departure that reduces taxable revenue or income. Denying a departure while attributing a reduction to it leaves the power unresolved. | `taxPricing_adjustment`, `taxPricing_duty` |
+| 41 | Exercise of either referenced power by anyone outside the statutory tax authorities triggers the prohibition. Authority status alone cannot establish lawfulness. | `taxReserved_prohibition` |
+| 46 | A taxpayer in arrears securing a debt with its own property owes disclosure to the mortgagee or pledgee. A confirmed holder may request information even while arrears are uncertain. | `taxSecurity_disclosure`, `taxSecurity_inquiry` |
+| 47 | Seizure requires a receipt and sealing requires an inventory. Duties and omissions are separate. If both occur, an inventory alone leaves the receipt outstanding. | `taxDocuments_receipt`, `taxDocuments_inventory`, `taxDocuments_actor` |
+| 49 | Before disposing of their own real estate or large assets, taxpayers must report at arrears of 50000 yuan. 49999.99 falls short while 50000 and 50000.01 qualify. Unknown arrears leave the duty open for qualifying property. | `taxDebt_threshold`, `taxDisposal_duty`, `taxDisposal_missingAmount` |
+| 49 | Where required, first reporting at or after disposal is late. Confirmed non-filing without timing evidence is an omission. A recorded time contradicting non-filing leaves performance open. Proof of prior reporting rules out omission. | `taxDisposal_order`, `taxDisposal_noTime`, `taxDisposal_omission`, `taxDisposal_actor` |
+| 50.2 | Lawful exercise of either subrogation or revocation does not itself release outstanding tax duties or liability. Uncertainty over liability leaves the result for an established outstanding duty intact. | `taxNonRelease_effects`, `taxNonRelease_actor` |
+
+The [Implementing Rules](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5195082/content.html) took effect on 2002-10-15 under Article 113. The model uses the 2016-02-06 revision. Article 77 defines substantial arrears and Article 108 includes the endpoint. Amounts use fen. Asset size requires separate assessment. For a completed disposal, only a negative difference between the first report to the tax authority and disposal establishes prior reporting. A timestamp evidences filing unless expressly contradicted.
+
+Article 36 covers enterprises and establishments or places set up in China by foreign enterprises for production or business. Eligibility and causation require individual verification. Except for the express prohibition on outsiders in Article 41, unconfirmed or ineligible actors leave their respective conclusions open. Article 46 assumes the relevant security right has been created and leaves registration validity and any response duty aside. The national audit already addresses the former Contract Law reference in Article 50(1). Lawful exercise is external here. The model leaves eligibility to act, recovery and other grounds for discharge outside its scope. Failure to trigger the non-release rule does not establish discharge.

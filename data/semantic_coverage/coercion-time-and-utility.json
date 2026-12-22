@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_04_057",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits.immediate_grounds"
+  },
+  {
+    "law_id": "cn_04_057",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits.time_breach_iff"
+  },
+  {
+    "law_id": "cn_04_057",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits.utility_breach_iff"
+  },
+  {
+    "law_id": "cn_04_057",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits.consequences_iff"
+  },
+  {
+    "law_id": "cn_04_057",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits.immediate_decision_and_night_execution"
+  }
+]

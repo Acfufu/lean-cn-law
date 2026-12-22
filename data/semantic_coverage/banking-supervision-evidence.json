@@ -1,0 +1,68 @@
+[
+ {
+  "law_id": "cn_05_035",
+  "article": "17",
+  "module": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.review_excluded"
+ },
+ {
+  "law_id": "cn_05_035",
+  "article": "18",
+  "module": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.procedure_failure"
+ },
+ {
+  "law_id": "cn_05_035",
+  "article": "22",
+  "module": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.late_decision"
+ },
+ {
+  "law_id": "cn_05_035",
+  "article": "22",
+  "module": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.form_failure"
+ },
+ {
+  "law_id": "cn_05_035",
+  "article": "37",
+  "module": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.risk_split"
+ },
+ {
+  "law_id": "cn_05_035",
+  "article": "37",
+  "module": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.overdue_suffices"
+ },
+ {
+  "law_id": "cn_05_035",
+  "article": "37",
+  "module": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.release_excluded"
+ },
+ {
+  "law_id": "cn_05_035",
+  "article": "37",
+  "module": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.late_release"
+ },
+ {
+  "law_id": "cn_05_035",
+  "article": "38",
+  "module": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.takeover_excluded"
+ },
+ {
+  "law_id": "cn_05_035",
+  "article": "40",
+  "module": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.property_excluded"
+ },
+ {
+  "law_id": "cn_05_035",
+  "article": "40",
+  "module": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.exit_only_failure"
+ }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_036",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.prior_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.separate_tests_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.suspend_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.termination_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.ordinary_withdrawal"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.approval_without_decision"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.effective_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.review_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.incomplete_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.permitted_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.barred_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.exception_changes_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.settlementTest_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.settlementTest_none_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.Settlement",
+    "theorem": "CnLaw.Semantics.ReconsiderationSettlement.settlementTest_false_iff"
+  }
+]

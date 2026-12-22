@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_05_045",
+    "article": "87",
+    "module": "CnLaw.Semantics.Economic.Tourism.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Tourism.ComplaintHandling.tourism_inspection_pair"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "88",
+    "module": "CnLaw.Semantics.Economic.Tourism.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Tourism.ComplaintHandling.tourism_referral_pair"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "91",
+    "module": "CnLaw.Semantics.Economic.Tourism.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Tourism.ComplaintHandling.tourism_complaint_route"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "91",
+    "module": "CnLaw.Semantics.Economic.Tourism.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Tourism.ComplaintHandling.tourism_complaint_notice"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "88",
+    "module": "CnLaw.Semantics.Economic.Tourism.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Tourism.ComplaintHandling.tourism_transfer_not_enough"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "92",
+    "module": "CnLaw.Semantics.Economic.Tourism.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Tourism.ComplaintHandling.tourism_agreement_basis"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "93",
+    "module": "CnLaw.Semantics.Economic.Tourism.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Tourism.ComplaintHandling.tourism_voluntary_mediation"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "93",
+    "module": "CnLaw.Semantics.Economic.Tourism.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Tourism.ComplaintHandling.tourism_handling_without_consent"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "94",
+    "module": "CnLaw.Semantics.Economic.Tourism.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Tourism.ComplaintHandling.tourism_representative_conditions"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "94",
+    "module": "CnLaw.Semantics.Economic.Tourism.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Tourism.ComplaintHandling.tourism_representative_vs_agreement"
+  }
+]

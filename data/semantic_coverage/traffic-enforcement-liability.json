@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_04_044",
+    "article": "108",
+    "module": "CnLaw.Semantics.Administrative.TrafficEnforcement.OfficerLiability",
+    "theorem": "CnLaw.Semantics.TrafficEnforcement.OfficerLiability.traffic_receipt_refusal_cases"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.TrafficEnforcement.OfficerLiability",
+    "theorem": "CnLaw.Semantics.TrafficEnforcement.OfficerLiability.traffic_custody_independent"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.TrafficEnforcement.OfficerLiability",
+    "theorem": "CnLaw.Semantics.TrafficEnforcement.OfficerLiability.traffic_custody_outside"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.TrafficEnforcement.OfficerLiability",
+    "theorem": "CnLaw.Semantics.TrafficEnforcement.OfficerLiability.traffic_lawful_hold_ground"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.TrafficEnforcement.OfficerLiability",
+    "theorem": "CnLaw.Semantics.TrafficEnforcement.OfficerLiability.traffic_use_without_proven_lawfulness"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.TrafficEnforcement.OfficerLiability",
+    "theorem": "CnLaw.Semantics.TrafficEnforcement.OfficerLiability.traffic_spot_receipt_alternatives"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.TrafficEnforcement.OfficerLiability",
+    "theorem": "CnLaw.Semantics.TrafficEnforcement.OfficerLiability.traffic_false_amount_with_receipt"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "116",
+    "module": "CnLaw.Semantics.Administrative.TrafficEnforcement.OfficerLiability",
+    "theorem": "CnLaw.Semantics.TrafficEnforcement.OfficerLiability.traffic_predecision_stop"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "117",
+    "module": "CnLaw.Semantics.Administrative.TrafficEnforcement.OfficerLiability",
+    "theorem": "CnLaw.Semantics.TrafficEnforcement.OfficerLiability.traffic_abuse_crime_required"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "118",
+    "module": "CnLaw.Semantics.Administrative.TrafficEnforcement.OfficerLiability",
+    "theorem": "CnLaw.Semantics.TrafficEnforcement.OfficerLiability.traffic_vehicle_loss_required"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "118",
+    "module": "CnLaw.Semantics.Administrative.TrafficEnforcement.OfficerLiability",
+    "theorem": "CnLaw.Semantics.TrafficEnforcement.OfficerLiability.traffic_ground_before_loss_review"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "118",
+    "module": "CnLaw.Semantics.Administrative.TrafficEnforcement.OfficerLiability",
+    "theorem": "CnLaw.Semantics.TrafficEnforcement.OfficerLiability.traffic_conflicting_use_evidence"
+  }
+]

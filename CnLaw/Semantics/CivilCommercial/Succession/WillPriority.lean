@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.CivilCommercial.Succession.Basic
 
@@ -211,5 +212,91 @@ theorem third_will (operative : FactStatus) :
         [⟨.established, .established, some .gt⟩, ⟨operative, .established, some .lt⟩] =
       ⟨.established, operative.not⟩ := by
   cases operative <;> rfl
+
+/-! ## 逐条原文—规则机器核验投影（NormVerify：《民法典》第 1142 条） -/
+
+open CnLaw.LegalModel
+
+/-- 《民法典》第 1142 条三款（撤回变更遗嘱、相反行为视为撤回及数份抵触遗嘱以最后为准）的规范要素。 -/
+@[legal_model, legal_non_action]
+inductive Art1142NormClause where
+  | testatorActor
+  | revokeOrModifyWill
+  | afterMakingWill
+  | contraryCivilAct
+  | deemedRevocationEffect
+  | multipleConflictingWills
+  | lastWillPrevailsEffect
+  deriving DecidableEq, Repr
+
+@[legal_model] def art1142p1Clauses : LegalModel (List Art1142NormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1142, "1"⟩,
+      "遗嘱人可以撤回、变更自己所立的遗嘱。"⟩
+    "第1142条第1款确认遗嘱人可以撤回、变更自己所立的遗嘱。"
+    "对应本模块 Rival.operative 的撤回与变更前置事实来源。"
+    [.testatorActor, .revokeOrModifyWill]
+
+@[legal_model] def art1142p1Mapping : EnumerationMapping art1142p1Clauses :=
+  art1142p1Clauses.mapAtoms
+    [("遗嘱人", .testatorActor),
+     ("可以撤回、变更自己所立的遗嘱", .revokeOrModifyWill)]
+
+@[norm_projection] def art1142p1Projection : EnumerationProjection art1142p1Clauses :=
+  art1142p1Mapping.statement .permission "遗嘱人"
+    (decode := fun text => do
+      let core ← art1142p1Mapping.decodeWrapped "可以" "" text
+      let actor ← art1142p1Mapping.decode "遗嘱人"
+      return actor ++ core)
+    (variants := [(fun t => t.replace "撤回、变更" "公证确认", none)])
+    (wrongActors := ["继承人"])
+
+@[legal_model] def art1142p2Clauses : LegalModel (List Art1142NormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1142, "2"⟩,
+      "立遗嘱后，遗嘱人实施与遗嘱内容相反的民事法律行为的，视为对遗嘱相关内容的撤回。"⟩
+    "第1142条第2款规定立遗嘱后实施与遗嘱内容相反的民事法律行为视为对相关内容的撤回。"
+    "对应本模块 Rival.operative 的法定视为撤回情形。"
+    [.afterMakingWill, .contraryCivilAct, .deemedRevocationEffect]
+
+@[legal_model] def art1142p2Mapping : EnumerationMapping art1142p2Clauses :=
+  art1142p2Clauses.mapAtoms
+    [("立遗嘱后", .afterMakingWill),
+     ("遗嘱人实施与遗嘱内容相反的民事法律行为的", .contraryCivilAct),
+     ("视为对遗嘱相关内容的撤回", .deemedRevocationEffect)]
+
+@[norm_projection] def art1142p2Projection : EnumerationProjection art1142p2Clauses :=
+  art1142p2Mapping.statement .effect "遗嘱人"
+    (prerequisites := ["立遗嘱后实施与遗嘱内容相反的民事法律行为"])
+    (proceduralTiming := some "立遗嘱后")
+    (decode := fun text => do
+      let core ← art1142p2Mapping.decodeExact
+        "实施与遗嘱内容相反的民事法律行为视为对遗嘱相关内容的撤回"
+        "视为对遗嘱相关内容的撤回" text
+      let t ← art1142p2Mapping.decode "立遗嘱后"
+      let act ← art1142p2Mapping.decode "遗嘱人实施与遗嘱内容相反的民事法律行为的"
+      return t ++ act ++ core)
+    (variants := [(fun t => t.replace "撤回" "确认有效", none)])
+    (wrongActors := ["受遗赠人"])
+
+@[legal_model] def art1142p3Clauses : LegalModel (List Art1142NormClause) :=
+  priority.withExpected [.multipleConflictingWills, .lastWillPrevailsEffect]
+    "第1142条第3款规定立有数份遗嘱且内容相抵触的，以最后的遗嘱为准。"
+    "直接与本模块 priority 核心模型共享第1142条第3款法源。"
+
+@[legal_model] def art1142p3Mapping : EnumerationMapping art1142p3Clauses :=
+  art1142p3Clauses.mapAtoms
+    [("立有数份遗嘱，内容相抵触的", .multipleConflictingWills),
+     ("以最后的遗嘱为准", .lastWillPrevailsEffect)]
+
+@[norm_projection] def art1142p3Projection : EnumerationProjection art1142p3Clauses :=
+  art1142p3Mapping.statement .effect "遗嘱人"
+    (prerequisites := ["立有数份遗嘱且内容相抵触"])
+    (decode := fun text => do
+      let core ← art1142p3Mapping.decode text
+      let cond ← art1142p3Mapping.decode "立有数份遗嘱，内容相抵触的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "最后的遗嘱" "最早的遗嘱", none)])
+    (wrongActors := ["继承人"])
 
 end CnLaw.Semantics.WillPriority

@@ -216,10 +216,12 @@ def parse_comparison_number(
 
 def comparison_patterns(val_re: str) -> tuple[tuple[str, str], ...]:
     """Pair the existing scanner's boundary vocabulary with a caller's value shape."""
-    # Scanners run each pattern independently. Match 未超过 as a whole and
-    # prevent a second match on 超过, even inside a compound negation.
-    start = r"(?<!不)(?<!未)(?<!不得)"
-    negation = r"(?:未|不得|不)"
+    # Scanners search each pattern independently. Consume the entire prefix
+    # (不能少于 = >=), and never restart at 少于 or inside 不能不少于.
+    # Derive the fixed-width lookbehinds from the same vocabulary.
+    prefixes = ("未", "不得", "不能", "不")
+    start = "".join(rf"(?<!{word})" for word in prefixes)
+    negation = "(?:" + "|".join(prefixes) + ")"
     greater = r"(?:超过|高于|多于|大于)"
     less = r"(?:低于|少于|小于)"
     return (

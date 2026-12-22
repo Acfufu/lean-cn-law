@@ -1,0 +1,14 @@
+## When does review require revocation of the entire notarial certificate?
+
+Module `CnLaw.Semantics.Administrative.Notarization.ReviewProcedure`, namespace `CnLaw.Semantics.Notarization.ReviewProcedure`
+
+[Notarization Law, Art. 39](https://xzfy.moj.gov.cn/c/2021-01-06/487828.shtml) (2017 amendment effective 1 January 2018) and [Notarization Procedure Rules, Arts. 63–64](https://sf.yingkou.gov.cn/008/20260703/c4698972-0ca5-44a0-8b60-07bbf0d3077d.html) ([Ministry of Justice Order 145, effective 1 January 2021](https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202101/t20210104_146549.html)). This extends the whole-certificate model once review has begun.
+
+| Provision | Findings and measures | Theorems |
+| --- | --- | --- |
+| Law 39 and Rules 63(1)(iii–iv) | Unlawful or inaccurate core content requires revocation. For a partial defect the office may issue a supplementary certificate withdrawing the affected attestation or recall, delete or correct the affected part and reissue. Concurrent findings preserve both grounds for human review of priority. | `revocation_iff`, `no_revocation_ground_iff`, `partial_options`, `partial_iff`, `overlap_visible` |
+| Rules 63(1)(ii,v) | With lawful, correct content and only wording or format defects, recall, correct and reissue. Issue a separate correction if recall is impossible. If it is unclear whether the certificate can be recalled, both duties remain undetermined. Complete curable, non-serious procedural omissions. Serious or incurable violations require revocation. | `form_routes`, `repair_iff`, `repair_excluded_iff`, `serious_overrides_repair` |
+| Rules 64(1) | Complete review, decide and send the decision within 30 days from receipt. Complete any required revocation or correction within 10 days after the decision. When action is required, the second result is `some true` for up to 10 net days and `some false` thereafter. Only cases requiring no action return `none`. Net durations of 31 and 9 days fail the first test, 29 and 11 fail the second. | `review_bound`, `correction_bound`, `correction_result`, `no_correction`, `separate_clocks` |
+| Rules 64(2) | Each clock excludes necessary days for force majeure, supplementary materials or verification once per day. Only the last two trigger the six-month check. Equality passes and missing comparison evidence remains unresolved. | `counted_iff`, `net_append`, `excluded_once`, `cap_trigger`, `no_material_delay`, `six_month_boundary` |
+
+Supply externally verified day sequences for each start event without importing the working-day rule for initial issuance. Compare relevant time across the review with six calendar months externally. No fixed 180-day conversion applies. Aggregation across interruptions and treatment of excess time remain open. Net counts alone cannot establish compliance. Upholding the certificate, publication, filing, archiving and actual performance are outside scope. No legislative defect is asserted.

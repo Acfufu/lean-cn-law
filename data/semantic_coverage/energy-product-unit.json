@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_07_011",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_label_roles"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_label_performance"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_label_unconfirmed"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_unmarked_sale"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_certification_route"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_certificate_location"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_conflicting_certificate"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_certified_still_barred"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_measures_joint"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "25",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_reward_independent"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_training_both"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_unit_unconfirmed"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "28",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_supply_bars"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "28",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_flat_rate_general"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "28",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_supply_unconfirmed"
+  }
+]

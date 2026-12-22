@@ -1,0 +1,8 @@
+{
+  "law": "cn_04_026",
+  "edition": "2021-01-22",
+  "complete_text": {
+    "manifest": "corpus/manifest.json",
+    "corpus_id": "administrative_penalty_law"
+  }
+}

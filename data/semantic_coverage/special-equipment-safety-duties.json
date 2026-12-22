@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_06_022",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.SafetyDuties",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_systems_scope"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.SafetyDuties",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_standards_both"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.SafetyDuties",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_systems_not_standards"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "12",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.SafetyDuties",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_report_routes"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "12",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.SafetyDuties",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_receipt_controls_duty"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "13",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.SafetyDuties",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_staffing_checks"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.SafetyDuties",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_work_requirements"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.SafetyDuties",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_training_not_qualification"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.SafetyDuties",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_execution_failure"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.SafetyDuties",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_care_scope"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.SafetyDuties",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_inspection_missing"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.SafetyDuties",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_routine_survives"
+  }
+]

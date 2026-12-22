@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_05_067",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.DomesticSupplies",
+    "theorem": "CnLaw.Semantics.ValueAddedTax.DomesticSupplies.ordinary_yes"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.DomesticSupplies",
+    "theorem": "CnLaw.Semantics.ValueAddedTax.DomesticSupplies.ordinary_no"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.DomesticSupplies",
+    "theorem": "CnLaw.Semantics.ValueAddedTax.DomesticSupplies.ordinary_pending"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.DomesticSupplies",
+    "theorem": "CnLaw.Semantics.ValueAddedTax.DomesticSupplies.overseas_lease_vs_service"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.DomesticSupplies",
+    "theorem": "CnLaw.Semantics.ValueAddedTax.DomesticSupplies.wages_override"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.DomesticSupplies",
+    "theorem": "CnLaw.Semantics.ValueAddedTax.DomesticSupplies.fixed_location"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.DomesticSupplies",
+    "theorem": "CnLaw.Semantics.ValueAddedTax.DomesticSupplies.alternative_places"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.DomesticSupplies",
+    "theorem": "CnLaw.Semantics.ValueAddedTax.DomesticSupplies.exclusion_yes"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.DomesticSupplies",
+    "theorem": "CnLaw.Semantics.ValueAddedTax.DomesticSupplies.exclusion_no"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.DomesticSupplies",
+    "theorem": "CnLaw.Semantics.ValueAddedTax.DomesticSupplies.exclusion_pending"
+  }
+]

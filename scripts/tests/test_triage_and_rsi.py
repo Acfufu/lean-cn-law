@@ -332,6 +332,31 @@ class IssueAndPrTriageLogicTests(unittest.TestCase):
         self.assertIn(rsi.TRACK_CROSS, added_finding)
         self.assertIn(rsi.LABEL_LEGAL_REVIEW, added_finding)
 
+        # Sharded defect_findings PR triggers dept:* + needs-legal-review + track:cross-disciplinary
+        added_shard_finding = rsi.classify_pr(
+            ["data/defect_findings/cn_05_001_price.json"],
+            [],
+        )
+        self.assertEqual(
+            added_shard_finding,
+            ["dept:economic", rsi.LABEL_LEGAL_REVIEW, rsi.TRACK_CROSS],
+        )
+
+        # Sharded registrations, corpus/national, and semantic_coverage route cn_01..cn_09 to dept:*
+        for shard_path, expected_dept, expected_track in (
+            ("scripts/norm_verify_registrations/cn_01_001.json", "dept:constitutional", rsi.TRACK_LEAN),
+            ("corpus/national/cn_02_035/source.json", "dept:constitutional", rsi.TRACK_CROSS),
+            ("scripts/norm_verify_registrations/cn_03_007.json", "dept:civil-commercial", rsi.TRACK_LEAN),
+            ("corpus/national/cn_04_026/source.json", "dept:administrative", rsi.TRACK_CROSS),
+            ("data/semantic_coverage/cn_05_002_anti_monopoly.json", "dept:economic", rsi.TRACK_CROSS),
+            ("scripts/norm_verify_registrations/cn_06_018.json", "dept:social", rsi.TRACK_LEAN),
+            ("data/semantic_coverage/cn_07_001_env.json", "dept:ecological", rsi.TRACK_CROSS),
+            ("corpus/national/cn_08_001/source.json", "dept:criminal", rsi.TRACK_CROSS),
+            ("scripts/norm_verify_registrations/cn_09_007.json", "dept:procedural", rsi.TRACK_LEAN),
+        ):
+            with self.subTest(shard_path=shard_path):
+                self.assertEqual(rsi.classify_pr([shard_path], []), [expected_dept, expected_track])
+
         # Pure doctrinal report review PR
         added_report = rsi.classify_pr(
             ["reports/national_300_semantic_audit/04_administrative.md"],
@@ -782,6 +807,12 @@ class RSIDigestTests(unittest.TestCase):
 
     def test_known_hotspots_and_high_impact_infra_scope(self) -> None:
         for rel in (
+            "CnLaw/Generated/NormVerify.lean",
+            "reports/norm_verify_article_conclusions.json",
+            "scripts/norm_verify_registrations.json",
+            "results/faults.json",
+            "results/national_300_semantic_audit/proof_index_part_a.json",
+            "results/national_300_semantic_audit/proof_index_part_b.json",
             "results/unified_defects_ledger.json",
             "site/assets/defects_ledger.json",
             "site/docs/dashboard.html",
@@ -796,6 +827,7 @@ class RSIDigestTests(unittest.TestCase):
             self.assertIn(rel, rsi.KNOWN_HOTSPOT_FILES)
 
         for path in (
+            "ARCHITECTURE.md",
             ".github/workflows/ci.yml",
             "./.github/workflows/ci.yml",
             "scripts/verify_all.py",
@@ -803,8 +835,16 @@ class RSIDigestTests(unittest.TestCase):
             "scripts/verification/verify.py",
             "scripts/sync_registry.py",
             "./scripts/sync_registry.py",
+            "scripts/generation/build_norm_verify.py",
+            "scripts/build_norm_verify.py",
+            "scripts/norm_verify_registrations.py",
+            "scripts/onboard_national_source.py",
+            "scripts/build_defect_ledger.py",
+            "scripts/defect_findings.py",
             "CnLaw/Kernel/TemporalValidity.lean",
             r".\CnLaw\Kernel\Norm.lean",
+            "CnLawNormVerify.lean",
+            "CnLawNormVerify/Adapter.lean",
             ".agents/skills/lean-cn-law-pr-review/SKILL.md",
         ):
             self.assertTrue(rsi.is_high_impact_infra_path(path), path)
@@ -1419,6 +1459,73 @@ class RSIBacklogTriageTests(unittest.TestCase):
                 with self.assertRaises(rsi.SnapshotTimestampError) as raised:
                     rsi.compute_rsi_metrics(snap)
                 self.assertIn(f"open_prs[0].{field}", str(raised.exception))
+
+    def test_all_three_checked_in_transition_manifests_load_and_trigger_7_day_expiry_warning(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        registered = {rel for _, rel in rsi.TRANSITION_WINDOW_FILES}
+        self.assertEqual(
+            registered,
+            {
+                "scripts/verification/semantics_conformance_transition.json",
+                "scripts/verification/normverify_transition.json",
+                "scripts/verification/complete_text_transition.json",
+            },
+        )
+
+        windows = rsi._load_transition_windows({}, rsi.DEFAULT_REPO)
+        by_name = {w["name"]: w for w in windows}
+        self.assertEqual(
+            set(by_name),
+            {"semantics_conformance_transition", "normverify_transition", "complete_text_transition"},
+        )
+        self.assertEqual(by_name["complete_text_transition"]["expires_on"], "2026-12-28")
+        self.assertEqual(len(by_name["complete_text_transition"]["prs"]), 22)
+        for neg_ctrl in (1856, 2074, 2348):
+            self.assertNotIn(neg_ctrl, by_name["complete_text_transition"]["prs"])
+
+        open_prs = [
+            {"number": 1806, "draft": False, "author": "a", "mergeable": "MERGEABLE", "labels": []},
+            {"number": 2066, "draft": False, "author": "b", "mergeable": "MERGEABLE", "labels": []},
+            {"number": 2663, "draft": False, "author": "c", "mergeable": "MERGEABLE", "labels": []},
+            {"number": 1856, "draft": False, "author": "d", "mergeable": "MERGEABLE", "labels": []},
+            {"number": 2074, "draft": False, "author": "e", "mergeable": "MERGEABLE", "labels": []},
+            {"number": 2348, "draft": False, "author": "f", "mergeable": "MERGEABLE", "labels": []},
+        ]
+        # On 2026-12-20: semantics_conformance_transition has 0 days left (warns); 2026-12-28 windows have 8 days (>7d, no warn)
+        m_dec20 = rsi.compute_rsi_metrics(
+            {"repo": rsi.DEFAULT_REPO, "generated_at": "2026-12-20T12:00:00Z", "open_prs": open_prs},
+            now=datetime(2026, 12, 20, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertEqual(
+            [(row["number"], row["window"], row["days_remaining"]) for row in m_dec20.expiring_transition_prs],
+            [(1806, "semantics_conformance_transition", 0)],
+        )
+
+        # On 2026-12-21: semantics_conformance_transition is -1d (expired, still warns); both 2026-12-28 windows enter 7-day warning!
+        m_dec21 = rsi.compute_rsi_metrics(
+            {"repo": rsi.DEFAULT_REPO, "generated_at": "2026-12-21T12:00:00Z", "open_prs": open_prs},
+            now=datetime(2026, 12, 21, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertEqual(
+            [(row["number"], row["window"], row["days_remaining"]) for row in m_dec21.expiring_transition_prs],
+            [
+                (1806, "semantics_conformance_transition", -1),
+                (2066, "normverify_transition", 7),
+                (2663, "complete_text_transition", 7),
+            ],
+        )
+
+        # Negative control: missing required fields in complete_text_transition fails closed with TransitionWindowError
+        raw_complete = json.loads((root / "scripts/verification/complete_text_transition.json").read_text(encoding="utf-8"))
+        with TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            for missing_field in ("expires_on", "grandfathered_prs"):
+                incomplete = {k: v for k, v in raw_complete.items() if k != missing_field}
+                bad_path = tmp / f"no_{missing_field}.json"
+                bad_path.write_text(json.dumps(incomplete), encoding="utf-8")
+                with patch.object(rsi, "TRANSITION_WINDOW_FILES", (("complete_text_transition", str(bad_path)),)):
+                    with self.assertRaises(rsi.TransitionWindowError):
+                        rsi._load_transition_windows({}, rsi.DEFAULT_REPO)
 
 
 class _FakeResponse:

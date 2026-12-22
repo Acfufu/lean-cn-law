@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_04_052",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.CateringChecks",
+    "theorem": "CnLaw.Semantics.FoodSafety.CateringChecks.food_incoming_documents"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.CateringChecks",
+    "theorem": "CnLaw.Semantics.FoodSafety.CateringChecks.food_head_office_no_substitution"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.CateringChecks",
+    "theorem": "CnLaw.Semantics.FoodSafety.CateringChecks.food_stock_clearance"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.CateringChecks",
+    "theorem": "CnLaw.Semantics.FoodSafety.CateringChecks.catering_control_and_purchase"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.CateringChecks",
+    "theorem": "CnLaw.Semantics.FoodSafety.CateringChecks.catering_discovery_independent"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.CateringChecks",
+    "theorem": "CnLaw.Semantics.FoodSafety.CateringChecks.catering_use_prohibition"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.CateringChecks",
+    "theorem": "CnLaw.Semantics.FoodSafety.CateringChecks.catering_contractor_gap"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.CateringChecks",
+    "theorem": "CnLaw.Semantics.FoodSafety.CateringChecks.catering_meal_source_and_check"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.CateringChecks",
+    "theorem": "CnLaw.Semantics.FoodSafety.CateringChecks.catering_batch_strict_order"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.CateringChecks",
+    "theorem": "CnLaw.Semantics.FoodSafety.CateringChecks.catering_batch_adjacent"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.CateringChecks",
+    "theorem": "CnLaw.Semantics.FoodSafety.CateringChecks.catering_batch_missing_order"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.CateringChecks",
+    "theorem": "CnLaw.Semantics.FoodSafety.CateringChecks.catering_dispatch_not_use"
+  }
+]

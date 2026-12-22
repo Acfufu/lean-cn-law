@@ -1,4 +1,6 @@
 import CnLaw.Semantics.CivilCommercial.Succession.WillFormalityRequirements
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # 遗书按自书遗嘱对待的条件及边界
@@ -23,6 +25,7 @@ namespace CnLaw.Semantics.LastLetter
 open CnLaw.Semantics.WillFormalityRequirements
 
 /-- 外部事实核验状态：已确认、已否定、尚待核验。 -/
+@[legal_auxiliary "三态证据核验载体，不是民法典第1134条明列类别"]
 inductive Finding where
   | yes
   | no
@@ -30,17 +33,20 @@ inductive Finding where
   deriving Repr, DecidableEq
 
 /-- 合取核验：确定不满足优先于待核；全部满足才确认满足。 -/
+@[legal_auxiliary "三态合取证据运算，不自行创设法律要件"]
 def both : Finding → Finding → Finding
   | .no, _ => .no
   | _, .no => .no
   | .yes, .yes => .yes
   | _, _ => .pending
 
+@[legal_auxiliary "将三态核验结果投影为布尔确认标志的通用转换"]
 def confirmed : Finding → Bool
   | .yes => true
   | _ => false
 
 /-- 遗书共享的形式事实。日期 none 表示已查明缺项。 -/
+@[legal_model]
 structure LetterForm where
   handwriting : Finding
   signed : Finding
@@ -53,6 +59,7 @@ noContraryEvidence 的 yes 表示已核验无相反证据，
 no 表示存在相反证据，pending 表示尚未完成相关核验。
 相反证据是否成立及影响哪些内容，由外部审查确定。
 -/
+@[legal_model]
 structure LetterContent where
   postDeathPersonalDisposition : Finding
   trueIntent : Finding
@@ -60,11 +67,13 @@ structure LetterContent where
   deriving Repr, DecidableEq
 
 /-- 复用既有年月日完整性核验，不验证公历日期合法性。 -/
+@[legal_model]
 def dateFact (d : WillDate) : Finding :=
   if hasCompleteYMD d then .yes else .no
 
 /-- 第 27 条明示条件的独立核验。
 yes 仅表示明示条件满足，不表示已认定遗嘱有效。 -/
+@[legal_model]
 def literal27 (f : LetterForm) (c : LetterContent) : Finding :=
   both c.postDeathPersonalDisposition
     (both c.trueIntent
@@ -73,11 +82,13 @@ def literal27 (f : LetterForm) (c : LetterContent) : Finding :=
 
 /-- 第 1134 条形式要件核验，复用既有自书遗嘱模型。
 false 包含已确认不满足及尚未确认满足，不等于遗嘱无效。 -/
+@[legal_model]
 def formal1134 (f : LetterForm) : Bool :=
   isFormallyValidWill
     (.holographic (confirmed f.handwriting) (confirmed f.signed) f.date)
 
 /-- 专题核验结果，而非遗嘱效力裁判。 -/
+@[legal_auxiliary "遗书按自书遗嘱对待的四态核验输出，非民法典第1134条明列类别"]
 inductive Treatment where
   | unmet
   | pending
@@ -91,6 +102,7 @@ mayTreat 保留可以按自书遗嘱对待的裁量；
 legalReview 保留亲笔条件未确认时的法学复核边界。
 unmet 仅表示本专题路径的明示条件未满足。
 -/
+@[legal_model]
 def assess (f : LetterForm) (c : LetterContent) : Treatment :=
   match literal27 f c with
   | .no => .unmet
@@ -99,20 +111,24 @@ def assess (f : LetterForm) (c : LetterContent) : Treatment :=
       if formal1134 f then .mayTreat else .legalReview
 
 /-- 逐项核验，不把符合条件的部分扩张至其他内容。 -/
+@[legal_model]
 def assessLetter (f : LetterForm)
     (items : List LetterContent) : List Treatment :=
   items.map (assess f)
 
 /-! ## 基础核验定理 -/
 
+@[legal_auxiliary "三态证据合取的纯代数引理，不另设法律命题"]
 theorem both_yes_iff (a b : Finding) :
     both a b = .yes ↔ a = .yes ∧ b = .yes := by
   cases a <;> cases b <;> decide
 
+@[legal_auxiliary "三态证据合取的纯代数引理，不另设法律命题"]
 theorem both_no_iff (a b : Finding) :
     both a b = .no ↔ a = .no ∨ b = .no := by
   cases a <;> cases b <;> decide
 
+@[legal_auxiliary "三态证据载体的纯代数引理，不另设法律命题"]
 theorem finding_pending_iff (a : Finding) :
     a = .pending ↔ a ≠ .yes ∧ a ≠ .no := by
   cases a <;> decide
@@ -332,5 +348,48 @@ theorem mixed_content_examples :
       [.mayTreat, .unmet, .pending] ∧
     assessLetter f [] = [] := by
   decide
+
+/-! ## 法源绑定与逐条原文—规则机器核验投影（NormVerify：《民法典》第 1134 条） -/
+
+open CnLaw CnLaw.LegalModel
+
+@[legal_model] def lastLetterBinding :
+    LegalModel ((WillDate → Finding) × (LetterForm → LetterContent → Finding) ×
+      (LetterForm → Bool) × (LetterForm → LetterContent → Treatment) ×
+      (LetterForm → List LetterContent → List Treatment)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1134, "1"⟩,
+      "自书遗嘱由遗嘱人亲笔书写，签名，注明年、月、日。"⟩
+    "第1134条规定自书遗嘱须亲笔书写、签名并注明年月日；本模块并列核验继承编解释（一）第27条遗书条款与第1134条形式要件。"
+    "亲笔书写未确认时保留 legalReview 分支，不自行认定遗嘱有效或无效。"
+    (dateFact, literal27, formal1134, assess, assessLetter)
+    (methods := [.literal, .systematic])
+    (externalFacts := ["亲笔书写、本人签名、年月日完整性及遗书内容真实意思与相反证据。"])
+
+/-- 《民法典》第 1134 条（自书遗嘱三项法定形式要件）的规范要素。 -/
+@[legal_model, legal_non_action]
+inductive Art1134NormClause where
+  | handwrittenByTestator
+  | testatorSignature
+  | ymdDateNotation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art1134Clauses : LegalModel (List Art1134NormClause) :=
+  lastLetterBinding.withExpected
+    [.handwrittenByTestator, .testatorSignature, .ymdDateNotation]
+    "第1134条明列自书遗嘱由遗嘱人亲笔书写、签名、注明年月日三项要件。"
+    "对应全国库第1134条第1款义务记录。"
+
+@[legal_model] def art1134Mapping : EnumerationMapping art1134Clauses :=
+  art1134Clauses.mapAtoms
+    [("自书遗嘱由遗嘱人亲笔书写", .handwrittenByTestator),
+     ("签名", .testatorSignature),
+     ("注明年、月、日", .ymdDateNotation)]
+
+@[norm_projection] def art1134Projection : EnumerationProjection art1134Clauses :=
+  art1134Mapping.statement .duty "遗嘱人"
+    (decode := art1134Mapping.decodeSplit "，" "" "")
+    (variants := [(fun t => t.replace "亲笔书写" "他人代书", none)])
+    (wrongActors := ["见证人"])
 
 end CnLaw.Semantics.LastLetter

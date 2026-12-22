@@ -1,0 +1,62 @@
+[
+ {
+  "law_id": "cn_09_009",
+  "article": "18",
+  "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence",
+  "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.referral_negated_iff"
+ },
+ {
+  "law_id": "cn_09_009",
+  "article": "17",
+  "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence",
+  "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.origin_bounds"
+ },
+ {
+  "law_id": "cn_09_009",
+  "article": "17",
+  "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence",
+  "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.commencement_negated_iff"
+ },
+ {
+  "law_id": "cn_09_009",
+  "article": "17",
+  "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence",
+  "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.origin_without_permission_iff"
+ },
+ {
+  "law_id": "cn_09_009",
+  "article": "23",
+  "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence",
+  "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.rights_negated_iff"
+ },
+ {
+  "law_id": "cn_09_009",
+  "article": "26",
+  "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence",
+  "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.pending_end_negated_iff"
+ },
+ {
+  "law_id": "cn_09_009",
+  "article": "26",
+  "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence",
+  "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.pending_advice_negated_iff"
+ },
+ {
+  "law_id": "cn_09_009",
+  "article": "3",
+  "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence",
+  "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.access_status_preserved"
+ },
+ {
+  "law_id": "cn_09_009",
+  "article": "26",
+  "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence",
+  "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.advice_only_outstanding_iff"
+ },
+ {
+  "law_id": "cn_09_009",
+  "article": "26",
+  "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence",
+  "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.ended_without_advice"
+ }
+]

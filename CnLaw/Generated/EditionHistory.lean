@@ -16,6 +16,7 @@ def editionVersion_beijing_pension_adjustment_2025 : Version := ⟨"beijing_pens
 def editionVersion_beijing_social_insurance_bases_2026 : Version := ⟨"beijing_social_insurance_bases_2026", "beijing_social_insurance_bases_2026", "1c9f4caf1afe133e6daea7b560a2f70a00164e1314803c4cd3058d6ed740249a", 20260701, none⟩
 def editionVersion_beneficial_ownership_measures : Version := ⟨"beneficial_ownership_measures", "beneficial_ownership_measures", "38cc3aafbfa4605f6e1b92bf10385f4864b54e90ae259eca4cb19eccfe6fb425", 20241101, none⟩
 def editionVersion_bride_price_rules : Version := ⟨"bride_price_rules", "bride_price_rules", "f36d2b6017fba3b17f2946870a7e9348947f01425528120204aa45bb61590067", 20240201, none⟩
+def editionVersion_cac_cross_border_flows_2024 : Version := ⟨"cac_cross_border_flows_2024", "cac_cross_border_flows_2024", "abc89b1b431b0763a362c263bebe9204f7cb54ba8a54bbc50552389b07d55770", 20240322, none⟩
 def editionVersion_child_labor_prohibition : Version := ⟨"child_labor_prohibition", "child_labor_prohibition", "7929bfd2a46ff2e937fb247ff6d322c2a2f8a66f5b55ffe151e2a83de34d2cf0", 20021201, none⟩
 def editionVersion_civil_code_contract_general_interp : Version := ⟨"civil_code_contract_general_interp", "civil_code_contract_general_interp", "9a15da3cb76ee45cdd967d18c28cf3222a7fec0cf07752fb5486e3a29249e7d8", 20231205, none⟩
 def editionVersion_civil_code_contracts : Version := ⟨"civil_code_contracts", "civil_code_contracts", "364c933616570b699df229b796c8f6aa85d89587c9963d4c97fba6b80aa97363", 20210101, none⟩
@@ -155,6 +156,7 @@ def versions : List Version := [
   editionVersion_beijing_social_insurance_bases_2026,
   editionVersion_beneficial_ownership_measures,
   editionVersion_bride_price_rules,
+  editionVersion_cac_cross_border_flows_2024,
   editionVersion_child_labor_prohibition,
   editionVersion_civil_code_contract_general_interp,
   editionVersion_civil_code_contracts,

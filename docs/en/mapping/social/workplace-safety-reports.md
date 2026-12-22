@@ -1,0 +1,23 @@
+## Who must refer or report a workplace safety issue?
+
+Module `CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports`, namespace `CnLaw.Semantics.WorkplaceSafety.InspectionReports`.
+
+The [Work Safety Law of the People’s Republic of China](https://www.samr.gov.cn/tzsbj/zcfg/flfg/art/2021/art_d8ec5ba871464b49bfd0a0275bb57756.html) (`cn_06_016`) took effect on 2002-11-01. The [amendments promulgated on 2021-06-10](https://www.chinamine-safety.gov.cn/zfxxgk/fdzdgknr/zcfg/fl_01/202106/t20210616_388646.shtml) took effect on 2021-09-01. The [decision of 2026-11-06](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3959294.html) took effect upon promulgation and changed only Article 8(1) of this law, leaving all cited provisions intact. On 2026-12-19 we checked the quotations against the State Administration for Market Regulation text. They match the pinned mirror `lexifina/china-law@8cfb75cf/法律/安全生产法`.
+
+Each assessment concerns one matter. Missing or conflicting evidence leaves the fact undetermined. One confirmed negative defeats a conjunction. One confirmed alternative suffices for a disjunction. A negative finding concerns only the condition tested and implies no exemption.
+
+| Article | Legal question and limits | Proof |
+| --- | --- | --- |
+| 68 | If the inspected entity’s head refuses to sign, inspectors must record the refusal and report it to the responsible safety regulator. Recording alone leaves the report outstanding. A missing signature alone does not establish refusal. | `refusal_steps_missing` |
+| 68, 69, 73(1) | If the role of the inspector, inspecting authority, receiving department or regulator receiving a complaint is unconfirmed, the assessment for that actor remains open. | `inspection_roles_unconfirmed` |
+| 69 | Where separate inspections are necessary, departments must exchange information. Two readings address prompt referral and recordkeeping when another department should handle a safety issue discovered during inspection. | `inspection_transfer_triggers`, `joint_inspection_referral_split` |
+| 69 | Even if both readings require referral, receipt is a separate fact. The receiving department must act promptly upon acceptance. Unknown acceptance leaves this trigger open. | `transfer_without_receipt` |
+| 73(1) | An accepted complaint requires written documentation after investigation and verification. A matter outside the department’s remit that needs another department’s investigation must be forwarded without making completion of the first department’s investigation a prerequisite. | `complaint_written_after_check`, `complaint_referral_conditions` |
+| 73(2) | A complaint involving a death requires a people’s government at or above county level to organize verification and handling. Referral may also be required. Government status and rank are checked separately, with county level included. | `fatal_report_organizer`, `referral_and_death_review` |
+| 74(1) | Any entity or individual may report a hazard or a work safety violation to the responsible safety regulator. | `public_safety_grounds` |
+| 75 | Residents’ and villagers’ committees must report either problem discovered at a business in their area to the local people’s government or a relevant department. Confirmation of both roles for one body, or confirmation of neither, leaves the assessment open. | `committee_discovery_duty`, `committee_identity_unresolved` |
+| 76 | People’s governments at or above county level and their relevant departments reward meritorious persons who report major hazards or tip off authorities about violations. Both routes require merit. Reporting only an ordinary hazard without alleging a violation can engage the right and local duty to report while failing the reward test. | `safety_reward_routes`, `ordinary_hazard_no_reward` |
+
+**Article 69 awaits legal review.** A joint inspection needs no separate inspections but uncovers a matter for a department outside the team. Reading the discovery clause independently triggers referral and recordkeeping. Extending the separate inspection condition to referral leaves that trigger unsatisfied. [Jiangcheng District’s emergency management bureau](https://www.jiangcheng.gov.cn/yjjcyjgl/gkmlpt/content/0/618/post_618596.html) discusses referral under separate inspections without expressly excluding joint inspections. The model retains both outcomes and infers neither a legislative defect nor a ban on referral.
+
+The proofs exclude general inspection record contents, corrective measures and their approval and supervision, public interest litigation, specific jurisdiction, standards of promptness, findings of merit and reward procedures. See the [existing study](workplace-safety-duties.md) for Article 70 enforcement measures.

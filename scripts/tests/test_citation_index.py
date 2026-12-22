@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from citation_index import INDEX_PATH, query, render_citation_index
+from citation_index import INDEX_PATH, query, query_outgoing, render_citation_index
 from dated_references import collect_repeal_rows
 from norm_sources import CorpusIndex
 from parsers import Article, Paragraph, extract_refs_for_corpus
@@ -126,6 +126,33 @@ class CitationIndexTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown target"):
             query(index, "external", "5", None)
 
+    def test_outgoing_cli_follows_the_previous_paragraph(self):
+        proc = self.cli("civil_code_personality", "1000", "--paragraph", "2", "--outgoing")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        result = json.loads(proc.stdout)
+        self.assertEqual(result["source"], {
+            "corpus": "civil_code_personality", "law_id": "civil_code", "article": "1000",
+            "paragraph": 2, "known": True,
+        })
+        row, = result["references"]
+        self.assertEqual(row["target"], {**result["source"], "paragraph": 1})
+        self.assertEqual((row["words"], row["status"], row["source"]["line"]), ("前款", "resolved", 39))
+        self.assertEqual(query_outgoing(self.index, "civil_code_personality", "1000", 1)["references"], [])
+
+    def test_outgoing_returns_the_same_evidence_as_each_incoming_record(self):
+        expected = defaultdict(list)
+        for corpus, targets in self.index["incoming"].items():
+            for address in targets:
+                article, sep, suffix = address.partition(":")
+                bucket = query(self.index, corpus, article, int(suffix) if sep else None)
+                for row in bucket["references"]:
+                    source = row["source"]
+                    expected[source["corpus"], source["article"]].append({**row, "target": bucket["target"]})
+        for (corpus, article), rows in expected.items():
+            with self.subTest(corpus=corpus, article=article):
+                result = query_outgoing(self.index, corpus, article, None)
+                self.assertEqual(result["references"], sorted(rows, key=lambda row: row["source"]["paragraph"]))
+
     def test_real_targets_keep_book_inserted_and_unnumbered_identity(self):
         civil = query(self.index, "civil_code_general", "137", None)
         self.assertEqual(civil["target"]["law_id"], "civil_code")
@@ -157,6 +184,9 @@ class CitationIndexTests(unittest.TestCase):
         self.assertEqual(legacy["references"], [])
         self.assertEqual(query(self.index, "labor_contract_law_2007", "1", None, include_paragraphs=True), legacy)
         for args, message in (
+            (("civil_code_personality", "1000", "--outgoing", "--include-paragraphs"), b"for incoming queries"),
+            (("civil_code_personality", "1000", "--outgoing", "--paragraph", "3"), b"unknown source"),
+            (("unknown_corpus", "1", "--outgoing"), b"unknown corpus ID"),
             (("consumer_protection_law", "55", "--paragraph", "0", "--include-paragraphs"), b"not allowed"),
             (("unknown_corpus", "1", "--include-paragraphs"), b"unknown corpus ID"),
             (("consumer_protection_law", "999", "--include-paragraphs"), b"unknown target"),
@@ -233,6 +263,11 @@ class CitationIndexTests(unittest.TestCase):
             result = query(index, corpus, "unnumbered", paragraph)
             self.assertFalse(result["target"]["known"])
             self.assertEqual([r["status"] for r in result["references"]], ["unresolved"])
+        outgoing = query_outgoing(index, corpus, "unnumbered", 1)["references"]
+        self.assertCountEqual([(r["target"]["article"], r["target"]["paragraph"], r["status"]) for r in outgoing], [
+            ("unnumbered", 0, "unresolved"), ("missing", 1, "unresolved"),
+            ("unnumbered", 1, "resolved"), ("unnumbered", 2, "unresolved"),
+        ])
 
     @staticmethod
     def cli(*args):

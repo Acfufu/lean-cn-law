@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_02_001",
+    "article": "73",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.AssignmentsAndCoordination.county_assignment_test"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "73",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.AssignmentsAndCoordination.county_actor_unverified"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "76",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.AssignmentsAndCoordination.township_assignment_test"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "76",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.AssignmentsAndCoordination.assignment_origin_contrast"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "80",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.AssignmentsAndCoordination.regional_mechanism_test"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "81",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.AssignmentsAndCoordination.emergency_mechanism_test"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "81",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.AssignmentsAndCoordination.local_emergency_without_crossing"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "86",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.AssignmentsAndCoordination.street_assignment_test"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "86",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.AssignmentsAndCoordination.street_assignment_actor"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "86",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.AssignmentsAndCoordination.street_assignment_limits"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "88",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.AssignmentsAndCoordination.resident_attendance_test"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "88",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.AssignmentsAndCoordination.street_attendance_without_assignment"
+  }
+]

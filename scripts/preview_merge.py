@@ -24,6 +24,7 @@ GENERATORS = {
     },
     "search_boundaries.py": {"CnLaw/Generated/BoundaryWitnesses.lean"},
     "sync_registry.py --sync-imports": {"CnLaw.lean"},
+    "build_defect_ledger.py": {"results/unified_defects_ledger.json"},
     "build_site.py": {"site/research/phase-3.html", "site/en/research/phase-3.html"},
 }
 

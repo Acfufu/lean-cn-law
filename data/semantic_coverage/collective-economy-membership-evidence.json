@@ -1,0 +1,62 @@
+[
+ {
+  "law_id": "cn_03_024",
+  "article": "11",
+  "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.resident_negated_iff"
+ },
+ {
+  "law_id": "cn_03_024",
+  "article": "12",
+  "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.addition_negations"
+ },
+ {
+  "law_id": "cn_03_024",
+  "article": "15",
+  "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.extension_negated_iff"
+ },
+ {
+  "law_id": "cn_03_024",
+  "article": "15",
+  "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.missing_tally_does_not_extend_scope"
+ },
+ {
+  "law_id": "cn_03_024",
+  "article": "16",
+  "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.exit_and_consequences"
+ },
+ {
+  "law_id": "cn_03_024",
+  "article": "17",
+  "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.loss_negated_iff"
+ },
+ {
+  "law_id": "cn_03_024",
+  "article": "17",
+  "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.special_loss_conditions"
+ },
+ {
+  "law_id": "cn_03_024",
+  "article": "17",
+  "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.retention_negated_iff"
+ },
+ {
+  "law_id": "cn_03_024",
+  "article": "18",
+  "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.marriage_negated_iff"
+ },
+ {
+  "law_id": "cn_03_024",
+  "article": "18",
+  "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.shield_with_independent_loss"
+ }
+]

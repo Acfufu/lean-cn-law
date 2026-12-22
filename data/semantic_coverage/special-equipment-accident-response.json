@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_06_022",
+    "article": "70",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_report_facts"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "70",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_evidence_split"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "71",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_rescue_pending"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "71",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_rescue_receipt"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_rectification_independent"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_responsibility_unverified"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "89",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_principal_grounds"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "89",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_principal_discipline"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "94",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_regulator_grounds"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "94",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_regulator_orders"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "94",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_omission_distinction"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "98",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_referral_routes"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "98",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_referral_conditions"
+  }
+]

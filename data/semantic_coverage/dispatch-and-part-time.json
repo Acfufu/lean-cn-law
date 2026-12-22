@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_06_018",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime",
+    "theorem": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.self_dispatch_conditions"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime",
+    "theorem": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_pattern_exact"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime",
+    "theorem": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_missing_hours"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime",
+    "theorem": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_unknown_week"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime",
+    "theorem": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_hour_edges"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime",
+    "theorem": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_concurrent_rights"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime",
+    "theorem": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_contract_scope"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "70",
+    "module": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime",
+    "theorem": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_oral_and_trial"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "71",
+    "module": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime",
+    "theorem": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_notice_effects"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "72",
+    "module": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime",
+    "theorem": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_rate_exact"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "72",
+    "module": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime",
+    "theorem": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_rate_missing"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "72",
+    "module": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime",
+    "theorem": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_cycle_exact"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "72",
+    "module": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime",
+    "theorem": "CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_pay_edges"
+  }
+]

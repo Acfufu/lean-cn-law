@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_06_018",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect",
+    "theorem": "CnLaw.Semantics.CollectiveAgreements.FormationAndEffect.collective_draft_routes"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect",
+    "theorem": "CnLaw.Semantics.CollectiveAgreements.FormationAndEffect.collective_rep_selection"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "52",
+    "module": "CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect",
+    "theorem": "CnLaw.Semantics.CollectiveAgreements.FormationAndEffect.collective_special_listed"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "52",
+    "module": "CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect",
+    "theorem": "CnLaw.Semantics.CollectiveAgreements.FormationAndEffect.collective_special_open"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect",
+    "theorem": "CnLaw.Semantics.CollectiveAgreements.FormationAndEffect.collective_industry_listed"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect",
+    "theorem": "CnLaw.Semantics.CollectiveAgreements.FormationAndEffect.collective_industry_open"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect",
+    "theorem": "CnLaw.Semantics.CollectiveAgreements.FormationAndEffect.collective_first_objection"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect",
+    "theorem": "CnLaw.Semantics.CollectiveAgreements.FormationAndEffect.collective_silence_record"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect",
+    "theorem": "CnLaw.Semantics.CollectiveAgreements.FormationAndEffect.collective_silence_boundary"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect",
+    "theorem": "CnLaw.Semantics.CollectiveAgreements.FormationAndEffect.collective_pay_comparisons"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect",
+    "theorem": "CnLaw.Semantics.CollectiveAgreements.FormationAndEffect.collective_pay_missing"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect",
+    "theorem": "CnLaw.Semantics.CollectiveAgreements.FormationAndEffect.collective_pay_one_fen"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect",
+    "theorem": "CnLaw.Semantics.CollectiveAgreements.FormationAndEffect.collective_union_claims"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect",
+    "theorem": "CnLaw.Semantics.CollectiveAgreements.FormationAndEffect.collective_actor_unverified"
+  }
+]

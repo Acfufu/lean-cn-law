@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_06_022",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety.lift_contractor_route"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety.lift_maker_omission"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety.equipment_recall_trigger"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety.unsafe_lease_grounds"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety.lessor_default_exceptions"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety.maintenance_agreement_no_waiver"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety.equipment_use_requirements"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety.equipment_use_prohibitions"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety.equipment_lease_use_bridge"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety.phased_out_even_if_passed"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety.equipment_management_minimum"
+  }
+]

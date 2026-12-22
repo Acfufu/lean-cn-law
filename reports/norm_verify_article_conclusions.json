@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": "23eaa0ddd89f52f2a1c6713e59b43582b6928f27",
-  "inputFingerprint": "5acf973da65f513e15f754271f710ae22ed8e8b9b092b669c10a89aa795d742c",
+  "revision": "32960a4be7ed1dd0e54ae06b16cb682deaeb6210",
+  "inputFingerprint": "24d6fcdae1ac3c2be374a79d009b8b337e079d427f6b26f788fd57f9b3798dd7",
   "selection": "discovered",
   "articles": [
     {
@@ -38,6 +38,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -62,6 +64,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -86,6 +90,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -110,6 +116,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -134,6 +142,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -158,6 +168,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -184,6 +196,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -208,6 +222,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -232,6 +248,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -256,6 +274,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -280,6 +300,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [
         {
@@ -333,6 +355,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [
         {
@@ -385,6 +409,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -409,6 +435,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -433,6 +461,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -457,6 +487,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -481,6 +513,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -505,6 +539,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -529,6 +565,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -553,6 +591,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -577,6 +617,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -601,6 +643,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -625,6 +669,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [
         {
@@ -678,6 +724,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -702,6 +750,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -728,6 +778,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -753,6 +805,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -777,6 +831,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -803,6 +859,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -827,6 +885,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -852,6 +912,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -876,6 +938,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -900,6 +964,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -925,6 +991,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -949,6 +1017,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -973,6 +1043,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -998,6 +1070,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1022,6 +1096,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1048,6 +1124,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1072,6 +1150,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1096,6 +1176,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1121,6 +1203,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1145,6 +1229,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1169,6 +1255,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1193,6 +1281,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1218,6 +1308,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1243,6 +1335,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1268,6 +1362,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1292,6 +1388,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1316,6 +1414,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1340,6 +1440,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [
         {
@@ -1435,6 +1537,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1462,6 +1566,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1486,6 +1592,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1510,6 +1618,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [
         {
@@ -1562,6 +1672,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1586,6 +1698,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1617,6 +1731,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1641,6 +1757,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1665,6 +1783,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1689,6 +1809,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1713,6 +1835,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1737,6 +1861,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1761,6 +1887,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1785,6 +1913,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [
         {
@@ -1882,6 +2012,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -1906,6 +2038,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [
         {
@@ -2006,6 +2140,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2030,6 +2166,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2055,6 +2193,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2079,6 +2219,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2104,6 +2246,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2128,6 +2272,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2152,6 +2298,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2176,6 +2324,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2201,6 +2351,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2225,6 +2377,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2249,6 +2403,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2273,6 +2429,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2300,6 +2458,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2324,6 +2484,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2350,6 +2512,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [
         {
@@ -2401,6 +2565,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2427,6 +2593,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2451,6 +2619,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2476,6 +2646,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2501,6 +2673,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2525,6 +2699,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2549,6 +2725,8 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
@@ -2573,11 +2751,77 @@
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
       "normExtractionReview": [],
       "mappedTermsPresentButUnchecked": 0,
       "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_001",
+      "edition": "2022-03-11",
+      "article": 73,
+      "suffix": 0,
+      "snapshotSha256": "3e40ec12ec1b0bdd4f388728f42efd1489b76fbba35ca149e217ccb378928bc2",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_001",
+      "edition": "2022-03-11",
+      "article": 76,
+      "suffix": 0,
+      "snapshotSha256": "3e40ec12ec1b0bdd4f388728f42efd1489b76fbba35ca149e217ccb378928bc2",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_001",
+      "edition": "2022-03-11",
+      "article": 80,
+      "suffix": 0,
+      "snapshotSha256": "3e40ec12ec1b0bdd4f388728f42efd1489b76fbba35ca149e217ccb378928bc2",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_001",
+      "edition": "2022-03-11",
+      "article": 81,
+      "suffix": 0,
+      "snapshotSha256": "3e40ec12ec1b0bdd4f388728f42efd1489b76fbba35ca149e217ccb378928bc2",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
     },
     {
       "law": "cn_02_001",
@@ -2588,6 +2832,38 @@
       "currentSnapshot": true,
       "owners": [
         "CnLaw.Semantics.Constitutional.LocalOrganization.DispatchedOrgans"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_001",
+      "edition": "2022-03-11",
+      "article": 86,
+      "suffix": 0,
+      "snapshotSha256": "3e40ec12ec1b0bdd4f388728f42efd1489b76fbba35ca149e217ccb378928bc2",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_001",
+      "edition": "2022-03-11",
+      "article": 88,
+      "suffix": 0,
+      "snapshotSha256": "3e40ec12ec1b0bdd4f388728f42efd1489b76fbba35ca149e217ccb378928bc2",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination"
       ],
       "status": "sourceUnavailable",
       "material": 0,
@@ -3318,12 +3594,573 @@
     {
       "law": "cn_03_001",
       "edition": "2020-05-28",
+      "article": 1128,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Succession.RepresentationRelief"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 1129,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Succession.RepresentationRelief"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 1130,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 1131,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Succession.NonHeirClaim"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 1134,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Succession.LastLetter"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 1142,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Succession.WillPriority"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 1199,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 1200,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 1201,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
       "article": 36,
       "suffix": 0,
       "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
       "currentSnapshot": true,
       "owners": [
         "CnLaw.Semantics.Social.FamilyViolence.Protection"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 612,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 613,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 614,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 635,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.SampleSale"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 636,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.SampleSale"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 671,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.LoanProvision"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 677,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.LoanExtension"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 678,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.LoanExtension"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 724,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.LeaseHazard"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 731,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.LeaseHazard"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 758,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 781,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.WorkRemedies"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 787,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.WorkRemedies"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 798,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 803,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 804,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 825,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.FreightDisclosure"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 826,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.FreightDisclosure"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 858,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 893,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.CustodyNotice"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 896,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.CustodyClaims"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 912,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.WarehouseUrgency"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 913,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.WarehouseUrgency"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 917,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.WarehouseLoss",
+        "CnLaw.Semantics.CivilCommercial.Contracts.WarehouseUrgency"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 929,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.MandateLoss"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 930,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.MandateLoss"
       ],
       "status": "sourceUnavailable",
       "material": 0,
@@ -3414,6 +4251,38 @@
     {
       "law": "cn_03_001",
       "edition": "2020-05-28",
+      "article": 944,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 946,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
       "article": 947,
       "suffix": 0,
       "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
@@ -3446,6 +4315,22 @@
     {
       "law": "cn_03_001",
       "edition": "2020-05-28",
+      "article": 949,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
       "article": 950,
       "suffix": 0,
       "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
@@ -3460,9 +4345,73 @@
       "readableRecords": true
     },
     {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 953,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.CommissionDisposal"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 954,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.CommissionDisposal"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 962,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.BrokerReport"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
       "law": "cn_03_007",
       "edition": "2023-12-29",
       "article": 116,
+      "suffix": 0,
+      "snapshotSha256": "e424c4b58fe9ef2c6a68fb830244f500894b4df3f3842330f162f7f7434fca34",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Company.ReductionRepurchase"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_007",
+      "edition": "2023-12-29",
+      "article": 146,
       "suffix": 0,
       "snapshotSha256": "e424c4b58fe9ef2c6a68fb830244f500894b4df3f3842330f162f7f7434fca34",
       "currentSnapshot": true,
@@ -3526,6 +4475,86 @@
     {
       "law": "cn_09_009",
       "edition": "2010-08-28",
+      "article": 13,
+      "suffix": 0,
+      "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.PeopleMediation.Personnel"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_09_009",
+      "edition": "2010-08-28",
+      "article": 14,
+      "suffix": 0,
+      "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.PeopleMediation.Personnel"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_09_009",
+      "edition": "2010-08-28",
+      "article": 15,
+      "suffix": 0,
+      "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.PeopleMediation.Personnel"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_09_009",
+      "edition": "2010-08-28",
+      "article": 19,
+      "suffix": 0,
+      "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.PeopleMediation.Personnel"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_09_009",
+      "edition": "2010-08-28",
+      "article": 24,
+      "suffix": 0,
+      "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.PeopleMediation.Personnel"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_09_009",
+      "edition": "2010-08-28",
       "article": 7,
       "suffix": 0,
       "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
@@ -3538,11 +4567,43 @@
       "mapped": 0,
       "extracted": 0,
       "readableRecords": true
+    },
+    {
+      "law": "cn_09_009",
+      "edition": "2010-08-28",
+      "article": 8,
+      "suffix": 0,
+      "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.PeopleMediation.Personnel"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_09_009",
+      "edition": "2010-08-28",
+      "article": 9,
+      "suffix": 0,
+      "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.PeopleMediation.Personnel"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
     }
   ],
   "summary": {
     "covered": 82,
     "total": 23249,
-    "observedConclusions": 151
+    "observedConclusions": 206
   }
 }

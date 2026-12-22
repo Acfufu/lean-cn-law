@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "137",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_query_complete"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "137",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_query_gap"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "138",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_submission_roles"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "139",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_commission_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "140",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_report_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "140",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_lift_trigger"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "140",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_lift_blocked"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "140",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_filing_before_acceptance"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "140",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_lift_clock"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "140",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_lift_missing"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "140",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_lift_days"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "141",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_capital_orders"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "142",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_replacement_roles"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "142",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_replacement_conflict"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "137",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision",
+    "theorem": "CnLaw.Semantics.Securities.FirmSupervision.broker_unverified_scope"
+  }
+]

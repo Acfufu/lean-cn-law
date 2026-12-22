@@ -9,7 +9,20 @@
       "items": "CnLawNational.N.CivilCommercial.S001.items",
       "statute": "CnLawNational.S.CivilCommercial.S001.statute",
       "fingerprint": "CnLawNational.S.CivilCommercial.S001.sha256",
-      "sha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5"
+      "sha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "complete_text": {
+        "manifest": "corpus/manifest.json",
+        "corpus_ids": [
+          "civil_code_general",
+          "civil_code_property",
+          "civil_code_contracts",
+          "civil_code_personality",
+          "civil_code_family",
+          "civil_code_succession",
+          "civil_code_tort",
+          "civil_code_supplementary"
+        ]
+      }
     },
     {
       "declaration": "NormSemanticsPilot.constitution",
@@ -57,18 +70,11 @@
       "items": "CnLawNational.N.Constitutional.S035.items",
       "statute": "CnLawNational.S.Constitutional.S035.statute",
       "fingerprint": "CnLawNational.S.Constitutional.S035.sha256",
-      "sha256": "60f2a776f5c42086fc97155ffdfe1aa9db15a06e4db9acd79a73ba42116d2fd4"
-    },
-    {
-      "declaration": "NormSemanticsPilot.laborContractLaw",
-      "owner": "CnLaw.Generated.Social.NormVerify",
-      "law": "cn_06_018",
-      "edition": "2012-12-28",
-      "effective": "2013-07-01",
-      "items": "CnLawNational.N.Social.S018.items",
-      "statute": "CnLawNational.S.Social.S018.statute",
-      "fingerprint": "CnLawNational.S.Social.S018.sha256",
-      "sha256": "43d7b7b136747dac1c9dfde637ad1235ebad4979e6c88f5e12ab4206a48d3c62"
+      "sha256": "60f2a776f5c42086fc97155ffdfe1aa9db15a06e4db9acd79a73ba42116d2fd4",
+      "complete_text": {
+        "manifest": "corpus/manifest.json",
+        "corpus_id": "legislation_law"
+      }
     },
     {
       "declaration": "NormSemanticsPilot.snapshot_cn_09_009",
@@ -113,17 +119,6 @@
       "statute": "CnLawNational.S.Constitutional.S001.statute",
       "fingerprint": "CnLawNational.S.Constitutional.S001.sha256",
       "sha256": "3e40ec12ec1b0bdd4f388728f42efd1489b76fbba35ca149e217ccb378928bc2"
-    },
-    {
-      "declaration": "NormSemanticsPilot.companyLaw",
-      "owner": "CnLaw.Generated.CivilCommercial.NormVerify",
-      "law": "cn_03_007",
-      "edition": "2023-12-29",
-      "effective": "2024-07-01",
-      "items": "CnLawNational.N.CivilCommercial.S007.items",
-      "statute": "CnLawNational.S.CivilCommercial.S007.statute",
-      "fingerprint": "CnLawNational.S.CivilCommercial.S007.sha256",
-      "sha256": "e424c4b58fe9ef2c6a68fb830244f500894b4df3f3842330f162f7f7434fca34"
     }
   ],
   "groups": [
@@ -529,9 +524,7 @@
         "CnLaw.Semantics.CivilCommercial.Contracts.PropertyRenewal",
         "CnLaw.Semantics.CivilCommercial.Contracts.PropertyTransition",
         "CnLaw.Semantics.Shared.StatutoryTimePeriodBridge",
-        "CnLaw.Semantics.Shared.ComparisonConditions",
-        "CnLaw.Semantics.CivilCommercial.Company.ReductionRepurchase",
-        "CnLawNormVerify.ReductionRepurchase"
+        "CnLaw.Semantics.Shared.ComparisonConditions"
       ],
       "checks": [],
       "witnesses": [
@@ -540,8 +533,7 @@
         "NormSemanticsPilot.ExactTimePeriod"
       ],
       "sources": [
-        "NormSemanticsPilot.civilCode",
-        "NormSemanticsPilot.companyLaw"
+        "NormSemanticsPilot.civilCode"
       ]
     },
     {
@@ -645,27 +637,6 @@
       "witnesses": [],
       "sources": [
         "NormSemanticsPilot.snapshot_cn_09_009"
-      ]
-    },
-    {
-      "module": "CnLaw.Generated.Social.NormVerify",
-      "imports": [
-        "CnLaw.Semantics.Social.LaborContract.FirstHireDoubleWage",
-        "CnLawNormVerify.LaborContractPilot"
-      ],
-      "checks": [
-        {
-          "function": "CnLawNormVerify.LaborContractPilot.firstHireChecks",
-          "arguments": [
-            {
-              "declaration": "NormSemanticsPilot.laborContractLaw"
-            }
-          ]
-        }
-      ],
-      "witnesses": [],
-      "sources": [
-        "NormSemanticsPilot.laborContractLaw"
       ]
     }
   ]

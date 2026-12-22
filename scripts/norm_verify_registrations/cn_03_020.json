@@ -1,0 +1,8 @@
+{
+  "law": "cn_03_020",
+  "edition": "2006-08-27",
+  "complete_text": {
+    "manifest": "corpus/manifest.json",
+    "corpus_id": "enterprise_bankruptcy_law"
+  }
+}

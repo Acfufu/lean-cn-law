@@ -1,0 +1,8 @@
+{
+  "law": "cn_03_006",
+  "edition": "2013-10-25",
+  "complete_text": {
+    "manifest": "corpus/manifest.json",
+    "corpus_id": "consumer_protection_law"
+  }
+}

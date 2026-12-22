@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_09_002",
+    "article": "38",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceControl",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceControl.damage_shift_test"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "38",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceControl",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceControl.damage_shift_unresolved"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "39",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceControl",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceControl.party_demand_scope"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "40",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceControl",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceControl.legality_collection_bar"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "40",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceControl",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceControl.judicial_collection_scope"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "40",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceControl",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceControl.supplement_without_collection"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "42",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceControl",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceControl.preservation_motion_scope"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "42",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceControl",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceControl.preservation_court_scope"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "42",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceControl",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceControl.preservation_without_verified_applicant"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "33",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceControl",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceControl.factual_basis_checks"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "43",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceControl",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceControl.illegality_blocks_basis"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "33",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceControl",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceControl.factual_basis_pending"
+  }
+]

@@ -1,0 +1,68 @@
+[
+ {
+  "law_id": "cn_04_047",
+  "article": "36",
+  "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.reliance_negated_iff"
+ },
+ {
+  "law_id": "cn_04_047",
+  "article": "37",
+  "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.enforcement_negated_iff"
+ },
+ {
+  "law_id": "cn_04_047",
+  "article": "37",
+  "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.refusal_duty_bounds"
+ },
+ {
+  "law_id": "cn_04_047",
+  "article": "37",
+  "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.service_negated_iff"
+ },
+ {
+  "law_id": "cn_04_047",
+  "article": "38",
+  "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.form_referral_bounds"
+ },
+ {
+  "law_id": "cn_04_047",
+  "article": "39",
+  "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.review_request_negated_iff"
+ },
+ {
+  "law_id": "cn_04_047",
+  "article": "39",
+  "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.revocation_bounds"
+ },
+ {
+  "law_id": "cn_04_047",
+  "article": "39",
+  "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.correction_only_negated_iff"
+ },
+ {
+  "law_id": "cn_04_047",
+  "article": "40",
+  "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.direct_suit_bounds"
+ },
+ {
+  "law_id": "cn_04_047",
+  "article": "39",
+  "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.both_remedies_pending_iff"
+ },
+ {
+  "law_id": "cn_04_047",
+  "article": "40",
+  "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.duty_does_not_supply_ruling"
+ }
+]

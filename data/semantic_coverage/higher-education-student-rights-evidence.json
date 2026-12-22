@@ -1,0 +1,68 @@
+[
+ {
+  "law_id": "cn_04_035",
+  "article": "54",
+  "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.aid_request_negated_iff"
+ },
+ {
+  "law_id": "cn_04_035",
+  "article": "55",
+  "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.award_group_negated_iff"
+ },
+ {
+  "law_id": "cn_04_035",
+  "article": "55",
+  "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.aid_provision_negated_iff"
+ },
+ {
+  "law_id": "cn_04_035",
+  "article": "55",
+  "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.one_unresolved_reading_iff"
+ },
+ {
+  "law_id": "cn_04_035",
+  "article": "56",
+  "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.participation_negated_iff"
+ },
+ {
+  "law_id": "cn_04_035",
+  "article": "57",
+  "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.association_activity_negated_iff"
+ },
+ {
+  "law_id": "cn_04_035",
+  "article": "58",
+  "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.graduation_negated_iff"
+ },
+ {
+  "law_id": "cn_04_035",
+  "article": "58",
+  "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.coursework_failure_dominates"
+ },
+ {
+  "law_id": "cn_04_035",
+  "article": "20",
+  "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.certificate_plan_negated_iff"
+ },
+ {
+  "law_id": "cn_04_035",
+  "article": "20",
+  "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.issuer_split_iff"
+ },
+ {
+  "law_id": "cn_04_035",
+  "article": "22",
+  "module": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.degree_request_negated_iff"
+ }
+]

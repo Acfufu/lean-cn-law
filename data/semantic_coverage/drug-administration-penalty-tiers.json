@@ -1,0 +1,314 @@
+[
+  {
+    "law_id": "cn_04_007",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article115_each_conduct_independent"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article115_floor_boundary"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article115_gates"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article115_range_properties"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article115_fine_full"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article115_fine_none"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "116",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article116_each_conduct_independent"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "116",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article116_serious_undetermined_keeps_fine"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "116",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article116_floor_boundary"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "116",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article116_gates"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "116",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article116_fine_full"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "116",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article116_fine_none"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "116",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article116_serious_consequence_spec"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "118",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article118_fake_branch_not_polluted_by_serious"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "118",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article118_substandard_needs_serious"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "118",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article118_percent_floor_rounding"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "118",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article118_floor_is_least_thirty_percent"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "118",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article118_fine_full"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "118",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article118_fine_none"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "118",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article118_detention_spec"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "120",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article120_each_knowledge_independent"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "120",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article120_tiers_meet_and_floor"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "120",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article120_gates"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "120",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article120_serious_floor_is_normal_ceiling"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "120",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article120_normal_tier_full"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "120",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article120_serious_tier_full"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "120",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article120_fine_none"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "120",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article120_sixty_thousand_yuan_fixed"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article122_each_conduct_independent"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article122_tiers_meet_and_floor"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article122_gates"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article122_serious_floor_is_normal_ceiling"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article122_normal_tier_full"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article122_serious_tier_full"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article122_personnel_fine_of_serious"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article122_personnel_fine_none_of_not_serious"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article122_fine_none"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article122_each_conduct_serious_fixed"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article123_each_means_independent"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article123_serious_adds_personnel_fine"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article123_serious_undetermined_keeps_main_fine"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article123_main_ceiling_tenfold_floor"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article123_full_spec"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article124Paragraph1_established"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article124Paragraph1_floor_boundary"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article124Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article124Paragraph1_same_range_as_articles115_116"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article124Paragraph3_both_established"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article124Paragraph3_each_negated_blocks"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article124Paragraph3_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article124Paragraph1_none_without_conduct_or_value"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers.article124Paragraph3_full_spec"
+  }
+]

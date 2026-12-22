@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_06_010",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.young_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.outside_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.unknown_age_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.prohibition_exact"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.breach_exact"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.duty_exact"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.missed_exact"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.no_assignment_still_missed"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.pending_evidence"
+  }
+]

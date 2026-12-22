@@ -180,6 +180,14 @@ python scripts/citation_index.py consumer_protection_law 55 --paragraph 1
 
 运行 `python scripts/build_skeleton.py` 生成 `reports/citation_index.json`，加上 `--check` 可对照磁盘内容。索引按目标地址分桶，沿用解析器去重口径，同一端点的不同诊断分别保留。
 
+#### 查询一条法律条文引用了哪些条款
+
+```sh
+python scripts/citation_index.py civil_code_personality 1000 --paragraph 2 --outgoing
+```
+
+《民法典》第 1000 条第 2 款写到“行为人拒不承担前款规定的民事责任的”。上述命令返回引文“前款”、目标第 1000 条第 1 款和解析状态 `resolved`。每条记录保留来源款的文件和起始行。省略 `--paragraph` 可列出该条所有款的已收录引用，按来源款号排序。已入库的来源没有引用记录时，`references` 为空。范围外或未解析的目标保留原有状态和诊断。[来源语料](../corpus/civil_code_personality.md#L39)
+
 #### 批量核对司法解释的上位法登记与正文引用（M3.2）
 
 ```sh

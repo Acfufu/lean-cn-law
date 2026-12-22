@@ -1,0 +1,19 @@
+## Safety duties in nuclear facility operations
+
+Module `CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties`, namespace `CnLaw.Semantics.NuclearSafety.OperationalDuties`.
+
+The [Nuclear Safety Law of the People's Republic of China](https://www.caea.gov.cn/n6760401/n6760402/c6827752/content.html) (`cn_04_066`) was adopted and promulgated on 2017-09-01 and took effect on 2018-01-01. The [official list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) as of 2026-08-28 lists the 2017 text. A search of NPC and government websites on 2026-12-19 found no later decision amending or repealing it. The passages cited below match both the China Atomic Energy Authority text and the fixed mirror `lexifina/china-law@8cfb75cf/法律/核安全法`.
+
+Each check concerns one entity and one matter. An inapplicable or unconfirmed role leaves performance undetermined. Within scope, one established omission defeats a cumulative requirement. All elements must be confirmed for a positive finding. Other cases remain open. Enter conflicting evidence on a single fact as undetermined. Article 17 also handles a conflict between two records.
+
+| Provision | Test | Proof |
+| --- | --- | --- |
+| 17 | Check both establishment and implementation of a quality assurance system for operators and suppliers of equipment, works, services or other confirmed supplies. Establishment alone fails if implementation is absent. Reported implementation despite confirmed non-establishment leaves the result open. Quality and performance outcomes are outside this test. | `nuclear17_assurance`, `nuclear17_conflict` |
+| 18 | Use exact integer counts of a common unit for the same person, period and dose type. Equality and 1 unit below satisfy the ceiling. A dose 1 unit above exceeds it. Either missing value leaves the comparison open. | `nuclear18_comparison`, `nuclear18_edges`, `nuclear18_missing` |
+| 18 | Check strict control and whether exposure is as low as reasonably achievable. At the ceiling with strict control confirmed, the overall result still depends on optimisation. The applicable limit and optimisation finding are external inputs. | `nuclear18_control`, `nuclear18_limit_alone` |
+| 19 | Check monitoring of environmental radionuclide species and concentrations and total radionuclides in effluent. Separately check periodic reporting of available results to both central and local provincial-level environmental authorities. Central reporting alone fails even with complete monitoring. Frequency is assessed externally. Report completeness is outside scope. | `nuclear19_monitoring`, `nuclear19_reporting` |
+| 20(1), 20(2) | Check the plan, nuclear safety education, skills training and assessment under national rules. Separately check provision of appropriate labour protection and occupational health examinations. Scores and health outcomes are outside scope. | `nuclear20_training`, `nuclear20_care` |
+| 35(2), 35(3) | Given report information, relevant State Council departments must establish a feedback system, process information promptly and achieve sharing. Timeliness is externally assessed. Even if all three hold, check the operator's own system separately. | `nuclear35_department`, `nuclear35_distinct_systems` |
+| 37(2) | For operators and nuclear safety equipment manufacturers, installers and non-destructive testing units, check whether the work concerns specialised nuclear facility safety technology. Only then assess hiring and the corresponding certificate. Completed training and actual hiring leave performance open if certification is unknown. | `nuclear37_work_scope`, `nuclear37_hire`, `nuclear37_training_no_substitute` |
+
+The checks cover only the duties listed. They establish neither penalties nor exemptions. Training and certification require separate evidence, as do departmental and operator systems. These comparisons reveal no statutory conflict.

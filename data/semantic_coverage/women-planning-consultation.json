@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_06_007",
+    "article": "3",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.department_remit_test"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "3",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.department_identity_pending"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "5",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.district_plan_components"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "5",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.planning_scope_pending"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "5",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.planning_budget_independent"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "6",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.group_work_open_scope"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "6",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.group_work_uncertain"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.consultation_two_routes"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.consultation_unknown_route"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.consultation_outside"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.consultation_distinct_steps"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "9",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.statistics_separate_publication"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "13",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.women_proposal_channels"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "13",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.women_proposal_unclassified"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "13",
+    "module": "CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation",
+    "theorem": "CnLaw.Semantics.WomenParticipation.women_proposals_and_hearing"
+  }
+]

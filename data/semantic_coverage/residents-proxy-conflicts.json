@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_02_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts",
+    "theorem": "CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.withdrawal_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts",
+    "theorem": "CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.nomination_source_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts",
+    "theorem": "CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.candidate_bar_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts",
+    "theorem": "CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.proxy_conditions_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts",
+    "theorem": "CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.publication_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts",
+    "theorem": "CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.relative_and_proxy_boundary"
+  }
+]

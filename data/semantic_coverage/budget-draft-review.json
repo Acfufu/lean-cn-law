@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_05_019",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_measure_trigger"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_measure_steps"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_shortfall_exact"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_shortfall_edges"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_shortfall_missing"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_both_axes"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_general_transfer"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_special_transfer"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_detail_sufficient_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_detail_failure_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_axes_vs_depth"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_review_coverage"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_review_finds_omission"
+  }
+]

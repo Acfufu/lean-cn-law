@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_05_045",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravellerProtection",
+    "theorem": "CnLaw.Semantics.Tourism.TravellerProtection.traveller_trade_routes"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravellerProtection",
+    "theorem": "CnLaw.Semantics.Tourism.TravellerProtection.traveller_benefit_routes"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravellerProtection",
+    "theorem": "CnLaw.Semantics.Tourism.TravellerProtection.traveller_danger_and_injury"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravellerProtection",
+    "theorem": "CnLaw.Semantics.Tourism.TravellerProtection.traveller_danger_alone"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravellerProtection",
+    "theorem": "CnLaw.Semantics.Tourism.TravellerProtection.traveller_stewardship_checks"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravellerProtection",
+    "theorem": "CnLaw.Semantics.Tourism.TravellerProtection.traveller_cooperation_routes"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravellerProtection",
+    "theorem": "CnLaw.Semantics.Tourism.TravellerProtection.traveller_responsibility_routes"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravellerProtection",
+    "theorem": "CnLaw.Semantics.Tourism.TravellerProtection.traveller_warning_independent"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravellerProtection",
+    "theorem": "CnLaw.Semantics.Tourism.TravellerProtection.traveller_crossing_checks"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravellerProtection",
+    "theorem": "CnLaw.Semantics.Tourism.TravellerProtection.traveller_stay_without_group"
+  }
+]

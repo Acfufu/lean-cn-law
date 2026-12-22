@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_02_001",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.LocalCongress.SessionOfficers",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionOfficers.chief_election_steps"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.LocalCongress.SessionOfficers",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionOfficers.chief_review_incomplete"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.LocalCongress.SessionOfficers",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionOfficers.township_elector_and_deputy"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.LocalCongress.SessionOfficers",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionOfficers.chief_removal_scope"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.LocalCongress.SessionOfficers",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionOfficers.chief_removal_fresh_submission"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.LocalCongress.SessionOfficers",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionOfficers.local_convener_identity"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.LocalCongress.SessionOfficers",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionOfficers.preparatory_first_session"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.LocalCongress.SessionOfficers",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionOfficers.local_chairs_distinct"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.LocalCongress.SessionOfficers",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionOfficers.township_plan_limit"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.LocalCongress.SessionOfficers",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionOfficers.township_plan_unknown"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.LocalCongress.SessionOfficers",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionOfficers.township_resignation_pending"
+  }
+]

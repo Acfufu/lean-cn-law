@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_09_002",
+    "article": "72",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.JudgmentRelief",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.dutyOrder_findings"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "73",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.JudgmentRelief",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.paymentOrder_findings"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "73",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.JudgmentRelief",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.duty_payment_separation"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "74",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.JudgmentRelief",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.futileOrder_grounds"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "74",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.JudgmentRelief",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.futileOrder_exclusions"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "74",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.JudgmentRelief",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.futileOrder_overlap"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "75",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.JudgmentRelief",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.nullityClaim_routes"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "76",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.JudgmentRelief",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.declaratoryRelief_effects"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "76",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.JudgmentRelief",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.declaratoryRelief_loss_pending"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "77",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.JudgmentRelief",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.variationPower_categories"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "77",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.JudgmentRelief",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.adverseVariation_limits"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "77",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.JudgmentRelief",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.variationPower_not_permission_for_harm"
+  }
+]

@@ -79,6 +79,18 @@ class ComparisonValuesTest(unittest.TestCase):
                 for x in actual:
                     self.assertIsInstance(x[4], Fraction)
 
+    def test_cannot_keeps_inclusive_limit_and_original_span(self):
+        # Criminal Law, arts. 69, 73, 78. A second, strict match would
+        # reverse the bound even if the complete match was also emitted.
+        self.check("管制最高不能超过三年，拘役最高不能超过一年", [
+            ("不能超过三年", "<=", "年", 3), ("不能超过一年", "<=", "年", 1)])
+        self.check("但是不能少于二个月", [("不能少于二个月", ">=", "个月", 2)])
+        self.check("判处无期徒刑的，不能少于十三年", [("不能少于十三年", ">=", "年", 13)])
+        self.check("不能超过1,500元，超过1,500元；不能低于三分之一，低于三分之一", [
+            ("不能超过1,500元", "<=", "yuan", 1500), ("超过1,500元", ">", "yuan", 1500),
+            ("不能低于三分之一", ">=", "pct", Fraction(1, 3)),
+            ("低于三分之一", "<", "pct", Fraction(1, 3))])
+
     def test_minimal_false_equal_thresholds(self):
         self.check("金额1．5万元以上适用甲，5万元以下适用乙。", [
             ("1．5万元以上", ">=", "yuan", 15000), ("5万元以下", "<=", "yuan", 50000)])

@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_03_006",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.AdministrativeReturn",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.AdministrativeReturn.duty_exact"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.AdministrativeReturn",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.AdministrativeReturn.batch_decides"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.AdministrativeReturn",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.AdministrativeReturn.custom_crossing"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.AdministrativeReturn",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.AdministrativeReturn.gaps_exact"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.AdministrativeReturn",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.AdministrativeReturn.split_at_cutoff"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.AdministrativeReturn",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.AdministrativeReturn.extension_bound"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.AdministrativeReturn",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.AdministrativeReturn.records_distinct"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.AdministrativeReturn",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.AdministrativeReturn.gaps_none_iff"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.AdministrativeReturn",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.AdministrativeReturn.promised_custom"
+  }
+]

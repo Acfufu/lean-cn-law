@@ -1,0 +1,56 @@
+[
+ {
+  "law_id": "cn_05_047",
+  "article": "27",
+  "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.signature_failure"
+ },
+ {
+  "law_id": "cn_05_047",
+  "article": "27",
+  "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.signature_open"
+ },
+ {
+  "law_id": "cn_05_047",
+  "article": "24",
+  "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.assignment_veto"
+ },
+ {
+  "law_id": "cn_05_047",
+  "article": "28",
+  "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.statutory_failure"
+ },
+ {
+  "law_id": "cn_05_047",
+  "article": "28",
+  "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.status_matters"
+ },
+ {
+  "law_id": "cn_05_047",
+  "article": "26",
+  "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.method_failure"
+ },
+ {
+  "law_id": "cn_05_047",
+  "article": "26",
+  "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.review_failure"
+ },
+ {
+  "law_id": "cn_05_047",
+  "article": "26",
+  "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.single_vs_multiple"
+ },
+ {
+  "law_id": "cn_05_047",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.retention_failure"
+ }
+]

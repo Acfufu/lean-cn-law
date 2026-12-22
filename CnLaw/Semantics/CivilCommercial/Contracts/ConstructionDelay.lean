@@ -1,4 +1,7 @@
 import Std
+import CnLaw.Kernel.LegalModel
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # Construction delay and resulting losses
@@ -19,6 +22,7 @@ remain externally determined facts.
 
 namespace CnLaw.Semantics.ConstructionDelay
 
+@[legal_model, legal_non_action]
 inductive SupplyKind where
   | materials
   | equipment
@@ -27,18 +31,21 @@ inductive SupplyKind where
   | technicalData
   deriving DecidableEq, Repr
 
+@[legal_auxiliary "工程施工状态载体：区分正常施工与停建、缓建"]
 inductive ConstructionStage where
   | normal
   | stopped
   | slowed
   deriving DecidableEq, Repr
 
+@[legal_auxiliary "工程延期法定依据路由标签"]
 inductive Basis where
   | art798
   | art803
   | art804
   deriving DecidableEq, Repr
 
+@[legal_model]
 structure Facts where
   hiddenWork : Option Bool := none
   noticeBeforeCovering : Option Bool := none
@@ -57,20 +64,24 @@ structure Facts where
   deriving Repr
 
 /-- Article 798: the contractor's prior notification duty. -/
+@[legal_model]
 def NoticeDuty (c : Facts) : Prop :=
   c.hiddenWork = some true
 
+@[legal_model]
 def NoticePerformed (c : Facts) : Prop :=
   NoticeDuty c ∧
   c.noticeBeforeCovering = some true
 
 /-- Established positive basis under Article 798. -/
+@[legal_model]
 def Trigger798 (c : Facts) : Prop :=
   c.hiddenWork = some true ∧
   c.noticeBeforeCovering = some true ∧
   c.timelyInspection = some false
 
 /-- Either temporal or substantive nonconformity suffices. -/
+@[legal_model]
 def Trigger803 (c : Facts) : Prop :=
   (∃ k : SupplyKind, c.supply = some k) ∧
   c.supplyObligation = some true ∧
@@ -78,15 +89,18 @@ def Trigger803 (c : Facts) : Prop :=
    c.supplyConforming = some false)
 
 /-- Article 804 requires an actual mid-project interruption. -/
+@[legal_model]
 def Trigger804 (c : Facts) : Prop :=
   c.midway = some true ∧
   (c.stage = some .stopped ∨
    c.stage = some .slowed) ∧
   c.ownerCause = some true
 
+@[legal_model]
 def OwnerMitigationDuty (c : Facts) : Prop :=
   Trigger804 c
 
+@[legal_model]
 def OwnerMitigationFailure (c : Facts) : Prop :=
   OwnerMitigationDuty c ∧
   c.ownerMitigationPerformed = some false
@@ -96,12 +110,14 @@ Article 591 applies to the non-breaching party.
 Article 804 attribution alone does not establish every
 additional element of contractual breach.
 -/
+@[legal_model]
 def ContractorMitigationDuty (c : Facts) : Prop :=
   Trigger798 c ∨ Trigger803 c ∨
   (Trigger804 c ∧ c.ownerBreachFor591 = some true)
 
 /-! ## Extension procedure -/
 
+@[legal_model]
 structure Procedure where
   confirmationRequired : Option Bool := none
   confirmed : Option Bool := none
@@ -117,18 +133,21 @@ Compare already determined dates on a common day scale.
 The deadline is inclusive. Absence of either date is unknown.
 This function does not calculate the legal deadline itself.
 -/
+@[legal_model]
 def applicationBy
     (applied deadline : Option Int) : Option Bool :=
   match applied, deadline with
   | some a, some d => some (decide (a ≤ d))
   | _, _ => none
 
+@[legal_model]
 def ConfirmationClear (p : Procedure) : Prop :=
   p.confirmationRequired = some false ∨
   p.confirmed = some true ∨
   (p.timelyApplication = some true ∧
    p.contractualGround = some true)
 
+@[legal_model]
 def TimeBarClear (p : Procedure) : Prop :=
   p.timeBarAgreed = some false ∨
   p.timelyApplication = some true ∨
@@ -139,9 +158,11 @@ def TimeBarClear (p : Procedure) : Prop :=
 Positive procedural clearance, not an exhaustive judicial
 determination of every disputed contractual arrangement.
 -/
+@[legal_model]
 def ProcedureClear (p : Procedure) : Prop :=
   ConfirmationClear p ∧ TimeBarClear p
 
+@[legal_model]
 def Extension798
     (c : Facts) (p : Procedure) (days : Int) : Prop :=
   Trigger798 c ∧
@@ -149,6 +170,7 @@ def Extension798
   c.delay798 = some days ∧
   0 < days
 
+@[legal_model]
 def Extension803
     (c : Facts) (p : Procedure) (days : Int) : Prop :=
   Trigger803 c ∧
@@ -157,6 +179,7 @@ def Extension803
   0 < days
 
 /-- Only the direct statutory extension bases in this module. -/
+@[legal_model]
 def DirectExtension
     (b : Basis) (c : Facts) (p : Procedure)
     (days : Int) : Prop :=
@@ -167,6 +190,7 @@ def DirectExtension
 
 /-! ## Loss assessment -/
 
+@[legal_auxiliary "工程损失分类载体：含法定列举项与外部认定的其他损失及减损费用"]
 inductive LossKind where
   | stoppage
   | idleLabor
@@ -183,6 +207,7 @@ Externally determined Article 591 assessment.
 `causedExpansion` means failure to take appropriate measures
 actually caused an identifiable increase in loss.
 -/
+@[legal_auxiliary "民法典第591条扩大损失外部认定状态载体"]
 inductive Expansion where
   | notApplicable
   | noExpansion
@@ -190,6 +215,7 @@ inductive Expansion where
   | unknown
   deriving DecidableEq, Repr
 
+@[legal_model]
 structure Money where
   gross : Int
   excluded : Int
@@ -197,6 +223,7 @@ structure Money where
   expansion : Expansion
   deriving Repr
 
+@[legal_model]
 def Money.expansionOK (m : Money) : Bool :=
   match m.expansion with
   | .notApplicable => decide (m.excluded = 0)
@@ -204,6 +231,7 @@ def Money.expansionOK (m : Money) : Bool :=
   | .causedExpansion => decide (0 < m.excluded)
   | .unknown => false
 
+@[legal_model]
 def Money.valid (m : Money) : Prop :=
   0 ≤ m.gross ∧
   0 ≤ m.paid ∧
@@ -219,15 +247,18 @@ instance (m : Money) : Decidable m.valid := by
 Outstanding recovery cannot become negative.
 Excess prior payment is not adjudicated by this function.
 -/
+@[legal_model]
 def Money.remaining (m : Money) : Int :=
   if m.paid < m.gross - m.excluded then
     m.gross - m.excluded - m.paid
   else
     0
 
+@[legal_model]
 def Money.net (m : Money) : Option Int :=
   if m.valid then some m.remaining else none
 
+@[legal_model]
 structure Loss where
   id : Nat
   kind : LossKind
@@ -246,6 +277,7 @@ Articles 798 and 803 enumerate stoppage and idle-work losses.
 Other direct loss categories require external recognition.
 Mitigation expenses have their own Article 591 route.
 -/
+@[legal_model]
 def EarlyScope
     (kind : LossKind) (otherRecognized : Option Bool) : Prop :=
   match kind with
@@ -255,6 +287,7 @@ def EarlyScope
   | _ => otherRecognized = some true
 
 /-- Unlisted Article 804 losses and actual expenses require external recognition. -/
+@[legal_model]
 def Scope804 (l : Loss) : Prop :=
   match l.kind with
   | .stoppage => True
@@ -264,22 +297,26 @@ def Scope804 (l : Loss) : Prop :=
   | .materialAccumulation => True
   | .other | .mitigationExpense => l.otherRecognized804 = some true
 
+@[legal_model]
 def Direct798 (c : Facts) (l : Loss) : Prop :=
   Trigger798 c ∧
   l.cause798 = some true ∧
   EarlyScope l.kind l.otherRecognized798
 
+@[legal_model]
 def Direct803 (c : Facts) (l : Loss) : Prop :=
   Trigger803 c ∧
   l.cause803 = some true ∧
   EarlyScope l.kind l.otherRecognized803
 
+@[legal_model]
 def Direct804 (c : Facts) (l : Loss) : Prop :=
   Trigger804 c ∧
   l.cause804 = some true ∧
   Scope804 l
 
 /-- Separate recovery of reasonable mitigation expenditure. -/
+@[legal_model]
 def MitigationFee (c : Facts) (l : Loss) : Prop :=
   l.kind = .mitigationExpense ∧
   l.reasonableMitigationExpense = some true ∧
@@ -290,12 +327,14 @@ def MitigationFee (c : Facts) (l : Loss) : Prop :=
     l.cause804 = some true))
 
 /-- Multiple qualifying bases do not create multiple losses. -/
+@[legal_model]
 def Eligible (c : Facts) (l : Loss) : Prop :=
   Direct798 c l ∨
   Direct803 c l ∨
   Direct804 c l ∨
   MitigationFee c l
 
+@[legal_model]
 def Settlement
     (c : Facts) (l : Loss) (n : Int) : Prop :=
   Eligible c l ∧
@@ -305,9 +344,11 @@ def Settlement
 Each id identifies one externally reconciled economic loss.
 Multiple legal bases belong to that same loss record.
 -/
+@[legal_model]
 def LedgerOK (ls : List Loss) : Prop :=
   (ls.map (fun l => l.id)).Nodup
 
+@[legal_model]
 def LinesSettled (c : Facts) : List Loss → Int → Prop
   | [], total => total = 0
   | l :: ls, total =>
@@ -316,6 +357,7 @@ def LinesSettled (c : Facts) : List Loss → Int → Prop
         LinesSettled c ls rest ∧
         total = amount + rest
 
+@[legal_model]
 def LedgerTotal
     (c : Facts) (ls : List Loss) (total : Int) : Prop :=
   LedgerOK ls ∧ LinesSettled c ls total
@@ -766,6 +808,7 @@ theorem distinct_losses_add
 
 /-! ## Concrete satisfiability witnesses -/
 
+@[legal_auxiliary "非空可满足性见证事实夹具"]
 def sampleFacts : Facts :=
   { hiddenWork := some true
     noticeBeforeCovering := some true
@@ -782,6 +825,7 @@ def sampleFacts : Facts :=
     delay798 := some 1
     delay803 := some 1 }
 
+@[legal_auxiliary "非空可满足性见证程序夹具"]
 def sampleProcedure : Procedure :=
   { confirmationRequired := some true
     confirmed := some false
@@ -791,12 +835,14 @@ def sampleProcedure : Procedure :=
     lateConsent := some false
     reasonableDefense := some false }
 
+@[legal_auxiliary "非空可满足性见证金额夹具"]
 def sampleMoney : Money :=
   { gross := 100
     excluded := 20
     paid := 10
     expansion := .causedExpansion }
 
+@[legal_auxiliary "非空可满足性见证损失夹具"]
 def sampleLoss : Loss :=
   { id := 1
     kind := .idleLabor
@@ -880,5 +926,178 @@ theorem monetary_boundary_witness :
     ({ sampleMoney with paid := 81 }).net = some 0 ∧
     ({ sampleMoney with excluded := 101 }).net = none := by
   decide
+
+/-! ## NormVerify 类型化法条锚定与投影 -/
+
+open CnLaw CnLaw.LawSource CnLaw.LegalModel
+
+@[legal_model, legal_non_action]
+inductive ConstructionDelayNormClause where
+  | art798NoticeCond
+  | art798NoticeDuty
+  | art798DelayCond
+  | art798DelayRemedies
+  | art803SupplyCond
+  | art803Remedies
+  | art804MidwayCond
+  | art804MitigateAndCompensate
+  deriving DecidableEq, Repr
+
+@[legal_model]
+def art798NoticeRuleModel :
+    LegalModel ((Facts → Prop) × (Facts → Prop)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 798, "1"⟩,
+      "隐蔽工程在隐蔽以前，承包人应当通知发包人检查。"⟩
+    "第798条第1句规定隐蔽工程隐蔽前承包人的通知检查义务。"
+    "对应本模块 NoticeDuty 与 NoticePerformed 谓词。"
+    (NoticeDuty, NoticePerformed)
+
+@[legal_model]
+def art798RemediesRuleModel :
+    LegalModel
+      ((Facts → Prop) × (Procedure → Prop) × (Facts → Procedure → Int → Prop) ×
+       (Facts → Loss → Prop) × (Option Int → Option Int → Option Bool) ×
+       (Basis → Facts → Procedure → Int → Prop)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 798, "1"⟩,
+      "发包人没有及时检查的，承包人可以顺延工程日期，并有权请求赔偿停工、窝工等损失。"⟩
+    "第798条第2句规定发包人未及时检查时承包人顺延工期与请求赔偿停工、窝工等损失的权利。"
+    "对应本模块 Trigger798、ProcedureClear、Extension798、Direct798 及工期程序核验。"
+    (Trigger798, ProcedureClear, Extension798, Direct798, applicationBy, DirectExtension)
+
+@[legal_model]
+def art803RuleModel :
+    LegalModel
+      ((Facts → Prop) × (Facts → Procedure → Int → Prop) × (Facts → Loss → Prop) ×
+       (LossKind → Option Bool → Prop) × (Facts → Loss → Prop) × (Facts → Loss → Int → Prop) ×
+       (Facts → List Loss → Int → Prop)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 803, "1"⟩,
+      "发包人未按照约定的时间和要求提供原材料、设备、场地、资金、技术资料的，承包人可以顺延工程日期，并有权请求赔偿停工、窝工等损失。"⟩
+    "第803条规定发包人未按约定提供物资资料时承包人顺延工期与请求赔偿停工、窝工等损失的权利。"
+    "对应本模块 Trigger803、Extension803、Direct803、EarlyScope、Eligible、Settlement 与 LedgerTotal。"
+    (Trigger803, Extension803, Direct803, EarlyScope, Eligible, Settlement, LedgerTotal)
+
+@[legal_model]
+def art803SupplyKindModel : LegalModel (List SupplyKind) :=
+  art803RuleModel.withExpected
+    [.materials, .equipment, .site, .funds, .technicalData]
+    "第803条列举发包人应按约提供的五类要素：原材料、设备、场地、资金、技术资料。"
+    "对应 SupplyKind 枚举的法定列举范围。"
+
+@[legal_model]
+def art803SupplyKindMapping : EnumerationMapping art803SupplyKindModel :=
+  art803SupplyKindModel.mapAtoms
+    [("原材料", .materials),
+     ("设备", .equipment),
+     ("场地", .site),
+     ("资金", .funds),
+     ("技术资料", .technicalData)]
+
+@[legal_model]
+def art804RuleModel :
+    LegalModel
+      ((Facts → Prop) × (Facts → Prop) × (Facts → Prop) × (Facts → Prop) ×
+       (Loss → Prop) × (Facts → Loss → Prop) × (Facts → Loss → Prop) × (Money → Option Int)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 804, "1"⟩,
+      "因发包人的原因致使工程中途停建、缓建的，发包人应当采取措施弥补或者减少损失，赔偿承包人因此造成的停工、窝工、倒运、机械设备调迁、材料和构件积压等损失和实际费用。"⟩
+    "第804条规定因发包人原因致工程中途停建、缓建时发包人弥补减损与赔偿损失及实际费用的义务。"
+    "对应本模块 Trigger804、OwnerMitigationDuty、OwnerMitigationFailure、ContractorMitigationDuty、Scope804、Direct804、MitigationFee 与 Money.net。"
+    (Trigger804, OwnerMitigationDuty, OwnerMitigationFailure, ContractorMitigationDuty,
+      Scope804, Direct804, MitigationFee, Money.net)
+
+@[legal_model]
+def art798NoticeClauses : LegalModel (List ConstructionDelayNormClause) :=
+  art798NoticeRuleModel.withExpected [.art798NoticeCond, .art798NoticeDuty]
+    "第798条第1句隐蔽工程检查通知义务条款。"
+    "对应全国库第798条第1款第1条义务记录。"
+
+@[legal_model]
+def art798NoticeMapping : EnumerationMapping art798NoticeClauses :=
+  art798NoticeClauses.mapAtoms
+    [("隐蔽工程在隐蔽以前", .art798NoticeCond),
+     ("承包人应当通知发包人检查", .art798NoticeDuty)]
+
+@[norm_projection]
+def art798NoticeProjection : EnumerationProjection art798NoticeClauses :=
+  art798NoticeMapping.statement .duty "承包人"
+    (prerequisites := ["隐蔽工程在隐蔽以前"])
+    (decode := fun text => do
+      let core ← art798NoticeMapping.decodeWrapped "承包人" "" text
+      let cond ← art798NoticeMapping.decode "隐蔽工程在隐蔽以前"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "通知发包人检查" "直接隐蔽无需检查", none)])
+    (wrongActors := ["发包人"])
+
+@[legal_model]
+def art798RemediesClauses : LegalModel (List ConstructionDelayNormClause) :=
+  art798RemediesRuleModel.withExpected [.art798DelayCond, .art798DelayRemedies]
+    "第798条第2句未及时检查顺延工期与赔偿损失条款。"
+    "对应全国库第798条第1款第2条权利记录。"
+
+@[legal_model]
+def art798RemediesMapping : EnumerationMapping art798RemediesClauses :=
+  art798RemediesClauses.mapAtoms
+    [("发包人没有及时检查的", .art798DelayCond),
+     ("承包人可以顺延工程日期，并有权请求赔偿停工、窝工等损失", .art798DelayRemedies)]
+
+@[norm_projection]
+def art798RemediesProjection : EnumerationProjection art798RemediesClauses :=
+  art798RemediesMapping.statement .right "承包人"
+    (prerequisites := ["发包人没有及时检查"])
+    (decode := fun text => do
+      let core ← art798RemediesMapping.decodeWrapped "承包人" "" text
+      let cond ← art798RemediesMapping.decode "发包人没有及时检查的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "顺延工程日期" "缩短工程日期", none)])
+    (wrongActors := ["发包人"])
+
+@[legal_model]
+def art803Clauses : LegalModel (List ConstructionDelayNormClause) :=
+  art803RuleModel.withExpected [.art803SupplyCond, .art803Remedies]
+    "第803条发包人未按约提供物资资料顺延工期与赔偿损失条款。"
+    "对应全国库第803条第1款权利记录。"
+
+@[legal_model]
+def art803Mapping : EnumerationMapping art803Clauses :=
+  art803Clauses.mapAtoms
+    [("发包人未按照约定的时间和要求提供原材料、设备、场地、资金、技术资料的", .art803SupplyCond),
+     ("承包人可以顺延工程日期，并有权请求赔偿停工、窝工等损失", .art803Remedies)]
+
+@[norm_projection]
+def art803Projection : EnumerationProjection art803Clauses :=
+  art803Mapping.statement .right "承包人"
+    (prerequisites := ["发包人未按照约定的时间和要求提供原材料、设备、场地、资金、技术资料"])
+    (decode := fun text => do
+      let core ← art803Mapping.decodeWrapped "承包人" "" text
+      let cond ← art803Mapping.decode "发包人未按照约定的时间和要求提供原材料、设备、场地、资金、技术资料的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "顺延工程日期" "缩短工程日期", none)])
+    (wrongActors := ["发包人"])
+
+@[legal_model]
+def art804Clauses : LegalModel (List ConstructionDelayNormClause) :=
+  art804RuleModel.withExpected [.art804MidwayCond, .art804MitigateAndCompensate]
+    "第804条工程中途停建、缓建弥补减损与赔偿损失条款。"
+    "对应全国库第804条第1款义务记录。"
+
+@[legal_model]
+def art804Mapping : EnumerationMapping art804Clauses :=
+  art804Clauses.mapAtoms
+    [("因发包人的原因致使工程中途停建、缓建的", .art804MidwayCond),
+     ("发包人应当采取措施弥补或者减少损失，赔偿承包人因此造成的停工、窝工、倒运、机械设备调迁、材料和构件积压等损失和实际费用", .art804MitigateAndCompensate)]
+
+@[norm_projection]
+def art804Projection : EnumerationProjection art804Clauses :=
+  art804Mapping.statement .duty "发包人"
+    (prerequisites := ["因发包人的原因致使工程中途停建、缓建"])
+    (decode := fun text => do
+      let core ← art804Mapping.decodeWrapped "发包人" "" text
+      let cond ← art804Mapping.decode "因发包人的原因致使工程中途停建、缓建的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "弥补或者减少损失" "免于赔偿损失", none)])
+    (wrongActors := ["承包人"])
 
 end CnLaw.Semantics.ConstructionDelay

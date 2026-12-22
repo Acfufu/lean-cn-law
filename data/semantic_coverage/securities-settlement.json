@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "145",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.SettlementInstitutions",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.SettlementInstitutions.settlement_formation_verdict"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "146",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.SettlementInstitutions",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.SettlementInstitutions.settlement_capital_test"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "146",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.SettlementInstitutions",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.SettlementInstitutions.settlement_capital_neighbors"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "146",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.SettlementInstitutions",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.SettlementInstitutions.settlement_missing_funds"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "148",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.SettlementInstitutions",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.SettlementInstitutions.settlement_venue_union"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "148",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.SettlementInstitutions",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.SettlementInstitutions.settlement_outside_routes"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "149",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.SettlementInstitutions",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.SettlementInstitutions.settlement_document_checks"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "150",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.SettlementInstitutions",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.SettlementInstitutions.settlement_custody_alignment"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "150",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.SettlementInstitutions",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.SettlementInstitutions.settlement_one_market"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "156",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.SettlementInstitutions",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.SettlementInstitutions.settlement_exit_review"
+  }
+]

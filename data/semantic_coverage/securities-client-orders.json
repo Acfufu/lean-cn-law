@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "131",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_custody_joint_test"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "132",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_intake_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "132",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_record_location"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "133",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_report_after_fill"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "134",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_name_direct_access"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "135",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_promise_either"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "136",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_employee_private_order"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "137",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_record_floor"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "137",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_term_missing"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "132",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_order_outside_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "132",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_order_unknown_term"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "132",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_fill_changes_report_only"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "137",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_retention_neighbors"
+  }
+]

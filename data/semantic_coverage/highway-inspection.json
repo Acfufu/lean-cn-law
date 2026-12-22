@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_05_026",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.HighwayInspection.RoadUseAndOversight",
+    "theorem": "CnLaw.Semantics.HighwayInspection.highway_brake_scope"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.HighwayInspection.RoadUseAndOversight",
+    "theorem": "CnLaw.Semantics.HighwayInspection.highway_damage_response"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.HighwayInspection.RoadUseAndOversight",
+    "theorem": "CnLaw.Semantics.HighwayInspection.highway_responsibility_unverified"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.HighwayInspection.RoadUseAndOversight",
+    "theorem": "CnLaw.Semantics.HighwayInspection.highway_sign_prohibition"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.HighwayInspection.RoadUseAndOversight",
+    "theorem": "CnLaw.Semantics.HighwayInspection.highway_sign_scope"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.HighwayInspection.RoadUseAndOversight",
+    "theorem": "CnLaw.Semantics.HighwayInspection.highway_crossing_requirements"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.HighwayInspection.RoadUseAndOversight",
+    "theorem": "CnLaw.Semantics.HighwayInspection.highway_inspector_credentials"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.HighwayInspection.RoadUseAndOversight",
+    "theorem": "CnLaw.Semantics.HighwayInspection.highway_inspector_unverified"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.HighwayInspection.RoadUseAndOversight",
+    "theorem": "CnLaw.Semantics.HighwayInspection.highway_oversight_duties"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.HighwayInspection.RoadUseAndOversight",
+    "theorem": "CnLaw.Semantics.HighwayInspection.highway_oversight_affiliation"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.HighwayInspection.RoadUseAndOversight",
+    "theorem": "CnLaw.Semantics.HighwayInspection.highway_credentials_and_oversight"
+  }
+]

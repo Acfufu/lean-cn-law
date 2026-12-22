@@ -1,5 +1,7 @@
 import CnLaw.Generated.CivilCommercial.CivilCodeSuccession
 import CnLaw.Generated.CivilCommercial.CivilCodeSuccessionInterp1
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 民法典第1130条及继承编解释（一）第19、22、23条。
@@ -10,6 +12,7 @@ import CnLaw.Generated.CivilCommercial.CivilCodeSuccessionInterp1
 namespace CnLaw.Semantics.HeirShareFactors
 
 /-- 所有布尔值均表示已经核定的事实，不以缺证代替否定。 -/
+@[legal_model]
 structure Facts where
   inScope : Bool := false
   specialHardship : Bool := false
@@ -34,6 +37,7 @@ structure Facts where
 各字段表示独立规范的触发，而非最终分配结果。
 false 仅表示该字段对应的规则未触发。
 -/
+@[legal_model]
 structure Norms where
   ordinarilyEqual : Bool := false
   mustCare : Bool := false
@@ -46,19 +50,23 @@ structure Norms where
   deriving DecidableEq, Repr
 
 /-- 解释第19条规定的充分认定条件。 -/
+@[legal_model]
 def evidence19 (c : Facts) : Bool :=
   c.mainEconomicSource || c.mainLaborAssistance
 
 /-- 保留其他依法认定主要扶养义务已履行的路径。 -/
+@[legal_model]
 def mainSupport (c : Facts) : Bool :=
   c.otherMainSupport || evidence19 c
 
 /-- 第1130条第4款的独立触发条件。 -/
+@[legal_model]
 def neglect (c : Facts) : Bool :=
   c.canSupport &&
     (c.hasSupportConditions && c.failsSupportDuty)
 
 /-- 解释第22条：意愿、明确表示及表示原因均不可省略。 -/
+@[legal_model]
 def refusal22 (c : Facts) : Bool :=
   c.canSupport &&
     (c.hasSupportConditions &&
@@ -69,6 +77,7 @@ def refusal22 (c : Facts) : Bool :=
               c.refusalBecauseIncomeAndAbility)))))
 
 /-- 并列输出各法源的规范强度，不设未经核定的优先级。 -/
+@[legal_model]
 def evaluate (c : Facts) : Norms :=
   { ordinarilyEqual := c.inScope
     mustCare :=
@@ -186,9 +195,11 @@ theorem overlap_iff (c : Facts) :
       (reduce1130_iff c).mpr ⟨hs, ha, hc, hf⟩,
       (reduce23_iff c).mpr ⟨hs, ha, hc, hf, hb, hn⟩⟩
 
+@[legal_auxiliary "第1130条同顺序继承基准测试样本，不构成额外法律判断"]
 private def baseline : Facts :=
   { inScope := true }
 
+@[legal_auxiliary "第1130条不尽扶养义务测试样本，不构成额外法律判断"]
 private def neglectCase : Facts :=
   { baseline with
     canSupport := true
@@ -197,6 +208,7 @@ private def neglectCase : Facts :=
     cohabits := true
     deceasedNeedsSupport := true }
 
+@[legal_auxiliary "继承编解释（一）第22条拒绝扶养测试样本，不构成额外法律判断"]
 private def refusalCase : Facts :=
   { baseline with
     canSupport := true
@@ -269,5 +281,173 @@ theorem agreement_boundary :
     (evaluate { baseline with heirsAgreeUnequal := true }).mayUnequal = true ∧
     (evaluate { baseline with heirsAgreeUnequal := true }).ordinarilyEqual = true := by
   decide
+
+/-! ## 法源绑定与逐条原文—规则机器核验投影（NormVerify：《民法典》第 1130 条） -/
+
+open CnLaw CnLaw.LegalModel
+
+@[legal_model] def heirShareFactorsBinding :
+    LegalModel ((Facts → Bool) × (Facts → Bool) × (Facts → Bool) × (Facts → Bool) × (Facts → Norms)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1130, "1"⟩,
+      "同一顺序继承人继承遗产的份额，一般应当均等。"⟩
+    "第1130条五款并列确立一般均等、应当照顾、可以多分、应当不分或少分与协商不均等五项规则，并结合继承编解释（一）第19、22、23条识别扶养事实。"
+    "仅并列输出各法源规范触发状态，不计算最终分配比例，不预设未核定优先关系。"
+    (evidence19, mainSupport, neglect, refusal22, evaluate)
+    (methods := [.literal, .systematic])
+    (supporting := [
+      .related ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1130, "2"⟩,
+        "对生活有特殊困难又缺乏劳动能力的继承人，分配遗产时，应当予以照顾。"⟩ "第1130条第2款强制照顾规范。",
+      .related ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1130, "3"⟩,
+        "对被继承人尽了主要扶养义务或者与被继承人共同生活的继承人，分配遗产时，可以多分。"⟩ "第1130条第3款多分许可规范。",
+      .related ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1130, "4"⟩,
+        "有扶养能力和有扶养条件的继承人，不尽扶养义务的，分配遗产时，应当不分或者少分。"⟩ "第1130条第4款不分或少分规范。",
+      .related ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1130, "5"⟩,
+        "继承人协商同意的，也可以不均等。"⟩ "第1130条第5款协商不均等许可规范。"])
+    (externalFacts := ["同顺序法定继承适用域及各项扶养、困难、共同生活、协商同意事实。"])
+
+/-- 《民法典》第 1130 条五款（遗产份额分配因素）的规范要素。 -/
+@[legal_model, legal_non_action]
+inductive Art1130NormClause where
+  | sameOrderHeirs
+  | inheritanceShareSubject
+  | ordinarilyEqualDuty
+  | hardshipAndNoWorkCond
+  | p2DistributionTiming
+  | mustCareDuty
+  | mainSupportOrCohabitCond
+  | p3DistributionTiming
+  | mayMorePermission
+  | capableHeirActor
+  | failsSupportCond
+  | p4DistributionTiming
+  | mustReduceOrExcludeDuty
+  | heirsAgreementCond
+  | mayUnequalPermission
+  deriving DecidableEq, Repr
+
+@[legal_model] def art1130p1Clauses : LegalModel (List Art1130NormClause) :=
+  heirShareFactorsBinding.withExpected
+    [.sameOrderHeirs, .inheritanceShareSubject, .ordinarilyEqualDuty]
+    "第1130条第1款规定同一顺序继承人继承遗产的份额一般应当均等。"
+    "对应全国库第1130条第1款记录。"
+
+@[legal_model] def art1130p1Mapping : EnumerationMapping art1130p1Clauses :=
+  art1130p1Clauses.mapAtoms
+    [("同一顺序继承人", .sameOrderHeirs),
+     ("继承遗产的份额", .inheritanceShareSubject),
+     ("一般应当均等", .ordinarilyEqualDuty)]
+
+@[norm_projection] def art1130p1Projection : EnumerationProjection art1130p1Clauses :=
+  art1130p1Mapping.statement .duty "同一顺序继承人"
+    (decode := fun text => do
+      let core ← art1130p1Mapping.decodeChain ["继承遗产的份额"] text
+      let actor ← art1130p1Mapping.decode "同一顺序继承人"
+      return actor ++ core)
+    (variants := [(fun t => t.replace "一般应当均等" "绝对禁止调整", none)])
+    (wrongActors := ["不同顺序继承人"])
+
+@[legal_model] def art1130p2Clauses : LegalModel (List Art1130NormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1130, "2"⟩,
+      "对生活有特殊困难又缺乏劳动能力的继承人，分配遗产时，应当予以照顾。"⟩
+    "第1130条第2款规定分配遗产时对生活有特殊困难又缺乏劳动能力的继承人应当予以照顾。"
+    "对应全国库第1130条第2款记录。"
+    [.hardshipAndNoWorkCond, .p2DistributionTiming, .mustCareDuty]
+
+@[legal_model] def art1130p2Mapping : EnumerationMapping art1130p2Clauses :=
+  art1130p2Clauses.mapAtoms
+    [("对生活有特殊困难又缺乏劳动能力的继承人", .hardshipAndNoWorkCond),
+     ("分配遗产时", .p2DistributionTiming),
+     ("应当予以照顾", .mustCareDuty)]
+
+@[norm_projection] def art1130p2Projection : EnumerationProjection art1130p2Clauses :=
+  art1130p2Mapping.statement .duty "分配遗产的继承人"
+    (prerequisites := ["对生活有特殊困难又缺乏劳动能力的继承人"])
+    (proceduralTiming := some "分配遗产时")
+    (decode := fun text => do
+      let core ← art1130p2Mapping.decode text
+      let cond ← art1130p2Mapping.decode "对生活有特殊困难又缺乏劳动能力的继承人"
+      let whenC ← art1130p2Mapping.decode "分配遗产时"
+      return cond ++ whenC ++ core)
+    (variants := [(fun t => t.replace "予以照顾" "排除继承", none)])
+    (wrongActors := ["债权人"])
+
+@[legal_model] def art1130p3Clauses : LegalModel (List Art1130NormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1130, "3"⟩,
+      "对被继承人尽了主要扶养义务或者与被继承人共同生活的继承人，分配遗产时，可以多分。"⟩
+    "第1130条第3款规定对尽主要扶养义务或共同生活的继承人分配遗产时可以多分。"
+    "对应全国库第1130条第3款记录。"
+    [.mainSupportOrCohabitCond, .p3DistributionTiming, .mayMorePermission]
+
+@[legal_model] def art1130p3Mapping : EnumerationMapping art1130p3Clauses :=
+  art1130p3Clauses.mapAtoms
+    [("对被继承人尽了主要扶养义务或者与被继承人共同生活的继承人", .mainSupportOrCohabitCond),
+     ("分配遗产时", .p3DistributionTiming),
+     ("可以多分", .mayMorePermission)]
+
+@[norm_projection] def art1130p3Projection : EnumerationProjection art1130p3Clauses :=
+  art1130p3Mapping.statement .permission "分配遗产的继承人"
+    (prerequisites := ["对被继承人尽了主要扶养义务或者与被继承人共同生活的继承人"])
+    (proceduralTiming := some "分配遗产时")
+    (decode := fun text => do
+      let core ← art1130p3Mapping.decode text
+      let cond ← art1130p3Mapping.decode "对被继承人尽了主要扶养义务或者与被继承人共同生活的继承人"
+      let whenC ← art1130p3Mapping.decode "分配遗产时"
+      return cond ++ whenC ++ core)
+    (variants := [(fun t => t.replace "可以多分" "应当少分", none)])
+    (wrongActors := ["债权人"])
+
+@[legal_model] def art1130p4Clauses : LegalModel (List Art1130NormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1130, "4"⟩,
+      "有扶养能力和有扶养条件的继承人，不尽扶养义务的，分配遗产时，应当不分或者少分。"⟩
+    "第1130条第4款规定有扶养能力和条件却不尽扶养义务的继承人分配遗产时应当不分或者少分。"
+    "对应全国库第1130条第4款记录。"
+    [.capableHeirActor, .failsSupportCond, .p4DistributionTiming, .mustReduceOrExcludeDuty]
+
+@[legal_model] def art1130p4Mapping : EnumerationMapping art1130p4Clauses :=
+  art1130p4Clauses.mapAtoms
+    [("有扶养能力和有扶养条件的继承人", .capableHeirActor),
+     ("不尽扶养义务的", .failsSupportCond),
+     ("分配遗产时", .p4DistributionTiming),
+     ("应当不分或者少分", .mustReduceOrExcludeDuty)]
+
+@[norm_projection] def art1130p4Projection : EnumerationProjection art1130p4Clauses :=
+  art1130p4Mapping.statement .duty "有扶养能力和有扶养条件的继承人"
+    (prerequisites := ["不尽扶养义务"])
+    (proceduralTiming := some "分配遗产时")
+    (decode := fun text => do
+      let core ← art1130p4Mapping.decode text
+      let actor ← art1130p4Mapping.decode "有扶养能力和有扶养条件的继承人"
+      let cond ← art1130p4Mapping.decode "不尽扶养义务的"
+      let whenC ← art1130p4Mapping.decode "分配遗产时"
+      return actor ++ cond ++ whenC ++ core)
+    (variants := [(fun t => t.replace "不分或者少分" "强制多分", none)])
+    (wrongActors := ["无扶养能力的继承人"])
+
+@[legal_model] def art1130p5Clauses : LegalModel (List Art1130NormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1130, "5"⟩,
+      "继承人协商同意的，也可以不均等。"⟩
+    "第1130条第5款规定继承人协商同意的也可以不均等分配遗产。"
+    "对应全国库第1130条第5款记录。"
+    [.heirsAgreementCond, .mayUnequalPermission]
+
+@[legal_model] def art1130p5Mapping : EnumerationMapping art1130p5Clauses :=
+  art1130p5Clauses.mapAtoms
+    [("继承人协商同意的", .heirsAgreementCond),
+     ("也可以不均等", .mayUnequalPermission)]
+
+@[norm_projection] def art1130p5Projection : EnumerationProjection art1130p5Clauses :=
+  art1130p5Mapping.statement .permission "继承人"
+    (prerequisites := ["继承人协商同意"])
+    (decode := fun text => do
+      let core ← art1130p5Mapping.decode text
+      let cond ← art1130p5Mapping.decode "继承人协商同意的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "不均等" "剥夺遗嘱权", none)])
+    (wrongActors := ["债权人"])
 
 end CnLaw.Semantics.HeirShareFactors

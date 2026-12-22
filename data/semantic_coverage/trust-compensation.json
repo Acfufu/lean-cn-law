@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_03_016",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Compensation",
+    "theorem": "CnLaw.Semantics.Trust.Compensation.art35_basis"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Compensation",
+    "theorem": "CnLaw.Semantics.Trust.Compensation.art35_adjustment"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Compensation",
+    "theorem": "CnLaw.Semantics.Trust.Compensation.art36_bar"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Compensation",
+    "theorem": "CnLaw.Semantics.Trust.Compensation.art36_request"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Compensation",
+    "theorem": "CnLaw.Semantics.Trust.Compensation.art37_expense"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Compensation",
+    "theorem": "CnLaw.Semantics.Trust.Compensation.art37_own_loss"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Compensation",
+    "theorem": "CnLaw.Semantics.Trust.Compensation.art37_debt"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Compensation",
+    "theorem": "CnLaw.Semantics.Trust.Compensation.art37_priority"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Compensation",
+    "theorem": "CnLaw.Semantics.Trust.Compensation.art37_separate_advance"
+  }
+]

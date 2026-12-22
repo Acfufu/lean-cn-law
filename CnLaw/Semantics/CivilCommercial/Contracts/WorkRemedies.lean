@@ -1,4 +1,6 @@
 import Std
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # Civil Code Articles 781 and 787: remedies under contracts for work
@@ -50,6 +52,7 @@ set-off or finding of legislative defect is asserted.
 namespace CnLaw.Semantics.WorkRemedies
 
 /-- An externally established factual or legal finding. -/
+@[legal_auxiliary "四态外部事实证据载体，非民法典第781、787条明列类别"]
 inductive Finding where
   | yes
   | no
@@ -59,6 +62,7 @@ inductive Finding where
 
 /-- Actual completion relative to the relevant event.
 `notCompleted` means established noncompletion at that event. -/
+@[legal_auxiliary "工作完成时点状态证据载体，非民法典第787条明列类别"]
 inductive Completion where
   | notCompleted
   | completedAt (order : Nat)
@@ -67,6 +71,7 @@ inductive Completion where
   deriving DecidableEq, Repr
 
 /-- Strict temporal boundary under Article 787. -/
+@[legal_model]
 def beforeCompletion (eventOrder : Nat)
     (completion : Completion) : Prop :=
   match completion with
@@ -77,12 +82,14 @@ def beforeCompletion (eventOrder : Nat)
 
 /-- Causal finding and independently assessed compensation quantum.
 `none` denotes an unresolved amount, not zero loss. -/
+@[legal_model]
 structure LossFacts where
   caused : Finding
   fen : Option Int
   deriving Repr
 
 /-- Positive monetary result at an independently assessed amount. -/
+@[legal_model]
 def supportedLoss (loss : LossFacts) (amount : Int) : Prop :=
   loss.caused = .yes ∧
   loss.fen = some amount ∧
@@ -97,6 +104,7 @@ substantive Article 787 entitlement exists.
 `deliveredAtEvent` is retained to make independence from
 delivery explicit. It is not a substitute for completion.
 -/
+@[legal_model]
 structure TerminationFacts where
   eventOrder : Nat
   completion : Completion
@@ -106,21 +114,25 @@ structure TerminationFacts where
   deriving Repr
 
 /-- Customer's substantive termination right under Article 787. -/
+@[legal_model]
 def terminationRight (f : TerminationFacts) : Prop :=
   beforeCompletion f.eventOrder f.completion
 
 /-- Exercise through the independently established procedural step. -/
+@[legal_model]
 def terminationExercised (f : TerminationFacts) : Prop :=
   terminationRight f ∧ f.exerciseStep = .yes
 
 /-- Contractor's supported compensation quantum under Article 787.
 Payment is not a prerequisite of the termination right. -/
+@[legal_model]
 def terminationCompensation
     (f : TerminationFacts) (amount : Int) : Prop :=
   terminationExercised f ∧ supportedLoss f.loss amount
 
 /-- Express statutory remedies and an externally identified
 other legally available remedy. -/
+@[legal_auxiliary "承揽瑕疵救济请求及金额参数载体；具体法条救济明列由 Art781NormClause 逐词映射"]
 inductive Remedy where
   | repair
   | redo
@@ -137,6 +149,7 @@ identified outside this finite model.
 
 The loss here belongs to the customer, unlike Article 787 loss.
 -/
+@[legal_model]
 structure QualityFacts where
   delivered : Finding
   nonconforming : Finding
@@ -145,11 +158,13 @@ structure QualityFacts where
   loss : LossFacts
 
 /-- The special quality-remedy basis under Article 781. -/
+@[legal_model]
 def qualityBasis (q : QualityFacts) : Prop :=
   q.delivered = .yes ∧ q.nonconforming = .yes
 
 /-- Independently assessed reasonable remedy choice.
 This does not by itself establish a monetary award. -/
+@[legal_model]
 def qualityChoice (q : QualityFacts) (r : Remedy) : Prop :=
   qualityBasis q ∧ q.reasonable r = .yes
 
@@ -159,6 +174,7 @@ Repair, redoing and reduction of remuneration do not require
 proof of a separate positive damages amount.
 The reduction amount itself is not calculated here.
 -/
+@[legal_model]
 def qualityRemedy (q : QualityFacts) (r : Remedy) : Prop :=
   qualityBasis q ∧
   q.reasonable r = .yes ∧
@@ -449,5 +465,114 @@ theorem art781_damage_witness :
       loss := { caused := .yes, fen := some 1 } }, ?_⟩
   simp [qualityRemedy, qualityBasis, supportedLoss] <;>
     decide
+
+/-! ## 法源绑定与逐条原文—规则机器核验投影（NormVerify：《民法典》第 781、787 条） -/
+
+open CnLaw CnLaw.LegalModel
+
+@[legal_model] def workArt781Binding :
+    LegalModel ((QualityFacts → Prop) × (QualityFacts → Remedy → Prop) × (QualityFacts → Remedy → Prop)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 781, "1"⟩,
+      "承揽人交付的工作成果不符合质量要求的，定作人可以合理选择请求承揽人承担修理、重作、减少报酬、赔偿损失等违约责任。"⟩
+    "第781条规定工作成果不合质量要求时定作人可合理选择修理、重作、减少报酬、赔偿损失等违约责任。"
+    "合理性与开放兜底救济的法律可获得性由外部核定。"
+    (qualityBasis, qualityChoice, qualityRemedy)
+    (methods := [.literal])
+    (externalFacts := ["交付与质量不符、选择合理性、损害因果与数额及其他救济可得性。"])
+
+@[legal_model] def workArt787Binding :
+    LegalModel ((Nat → Completion → Prop) × (LossFacts → Int → Prop) ×
+      (TerminationFacts → Prop) × (TerminationFacts → Prop) × (TerminationFacts → Int → Prop)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 787, "1"⟩,
+      "定作人在承揽人完成工作前可以随时解除合同，造成承揽人损失的，应当赔偿损失。"⟩
+    "第787条区分定作人在承揽人完成工作前随时解除合同的权利与造成损失时的赔偿义务。"
+    "完成时间严格区别于交付与验收；赔偿金额由外部依法核定。"
+    (beforeCompletion, supportedLoss, terminationRight, terminationExercised, terminationCompensation)
+    (methods := [.literal])
+    (externalFacts := ["实际完成时点、解除行为、损失因果与整数分金额。"])
+
+/-- 《民法典》第 781、787 条（承揽瑕疵违约救济与完成前任意解除权及赔偿）规范要素。 -/
+@[legal_model, legal_non_action]
+inductive WorkRemediesNormClause where
+  | art781DefectiveWorkCond
+  | art781CustomerCanLead
+  | art781ReasonableChooseRemedy
+  | art787BeforeCompletionLead
+  | art787TerminateAnytimeRight
+  | art787ContractorLossCond
+  | art787CompensateLossDuty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art781Clauses : LegalModel (List WorkRemediesNormClause) :=
+  workArt781Binding.withExpected
+    [.art781DefectiveWorkCond, .art781CustomerCanLead, .art781ReasonableChooseRemedy]
+    "第781条规定承揽人交付的工作成果不符合质量要求时定作人可以合理选择请求承担修理、重作、减少报酬、赔偿损失等违约责任。"
+    "对应全国库第781条第1款权利记录。"
+
+@[legal_model] def art781Mapping : EnumerationMapping art781Clauses :=
+  art781Clauses.mapAtoms
+    [("承揽人交付的工作成果不符合质量要求的", .art781DefectiveWorkCond),
+     ("定作人可以", .art781CustomerCanLead),
+     ("合理选择请求承揽人承担修理、重作、减少报酬、赔偿损失等违约责任", .art781ReasonableChooseRemedy)]
+
+@[norm_projection] def art781Projection : EnumerationProjection art781Clauses :=
+  art781Mapping.statement .right "定作人"
+    (prerequisites := ["承揽人交付的工作成果不符合质量要求"])
+    (decode := fun text => do
+      let core ← art781Mapping.decode text
+      let cond ← art781Mapping.decode "承揽人交付的工作成果不符合质量要求的"
+      let lead ← art781Mapping.decode "定作人可以"
+      return cond ++ lead ++ core)
+    (variants := [(fun t => t.replace "赔偿损失" "没收设备", none)])
+    (wrongActors := ["承揽人"])
+
+@[legal_model] def art787r0Clauses : LegalModel (List WorkRemediesNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 787, "1"⟩,
+      "定作人在承揽人完成工作前可以随时解除合同"⟩
+    "第787条前段规定定作人在承揽人完成工作前可以随时解除合同。"
+    "对应全国库第787条第1条权利记录。"
+    [.art787BeforeCompletionLead, .art787TerminateAnytimeRight]
+
+@[legal_model] def art787r0Mapping : EnumerationMapping art787r0Clauses :=
+  art787r0Clauses.mapAtoms
+    [("定作人在承揽人完成工作前可以", .art787BeforeCompletionLead),
+     ("随时解除合同", .art787TerminateAnytimeRight)]
+
+@[norm_projection] def art787r0Projection : EnumerationProjection art787r0Clauses :=
+  art787r0Mapping.statement .right "定作人"
+    (prerequisites := ["在承揽人完成工作前"])
+    (proceduralTiming := some "承揽人完成工作前")
+    (decode := fun text => do
+      let core ← art787r0Mapping.decode text
+      let lead ← art787r0Mapping.decode "定作人在承揽人完成工作前可以"
+      return lead ++ core)
+    (variants := [(fun t => t.replace "随时解除" "经承揽人同意方可解除", none)])
+    (wrongActors := ["承揽人"])
+
+@[legal_model] def art787r1Clauses : LegalModel (List WorkRemediesNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 787, "1"⟩,
+      "造成承揽人损失的，应当赔偿损失。"⟩
+    "第787条后段规定任意解除造成承揽人损失的应当赔偿损失。"
+    "对应全国库第787条第2条责任记录。"
+    [.art787ContractorLossCond, .art787CompensateLossDuty]
+
+@[legal_model] def art787r1Mapping : EnumerationMapping art787r1Clauses :=
+  art787r1Clauses.mapAtoms
+    [("造成承揽人损失的", .art787ContractorLossCond),
+     ("应当赔偿损失", .art787CompensateLossDuty)]
+
+@[norm_projection] def art787r1Projection : EnumerationProjection art787r1Clauses :=
+  art787r1Mapping.statement .penalty "定作人"
+    (prerequisites := ["造成承揽人损失"])
+    (decode := fun text => do
+      let core ← art787r1Mapping.decodeWrapped "应当" "" text
+      let cond ← art787r1Mapping.decode "造成承揽人损失的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "赔偿损失" "免于赔偿", none)])
+    (wrongActors := ["承揽人"])
 
 end CnLaw.Semantics.WorkRemedies

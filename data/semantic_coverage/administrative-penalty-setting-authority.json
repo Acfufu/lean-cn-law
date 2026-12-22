@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_04_026",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.SettingAuthority",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.SettingAuthority.penalty_publication_and_form"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.SettingAuthority",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.SettingAuthority.penalty_liberty_reservation_iff"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.SettingAuthority",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.SettingAuthority.penalty_regulation_still_reserved"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.SettingAuthority",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.SettingAuthority.penalty_administrative_supplement_iff"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.SettingAuthority",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.SettingAuthority.penalty_local_supplement_iff"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.SettingAuthority",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.SettingAuthority.penalty_licence_split"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.SettingAuthority",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.SettingAuthority.penalty_form_bar_iff"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.SettingAuthority",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.SettingAuthority.penalty_ordinary_power_iff"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.SettingAuthority",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.SettingAuthority.penalty_council_concentration"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.SettingAuthority",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.SettingAuthority.penalty_local_concentration"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.SettingAuthority",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.SettingAuthority.penalty_concentration_identity"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.SettingAuthority",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.SettingAuthority.penalty_liberty_executor_iff"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.SettingAuthority",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.SettingAuthority.penalty_police_scope"
+  }
+]

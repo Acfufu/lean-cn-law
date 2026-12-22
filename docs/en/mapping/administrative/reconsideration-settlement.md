@@ -1,0 +1,18 @@
+## When does withdrawal after settlement bar a repeat application?
+
+Module `CnLaw.Semantics.Administrative.Reconsideration.Settlement`, namespace `CnLaw.Semantics.ReconsiderationSettlement`.
+
+[PRC Administrative Reconsideration Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_70518816df484be18f6b38fa295750bb.html), revised 1 September 2023, effective 1 January 2024, S036. Inputs are established facts. The applicant acts personally. Authority to represent, consent to representation and evidentiary findings are assessed externally.
+
+The model uses edition `cn_04_036` effective `2024-01-01`. Article 73 distinguishes the course of mediation (`mediationTerms`) from its outcome (`responseTerms`). Incomplete formalities mean the conditions for effectiveness have yet to be met. They do not create another statutory disposition.
+
+| Situation and provision | Boundary tested | Theorems |
+|---|---|---|
+| Lawful mediation or settlement talks during reconsideration, Art. 39(1)(6) | Both applicant and respondent must consent to suspension. The sixty days in Art. 41(5) concern only Art. 39(1)(1), (2) and (4). Item (6) alone starts no such clock. | `suspend_iff` |
+| Mediation, Art. 73(1)–(2) | Agreement requires the authority to draw up a mediation statement. Absent prior repudiation, each party must sign or stamp it and the authority must affix its seal for legal effect. Failure to agree or repudiation before effectiveness requires lawful review or a timely decision. Later repudiation falls outside this branch. | `effective_iff`, `incomplete_iff`, `review_iff` |
+| Settlement, Art. 74(1) | Agreement must be voluntary and precede the decision. Terms must not harm state and public interests and others’ lawful rights and interests, and comply with mandatory provisions of laws and regulations. Withdrawal history is recorded separately. | `permitted_iff` |
+| Withdrawal, Arts. 41(1) and 74(2) | After settlement the applicant withdraws through the handling office. Withdrawal and office approval require the authority to decide termination. Approval alone leaves that decision outstanding. Ordinary withdrawal can also trigger termination. The settlement test leaves refiling unassessed there. | `termination_iff`, `approval_without_decision`, `ordinary_withdrawal` |
+| Refiling, Arts. 74(2) and 30(1)(7) | Following approved settlement withdrawal and a termination decision, the same facts and grounds trigger the bar unless the applicant can prove withdrawal was involuntary. Check past acceptance of reconsideration and litigation by the same applicant over the same act separately. | `barred_iff`, `settlementTest_iff`, `exception_changes_iff`, `prior_iff`, `separate_tests_iff` |
+| Scope of the refiling test, Art. 74(2) | The test leaves refiling unassessed exactly when no settlement was reached, including ordinary withdrawal pending approval. After settlement, the bar does not apply if withdrawal, approval or a termination decision is missing, facts or grounds differ, or the applicant proves involuntary withdrawal. This does not establish admissibility. | `settlementTest_none_iff`, `settlementTest_false_iff` |
+
+**For legal review**　Suppose the first application was accepted, withdrawal after settlement approved and termination decided. With unchanged facts and grounds, proof of involuntary withdrawal lifts the Art. 74 bar while the literal prior acceptance test under Art. 30 still fails. Changing only the grounds can produce the same pair of results. The effect of the exception on Art. 30 and any extension to ordinary withdrawal remain open. The model confines the test to settlement and decides neither priority nor ultimate admissibility. It makes no finding of legislative defect.

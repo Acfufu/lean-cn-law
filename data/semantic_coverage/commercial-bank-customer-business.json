@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_03_008",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.CustomerBusiness",
+    "theorem": "CnLaw.Semantics.CommercialBank.CustomerBusiness.bank_solicitation_paths"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.CustomerBusiness",
+    "theorem": "CnLaw.Semantics.CommercialBank.CustomerBusiness.bank_basic_count"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.CustomerBusiness",
+    "theorem": "CnLaw.Semantics.CommercialBank.CustomerBusiness.bank_basic_edges"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.CustomerBusiness",
+    "theorem": "CnLaw.Semantics.CommercialBank.CustomerBusiness.bank_personal_deposit"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.CustomerBusiness",
+    "theorem": "CnLaw.Semantics.CommercialBank.CustomerBusiness.bank_account_independence"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.CustomerBusiness",
+    "theorem": "CnLaw.Semantics.CommercialBank.CustomerBusiness.bank_hours_components"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.CustomerBusiness",
+    "theorem": "CnLaw.Semantics.CommercialBank.CustomerBusiness.bank_records_complete"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.CustomerBusiness",
+    "theorem": "CnLaw.Semantics.CommercialBank.CustomerBusiness.bank_staff_favoritism"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "53",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.CustomerBusiness",
+    "theorem": "CnLaw.Semantics.CommercialBank.CustomerBusiness.bank_secret_disclosure"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "53",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.CustomerBusiness",
+    "theorem": "CnLaw.Semantics.CommercialBank.CustomerBusiness.bank_retention_and_leak"
+  }
+]

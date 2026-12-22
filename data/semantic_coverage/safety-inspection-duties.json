@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_06_016",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.SafetyInspection.FieldDuties",
+    "theorem": "CnLaw.Semantics.SafetyInspection.FieldDuties.annual_hazard_independence"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.SafetyInspection.FieldDuties",
+    "theorem": "CnLaw.Semantics.SafetyInspection.FieldDuties.suppression_notice_routes"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.SafetyInspection.FieldDuties",
+    "theorem": "CnLaw.Semantics.SafetyInspection.FieldDuties.suppression_report_unverified"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.SafetyInspection.FieldDuties",
+    "theorem": "CnLaw.Semantics.SafetyInspection.FieldDuties.approval_loss_trigger"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.SafetyInspection.FieldDuties",
+    "theorem": "CnLaw.Semantics.SafetyInspection.FieldDuties.lawful_cooperation_test"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.SafetyInspection.FieldDuties",
+    "theorem": "CnLaw.Semantics.SafetyInspection.FieldDuties.credential_display_test"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.SafetyInspection.FieldDuties",
+    "theorem": "CnLaw.Semantics.SafetyInspection.FieldDuties.signature_refusal_test"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.SafetyInspection.FieldDuties",
+    "theorem": "CnLaw.Semantics.SafetyInspection.FieldDuties.separate_inspections_routes"
+  }
+]

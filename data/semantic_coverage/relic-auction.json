@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_03_011",
+    "article": "6",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.RelicAuction",
+    "theorem": "CnLaw.Semantics.Auction.RelicAuction.auction_title_routes"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.RelicAuction",
+    "theorem": "CnLaw.Semantics.Auction.RelicAuction.auction_subject_limits"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.RelicAuction",
+    "theorem": "CnLaw.Semantics.Auction.RelicAuction.auction_transfer_timing"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.RelicAuction",
+    "theorem": "CnLaw.Semantics.Auction.RelicAuction.auction_relic_omissions"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.RelicAuction",
+    "theorem": "CnLaw.Semantics.Auction.RelicAuction.auction_approval_no_substitute"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.RelicAuction",
+    "theorem": "CnLaw.Semantics.Auction.RelicAuction.auction_enterprise_identity"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.RelicAuction",
+    "theorem": "CnLaw.Semantics.Auction.RelicAuction.auction_application_complete"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.RelicAuction",
+    "theorem": "CnLaw.Semantics.Auction.RelicAuction.auction_application_shortfall"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.RelicAuction",
+    "theorem": "CnLaw.Semantics.Auction.RelicAuction.auction_application_fen"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.RelicAuction",
+    "theorem": "CnLaw.Semantics.Auction.RelicAuction.auction_relic_requirements"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.RelicAuction",
+    "theorem": "CnLaw.Semantics.Auction.RelicAuction.auction_relic_scope"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.RelicAuction",
+    "theorem": "CnLaw.Semantics.Auction.RelicAuction.auction_relic_fen"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.RelicAuction",
+    "theorem": "CnLaw.Semantics.Auction.RelicAuction.auction_capital_interval"
+  }
+]

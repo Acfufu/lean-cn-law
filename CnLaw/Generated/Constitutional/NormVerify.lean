@@ -14,6 +14,7 @@ import CnLaw.Semantics.Constitutional.GrassrootsAutonomy.Organizations
 import CnLaw.Semantics.Constitutional.Legislation.Promulgation
 import CnLaw.Semantics.Constitutional.LocalOrganization.DispatchedOrgans
 import CnLaw.Semantics.Constitutional.Legislation.Editions
+import CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings
 import CnLawNormVerify.TemporalValidity
 import CnLaw.Generated.Constitution.NormVerify
 import CnLawNational.N.Constitutional.S007
@@ -68,11 +69,39 @@ def CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12 : CnLawNormVe
 #guard CnLawNormVerify.snapshotMatchesSource CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12 CnLawNational.S.Constitutional.S055.statute "2026-07-01"
 #guard CnLawNational.S.Constitutional.S055.sha256 == "74b54ce64f52e540a1d684998aaf25ceb81d5a2ea650d97faccd7b2fbc0a45fd"
 
+-- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",76,0,"1","乡、民族乡、镇的人民政府行使下列职权："],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination"],"spans":[[0,1],[2,5],[6,12]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",85,0,"1","省、自治区的人民政府在必要的时候，经国务院批准，可以设立若干派出机关。"],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.DispatchedOrgans"],"spans":[[0,1],[2,5],[30,34]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",85,0,"2","县、自治县的人民政府在必要的时候，经省、自治区、直辖市的人民政府批准，可以设立若干区公所，作为它的派出机关。"],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.DispatchedOrgans"],"spans":[[0,1],[2,5],[41,44]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",85,0,"3","市辖区、不设区的市的人民政府，经上一级人民政府批准，可以设立若干街道办事处，作为它的派出机关。"],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.DispatchedOrgans"],"spans":[[0,3],[4,9],[32,37]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",86,0,"1","街道办事处在本辖区内办理派出它的人民政府交办的公共服务、公共管理、公共安全等工作，"],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination"],"spans":[[23,27],[28,32],[33,40]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",88,0,"1","乡、民族乡、镇的人民政府和街道办事处可以根据实际情况建立居民列席有关会议的制度。"],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination"],"spans":[[0,1],[2,5],[6,12],[13,18]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",1,0,"1","为了健全国务院的组织和工作制度，保障和规范国务院行使职权，根据宪法，制定本法。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[0,15],[16,28],[29,33]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",2,0,"1","中华人民共和国国务院，即中央人民政府，是最高国家权力机关的执行机关，是最高国家行政机关。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[11,18],[19,33],[34,43]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",3,0,"2","国务院坚持以人民为中心、全心全意为人民服务，坚持和发展全过程人民民主，始终同人民保持密切联系，倾听人民的意见和建议，建设人民满意的法治政府、创新政府、廉洁政府和服务型政府。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[65,69],[70,74],[75,79],[80,85]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",4,0,"1","国务院对全国人民代表大会负责并报告工作；在全国人民代表大会闭会期间，对全国人民代表大会常务委员会负责并报告工作。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[3,19],[20,33],[35,48]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",5,0,"1","国务院由总理、副总理、国务委员、各部部长、各委员会主任、中国人民银行行长、审计长、秘书长组成。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[4,6],[7,10],[11,15],[16,20],[21,27],[28,36],[37,40],[41,44]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",5,0,"3","副总理、国务委员协助总理工作，按照分工负责分管领域工作；受总理委托，负责其他方面的工作或者专项任务；根据统一安排，代表国务院进行外事活动。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[15,27],[28,49],[50,68]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",7,0,"1","国务院实行国务院全体会议和国务院常务会议制度。国务院全体会议由国务院全体成员组成。国务院常务会议由总理、副总理、国务委员、秘书长组成。总理召集和主持国务院全体会议和国务院常务会议。国务院工作中的重大问题，必须经国务院常务会议或者国务院全体会议讨论决定。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[52,55],[56,60],[61,64]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",8,0,"1","国务院全体会议的主要任务是讨论决定政府工作报告、国民经济和社会发展规划等国务院工作中的重大事项，部署国务院的重要工作。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[17,23],[24,35],[48,58]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",8,0,"2","国务院常务会议的主要任务是讨论法律草案、审议行政法规草案，讨论、决定、通报国务院工作中的重要事项。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[13,19],[20,28],[29,48]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",8,0,"4","国务院根据需要召开总理办公会议和国务院专题会议。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[9,15],[16,23]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",9,0,"1","国务院发布的行政法规、决定、命令，向全国人民代表大会或者全国人民代表大会常务委员会提出的议案，任免人员，由总理签署。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[0,16],[17,46],[47,51]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",3,0,"2","居民委员会的设立、撤销、规模调整，由街道办事处提出，报不设区的市、市辖区的人民政府批准。"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[17,25],[26,43]],"unmappedClauses":[]}
 
@@ -999,3 +1028,9 @@ end
     CnLaw.Semantics.LocalOrganization.localOrganizationFamily
     NormSemanticsPilot.snapshot_cn_02_001
     CnLawNational.S.Constitutional.S001.statute)
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.editionNameRegressions
+    CnLaw.Semantics.Constitutional.StateCouncilOrg.stateCouncilOrgFamily
+    NormSemanticsPilot.organic
+    CnLawNational.S.Constitutional.S007.statute)

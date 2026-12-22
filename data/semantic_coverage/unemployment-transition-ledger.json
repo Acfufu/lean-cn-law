@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_06_020",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.UnemploymentInsurance.TransitionLedger",
+    "theorem": "CnLaw.Semantics.UnemploymentTransition.first_record_iff"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.UnemploymentInsurance.TransitionLedger",
+    "theorem": "CnLaw.Semantics.UnemploymentTransition.surviving_difference"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.UnemploymentInsurance.TransitionLedger",
+    "theorem": "CnLaw.Semantics.UnemploymentTransition.equal_balance_iff"
+  }
+]

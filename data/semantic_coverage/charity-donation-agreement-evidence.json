@@ -1,0 +1,62 @@
+[
+ {
+  "law_id": "cn_06_024",
+  "article": "39",
+  "module": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence",
+  "theorem": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.signature_conditions"
+ },
+ {
+  "law_id": "cn_06_024",
+  "article": "40",
+  "module": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence",
+  "theorem": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.designation_conditions"
+ },
+ {
+  "law_id": "cn_06_024",
+  "article": "41",
+  "module": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence",
+  "theorem": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.hardship_negated_iff"
+ },
+ {
+  "law_id": "cn_06_024",
+  "article": "41",
+  "module": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence",
+  "theorem": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.demand_negated_iff"
+ },
+ {
+  "law_id": "cn_06_024",
+  "article": "41",
+  "module": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence",
+  "theorem": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.refusal_remedy_negated_iff"
+ },
+ {
+  "law_id": "cn_06_024",
+  "article": "41",
+  "module": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence",
+  "theorem": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.payment_order_negated_iff"
+ },
+ {
+  "law_id": "cn_06_024",
+  "article": "41",
+  "module": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence",
+  "theorem": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.pending_refusal_with_other_dispute"
+ },
+ {
+  "law_id": "cn_06_024",
+  "article": "42",
+  "module": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence",
+  "theorem": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.donor_remedy_conditions"
+ },
+ {
+  "law_id": "cn_06_024",
+  "article": "56",
+  "module": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence",
+  "theorem": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.change_conditions"
+ },
+ {
+  "law_id": "cn_06_024",
+  "article": "56",
+  "module": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence",
+  "theorem": "CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.separate_procedures"
+ }
+]

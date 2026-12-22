@@ -1,4 +1,7 @@
 import Init
+import CnLaw.Kernel.LegalModel
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # CnLaw.Semantics.CoOwnerTerminatePropertyMgmt — 《民法典》第 946 条、第 949 条业主共同决定解聘物业服务人与退出移交语义建模及守恒证明
@@ -57,13 +60,16 @@ namespace CnLaw.Semantics.CoOwnerTerminatePropertyMgmt
 /-! ## 一、法定通知期限与解聘移交案件结构（第 946 条、第 949 条） -/
 
 /-- 第 946 条第 1 款法定提前通知日数：六十日。 -/
+@[legal_model]
 def statutoryNoticeDays : Nat := 60
 
 /-- 实际适用的提前通知日数（第 946 条第 1 款）：“决定解聘的，应当提前六十日书面通知物业服务人，但是合同对通知期限另有约定的除外。” -/
+@[legal_model]
 def effectiveNoticeDays (agreedNoticeDays : Option Nat) : Nat :=
   agreedNoticeDays.getD statutoryNoticeDays
 
 /-- 第 946 条、第 949 条业主解聘物业服务人及退出移交案件输入。 -/
+@[legal_model]
 structure PropertyMgmtTerminationCase where
   statutoryJointDecision : Bool
   writtenNoticeDay : Option Nat
@@ -78,16 +84,19 @@ structure PropertyMgmtTerminationCase where
 
 /-- 提前书面通知期限核验（第 946 条第 1 款、第 201 条第 1 款）：“按照年、月、日计算期间的，开始的当日不计入，自下一日开始计算。”
 书面通知送达当日不计入，须自次日起计满规定日数（`noticeDay + effectiveNoticeDays ≤ terminationDay`）。 -/
+@[legal_model]
 def noticePeriodSatisfied (c : PropertyMgmtTerminationCase) : Bool :=
   match c.writtenNoticeDay with
   | none => false
   | some nd => nd + effectiveNoticeDays c.agreedNoticeDays ≤ c.terminationDay
 
 /-- 业主依第 946 条第 1 款合法通知解除物业服务合同的要件判定：“业主依照法定程序共同决定解聘物业服务人的，可以解除物业服务合同。决定解聘的，应当提前六十日书面通知物业服务人，但是合同对通知期限另有约定的除外。” -/
+@[legal_model]
 def canTerminateProperly (c : PropertyMgmtTerminationCase) : Bool :=
   c.statutoryJointDecision && noticePeriodSatisfied c
 
 /-- 业主依据第 946 条第 2 款应向物业服务人赔偿的损失（分）：“依据前款规定解除合同造成物业服务人损失的，除不可归责于业主的事由外，业主应当赔偿损失。” -/
+@[legal_model]
 def ownerCompensationDueFen (c : PropertyMgmtTerminationCase) : Option Nat :=
   if canTerminateProperly c && !c.nonAttributableToOwners then
     c.providerLossFen
@@ -95,10 +104,12 @@ def ownerCompensationDueFen (c : PropertyMgmtTerminationCase) : Option Nat :=
     none
 
 /-- 物业服务人未获业主赔偿而自行承担的损失（分）。 -/
+@[legal_model]
 def providerSelfBorneLossFen (c : PropertyMgmtTerminationCase) : Nat :=
   c.providerLossFen.getD 0 - (ownerCompensationDueFen c).getD 0
 
 /-- 原物业服务人依第 949 条第 2 款可请求的合同终止后物业费（分）：“原物业服务人违反前款规定的，不得请求业主支付物业服务合同终止后的物业费；造成业主损失的，应当赔偿损失。” -/
+@[legal_model]
 def postTerminationFeeAllowedFen (c : PropertyMgmtTerminationCase) : Option Nat :=
   if canTerminateProperly c && c.handoverComplied then
     c.postTerminationFeeFen
@@ -106,10 +117,12 @@ def postTerminationFeeAllowedFen (c : PropertyMgmtTerminationCase) : Option Nat 
     none
 
 /-- 原物业服务人丧失请求权的合同终止后物业费（分）。 -/
+@[legal_model]
 def forfeitedPostTerminationFeeFen (c : PropertyMgmtTerminationCase) : Nat :=
   c.postTerminationFeeFen.getD 0 - (postTerminationFeeAllowedFen c).getD 0
 
 /-- 原物业服务人违反第 949 条第 1 款退出移交义务时应向业主赔偿的损失（分）。 -/
+@[legal_model]
 def providerBreachDamagesFen (c : PropertyMgmtTerminationCase) : Option Nat :=
   if canTerminateProperly c && !c.handoverComplied then
     c.ownerHandoverLossFen
@@ -275,6 +288,7 @@ theorem art946_949_compensation_and_handover_concrete :
   decide
 
 /-- Main.lean 演示输出入口：第 946/949 条业主解聘物业与退出移交具体算例演示。 -/
+@[legal_auxiliary "Main.lean 演示输出入口"]
 def demoOutput : IO Unit := do
   let day159 : PropertyMgmtTerminationCase :=
     { statutoryJointDecision := true, writtenNoticeDay := some 100, terminationDay := 159,
@@ -286,5 +300,232 @@ def demoOutput : IO Unit := do
   IO.println "《民法典》第946/949条业主共同决定解聘物业服务人与退出移交"
   IO.println s!"    - 第946条第1款通知期(第100日书面通知/法定60日): 第159日={canTerminateProperly day159} / 第160日={canTerminateProperly day160}"
   IO.println s!"    - 第949条第2款移交后果(终止后物业费20,000元/业主损失15,000元): 依约移交费={repr (postTerminationFeeAllowedFen day160)} / 拒绝移交费={repr (postTerminationFeeAllowedFen refuseHandover)} / 拒绝移交赔={repr (providerBreachDamagesFen refuseHandover)}"
+
+/-! ## NormVerify 类型化法条锚定与投影 -/
+
+open CnLaw CnLaw.LawSource CnLaw.LegalModel
+
+@[legal_model, legal_non_action]
+inductive PropertyMgmtTerminationNormClause where
+  | art946p1TermCond
+  | art946p1TermPerm
+  | art946p1NoticeCond
+  | art946p1NoticeDuty
+  | art946p1NoticeExc
+  | art946p2CondExc
+  | art946p2Duty
+  | art949p1Cond
+  | art949p1Duty
+  | art949p2FeeCond
+  | art949p2FeeBar
+  | art949p2DamCond
+  | art949p2DamDuty
+  deriving DecidableEq, Repr
+
+@[legal_model]
+def art946P1TerminateRuleModel : LegalModel (PropertyMgmtTerminationCase → Bool) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 946, "1"⟩,
+      "业主依照法定程序共同决定解聘物业服务人的，可以解除物业服务合同。"⟩
+    "第946条第1款第1句规定业主依照法定程序共同决定解聘物业服务人时可以解除合同。"
+    "对应本模块 canTerminateProperly。"
+    canTerminateProperly
+
+@[legal_model]
+def art946P1NoticeRuleModel :
+    LegalModel (Nat × (Option Nat → Nat) × (PropertyMgmtTerminationCase → Bool)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 946, "1"⟩,
+      "决定解聘的，应当提前六十日书面通知物业服务人，但是合同对通知期限另有约定的除外。"⟩
+    "第946条第1款第2句规定决定解聘应提前六十日书面通知，合同另有约定除外。"
+    "对应本模块 statutoryNoticeDays、effectiveNoticeDays 与 noticePeriodSatisfied。"
+    (statutoryNoticeDays, effectiveNoticeDays, noticePeriodSatisfied)
+
+@[legal_model]
+def art946P2RuleModel :
+    LegalModel ((PropertyMgmtTerminationCase → Option Nat) × (PropertyMgmtTerminationCase → Nat)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 946, "2"⟩,
+      "依据前款规定解除合同造成物业服务人损失的，除不可归责于业主的事由外，业主应当赔偿损失。"⟩
+    "第946条第2款规定依据前款解除合同造成物业服务人损失时除不可归责事由外业主应当赔偿损失。"
+    "对应本模块 ownerCompensationDueFen 与 providerSelfBorneLossFen。"
+    (ownerCompensationDueFen, providerSelfBorneLossFen)
+
+@[legal_model]
+def art949P1RuleModel :
+    LegalModel ((PropertyMgmtTerminationCase → Option Nat) × (PropertyMgmtTerminationCase → Option Nat)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 949, "1"⟩,
+      "物业服务合同终止的，原物业服务人应当在约定期限或者合理期限内退出物业服务区域，将物业服务用房、相关设施、物业服务所必需的相关资料等交还给业主委员会、决定自行管理的业主或者其指定的人，配合新物业服务人做好交接工作，并如实告知物业的使用和管理状况。"⟩
+    "第949条第1款规定物业服务合同终止后原物业服务人的退出、交还、配合交接与如实告知义务。"
+    "对应本模块 postTerminationFeeAllowedFen 与 providerBreachDamagesFen 移交合规前提。"
+    (postTerminationFeeAllowedFen, providerBreachDamagesFen)
+
+@[legal_model]
+def art949P2FeeRuleModel :
+    LegalModel ((PropertyMgmtTerminationCase → Option Nat) × (PropertyMgmtTerminationCase → Nat)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 949, "2"⟩,
+      "原物业服务人违反前款规定的，不得请求业主支付物业服务合同终止后的物业费"⟩
+    "第949条第2款前段规定原物业服务人违反退出移交义务不得请求支付终止后的物业费。"
+    "对应本模块 postTerminationFeeAllowedFen 与 forfeitedPostTerminationFeeFen。"
+    (postTerminationFeeAllowedFen, forfeitedPostTerminationFeeFen)
+
+@[legal_model]
+def art949P2DamagesRuleModel : LegalModel (PropertyMgmtTerminationCase → Option Nat) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 949, "2"⟩,
+      "造成业主损失的，应当赔偿损失。"⟩
+    "第949条第2款后段规定原物业服务人违反退出移交义务造成业主损失的应当赔偿损失。"
+    "对应本模块 providerBreachDamagesFen。"
+    providerBreachDamagesFen
+
+@[legal_model]
+def art946P1TerminateClauses : LegalModel (List PropertyMgmtTerminationNormClause) :=
+  art946P1TerminateRuleModel.withExpected [.art946p1TermCond, .art946p1TermPerm]
+    "第946条第1款第1句业主共同决定解聘解除权条款。"
+    "对应全国库第946条第1款第1条许可记录。"
+
+@[legal_model]
+def art946P1TerminateMapping : EnumerationMapping art946P1TerminateClauses :=
+  art946P1TerminateClauses.mapAtoms
+    [("业主依照法定程序共同决定解聘物业服务人的", .art946p1TermCond),
+     ("可以解除物业服务合同", .art946p1TermPerm)]
+
+@[norm_projection]
+def art946P1TerminateProjection : EnumerationProjection art946P1TerminateClauses :=
+  art946P1TerminateMapping.statement .permission "业主"
+    (prerequisites := ["依照法定程序共同决定解聘物业服务人"])
+    (decode := fun text => do
+      let core ← art946P1TerminateMapping.decodeWrapped "可以" "" text
+      let cond ← art946P1TerminateMapping.decode "业主依照法定程序共同决定解聘物业服务人的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "解除物业服务合同" "继续强制续约", none)])
+    (wrongActors := ["物业服务人"])
+
+@[legal_model]
+def art946P1NoticeClauses : LegalModel (List PropertyMgmtTerminationNormClause) :=
+  art946P1NoticeRuleModel.withExpected [.art946p1NoticeCond, .art946p1NoticeDuty, .art946p1NoticeExc]
+    "第946条第1款第2句提前六十日书面通知义务条款。"
+    "对应全国库第946条第1款第2条义务记录。"
+
+@[legal_model]
+def art946P1NoticeMapping : EnumerationMapping art946P1NoticeClauses :=
+  art946P1NoticeClauses.mapAtoms
+    [("决定解聘的", .art946p1NoticeCond),
+     ("应当提前六十日书面通知物业服务人", .art946p1NoticeDuty),
+     ("但是合同对通知期限另有约定的除外", .art946p1NoticeExc)]
+
+@[norm_projection]
+def art946P1NoticeProjection : EnumerationProjection art946P1NoticeClauses :=
+  art946P1NoticeMapping.statement .duty "业主"
+    (prerequisites := ["决定解聘物业服务人"])
+    (exceptions := ["合同对通知期限另有约定的除外"])
+    (proceduralTiming := some "提前六十日")
+    (quantityConstraint := some "六十日")
+    (decode := fun text => do
+      let core ← art946P1NoticeMapping.decodeWrapped "应当" "" text
+      let cond ← art946P1NoticeMapping.decode "决定解聘的"
+      let exc ← art946P1NoticeMapping.decode "但是合同对通知期限另有约定的除外"
+      return cond ++ core ++ exc)
+    (variants := [(fun t => t.replace "提前六十日" "提前三日", none)])
+    (wrongActors := ["物业服务人"])
+
+@[legal_model]
+def art946P2Clauses : LegalModel (List PropertyMgmtTerminationNormClause) :=
+  art946P2RuleModel.withExpected [.art946p2CondExc, .art946p2Duty]
+    "第946条第2款业主解聘赔偿损失义务及例外条款。"
+    "对应全国库第946条第2款义务记录。"
+
+@[legal_model]
+def art946P2Mapping : EnumerationMapping art946P2Clauses :=
+  art946P2Clauses.mapAtoms
+    [("依据前款规定解除合同造成物业服务人损失的，除不可归责于业主的事由外", .art946p2CondExc),
+     ("业主应当赔偿损失", .art946p2Duty)]
+
+@[norm_projection]
+def art946P2Projection : EnumerationProjection art946P2Clauses :=
+  art946P2Mapping.statement .duty "业主"
+    (prerequisites := ["依据前款规定解除合同造成物业服务人损失"])
+    (exceptions := ["不可归责于业主的事由"])
+    (decode := fun text => do
+      let core ← art946P2Mapping.decodeWrapped "业主应当" "" text
+      let cond ← art946P2Mapping.decode "依据前款规定解除合同造成物业服务人损失的，除不可归责于业主的事由外"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "赔偿损失" "免于赔偿损失", none)])
+    (wrongActors := ["物业服务人"])
+
+@[legal_model]
+def art949P1Clauses : LegalModel (List PropertyMgmtTerminationNormClause) :=
+  art949P1RuleModel.withExpected [.art949p1Cond, .art949p1Duty]
+    "第949条第1款原物业服务人退出移交与告知义务条款。"
+    "对应全国库第949条第1款义务记录。"
+
+@[legal_model]
+def art949P1Mapping : EnumerationMapping art949P1Clauses :=
+  art949P1Clauses.mapAtoms
+    [("物业服务合同终止的", .art949p1Cond),
+     ("原物业服务人应当在约定期限或者合理期限内退出物业服务区域，将物业服务用房、相关设施、物业服务所必需的相关资料等交还给业主委员会、决定自行管理的业主或者其指定的人，配合新物业服务人做好交接工作，并如实告知物业的使用和管理状况", .art949p1Duty)]
+
+@[norm_projection]
+def art949P1Projection : EnumerationProjection art949P1Clauses :=
+  art949P1Mapping.statement .duty "原物业服务人"
+    (prerequisites := ["物业服务合同终止"])
+    (proceduralTiming := some "约定期限或者合理期限内")
+    (decode := fun text => do
+      let core ← art949P1Mapping.decodeExact
+        "退出物业服务区域，交还物业服务用房、相关设施、相关资料，配合交接工作，如实告知物业使用和管理状况"
+        "原物业服务人应当在约定期限或者合理期限内退出物业服务区域，将物业服务用房、相关设施、物业服务所必需的相关资料等交还给业主委员会、决定自行管理的业主或者其指定的人，配合新物业服务人做好交接工作，并如实告知物业的使用和管理状况"
+        text
+      let cond ← art949P1Mapping.decode "物业服务合同终止的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "退出物业服务区域" "继续占有物业服务区域", none)])
+    (wrongActors := ["业主"])
+
+@[legal_model]
+def art949P2FeeClauses : LegalModel (List PropertyMgmtTerminationNormClause) :=
+  art949P2FeeRuleModel.withExpected [.art949p2FeeCond, .art949p2FeeBar]
+    "第949条第2款前段违约不得请求终止后物业费条款。"
+    "对应全国库第949条第2款第1条禁止记录。"
+
+@[legal_model]
+def art949P2FeeMapping : EnumerationMapping art949P2FeeClauses :=
+  art949P2FeeClauses.mapAtoms
+    [("原物业服务人违反前款规定的", .art949p2FeeCond),
+     ("不得请求业主支付物业服务合同终止后的物业费", .art949p2FeeBar)]
+
+@[norm_projection]
+def art949P2FeeProjection : EnumerationProjection art949P2FeeClauses :=
+  art949P2FeeMapping.statement .prohibition "原物业服务人"
+    (prerequisites := ["违反前款规定"])
+    (decode := fun text => do
+      let core ← art949P2FeeMapping.decode text
+      let cond ← art949P2FeeMapping.decode "原物业服务人违反前款规定的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "不得请求" "有权加倍请求", none)])
+    (wrongActors := ["业主"])
+
+@[legal_model]
+def art949P2DamagesClauses : LegalModel (List PropertyMgmtTerminationNormClause) :=
+  art949P2DamagesRuleModel.withExpected [.art949p2DamCond, .art949p2DamDuty]
+    "第949条第2款后段违约造成业主损失赔偿条款。"
+    "对应全国库第949条第2款第2条义务记录。"
+
+@[legal_model]
+def art949P2DamagesMapping : EnumerationMapping art949P2DamagesClauses :=
+  art949P2DamagesClauses.mapAtoms
+    [("造成业主损失的", .art949p2DamCond),
+     ("应当赔偿损失", .art949p2DamDuty)]
+
+@[norm_projection]
+def art949P2DamagesProjection : EnumerationProjection art949P2DamagesClauses :=
+  art949P2DamagesMapping.statement .duty "原物业服务人"
+    (prerequisites := ["违反前款规定造成业主损失"])
+    (decode := fun text => do
+      let core ← art949P2DamagesMapping.decodeWrapped "应当" "" text
+      let cond ← art949P2DamagesMapping.decode "造成业主损失的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "赔偿损失" "免于赔偿损失", none)])
+    (wrongActors := ["业主"])
 
 end CnLaw.Semantics.CoOwnerTerminatePropertyMgmt

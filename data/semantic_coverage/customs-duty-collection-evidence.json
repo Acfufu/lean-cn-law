@@ -1,0 +1,68 @@
+[
+ {
+  "law_id": "cn_05_066",
+  "article": "11",
+  "module": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.origin_failure"
+ },
+ {
+  "law_id": "cn_05_066",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.mfn_excluded"
+ },
+ {
+  "law_id": "cn_05_066",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.agreement_failures"
+ },
+ {
+  "law_id": "cn_05_066",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.ordinary_available"
+ },
+ {
+  "law_id": "cn_05_066",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.ordinary_excluded"
+ },
+ {
+  "law_id": "cn_05_066",
+  "article": "13",
+  "module": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.interim_unknown"
+ },
+ {
+  "law_id": "cn_05_066",
+  "article": "13",
+  "module": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.treaty_reduction"
+ },
+ {
+  "law_id": "cn_05_066",
+  "article": "13",
+  "module": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.higher_interim"
+ },
+ {
+  "law_id": "cn_05_066",
+  "article": "51",
+  "module": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.filing_failure"
+ },
+ {
+  "law_id": "cn_05_066",
+  "article": "51",
+  "module": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.agency_failure"
+ },
+ {
+  "law_id": "cn_05_066",
+  "article": "51",
+  "module": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence",
+  "theorem": "CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.handling_failure"
+ }
+]

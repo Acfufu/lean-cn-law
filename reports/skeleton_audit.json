@@ -2086,18 +2086,33 @@
         "severityThreshold": 4
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "cac_cross_border_flows_2024",
+      "title_zh": "促进和规范数据跨境流动规定",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 14,
+      "paragraphs": 18,
+      "items": 6,
+      "open_texture_articles": 3,
+      "open_texture_breakdown": {
+        "discretionaryMay": 2,
+        "reasonableScope": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 135,
-    "articles": 5158,
+    "corpora_count": 136,
+    "articles": 5172,
     "unnumbered_sections": 10,
-    "paragraphs": 7800,
-    "items": 2840,
-    "open_texture_articles": 1762,
+    "paragraphs": 7818,
+    "items": 2846,
+    "open_texture_articles": 1765,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1295,
-    "in_scope_resolved_refs": 1295,
+    "resolved_refs": 1304,
+    "in_scope_resolved_refs": 1304,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

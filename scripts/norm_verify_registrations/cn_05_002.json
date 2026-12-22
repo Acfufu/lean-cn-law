@@ -1,0 +1,8 @@
+{
+  "law": "cn_05_002",
+  "edition": "2018-08-31",
+  "complete_text": {
+    "manifest": "corpus/manifest.json",
+    "corpus_id": "income_tax_law"
+  }
+}

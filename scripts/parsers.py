@@ -185,6 +185,8 @@ ITEM_RE = re.compile(r"^(?:（([一二三四五六七八九十百零]+)）|\(([�
 SUBITEM_RE = re.compile(r"^(?:\d+[．.](?!\d)|\d+、|（\d+）)")
 HEADING_RE = re.compile(r"^#{1,6}\s+")
 APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(：:]|$)")
+# Only a single marker after terminal punctuation is unambiguous. Preserve repeated markers.
+TRAILING_EDITORIAL_END_RE = re.compile(r"(?<=[。！？])[ \t\u00a0\u3000]*（完）$")
 NOT_XIANGDANG_YU_RE = re.compile(r"相当(?!于)")
 SECTION_HEADINGS = civil_section_headings()
 # Number of unnumbered continuation blocks under a printed item in a pinned edition.
@@ -288,6 +290,25 @@ def detect_open_texture(text: str) -> List[str]:
         if matched:
             tags.append(tag)
     return tags
+
+
+def strip_trailing_editorial_end_marker(articles: List[Article]) -> List[Article]:
+    """Strip non-statutory trailing `（完）` after terminal punctuation on the final article only."""
+    if not articles or not articles[-1].paragraphs:
+        return articles
+    final_art = articles[-1]
+    final_para = final_art.paragraphs[-1]
+    if final_para.items:
+        stripped = TRAILING_EDITORIAL_END_RE.sub("", final_para.items[-1])
+        if stripped != final_para.items[-1]:
+            final_para.items[-1] = stripped
+            final_art.open_texture = detect_open_texture(final_art.full_text)
+    else:
+        stripped = TRAILING_EDITORIAL_END_RE.sub("", final_para.text)
+        if stripped != final_para.text:
+            final_para.text = stripped
+            final_art.open_texture = detect_open_texture(final_art.full_text)
+    return articles
 
 
 def _section_heading_lines(
@@ -441,7 +462,7 @@ def parse_single_markdown(
     if enumerated and not articles:
         raise ValueError(f"{law_id}: no enumerated provisions in {path}")
 
-    return articles
+    return strip_trailing_editorial_end_marker(articles)
 
 
 def parse_unnumbered_reply(
@@ -555,7 +576,7 @@ def parse_unnumbered_decision(law_id: str, path: pathlib.Path, rel_source: str) 
         raise ValueError(f"No decision body in {path}")
     article = Article(law_id, 0, "决定正文（无条号）", paras, [], rel_source, paras[0].line_no)
     article.open_texture = detect_open_texture(article.full_text)
-    return [article]
+    return strip_trailing_editorial_end_marker([article])
 
 
 UNNUMBERED_PARSERS = {
@@ -572,7 +593,7 @@ def china_law_article_paths(dir_path: pathlib.Path) -> List[pathlib.Path]:
     return sorted(
         (p for p in dir_path.glob("第*条*.md")
          if p.is_file() and (p.stem.endswith("条") or ARTICLE_LABEL_RE.fullmatch(p.stem))),
-        key=lambda p: (0, *article_parts(parse_article_label(p.stem)), "")
+        key=lambda p: (0, *article_sort_key(parse_article_label(p.stem)))
         if ARTICLE_LABEL_RE.fullmatch(p.stem) else (1, 0, 0, p.name),
     )
 
@@ -583,6 +604,15 @@ def parse_china_law_dir(
     rel_root: Optional[pathlib.Path] = None,
 ) -> List[Article]:
     """Parse a lexifina/china-law per-article directory (第001条.md, ...)."""
+    articles = _parse_ordered_articles(law_id, dir_path, rel_root)
+    return strip_trailing_editorial_end_marker(articles)
+
+
+def _parse_ordered_articles(
+    law_id: str,
+    dir_path: pathlib.Path,
+    rel_root: Optional[pathlib.Path],
+) -> List[Article]:
     documents = [
         (p, p.read_text(encoding="utf-8").splitlines())
         for p in china_law_article_paths(dir_path)
@@ -666,7 +696,7 @@ def parse_china_law_dir(
         )
         art.open_texture = detect_open_texture(art.full_text)
         articles.append(art)
-    return sorted(articles, key=lambda art: article_parts(art.article_no))
+    return sorted(articles, key=lambda art: article_sort_key(art.article_no))
 
 
 # Regexes for Chinese statutory cross-references

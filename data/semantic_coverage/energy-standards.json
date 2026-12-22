@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_07_011",
+    "article": "10",
+    "module": "CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits",
+    "theorem": "CnLaw.Semantics.EnergyStandards.energy_local_mandate"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits",
+    "theorem": "CnLaw.Semantics.EnergyStandards.energy_fee_conditions"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits",
+    "theorem": "CnLaw.Semantics.EnergyStandards.energy_approval_exception"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits",
+    "theorem": "CnLaw.Semantics.EnergyStandards.energy_submission_result"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits",
+    "theorem": "CnLaw.Semantics.EnergyStandards.energy_building_basis"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits",
+    "theorem": "CnLaw.Semantics.EnergyStandards.energy_dual_filing"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits",
+    "theorem": "CnLaw.Semantics.EnergyStandards.energy_special_filing"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits",
+    "theorem": "CnLaw.Semantics.EnergyStandards.energy_quota_comparison"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits",
+    "theorem": "CnLaw.Semantics.EnergyStandards.energy_quota_neighbors"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits",
+    "theorem": "CnLaw.Semantics.EnergyStandards.energy_quota_missing"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits",
+    "theorem": "CnLaw.Semantics.EnergyStandards.energy_object_bars"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits",
+    "theorem": "CnLaw.Semantics.EnergyStandards.energy_equipment_split"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits",
+    "theorem": "CnLaw.Semantics.EnergyStandards.energy_category_missing"
+  }
+]

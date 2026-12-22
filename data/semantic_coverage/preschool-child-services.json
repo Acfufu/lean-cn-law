@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_04_080",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.Preschool.ChildServices",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.ChildServices.preschool_service_results"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.Preschool.ChildServices",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.ChildServices.preschool_free_access_insufficient"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.Preschool.ChildServices",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.ChildServices.preschool_activity_prohibition"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.Preschool.ChildServices",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.ChildServices.preschool_suitable_activity"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.Preschool.ChildServices",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.ChildServices.preschool_digital_duties"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.Preschool.ChildServices",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.ChildServices.preschool_digital_complete"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.Preschool.ChildServices",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.ChildServices.preschool_information_results"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.Preschool.ChildServices",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.ChildServices.preschool_other_processing"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.Preschool.ChildServices",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.ChildServices.preschool_guidance_scope"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.Preschool.ChildServices",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.ChildServices.preschool_guidance_target"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Preschool.ChildServices",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.ChildServices.preschool_committee_powers"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Preschool.ChildServices",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.ChildServices.preschool_committee_overlap"
+  }
+]

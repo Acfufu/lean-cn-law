@@ -1,5 +1,7 @@
 import Std
 import CnLaw.Kernel.Interpretation
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # SaleTitleDefense
@@ -25,6 +27,7 @@ namespace CnLaw.Semantics.SaleTitleDefense
 open CnLaw.Interpretation
 
 /-- Facts concerning the relevant third-party right in a sale. -/
+@[legal_model]
 structure TitleFacts where
   statutoryException : Bool
   knewAtContract : Bool
@@ -35,15 +38,18 @@ structure TitleFacts where
   deriving DecidableEq, Repr
 
 /-- Article 612, before applying Article 613. -/
+@[legal_model]
 def defaultTitleDuty (f : TitleFacts) : Prop :=
   f.statutoryException = false
 
 /-- Article 613: actual or constructive knowledge at contracting. -/
+@[legal_model]
 def knowledgeExemption (f : TitleFacts) : Prop :=
   f.knewAtContract = true ∨
   f.shouldKnowAtContract = true
 
 /-- Combined statutory title-warranty duty. -/
+@[legal_model]
 def titleDuty (f : TitleFacts) : Prop :=
   defaultTitleDuty f ∧ ¬ knowledgeExemption f
 
@@ -52,6 +58,7 @@ def titleDuty (f : TitleFacts) : Prop :=
 This is not a determination of contract validity,
 damages, termination, or proprietary consequences.
 -/
+@[legal_model]
 def titleBreach (f : TitleFacts) : Prop :=
   titleDuty f ∧
   f.delivered = true ∧
@@ -146,6 +153,7 @@ correspondingFen is the externally assessed corresponding
 price exposure, before intersection with dueFen.
 requestedFen is the proposed suspended payment.
 -/
+@[legal_model]
 structure SuspensionFacts where
   title : TitleFacts
   exactEvidence : Bool
@@ -160,6 +168,7 @@ structure SuspensionFacts where
 No automatic incorporation of Article 613's exemption
 is made in this branch.
 -/
+@[legal_model]
 def art614Literal (s : SuspensionFacts) : Prop :=
   s.exactEvidence = true ∧
   s.appropriateSecurity = false ∧
@@ -172,6 +181,7 @@ def art614Literal (s : SuspensionFacts) : Prop :=
 A nonpositive cap admits no positive suspension.
 It is not a judicial valuation formula.
 -/
+@[legal_model]
 def suspensionCap (s : SuspensionFacts) : Int :=
   if s.correspondingFen ≤ s.dueFen then
     s.correspondingFen
@@ -293,15 +303,18 @@ an authoritative or currently accepted interpretation.
 -/
 
 /-- Hypothesis linking the defense to the combined title duty. -/
+@[legal_model]
 def dutyLinkedSuspension (s : SuspensionFacts) : Prop :=
   art614Literal s ∧ titleDuty s.title
 
 /-- Shared comparison domain; not an extra statutory condition. -/
+@[legal_model]
 def reviewDomain (s : SuspensionFacts) : Prop :=
   0 ≤ s.dueFen ∧
   0 ≤ s.correspondingFen ∧
   0 < s.requestedFen
 
+@[legal_model]
 def literalCandidate : Candidate SuspensionFacts where
   id := "sale-title-defense-literal-unverified"
   provisionId := "cn_03_001:614"
@@ -315,6 +328,7 @@ def literalCandidate : Candidate SuspensionFacts where
   applies := reviewDomain
   holds := art614Literal
 
+@[legal_model]
 def dutyLinkedCandidate : Candidate SuspensionFacts where
   id := "sale-title-defense-duty-linked-unverified"
   provisionId := "cn_03_001:614"
@@ -328,6 +342,7 @@ def dutyLinkedCandidate : Candidate SuspensionFacts where
   applies := reviewDomain
   holds := dutyLinkedSuspension
 
+@[legal_auxiliary "第612—614条对比核验的固定基准测试样本，不构成额外法律判断"]
 private def reviewBase : SuspensionFacts where
   title := {
     statutoryException := false
@@ -343,10 +358,12 @@ private def reviewBase : SuspensionFacts where
   correspondingFen := 300
   requestedFen := 200
 
+@[legal_auxiliary "第613条订约时明知反例的固定测试样本，不构成额外法律判断"]
 private def knowledgeWitness : SuspensionFacts :=
   { reviewBase with
     title := { reviewBase.title with knewAtContract := true } }
 
+@[legal_auxiliary "第612条法律另有规定例外反例的固定测试样本，不构成额外法律判断"]
 private def statutoryWitness : SuspensionFacts :=
   { reviewBase with
     title := { reviewBase.title with statutoryException := true } }
@@ -402,5 +419,123 @@ theorem candidates_not_current :
     literalCandidate.isCurrent = false ∧
     dutyLinkedCandidate.isCurrent = false := by
   exact ⟨rfl, rfl⟩
+
+/-! ## 法源绑定与逐条原文—规则机器核验投影（NormVerify：《民法典》第 612、613、614 条） -/
+
+open CnLaw CnLaw.LegalModel
+
+@[legal_model] def titleWarrantyBinding :
+    LegalModel ((TitleFacts → Prop) × (TitleFacts → Prop) × (TitleFacts → Prop) × (TitleFacts → Prop)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 612, "1"⟩,
+      "出卖人就交付的标的物，负有保证第三人对该标的物不享有任何权利的义务，但是法律另有规定的除外。"⟩
+    "第612条确立出卖人权利瑕疵担保义务及法律另有规定的例外，第613条规定买受人订约时明知或应知时的免责。"
+    "仅刻画权利瑕疵担保义务及其免责边界，不裁断合同效力、解除或赔偿数额。"
+    (defaultTitleDuty, knowledgeExemption, titleDuty, titleBreach)
+    (methods := [.literal, .systematic])
+    (supporting := [
+      .related ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 613, "1"⟩,
+        "买受人订立合同时知道或者应当知道第三人对买卖的标的物享有权利的，出卖人不承担前条规定的义务。"⟩ "第613条买受人订约时知道或应当知道的免责条件。"])
+    (externalFacts := ["法律另有规定、订立合同时买受人知情状态、交付与第三人权利存在事实。"])
+
+@[legal_model] def paymentSuspensionBinding :
+    LegalModel ((SuspensionFacts → Prop) × (SuspensionFacts → Int) × (SuspensionFacts → Prop) ×
+      (SuspensionFacts → Prop) × Candidate SuspensionFacts × Candidate SuspensionFacts) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 614, "1"⟩,
+      "买受人有确切证据证明第三人对标的物享有权利的，可以中止支付相应的价款，但是出卖人提供适当担保的除外。"⟩
+    "第614条规定买受人有确切证据证明第三人享有权利时可中止支付相应价款，出卖人提供适当担保除外；并列保留与第612/613条衔接的待复核候选解释。"
+    "两个对比候选均处于未确认状态，不替代权威司法解释。"
+    (art614Literal, suspensionCap, dutyLinkedSuspension, reviewDomain, literalCandidate, dutyLinkedCandidate)
+    (methods := [.literal, .systematic])
+    (externalFacts := ["确切证据、适当担保及相应价款数额。"])
+
+/-- 《民法典》第 612、613、614 条（出卖人权利瑕疵担保、知情免责与中止支付价款）规范要素。 -/
+@[legal_model, legal_non_action]
+inductive SaleTitleNormClause where
+  | art612SellerActor
+  | art612DeliveredGoodsCond
+  | art612WarrantyDuty
+  | art612StatutoryException
+  | art613BuyerKnowledgeCond
+  | art613SellerExempt
+  | art614BuyerExactEvidenceCond
+  | art614SuspendPaymentPermission
+  | art614AppropriateSecurityException
+  deriving DecidableEq, Repr
+
+@[legal_model] def art612Clauses : LegalModel (List SaleTitleNormClause) :=
+  titleWarrantyBinding.withExpected
+    [.art612SellerActor, .art612DeliveredGoodsCond, .art612WarrantyDuty, .art612StatutoryException]
+    "第612条规定出卖人就交付的标的物负有权利瑕疵担保义务，法律另有规定除外。"
+    "对应全国库第612条第1款义务记录。"
+
+@[legal_model] def art612Mapping : EnumerationMapping art612Clauses :=
+  art612Clauses.mapAtoms
+    [("出卖人", .art612SellerActor),
+     ("就交付的标的物", .art612DeliveredGoodsCond),
+     ("负有保证第三人对该标的物不享有任何权利的义务", .art612WarrantyDuty),
+     ("但是法律另有规定的除外", .art612StatutoryException)]
+
+@[norm_projection] def art612Projection : EnumerationProjection art612Clauses :=
+  art612Mapping.statement .duty "出卖人"
+    (prerequisites := ["就交付的标的物"])
+    (exceptions := ["法律另有规定"])
+    (decode := fun text => do
+      let core ← art612Mapping.decodeWrapped "负有" "的义务" text
+      let actor ← art612Mapping.decode "出卖人"
+      let cond ← art612Mapping.decode "就交付的标的物"
+      let exc ← art612Mapping.decode "但是法律另有规定的除外"
+      return actor ++ cond ++ core ++ exc)
+    (variants := [(fun t => t.replace "任何权利" "所有权", none)])
+    (wrongActors := ["买受人"])
+
+@[legal_model] def art613Clauses : LegalModel (List SaleTitleNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 613, "1"⟩,
+      "买受人订立合同时知道或者应当知道第三人对买卖的标的物享有权利的，出卖人不承担前条规定的义务。"⟩
+    "第613条规定买受人订约时知道或应当知道第三人享有权利时出卖人免除权利瑕疵担保义务。"
+    "对应全国库第613条第1款免责记录。"
+    [.art613BuyerKnowledgeCond, .art613SellerExempt]
+
+@[legal_model] def art613Mapping : EnumerationMapping art613Clauses :=
+  art613Clauses.mapAtoms
+    [("买受人订立合同时知道或者应当知道第三人对买卖的标的物享有权利的", .art613BuyerKnowledgeCond),
+     ("出卖人不承担前条规定的义务", .art613SellerExempt)]
+
+@[norm_projection] def art613Projection : EnumerationProjection art613Clauses :=
+  art613Mapping.statement .exemption "出卖人"
+    (prerequisites := ["买受人订立合同时知道或者应当知道第三人对买卖的标的物享有权利"])
+    (proceduralTiming := some "订立合同时")
+    (decode := fun text => do
+      let core ← art613Mapping.decodeWrapped "出卖人" "" text
+      let cond ← art613Mapping.decode "买受人订立合同时知道或者应当知道第三人对买卖的标的物享有权利的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "不承担" "加重承担", none)])
+    (wrongActors := ["买受人"])
+
+@[legal_model] def art614Clauses : LegalModel (List SaleTitleNormClause) :=
+  paymentSuspensionBinding.withExpected
+    [.art614BuyerExactEvidenceCond, .art614SuspendPaymentPermission, .art614AppropriateSecurityException]
+    "第614条规定买受人有确切证据证明第三人享有权利时可中止支付相应价款，出卖人提供适当担保除外。"
+    "对应全国库第614条第1款许可记录。"
+
+@[legal_model] def art614Mapping : EnumerationMapping art614Clauses :=
+  art614Clauses.mapAtoms
+    [("买受人有确切证据证明第三人对标的物享有权利的", .art614BuyerExactEvidenceCond),
+     ("可以中止支付相应的价款", .art614SuspendPaymentPermission),
+     ("但是出卖人提供适当担保的除外", .art614AppropriateSecurityException)]
+
+@[norm_projection] def art614Projection : EnumerationProjection art614Clauses :=
+  art614Mapping.statement .permission "买受人"
+    (prerequisites := ["买受人有确切证据证明第三人对标的物享有权利"])
+    (exceptions := ["出卖人提供适当担保"])
+    (decode := fun text => do
+      let core ← art614Mapping.decode text
+      let cond ← art614Mapping.decode "买受人有确切证据证明第三人对标的物享有权利的"
+      let exc ← art614Mapping.decode "但是出卖人提供适当担保的除外"
+      return cond ++ core ++ exc)
+    (variants := [(fun t => t.replace "相应的价款" "全部合同违约金", none)])
+    (wrongActors := ["出卖人"])
 
 end CnLaw.Semantics.SaleTitleDefense

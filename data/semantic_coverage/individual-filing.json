@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_05_002",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art10_listed_iff"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art10_wages_only"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_month_rollover"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_same_year"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_month_missing"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_wages_due_iff"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_wages_link"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_no_notice"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_notice_iff"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_unknown_notice"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_invalid_receipt"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_window_iff"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_outside_iff"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_foreign_distinction"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_december_cases"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_window_cases"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_window_missing_iff"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualFiling.art13_foreign_cases"
+  }
+]

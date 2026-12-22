@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_09_002",
+    "article": "18",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_review_basis"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "19",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_liberty_alternatives"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_property_pair"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_distinct_grounds"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "21",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_two_counts"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "21",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_partial_counts"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "21",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_inconsistent_register"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "21",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_one_two_three"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "22",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_initial_transfer"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "22",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_recipient_duties"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "22",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_no_second_transfer"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_special_inability"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_common_superior"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_consultation_before_referral"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_superior_power"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_lower_request"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_independent_hearing"
+  }
+]

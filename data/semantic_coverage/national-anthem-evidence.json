@@ -1,0 +1,56 @@
+[
+ {
+  "law_id": "cn_02_042",
+  "article": "4",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.required_negated_iff"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "4",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.omission_negated_iff"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "4",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.ordinary_agenda"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "6",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.manner_negated_iff"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "6",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.lyrics_mismatch_tracks_performance"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "10",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.version_negated_iff"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "10",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.missing_performance_evidence"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "10",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.recording_decides_at_flag_raising"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "10",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.standard_score_does_not_excuse_manner"
+ }
+]

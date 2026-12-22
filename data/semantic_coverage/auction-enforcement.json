@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_03_011",
+    "article": "60",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Enforcement",
+    "theorem": "CnLaw.Semantics.Auction.Enforcement.auction_permit_test"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "60",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Enforcement",
+    "theorem": "CnLaw.Semantics.Auction.Enforcement.auction_zero_gains"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Enforcement",
+    "theorem": "CnLaw.Semantics.Auction.Enforcement.auction_insider_routes"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Enforcement",
+    "theorem": "CnLaw.Semantics.Auction.Enforcement.auction_revocation_test"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "63",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Enforcement",
+    "theorem": "CnLaw.Semantics.Auction.Enforcement.auction_own_asset_test"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "64",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Enforcement",
+    "theorem": "CnLaw.Semantics.Auction.Enforcement.auction_principal_routes"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "64",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Enforcement",
+    "theorem": "CnLaw.Semantics.Auction.Enforcement.auction_price_ceiling"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "64",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Enforcement",
+    "theorem": "CnLaw.Semantics.Auction.Enforcement.auction_price_neighbors"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Enforcement",
+    "theorem": "CnLaw.Semantics.Auction.Enforcement.auction_collusion_harm"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Enforcement",
+    "theorem": "CnLaw.Semantics.Auction.Enforcement.auction_collection_test"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Enforcement",
+    "theorem": "CnLaw.Semantics.Auction.Enforcement.auction_multiple_exact"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Enforcement",
+    "theorem": "CnLaw.Semantics.Auction.Enforcement.auction_multiple_neighbors"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Enforcement",
+    "theorem": "CnLaw.Semantics.Auction.Enforcement.auction_missing_bases"
+  }
+]

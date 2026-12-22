@@ -1,0 +1,68 @@
+[
+ {
+  "law_id": "cn_07_004",
+  "article": "31",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.early_application_excluded_iff"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "32",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.issuer_insufficient_iff"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "32",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.issuer_sufficient_iff"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "32",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.foreign_breach_excluded_iff"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "33",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.eligibility_passed_iff"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "33",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.eligibility_failed_iff"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "33",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.local_check_failed_iff"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "33",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.missing_nationality_pending"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "34",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.terms_failed_iff"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "35",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.outside_zone_excluded_iff"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "36",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.inspection_breach_excluded_iff"
+ }
+]

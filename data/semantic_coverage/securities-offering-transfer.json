@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.premium_pricing_omission"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.placement_ratio_exact"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.agency_failure_test"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.agency_missing_counts"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.agency_seventy_neighbors"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.failed_issue_refund_balance"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.underwriting_filing_both"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.underwriting_method_pending"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.unsuccessful_still_files"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.sale_issuance_delivery"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.statutory_lockup_test"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.delivery_does_not_lift_lockup"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.venue_unknown_kind"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.exchange_listing_split"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.national_venue_approval"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer",
+    "theorem": "CnLaw.Semantics.Securities.OfferingAndTransfer.regional_equity_market_split"
+  }
+]

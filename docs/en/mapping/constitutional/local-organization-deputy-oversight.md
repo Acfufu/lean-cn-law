@@ -1,0 +1,19 @@
+## Deliberation, investigations and safeguards for local people's congress deputies
+
+Module `CnLaw.Semantics.Constitutional.LocalOrganization.DeputyOversight`, namespace `CnLaw.Semantics.LocalOrganization.DeputyOversight`.
+
+The [Organic Law of the Local People's Congresses and Local People's Governments of the People's Republic of China](https://rd.yj.gov.cn/col/col1339764/art/2026/art_76f0d21e9956457486ce3d09fb00405c.html) (`cn_02_001`) was amended for the sixth time on 2022-03-11, [effective 2022-03-12](https://www.court.gov.cn/zixun/xiangqing/350581.html). The quoted passages match the fixed mirror `lexifina/china-law@8cfb75cf/法律/地方各级人民代表大会和地方各级人民政府组织法`. Checked on 2026-12-19. The [national list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf) lists this edition. A search for amending decisions after 2026-08-28 found no later amendment to this law.
+
+| Provision | Boundary tested | Proof |
+| --- | --- | --- |
+| 23(1) | During deliberation of a motion, a deputy may question the relevant local state organ. Until the deputy asks, the organ has no duty under this provision to send someone to explain. | `deputy_inquiry_stages` |
+| 35(1)(2) | For a special committee's motion to the presidium or standing committee, competence of either the congress or its standing committee suffices only if the subject also concerns the special committee. Only subject matter is tested. | `special_committee_motion_scope` |
+| 36(1)–(2) | At or above county level, the presidium can independently propose an investigation committee on a specific issue. Written joint proposals count distinct deputies against all deputies. One tenth is inclusive. With 100 deputies, 9 fall short and 10 or 11 suffice. With 101 deputies, at least 11 must sign. | `investigation_written_count`, `investigation_tenth_neighbors` |
+| 36(2) | A zero total, excess signatures or missing counts leave the signature route unresolved. A presidium proposal still suffices at this stage. The presidium must then refer the matter and the plenary must decide to form the committee. | `investigation_unverified_count`, `investigation_decision_steps` |
+| 39(1) | For a deputy at a congress meeting, speech and voting each carry protection from legal liability. An unidentified act at the meeting remains unresolved. Failure to match this combination cannot establish liability. | `deputy_meeting_acts`, `deputy_missing_act` |
+| 40(1) | For a deputy at or above county level, check permission separately for arrest or criminal trial. The presidium gives permission in session and the standing committee in recess. If session status is unknown and the answers differ, permission remains unresolved. Permission alone cannot establish lawfulness. | `deputy_permission_by_session` |
+| 40(1) | Detention in flagrante delicto independently triggers the detaining public security organ's duty to report immediately to the presidium or standing committee at that level. Failure requires that the organ made no immediate report to either. Timeliness is assessed externally. | `deputy_detention_reporting` |
+| 41(1) | Attendance and performance of representative duties are read as separate occasions. Duties during recess can qualify, subject to a need for round-trip travel expenses. Amounts, other facilities and subsidies are outside scope. | `deputy_travel_need` |
+| All | An ineligible or unverified actor yields an unresolved result at each entry point. | `oversight_unverified_capacity` |
+
+Conflicting evidence about the same fact is supplied as unresolved. A known missing prerequisite can defeat a route, while an independent sufficient ground can establish a condition. The plenary decision is externally verified. The model does not reassess quorum or voting validity, formal interpellation or removal proceedings.

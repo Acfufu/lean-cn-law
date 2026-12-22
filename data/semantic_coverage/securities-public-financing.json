@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_sponsor_routes"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_sponsor_unknown"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_formation_files"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_formation_omission"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_share_files"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_underwriting_without_appointment"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_interest_exact"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_interest_neighbors"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_interest_missing"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_bond_filing_components"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_bond_base_complete"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_repeat_bond_barred"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_repeat_bond_clear"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_profit_cannot_cure"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing",
+    "theorem": "CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_scope_unconfirmed"
+  }
+]

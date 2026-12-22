@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability",
+    "theorem": "CnLaw.Semantics.CriminalAccompliceLiability.art27_accessory_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability",
+    "theorem": "CnLaw.Semantics.CriminalAccompliceLiability.art27_range_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability",
+    "theorem": "CnLaw.Semantics.CriminalAccompliceLiability.art27_range_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability",
+    "theorem": "CnLaw.Semantics.CriminalAccompliceLiability.art27_art28_range_comparison"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "28",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability",
+    "theorem": "CnLaw.Semantics.CriminalAccompliceLiability.art28_coerced_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "28",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability",
+    "theorem": "CnLaw.Semantics.CriminalAccompliceLiability.art28_disposition_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "29",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability",
+    "theorem": "CnLaw.Semantics.CriminalAccompliceLiability.art29_instigator_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "29",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability",
+    "theorem": "CnLaw.Semantics.CriminalAccompliceLiability.art29_minor_aggravation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "29",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability",
+    "theorem": "CnLaw.Semantics.CriminalAccompliceLiability.art29_no_crime_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "29",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability",
+    "theorem": "CnLaw.Semantics.CriminalAccompliceLiability.art29_aggravation_and_leniency_coexist"
+  }
+]

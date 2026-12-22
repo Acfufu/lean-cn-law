@@ -1,0 +1,74 @@
+[
+ {
+  "law_id": "cn_05_006",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence",
+  "theorem": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.chapter_negated_iff"
+ },
+ {
+  "law_id": "cn_05_006",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence",
+  "theorem": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.civil_route_bounds"
+ },
+ {
+  "law_id": "cn_05_006",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence",
+  "theorem": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.no_route_with_unknown_scope_iff"
+ },
+ {
+  "law_id": "cn_05_006",
+  "article": "46",
+  "module": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence",
+  "theorem": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.ordinary_exemption_negated_iff"
+ },
+ {
+  "law_id": "cn_05_006",
+  "article": "47",
+  "module": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence",
+  "theorem": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.limit_bar_negated_iff"
+ },
+ {
+  "law_id": "cn_05_006",
+  "article": "48",
+  "module": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence",
+  "theorem": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.recorded_exemption_negated_iff"
+ },
+ {
+  "law_id": "cn_05_006",
+  "article": "49",
+  "module": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence",
+  "theorem": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.inquiry_bounds"
+ },
+ {
+  "law_id": "cn_05_006",
+  "article": "49",
+  "module": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence",
+  "theorem": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.reply_window_and_referral"
+ },
+ {
+  "law_id": "cn_05_006",
+  "article": "49",
+  "module": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence",
+  "theorem": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.lapse_negated_iff"
+ },
+ {
+  "law_id": "cn_05_006",
+  "article": "50",
+  "module": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence",
+  "theorem": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.remittance_inquiry_bounds"
+ },
+ {
+  "law_id": "cn_05_006",
+  "article": "50",
+  "module": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence",
+  "theorem": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.refund_bounds"
+ },
+ {
+  "law_id": "cn_05_006",
+  "article": "50",
+  "module": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence",
+  "theorem": "CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.inquiry_without_refund_iff"
+ }
+]

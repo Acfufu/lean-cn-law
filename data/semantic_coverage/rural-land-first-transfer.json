@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_03_017",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralLand.FirstTransfer",
+    "theorem": "CnLaw.Semantics.RuralLand.FirstTransfer.assignment_iff"
+  },
+  {
+    "law_id": "cn_03_017",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralLand.FirstTransfer",
+    "theorem": "CnLaw.Semantics.RuralLand.FirstTransfer.filing_iff"
+  },
+  {
+    "law_id": "cn_03_017",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralLand.FirstTransfer",
+    "theorem": "CnLaw.Semantics.RuralLand.FirstTransfer.feasible_iff"
+  },
+  {
+    "law_id": "cn_03_017",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralLand.FirstTransfer",
+    "theorem": "CnLaw.Semantics.RuralLand.FirstTransfer.result_iff"
+  },
+  {
+    "law_id": "cn_03_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralLand.FirstTransfer",
+    "theorem": "CnLaw.Semantics.RuralLand.FirstTransfer.five_requires_writing"
+  },
+  {
+    "law_id": "cn_03_017",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralLand.FirstTransfer",
+    "theorem": "CnLaw.Semantics.RuralLand.FirstTransfer.ends_iff"
+  }
+]

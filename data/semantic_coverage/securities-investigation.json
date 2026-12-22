@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "171",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral.securities_decision_publicity"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "172",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral.securities_formalities_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "172",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral.securities_standalone_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "172",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral.securities_staff_levels"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "172",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral.securities_refusal_ground"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "173",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral.securities_no_refusal_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "173",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral.securities_document_readings"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "174",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral.securities_penalty_publicity"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "175",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral.securities_department_duty"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "177",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral.securities_overseas_consent"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "177",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral.securities_overseas_pending"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "178",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral.securities_judicial_referral"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "178",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral.securities_supervisory_referral"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "178",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral.securities_concurrent_grounds"
+  }
+]

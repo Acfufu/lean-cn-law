@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_03_011",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_transfer_trigger"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_bidder_scope"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_offer_effect"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_offer_neighbors"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_buyer_scope"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_participant_to_buyer"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_default_routes"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_resale_missing"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_resale_unconfirmed"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_resale_duties"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_shortfall_exact"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_shortfall_neighbors"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_storage_causation"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_claim_independent"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_review_unresolved"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.BidAndResale",
+    "theorem": "CnLaw.Semantics.Auction.BidAndResale.auction_review_routes"
+  }
+]

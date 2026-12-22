@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 STAGES = {
     "topic": (
         ("sync_registry.py", "--check-topic"),
+        ("defect_findings.py", "--check"),
         ("build_defect_ledger.py", "--check-topic"),
         ("verification/repo_layout.py", "--check"),
     ),

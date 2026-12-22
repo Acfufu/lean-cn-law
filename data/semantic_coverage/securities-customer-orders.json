@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "132",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesBrokerage.CustomerOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.CustomerOrders.broker_record_omission_iff"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "133",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesBrokerage.CustomerOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.CustomerOrders.broker_unfilled_custody"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "132",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesBrokerage.CustomerOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.CustomerOrders.broker_order_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "133",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesBrokerage.CustomerOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.CustomerOrders.broker_statement_checks"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "134",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesBrokerage.CustomerOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.CustomerOrders.broker_direct_access_iff"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "135",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesBrokerage.CustomerOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.CustomerOrders.broker_customer_promise_iff"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "136",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesBrokerage.CustomerOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.CustomerOrders.broker_private_order_iff"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "134",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesBrokerage.CustomerOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.CustomerOrders.broker_unverified_capacity"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "137",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesBrokerage.CustomerOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.CustomerOrders.broker_retention_years"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "137",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesBrokerage.CustomerOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.CustomerOrders.broker_term_unknown"
+  }
+]

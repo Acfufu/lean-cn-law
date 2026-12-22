@@ -1,0 +1,56 @@
+[
+ {
+  "law_id": "cn_05_021",
+  "article": "34",
+  "module": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.scope_excluded"
+ },
+ {
+  "law_id": "cn_05_021",
+  "article": "35",
+  "module": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.bar_excluded"
+ },
+ {
+  "law_id": "cn_05_021",
+  "article": "34",
+  "module": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.request_excluded"
+ },
+ {
+  "law_id": "cn_05_021",
+  "article": "34",
+  "module": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.cooperation_excluded"
+ },
+ {
+  "law_id": "cn_05_021",
+  "article": "36",
+  "module": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.inspection_excluded"
+ },
+ {
+  "law_id": "cn_05_021",
+  "article": "47",
+  "module": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.correction_excluded"
+ },
+ {
+  "law_id": "cn_05_021",
+  "article": "47",
+  "module": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.refusal_tracks_sufficiency"
+ },
+ {
+  "law_id": "cn_05_021",
+  "article": "47",
+  "module": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.bar_preserves_obstruction"
+ },
+ {
+  "law_id": "cn_05_021",
+  "article": "35",
+  "module": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.separate_verification"
+ }
+]

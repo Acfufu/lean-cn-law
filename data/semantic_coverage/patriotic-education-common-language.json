@@ -1,0 +1,350 @@
+[
+  {
+    "law_id": "cn_02_053",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples.art1_purpose_requires_constitutional_basis"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples.art2_universal_scope_required"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples.art3_guidance_conjunction"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples.art4_governance_pattern_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples.art5_principles_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples.art6_item9_requires_patriotic_spirit"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples.art6_enumerated_item_sufficient"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples.art7_five_identifications_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples.art8_culture_conjunction"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples.art9_exclusionary_conduct_fails"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples.art10_national_day_calendar_boundary"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors.art11_central_remit_boundary"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors.art12_county_threshold_and_military_dual_basis"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors.art13_mass_org_target_required"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors.art14_rule_of_law_security_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors.art15_school_vs_other_institution"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors.art16_school_practice_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors.art17_guardian_duty_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors.art17_guardian_outside_art39_unit_scope"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors.art18_public_official_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors.art19_two_tier_unit_boundary"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors.art20_grassroots_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors.art21_social_group_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors.art22_encouragement_vs_mandatory_duty"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors.art23_compatriot_routing_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport.art24_central_provincial_only"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport.art12_art24_art25_art34_tier_asymmetry"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport.art25_county_threshold_both_paragraphs"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport.art26_base_and_venue_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport.art27_honor_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport.art28_county_and_ritual_required"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport.art29_festival_activity_boundary"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport.art31_media_duty_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport.art32_online_provider_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport.art33_lawful_and_reward_boundary"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport.art34_central_designation_vs_all_level_free_opening"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport.art35_artwork_support_boundary"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport.art36_youth_content_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples.art1_purpose_requires_constitution"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples.art2_definition_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples.art3_promotion_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples.art4_obstruction_violation_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples.art5_five_favorable_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples.art6_state_mandate_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples.art7_county_budget_vs_all_level_promotion"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples.art8_reward_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples.art8_invalid_date_undetermined"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples.art8_publicity_week_disagreeOn_2026"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples.art9_minority_language_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective.art20_pinyin_domains_and_elementary_boundary"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective.art22_intl_chinese_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective.art23_system_industry_boundary"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective.art24_territorial_jurisdiction_boundary"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective.art15_art25_market_regulation_scope_asymmetry"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective.art26_exclusive_promulgation_boundary"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective.art27_translation_review_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective.art28_chapter2_scope_and_deadline_gap"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective",
+    "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective.art32_effective_date_boundary"
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_044",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_posting_prohibition"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_posting_breach"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_unposted_ban"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_duty_standards"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_failed_but_equipped"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_recusal_required"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_recusal_negative"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_other_relation_only"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_complaint_receipt"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_quota_forms"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_appraisal_independent"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_correction_trigger"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_release_scope"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_minor_route"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_release_steps"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards",
+    "theorem": "CnLaw.Semantics.RoadTraffic.EnforcementSafeguards.traffic_warning_pending"
+  }
+]

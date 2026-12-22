@@ -1,6 +1,7 @@
 import Std
 import CnLaw.Kernel.Interpretation
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # Warehouse urgency under Article 913 of the PRC Civil Code
@@ -631,5 +632,118 @@ example : DisagreeOn damageTrigger demandCandidateBinding.expected.holds
 
 example : DisagreeOn damageTrigger postCandidateBinding.expected.holds
     authorizedPostCandidateBinding.expected.holds := post_disagreement
+
+/-! ## 逐条原文—规则机器核验投影（NormVerify：《民法典》第 912、913 条） -/
+
+open CnLaw.LegalModel
+
+/-- 《民法典》第 912、913 条仓储物损坏一般通知、危及安全催告与紧急处置及事后通知规范要素。 -/
+@[legal_model, legal_non_action]
+inductive WarehouseUrgencyNormClause where
+  | art912DamageDiscoveryCond
+  | art912TimelyNoticeDuty
+  | art913DangerDiscoveryCond
+  | art913DemandNecessaryDisposition
+  | art913UrgencyCond
+  | art913EmergencyNecessaryDisposition
+  | art913PostNoticeProviso
+  | art913PostTimelyNoticeDuty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art912Clauses : CnLaw.LegalModel (List WarehouseUrgencyNormClause) :=
+  sourceArt912.literalModel
+    "第912条规定保管人发现入库仓储物有变质或其他损坏时应当及时通知存货人或仓单持有人。"
+    "对应本模块 noticeDutyBinding 与 properNoticeBinding。"
+    [.art912DamageDiscoveryCond, .art912TimelyNoticeDuty]
+
+@[legal_model] def art912ClausesMapping : EnumerationMapping art912Clauses :=
+  art912Clauses.mapAtoms
+    [("保管人发现入库仓储物有变质或者其他损坏的", .art912DamageDiscoveryCond),
+     ("应当及时通知存货人或者仓单持有人", .art912TimelyNoticeDuty)]
+
+@[norm_projection] def art912Projection : EnumerationProjection art912Clauses :=
+  art912ClausesMapping.statement .duty "保管人"
+    (prerequisites := ["发现入库仓储物有变质或者其他损坏"])
+    (proceduralTiming := some "发现时")
+    (decode := fun text => do
+      let core ← art912ClausesMapping.decodeWrapped "应当" "" text
+      let cond ← art912ClausesMapping.decode "保管人发现入库仓储物有变质或者其他损坏的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "仓单持有人" "承运人", none)])
+    (wrongActors := ["存货人"])
+
+@[legal_model] def art913r0Clauses : CnLaw.LegalModel (List WarehouseUrgencyNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 913, "1"⟩,
+      "保管人发现入库仓储物有变质或者其他损坏，危及其他仓储物的安全和正常保管的，应当催告存货人或者仓单持有人作出必要的处置。"⟩
+    "第913条第1句规定危及其他仓储物安全和正常保管时保管人应当催告作出必要处置。"
+    "对应本模块 demandDutyBinding 与 properDemandBinding。"
+    [.art913DangerDiscoveryCond, .art913DemandNecessaryDisposition]
+
+@[legal_model] def art913r0Mapping : EnumerationMapping art913r0Clauses :=
+  art913r0Clauses.mapAtoms
+    [("保管人发现入库仓储物有变质或者其他损坏，危及其他仓储物的安全和正常保管的", .art913DangerDiscoveryCond),
+     ("应当催告存货人或者仓单持有人作出必要的处置", .art913DemandNecessaryDisposition)]
+
+@[norm_projection] def art913r0Projection : EnumerationProjection art913r0Clauses :=
+  art913r0Mapping.statement .duty "保管人"
+    (prerequisites := ["发现入库仓储物有变质或者其他损坏，危及其他仓储物的安全和正常保管"])
+    (decode := fun text => do
+      let core ← art913r0Mapping.decodeWrapped "应当" "" text
+      let cond ← art913r0Mapping.decode "保管人发现入库仓储物有变质或者其他损坏，危及其他仓储物的安全和正常保管的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "必要的处置" "任意处置", none)])
+    (wrongActors := ["存货人"])
+
+@[legal_model] def art913r1Clauses : CnLaw.LegalModel (List WarehouseUrgencyNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 913, "1"⟩,
+      "因情况紧急，保管人可以作出必要的处置；但是，事后应当将该情况及时通知存货人或者仓单持有人。"⟩
+    "第913条第2句规定因情况紧急保管人可以作出必要的处置，并附带事后及时通知但书。"
+    "对应本模块 emergencyPermissionBinding；但书义务另由 art913r2Projection 独立核验。"
+    [.art913UrgencyCond, .art913EmergencyNecessaryDisposition, .art913PostNoticeProviso, .art913PostTimelyNoticeDuty]
+
+@[legal_model] def art913r1Mapping : EnumerationMapping art913r1Clauses :=
+  art913r1Clauses.mapAtoms
+    [("因情况紧急", .art913UrgencyCond),
+     ("保管人可以作出必要的处置", .art913EmergencyNecessaryDisposition),
+     ("但是", .art913PostNoticeProviso),
+     ("事后应当将该情况及时通知存货人或者仓单持有人", .art913PostTimelyNoticeDuty)]
+
+@[norm_projection] def art913r1Projection : EnumerationProjection art913r1Clauses :=
+  art913r1Mapping.statement .permission "保管人"
+    (prerequisites := ["因情况紧急"])
+    (decode := fun text => do
+      let core ← art913r1Mapping.decodeWrapped "保管人可以" "" text
+      let cond ← art913r1Mapping.decode "因情况紧急"
+      let prov ← art913r1Mapping.decode "但是"
+      let post ← art913r1Mapping.decode "事后应当将该情况及时通知存货人或者仓单持有人"
+      return cond ++ core ++ prov ++ post)
+    (variants := [(fun t => t.replace "必要的处置" "随意销毁", none)])
+    (wrongActors := ["存货人"])
+
+@[legal_model] def art913r2Clauses : CnLaw.LegalModel (List WarehouseUrgencyNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 913, "1"⟩,
+      "但是，事后应当将该情况及时通知存货人或者仓单持有人。"⟩
+    "第913条第2句但书规定紧急处置后应当将该情况及时通知存货人或者仓单持有人。"
+    "对应本模块 postDutyBinding、authorizedPostDutyBinding 与 properPostBinding。"
+    [.art913PostNoticeProviso, .art913PostTimelyNoticeDuty]
+
+@[legal_model] def art913r2Mapping : EnumerationMapping art913r2Clauses :=
+  art913r2Clauses.mapAtoms
+    [("但是", .art913PostNoticeProviso),
+     ("事后应当将该情况及时通知存货人或者仓单持有人", .art913PostTimelyNoticeDuty)]
+
+@[norm_projection] def art913r2Projection : EnumerationProjection art913r2Clauses :=
+  art913r2Mapping.statement .duty "保管人"
+    (prerequisites := ["作出必要的处置后"])
+    (proceduralTiming := some "事后及时")
+    (decode := fun text => do
+      let core ← art913r2Mapping.decodeWrapped "事后应当" "" text
+      let prov ← art913r2Mapping.decode "但是"
+      return prov ++ core)
+    (variants := [(fun t => t.replace "及时通知" "事后忽略", none)])
+    (wrongActors := ["存货人"])
 
 end CnLaw.Semantics.WarehouseUrgency

@@ -214,6 +214,25 @@ python scripts/review_desk.py --artifact ../artifact "$BEFORE" "$AFTER" "../work
 
 换包或反向比较时重新生成页面。同一语料版的旧记录可在「导入记录」查看。材料标识和整份清单摘要都相同才可续写，其他记录仅供回查；换语料版时请保留原页与原文件。重新核对前不会沿用浏览器的完成标记。需离开时用「导出我的记录」保存草稿。
 
+#### 从增量工作台导入个人复核记录
+
+收到「导出我的记录」保存的 JSON 文件后，先核实意见已公开，并检查理由中没有隐私信息。把文件另存为 `../legal-review.json`，将 `REVIEWER` 设为复核者署名，`SOURCE` 设为公开意见的仓库相对路径。按生成工作台时的方式选用下面一条命令，预览社区意见的 JSONL 记录。
+
+```sh
+# 本地快照与原题包
+python scripts/review_ledger.py --ingest-notes ../legal-review.json --kind opinion \
+  --reviewer "$REVIEWER" --source "$SOURCE" --follow-up ../before.json ../after.json ../follow-up
+
+# 自动交接的完整公开产物、可信事件的前后完整 SHA 与原收件包
+python scripts/review_ledger.py --ingest-notes ../legal-review.json --kind opinion \
+  --reviewer "$REVIEWER" --source "$SOURCE" --artifact ../artifact \
+  --follow-up "$BEFORE" "$AFTER" "../work/$BEFORE-$AFTER/bundle"
+```
+
+命令会重新核对清单和题包，只接收本批次内与当前材料一致的记录。已完成的判断除「材料不足」外须填写公开依据。若还需核对证明版本，追加 `--proof-evidence` 和对应的证明证据文件路径。默认仅输出预览，核对后可用 `--out` 指定登记文件。独立法学复核仍须按上文要求核实身份和依据。
+
+#### 回收整批待核结果
+
 整批保存后可「导出整批待核结果」。每条需写理由，除「材料不足」外还要逐行填写公开依据。下载的 `results.jsonl` 只含原交换协议五个字段。以下命令按原包回收为**未完成的备料**，不会产生正式意见。它不校验路径版本，请保留配对的清单与快照，不要将同键结果跨批复用。导出前按以下工具名和最长判断标签保守预留单题及整批容量。更长的工具名可能需要进一步缩短输入。不要在依据中写入私人信息。
 
 ```sh

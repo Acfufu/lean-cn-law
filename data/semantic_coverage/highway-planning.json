@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_05_026",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_dedicated_criteria"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_plan_basis"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_land_checks"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_county_filing"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_township_filing"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_filing_outstanding"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_dedicated_submission"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_dedicated_scope"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_opinion_trigger"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_opinion_authority"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_national_requirements"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_national_routes"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_national_unclassified"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_local_revision_trigger"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.HighwayPlanning.PlanReview",
+    "theorem": "CnLaw.Semantics.HighwayPlanning.highway_local_revision_steps"
+  }
+]

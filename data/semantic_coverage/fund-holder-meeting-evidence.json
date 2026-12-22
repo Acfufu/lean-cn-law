@@ -1,0 +1,68 @@
+[
+ {
+  "law_id": "cn_03_018",
+  "article": "83",
+  "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.below_tenth"
+ },
+ {
+  "law_id": "cn_03_018",
+  "article": "83",
+  "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.self_call_excluded"
+ },
+ {
+  "law_id": "cn_03_018",
+  "article": "84",
+  "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.notice_failures"
+ },
+ {
+  "law_id": "cn_03_018",
+  "article": "84",
+  "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.late_pending"
+ },
+ {
+  "law_id": "cn_03_018",
+  "article": "86",
+  "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.outside_window"
+ },
+ {
+  "law_id": "cn_03_018",
+  "article": "86",
+  "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.repeat_excluded"
+ },
+ {
+  "law_id": "cn_03_018",
+  "article": "86",
+  "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.second_excluded"
+ },
+ {
+  "law_id": "cn_03_018",
+  "article": "86",
+  "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.invalid_first"
+ },
+ {
+  "law_id": "cn_03_018",
+  "article": "85",
+  "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.invalid_votes"
+ },
+ {
+  "law_id": "cn_03_018",
+  "article": "86",
+  "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.vote_excluded"
+ },
+ {
+  "law_id": "cn_03_018",
+  "article": "86",
+  "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence",
+  "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.at_half"
+ }
+]

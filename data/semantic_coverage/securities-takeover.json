@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_length_range"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_missing_days"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_length_edges"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_saleBan_criteria"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_short_offer_sale"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_custodyPlan_criteria"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_delisting_trigger"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_remaining_holder"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_purchase_request"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_formChange_criteria"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "76",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_replacement_criteria"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "76",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_expiry_before_completion"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "77",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_reorganizationNotice_criteria"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "77",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_split_suffices"
+  }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "law_id": "cn_06_013",
+  "article": "51",
+  "module": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence",
+  "theorem": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.survey_scope_exact"
+ },
+ {
+  "law_id": "cn_06_013",
+  "article": "51",
+  "module": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence",
+  "theorem": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.testing_negated_iff"
+ },
+ {
+  "law_id": "cn_06_013",
+  "article": "53",
+  "module": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence",
+  "theorem": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.custody_exclusion_and_community"
+ },
+ {
+  "law_id": "cn_06_013",
+  "article": "53",
+  "module": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence",
+  "theorem": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.custody_gap_negated_iff"
+ },
+ {
+  "law_id": "cn_06_013",
+  "article": "53",
+  "module": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence",
+  "theorem": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.schooling_negated_iff"
+ },
+ {
+  "law_id": "cn_06_013",
+  "article": "55",
+  "module": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence",
+  "theorem": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.support_gaps_negated_iff"
+ },
+ {
+  "law_id": "cn_06_013",
+  "article": "56",
+  "module": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence",
+  "theorem": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.release_routes_negated_iff"
+ },
+ {
+  "law_id": "cn_06_013",
+  "article": "56",
+  "module": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence",
+  "theorem": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.pickup_gap_negated_iff"
+ },
+ {
+  "law_id": "cn_06_013",
+  "article": "57",
+  "module": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence",
+  "theorem": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.local_support_gap_negated_iff"
+ },
+ {
+  "law_id": "cn_06_013",
+  "article": "58",
+  "module": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence",
+  "theorem": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.equality_scope_negated_iff"
+ },
+ {
+  "law_id": "cn_06_013",
+  "article": "58",
+  "module": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence",
+  "theorem": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.discrimination_negated_iff"
+ },
+ {
+  "law_id": "cn_06_013",
+  "article": "63",
+  "module": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence",
+  "theorem": "CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.discipline_negated_and_order_ground"
+ }
+]

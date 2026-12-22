@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_026",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_receipt_performance"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_receipt_one_source"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_execution_default"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_pause_union"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_review_coexistence"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_property_routes"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_destruction_exception"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_disposal_outstanding"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_unknown_informant"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_oversight_triggers"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_review_before_correction"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_unmatched_party"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_foreign_basis"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_short_days_exact"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_unlisted_days"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards.penalty_calendar_credit"
+  }
+]

@@ -1,0 +1,458 @@
+[
+  {
+    "law_id": "cn_02_007",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art1_purpose_aligned_established_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art2_position_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art3_principles_full_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art4p1_accountable_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art5_pboc_governor_present_in_organic_law_absent_in_const_art86"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art6_power_basis_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art7_major_issue_procedure_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art8_task_and_publication_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art9_premier_signing_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art10_daily_work_and_office_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art11_dept_change_full_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art12p1_staffing_valid_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art13_agency_full_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art15_unified_leadership_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art16_decision_full_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art17_supervision_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art18_member_conduct_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art19_coordination_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCouncilOrg.art20_effective_date_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art1_purpose_alignment_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art2_guiding_compliance_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art3_framework_full_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art4_lifelong_system_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art5_statutory_content_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art6_planning_full_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art8_actor_classification_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art9_responsibility_system_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art10_foreign_related_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art11_compliance_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art12_commendation_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art13_constitution_day_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art13_constitution_publicity_conduct_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art14_sar_education_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art15_national_security_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art16_mass_publicity_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art17_legislative_publicity_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art18_admin_publicity_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art19_case_handling_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art20_ethnic_affairs_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art21_religious_affairs_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art22_cyber_publicity_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art23_emergency_publicity_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art24_vulnerable_groups_full_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art25_all_levels_including_township_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art26_new_economy_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art27_mass_org_duty_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art28_industry_association_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art29_enterprise_education_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art30_legal_service_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art31_operator_duty_full_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art32_outbound_publicity_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art33_constitution_duty_full_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art34_exemplary_duty_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art35_recruitment_exam_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art36_daily_study_and_training_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art37_cadre_list_full_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art38_annual_report_full_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art39_youth_synergy_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art40_education_dept_full_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art41_school_duties_full_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art42_school_support_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art43_guardian_duty_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art44_minor_cyber_protection_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "45",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art45_overall_deployment_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art46_talent_full_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art47_expert_pool_full_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art48_theory_and_talent_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art49_media_duty_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art50_culture_construction_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art51_cultural_heritage_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art52_cultural_venues_full_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art53_targeted_effectiveness_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art54_innovation_and_accuracy_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art55_funding_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art55p2_unit_arrangement_independent_of_managed_lawfully"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art56_plan_evaluation_full_iff"
+  }
+]

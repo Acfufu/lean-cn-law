@@ -1,0 +1,8 @@
+{
+  "law": "cn_04_044",
+  "edition": "2021-04-29",
+  "complete_text": {
+    "manifest": "corpus/manifest.json",
+    "corpus_id": "road_traffic_safety_law"
+  }
+}

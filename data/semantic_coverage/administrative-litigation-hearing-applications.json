@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_09_002",
+    "article": "54",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.public_exception_test"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "54",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.trade_closure_test"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "55",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.recusal_views_distinct"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "55",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.recusal_review_count"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "57",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.advance_payment_scope"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "57",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.advance_payment_denial"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "57",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.advance_review_count"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "57",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.litigation_review_missing"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "57",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.advance_review_exhausted"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "58",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.hearing_absence_routes"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "58",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.hearing_absence_conflict"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "60",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.mediation_case_exception"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "60",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.mediation_terms_limits"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "60",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.mediation_private_harm"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "62",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.withdrawal_court_referral"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "62",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.HearingApplications.absence_without_application"
+  }
+]

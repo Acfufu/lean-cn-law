@@ -1,0 +1,18 @@
+## Work safety accidents — when must authorities investigate responsibility and when does liability follow?
+
+Module `CnLaw.Semantics.Social.AccidentOversight.RescueAndAccountability`, namespace `CnLaw.Semantics.AccidentOversight.RescueAndAccountability`.
+
+The [Work Safety Law of the People's Republic of China](https://www.mem.gov.cn/fw/flfgbz/fg/202107/t20210716_416558.shtml) (`cn_06_016`) took effect on 2002-11-01. The [2021-06-10 amendments took effect on 2021-09-01](https://www.mem.gov.cn/hd/gzly/lyhf/202110/t20211013_399934.shtml). The [2026-11-06 decision](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html) took effect upon promulgation and changed only Article 8(1) of this Law, leaving the provisions below unaffected.
+
+On 2026-12-19 we compared the Ministry of Emergency Management text with the pinned mirror `lexifina/china-law@8cfb75cf/法律/安全生产法`. The quotation follows the Ministry's half-width colon at the end of the introduction to Article 90(1). The mirror uses a full-width colon. The remaining quoted text agrees.
+
+| Provision | Boundary tested | Proofs |
+| --- | --- | --- |
+| 85(1) | On receiving a report, the heads of the relevant local government or regulatory department must immediately reach the scene and organize rescue as the plan requires. Organizing rescue alone leaves a shortfall if arrival was late. Uncertain receipt leaves the duty unresolved. | `rescue_after_notice`, `rescue_notice_limits` |
+| 87 | Once an investigation attributes responsibility for a work safety accident at a production or business unit, the responsibility of the department with approval and oversight duties must be investigated. Unresolved dereliction or malfeasance leaves the referral to Article 90 open. Only the department side is tested. | `inquiry_before_fault` |
+| 88 | Either obstruction or interference by any organization or individual in a lawful accident investigation or its handling suffices. Absence of both rules out this violation even if lawfulness is uncertain. | `obstruction_either_act` |
+| 89 | For local government emergency management departments at county level or above, periodic statistical analysis and public disclosure of local accidents are separate checks. Analysis can be complete while disclosure is missing. | `periodic_local_omissions`, `periodic_scope_limits` |
+| 90(1)(4) | Regulatory staff who discover a major accident hazard during inspection and fail to address it lawfully and promptly face demotion or removal. Criminal liability additionally requires a crime. This disciplinary ground can hold independently of Article 87. | `inspection_discipline_limits`, `inspection_crime_limits`, `inspection_without_referral` |
+| 91 | Either requiring a unit under review or acceptance inspection to buy designated products or charging fees during safety review or acceptance triggers a correction order by the superior or supervisory authority. A purchase demand alone leaves no fee to refund. Discipline requires serious circumstances and a directly responsible supervisor or other directly responsible person. | `review_abuse_orders`, `review_abuse_personal` |
+
+Each assessment concerns one event or reporting period. Conflicting evidence leaves the fact unresolved. Other decisive facts still count. An unconfirmed or inapplicable role leaves the corresponding actor's result open. A negative result concerns only the tested condition. External findings supply plan requirements, investigation results, timeliness, criminality and seriousness. The model sets no reporting interval and does not decide zero-accident reporting, the particular sanction or the refund amount.

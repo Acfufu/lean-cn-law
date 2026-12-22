@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_06_018",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards",
+    "theorem": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_roster_gap"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards",
+    "theorem": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_inquiry_limits"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "9",
+    "module": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards",
+    "theorem": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_ban_alternatives"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards",
+    "theorem": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_unverified_scope"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "11",
+    "module": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards",
+    "theorem": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_initial_wage"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "16",
+    "module": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards",
+    "theorem": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_execution_test"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "16",
+    "module": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards",
+    "theorem": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_copy_distribution"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards",
+    "theorem": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_start_vs_execution"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards",
+    "theorem": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_dispute_sequence"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards",
+    "theorem": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_dispute_fallback"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "11",
+    "module": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards",
+    "theorem": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_pay_alignment"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards",
+    "theorem": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_pay_before_failure"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "16",
+    "module": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards",
+    "theorem": "CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_contract_scope"
+  }
+]

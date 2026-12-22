@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_04_080",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FiscalOversight",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FiscalOversight.preschool_effort_test"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FiscalOversight",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FiscalOversight.preschool_budget_test"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FiscalOversight",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FiscalOversight.preschool_controls_test"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FiscalOversight",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FiscalOversight.preschool_notice_test"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FiscalOversight",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FiscalOversight.preschool_report_test"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FiscalOversight",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FiscalOversight.preschool_assessment_test"
+  }
+]

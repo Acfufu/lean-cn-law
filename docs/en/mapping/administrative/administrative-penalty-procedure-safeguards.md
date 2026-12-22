@@ -1,0 +1,21 @@
+## Administrative penalties, procedural safeguards, invalidity and correction of published decisions
+
+Module `CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards`, namespace `CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards`.
+
+The [Administrative Penalty Law of the PRC](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html) (`cn_04_026`) was revised and promulgated on 2021-01-22 and took effect on 2021-07-15. The [Beijing authority's copy](https://gdb.beijing.gov.cn/rf_zwgk/2024zcwj/2024_flfg/202406/t20240603_3701571.html) marks it as in force. On 2026-12-19 the passages quoted from the ministry text matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/行政处罚法`. A search for changes after 2026-08-28 found no newly adopted revision.
+
+| Article | Test and limits | Theorems |
+| --- | --- | --- |
+| 38(1–2) | Either lack of a basis or lack of legal capacity of the imposing body suffices for invalidity. A procedural violation must be both serious and manifest. | `penalty_invalidity_grounds` |
+| 40, final clause | Unclear facts and insufficient evidence in the case are separate inputs. The readings give opposite definite results on the bar to punishment when exactly one defect is confirmed and the other ruled out. | `penalty_bar_readings_diverge`, `penalty_bar_outcomes` |
+| 42(1) | Check qualifications separately from breach of the general staffing minimum. Absent a statutory exception, 1 falls short, while 2 and 3 suffice. With 0 officers, qualified implementation fails. A known unqualified participant defeats compliance even if the count is unknown. | `penalty_staffing_count`, `penalty_staffing_threshold`, `penalty_staffing_missing` |
+| 42(1), 38(2) | With 1 qualified officer, no statutory exception, a legal basis and a competent body, invalidity still depends on whether the violation is serious and manifest. | `penalty_understaffed_effect` |
+| 43(1–2) | A direct interest suffices. Another relationship must risk impartiality. The officer’s duty turns on actual circumstances and the right to request recusal on the party’s belief. They can differ. | `penalty_recusal_tests`, `penalty_recusal_belief` |
+| 43(3) | After an application, check lawful review by the agency and a decision by its head. Investigation continues pending decision. This clause imposes no subsequent duty to stop. | `penalty_recusal_process`, `penalty_investigation_pending` |
+| 46(2–3) | An item must be verified as true and unlawful acquisition ruled out. Passing both checks does not establish sufficiency for the case. | `penalty_record_conditions` |
+| 48(1–2) | A certain degree of social impact triggers lawful disclosure. Withdrawal of information and public explanation require actual publication followed by lawful alteration, revocation or a finding of unlawfulness or invalidity. | `penalty_disclosure_triggers` |
+| 48(2) | Check both acts separately. Working days 2 and 3 are timely, day 4 is late. A missing count leaves only that act unresolved. | `penalty_correction_days`, `penalty_correction_threshold`, `penalty_correction_missing` |
+
+Article 40 leaves a question for review about the punctuation joining the defects. The earlier duty to ascertain facts supports testing each obstacle independently. Reading both as cumulative elements of one evidentiary deficiency changes the result. Both readings await review. No split in practice is asserted. With unclear facts established and evidentiary insufficiency unknown, the first reading bars punishment and the second remains open. Failure to establish a bar does not authorize punishment.
+
+Each assessment concerns one penalty in one case. Missing facts remain unresolved unless other facts decide the issue. Under Article 42 a statutory exception displaces only the general staffing test. Check the special rule separately. Under Article 48 grounds under Article 38 do not establish a formal finding of invalidity. Article 85 supplies the working-day convention excluding statutory holidays. Counts from each legal event to each completed act are externally verified. The model neither computes dates nor infers lateness from a missing count. Full-article machine comparison and legal review remain pending.

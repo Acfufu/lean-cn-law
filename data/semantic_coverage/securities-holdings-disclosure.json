@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.insider_bar_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.insider_loss_test"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.insider_causation_conflict"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.voting_crossing_exact"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.voting_share_neighbors"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.crossing_ban_window"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.crossing_missing_evidence"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.crossing_third_day"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.holdings_notice_complete"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.holdings_notice_incomplete"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.annual_issuer_range"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.annual_audit_result"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "80",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.stock_report_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "80",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.stock_report_triggers"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "81",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.bond_report_result"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "81",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure",
+    "theorem": "CnLaw.Semantics.HoldingsAndDisclosure.bond_only_disclosure"
+  }
+]

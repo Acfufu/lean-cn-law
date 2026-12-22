@@ -1,0 +1,68 @@
+[
+ {
+  "law_id": "cn_04_048",
+  "article": "11",
+  "module": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.no_replacement_ground_iff"
+ },
+ {
+  "law_id": "cn_04_048",
+  "article": "11",
+  "module": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.damage_requires_unusability"
+ },
+ {
+  "law_id": "cn_04_048",
+  "article": "16",
+  "module": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.no_declaration_ground_iff"
+ },
+ {
+  "law_id": "cn_04_048",
+  "article": "16",
+  "module": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.invalidity_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_048",
+  "article": "16",
+  "module": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.missing_does_not_replace_declaration"
+ },
+ {
+  "law_id": "cn_04_048",
+  "article": "14",
+  "module": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.unresolved_without_end_iff"
+ },
+ {
+  "law_id": "cn_04_048",
+  "article": "14",
+  "module": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.expired_with_end_iff"
+ },
+ {
+  "law_id": "cn_04_048",
+  "article": "14",
+  "module": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.temporary_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_048",
+  "article": "14",
+  "module": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.completion_clock_alone"
+ },
+ {
+  "law_id": "cn_04_048",
+  "article": "14",
+  "module": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.employment_return_clock"
+ },
+ {
+  "law_id": "cn_04_048",
+  "article": "13",
+  "module": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.combined_pending_iff"
+ }
+]

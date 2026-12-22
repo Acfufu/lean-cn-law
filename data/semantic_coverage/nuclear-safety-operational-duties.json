@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_066",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear17_assurance"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear17_conflict"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear18_comparison"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear18_edges"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear18_missing"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear18_control"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear18_limit_alone"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear19_monitoring"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear19_reporting"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear20_training"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear20_care"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear35_department"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear35_distinct_systems"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear37_work_scope"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear37_hire"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperationalDuties.nuclear37_training_no_substitute"
+  }
+]

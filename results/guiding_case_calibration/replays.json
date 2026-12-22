@@ -217,8 +217,8 @@
         "gc179_calibrated_written_agreement_zero_double_wage",
         "gc179_naive_formalist_omission_reproduces_reversed_first_instance"
       ],
-      "calibration_summary_zh": "入职当日（2016-04-08）签订的书面《合作协议》已实质载明岗位与月薪 1 万元等劳动合同核心要素；若机械按标题排除书面合同（signedOn = none），FirstHireDoubleWage 会精准复现被二审撤销的一审 11 个月二倍工资假阳性；依指导性案例 179 号完成实质合同定性后输入 signedOn = some 736062，模型即输出 .noPeriod（0 个月二倍工资）。",
-      "calibration_summary_en": "When a written 'cooperation agreement' signed on hire day (2016-04-08) contains core labor-contract terms, naively passing signedOn = none reproduces the reversed 11-month double-wage award, whereas calibrating signedOn = some 736062 per GC #179 yields .noPeriod—refining the model's substance-over-form input boundary.",
+      "calibration_summary_zh": "指导案例179号的协议约定岗位、职责和取酬方式。每月基本工资1万元是履行中的发薪标准，所列条款未载此数。生效裁判认定协议虽缺少部分必备条款，仍可视为书面劳动合同。其他条件固定，signedOn = none 得到11个月，按该认定输入 some 736062 得到 .noPeriod。仅对照期间，不推定一审理由或给付数额。",
+      "calibration_summary_en": "In GC #179 the agreement specified the role, duties and pay structure. RMB 10,000 was the monthly base used in payroll, absent from the published terms. The court accepted the writing as a labor contract despite missing terms. With other inputs fixed, signedOn = none yields 11 months and some 736062 yields .noPeriod. This checks only the period and does not establish trial reasoning or the award amount.",
       "open_texture_or_false_positive_guard": "Guards against false-positive 11-month double-wage liability caused by judging 'written labor contract' solely by document title rather than Art. 17 substantive terms."
     },
     {

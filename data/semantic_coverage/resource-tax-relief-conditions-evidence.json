@@ -1,0 +1,56 @@
+[
+ {
+  "law_id": "cn_05_056",
+  "article": "5",
+  "module": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.continuous_use_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_056",
+  "article": "16",
+  "module": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.reserve_failed_iff"
+ },
+ {
+  "law_id": "cn_05_056",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.gas_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_056",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.mine_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_056",
+  "article": "7",
+  "module": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.provincial_ground_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_056",
+  "article": "8",
+  "module": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.records_failed_iff"
+ },
+ {
+  "law_id": "cn_05_056",
+  "article": "8",
+  "module": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.gas_pending_iff"
+ },
+ {
+  "law_id": "cn_05_056",
+  "article": "8",
+  "module": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.mine_with_records_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_056",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.depth_opens_pending_claim"
+ }
+]

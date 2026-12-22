@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_04_080",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_guarantee_scope"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_guarantee_exclusion"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_county_planning"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_management_levels"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_voice_checks"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_family_identity"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_home_obligations"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_dispute_parties"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_review_complete"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_review_missing"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_handling_route"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_higher_authority"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_resolution_independent"
+  }
+]

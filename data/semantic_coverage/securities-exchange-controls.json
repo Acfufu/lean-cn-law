@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "109",
+    "module": "CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls",
+    "theorem": "CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_quote_breach_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "110",
+    "module": "CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls",
+    "theorem": "CnLaw.Semantics.SecuritiesExchange.TradingControls.issuer_suspension_abuse_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "110",
+    "module": "CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls",
+    "theorem": "CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_suspension_power_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "111",
+    "module": "CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls",
+    "theorem": "CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_cancellation_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "111",
+    "module": "CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls",
+    "theorem": "CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_incident_immunity_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "112",
+    "module": "CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls",
+    "theorem": "CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_account_restriction_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "113",
+    "module": "CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls",
+    "theorem": "CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_volatility_restriction_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "113",
+    "module": "CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls",
+    "theorem": "CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_restrictions_separate"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "113",
+    "module": "CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls",
+    "theorem": "CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_volatility_immunity_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "117",
+    "module": "CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls",
+    "theorem": "CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_result_protection_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "117",
+    "module": "CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls",
+    "theorem": "CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_settlement_impact_controls"
+  }
+]

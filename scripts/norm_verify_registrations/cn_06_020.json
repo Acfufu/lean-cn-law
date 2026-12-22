@@ -1,0 +1,8 @@
+{
+  "law": "cn_06_020",
+  "edition": "2018-12-29",
+  "complete_text": {
+    "manifest": "corpus/manifest.json",
+    "corpus_id": "social_insurance_law"
+  }
+}

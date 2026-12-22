@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_04_043",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.Licensing.HearingRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.HearingRoutes.timely_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.Licensing.HearingRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.HearingRoutes.public_route_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.Licensing.HearingRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.HearingRoutes.duties_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Licensing.HearingRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.HearingRoutes.workdays_exact"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.Licensing.HearingRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.HearingRoutes.timing_exact"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.Licensing.HearingRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.HearingRoutes.request_and_notice_boundaries"
+  }
+]

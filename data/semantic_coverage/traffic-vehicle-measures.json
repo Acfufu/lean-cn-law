@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_044",
+    "article": "95",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_hold_notice_test"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "95",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_return_95_test"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_return_96_test"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_distinct_release_evidence"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_equipment_measures"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_equipment_fine_bounds"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_insurance_subject"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_insurance_recheck"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_scrapping_ground"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_driver_link"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "107",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_spot_amount_domain"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "107",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_spot_scope"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "107",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_spot_missing"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "107",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_spot_positive"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "107",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_equipment_spot_intersection"
+  }
+]

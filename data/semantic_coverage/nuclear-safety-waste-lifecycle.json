@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_04_066",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle",
+    "theorem": "CnLaw.Semantics.NuclearSafety.WasteLifecycle.waste41_protection"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle",
+    "theorem": "CnLaw.Semantics.NuclearSafety.WasteLifecycle.waste44_delivery_stages"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle",
+    "theorem": "CnLaw.Semantics.NuclearSafety.WasteLifecycle.waste44_gas_checks"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle",
+    "theorem": "CnLaw.Semantics.NuclearSafety.WasteLifecycle.waste45_receipt"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle",
+    "theorem": "CnLaw.Semantics.NuclearSafety.WasteLifecycle.waste45_archive"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle",
+    "theorem": "CnLaw.Semantics.NuclearSafety.WasteLifecycle.waste46_closure_duties"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle",
+    "theorem": "CnLaw.Semantics.NuclearSafety.WasteLifecycle.waste46_suitability"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle",
+    "theorem": "CnLaw.Semantics.NuclearSafety.WasteLifecycle.waste47_before_closure"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle",
+    "theorem": "CnLaw.Semantics.NuclearSafety.WasteLifecycle.waste47_plan_contents"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle",
+    "theorem": "CnLaw.Semantics.NuclearSafety.WasteLifecycle.waste47_custody_stages"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle",
+    "theorem": "CnLaw.Semantics.NuclearSafety.WasteLifecycle.waste47_no_transfer_approval"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle",
+    "theorem": "CnLaw.Semantics.NuclearSafety.WasteLifecycle.waste48_fuel_cost"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle",
+    "theorem": "CnLaw.Semantics.NuclearSafety.WasteLifecycle.waste48_reserve_controls"
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_07_011",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.building_energy_plan_checks"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.building_energy_solo_draft"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.transport_energy_competence"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.transport_energy_joint_requirement"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "46",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.carrier_fuel_bar_and_oversight"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "46",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.carrier_fuel_unknown_test"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "47",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.energy_public_body_criteria"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "47",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.energy_partial_funding"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "48",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.institution_energy_plan_scope"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "48",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.distinct_energy_retrofits"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "48",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.energy_office_affiliation"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.energy_annual_outside"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.energy_annual_components"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.energy_partial_wrong_recipient"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.energy_quota_two_roles"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.energy_quota_missing_peer"
+  }
+]

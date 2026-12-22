@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_06_007",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints",
+    "theorem": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints.petition_filing_trigger"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints",
+    "theorem": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints.petition_response_components"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "19",
+    "module": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints",
+    "theorem": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints.liberty_interference_conditions"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "19",
+    "module": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints",
+    "theorem": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints.liberty_search_independent"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints",
+    "theorem": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints.dignity_injury_conditions"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints",
+    "theorem": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints.dignity_other_means"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints",
+    "theorem": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints.trafficking_rescue_branches"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints",
+    "theorem": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints.rescue_obstruction_without_purchase"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints",
+    "theorem": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints.harassment_receipt_trigger"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints",
+    "theorem": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints.harassment_receipt_duties"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints",
+    "theorem": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints.harassment_inconsistent_receipt"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints",
+    "theorem": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints.harassment_written_result"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints",
+    "theorem": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints.portrait_use_conditions"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints",
+    "theorem": "CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints.portrait_exception_pending"
+  }
+]

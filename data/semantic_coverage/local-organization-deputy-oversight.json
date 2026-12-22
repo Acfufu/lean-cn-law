@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_02_001",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.DeputyOversight",
+    "theorem": "CnLaw.Semantics.LocalOrganization.DeputyOversight.deputy_inquiry_stages"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.DeputyOversight",
+    "theorem": "CnLaw.Semantics.LocalOrganization.DeputyOversight.special_committee_motion_scope"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.DeputyOversight",
+    "theorem": "CnLaw.Semantics.LocalOrganization.DeputyOversight.investigation_written_count"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.DeputyOversight",
+    "theorem": "CnLaw.Semantics.LocalOrganization.DeputyOversight.deputy_meeting_acts"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.DeputyOversight",
+    "theorem": "CnLaw.Semantics.LocalOrganization.DeputyOversight.deputy_permission_by_session"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.DeputyOversight",
+    "theorem": "CnLaw.Semantics.LocalOrganization.DeputyOversight.deputy_travel_need"
+  }
+]

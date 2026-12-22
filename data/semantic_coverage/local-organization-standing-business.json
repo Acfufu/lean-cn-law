@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_02_001",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_handover_status"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_holdover_iff"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_joint_bands"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_joint_neighbors"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_joint_bad_counts"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_motion_conditions"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_review_order"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_inquiry_conditions"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_inconsistent_filings"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_missing_signatures"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_deferred_followup"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_deputy_count"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_deputy_neighbors"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_proxy_selection"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_proxy_endpoints"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_credentials_stages"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_conflicting_sequence"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness",
+    "theorem": "CnLaw.Semantics.LocalOrganization.StandingBusiness.standing_unverified_scope"
+  }
+]

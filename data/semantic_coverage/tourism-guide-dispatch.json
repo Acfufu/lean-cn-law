@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_05_045",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Tourism.GuideDispatch",
+    "theorem": "CnLaw.Semantics.Tourism.GuideDispatch.tour_escort_criteria"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Tourism.GuideDispatch",
+    "theorem": "CnLaw.Semantics.Tourism.GuideDispatch.tour_inbound_reception"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.Tourism.GuideDispatch",
+    "theorem": "CnLaw.Semantics.Tourism.GuideDispatch.guide_application_routes"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.Tourism.GuideDispatch",
+    "theorem": "CnLaw.Semantics.Tourism.GuideDispatch.team_guide_fee_tests"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.Tourism.GuideDispatch",
+    "theorem": "CnLaw.Semantics.Tourism.GuideDispatch.team_guide_advance_only"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.Tourism.GuideDispatch",
+    "theorem": "CnLaw.Semantics.Tourism.GuideDispatch.tour_leader_requirements"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.Tourism.GuideDispatch",
+    "theorem": "CnLaw.Semantics.Tourism.GuideDispatch.tour_leader_missing_condition"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.Tourism.GuideDispatch",
+    "theorem": "CnLaw.Semantics.Tourism.GuideDispatch.guide_registration_not_leader_contract"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.Tourism.GuideDispatch",
+    "theorem": "CnLaw.Semantics.Tourism.GuideDispatch.tour_leader_agency_pair"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.Tourism.GuideDispatch",
+    "theorem": "CnLaw.Semantics.Tourism.GuideDispatch.tour_dispatch_tests"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.Tourism.GuideDispatch",
+    "theorem": "CnLaw.Semantics.Tourism.GuideDispatch.tour_private_before_service"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Tourism.GuideDispatch",
+    "theorem": "CnLaw.Semantics.Tourism.GuideDispatch.tour_pressure_criteria"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Tourism.GuideDispatch",
+    "theorem": "CnLaw.Semantics.Tourism.GuideDispatch.tour_indirect_coercion"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Tourism.GuideDispatch",
+    "theorem": "CnLaw.Semantics.Tourism.GuideDispatch.tour_purchase_matrix"
+  }
+]

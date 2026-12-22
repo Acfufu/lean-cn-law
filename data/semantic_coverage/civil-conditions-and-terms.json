@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "158",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsAndTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ConditionsAndTerms.art158_conditional_effect_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "158",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsAndTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ConditionsAndTerms.condition_kinds_exact"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "160",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsAndTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ConditionsAndTerms.art160_term_effect_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "160",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsAndTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ConditionsAndTerms.term_kinds_exact"
+  }
+]

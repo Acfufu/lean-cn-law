@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_05_026",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety",
+    "theorem": "CnLaw.Semantics.HighwayMaintenance.highway_prior_gap"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety",
+    "theorem": "CnLaw.Semantics.HighwayMaintenance.highway_damage_gap"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety",
+    "theorem": "CnLaw.Semantics.HighwayMaintenance.highway_both_ends"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety",
+    "theorem": "CnLaw.Semantics.HighwayMaintenance.highway_strip_threshold"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety",
+    "theorem": "CnLaw.Semantics.HighwayMaintenance.highway_width_pair"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety",
+    "theorem": "CnLaw.Semantics.HighwayMaintenance.highway_width_missing"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety",
+    "theorem": "CnLaw.Semantics.HighwayMaintenance.highway_width_edge"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety",
+    "theorem": "CnLaw.Semantics.HighwayMaintenance.highway_upkeep_checks"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety",
+    "theorem": "CnLaw.Semantics.HighwayMaintenance.highway_route_limits"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety",
+    "theorem": "CnLaw.Semantics.HighwayMaintenance.highway_sign_trigger"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety",
+    "theorem": "CnLaw.Semantics.HighwayMaintenance.highway_missing_signs"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety",
+    "theorem": "CnLaw.Semantics.HighwayMaintenance.highway_pedestrian_only"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety",
+    "theorem": "CnLaw.Semantics.HighwayMaintenance.highway_terrain_scope"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety",
+    "theorem": "CnLaw.Semantics.HighwayMaintenance.highway_width_not_boundary"
+  }
+]

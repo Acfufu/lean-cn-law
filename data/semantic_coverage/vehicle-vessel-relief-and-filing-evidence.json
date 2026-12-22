@@ -1,0 +1,62 @@
+[
+ {
+  "law_id": "cn_05_044",
+  "article": "4",
+  "module": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.national_ground_negated_iff"
+ },
+ {
+  "law_id": "cn_05_044",
+  "article": "5",
+  "module": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.provincial_class_negated_iff"
+ },
+ {
+  "law_id": "cn_05_044",
+  "article": "5",
+  "module": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.unlisted_tracks_public_transport"
+ },
+ {
+  "law_id": "cn_05_044",
+  "article": "7",
+  "module": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.location_established_iff"
+ },
+ {
+  "law_id": "cn_05_044",
+  "article": "7",
+  "module": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.location_negated_iff"
+ },
+ {
+  "law_id": "cn_05_044",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_044",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.provided_established_iff"
+ },
+ {
+  "law_id": "cn_05_044",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.provided_negated_iff"
+ },
+ {
+  "law_id": "cn_05_044",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.checked_negated_iff"
+ },
+ {
+  "law_id": "cn_05_044",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.exemption_changes_submission_only"
+ }
+]

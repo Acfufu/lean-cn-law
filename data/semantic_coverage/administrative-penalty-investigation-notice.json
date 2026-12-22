@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_04_026",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice.onsite_refusal_omission"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice.onsite_officer_alternatives"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice.penalty_inquiry_exception"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice.penalty_inspection_conditions"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice.inquiry_without_inspection"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice.penalty_credential_rights"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice.preservation_risk_and_approval"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice.preservation_counted_days"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice.preservation_missing_count"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice.preservation_adjacent_days"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice.ordinary_performance_and_seal"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice.penalty_distinct_marks"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice.penalty_service_dual_consent"
+  }
+]

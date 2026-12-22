@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_066",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_readiness_components"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_advice_trigger"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_immediate_reports"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_report_scope"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_support_outstanding"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_support_without_advice"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_publisher_match"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_report_not_publication"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_accident_investigator"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_offsite_investigator"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_inquiry_separation"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_route_obligation"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_route_coverage"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_transport_site"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.NuclearSafety.EmergencyResponse.nuclear_transit_elsewhere"
+  }
+]

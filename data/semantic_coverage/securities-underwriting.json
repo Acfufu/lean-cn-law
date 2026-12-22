@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement",
+    "theorem": "CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_contract_trigger"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement",
+    "theorem": "CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_public_choice"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement",
+    "theorem": "CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_issuer_guard"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement",
+    "theorem": "CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_contents_complete"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement",
+    "theorem": "CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_contents_missing"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement",
+    "theorem": "CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_sales_ban"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement",
+    "theorem": "CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_sales_sequence"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement",
+    "theorem": "CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_syndicate_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement",
+    "theorem": "CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_syndicate_roles"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement",
+    "theorem": "CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_duration_classification"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement",
+    "theorem": "CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_duration_endpoints"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement",
+    "theorem": "CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_priority_modes"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement",
+    "theorem": "CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_priority_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement",
+    "theorem": "CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_company_guard"
+  }
+]

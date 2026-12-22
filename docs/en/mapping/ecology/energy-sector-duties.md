@@ -1,0 +1,19 @@
+## Energy planning, transport oversight and public sector duties
+
+Module `CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties`, namespace `CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties`.
+
+The [Energy Conservation Law of the People’s Republic of China](https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/flfggz/fl/202004/t20200415_3727784.htm) (`cn_07_011`) was [amended for the second time](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html) with effect from promulgation on 2018-10-26. On 2026-12-19 the quoted passages in the Beijing municipal text matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/节约能源法`. Searches for decisions after 2026-08-28 found no subsequent amendment, revision or repeal.
+
+| Provision | What changes the result | Theorems |
+| --- | --- | --- |
+| 34.2–3 | The local construction department at county level or above has oversight within its jurisdiction. Drafting alone fails the joint preparation requirement. Inclusion of a retrofit plan for existing buildings is checked separately. | `building_energy_plan_checks`, `building_energy_solo_draft` |
+| 41.1–2 | Check each transport field against the remit of the relevant transport authority under the State Council. Even where oversight applies and a plan exists, joint preparation remains unresolved if participation by the State Council’s energy conservation department is unknown. | `transport_energy_competence`, `transport_energy_joint_requirement` |
+| 46.1–2 | Commercial vehicles and vessels failing the applicable fuel consumption standard are barred from commercial operation. Unknown compliance leaves the bar unresolved without removing oversight of testing. Compliance alone grants no licence. | `carrier_fuel_bar_and_oversight`, `carrier_fuel_unknown_test` |
+| 47.2 | A state organ, public institution or group must also use fiscal funds. Partial funding suffices. Conflicting findings of full and partial funding on the same basis leave status unresolved. | `energy_public_body_criteria`, `energy_partial_funding` |
+| 48 | For a plan at its own level, the government offices administration under the State Council or a local government at county level or above must work with peer departments in both preparation and implementation. A general building retrofit plan cannot stand in for the public institution retrofit component. | `institution_energy_plan_scope`, `distinct_energy_retrofits`, `energy_office_affiliation` |
+| 49.1 | Once public body status is established, check annual targets, the implementation scheme, metering, monitoring and reporting independently. The report must be submitted, cover the previous year’s energy use and go to the government offices administration at the same level. A wrong recipient affects only reporting, including for a partly funded public institution. | `energy_annual_outside`, `energy_annual_components`, `energy_partial_wrong_recipient` |
+| 49.2 | At the same government levels, the offices administration must act within its authority and set the quota jointly with peer departments. The finance department must base its expenditure standard on that quota. Actual reliance cannot cure missing joint preparation. | `energy_quota_two_roles`, `energy_quota_missing_peer` |
+
+The model distinguishes a duty’s scope from performance. A negative or unresolved scope leaves that actor’s performance unassessed. Conflicting central and local affiliations of a single office leave both the plan and quota reviews for that office unresolved. A confirmed failure of one required reporting element suffices even if another is unknown.
+
+Jurisdiction, applicable fuel standards, participation and the reporting year are external findings. The quota review concerns a particular same-level quota and expenditure standard. A draft can show its basis without proving adoption. The proofs do not decide validity, deadlines, penalties or the identity of the standard setter.

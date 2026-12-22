@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_026",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_invalidity_grounds"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_bar_readings_diverge"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_bar_outcomes"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_staffing_count"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_staffing_threshold"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_staffing_missing"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_understaffed_effect"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_recusal_tests"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_recusal_belief"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_recusal_process"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_investigation_pending"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_record_conditions"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_disclosure_triggers"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_correction_days"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_correction_threshold"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_correction_missing"
+  }
+]

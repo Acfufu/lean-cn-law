@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_05_045",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Tourism.DevelopmentPlanning",
+    "theorem": "CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_special_authority"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.Tourism.DevelopmentPlanning",
+    "theorem": "CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_alignment_complete"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.Tourism.DevelopmentPlanning",
+    "theorem": "CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_alignment_failed"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Tourism.DevelopmentPlanning",
+    "theorem": "CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_spatial_review"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Tourism.DevelopmentPlanning",
+    "theorem": "CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_planning_directions"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.Tourism.DevelopmentPlanning",
+    "theorem": "CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_inspection_tracks"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.Tourism.DevelopmentPlanning",
+    "theorem": "CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_own_plan_review"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.Tourism.DevelopmentPlanning",
+    "theorem": "CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_local_image"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.Tourism.DevelopmentPlanning",
+    "theorem": "CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_below_county_review"
+  }
+]

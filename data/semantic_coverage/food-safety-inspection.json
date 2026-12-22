@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_052",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.FoodSafety.InspectionReports.formula_batch_omission"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.FoodSafety.InspectionReports.food_recognition_timing"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.FoodSafety.InspectionReports.food_inspector_independence"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.FoodSafety.InspectionReports.food_report_signatures"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.FoodSafety.InspectionReports.food_producer_route_limits"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.FoodSafety.InspectionReports.formula_routes_without_testing"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.FoodSafety.InspectionReports.additive_inspection_components"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.FoodSafety.InspectionReports.additive_form_without_independence"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.FoodSafety.InspectionReports.food_inspection_scope_pending"
+  }
+]

@@ -456,6 +456,7 @@ class WorkflowTests(unittest.TestCase):
             "scripts/tests/test_sync_contributors.py",
             "scripts/tests/test_triage_and_rsi.py",
             "scripts/tests/test_triage_coalescing.py",
+            "scripts/tests/test_workflow_normverify_scale.py",
         ))
         for lane, job in (("core", core), ("national", national)):
             self.assertNotIn("needs:", job)

@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_05_019",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Budget.FinalAccounts",
+    "theorem": "CnLaw.Semantics.Budget.FinalAccounts.central_accounts_decision"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.Budget.FinalAccounts",
+    "theorem": "CnLaw.Semantics.Budget.FinalAccounts.local_accounts_decision"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.Budget.FinalAccounts",
+    "theorem": "CnLaw.Semantics.Budget.FinalAccounts.township_accounts_decision"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.Budget.FinalAccounts",
+    "theorem": "CnLaw.Semantics.Budget.FinalAccounts.central_accounts_stages"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.Budget.FinalAccounts",
+    "theorem": "CnLaw.Semantics.Budget.FinalAccounts.city_accounts_committee"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.Budget.FinalAccounts",
+    "theorem": "CnLaw.Semantics.Budget.FinalAccounts.city_accounts_substitute"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.Budget.FinalAccounts",
+    "theorem": "CnLaw.Semantics.Budget.FinalAccounts.city_accounts_unknown_body"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.Budget.FinalAccounts",
+    "theorem": "CnLaw.Semantics.Budget.FinalAccounts.county_accounts_stages"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.Budget.FinalAccounts",
+    "theorem": "CnLaw.Semantics.Budget.FinalAccounts.central_accounts_drafting"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Budget.FinalAccounts",
+    "theorem": "CnLaw.Semantics.Budget.FinalAccounts.township_accounts_permission"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Budget.FinalAccounts",
+    "theorem": "CnLaw.Semantics.Budget.FinalAccounts.township_accounts_retained"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Budget.FinalAccounts",
+    "theorem": "CnLaw.Semantics.Budget.FinalAccounts.township_accounts_no_transfer"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.Budget.FinalAccounts",
+    "theorem": "CnLaw.Semantics.Budget.FinalAccounts.local_accounts_drafting"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.Budget.FinalAccounts",
+    "theorem": "CnLaw.Semantics.Budget.FinalAccounts.accounts_drafted_not_yet_approved"
+  }
+]

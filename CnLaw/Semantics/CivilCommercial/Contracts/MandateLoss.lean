@@ -1,4 +1,7 @@
 import Std
+import CnLaw.Kernel.LegalModel
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # 民法典第929—930条：委托合同双方的损失赔偿
@@ -37,12 +40,14 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 namespace CnLaw.Semantics.MandateLoss
 
 /-- 委托合同的有偿与无偿性质。 -/
+@[legal_model, legal_non_action]
 inductive MandateKind where
   | paid
   | gratuitous
   deriving Repr, DecidableEq
 
 /-- 第929条第1款作用域内已经核定的过错程度。 -/
+@[legal_auxiliary "第929条第1款过错程度分层载体：含无过错与普通过失分类"]
 inductive FaultDegree where
   | none
   | ordinary
@@ -51,6 +56,7 @@ inductive FaultDegree where
   deriving Repr, DecidableEq
 
 /-- 委托人向受托人请求赔偿的单项损失事实。 -/
+@[legal_model]
 structure PrincipalLoss where
   kind : MandateKind
   agentFault : FaultDegree
@@ -62,6 +68,7 @@ structure PrincipalLoss where
 
 /-- 受托人向委托人请求赔偿的单项损失事实。
     不可归责与该事由致损分别核定。 -/
+@[legal_model]
 structure AgentLoss where
   handlingMandate : Bool
   causeNotAttributableToAgent : Bool
@@ -71,6 +78,7 @@ structure AgentLoss where
 
 /-- 有偿委托包括普通、重大过失及故意；
     无偿委托限于重大过失或者故意。 -/
+@[legal_model]
 def faultQualifies : MandateKind → FaultDegree → Bool
   | _, .none => false
   | .paid, .ordinary => true
@@ -79,20 +87,24 @@ def faultQualifies : MandateKind → FaultDegree → Bool
   | _, .intentional => true
 
 /-- 第929条第1款的过错及致损基础。 -/
+@[legal_model]
 def faultBasis (c : PrincipalLoss) : Bool :=
   faultQualifies c.kind c.agentFault && c.faultCausedLoss
 
 /-- 第929条第2款独立的越权致损基础。
     不重复引入第1款的过错程度门槛。 -/
+@[legal_model]
 def excessBasis (c : PrincipalLoss) : Bool :=
   c.exceededAuthority && c.excessCausedLoss
 
 /-- 委托人赔偿请求：存在正额损失且至少一条路径成立。 -/
+@[legal_model]
 def principalEligible (c : PrincipalLoss) : Bool :=
   decide (0 < c.lossCents) && (faultBasis c || excessBasis c)
 
 /-- 受托人赔偿请求：处理委托事务、不可归责事由及其
     致损关系均已确认，并存在正额损失。 -/
+@[legal_model]
 def agentEligible (c : AgentLoss) : Bool :=
   decide (0 < c.lossCents) &&
     c.handlingMandate &&
@@ -100,14 +112,17 @@ def agentEligible (c : AgentLoss) : Bool :=
     c.eventCausedLoss
 
 /-- 第929条下同一损失仅计算一次。 -/
+@[legal_model]
 def principalClaimCents (c : PrincipalLoss) : Int :=
   if principalEligible c then c.lossCents else 0
 
 /-- 第930条下受托人的独立损失请求金额。 -/
+@[legal_model]
 def agentClaimCents (c : AgentLoss) : Int :=
   if agentEligible c then c.lossCents else 0
 
 /-- 两方向并列输出，既不合并也不自动抵销。 -/
+@[legal_model]
 def evaluate (p : PrincipalLoss) (a : AgentLoss) : Int × Int :=
   (principalClaimCents p, agentClaimCents a)
 
@@ -356,12 +371,15 @@ theorem simultaneous_claims_not_offset
 -- 六、非空全称见证及边界反例
 -- ============================================================
 
+@[legal_auxiliary "非空全称见证过错案情构造夹具"]
 def ordinaryCase (k : MandateKind) (n : Int) : PrincipalLoss :=
   ⟨k, .ordinary, true, false, false, n⟩
 
+@[legal_auxiliary "非空全称见证越权案情构造夹具"]
 def excessCase (k : MandateKind) (n : Int) : PrincipalLoss :=
   ⟨k, .none, false, true, true, n⟩
 
+@[legal_auxiliary "非空全称见证反向求偿案情构造夹具"]
 def reverseCase (n : Int) : AgentLoss :=
   ⟨true, true, true, n⟩
 
@@ -441,5 +459,170 @@ theorem agent_cent_boundaries :
     agentClaimCents (reverseCase 0) = 0 ∧
     agentClaimCents (reverseCase 1) = 1 := by
   decide
+
+/-! ## NormVerify 类型化法条锚定与投影 -/
+
+open CnLaw CnLaw.LawSource CnLaw.LegalModel
+
+@[legal_model, legal_non_action]
+inductive MandateLossNormClause where
+  | art929p1PaidCond
+  | art929p1PaidRight
+  | art929p1GratCond
+  | art929p1GratRight
+  | art929p2Cond
+  | art929p2Duty
+  | art930Cond
+  | art930Right
+  deriving DecidableEq, Repr
+
+@[legal_model]
+def art929P1MandateKindModel : LegalModel (List MandateKind) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 929, "1"⟩,
+      "有偿的委托合同，因受托人的过错造成委托人损失的，委托人可以请求赔偿损失。无偿的委托合同，因受托人的故意或者重大过失造成委托人损失的，委托人可以请求赔偿损失。"⟩
+    "第929条第1款区分有偿的委托合同与无偿的委托合同两类委托性质。"
+    "对应 MandateKind 枚举的法定列举范围。"
+    [.paid, .gratuitous]
+
+@[legal_model]
+def art929P1MandateKindMapping : EnumerationMapping art929P1MandateKindModel :=
+  art929P1MandateKindModel.mapAtoms
+    [("有偿的委托合同", .paid),
+     ("无偿的委托合同", .gratuitous)]
+
+@[legal_model]
+def art929P1PaidRuleModel :
+    LegalModel
+      ((MandateKind → FaultDegree → Bool) × (PrincipalLoss → Bool) ×
+       (PrincipalLoss → Bool) × (PrincipalLoss → Int)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 929, "1"⟩,
+      "有偿的委托合同，因受托人的过错造成委托人损失的，委托人可以请求赔偿损失。"⟩
+    "第929条第1款第1句规定有偿委托合同因受托人过错造成委托人损失时委托人的赔偿请求权。"
+    "对应本模块 faultQualifies、faultBasis、principalEligible 与 principalClaimCents。"
+    (faultQualifies, faultBasis, principalEligible, principalClaimCents)
+
+@[legal_model]
+def art929P1GratuitousRuleModel :
+    LegalModel ((MandateKind → FaultDegree → Bool) × (PrincipalLoss → Bool)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 929, "1"⟩,
+      "无偿的委托合同，因受托人的故意或者重大过失造成委托人损失的，委托人可以请求赔偿损失。"⟩
+    "第929条第1款第2句规定无偿委托合同因受托人故意或重大过失造成委托人损失时委托人的赔偿请求权。"
+    "对应本模块 faultQualifies 与 faultBasis。"
+    (faultQualifies, faultBasis)
+
+@[legal_model]
+def art929P2RuleModel :
+    LegalModel ((PrincipalLoss → Bool) × (PrincipalLoss → Int)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 929, "2"⟩,
+      "受托人超越权限造成委托人损失的，应当赔偿损失。"⟩
+    "第929条第2款规定受托人超越权限造成委托人损失时的赔偿义务。"
+    "对应本模块 excessBasis 与 principalClaimCents。"
+    (excessBasis, principalClaimCents)
+
+@[legal_model]
+def art930RuleModel :
+    LegalModel ((AgentLoss → Bool) × (AgentLoss → Int) × (PrincipalLoss → AgentLoss → Int × Int)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 930, "1"⟩,
+      "受托人处理委托事务时，因不可归责于自己的事由受到损失的，可以向委托人请求赔偿损失。"⟩
+    "第930条规定受托人处理委托事务因不可归责事由受损时向委托人请求赔偿的权利。"
+    "对应本模块 agentEligible、agentClaimCents 与 evaluate。"
+    (agentEligible, agentClaimCents, evaluate)
+
+@[legal_model]
+def art929P1PaidClauses : LegalModel (List MandateLossNormClause) :=
+  art929P1PaidRuleModel.withExpected [.art929p1PaidCond, .art929p1PaidRight]
+    "第929条第1款第1句有偿委托过错赔偿请求权条款。"
+    "对应全国库第929条第1款第1条权利记录。"
+
+@[legal_model]
+def art929P1PaidMapping : EnumerationMapping art929P1PaidClauses :=
+  art929P1PaidClauses.mapAtoms
+    [("有偿的委托合同，因受托人的过错造成委托人损失的", .art929p1PaidCond),
+     ("委托人可以请求赔偿损失", .art929p1PaidRight)]
+
+@[norm_projection]
+def art929P1PaidProjection : EnumerationProjection art929P1PaidClauses :=
+  art929P1PaidMapping.statement .right "委托人"
+    (prerequisites := ["有偿的委托合同", "因受托人的过错造成委托人损失"])
+    (decode := fun text => do
+      let core ← art929P1PaidMapping.decodeWrapped "委托人可以" "" text
+      let cond ← art929P1PaidMapping.decode "有偿的委托合同，因受托人的过错造成委托人损失的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "请求赔偿损失" "免除受托人赔偿责任", none)])
+    (wrongActors := ["受托人"])
+
+@[legal_model]
+def art929P1GratuitousClauses : LegalModel (List MandateLossNormClause) :=
+  art929P1GratuitousRuleModel.withExpected [.art929p1GratCond, .art929p1GratRight]
+    "第929条第1款第2句无偿委托故意或重大过失赔偿请求权条款。"
+    "对应全国库第929条第1款第2条权利记录。"
+
+@[legal_model]
+def art929P1GratuitousMapping : EnumerationMapping art929P1GratuitousClauses :=
+  art929P1GratuitousClauses.mapAtoms
+    [("无偿的委托合同，因受托人的故意或者重大过失造成委托人损失的", .art929p1GratCond),
+     ("委托人可以请求赔偿损失", .art929p1GratRight)]
+
+@[norm_projection]
+def art929P1GratuitousProjection : EnumerationProjection art929P1GratuitousClauses :=
+  art929P1GratuitousMapping.statement .right "委托人"
+    (prerequisites := ["无偿的委托合同", "因受托人的故意或者重大过失造成委托人损失"])
+    (decode := fun text => do
+      let core ← art929P1GratuitousMapping.decodeWrapped "委托人可以" "" text
+      let cond ← art929P1GratuitousMapping.decode "无偿的委托合同，因受托人的故意或者重大过失造成委托人损失的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "请求赔偿损失" "免除受托人赔偿责任", none)])
+    (wrongActors := ["受托人"])
+
+@[legal_model]
+def art929P2Clauses : LegalModel (List MandateLossNormClause) :=
+  art929P2RuleModel.withExpected [.art929p2Cond, .art929p2Duty]
+    "第929条第2款受托人越权致损赔偿责任条款。"
+    "对应全国库第929条第2款义务记录。"
+
+@[legal_model]
+def art929P2Mapping : EnumerationMapping art929P2Clauses :=
+  art929P2Clauses.mapAtoms
+    [("受托人超越权限造成委托人损失的", .art929p2Cond),
+     ("应当赔偿损失", .art929p2Duty)]
+
+@[norm_projection]
+def art929P2Projection : EnumerationProjection art929P2Clauses :=
+  art929P2Mapping.statement .duty "受托人"
+    (prerequisites := ["受托人超越权限造成委托人损失"])
+    (decode := fun text => do
+      let core ← art929P2Mapping.decodeWrapped "应当" "" text
+      let cond ← art929P2Mapping.decode "受托人超越权限造成委托人损失的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "赔偿损失" "免除赔偿责任", none)])
+    (wrongActors := ["委托人"])
+
+@[legal_model]
+def art930Clauses : LegalModel (List MandateLossNormClause) :=
+  art930RuleModel.withExpected [.art930Cond, .art930Right]
+    "第930条受托人不可归责受损赔偿请求权条款。"
+    "对应全国库第930条第1款权利记录。"
+
+@[legal_model]
+def art930Mapping : EnumerationMapping art930Clauses :=
+  art930Clauses.mapAtoms
+    [("受托人处理委托事务时，因不可归责于自己的事由受到损失的", .art930Cond),
+     ("可以向委托人请求赔偿损失", .art930Right)]
+
+@[norm_projection]
+def art930Projection : EnumerationProjection art930Clauses :=
+  art930Mapping.statement .right "受托人"
+    (prerequisites := ["受托人处理委托事务时，因不可归责于自己的事由受到损失"])
+    (decode := fun text => do
+      let core ← art930Mapping.decodeWrapped "可以" "" text
+      let cond ← art930Mapping.decode "受托人处理委托事务时，因不可归责于自己的事由受到损失的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "请求赔偿损失" "自行承担全部损失", none)])
+    (wrongActors := ["委托人"])
 
 end CnLaw.Semantics.MandateLoss

@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_06_018",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.LaborLiability.Compensation",
+    "theorem": "CnLaw.Semantics.Social.LaborLiability.Compensation.labor_text_orders"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.LaborLiability.Compensation",
+    "theorem": "CnLaw.Semantics.Social.LaborLiability.Compensation.labor_text_damage"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "86",
+    "module": "CnLaw.Semantics.Social.LaborLiability.Compensation",
+    "theorem": "CnLaw.Semantics.Social.LaborLiability.Compensation.labor_invalidity_fault"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "89",
+    "module": "CnLaw.Semantics.Social.LaborLiability.Compensation",
+    "theorem": "CnLaw.Semantics.Social.LaborLiability.Compensation.labor_certificate_exit"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "89",
+    "module": "CnLaw.Semantics.Social.LaborLiability.Compensation",
+    "theorem": "CnLaw.Semantics.Social.LaborLiability.Compensation.labor_certificate_before_exit"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "89",
+    "module": "CnLaw.Semantics.Social.LaborLiability.Compensation",
+    "theorem": "CnLaw.Semantics.Social.LaborLiability.Compensation.labor_certificate_unverified"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "89",
+    "module": "CnLaw.Semantics.Social.LaborLiability.Compensation",
+    "theorem": "CnLaw.Semantics.Social.LaborLiability.Compensation.labor_certificate_omission"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "90",
+    "module": "CnLaw.Semantics.Social.LaborLiability.Compensation",
+    "theorem": "CnLaw.Semantics.Social.LaborLiability.Compensation.labor_worker_matching_loss"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "90",
+    "module": "CnLaw.Semantics.Social.LaborLiability.Compensation",
+    "theorem": "CnLaw.Semantics.Social.LaborLiability.Compensation.labor_worker_no_splicing"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "91",
+    "module": "CnLaw.Semantics.Social.LaborLiability.Compensation",
+    "theorem": "CnLaw.Semantics.Social.LaborLiability.Compensation.labor_prior_contract"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "91",
+    "module": "CnLaw.Semantics.Social.LaborLiability.Compensation",
+    "theorem": "CnLaw.Semantics.Social.LaborLiability.Compensation.labor_recruit_joint"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "91",
+    "module": "CnLaw.Semantics.Social.LaborLiability.Compensation",
+    "theorem": "CnLaw.Semantics.Social.LaborLiability.Compensation.labor_recruit_exclusion"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "91",
+    "module": "CnLaw.Semantics.Social.LaborLiability.Compensation",
+    "theorem": "CnLaw.Semantics.Social.LaborLiability.Compensation.labor_recruit_conflict"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "94",
+    "module": "CnLaw.Semantics.Social.LaborLiability.Compensation",
+    "theorem": "CnLaw.Semantics.Social.LaborLiability.Compensation.labor_contractor_joint"
+  }
+]

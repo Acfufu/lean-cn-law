@@ -1,5 +1,8 @@
 import Std
 import CnLaw.Kernel.Interpretation
+import CnLaw.Kernel.LegalModel
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # 民法典第858条：技术开发风险分担与扩损责任
@@ -20,6 +23,7 @@ namespace CnLaw.Semantics.DevelopmentRisk
 open CnLaw.Interpretation
 
 /-- 研发结果；尚未失败不等于已经全部失败或部分失败。 -/
+@[legal_auxiliary "技术开发合同研发结果状态载体"]
 inductive Outcome where
   | notFailed
   | partialFailure
@@ -27,6 +31,7 @@ inductive Outcome where
   deriving DecidableEq, Repr
 
 /-- 第858条的风险分担依据及适用边界。 -/
+@[legal_auxiliary "第858条第1款技术开发风险分担路径载体"]
 inductive RiskRoute where
   | outside
   | agreement
@@ -51,6 +56,7 @@ baseLoss：不包含上述扩大损失的基础损失。
 
 布尔字段表示事实认定结果，不将缺乏证据自动解释为否定事实。
 -/
+@[legal_model]
 structure Case where
   inPerformance : Bool := true
   insurmountable : Bool := false
@@ -68,12 +74,14 @@ structure Case where
   deriving Repr
 
 /-- 第858条第1款：必须存在无法克服的技术困难及其所致实际失败。 -/
+@[legal_model]
 def riskApplies (c : Case) : Bool :=
   c.inPerformance &&
     (c.insurmountable &&
       (c.causedFailure && decide (c.outcome ≠ .notFailed)))
 
 /-- 原约定优先，其次依第510条补充，最后进入合理分担。 -/
+@[legal_model]
 def riskRoute (c : Case) : RiskRoute :=
   if riskApplies c then
     if c.determinateAgreement then .agreement
@@ -149,6 +157,7 @@ theorem partial_total_failure_in_scope (c : Case)
 assess 是外部法律评价，不由本模型自动生成。
 金额守恒是必要的数学约束，不足以单独证明分担合理。
 -/
+@[legal_model]
 def reasonableAllocation (c : Case)
     (assess : Nat → Nat → Prop) (a b : Nat) : Prop :=
   riskRoute c = .reasonableSharing ∧
@@ -175,6 +184,7 @@ theorem unequal_allocation_witness :
   decide
 
 /-- 第2款：发现法定风险情形即产生及时通知和适当减损两项义务。 -/
+@[legal_model]
 def dutiesRequired (c : Case) : Bool :=
   c.inPerformance && c.discoveredThreat
 
@@ -199,6 +209,7 @@ theorem duties_independent_of_outcome (c : Case) (o : Outcome) :
   rfl
 
 /-- 第2款责任的认定状态，仅针对本款的扩大损失。 -/
+@[legal_auxiliary "第858条第2款扩损责任核验状态载体"]
 inductive Liability where
   | notEstablished
   | pay (cents : Nat)
@@ -215,6 +226,7 @@ inductive Liability where
 
 notEstablished 不表示当事人对其他法律依据下的责任当然免责。
 -/
+@[legal_model]
 def liability (c : Case) : Liability :=
   if dutiesRequired c then
     if c.causalIncrease = 0 then .notEstablished
@@ -271,6 +283,7 @@ theorem single_omission_review_iff (c : Case) :
     simp [liability, hd, hz, hn, hm]
 
 /-- 损失构成：基础损失、非因果扩损、因果扩损分别记录。 -/
+@[legal_model]
 def totalLoss (c : Case) : Nat :=
   c.baseLoss + c.otherIncrease + c.causalIncrease
 
@@ -304,10 +317,12 @@ theorem liability_independent_of_outcome (c : Case) (o : Outcome) :
 -/
 
 /-- 共同适用域：第858条第2款通知减损义务已经产生。 -/
+@[legal_model]
 def dutyDomain (c : Case) : Prop :=
   dutiesRequired c = true
 
 /-- 对照假设一：两项义务均未履行才成立本款扩损责任。 -/
+@[legal_model]
 def bothOmissionsCandidate : Candidate Case where
   id := "art858p2-both-omissions"
   provisionId := "cn_03_001:858:2"
@@ -324,6 +339,7 @@ def bothOmissionsCandidate : Candidate Case where
       c.timelyNotice = false ∧ c.appropriateMeasures = false
 
 /-- 对照假设二：任一义务未履行并造成扩损即成立本款责任。 -/
+@[legal_model]
 def eitherOmissionCandidate : Candidate Case where
   id := "art858p2-either-omission"
   provisionId := "cn_03_001:858:2"
@@ -440,5 +456,91 @@ theorem both_mixed_directions_witness :
       causalIncrease := 20
     } = .requiresReview := by
   decide
+
+/-! ## NormVerify 类型化法条锚定与投影 -/
+
+open CnLaw CnLaw.LawSource CnLaw.LegalModel
+
+@[legal_model, legal_non_action]
+inductive DevelopmentRiskNormClause where
+  | art858p1Cond
+  | art858p1Rule
+  | art858p2Cond
+  | art858p2Duty
+  | art858p2EnlargedLoss
+  deriving DecidableEq, Repr
+
+@[legal_model]
+def art858P1RuleModel :
+    LegalModel
+      ((Case → Bool) × (Case → RiskRoute) ×
+       (Case → (Nat → Nat → Prop) → Nat → Nat → Prop)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 858, "1"⟩,
+      "技术开发合同履行过程中，因出现无法克服的技术困难，致使研究开发失败或者部分失败的，该风险由当事人约定；没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，风险由当事人合理分担。"⟩
+    "第858条第1款规定技术开发失败或部分失败时由当事人约定、依第510条补充及合理分担的风险分担规则。"
+    "对应本模块 riskApplies、riskRoute 与 reasonableAllocation。"
+    (riskApplies, riskRoute, reasonableAllocation)
+
+@[legal_model]
+def art858P2RuleModel :
+    LegalModel
+      ((Case → Bool) × (Case → Liability) × (Case → Nat) × (Case → Prop) ×
+       Candidate Case × Candidate Case) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 858, "2"⟩,
+      "当事人一方发现前款规定的可能致使研究开发失败或者部分失败的情形时，应当及时通知另一方并采取适当措施减少损失；没有及时通知并采取适当措施，致使损失扩大的，应当就扩大的损失承担责任。"⟩
+    "第858条第2款规定发现研发失败风险时的及时通知减损义务、扩大损失责任及单项未履责多解释对照。"
+    "对应本模块 dutiesRequired、liability、totalLoss、dutyDomain 与双候选解释。"
+    (dutiesRequired, liability, totalLoss, dutyDomain, bothOmissionsCandidate, eitherOmissionCandidate)
+
+@[legal_model]
+def art858P1Clauses : LegalModel (List DevelopmentRiskNormClause) :=
+  art858P1RuleModel.withExpected [.art858p1Cond, .art858p1Rule]
+    "第858条第1款技术开发风险分担条款。"
+    "对应全国库第858条第1款规范记录。"
+
+@[legal_model]
+def art858P1Mapping : EnumerationMapping art858P1Clauses :=
+  art858P1Clauses.mapAtoms
+    [("技术开发合同履行过程中，因出现无法克服的技术困难，致使研究开发失败或者部分失败的", .art858p1Cond),
+     ("该风险由当事人约定；没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，风险由当事人合理分担", .art858p1Rule)]
+
+@[norm_projection]
+def art858P1Projection : EnumerationProjection art858P1Clauses :=
+  art858P1Mapping.statement .other "当事人"
+    (prerequisites := ["技术开发合同履行过程中，因出现无法克服的技术困难，致使研究开发失败或者部分失败"])
+    (decode := fun text => do
+      let core ← art858P1Mapping.decodeWrapped "该" "" text
+      let cond ← art858P1Mapping.decode "技术开发合同履行过程中，因出现无法克服的技术困难，致使研究开发失败或者部分失败的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "合理分担" "全部由受托人承担", none)])
+    (wrongActors := ["第三人"])
+
+@[legal_model]
+def art858P2Clauses : LegalModel (List DevelopmentRiskNormClause) :=
+  art858P2RuleModel.withExpected [.art858p2Cond, .art858p2Duty, .art858p2EnlargedLoss]
+    "第858条第2款发现风险情形及时通知减损义务与扩大损失责任条款。"
+    "对应全国库第858条第2款义务记录。"
+
+@[legal_model]
+def art858P2Mapping : EnumerationMapping art858P2Clauses :=
+  art858P2Clauses.mapAtoms
+    [("当事人一方发现前款规定的可能致使研究开发失败或者部分失败的情形时", .art858p2Cond),
+     ("应当及时通知另一方并采取适当措施减少损失", .art858p2Duty),
+     ("没有及时通知并采取适当措施，致使损失扩大的，应当就扩大的损失承担责任", .art858p2EnlargedLoss)]
+
+@[norm_projection]
+def art858P2Projection : EnumerationProjection art858P2Clauses :=
+  art858P2Mapping.statement .duty "当事人一方"
+    (prerequisites := ["发现可能致使研究开发失败或者部分失败的情形"])
+    (proceduralTiming := some "发现时")
+    (decode := fun text => do
+      let core ← art858P2Mapping.decodeWrapped "应当" "" text
+      let cond ← art858P2Mapping.decode "当事人一方发现前款规定的可能致使研究开发失败或者部分失败的情形时"
+      let tail ← art858P2Mapping.decode "没有及时通知并采取适当措施，致使损失扩大的，应当就扩大的损失承担责任"
+      return cond ++ core ++ tail)
+    (variants := [(fun t => t.replace "及时通知另一方" "隐瞒不通知另一方", none)])
+    (wrongActors := ["第三人"])
 
 end CnLaw.Semantics.DevelopmentRisk

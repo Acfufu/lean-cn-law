@@ -15,6 +15,67 @@
     falsePositive: isEn ? "False Positive / Premise Flaw" : "模型前提偏差或误报"
   };
 
+  var REPO_PREFIX = "https://github.com/lean-cn-law/lean-cn-law/";
+
+  var REVIEW_KIND_LABELS = {
+    claim: isEn ? "Claim" : "认领",
+    opinion: isEn ? "Comment" : "意见",
+    objection: isEn ? "Objection" : "异议",
+    independent: isEn ? "Independent review" : "独立复核",
+    adopted: isEn ? "Adopted" : "已采纳",
+    decision: isEn ? "Decision" : "复核结论",
+    revision: isEn ? "Model revised" : "模型修订",
+    reopened: isEn ? "Reopened" : "重新复核",
+    work: isEn ? "Related work" : "关联工作",
+    self: isEn ? "Self-review" : "作者自查"
+  };
+
+  function normalizeReviewLink(entry) {
+    var rawUrl = "";
+    var kind = "";
+    var reviewer = "";
+    var note = "";
+    if (typeof entry === "string") {
+      rawUrl = entry.trim();
+    } else if (entry && typeof entry === "object") {
+      rawUrl = String(entry.url || entry.source || "").trim();
+      kind = typeof entry.kind === "string" ? entry.kind.trim() : "";
+      reviewer = typeof entry.reviewer === "string" ? entry.reviewer.trim() : "";
+      note =
+        typeof entry.note === "string"
+          ? entry.note.trim()
+          : typeof entry.reason === "string"
+            ? entry.reason.trim()
+            : "";
+    } else {
+      return null;
+    }
+    var url = "";
+    if (rawUrl.indexOf(REPO_PREFIX) === 0) {
+      url = rawUrl;
+    } else if (/^(?:issues|pull|discussions)\/[1-9]\d*(?:#[\w-]+)?$/.test(rawUrl)) {
+      url = REPO_PREFIX + rawUrl;
+    } else {
+      return null;
+    }
+    var rel = url.slice(REPO_PREFIX.length);
+    var numMatch = rel.match(/^(?:issues|pull|discussions)\/([1-9]\d*)/);
+    var refLabel = numMatch ? "#" + numMatch[1] : "";
+    var kindLabel =
+      kind && REVIEW_KIND_LABELS[kind]
+        ? REVIEW_KIND_LABELS[kind]
+        : isEn
+          ? "Review record"
+          : "复核记录";
+    return {
+      url: url,
+      kind: kind,
+      label: refLabel ? kindLabel + " " + refLabel : kindLabel,
+      reviewer: reviewer,
+      note: note
+    };
+  }
+
   var practice = document.getElementById("filterPractice");
   var records = null;
 
@@ -209,6 +270,158 @@
         "</a>"
       : "";
 
+    var localReviewUrl = item.primary_id
+      ? "../review.html#" + encodeURIComponent(item.primary_id)
+      : "";
+    var inSemanticThread =
+      (item.source_channels || []).indexOf("national_semantic_300") !== -1;
+    var isUmbrellaDeptThread =
+      typeof item.review_url === "string" &&
+      /\/issues\/44[2-9]$/.test(item.review_url);
+
+    var normalizedLinks = Array.isArray(item.review_links)
+      ? item.review_links.map(normalizeReviewLink).filter(Boolean)
+      : [];
+    var claimCount =
+      typeof item.claim_count === "number" && item.claim_count > 0
+        ? Math.floor(item.claim_count)
+        : item.claimed === true
+          ? 1
+          : normalizedLinks.filter(function (l) {
+              return l.kind === "claim";
+            }).length;
+    var opinionCount =
+      typeof item.opinion_count === "number" && item.opinion_count > 0
+        ? Math.floor(item.opinion_count)
+        : normalizedLinks.filter(function (l) {
+            return (
+              l.kind === "opinion" ||
+              l.kind === "objection" ||
+              l.kind === "independent" ||
+              l.kind === "self"
+            );
+          }).length;
+
+    var activityBadges = "";
+    if (!isReviewed && claimCount > 0) {
+      var claimText = isEn
+        ? claimCount === 1
+          ? "Claimed"
+          : claimCount + " claims"
+        : claimCount === 1
+          ? "有人认领"
+          : "已有 " + claimCount + " 人认领";
+      var firstClaim = normalizedLinks.find(function (l) {
+        return l.kind === "claim";
+      });
+      activityBadges +=
+        '    <span class="defect-sep" aria-hidden="true">·</span>' +
+        '    <span class="defect-badge is-claimed">' +
+        (firstClaim
+          ? '<a href="' +
+            esc(firstClaim.url) +
+            '" target="_blank" rel="noopener">' +
+            esc(claimText) +
+            " ↗</a>"
+          : esc(claimText)) +
+        "</span>";
+    }
+    if (opinionCount > 0) {
+      var opinionText = isEn
+        ? opinionCount === 1
+          ? "1 review comment"
+          : opinionCount + " review comments"
+        : "已有 " + opinionCount + " 条意见";
+      var firstOpinion =
+        normalizedLinks.find(function (l) {
+          return l.kind !== "claim";
+        }) || normalizedLinks[0];
+      activityBadges +=
+        '    <span class="defect-sep" aria-hidden="true">·</span>' +
+        '    <span class="defect-badge is-opinions">' +
+        (firstOpinion
+          ? '<a href="' +
+            esc(firstOpinion.url) +
+            '" target="_blank" rel="noopener">' +
+            esc(opinionText) +
+            " ↗</a>"
+          : esc(opinionText)) +
+        "</span>";
+    }
+    if (claimCount === 0 && opinionCount === 0 && normalizedLinks.length > 0) {
+      var linkCountText = isEn
+        ? normalizedLinks.length === 1
+          ? "1 review record"
+          : normalizedLinks.length + " review records"
+        : "已关联 " + normalizedLinks.length + " 条复核记录";
+      activityBadges +=
+        '    <span class="defect-sep" aria-hidden="true">·</span>' +
+        '    <span class="defect-badge is-opinions"><a href="' +
+        esc(normalizedLinks[0].url) +
+        '" target="_blank" rel="noopener">' +
+        esc(linkCountText) +
+        " ↗</a></span>";
+    }
+
+    var reviewLinksHtml = "";
+    if (normalizedLinks.length > 0) {
+      var linkLis = normalizedLinks
+        .map(function (l) {
+          var meta = [l.reviewer, l.note].filter(Boolean).join("：");
+          return (
+            '<li><a href="' +
+            esc(l.url) +
+            '" target="_blank" rel="noopener">' +
+            esc(l.label) +
+            " ↗</a>" +
+            (meta ? " — " + esc(meta) : "") +
+            "</li>"
+          );
+        })
+        .join("");
+      reviewLinksHtml =
+        '<p class="defect-proof-note">' +
+        (isEn
+          ? "Recorded community claims and review comments:"
+          : "已登记的社区认领与复核意见：") +
+        "</p><ul>" +
+        linkLis +
+        "</ul>";
+    }
+
+    var primaryBtnHtml =
+      !isReviewed && localReviewUrl
+        ? '<a class="defect-review-btn" href="' +
+          esc(localReviewUrl) +
+          '">' +
+          esc(primaryBtnLabel) +
+          "</a>"
+        : '<a class="defect-review-btn" href="' +
+          esc(item.review_url) +
+          '" target="_blank" rel="noopener">' +
+          esc(primaryBtnLabel) +
+          "</a>";
+
+    var localQueueSecondaryHtml =
+      isReviewed && localReviewUrl
+        ? '<a class="defect-secondary-link" href="' +
+          esc(localReviewUrl) +
+          '">' +
+          (isEn ? "View in Review Queue →" : "查看复核题目页 →") +
+          "</a>"
+        : "";
+
+    var threadLinkHtml =
+      !isReviewed &&
+      item.review_url &&
+      (inSemanticThread || !isUmbrellaDeptThread)
+        ? '<a class="defect-secondary-link" href="' +
+          esc(item.review_url) +
+          '" target="_blank" rel="noopener">' +
+          (isEn ? "GitHub Discussion Thread ↗" : "GitHub 讨论帖 ↗") +
+          "</a>"
+        : "";
+
     var officialLinkHtml = item.official_url
       ? '<a class="defect-secondary-link" href="' +
         esc(item.official_url) +
@@ -226,6 +439,7 @@
       "    " + bucketBadge +
       '    <span class="defect-sep" aria-hidden="true">·</span>' +
       "    " + proofBadge +
+      activityBadges +
       "  </div>" +
       '  <h2 class="defect-title" lang="zh">' + esc(heading) + "</h2>" +
       '  <p class="defect-summary">' + esc(summaryText) + "</p>" +
@@ -234,11 +448,13 @@
       '<details class="defect-evidence"><summary>' +
       (isEn ? "View sources and evidence" : "查看线索来源和核对材料") +
       "</summary><p>" + esc(channelsStr) + "</p>" +
-      quoteHtml + theoremsHtml + "</details>" +
+      quoteHtml + reviewLinksHtml + theoremsHtml + "</details>" +
       (records ? window.practiceDetails(verdict(item), false) : "") +
       '  <div class="defect-actions">' +
-      '    <a class="defect-review-btn" href="' + esc(item.review_url) + '" target="_blank" rel="noopener">' + esc(primaryBtnLabel) + "</a>" +
+      "    " + primaryBtnHtml +
+      "    " + localQueueSecondaryHtml +
       "    " + formLinkHtml +
+      "    " + threadLinkHtml +
       "    " + officialLinkHtml +
       "  </div>" +
       "</article>"

@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "1210",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.transferee_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1214",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.joint_iff"
+  }
+]

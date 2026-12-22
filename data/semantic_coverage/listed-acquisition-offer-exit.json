@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.acquisition_route_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.offer_days_range"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.offer_days_neighbors"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.takeover_bans_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.takeover_bans_active"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.takeover_bans_timing"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.takeover_purchase_divergence"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.takeover_single_departure"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.takeover_custody_package"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.takeover_delisting_trigger"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.takeover_residual_right"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.takeover_conversion_trigger"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.takeover_delist_without_conversion"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "75",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.takeover_lock_missing"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "75",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.takeover_lock_invalid"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "75",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.takeover_lock_window"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "75",
+    "module": "CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit",
+    "theorem": "CnLaw.Semantics.ListedAcquisition.OfferAndExit.takeover_lock_neighbors"
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "law_id": "cn_04_016",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art11_art15_delineation_authority_iff"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art11_art19_specially_important_literal_gap"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art15_maritime_consultation_required"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art15_temporary_filing_status"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art18p2_water_restricted_no_approval_exception"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art18_vs_art23_land_approval_hierarchy"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art18_restricted_construction_status"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art11_art19_literal_vs_systematic_divergence"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art19_perimeter_authorities_exact"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art23p2_water_admin_fishing_iff"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art23p2_aquaculture_strictly_prohibited"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art23_admin_construction_status"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art23_fishing_status_exact"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art24p1_dual_use_port_lower_threshold"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art24_prior_consent_exact"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art28p1_art55_strict_acts_always_confiscated"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art28p3_strict_acts_no_approval_exception"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art28p1_conditional_prohibitions"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art28p3_approval_scope"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "34",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.militaryFacilities_art34_art57_build_facility_gap"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art36p3_reply_timely_iff"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art36p2_approval_gate_iff"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art36p2_change_without_reconsult_negated"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art36p2_change_after_initial_exemption"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art36p3_beyond_usual_limit"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art36p3_deadline_monotone"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art36_cliffs_concrete"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art36_reply_status_exact"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art36_consultation_status_exact"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art38_reconstruct_lower_than_demolish_relocate_convert"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art40_airport_port_vs_dock_split"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art28p1_art55_tree_felling_sanction_gap"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art55_conditional_sanctions"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art28p3_art56_survey_record_sanction_gap"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art56_direct_sanctions"
+  },
+  {
+    "law_id": "cn_04_016",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFacilities.art69_art70_application_mode_split"
+  }
+]

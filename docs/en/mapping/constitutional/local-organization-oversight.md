@@ -1,0 +1,18 @@
+## Local oversight, inquiry proposals and separate reporting duties
+
+Module `CnLaw.Semantics.Constitutional.LocalOrganization.Oversight`, namespace `CnLaw.Semantics.LocalOrganization.Oversight`.
+
+The [Organic Law of the People’s Republic of China on Local People’s Congresses and Local People’s Governments at All Levels](https://www.hnrd.gov.cn/content/2022/03/15/11012496.html) (`cn_02_001`) was amended for the sixth time and promulgated on 2022-03-11, [effective 2022-03-12](https://www.court.gov.cn/zixun/xiangqing/350581.html). On 2026-12-19 the cited passages on the Hunan legislature’s site matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/地方各级人民代表大会和地方各级人民政府组织法`. A search for amendments after 2026-08-28 found no later revision.
+
+| Article.paragraph | Test and limits | Proof |
+| --- | --- | --- |
+| 57.1 | The credentials committee must examine the election of deputies for legality. Reviewing election papers alone without testing legality fails this check. | `credentials_review_scope` |
+| 58.1 | Without a proposal by the chairpersons’ meeting, written joint proposers must reach one fifth of all standing committee members, rounded up. Of 25 members, 4 fall short and 5 or 6 suffice, even if the chairpersons’ position is unknown in the latter cases. | `inquiry_written_fifth`, `inquiry_unverified_chair`, `inquiry_adjacent_counts` |
+| 58.1 | The chairpersons’ meeting can propose independently. Missing counts, a zero total or excess signatures leave the signature route unresolved. A proposal still needs a plenary decision to organize the inquiry. A refusal defeats the combined test. | `inquiry_chair_independent`, `inquiry_missing_counts`, `inquiry_inconsistent_counts` |
+| 58.3 | The inquiry committee must report to its standing committee. Filing satisfies this duty even if the proposed resolution lacks a basis in the report. Adopting a resolution remains optional. | `inquiry_resolution_basis` |
+| 59.3 | For an office established at subdistrict level by the standing committee of a municipal district or city without districts, contact with deputies in the area and reporting to the committee are separate. Contact can occur without reporting. | `street_contact_and_report` |
+| 60.1 | For working bodies of local standing committees at or above county level, check establishment and adequacy of a deputy liaison mechanism. A single contact leaves the mechanism unresolved without further evidence. | `liaison_mechanism_test`, `street_contact_without_mechanism` |
+| 66.1 | A local government disclosure must be lawful, timely and accurate. Known inaccuracy defeats the test. Unknown accuracy leaves it open when both other criteria hold. | `local_disclosure_criteria` |
+| 69.1 | A local government at or above county level must report to its standing committee during recess of its own congress. The county level is included. Filing clears the outstanding report while the trigger remains true. Public disclosure alone cannot establish filing. | `recess_reporting_trigger`, `recess_reporting_outstanding` |
+
+Actor identity and record consistency require external verification. Unconfirmed applicability gives an unresolved result. Count only distinct members of the same standing committee signing jointly in writing on the same specific issue. Each test needs separate evidence. A proposal does not establish that an inquiry committee exists, and reviewing legality does not establish a lawful election. Mechanism adequacy and timeliness require external assessment. Appointments, other subdistrict duties, general reporting relationships and liability for delay are outside scope. No supported competing interpretation or legislative defect was identified.

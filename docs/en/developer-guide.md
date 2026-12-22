@@ -181,6 +181,14 @@ The `status` field records the parser outcome (`resolved`, `external`, or `unres
 
 Run `python scripts/build_skeleton.py` to generate `reports/citation_index.json`. Add `--check` to compare the generated output with the file on disk. The index groups records by target address and follows the parser's deduplication rules, retaining distinct diagnoses at the same endpoint.
 
+#### Find the provisions cited by an article
+
+```sh
+python scripts/citation_index.py civil_code_personality 1000 --paragraph 2 --outgoing
+```
+
+Civil Code Article 1000, paragraph 2 refers to liability under “前款” (the preceding paragraph). This command returns the quoted words, the target (Article 1000, paragraph 1), and the status `resolved`. Each record includes the source file and the paragraph's starting line. Omit `--paragraph` to list recorded citations from every paragraph of the article in source paragraph order. A known source with no recorded citations returns an empty `references` list. External and unresolved targets retain their recorded status and diagnostics. [Source text](../../corpus/civil_code_personality.md#L39)
+
 #### Compare judicial interpretations with registered parent laws and citations (M3.2)
 
 ```sh

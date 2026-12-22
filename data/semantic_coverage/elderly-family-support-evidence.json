@@ -1,0 +1,68 @@
+[
+ {
+  "law_id": "cn_06_012",
+  "article": "17",
+  "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence",
+  "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.cultivation_negated_iff"
+ },
+ {
+  "law_id": "cn_06_012",
+  "article": "17",
+  "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence",
+  "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.delegation_changes_only_performance"
+ },
+ {
+  "law_id": "cn_06_012",
+  "article": "18",
+  "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence",
+  "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.contact_trigger_negated_iff"
+ },
+ {
+  "law_id": "cn_06_012",
+  "article": "18",
+  "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence",
+  "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.contact_lapse_negated_iff"
+ },
+ {
+  "law_id": "cn_06_012",
+  "article": "19",
+  "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence",
+  "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.refusal_negated_in_scope_iff"
+ },
+ {
+  "law_id": "cn_06_012",
+  "article": "19",
+  "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence",
+  "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.excessive_labor_negated_iff"
+ },
+ {
+  "law_id": "cn_06_012",
+  "article": "21",
+  "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence",
+  "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.interference_negated_iff"
+ },
+ {
+  "law_id": "cn_06_012",
+  "article": "21",
+  "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence",
+  "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.change_application_negated_iff"
+ },
+ {
+  "law_id": "cn_06_012",
+  "article": "21",
+  "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence",
+  "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.change_refusal_negated_iff"
+ },
+ {
+  "law_id": "cn_06_012",
+  "article": "23",
+  "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence",
+  "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.sibling_obligation_negated_iff"
+ },
+ {
+  "law_id": "cn_06_012",
+  "article": "75",
+  "module": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence",
+  "theorem": "CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.education_negated_iff"
+ }
+]

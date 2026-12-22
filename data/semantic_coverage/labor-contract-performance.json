@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_06_018",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay",
+    "theorem": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_remainder_path"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay",
+    "theorem": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_work_pay_trigger"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay",
+    "theorem": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_reference_available"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay",
+    "theorem": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_reference_inapplicable"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay",
+    "theorem": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_separate_performance"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay",
+    "theorem": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_pay_pending"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay",
+    "theorem": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_pay_exact"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay",
+    "theorem": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_pay_cent_edges"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay",
+    "theorem": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_overtime_checks"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay",
+    "theorem": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_no_pressure_still_pay"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay",
+    "theorem": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_overtime_outside"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay",
+    "theorem": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_continuation_path"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay",
+    "theorem": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_successor_check"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay",
+    "theorem": "CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_succession_outside"
+  }
+]

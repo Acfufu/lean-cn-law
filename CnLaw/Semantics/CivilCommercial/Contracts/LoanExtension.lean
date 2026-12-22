@@ -1,4 +1,6 @@
 import Std
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # Civil Code Articles 677–678: early repayment and loan extension
@@ -34,12 +36,14 @@ Scope:
 namespace CnLaw.Semantics.LoanExtension
 
 /-- Missing evidence is distinct from established absence. -/
+@[legal_auxiliary "当事人另有约定的三态证据载体，非第677—678条明列类别"]
 inductive Agreement where
   | missing
   | noneEstablished
   | other
   deriving DecidableEq, Repr
 
+@[legal_auxiliary "履行/申请时点相对于到期日的三态证据载体，非第677—678条明列类别"]
 inductive ExpiryTiming where
   | beforeExpiry
   | atOrAfterExpiry
@@ -50,6 +54,7 @@ inductive ExpiryTiming where
 On that day, the Boolean is an externally established finding
 about the actual expiry or early-repayment cutoff.
 It is not a statutory presumption about an intraday deadline. -/
+@[legal_model]
 def expiryTiming (day due : Nat)
     (sameDayBefore : Option Bool) : ExpiryTiming :=
   if day < due then
@@ -62,6 +67,7 @@ def expiryTiming (day due : Nat)
   else
     .atOrAfterExpiry
 
+@[legal_model]
 structure RepaymentDates where
   startDay : Nat
   dueDay : Nat
@@ -69,6 +75,7 @@ structure RepaymentDates where
   sameDayBefore : Option Bool
   deriving DecidableEq, Repr
 
+@[legal_auxiliary "第677条计息基准评估结果载体，非条文明列封闭枚举"]
 inductive InterestBasis where
   | actualPeriod (startDay paidDay : Nat)
   | otherAgreement
@@ -79,6 +86,7 @@ inductive InterestBasis where
 
 /-- Art. 677 determines the calculation basis, not the existence
 of interest, the lawful rate or the final recoverable amount. -/
+@[legal_model]
 def interestBasis (dates : Option RepaymentDates)
     (agreement : Agreement) : InterestBasis :=
   match dates with
@@ -96,6 +104,7 @@ def interestBasis (dates : Option RepaymentDates)
         | .noneEstablished => .actualPeriod d.startDay d.paidDay
         | .other => .otherAgreement
 
+@[legal_auxiliary "整数分利息推演结果载体，非第677条明列类别"]
 inductive FenResult where
   | amount (fen : Int)
   | missing
@@ -109,6 +118,7 @@ constant-interest-amount scenario only.
 The supplied daily amount must already use the correct monetary,
 interest-rate and day-count assumptions. No rounding is imposed.
 An alternative agreement is not automatically enforced. -/
+@[legal_model]
 def projectFen (basis : InterestBasis)
     (dailyFen : Option Int) : FenResult :=
   match basis with
@@ -125,6 +135,7 @@ def projectFen (basis : InterestBasis)
           .amount (Int.ofNat (finish - start) * rate)
   | _ => .review
 
+@[legal_auxiliary "民间借贷司法解释第30条第1款提前还款许可评估载体，非第677条明列类别"]
 inductive PrivatePermission where
   | defaultPermission
   | review
@@ -135,6 +146,7 @@ inductive PrivatePermission where
 /-- Private-lending interpretation Art. 30 paragraph 1.
 The restriction concerns permission to prepay, not necessarily
 the agreement governing the amount of interest. -/
+@[legal_model]
 def privatePermission (applies : Option Bool)
     (restriction : Agreement) : PrivatePermission :=
   match applies with
@@ -146,6 +158,7 @@ def privatePermission (applies : Option Bool)
     | .noneEstablished => .defaultPermission
     | .other => .review
 
+@[legal_auxiliary "民间借贷司法解释第30条第2款实际期间计息主张评估载体，非第677条明列类别"]
 inductive PrivateClaim where
   | supportActualBasis
   | notInvoked
@@ -157,6 +170,7 @@ inductive PrivateClaim where
 /-- Art. 30 paragraph 2, read together with Civil Code Art. 677.
 Support for the calculation basis does not establish a positive
 interest debt or authorize an excessive interest rate. -/
+@[legal_model]
 def privateClaim (applies claimed : Option Bool)
     (dates : Option RepaymentDates)
     (interestAgreement : Agreement) : PrivateClaim :=
@@ -172,12 +186,14 @@ def privateClaim (applies claimed : Option Bool)
       | .actualPeriod _ _ => .supportActualBasis
       | _ => .review
 
+@[legal_auxiliary "展期申请提交证据载体，非第678条明列类别"]
 inductive Application where
   | missing
   | noneEstablished
   | filed (day : Nat) (sameDayBefore : Option Bool)
   deriving DecidableEq, Repr
 
+@[legal_auxiliary "展期申请时效分类状态载体，非第678条明列类别"]
 inductive ApplicationTiming where
   | timely
   | outside
@@ -188,6 +204,7 @@ inductive ApplicationTiming where
 /-- The due day is supplied by Art. 675 term resolution
 or another independently established effective term.
 No fixed term is invented for an indefinite loan. -/
+@[legal_model]
 def applicationTiming (due : Option Nat)
     (application : Application) : ApplicationTiming :=
   match application with
@@ -202,6 +219,7 @@ def applicationTiming (due : Option Nat)
       | .atOrAfterExpiry => .outside
       | .missing => .missing
 
+@[legal_auxiliary "第678条展期申请与同意路径评估输出状态，非条文明列封闭枚举"]
 inductive ExtensionResult where
   | canExtend
   | noConsent
@@ -219,6 +237,7 @@ repayment deadline.
 
 Outside the timely-application route, separate agreements
 remain subject to review rather than automatic invalidity. -/
+@[legal_model]
 def extension (timing : ApplicationTiming)
     (consent : Option Bool) : ExtensionResult :=
   match timing with
@@ -519,5 +538,100 @@ theorem art678_boundary_witness :
       (applicationTiming (some 10) (.filed 11 none))
       (some true) = .outsideReview := by
   decide
+
+/-! ## 法源绑定与逐条原文—规则机器核验投影（NormVerify：《民法典》第 677、678 条） -/
+
+open CnLaw CnLaw.LegalModel
+
+@[legal_model] def earlyRepaymentBinding :
+    LegalModel ((Nat → Nat → Option Bool → ExpiryTiming) ×
+      (Option RepaymentDates → Agreement → InterestBasis) ×
+      (InterestBasis → Option Int → FenResult) ×
+      (Option Bool → Agreement → PrivatePermission) ×
+      (Option Bool → Option Bool → Option RepaymentDates → Agreement → PrivateClaim)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 677, "1"⟩,
+      "借款人提前返还借款的，除当事人另有约定外，应当按照实际借款的期间计算利息。"⟩
+    "第677条确立提前返还借款按实际借款期间计息的原则及当事人另有约定例外，并结合民间借贷司法解释第30条核验提前还款许可与主张。"
+    "不自行设定法定利率或当日截止时点，缺证保持 missing。"
+    (expiryTiming, interestBasis, projectFen, privatePermission, privateClaim)
+    (methods := [.literal, .systematic])
+    (externalFacts := ["借款起止与实际还款日、当日截止事实及当事人另行约定。"])
+
+@[legal_model] def loanExtensionBinding :
+    LegalModel ((Option Nat → Application → ApplicationTiming) ×
+      (ApplicationTiming → Option Bool → ExtensionResult)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 678, "1"⟩,
+      "借款人可以在还款期限届满前向贷款人申请展期；贷款人同意的，可以展期。"⟩
+    "第678条规定借款人在还款期限届满前可申请展期，经贷款人同意方可展期；逾期另行协议留待复核，不推定当然无效。"
+    "单纯申请不延长或中止原期限，不虚构同意截止日。"
+    (applicationTiming, extension)
+    (methods := [.literal])
+    (externalFacts := ["有效还款期限届满日、展期申请日及贷款人是否同意。"])
+
+/-- 《民法典》第 677、678 条（提前还款按实际期间计息与届满前申请展期）规范要素。 -/
+@[legal_model, legal_non_action]
+inductive LoanExtensionNormClause where
+  | art677EarlyRepaymentCond
+  | art677PartyAgreementExc
+  | art677ActualPeriodInterestDuty
+  | art678BeforeExpiryBorrowerLead
+  | art678ApplyExtensionToLender
+  | art678LenderConsentCond
+  | art678MayExtendPermission
+  deriving DecidableEq, Repr
+
+@[legal_model] def art677Clauses : LegalModel (List LoanExtensionNormClause) :=
+  earlyRepaymentBinding.withExpected
+    [.art677EarlyRepaymentCond, .art677PartyAgreementExc, .art677ActualPeriodInterestDuty]
+    "第677条规定借款人提前返还借款的除另有约定外按实际借款期间计算利息。"
+    "对应全国库第677条第1款义务记录。"
+
+@[legal_model] def art677Mapping : EnumerationMapping art677Clauses :=
+  art677Clauses.mapAtoms
+    [("借款人提前返还借款的", .art677EarlyRepaymentCond),
+     ("除当事人另有约定外", .art677PartyAgreementExc),
+     ("应当按照实际借款的期间计算利息", .art677ActualPeriodInterestDuty)]
+
+@[norm_projection] def art677Projection : EnumerationProjection art677Clauses :=
+  art677Mapping.statement .duty "借款人"
+    (prerequisites := ["提前返还借款"])
+    (exceptions := ["当事人另有约定"])
+    (proceduralTiming := some "实际借款的期间")
+    (decode := fun text => do
+      let core ← art677Mapping.decodeWrapped "应当" "" text
+      let cond ← art677Mapping.decode "借款人提前返还借款的"
+      let exc ← art677Mapping.decode "除当事人另有约定外"
+      return cond ++ exc ++ core)
+    (variants := [(fun t => t.replace "实际借款的期间" "原约定的全部期间", none)])
+    (wrongActors := ["贷款人"])
+
+@[legal_model] def art678Clauses : LegalModel (List LoanExtensionNormClause) :=
+  loanExtensionBinding.withExpected
+    [.art678BeforeExpiryBorrowerLead, .art678ApplyExtensionToLender,
+     .art678LenderConsentCond, .art678MayExtendPermission]
+    "第678条规定借款人可在还款期限届满前向贷款人申请展期，贷款人同意的可以展期。"
+    "对应全国库第678条第1款许可记录。"
+
+@[legal_model] def art678Mapping : EnumerationMapping art678Clauses :=
+  art678Clauses.mapAtoms
+    [("借款人可以在还款期限届满前", .art678BeforeExpiryBorrowerLead),
+     ("向贷款人申请展期", .art678ApplyExtensionToLender),
+     ("贷款人同意的", .art678LenderConsentCond),
+     ("可以展期", .art678MayExtendPermission)]
+
+@[norm_projection] def art678Projection : EnumerationProjection art678Clauses :=
+  art678Mapping.statement .permission "借款人"
+    (prerequisites := ["还款期限届满前"])
+    (proceduralTiming := some "还款期限届满前")
+    (decode := fun text => do
+      let core ← art678Mapping.decode text
+      let lead ← art678Mapping.decode "借款人可以在还款期限届满前"
+      let cons ← art678Mapping.decode "贷款人同意的"
+      let ext ← art678Mapping.decode "可以展期"
+      return lead ++ core ++ cons ++ ext)
+    (variants := [(fun t => t.replace "申请展期" "单方变更期限", none)])
+    (wrongActors := ["保证人"])
 
 end CnLaw.Semantics.LoanExtension

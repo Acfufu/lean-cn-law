@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_03_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.LendingChecks",
+    "theorem": "CnLaw.Semantics.CommercialBank.LendingChecks.bank_approval_controls"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.LendingChecks",
+    "theorem": "CnLaw.Semantics.CommercialBank.LendingChecks.bank_security_exception_tests"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.LendingChecks",
+    "theorem": "CnLaw.Semantics.CommercialBank.LendingChecks.bank_loan_terms_complete"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.LendingChecks",
+    "theorem": "CnLaw.Semantics.CommercialBank.LendingChecks.bank_contract_gap_tests"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.LendingChecks",
+    "theorem": "CnLaw.Semantics.CommercialBank.LendingChecks.bank_related_bar_tests"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.LendingChecks",
+    "theorem": "CnLaw.Semantics.CommercialBank.LendingChecks.bank_exception_with_credit_bar"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.LendingChecks",
+    "theorem": "CnLaw.Semantics.CommercialBank.LendingChecks.bank_forced_demand_tests"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.LendingChecks",
+    "theorem": "CnLaw.Semantics.CommercialBank.LendingChecks.bank_timely_components"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.LendingChecks",
+    "theorem": "CnLaw.Semantics.CommercialBank.LendingChecks.bank_credit_liability_tests"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.LendingChecks",
+    "theorem": "CnLaw.Semantics.CommercialBank.LendingChecks.bank_interest_gap_pending_default"
+  }
+]

@@ -2891,6 +2891,26 @@
       "bytes": 28958,
       "lines": 307,
       "document_number": "中国证券监督管理委员会令第104号"
+    },
+    {
+      "id": "cac_cross_border_flows_2024",
+      "department": "Economic",
+      "local_file": "corpus/cac_cross_border_flows_2024.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm",
+      "title_zh": "促进和规范数据跨境流动规定",
+      "title_en": "Provisions on Promoting and Regulating Cross-Border Data Flows",
+      "norm_level": "departmentalRule",
+      "enacted_date": "2024-03-22",
+      "amended_date": "2024-03-22",
+      "effective_date": "2024-03-22",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "abc89b1b431b0763a362c263bebe9204f7cb54ba8a54bbc50552389b07d55770",
+      "bytes": 5776,
+      "lines": 55,
+      "document_number": "国家互联网信息办公室令第16号"
     }
   ],
   "historical_editions": [

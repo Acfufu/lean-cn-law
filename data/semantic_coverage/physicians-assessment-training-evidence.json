@@ -1,0 +1,86 @@
+[
+ {
+  "law_id": "cn_04_076",
+  "article": "14",
+  "module": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.ordinary_expansion_evidence"
+ },
+ {
+  "law_id": "cn_04_076",
+  "article": "14",
+  "module": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.direct_route_negated_iff"
+ },
+ {
+  "law_id": "cn_04_076",
+  "article": "24",
+  "module": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.records_negated_iff"
+ },
+ {
+  "law_id": "cn_04_076",
+  "article": "24",
+  "module": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.certificate_negated_iff"
+ },
+ {
+  "law_id": "cn_04_076",
+  "article": "38",
+  "module": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.residency_safeguards_negated_iff"
+ },
+ {
+  "law_id": "cn_04_076",
+  "article": "40",
+  "module": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.education_guarantee_negated_iff"
+ },
+ {
+  "law_id": "cn_04_076",
+  "article": "42",
+  "module": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.assessor_routes_negated_iff"
+ },
+ {
+  "law_id": "cn_04_076",
+  "article": "42",
+  "module": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.delegated_route_iff"
+ },
+ {
+  "law_id": "cn_04_076",
+  "article": "42",
+  "module": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.filing_negated_iff"
+ },
+ {
+  "law_id": "cn_04_076",
+  "article": "42",
+  "module": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.simplified_negated_iff"
+ },
+ {
+  "law_id": "cn_04_076",
+  "article": "42",
+  "module": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.corrective_duty_exact"
+ },
+ {
+  "law_id": "cn_04_076",
+  "article": "42",
+  "module": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.corrective_terms_negated_iff"
+ },
+ {
+  "law_id": "cn_04_076",
+  "article": "42",
+  "module": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.retest_after_calendar_months"
+ },
+ {
+  "law_id": "cn_04_076",
+  "article": "49",
+  "module": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.interference_negated_iff"
+ }
+]

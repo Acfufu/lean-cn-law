@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "190",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTradingPenalties.FineBands",
+    "theorem": "CnLaw.Semantics.SecuritiesTradingPenalties.securities_program_impact"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "190",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTradingPenalties.FineBands",
+    "theorem": "CnLaw.Semantics.SecuritiesTradingPenalties.securities_program_bands"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "191",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTradingPenalties.FineBands",
+    "theorem": "CnLaw.Semantics.SecuritiesTradingPenalties.securities_insider_scale"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "191",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTradingPenalties.FineBands",
+    "theorem": "CnLaw.Semantics.SecuritiesTradingPenalties.securities_insider_staff"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "192",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTradingPenalties.FineBands",
+    "theorem": "CnLaw.Semantics.SecuritiesTradingPenalties.securities_manipulation_scale"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "192",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTradingPenalties.FineBands",
+    "theorem": "CnLaw.Semantics.SecuritiesTradingPenalties.securities_manipulation_staff"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "193",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTradingPenalties.FineBands",
+    "theorem": "CnLaw.Semantics.SecuritiesTradingPenalties.securities_misinformation_scale"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "194",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTradingPenalties.FineBands",
+    "theorem": "CnLaw.Semantics.SecuritiesTradingPenalties.securities_clientharm_scale"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "191",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTradingPenalties.FineBands",
+    "theorem": "CnLaw.Semantics.SecuritiesTradingPenalties.securities_gain_missing"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "191",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTradingPenalties.FineBands",
+    "theorem": "CnLaw.Semantics.SecuritiesTradingPenalties.securities_gain_switch"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "198",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTradingPenalties.FineBands",
+    "theorem": "CnLaw.Semantics.SecuritiesTradingPenalties.securities_suitability_failure"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "198",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTradingPenalties.FineBands",
+    "theorem": "CnLaw.Semantics.SecuritiesTradingPenalties.securities_suitability_bands"
+  }
+]

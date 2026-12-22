@@ -19,6 +19,7 @@ body:
     id: verdict_type
     attributes:
       label: "您判断该问题的性质 / Doctrinal Assessment"
+      description: "若仓库所引法条原文准确无误，但学理或实务存在多种合法解释分歧：亟需司法解释或实施细则统一口径的请选「确属待补司法解释或实施细则的规范空白」，立法者有意交由个案裁量衡平的请选「属于立法者有意保留给法官衡平的有意留白」。"
       options:
         - "现行司法解释 / 行政法规 / 部门规章已明确填补或澄清"
         - "属于立法者有意保留给法官衡平的有意留白（Intentional Legislative Discretion）"

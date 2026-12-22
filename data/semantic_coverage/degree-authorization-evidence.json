@@ -1,0 +1,74 @@
+[
+ {
+  "law_id": "cn_04_079",
+  "article": "12",
+  "module": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.prerequisites_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_079",
+  "article": "13",
+  "module": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.university_routes_excluded"
+ },
+ {
+  "law_id": "cn_04_079",
+  "article": "13",
+  "module": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.research_route_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_079",
+  "article": "14",
+  "module": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.bachelor_procedure_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_079",
+  "article": "14",
+  "module": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.postgraduate_failures"
+ },
+ {
+  "law_id": "cn_04_079",
+  "article": "15",
+  "module": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.omission_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_079",
+  "article": "15",
+  "module": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.contested_review_pending_iff"
+ },
+ {
+  "law_id": "cn_04_079",
+  "article": "15",
+  "module": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.both_periods_failed_iff"
+ },
+ {
+  "law_id": "cn_04_079",
+  "article": "16",
+  "module": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.autonomous_failures"
+ },
+ {
+  "law_id": "cn_04_079",
+  "article": "34",
+  "module": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.awarding_withdrawal_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_079",
+  "article": "34",
+  "module": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.autonomy_withdrawal_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_079",
+  "article": "35",
+  "module": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.point_petition_excluded_iff"
+ }
+]

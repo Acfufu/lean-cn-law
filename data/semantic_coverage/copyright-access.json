@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_03_004",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightAccess",
+    "theorem": "CnLaw.Semantics.CopyrightAccess.collection_compliant_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightAccess",
+    "theorem": "CnLaw.Semantics.CopyrightAccess.collection_route_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightAccess",
+    "theorem": "CnLaw.Semantics.CopyrightAccess.collection_excluded_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightAccess",
+    "theorem": "CnLaw.Semantics.CopyrightAccess.collection_pending_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightAccess",
+    "theorem": "CnLaw.Semantics.CopyrightAccess.preservation_with_bar"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightAccess",
+    "theorem": "CnLaw.Semantics.CopyrightAccess.accessible_crossing"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightAccess",
+    "theorem": "CnLaw.Semantics.CopyrightAccess.accessible_bar_status"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightAccess",
+    "theorem": "CnLaw.Semantics.CopyrightAccess.bypass_without_credit"
+  }
+]

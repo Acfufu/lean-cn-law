@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "1255",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1255_stack_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1256",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1256_actor_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1256",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1256_manager_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1257",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1257_tree_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1258",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1258_work_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1258",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1258_facility_iff"
+  }
+]

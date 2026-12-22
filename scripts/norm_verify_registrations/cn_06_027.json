@@ -1,0 +1,8 @@
+{
+  "law": "cn_06_027",
+  "edition": "2021-08-20",
+  "complete_text": {
+    "manifest": "corpus/manifest.json",
+    "corpus_id": "legal_aid_law"
+  }
+}

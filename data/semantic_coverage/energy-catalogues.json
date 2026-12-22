@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_07_011",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_system_duties"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_audit_sequence"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_audit_subject"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_purchase_scope"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_listed_but_banned"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_procurement_authority"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_procurement_evidence"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_procurement_levels"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_outline_team"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_promotion_procedure"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_outline_vs_roll"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_support_routes"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_support_exclusions"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_cross_catalogue"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_inclusion_stage"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport",
+    "theorem": "CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport.energy_certificate_not_listing"
+  }
+]

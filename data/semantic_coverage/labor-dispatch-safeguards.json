@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_06_018",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_details_exact"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_split_exact"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_fee_attribution"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_local_exact"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_adjustment_exact"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_continuity_independent"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_internal_method"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_local_reference"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_documents_exact"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_documents_pending"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards",
+    "theorem": "CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_comparator_switch"
+  }
+]

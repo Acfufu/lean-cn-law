@@ -1,0 +1,25 @@
+## Evidence for inclusive preschool status, fee regulation and funding shortfalls
+
+[Statutory text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_f87d2d6e02044a51a8298ef377cbe81b.html) (edition effective 2025-06-01, `cn_04_080`)
+
+Module and namespace: `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence`.
+
+The tests separate an application for inclusive status from the duty to provide services and the basis for government-guided prices. They trace adoption and implementation of funding standards into correction and discipline while checking fee-setting authority, cost inquiries and annual reporting separately.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 23](../../../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L15) | The service trigger is negative only if both provider categories are ruled out. Conflicting positive identities stay unresolved. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.service_excluded_iff` |
+| [Art. 24](../../../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L21) | A wrong applicant type or a wrong recipient defeats the application route independently of the standard setter. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.application_excluded_iff` |
+| [Art. 24](../../../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L25) | This basis for government-guided prices is excluded exactly when inclusive private status is ruled out. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.guidance_excluded_iff` |
+| [Art. 24](../../../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L31) | A positive service duty and a negative guided-price basis coincide exactly for a public provider with inclusive private status excluded. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.public_service_without_private_guidance` |
+| [Art. 63](../../../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L37) | Both public alternatives must fail, or the private subsidy must fail at adoption or implementation, for the combined test to be negative. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.funding_failed_iff` |
+| [Art. 68](../../../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L44) | A confirmed for-profit private kindergarten is the only excluded type in this test. Unknown type stays open. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.price_scope_excluded_iff` |
+| [Art. 68](../../../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L50) | Only a government of a city divided into districts with a confirmed lack of delegation receives a negative fee-setting authority result. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.price_authority_excluded_iff` |
+| [Art. 68](../../../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L56) | For a known type, the cost inquiry lacks grounds when the provider is not for profit or either market pricing or necessity is ruled out. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.investigation_ground_excluded_iff` |
+| [Art. 68](../../../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L61) | The actor-specific finding is negative only with confirmed competence and excluded grounds. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.investigator_excluded_iff` |
+| [Art. 70](../../../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L70) | For either private type, failure of the annual audit or submission of its audited report defeats combined performance. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.annual_failed_iff` |
+| [Art. 75](../../../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L77) | A negative correction ground requires confirmed attribution and an established funding combination. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.correction_excluded_iff` |
+| [Art. 75](../../../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L82) | Once attribution is confirmed, compliance, lack of seriousness or excluded personal responsibility defeats this discipline ground. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.discipline_excluded_iff` |
+| [Art. 75](../../../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L87) | With a complete public operating standard and unresolved implementation of an adopted subsidy, correction stays open while a non-serious case excludes discipline. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.subsidy_pending_without_seriousness` |
+
+Only the funding standards in the first sentence of Article 63(2) feed the ground in Article 75(1)(4). The model defers inconsistent status or uncertain responsibility. It neither sets fees nor determines an actual sanction.

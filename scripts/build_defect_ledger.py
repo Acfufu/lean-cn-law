@@ -48,12 +48,36 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import sync_registry  # noqa: E402
+from corpus_checksums import read_verified_corpus  # noqa: E402
 from national_batch_audit import (  # noqa: E402
     STATIC_CERTIFICATE, STATIC_DECLS, require_static_witness, static_witness_ids,
 )
+from parsers import (  # noqa: E402
+    UNNUMBERED_PARSERS, parse_china_law_dir, parse_single_markdown,
+)
+from semantic_coverage import _live_articles, _statutes  # noqa: E402
 from topic_base import TopicBaseError, read_base_file  # noqa: E402
 
 SCHEMA_VERSION = "cnlaw.unified_defect_ledger.v1"
+DEFECT_SHARD_SCHEMA = "cnlaw.defect_findings_shard.v1"
+DEFECT_SHARDS_REL = Path("data") / "defect_findings"
+ALLOWED_PROOF_LINK_CHANNELS: tuple[str, ...] = (
+    "national_semantic_300",
+    "national_z3_300",
+    "national_static_300",
+    "admin_regs_z3",
+    "ji_static_audit",
+)
+FINDING_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{2,63}$")
+SHARD_FILENAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*\.json$")
+REVIEW_LINK_KINDS: frozenset[str] = frozenset(
+    {"work", "opinion", "self", "independent", "adopted", "reopened"}
+)
+REVIEW_LINK_DISPOSITIONS: frozenset[str] = frozenset(
+    {"legislativeDefect", "interpretiveGap", "constructiveLeave", "falsePositive"}
+)
+REVIEW_LINK_SOURCE_RE = re.compile(r"(?:issues|pull|discussions)/[1-9]\d*(?:#[\w-]+)?")
+_ORIG_DISCOVER_PUBLIC_THEOREMS = sync_registry.discover_public_theorems_by_module
 GITHUB_REPO = "https://github.com/lean-cn-law/lean-cn-law"
 GITHUB_BLOB = f"{GITHUB_REPO}/blob/main"
 LEDGER_OUTPUT_REL = Path("results") / "unified_defects_ledger.json"
@@ -1096,10 +1120,14 @@ def _merge_into(target: dict[str, Any], inc: dict[str, Any]) -> None:
     if inc.get("has_lean_proof"):
         target["has_lean_proof"] = True
     inc_file = (inc.get("lean_file") or "").strip()
-    if inc_file:
-        if inc_file not in target["lean_files"]:
-            target["lean_files"].append(inc_file)
-            target["lean_files"].sort(key=lambda f: (_lean_file_priority(f), f))
+    inc_files = [str(f).strip() for f in (inc.get("lean_files") or []) if str(f).strip()]
+    if inc_file and inc_file not in inc_files:
+        inc_files.append(inc_file)
+    if inc_files:
+        for lf in inc_files:
+            if lf not in target["lean_files"]:
+                target["lean_files"].append(lf)
+        target["lean_files"].sort(key=lambda f: (_lean_file_priority(f), f))
         target["lean_file"] = target["lean_files"][0]
     for thm in inc.get("lean_theorems") or []:
         if thm and thm not in target["lean_theorems"]:
@@ -1119,12 +1147,1375 @@ def _merge_into(target: dict[str, Any], inc: dict[str, Any]) -> None:
         target["priority"] = "high"
 
 
+_SHARD_BANNED_TEXT_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("raw JSON witness", re.compile(r'Z3\s*边界见证：\{|\{"[a-z_]+":')),
+    ("双桶/桶一/桶二/2-Bucket", re.compile(r"双桶|桶一|桶二|2-[Bb]ucket|Bucket\s*[12]")),
+    ("扫雷", re.compile(r"扫雷")),
+    ("七通道/7-channel", re.compile(r"七通道|7-[Cc]hannel|seven\s+(?:discovery\s+)?channels")),
+    ("顺位病理", re.compile(r"顺位病理|priority\s+patholog")),
+)
+_NORM_ITEM_RE = re.compile(
+    r'^def i_\d+ : Item := ⟨⟨[A-Za-z0-9_.]+\.s_(\w+), "([^"]+)", [^\n]+?⟩, \[(.*)\], (?:true|false)⟩$',
+    re.M,
+)
+_NORM_QUOTE_TAIL_RE = re.compile(r', \[\], "((?:[^"\\]|\\.)*)"⟩')
+_BRIDGE_PUNCT_CHARS = frozenset("，、；：。！？“”‘’（）《》")
+_ELLIPSIS_SPLIT_RE = re.compile(r"……|\.\.\.")
+_SUBNATIONAL_ARTICLE_KEY_RE = re.compile(r"^(?:body|[1-9]\d*(?:_[1-9]\d*|\.\d+)?)$")
+
+
+def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    obj: dict[str, Any] = {}
+    for key, val in pairs:
+        if key in obj:
+            raise ValueError(f"Duplicate JSON key: {key!r}")
+        obj[key] = val
+    return obj
+
+
+def _norm_ws(text: str) -> str:
+    return re.sub(r"[\s\u3000\u00a0\u200b]+", "", text or "")
+
+
+def _unescape_lean_string(raw: str) -> str:
+    def _rep(m: re.Match[str]) -> str:
+        tok = m.group(1)
+        if tok == "n":
+            return "\n"
+        if tok == "r":
+            return "\r"
+        if tok == "t":
+            return "\t"
+        if tok in ('"', "\\"):
+            return tok
+        if tok.startswith("x") and len(tok) == 3:
+            return chr(int(tok[1:], 16))
+        return tok
+
+    return re.sub(r"\\(x[0-9a-fA-F]{2}|.)", _rep, raw)
+
+
+def _validate_human_text_field(value: Any, *, field_name: str, where: str, allow_empty: bool = False) -> str:
+    if not isinstance(value, str):
+        raise ValueError(f"{where}: {field_name} must be a string")
+    if any(0xD800 <= ord(ch) <= 0xDFFF for ch in value):
+        raise ValueError(f"{where}: {field_name} contains invalid Unicode surrogate")
+    cleaned = value.strip()
+    if not cleaned and not allow_empty:
+        raise ValueError(f"{where}: {field_name} must be non-empty")
+    for label, rx in _SHARD_BANNED_TEXT_RULES:
+        if rx.search(cleaned):
+            raise ValueError(f"{where}: {field_name} contains forbidden internal jargon or raw JSON ({label})")
+    return cleaned
+
+
+def _normalize_article_keys(
+    raw_articles: Any,
+    *,
+    where: str,
+    live_keys: set[str] | None = None,
+) -> tuple[list[str], list[int]]:
+    if not isinstance(raw_articles, list) or not raw_articles:
+        raise ValueError(f"{where}: articles must be a non-empty list")
+    keys: list[str] = []
+    seen: set[str] = set()
+    base_ints: set[int] = set()
+    for idx, item in enumerate(raw_articles):
+        if type(item) is int:
+            if item <= 0:
+                raise ValueError(f"{where}: articles[{idx}] must be a positive integer (got {item!r})")
+            key = str(item)
+        elif isinstance(item, str) and item and item == item.strip():
+            key = item
+        else:
+            raise ValueError(f"{where}: articles[{idx}] must be a positive int or trimmed article key string")
+        if live_keys is not None:
+            if key not in live_keys:
+                raise ValueError(f"{where}: unknown or inactive article {key!r} (not in live skeleton)")
+        else:
+            if not _SUBNATIONAL_ARTICLE_KEY_RE.fullmatch(key):
+                raise ValueError(f"{where}: invalid article key {key!r}")
+        if key in seen:
+            raise ValueError(f"{where}: duplicate article {key!r} in articles")
+        seen.add(key)
+        keys.append(key)
+        if key != "body":
+            base_part = re.split(r"[_.]", key, maxsplit=1)[0]
+            if base_part.isdigit() and int(base_part) > 0:
+                base_ints.add(int(base_part))
+    return keys, sorted(base_ints)
+
+
+def _format_article_keys_zh(
+    article_keys: list[str],
+    paragraph_keys: list[str] | None = None,
+) -> str:
+    labels: list[str] = []
+    for key in article_keys:
+        if key == "body":
+            continue
+        if "_" in key:
+            base, suffix = key.split("_", 1)
+            labels.append(f"第{base}条之{suffix}")
+        else:
+            labels.append(f"第{key}条")
+    art_str = "、".join(labels)
+    if art_str and paragraph_keys and len(article_keys) == 1 and article_keys[0] != "body":
+        para_str = f"第{paragraph_keys[0]}款" if len(paragraph_keys) == 1 else f"第{'、'.join(paragraph_keys)}款"
+        return f"{art_str}{para_str}"
+    return art_str
+
+
+_SEC_SUBS_LINE_RE = re.compile(
+    r'^def\s+s_\S+\s*:\s*Sec\s*:=\s*⟨"([^"]+)",\s*"([^"]+)",\s*\d+,\s*\.([A-Za-z]+),\s*\[(.*?)\],'
+)
+_SEC_SUB_PAIR_RE = re.compile(r'\("([^"]+)",\s*\.([A-Za-z]+)\)')
+
+
+def _live_article_paragraphs(root: Path, statute: dict[str, Any]) -> dict[str, set[str]]:
+    """Return `{article_key: {inForce_para_no, ...}}` from `CnLawNational/S`."""
+    mod_base = root.joinpath(*str(statute["module"]).split("."))
+    sources: list[Path] = []
+    main_lean = mod_base.with_suffix(".lean")
+    if main_lean.is_file():
+        sources.append(main_lean)
+    if mod_base.is_dir():
+        sources.extend(sorted(mod_base.glob("Part*.lean")))
+    out: dict[str, set[str]] = {}
+    for src in sources:
+        for line in src.read_text(encoding="utf-8").splitlines():
+            if not line.startswith("def s_"):
+                continue
+            m = _SEC_SUBS_LINE_RE.match(line)
+            if m is None:
+                continue
+            sec_id, lid, art_status, subs_raw = m.groups()
+            if lid != statute["law_id"] or art_status != "inForce":
+                continue
+            akey = sec_id.split("#art", 1)[1] if "#art" in sec_id else "body"
+            live_p = {pno for pno, pst in _SEC_SUB_PAIR_RE.findall(subs_raw) if pst == "inForce"}
+            out.setdefault(akey, set()).update(live_p)
+    return out
+
+
+def _normalize_paragraph_keys(
+    raw_paragraphs: Any,
+    *,
+    where: str,
+    article_keys: list[str],
+    live_paras_for_article: set[str] | None = None,
+) -> tuple[list[str], list[int]]:
+    if not isinstance(raw_paragraphs, list) or not raw_paragraphs:
+        raise ValueError(f"{where}: paragraphs must be a non-empty list when provided")
+    if len(article_keys) != 1 or article_keys[0] == "body":
+        raise ValueError(
+            f"{where}: paragraphs requires a single numbered target article (got articles={article_keys!r})"
+        )
+    pkeys: list[str] = []
+    pints: list[int] = []
+    seen: set[str] = set()
+    for idx, item in enumerate(raw_paragraphs):
+        if type(item) is int:
+            if item <= 0:
+                raise ValueError(f"{where}: paragraphs[{idx}] must be a positive integer (got {item!r})")
+            pkey = str(item)
+            pint = item
+        elif isinstance(item, str) and item.isdigit() and int(item) > 0 and item == str(int(item)):
+            pkey = item
+            pint = int(item)
+        else:
+            raise ValueError(f"{where}: paragraphs[{idx}] must be a positive integer (got {item!r})")
+        if pkey in seen:
+            raise ValueError(f"{where}: duplicate paragraph {pkey!r} in paragraphs")
+        if live_paras_for_article is not None and pkey not in live_paras_for_article:
+            raise ValueError(
+                f"{where}: unknown or inactive paragraph {pkey!r} on article {article_keys[0]!r} "
+                f"(live paragraphs: {sorted(live_paras_for_article)})"
+            )
+        seen.add(pkey)
+        pkeys.append(pkey)
+        pints.append(pint)
+    return pkeys, pints
+
+
+def _article_obj_to_text(article: Any, wanted_paras: set[str] | None = None) -> str:
+    blocks: list[str] = []
+    for idx, para in enumerate(getattr(article, "paragraphs", ()), 1):
+        pno = str(getattr(para, "para_no", idx))
+        if wanted_paras is not None and pno not in wanted_paras:
+            continue
+        if getattr(para, "text", ""):
+            blocks.append(para.text)
+        for item in getattr(para, "items", ()):
+            if item:
+                blocks.append(item)
+    return "\n".join(blocks)
+
+
+def _parse_corpus_entry_articles(
+    root: Path,
+    entry: dict[str, Any],
+    *,
+    wanted_paras: set[str] | None = None,
+) -> dict[str, str]:
+    local_file = str(entry.get("local_file") or entry.get("file") or "").strip()
+    if not local_file:
+        raise ValueError("Corpus entry missing local_file/file path")
+    path = root / local_file
+    kind = str(entry.get("format") or ("per_article_dir" if path.is_dir() else "single_md"))
+    entry_for_verify = dict(entry)
+    entry_for_verify["local_file"] = local_file
+    entry_for_verify["format"] = kind
+    verified = read_verified_corpus(root, entry_for_verify)
+    cid = str(entry.get("id") or entry.get("law_id") or path.stem)
+    if kind == "per_article_dir":
+        articles = parse_china_law_dir(cid, path, rel_root=root)
+    elif kind in ("single_md", "enumerated_md"):
+        articles = parse_single_markdown(
+            cid,
+            path,
+            local_file,
+            source_bytes=verified[local_file],
+            enumerated=(kind == "enumerated_md"),
+        )
+    elif kind in UNNUMBERED_PARSERS:
+        articles = UNNUMBERED_PARSERS[kind](cid, path, local_file)
+    else:
+        raise ValueError(f"Unsupported corpus format {kind!r} for {local_file}")
+    out: dict[str, str] = {}
+    for art in articles:
+        akey = "body" if art.article_no == 0 else str(art.article_no)
+        txt = _article_obj_to_text(art, wanted_paras=wanted_paras)
+        if txt:
+            out[akey] = (out[akey] + "\n" + txt) if akey in out else txt
+    return out
+
+
+def _load_national_norm_quotes_for_articles(
+    root: Path,
+    statute: dict[str, Any],
+    wanted_keys: set[str],
+    *,
+    wanted_paras: set[str] | None = None,
+) -> dict[str, list[str]]:
+    n_mod = str(statute["module"]).replace(".S.", ".N.", 1)
+    mod_path = root.joinpath(*n_mod.split("."))
+    main_lean = mod_path.with_suffix(".lean")
+    sources: list[Path] = []
+    if mod_path.is_dir():
+        sources.extend(sorted(mod_path.glob("Part*.lean")))
+    if main_lean.is_file():
+        sources.append(main_lean)
+    sec_to_key = {("0" if k == "body" else k): k for k in wanted_keys}
+    by_article: dict[str, list[str]] = {k: [] for k in wanted_keys}
+    for src_path in sources:
+        text = src_path.read_text(encoding="utf-8")
+        for sec_name, para_no, norms_blob in _NORM_ITEM_RE.findall(text):
+            akey = sec_to_key.get(sec_name)
+            if akey is None:
+                continue
+            if wanted_paras is not None and para_no not in wanted_paras:
+                continue
+            for raw_q in _NORM_QUOTE_TAIL_RE.findall(norms_blob):
+                unesc = _unescape_lean_string(raw_q)
+                if unesc:
+                    by_article[akey].append(unesc)
+    return by_article
+
+
+def extract_verified_article_texts(
+    root: Path,
+    *,
+    law_id: str | None = None,
+    law: str | None = None,
+    article_keys: list[str] | tuple[str, ...],
+    paragraph_keys: list[str] | tuple[str, ...] | None = None,
+    statutes_cache: dict[str, dict[str, Any]] | None = None,
+    manifest_cache: list[dict[str, Any]] | None = None,
+    parsed_corpus_cache: dict[str, dict[str, str]] | None = None,
+) -> dict[str, Any]:
+    """Collect verified verbatim statutory text & Layer-2 norm quotes strictly for (law_id/law, article_keys[, paragraph_keys])."""
+    wanted = list(article_keys)
+    wanted_set = set(wanted)
+    wanted_para_set = set(paragraph_keys) if paragraph_keys else None
+    para_cache_suffix = f":p={','.join(sorted(wanted_para_set))}" if wanted_para_set else ""
+    full_texts: list[str] = []
+    norm_quotes_by_article: dict[str, list[str]] = {k: [] for k in wanted}
+
+    statute: dict[str, Any] | None = None
+    if law_id:
+        statutes = statutes_cache if statutes_cache is not None else _statutes(root)
+        statute = statutes.get(law_id)
+        if statute is None:
+            raise ValueError(f"Unknown national law_id: {law_id!r}")
+
+        # 1a. Optional SHA-256-pinned onboarded corpus/national/<law_id>/source.json
+        nat_source_path = root / "corpus" / "national" / law_id / "source.json"
+        if nat_source_path.is_file():
+            doc = json.loads(nat_source_path.read_text(encoding="utf-8"), object_pairs_hook=_unique_json_object)
+            source_rows: list[dict[str, Any]] = []
+            if isinstance(doc, list):
+                if not doc or not all(isinstance(r, dict) for r in doc):
+                    raise ValueError(f"Invalid corpus source manifest: {nat_source_path}")
+                source_rows = list(doc)
+            elif isinstance(doc, dict):
+                if "sources" in doc:
+                    raw_sources = doc["sources"]
+                    if not isinstance(raw_sources, list) or not raw_sources or not all(
+                        isinstance(r, dict) for r in raw_sources
+                    ):
+                        raise ValueError(f"Invalid sources list in corpus manifest: {nat_source_path}")
+                    source_rows = list(raw_sources)
+                elif "local_file" in doc or "file" in doc:
+                    source_rows = [doc]
+                else:
+                    raise ValueError(f"Invalid corpus source manifest (missing sources/file): {nat_source_path}")
+            else:
+                raise ValueError(f"Invalid corpus source manifest: {nat_source_path}")
+            if not source_rows:
+                raise ValueError(f"Empty corpus source manifest: {nat_source_path}")
+            for srow in source_rows:
+                cache_key = (
+                    f"nat_src:{nat_source_path.as_posix()}:"
+                    f"{srow.get('local_file') or srow.get('file')}{para_cache_suffix}"
+                )
+                if parsed_corpus_cache is not None and cache_key in parsed_corpus_cache:
+                    art_map = parsed_corpus_cache[cache_key]
+                else:
+                    art_map = _parse_corpus_entry_articles(root, srow, wanted_paras=wanted_para_set)
+                    if parsed_corpus_cache is not None:
+                        parsed_corpus_cache[cache_key] = art_map
+                for k in wanted:
+                    if k in art_map:
+                        full_texts.append(art_map[k])
+
+        # 1b. Constitution consolidated edition (corpus/constitution-history/sources.json)
+        if law_id == "cn_01_001":
+            ch_sources = root / "corpus" / "constitution-history" / "sources.json"
+            if ch_sources.is_file():
+                rows = json.loads(ch_sources.read_text(encoding="utf-8"))
+                eff = statute.get("effective_date", "")
+                for row in rows:
+                    if row.get("law_id") == "cn_01_001" and row.get("edition") == eff and row.get("file"):
+                        rel_f = f"corpus/constitution-history/{row['file']}"
+                        expected_sha = str(row.get("body_sha256") or "").strip()
+                        if not re.fullmatch(r"[0-9a-f]{64}", expected_sha):
+                            raise ValueError(f"Constitution corpus missing valid body_sha256: {rel_f}")
+                        art_map = _parse_corpus_entry_articles(
+                            root,
+                            {
+                                "id": "cn_01_001",
+                                "local_file": rel_f,
+                                "format": "single_md",
+                                "sha256": expected_sha,
+                            },
+                            wanted_paras=wanted_para_set,
+                        )
+                        for k in wanted:
+                            if k in art_map:
+                                full_texts.append(art_map[k])
+
+        # 1c. Layer-2 CnLawNational/N verbatim compiled norm quotes
+        norm_quotes_by_article = _load_national_norm_quotes_for_articles(
+            root, statute, wanted_set, wanted_paras=wanted_para_set
+        )
+
+    # 2. Check corpus/manifest.json entries (for both national laws & sub-national regulations/interpretations)
+    if manifest_cache is None:
+        manifest_path = root / "corpus" / "manifest.json"
+        if manifest_path.is_file():
+            m_doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest_entries = list(m_doc.get("corpora", []))
+        else:
+            manifest_entries = []
+    else:
+        manifest_entries = manifest_cache
+
+    target_norm_names: set[str] = set()
+    mirror_path = ""
+    if statute is not None:
+        mirror_path = str(statute.get("mirror_path") or "").strip()
+        target_norm_names.add(normalize_law_name(statute["short_title"]))
+        target_norm_names.add(normalize_law_name(statute["title_zh"]))
+    elif law:
+        target_norm_names.add(normalize_law_name(law))
+
+    for entry in manifest_entries:
+        norm_level = str(entry.get("norm_level") or "")
+        entry_title_norm = normalize_law_name(str(entry.get("title_zh") or ""))
+        entry_base_norm = re.sub(r"[（(][^（）()]*[）)]$", "", entry_title_norm).strip()
+        matched_entry = False
+        if statute is not None:
+            if norm_level in {"nationalLaw", "constitution"}:
+                if mirror_path and entry.get("china_law_path") == mirror_path:
+                    matched_entry = True
+                elif entry_title_norm in target_norm_names or entry_base_norm in target_norm_names:
+                    matched_entry = True
+                elif law_id == "cn_03_001" and entry_title_norm.startswith("民法典"):
+                    matched_entry = True
+        else:
+            if entry_title_norm in target_norm_names or entry_base_norm in target_norm_names:
+                matched_entry = True
+        if not matched_entry:
+            continue
+        cid = f"{entry.get('id') or entry.get('local_file')}{para_cache_suffix}"
+        if parsed_corpus_cache is not None and cid in parsed_corpus_cache:
+            art_map = parsed_corpus_cache[cid]
+        else:
+            art_map = _parse_corpus_entry_articles(root, entry, wanted_paras=wanted_para_set)
+            if parsed_corpus_cache is not None:
+                parsed_corpus_cache[cid] = art_map
+        for k in wanted:
+            if k in art_map:
+                full_texts.append(art_map[k])
+
+    sample_quote = ""
+    for txt in full_texts:
+        first_line = next((ln.strip() for ln in txt.splitlines() if ln.strip()), "")
+        if first_line:
+            sample_quote = first_line
+            break
+    if not sample_quote:
+        for k in wanted:
+            if norm_quotes_by_article.get(k):
+                sample_quote = norm_quotes_by_article[k][0]
+                break
+
+    return {
+        "full_texts": full_texts,
+        "norm_quotes_by_article": norm_quotes_by_article,
+        "sample_quote": sample_quote,
+    }
+
+
+def _covered_by_ordered_norm_quotes(seg_norm: str, norm_quotes: list[str]) -> bool:
+    """Verify seg_norm is covered strictly in order by verbatim norm quotes of one article,
+    allowing at most 2 standard Chinese punctuation marks at clause boundaries."""
+    nquotes = [_norm_ws(q) for q in norm_quotes if _norm_ws(q)]
+    if not nquotes:
+        return False
+    for nq in nquotes:
+        if seg_norm in nq:
+            return True
+
+    n = len(seg_norm)
+    memo: dict[tuple[int, int], bool] = {}
+
+    def _skip_bridge(pos: int, max_skip: int = 2) -> list[int]:
+        positions = [pos]
+        cur = pos
+        steps = 0
+        while cur < n and steps < max_skip and seg_norm[cur] in _BRIDGE_PUNCT_CHARS:
+            cur += 1
+            steps += 1
+            positions.append(cur)
+        return positions
+
+    def _dfs(pos: int, start_idx: int) -> bool:
+        for p_end in _skip_bridge(pos):
+            if p_end == n:
+                return True
+        state = (pos, start_idx)
+        if state in memo:
+            return memo[state]
+        for p in _skip_bridge(pos):
+            rem = n - p
+            for idx in range(start_idx, len(nquotes)):
+                nq = nquotes[idx]
+                # Full norm quote match at current position
+                if seg_norm.startswith(nq, p):
+                    if _dfs(p + len(nq), idx + 1):
+                        memo[state] = True
+                        return True
+                # Terminal prefix of nquotes[idx] (at least 4 chars) reaching end of seg_norm
+                for tail_punct in (0, 1, 2):
+                    take = rem - tail_punct
+                    if take >= 4 and take <= len(nq):
+                        if all(ch in _BRIDGE_PUNCT_CHARS for ch in seg_norm[p + take : n]):
+                            if seg_norm[p : p + take] == nq[:take]:
+                                memo[state] = True
+                                return True
+        memo[state] = False
+        return False
+
+    # Start either at full nquotes[i] or at a suffix (>= 4 chars) of nquotes[i]
+    for i, nq in enumerate(nquotes):
+        if _dfs(0, i):
+            return True
+        max_suf = min(len(nq), n)
+        for slen in range(4, max_suf):
+            if seg_norm.startswith(nq[-slen:]) and _dfs(slen, i + 1):
+                return True
+    return False
+
+
+def verify_verbatim_quote(quote: str, verified_pool: dict[str, Any], *, where: str) -> str:
+    """Fail-closed verbatim statutory quote validator against verified corpus/ or CnLawNational/N."""
+    if not isinstance(quote, str) or any(0xD800 <= ord(ch) <= 0xDFFF for ch in quote):
+        raise ValueError(f"{where}: quote must be a valid UTF-8 string")
+    cleaned = quote.strip()
+    q_norm = _norm_ws(cleaned)
+    if not q_norm:
+        raise ValueError(f"{where}: quote must be non-empty")
+
+    full_norms = [_norm_ws(t) for t in verified_pool.get("full_texts", []) if _norm_ws(t)]
+    norm_by_art: dict[str, list[str]] = verified_pool.get("norm_quotes_by_article", {})
+    has_any_source = bool(full_norms) or any(bool(v) for v in norm_by_art.values())
+    if not has_any_source:
+        raise ValueError(
+            f"{where}: no verified statutory text found in corpus/ or CnLawNational/N for cited law/articles"
+        )
+
+    max_source_len = max(
+        [len(t) for t in full_norms]
+        + [sum(len(_norm_ws(x)) for x in qs) for qs in norm_by_art.values() if qs]
+        + [0]
+    )
+    min_seg_len = min(6, max_source_len) if max_source_len > 0 else 6
+
+    # Split on explicit ellipsis or line breaks; every segment must be non-empty and >= min_seg_len
+    raw_ellipsis_parts = _ELLIPSIS_SPLIT_RE.split(cleaned)
+    segments: list[str] = []
+    for part in raw_ellipsis_parts:
+        if not _norm_ws(part):
+            raise ValueError(f"{where}: quote contains empty segment around ellipsis")
+        line_parts = [ln for ln in part.splitlines() if _norm_ws(ln)]
+        segments.extend(line_parts)
+
+    if not segments:
+        raise ValueError(f"{where}: quote has no verifiable statutory text segments")
+
+    for seg in segments:
+        seg_norm = _norm_ws(seg)
+        if len(seg_norm) < min_seg_len:
+            raise ValueError(
+                f"{where}: quote segment {seg.strip()!r} is shorter than {min_seg_len} characters"
+            )
+        if any(seg_norm in fn for fn in full_norms):
+            continue
+        if any(_covered_by_ordered_norm_quotes(seg_norm, qs) for qs in norm_by_art.values() if qs):
+            continue
+        raise ValueError(
+            f"{where}: quote segment failed verbatim substring check against verified corpus/ or "
+            f"CnLawNational/N for cited article(s): {seg.strip()[:80]!r}"
+        )
+    return cleaned
+
+
+def _collect_upstream_channel_ids(root: Path, channel: str) -> set[str]:
+    if channel == "national_semantic_300":
+        p = root / "reports" / "national_300_semantic_audit" / "survived_candidates.jsonl"
+        if not p.is_file():
+            return set()
+        return {
+            str(json.loads(line).get("id", "")).strip()
+            for line in p.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        } - {""}
+    if channel == "national_z3_300":
+        p = root / "results" / "national_300_z3" / "z3_findings.json"
+        if not p.is_file():
+            return set()
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        return {str(r.get("id", "")).strip() for r in doc.get("findings", [])} - {""}
+    if channel == "national_static_300":
+        p = root / "results" / "national_310" / "faults.jsonl"
+        if not p.is_file():
+            return set()
+        return {
+            str(json.loads(line).get("id", "")).strip()
+            for line in p.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        } - {""}
+    if channel == "admin_regs_z3":
+        p = root / "results" / "admin_regs_z3" / "z3_findings.json"
+        if not p.is_file():
+            return set()
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        return {str(r.get("id", "")).strip() for r in doc.get("findings", [])} - {""}
+    if channel == "ji_static_audit":
+        p = root / "results" / "ji_static_audit" / "faults.jsonl"
+        if not p.is_file():
+            return set()
+        return {
+            str(json.loads(line).get("id", "")).strip()
+            for line in p.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        } - {""}
+    return set()
+
+
+def _validate_lean_proof_ref(
+    root: Path,
+    obj: dict[str, Any],
+    *,
+    where: str,
+    get_module_theorems: Any,
+) -> tuple[str, list[str], list[str]]:
+    lean_file = obj.get("lean_file")
+    if not isinstance(lean_file, str) or not lean_file.strip() or lean_file != lean_file.strip():
+        raise ValueError(f"{where}: lean_file must be a non-empty trimmed path string")
+    if "\\" in lean_file or lean_file.startswith("/") or ".." in Path(lean_file).parts:
+        raise ValueError(f"{where}: lean_file must be a clean POSIX relative path: {lean_file!r}")
+    if not lean_file.endswith(".lean") or not (
+        lean_file.startswith("CnLaw/Semantics/") or lean_file.startswith("CnLaw/Findings/")
+    ):
+        raise ValueError(
+            f"{where}: lean_file must reside under CnLaw/Semantics/ or CnLaw/Findings/ (got {lean_file!r})"
+        )
+    lean_abs = root / lean_file
+    if not lean_abs.is_file() or lean_abs.is_symlink():
+        raise ValueError(f"{where}: lean_file does not exist on disk: {lean_file}")
+    if sync_registry.is_advisory_norm_module(lean_abs):
+        raise ValueError(f"{where}: lean_file cannot be an advisory NormVerify module: {lean_file}")
+
+    module_name = lean_file.removesuffix(".lean").replace("/", ".")
+    public_theorems: set[str] = get_module_theorems(module_name, lean_abs)
+
+    raw_thms = obj.get("lean_theorems")
+    if not isinstance(raw_thms, list) or not raw_thms:
+        raise ValueError(f"{where}: lean_theorems must be a non-empty list of public theorem names")
+    lean_theorems: list[str] = []
+    seen_thms: set[str] = set()
+    for idx, t in enumerate(raw_thms):
+        if not isinstance(t, str) or not t.strip() or t != t.strip():
+            raise ValueError(f"{where}: lean_theorems[{idx}] must be a non-empty trimmed string")
+        if t in seen_thms:
+            raise ValueError(f"{where}: duplicate theorem {t!r} in lean_theorems")
+        if t not in public_theorems:
+            raise ValueError(f"{where}: missing public theorem {t!r} in {lean_file} ({module_name})")
+        seen_thms.add(t)
+        lean_theorems.append(t)
+
+    patch_theorems: list[str] = []
+    if "patch_theorems" in obj and obj["patch_theorems"] is not None:
+        raw_patches = obj["patch_theorems"]
+        if not isinstance(raw_patches, list):
+            raise ValueError(f"{where}: patch_theorems must be a list of public theorem names")
+        for idx, pt in enumerate(raw_patches):
+            if not isinstance(pt, str) or not pt.strip() or pt != pt.strip():
+                raise ValueError(f"{where}: patch_theorems[{idx}] must be a non-empty trimmed string")
+            if pt in seen_thms:
+                raise ValueError(f"{where}: duplicate theorem {pt!r} across lean_theorems/patch_theorems")
+            if pt not in public_theorems:
+                raise ValueError(f"{where}: missing public patch theorem {pt!r} in {lean_file} ({module_name})")
+            seen_thms.add(pt)
+            patch_theorems.append(pt)
+
+    return lean_file, lean_theorems, patch_theorems
+
+
+def load_and_validate_defect_shards(
+    root: Path = ROOT,
+    *,
+    theorems_by_module: dict[str, list[str]] | None = None,
+) -> dict[str, Any]:
+    """Fail-closed validator & loader for conflict-free `data/defect_findings/*.json` shards."""
+    shards_dir = root / DEFECT_SHARDS_REL
+    if not shards_dir.exists():
+        return {"shards": [], "findings": [], "proof_links": [], "proof_links_by_target": {}, "retired_split_ids": {}}
+    if shards_dir.is_symlink() or not shards_dir.is_dir():
+        raise ValueError(f"Invalid defect findings directory: {DEFECT_SHARDS_REL}")
+
+    shard_paths = sorted(shards_dir.glob("*.json"))
+    if not shard_paths:
+        return {"shards": [], "findings": [], "proof_links": [], "proof_links_by_target": {}, "retired_split_ids": {}}
+
+    eager_theorems: dict[str, list[str]] | None = theorems_by_module
+    if eager_theorems is None and sync_registry.discover_public_theorems_by_module is not _ORIG_DISCOVER_PUBLIC_THEOREMS:
+        eager_theorems = sync_registry.discover_public_theorems_by_module(root)
+
+    scanned_module_cache: dict[str, set[str]] = {}
+
+    def _get_module_theorems(module_name: str, lean_abs: Path) -> set[str]:
+        if eager_theorems is not None:
+            return set(eager_theorems.get(module_name, ()))
+        if module_name not in scanned_module_cache:
+            scanned_module_cache[module_name] = set(
+                sync_registry.scan_public_theorems_in_source(lean_abs.read_text(encoding="utf-8"))
+            )
+        return scanned_module_cache[module_name]
+
+    statutes_cache: dict[str, dict[str, Any]] | None = None
+    live_articles_cache: dict[str, set[str]] = {}
+    live_paragraphs_cache: dict[str, dict[str, set[str]]] = {}
+    manifest_cache: list[dict[str, Any]] | None = None
+    parsed_corpus_cache: dict[str, dict[str, str]] = {}
+    upstream_ids_cache: dict[str, set[str]] = {}
+
+    def _get_statutes() -> dict[str, dict[str, Any]]:
+        nonlocal statutes_cache
+        if statutes_cache is None:
+            statutes_cache = _statutes(root)
+        return statutes_cache
+
+    def _get_manifest() -> list[dict[str, Any]]:
+        nonlocal manifest_cache
+        if manifest_cache is None:
+            mpath = root / "corpus" / "manifest.json"
+            if mpath.is_file():
+                manifest_cache = list(json.loads(mpath.read_text(encoding="utf-8")).get("corpora", []))
+            else:
+                manifest_cache = []
+        return manifest_cache
+
+    seen_finding_ids: dict[str, str] = {}
+    seen_legacy_ids: dict[str, tuple[str, str]] = {}
+    retired_split_ids: dict[str, list[str]] = {}
+    seen_proof_targets_shard: dict[tuple[str, str], str] = {}
+    seen_proof_target_files: set[tuple[str, str, str]] = set()
+
+    validated_findings: list[dict[str, Any]] = []
+    validated_proof_links: list[dict[str, Any]] = []
+    proof_links_by_target: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    shard_names: list[str] = []
+
+    finding_allowed_keys = {
+        "id",
+        "legacy_ids",
+        "split_from_ids",
+        "law_id",
+        "law",
+        "department",
+        "citation_zh",
+        "articles",
+        "paragraphs",
+        "topic_class",
+        "priority",
+        "title_zh",
+        "summary_zh",
+        "summary_en",
+        "counterexample_zh",
+        "quote",
+        "lean_file",
+        "lean_theorems",
+        "patch_theorems",
+        "target_citation",
+        "official_url",
+        "review_bucket",
+        "taxonomy",
+        "reviewStatus",
+    }
+    proof_link_allowed_keys = {
+        "target_channel",
+        "target_id",
+        "lean_file",
+        "lean_theorems",
+        "patch_theorems",
+        "counterexample_zh",
+    }
+
+    for shard_path in shard_paths:
+        if shard_path.is_symlink() or not shard_path.is_file():
+            raise ValueError(f"{shard_path.name}: shard must be a regular file")
+        if not SHARD_FILENAME_RE.fullmatch(shard_path.name):
+            raise ValueError(f"{shard_path.name}: invalid shard filename")
+        raw_bytes = shard_path.read_bytes()
+        if raw_bytes.startswith(b"\xef\xbb\xbf"):
+            raise ValueError(f"{shard_path.name}: UTF-8 BOM is forbidden")
+        raw_text = raw_bytes.decode("utf-8")
+        try:
+            doc = json.loads(raw_text, object_pairs_hook=_unique_json_object)
+        except ValueError as exc:
+            raise ValueError(f"{shard_path.name}: invalid JSON ({exc})") from exc
+
+        raw_findings: list[Any] = []
+        raw_links: list[Any] = []
+        if isinstance(doc, dict):
+            unknown_top = sorted(set(doc.keys()) - {"schema", "findings", "proof_links"})
+            if unknown_top:
+                raise ValueError(f"{shard_path.name}: unknown top-level field {unknown_top[0]!r}")
+            if doc.get("schema") != DEFECT_SHARD_SCHEMA:
+                raise ValueError(
+                    f"{shard_path.name}: expected schema {DEFECT_SHARD_SCHEMA!r}, got {doc.get('schema')!r}"
+                )
+            if "findings" in doc:
+                if not isinstance(doc["findings"], list):
+                    raise ValueError(f"{shard_path.name}: findings must be a JSON array")
+                raw_findings = doc["findings"]
+            if "proof_links" in doc:
+                if not isinstance(doc["proof_links"], list):
+                    raise ValueError(f"{shard_path.name}: proof_links must be a JSON array")
+                raw_links = doc["proof_links"]
+        elif isinstance(doc, list):
+            for idx, entry in enumerate(doc, 1):
+                where_item = f"{shard_path.name} item {idx}"
+                if not isinstance(entry, dict):
+                    raise ValueError(f"{where_item}: expected JSON object")
+                rtype = entry.get("record_type") if "record_type" in entry else entry.get("type")
+                stripped = {k: v for k, v in entry.items() if k not in {"record_type", "type"}}
+                if rtype == "finding":
+                    raw_findings.append(stripped)
+                elif rtype == "proof_link":
+                    raw_links.append(stripped)
+                else:
+                    raise ValueError(
+                        f"{where_item}: list-format shard records require type/record_type in {{'finding', 'proof_link'}}"
+                    )
+        else:
+            raise ValueError(f"{shard_path.name}: expected schema v1 JSON object or typed record array")
+
+        if not raw_findings and not raw_links:
+            raise ValueError(f"{shard_path.name}: shard must contain at least one finding or proof_link")
+
+        shard_names.append(shard_path.name)
+
+        # Validate Record Type A: findings
+        for idx, fobj in enumerate(raw_findings, 1):
+            where = f"{shard_path.name} findings[{idx}]"
+            if not isinstance(fobj, dict):
+                raise ValueError(f"{where}: expected JSON object")
+
+            # Enforce AGENTS.md Art. 1.2 doctrinal boundary BEFORE generic unknown-key check
+            if "review_bucket" in fobj and fobj["review_bucket"] != "candidate_to_review":
+                raise ValueError(
+                    f"{where}: shard findings cannot self-mark review_bucket={fobj['review_bucket']!r} "
+                    "(AGENTS.md Art. 1.2 requires human legal review)"
+                )
+            if fobj.get("taxonomy") is not None or fobj.get("reviewStatus") is not None:
+                raise ValueError(
+                    f"{where}: shard findings cannot self-assign taxonomy or reviewStatus "
+                    "(AGENTS.md Art. 1.2 requires human legal review)"
+                )
+
+            unknown = sorted(set(fobj.keys()) - finding_allowed_keys)
+            if unknown:
+                raise ValueError(f"{where}: unknown field {unknown[0]!r}")
+
+            fid = fobj.get("id")
+            if not isinstance(fid, str) or not FINDING_ID_RE.fullmatch(fid):
+                raise ValueError(
+                    f"{where}: id must match {FINDING_ID_RE.pattern!r} (got {fid!r})"
+                )
+            if fid in seen_finding_ids:
+                raise ValueError(f"{where}: duplicate finding id {fid!r} (already defined in {seen_finding_ids[fid]})")
+            if fid in seen_legacy_ids:
+                raise ValueError(
+                    f"{where}: finding id {fid!r} collides with legacy_ids entry on {seen_legacy_ids[fid][0]} ({seen_legacy_ids[fid][1]})"
+                )
+            if fid in retired_split_ids:
+                raise ValueError(
+                    f"{where}: finding id {fid!r} collides with retired split_from_ids entry (split into {retired_split_ids[fid]})"
+                )
+            seen_finding_ids[fid] = where
+
+            legacy_ids_out: list[str] = []
+            if "legacy_ids" in fobj and fobj["legacy_ids"] is not None:
+                raw_leg = fobj["legacy_ids"]
+                if not isinstance(raw_leg, list):
+                    raise ValueError(f"{where}: legacy_ids must be a list of finding ID strings")
+                for l_idx, lid_old in enumerate(raw_leg):
+                    if not isinstance(lid_old, str) or not FINDING_ID_RE.fullmatch(lid_old):
+                        raise ValueError(
+                            f"{where}: legacy_ids[{l_idx}] must match {FINDING_ID_RE.pattern!r} (got {lid_old!r})"
+                        )
+                    if lid_old == fid:
+                        raise ValueError(f"{where}: legacy_ids[{l_idx}] cannot equal active finding id {fid!r}")
+                    if lid_old in legacy_ids_out:
+                        raise ValueError(f"{where}: duplicate legacy_id {lid_old!r} in legacy_ids")
+                    if lid_old in seen_finding_ids:
+                        raise ValueError(
+                            f"{where}: legacy_id {lid_old!r} collides with active finding id in {seen_finding_ids[lid_old]}"
+                        )
+                    if lid_old in seen_legacy_ids:
+                        raise ValueError(
+                            f"{where}: ambiguous 1-to-N legacy_id {lid_old!r} already claimed by "
+                            f"{seen_legacy_ids[lid_old][0]} ({seen_legacy_ids[lid_old][1]}); use split_from_ids for cross-paragraph splits"
+                        )
+                    if lid_old in retired_split_ids:
+                        raise ValueError(
+                            f"{where}: legacy_id {lid_old!r} conflicts with retired split_from_ids entry"
+                        )
+                    seen_legacy_ids[lid_old] = (fid, where)
+                    legacy_ids_out.append(lid_old)
+
+            split_from_out: list[str] = []
+            if "split_from_ids" in fobj and fobj["split_from_ids"] is not None:
+                raw_split = fobj["split_from_ids"]
+                if not isinstance(raw_split, list):
+                    raise ValueError(f"{where}: split_from_ids must be a list of retired finding ID strings")
+                for s_idx, sid_old in enumerate(raw_split):
+                    if not isinstance(sid_old, str) or not FINDING_ID_RE.fullmatch(sid_old):
+                        raise ValueError(
+                            f"{where}: split_from_ids[{s_idx}] must match {FINDING_ID_RE.pattern!r} (got {sid_old!r})"
+                        )
+                    if sid_old == fid:
+                        raise ValueError(f"{where}: split_from_ids[{s_idx}] cannot equal active finding id {fid!r}")
+                    if sid_old in split_from_out:
+                        raise ValueError(f"{where}: duplicate split_from_id {sid_old!r} in split_from_ids")
+                    if sid_old in seen_finding_ids:
+                        raise ValueError(
+                            f"{where}: split_from_id {sid_old!r} collides with active finding id in {seen_finding_ids[sid_old]}"
+                        )
+                    if sid_old in seen_legacy_ids:
+                        raise ValueError(
+                            f"{where}: split_from_id {sid_old!r} conflicts with 1-to-1 legacy_ids entry on {seen_legacy_ids[sid_old][0]}"
+                        )
+                    split_from_out.append(sid_old)
+                    repls = retired_split_ids.setdefault(sid_old, [])
+                    if fid not in repls:
+                        repls.append(fid)
+
+            topic_class = fobj.get("topic_class")
+            if not isinstance(topic_class, str) or topic_class not in TOPIC_LABELS:
+                raise ValueError(f"{where}: invalid topic_class {topic_class!r}")
+
+            priority = fobj.get("priority")
+            if priority not in {"high", "standard"}:
+                raise ValueError(f"{where}: priority must be 'high' or 'standard' (got {priority!r})")
+
+            title_zh = _validate_human_text_field(fobj.get("title_zh"), field_name="title_zh", where=where)
+            summary_zh = _validate_human_text_field(fobj.get("summary_zh"), field_name="summary_zh", where=where)
+            counterexample_zh = _validate_human_text_field(
+                fobj.get("counterexample_zh"), field_name="counterexample_zh", where=where
+            )
+            summary_en = _validate_human_text_field(
+                fobj.get("summary_en", ""), field_name="summary_en", where=where, allow_empty=True
+            )
+            target_citation = _validate_human_text_field(
+                fobj.get("target_citation", ""), field_name="target_citation", where=where, allow_empty=True
+            )
+            official_url = str(fobj.get("official_url", "") or "").strip()
+            if official_url and not official_url.startswith(("https://", "http://")):
+                raise ValueError(f"{where}: official_url must start with https:// or http://")
+
+            raw_law_id = fobj.get("law_id")
+            law_id: str | None = None
+            paragraph_keys: list[str] = []
+            paragraph_ints: list[int] = []
+            if raw_law_id is not None and raw_law_id != "":
+                if not isinstance(raw_law_id, str) or raw_law_id != raw_law_id.strip():
+                    raise ValueError(f"{where}: law_id must be a trimmed string")
+                statutes = _get_statutes()
+                if raw_law_id not in statutes:
+                    raise ValueError(f"{where}: unknown national law_id {raw_law_id!r}")
+                law_id = raw_law_id
+                statute = statutes[law_id]
+                if law_id not in live_articles_cache:
+                    live_articles_cache[law_id] = _live_articles(root, statute)
+                article_keys, article_ints = _normalize_article_keys(
+                    fobj.get("articles"), where=where, live_keys=live_articles_cache[law_id]
+                )
+                if "paragraphs" in fobj and fobj["paragraphs"] is not None:
+                    if law_id not in live_paragraphs_cache:
+                        live_paragraphs_cache[law_id] = _live_article_paragraphs(root, statute)
+                    live_p_for_art = (
+                        live_paragraphs_cache[law_id].get(article_keys[0])
+                        if len(article_keys) == 1
+                        else None
+                    )
+                    paragraph_keys, paragraph_ints = _normalize_paragraph_keys(
+                        fobj["paragraphs"],
+                        where=where,
+                        article_keys=article_keys,
+                        live_paras_for_article=live_p_for_art,
+                    )
+                canonical_law = normalize_law_name(statute["short_title"])
+                canonical_full = normalize_law_name(statute["title_zh"])
+                if "law" in fobj and fobj["law"] is not None:
+                    given_law = normalize_law_name(str(fobj["law"]))
+                    if given_law not in {canonical_law, canonical_full}:
+                        raise ValueError(
+                            f"{where}: law {fobj['law']!r} disagrees with {law_id} ({statute['short_title']!r})"
+                        )
+                dept = statute["department"]
+                if "department" in fobj and fobj["department"] is not None:
+                    raw_dept = str(fobj["department"]).strip()
+                    expected_depts = {dept, statute["department_en"]}
+                    if raw_dept not in expected_depts:
+                        raise ValueError(f"{where}: department {raw_dept!r} disagrees with {law_id} ({dept!r})")
+                if "citation_zh" in fobj and fobj["citation_zh"]:
+                    citation_zh = _validate_human_text_field(
+                        fobj["citation_zh"], field_name="citation_zh", where=where
+                    )
+                    if canonical_law not in normalize_law_name(citation_zh) and canonical_full not in normalize_law_name(citation_zh):
+                        raise ValueError(f"{where}: citation_zh {citation_zh!r} must reference {statute['short_title']!r}")
+                else:
+                    art_zh = _format_article_keys_zh(article_keys, paragraph_keys or None)
+                    citation_zh = f"《{canonical_law}》{art_zh}" if art_zh else f"《{canonical_law}》"
+                law_name = canonical_law
+            else:
+                # Sub-national statute mode: requires explicit law, department, citation_zh
+                raw_law = _validate_human_text_field(fobj.get("law"), field_name="law", where=where)
+                law_name = normalize_law_name(raw_law) or raw_law
+                raw_dept = fobj.get("department")
+                if not isinstance(raw_dept, str) or not raw_dept.strip():
+                    raise ValueError(f"{where}: sub-national finding requires explicit department")
+                raw_dept_clean = raw_dept.strip()
+                if raw_dept_clean in DEPARTMENT_META:
+                    dept = raw_dept_clean
+                elif raw_dept_clean == "Constitution":
+                    dept = "宪法"
+                elif raw_dept_clean in SEMANTICS_DIR_TO_DEPT:
+                    dept = SEMANTICS_DIR_TO_DEPT[raw_dept_clean]
+                else:
+                    raise ValueError(f"{where}: unknown department {raw_dept_clean!r}")
+                citation_zh = _validate_human_text_field(
+                    fobj.get("citation_zh"), field_name="citation_zh", where=where
+                )
+                article_keys, article_ints = _normalize_article_keys(
+                    fobj.get("articles"), where=where, live_keys=None
+                )
+                if "paragraphs" in fobj and fobj["paragraphs"] is not None:
+                    paragraph_keys, paragraph_ints = _normalize_paragraph_keys(
+                        fobj["paragraphs"],
+                        where=where,
+                        article_keys=article_keys,
+                        live_paras_for_article=None,
+                    )
+
+            verified_pool = extract_verified_article_texts(
+                root,
+                law_id=law_id,
+                law=law_name,
+                article_keys=article_keys,
+                paragraph_keys=paragraph_keys or None,
+                statutes_cache=statutes_cache,
+                manifest_cache=_get_manifest(),
+                parsed_corpus_cache=parsed_corpus_cache,
+            )
+            quote = verify_verbatim_quote(fobj.get("quote"), verified_pool, where=where)
+            lean_file, lean_theorems, patch_theorems = _validate_lean_proof_ref(
+                root, fobj, where=where, get_module_theorems=_get_module_theorems
+            )
+            all_theorems = list(dict.fromkeys(lean_theorems + patch_theorems))
+
+            validated_findings.append(
+                {
+                    "shard": shard_path.name,
+                    "source_channel": "deep_semantics_exposed",
+                    "source_id": fid,
+                    "id": fid,
+                    "legacy_ids": legacy_ids_out,
+                    "split_from_ids": split_from_out,
+                    "law_id": law_id,
+                    "law": law_name,
+                    "articles": article_ints,
+                    "article_keys": article_keys,
+                    "paragraphs": paragraph_ints,
+                    "paragraph_keys": paragraph_keys,
+                    "citation_zh": citation_zh,
+                    "department": dept,
+                    "topic_class": topic_class,
+                    "raw_kind": topic_class,
+                    "priority": priority,
+                    "title_zh": title_zh,
+                    "summary_zh": summary_zh,
+                    "summary_en": summary_en,
+                    "counterexample_zh": counterexample_zh,
+                    "quote": quote,
+                    "target_citation": target_citation,
+                    "official_url": official_url,
+                    "has_lean_proof": True,
+                    "lean_file": lean_file,
+                    "lean_files": [lean_file],
+                    "lean_theorems": all_theorems,
+                    "counterexample_theorems": lean_theorems,
+                    "patch_theorems": patch_theorems,
+                    "review_bucket": "candidate_to_review",
+                    "taxonomy": None,
+                    "_articles_explicit": bool(article_ints),
+                }
+            )
+
+        # Validate Record Type B: proof_links
+        for idx, pobj in enumerate(raw_links, 1):
+            where = f"{shard_path.name} proof_links[{idx}]"
+            if not isinstance(pobj, dict):
+                raise ValueError(f"{where}: expected JSON object")
+            unknown = sorted(set(pobj.keys()) - proof_link_allowed_keys)
+            if unknown:
+                raise ValueError(f"{where}: unknown field {unknown[0]!r}")
+
+            target_channel = pobj.get("target_channel")
+            if not isinstance(target_channel, str) or target_channel not in ALLOWED_PROOF_LINK_CHANNELS:
+                raise ValueError(
+                    f"{where}: target_channel must be one of {list(ALLOWED_PROOF_LINK_CHANNELS)} "
+                    f"(got {target_channel!r})"
+                )
+            target_id = pobj.get("target_id")
+            if not isinstance(target_id, str) or not target_id.strip() or target_id != target_id.strip():
+                raise ValueError(f"{where}: target_id must be a non-empty trimmed string")
+            if target_channel not in upstream_ids_cache:
+                upstream_ids_cache[target_channel] = _collect_upstream_channel_ids(root, target_channel)
+            if target_id not in upstream_ids_cache[target_channel]:
+                raise ValueError(
+                    f"{where}: target_id {target_id!r} does not exist in upstream channel {target_channel!r}"
+                )
+
+            target_pair = (target_channel, target_id)
+            prev_shard = seen_proof_targets_shard.get(target_pair)
+            if prev_shard is not None and prev_shard != shard_path.name:
+                raise ValueError(
+                    f"{where}: cross-shard duplicate proof_link for {target_channel}:{target_id} "
+                    f"(already linked in {prev_shard})"
+                )
+            seen_proof_targets_shard[target_pair] = shard_path.name
+
+            lean_file, lean_theorems, patch_theorems = _validate_lean_proof_ref(
+                root, pobj, where=where, get_module_theorems=_get_module_theorems
+            )
+            file_triple = (target_channel, target_id, lean_file)
+            if file_triple in seen_proof_target_files:
+                raise ValueError(
+                    f"{where}: duplicate proof_link for {target_channel}:{target_id} with {lean_file}"
+                )
+            seen_proof_target_files.add(file_triple)
+
+            counterexample_zh = ""
+            if "counterexample_zh" in pobj and pobj["counterexample_zh"] is not None:
+                counterexample_zh = _validate_human_text_field(
+                    pobj["counterexample_zh"], field_name="counterexample_zh", where=where
+                )
+
+            link_rec = {
+                "shard": shard_path.name,
+                "target_channel": target_channel,
+                "target_id": target_id,
+                "lean_file": lean_file,
+                "lean_theorems": lean_theorems,
+                "patch_theorems": patch_theorems,
+                "all_theorems": list(dict.fromkeys(lean_theorems + patch_theorems)),
+                "counterexample_zh": counterexample_zh,
+            }
+            validated_proof_links.append(link_rec)
+            proof_links_by_target.setdefault(target_pair, []).append(link_rec)
+
+    return {
+        "shards": shard_names,
+        "findings": validated_findings,
+        "proof_links": validated_proof_links,
+        "proof_links_by_target": proof_links_by_target,
+        "retired_split_ids": {k: sorted(v) for k, v in retired_split_ids.items()},
+    }
+
+
+def _apply_proof_links_to_inc(
+    inc: dict[str, Any],
+    proof_links_by_target: dict[tuple[str, str], list[dict[str, Any]]],
+) -> bool:
+    """Attach shard `proof_links` onto an upstream channel record before deduplication.
+
+    Returns True iff this record transitioned from unproved (`has_lean_proof == False`) to proved.
+    """
+    links = proof_links_by_target.get((inc["source_channel"], inc["source_id"]))
+    if not links:
+        return False
+    was_proved = bool(inc.get("has_lean_proof"))
+    files: list[str] = []
+    base_file = (inc.get("lean_file") or "").strip()
+    if base_file:
+        files.append(base_file)
+    for extra_f in inc.get("lean_files") or []:
+        if extra_f and extra_f not in files:
+            files.append(extra_f)
+    thms: list[str] = list(inc.get("lean_theorems") or [])
+    for lk in links:
+        lf = lk["lean_file"]
+        if lf not in files:
+            files.append(lf)
+        for t in lk["all_theorems"]:
+            if t not in thms:
+                thms.append(t)
+        if lk.get("counterexample_zh"):
+            inc["counterexample_zh"] = lk["counterexample_zh"]
+    files.sort(key=lambda f: (_lean_file_priority(f), f))
+    inc["lean_files"] = files
+    inc["lean_file"] = files[0] if files else ""
+    inc["lean_theorems"] = sorted(set(thms))
+    inc["has_lean_proof"] = bool(inc["lean_file"] and inc["lean_theorems"])
+    return (not was_proved) and inc["has_lean_proof"]
+
+
+def _apply_review_link_dispositions(
+    root: Path,
+    entries: list[dict[str, Any]],
+    *,
+    include_source_proofs: bool = False,
+    retired_split_ids: dict[str, list[str]] | None = None,
+) -> tuple[list[dict[str, Any]], int]:
+    """Replay sharded `docs/review/links/*.jsonl` dispositions on top of adjudicated entries.
+
+    Maintains persistent prior-disposition invalidation across event replay: once an
+    entry is ``reopened``, its prior ``confirmed`` / ``resolved_false_positive``
+    status and ``taxonomy`` stay invalidated through subsequent ``independent``
+    reviews and can only be restored by a subsequent ``adopted`` event carrying a
+    valid new ``disposition``. Conflicting dispositions across channels without an
+    intervening ``reopened`` event fail closed with ``ValueError``.
+    """
+    retired_map = retired_split_ids or {}
+    by_id: dict[str, dict[str, Any]] = {}
+    state: dict[str, str] = {}
+    active_disp: dict[str, str] = {}
+    for entry in entries:
+        ekey = entry["id"]
+        if entry["review_bucket"] == "confirmed":
+            state[ekey] = "decision" if "adjudication" in entry else "confirmed"
+            if isinstance(entry.get("taxonomy"), str) and entry["taxonomy"]:
+                active_disp[ekey] = entry["taxonomy"]
+        elif entry["review_bucket"] == "resolved_false_positive":
+            state[ekey] = "decision"
+            active_disp[ekey] = "falsePositive"
+        for rid in dict.fromkeys(
+            [
+                entry["primary_id"],
+                *(s["id"] for s in entry["source_ids"]),
+                *(entry.get("legacy_ids") or ()),
+            ]
+        ):
+            if rid:
+                by_id[rid] = entry
+
+    links_dir = root / "docs" / "review" / "links"
+    link_files = sorted(links_dir.glob("*.jsonl")) if links_dir.is_dir() else []
+    if not link_files:
+        resolved_fp_seed = sum(1 for e in entries if e["review_bucket"] == "resolved_false_positive")
+        return entries, resolved_fp_seed
+
+    expected_edition = ""
+    skeleton_index_path = root / "reports" / "national_300_skeleton_index.json"
+    if skeleton_index_path.is_file():
+        skeleton_meta = json.loads(skeleton_index_path.read_text(encoding="utf-8"))
+        if isinstance(skeleton_meta, dict) and isinstance(skeleton_meta.get("pinned_mirror_commit"), str):
+            expected_edition = skeleton_meta["pinned_mirror_commit"].strip()
+
+    dispositions: dict[str, str] = {}
+    adopted_meta: dict[str, dict[str, str]] = {}
+    invalidated_prior: set[str] = set()
+
+    for path in link_files:
+        for line_no, raw_line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if not raw_line.strip():
+                continue
+            link = json.loads(raw_line)
+            if not isinstance(link, dict):
+                raise ValueError(f"{path}:{line_no}: expected JSON object")
+            kind = link.get("kind")
+            ids = link.get("ids")
+            source = link.get("source")
+            if (
+                not isinstance(ids, list)
+                or not ids
+                or any(not isinstance(x, str) or not x for x in ids)
+                or len(set(ids)) != len(ids)
+            ):
+                raise ValueError(f"Missing or duplicate review IDs in {path}")
+            if not isinstance(kind, str) or kind not in REVIEW_LINK_KINDS:
+                raise ValueError(f"Unknown evidence type in {path}")
+            if not isinstance(source, str) or not REVIEW_LINK_SOURCE_RE.fullmatch(source):
+                raise ValueError(f"Invalid evidence URL in {path}")
+            if "disposition" in link:
+                disp = link["disposition"]
+                if kind != "adopted" or not isinstance(disp, str) or disp not in REVIEW_LINK_DISPOSITIONS:
+                    raise ValueError(f"Invalid disposition in {path}")
+            if kind in {"independent", "adopted", "reopened"}:
+                if not all(
+                    isinstance(link.get(k), str) and link.get(k, "").strip()
+                    for k in ("reviewer", "reason", "edition")
+                ):
+                    raise ValueError(f"Missing legal review evidence in {path}")
+            matched_entries: dict[str, tuple[str, dict[str, Any]]] = {}
+            for rid in ids:
+                if rid in retired_map:
+                    raise ValueError(
+                        f"Review link in {path} references retired pre-split finding ID {rid!r} "
+                        f"(split across paragraphs into {retired_map[rid]}); "
+                        "re-attribute or reopen/re-adopt on the specific paragraph ID(s)"
+                    )
+                if rid in by_id:
+                    ent = by_id[rid]
+                    matched_entries.setdefault(ent["id"], (rid, ent))
+            for ekey, (rid, ent) in matched_entries.items():
+                if (
+                    kind in {"independent", "adopted", "reopened"}
+                    and expected_edition
+                    and link["edition"] != expected_edition
+                ):
+                    raise ValueError(f"Check edition before reusing {rid}")
+                if kind == "independent":
+                    state[ekey] = "independent"
+                    # Do NOT clear `invalidated_prior` (an independent review after `reopened`
+                    # must not resurrect an earlier taxonomy before `adopted`), and do NOT clear
+                    # `active_disp` if the entry was NOT reopened (cross-channel conflict check).
+                elif kind == "reopened":
+                    state[ekey] = "reopened"
+                    active_disp.pop(ekey, None)
+                    dispositions.pop(ekey, None)
+                    adopted_meta.pop(ekey, None)
+                    invalidated_prior.add(ekey)
+                elif kind == "adopted":
+                    if state.get(ekey) not in {"independent", "confirmed", "decision"}:
+                        raise ValueError(f"Independent review missing for {rid}")
+                    state[ekey] = "adopted"
+                    if "disposition" in link:
+                        disp = link["disposition"]
+                        prev_active = active_disp.get(ekey)
+                        if prev_active is not None and prev_active != disp:
+                            raise ValueError(
+                                f"Conflicting review disposition for {ekey}: "
+                                f"{prev_active!r} vs {disp!r} (reopen first)"
+                            )
+                        if disp == "legislativeDefect" and not ent["has_lean_proof"]:
+                            raise ValueError(
+                                f"Confirming legislativeDefect without an existing Lean proof "
+                                f"requires a Lean proof link: {rid}"
+                            )
+                        active_disp[ekey] = disp
+                        dispositions[ekey] = disp
+                        adopted_meta[ekey] = {
+                            "disposition": disp,
+                            "reviewer": link["reviewer"].strip(),
+                            "note": link["reason"].strip(),
+                            "source_url": f"{GITHUB_REPO}/{source}",
+                        }
+                    else:
+                        dispositions.pop(ekey, None)
+                        adopted_meta.pop(ekey, None)
+
+    if not dispositions and not invalidated_prior:
+        resolved_fp_seed = sum(1 for e in entries if e["review_bucket"] == "resolved_false_positive")
+        return entries, resolved_fp_seed
+
+    resolved_false_positive_total = 0
+    for entry in entries:
+        ekey = entry["id"]
+        disp = dispositions.get(ekey)
+        if disp == "falsePositive":
+            resolved_false_positive_total += 1
+            if not include_source_proofs:
+                entry["review_bucket"] = "resolved_false_positive"
+                entry["taxonomy"] = "falsePositive"
+                if ekey in adopted_meta:
+                    entry["adjudication"] = dict(adopted_meta[ekey])
+        elif disp is not None:
+            if not include_source_proofs:
+                entry["review_bucket"] = "confirmed"
+                entry["taxonomy"] = disp
+                if ekey in adopted_meta:
+                    entry["adjudication"] = dict(adopted_meta[ekey])
+        elif not include_source_proofs:
+            if ekey in invalidated_prior and entry["review_bucket"] in {"confirmed", "resolved_false_positive"}:
+                entry["review_bucket"] = "candidate_to_review"
+                entry["taxonomy"] = None
+                entry.pop("adjudication", None)
+            elif entry["review_bucket"] == "resolved_false_positive":
+                resolved_false_positive_total += 1
+        else:
+            if entry["review_bucket"] == "resolved_false_positive" and ekey not in invalidated_prior:
+                resolved_false_positive_total += 1
+    return entries, resolved_false_positive_total
+
+
 def _make_entry(inc: dict[str, Any]) -> dict[str, Any]:
     lean_file = (inc.get("lean_file") or "").strip()
-    lean_files = [lean_file] if lean_file else []
+    raw_files = [str(f).strip() for f in (inc.get("lean_files") or []) if str(f).strip()]
+    if lean_file and lean_file not in raw_files:
+        raw_files.append(lean_file)
+    lean_files = sorted(set(raw_files), key=lambda f: (_lean_file_priority(f), f))
+    primary_lean_file = lean_files[0] if lean_files else ""
     lean_theorems = sorted({t for t in (inc.get("lean_theorems") or []) if t})
-    has_proof = bool(inc.get("has_lean_proof") and (lean_file or lean_theorems))
-    return {
+    has_proof = bool(inc.get("has_lean_proof") and (primary_lean_file or lean_theorems))
+    out_entry: dict[str, Any] = {
         "id": f"{inc['source_channel']}:{inc['source_id']}",
         "primary_id": inc["source_id"],
         "review_bucket": inc["review_bucket"],
@@ -1145,13 +2536,18 @@ def _make_entry(inc: dict[str, Any]) -> dict[str, Any]:
         "quote": inc.get("quote", ""),
         "official_url": inc.get("official_url", ""),
         "has_lean_proof": has_proof,
-        "lean_file": lean_file,
+        "lean_file": primary_lean_file,
         "lean_files": lean_files,
         "lean_theorems": lean_theorems,
         "source_channels": [inc["source_channel"]],
         "source_ids": [{"channel": inc["source_channel"], "id": inc["source_id"]}],
         "_raw_kind": inc.get("raw_kind", ""),
     }
+    if inc.get("paragraphs"):
+        out_entry["paragraphs"] = list(inc["paragraphs"])
+    if inc.get("legacy_ids"):
+        out_entry["legacy_ids"] = list(inc["legacy_ids"])
+    return out_entry
 
 
 BUCKET_SORT_RANK: dict[str, int] = {
@@ -1255,6 +2651,11 @@ def _apply_review_decisions(root: Path, entries: list[dict[str, Any]]) -> None:
 def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> dict[str, Any]:
     """Build the complete deduplicated defect ledger deterministically."""
     from review_ledger import apply_proof_scopes
+
+    shard_bundle = load_and_validate_defect_shards(root)
+    shard_findings: list[dict[str, Any]] = shard_bundle["findings"]
+    proof_links_by_target: dict[tuple[str, str], list[dict[str, Any]]] = shard_bundle["proof_links_by_target"]
+    retired_split_ids: dict[str, list[str]] = shard_bundle.get("retired_split_ids", {})
 
     proof_by_cand, z3_resolved_a = _load_proof_indices(root)
     apply_proof_scopes(root, proof_by_cand)
@@ -1382,6 +2783,9 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
                 "review_bucket": "candidate_to_review",
                 "taxonomy": None,
             }
+            if _apply_proof_links_to_inc(inc, proof_links_by_target):
+                sem_proved_raw += 1
+                sem_doctrinal_raw -= 1
 
             # Deduplicate ONLY against Core entries (distinct survived_candidates rows are already deduplicated upstream)
             inc_spec_thms = _specific_theorems(inc["lean_theorems"])
@@ -1489,6 +2893,9 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
                 "review_bucket": "candidate_to_review",
                 "taxonomy": None,
             }
+            if _apply_proof_links_to_inc(inc, proof_links_by_target):
+                z3_proved_raw += 1
+            lean_thms = inc["lean_theorems"]
 
             matched: dict[str, Any] | None = None
             if explicit_sem_cid and explicit_sem_cid in sem_entry_by_cand_id:
@@ -1584,6 +2991,7 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
                 "review_bucket": "candidate_to_review",
                 "taxonomy": None,
             }
+            _apply_proof_links_to_inc(inc, proof_links_by_target)
 
             # Merge refToInactive static hits into matching stale_or_broken_ref semantic/static entries on same (law, article)
             matched = None
@@ -1675,6 +3083,8 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
                 "review_bucket": "candidate_to_review",
                 "taxonomy": None,
             }
+            if _apply_proof_links_to_inc(inc, proof_links_by_target):
+                admin_z3_proved_raw += 1
 
             inc_spec = _specific_theorems(inc["lean_theorems"])
             matched = None
@@ -1774,6 +3184,9 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
                 "review_bucket": "candidate_to_review",
                 "taxonomy": None,
             }
+            if _apply_proof_links_to_inc(inc, proof_links_by_target):
+                ji_static_proved_raw += 1
+                ji_static_mechanical_raw -= 1
 
             matched = None
             if tcls == "stale_or_broken_ref" and arts:
@@ -1790,26 +3203,67 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
             add_source(inc, matched)
 
     # ------------------------------------------------------------------
-    # Channel 5: Deep-Semantics Exposed Conflicts Scanner (CnLaw/Semantics/**/*.lean)
+    # Channel 5: Deep-Semantics Exposed Conflicts Scanner + Sharded Defect Findings
     # ------------------------------------------------------------------
-    deep_exposed = scan_deep_semantics_conflicts(root)
-    channel_raw_counts["deep_semantics_exposed"] = len(deep_exposed)
+    raw_deep_exposed = scan_deep_semantics_conflicts(root)
+    if shard_findings:
+        claimed_by_file: dict[str, set[str]] = {}
+        shard_ids = {f["source_id"] for f in shard_findings}
+        for sf in shard_findings:
+            claimed_by_file.setdefault(sf["lean_file"], set()).update(sf["lean_theorems"])
+        deep_exposed = []
+        for auto_inc in raw_deep_exposed:
+            if auto_inc["source_id"] in shard_ids:
+                raise ValueError(
+                    f"Shard finding id {auto_inc['source_id']!r} collides with auto-scanned deep_semantics_exposed id"
+                )
+            claimed_in_file = claimed_by_file.get(auto_inc["lean_file"], set())
+            auto_thms = set(auto_inc["lean_theorems"])
+            if claimed_in_file and auto_thms and (auto_thms <= claimed_in_file or bool(_specific_theorems(list(auto_thms)) & claimed_in_file)):
+                # Explicit shard finding already provides structured metadata for this theorem group
+                continue
+            deep_exposed.append(auto_inc)
+    else:
+        deep_exposed = raw_deep_exposed
+
+    multi_shard_group_counts: Counter[tuple[str, tuple[int, ...], str]] = Counter(
+        (sf["law"], tuple(sorted(set(sf.get("articles") or ()))), sf["topic_class"])
+        for sf in shard_findings
+    )
+    combined_deep_records = list(deep_exposed) + list(shard_findings)
+    channel_raw_counts["deep_semantics_exposed"] = len(combined_deep_records)
     deep_exposed_new_unique = 0
-    for inc in deep_exposed:
+    for inc in combined_deep_records:
+        is_explicit_shard_finding = "shard" in inc
+        has_sibling_shard_findings = (
+            is_explicit_shard_finding
+            and multi_shard_group_counts[
+                (inc["law"], tuple(sorted(set(inc.get("articles") or ()))), inc["topic_class"])
+            ]
+            > 1
+        )
         inc_spec = _specific_theorems(inc["lean_theorems"])
         matched = None
         for existing in entries:
-            # Never collapse two distinct deep_semantics_exposed groups from the same file into each other
+            # Never collapse two distinct deep_semantics_exposed groups or shard findings into each other
             if existing["source_channels"] == ["deep_semantics_exposed"]:
+                continue
+            if is_explicit_shard_finding and existing.get("_has_explicit_shard_finding"):
                 continue
             if existing["law"] != inc["law"]:
                 continue
             if inc_spec and (inc_spec & _specific_theorems(existing["lean_theorems"])):
                 matched = existing
                 break
-            # Same lean_file + overlapping article (e.g. Company/Basic.lean, LaborContract/Basic.lean, IncomeTax.lean)
+            # When a shard defines 2+ distinct findings on the same (law, article, topic_class)
+            # (e.g. cross-paragraph p1 vs p2), never merge by bare article+topic heuristic without theorem match
+            if has_sibling_shard_findings:
+                continue
+            # Explicit shard findings carry author-curated problem identity; only merge on non-theorem
+            # heuristics when they match an upstream candidate without collapsing distinct defects
             if (
-                inc["lean_file"] in existing["lean_files"]
+                not is_explicit_shard_finding
+                and inc["lean_file"] in existing["lean_files"]
                 and (set(inc["articles"]) & set(existing["articles"]))
             ):
                 matched = existing
@@ -1827,7 +3281,12 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
                     continue
                 matched = existing
                 break
-        add_source(inc, matched)
+        target_entry = add_source(inc, matched)
+        if is_explicit_shard_finding:
+            target_entry["_has_explicit_shard_finding"] = True
+            if inc.get("legacy_ids"):
+                prev_leg = list(target_entry.get("legacy_ids") or [])
+                target_entry["legacy_ids"] = list(dict.fromkeys([*prev_leg, *inc["legacy_ids"]]))
         if matched is None:
             deep_exposed_new_unique += 1
 
@@ -1839,9 +3298,16 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
     # ------------------------------------------------------------------
     # Finalize entries: attach review URLs, Lean GitHub URLs, strip internal fields, sort deterministically
     # ------------------------------------------------------------------
+    entries, resolved_false_positive_total = _apply_review_link_dispositions(
+        root,
+        entries,
+        include_source_proofs=include_source_proofs,
+        retired_split_ids=retired_split_ids,
+    )
     dept_rank = {d: i for i, d in enumerate(DEPARTMENT_ORDER)}
     for e in entries:
         e.pop("_raw_kind", None)
+        e.pop("_has_explicit_shard_finding", None)
         urls = _make_review_urls(e["department"], e["citation_zh"], e["primary_id"], e["review_bucket"])
         e.update(urls)
         e["lean_file_url"] = f"{GITHUB_BLOB}/{e['lean_file']}" if e["lean_file"] else ""

@@ -1,0 +1,19 @@
+## Performance orders, declarations and variation in administrative litigation
+
+Module `CnLaw.Semantics.Procedural.AdministrativeLitigation.JudgmentRelief`, namespace `CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief`.
+
+[Administrative Litigation Law of the People's Republic of China](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_58ff765df1624075b6da5507fe438b38.html) (cn_09_002), [amendment promulgated 2017-06-27, effective 2017-07-01](https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=3&secFutrsLawId=746126805381630242). Checked on 2026-12-19. The quoted passages match the pinned mirror `lexifina/china-law@8cfb75cf/法律/行政诉讼法`. An NPC website search found no later amendment adopted after 2026-08-28. Web extraction of the [Standing Committee Gazette](https://wb.flk.npc.gov.cn/flfg/PDF/23d1a3847d2440d88dda4ccc34f39ef2.pdf) omits 对 after 涉及 in Article 77(1). The printed page could not be verified. The quotation follows 涉及对款额 in the Guangdong Communications Administration text linked above.
+
+When performance would serve no purpose, a finding of nonperformance calls for a separate check of the grounds for declaring unlawfulness. Each ground can be established, negated or unresolved. A negative finding on one ground leaves other remedies open.
+
+| Provision | Court's inquiry and limits | Theorems |
+| --- | --- | --- |
+| 72 | A statutory duty and failure to act support an order to perform within a specified time. Inaction alone leaves the result unresolved if the duty is unknown. | `dutyOrder_findings` |
+| 73 | The benefit must be legally due from this defendant. Grounds for a general performance order and a specific payment order require separate findings. Neither implies the other. | `paymentOrder_findings`, `duty_payment_separation` |
+| 74.2.3 | Only the opening condition of paragraph 2 and item 3 are tested. Failure or delay in performing a statutory duty warrants a declaration of unlawfulness when an order would be pointless and neither annulment nor performance is needed. Late completion can qualify. The general ground under Article 72 can coexist and alone cannot settle the remedy. | `futileOrder_grounds`, `futileOrder_exclusions`, `futileOrder_overlap` |
+| 75 | On a claim for invalidity the court declares the act void for a serious and manifest violation. Lack of administrative capacity and lack of basis are assessed at that threshold. If both are absent and other qualifying defects remain unknown, the claim remains unresolved. | `nullityClaim_routes` |
+| 76 | An actual declaration of unlawfulness or invalidity permits a simultaneous corrective order. Uncertainty about loss caused to the plaintiff leaves the compensation condition open without affecting that power. | `declaratoryRelief_effects`, `declaratoryRelief_loss_pending` |
+| 77.1 | Variation is discretionary for a manifestly inappropriate penalty or another act involving a definite error in determining an amount. The model defers selection of the test when the category is unknown. | `variationPower_categories` |
+| 77.2 | Extra obligations or diminished rights trigger the prohibition unless interested parties are co-plaintiffs with opposing claims. Joinder alone is insufficient. The exception confers no power to vary. | `adverseVariation_limits`, `variationPower_not_permission_for_harm` |
+
+Articles 91–95 of the [Supreme People's Court interpretation](https://www.court.gov.cn/zixun/xiangqing/80342.html) (effective 2018-02-08) address further investigation or discretion, refusal or delay in payment, prior applications, invalidity in annulment proceedings and compensation procedure. Articles 97–99 address attribution of loss and grounds for invalidity. These references provide context only. The model determines no final disposition, deadline or compensation amount and identifies no legislative defect.

@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_05_012",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementLiability",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementLiability.tax_referral_omission"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementLiability",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementLiability.tax_referral_missing_duty"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementLiability",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementLiability.tax_collection_without_mandate"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementLiability",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementLiability.tax_collection_conflicting_loss"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementLiability",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementLiability.tax_collection_loss_independent"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementLiability",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementLiability.tax_seizure_remedies"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementLiability",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementLiability.tax_seizure_pending_crime"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "80",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementLiability",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementLiability.tax_collusion_links"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "80",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementLiability",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementLiability.tax_collusion_no_splicing"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "81",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementLiability",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementLiability.tax_benefit_branches"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "81",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementLiability",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementLiability.tax_demand_without_receipt"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementLiability",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementLiability.tax_obstruction_dual_duty"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementLiability",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementLiability.tax_liability_actor_scope"
+  }
+]

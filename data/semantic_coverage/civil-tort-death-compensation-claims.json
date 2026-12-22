@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "1180",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1180_equal_amount_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1181",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1181_relative_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1181",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1181_successor_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1181",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1181_expense_iff"
+  }
+]

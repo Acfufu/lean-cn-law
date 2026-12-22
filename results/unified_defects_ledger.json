@@ -11,35 +11,35 @@
     }
   },
   "summary": {
-    "total_deduplicated": 740,
+    "total_deduplicated": 744,
     "confirmed_total": 16,
     "confirmed_by_taxonomy": {
       "legislativeDefect": 4,
       "interpretiveGap": 7,
       "constructiveLeave": 5
     },
-    "candidate_to_review_total": 724,
-    "candidate_with_lean_proof": 514,
+    "candidate_to_review_total": 728,
+    "candidate_with_lean_proof": 518,
     "candidate_doctrinal_only": 210,
-    "total_with_lean_proof": 530,
-    "review_progress_pct": 2.16,
+    "total_with_lean_proof": 534,
+    "review_progress_pct": 2.15,
     "raw_channel_counts": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 36,
       "national_static_300": 137,
-      "deep_semantics_exposed": 52,
+      "deep_semantics_exposed": 56,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
-    "raw_total_before_dedup": 815,
+    "raw_total_before_dedup": 819,
     "deduplicated_merged_count": 75,
     "channel_dedup_presence": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 32,
       "national_static_300": 134,
-      "deep_semantics_exposed": 46,
+      "deep_semantics_exposed": 50,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
@@ -49,8 +49,8 @@
     "admin_regs_z3_proved_raw": 95,
     "ji_static_proved_raw": 71,
     "ji_static_mechanical_raw": 9,
-    "deep_semantics_exposed_scanned": 52,
-    "deep_semantics_exposed_new_unique": 24
+    "deep_semantics_exposed_scanned": 56,
+    "deep_semantics_exposed_new_unique": 28
   },
   "by_department": [
     {
@@ -95,10 +95,10 @@
       "slug": "administrative",
       "issue_number": 444,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
-      "total": 161,
+      "total": 164,
       "confirmed": 0,
-      "candidate_to_review": 161,
-      "candidate_with_lean_proof": 115,
+      "candidate_to_review": 164,
+      "candidate_with_lean_proof": 118,
       "candidate_doctrinal_only": 46
     },
     {
@@ -107,10 +107,10 @@
       "slug": "economic",
       "issue_number": 445,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
-      "total": 168,
+      "total": 169,
       "confirmed": 2,
-      "candidate_to_review": 166,
-      "candidate_with_lean_proof": 121,
+      "candidate_to_review": 167,
+      "candidate_with_lean_proof": 122,
       "candidate_doctrinal_only": 45
     },
     {
@@ -7261,6 +7261,96 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalZ3Discoveries.lean"
     },
     {
+      "id": "deep_semantics_exposed:be329b92d9dc",
+      "primary_id": "be329b92d9dc",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "兵役法",
+      "articles": [
+        27,
+        54
+      ],
+      "citation_zh": "《兵役法》第27条、第54条",
+      "department": "行政法",
+      "department_en": "Administrative Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "第二至四款均不适用时，致残但按等级无相应安置方式，两种读法的兜底结论相反",
+      "summary_zh": "第二至四款均不适用时，致残但按等级无相应安置方式，两种读法的兜底结论相反。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Administrative/MilitaryService/ConscriptionAndNcoResettlement.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Administrative/MilitaryService/ConscriptionAndNcoResettlement.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.MilitaryService.disability_readings_diverge"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "be329b92d9dc"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%85%B5%E5%BD%B9%E6%B3%95%E3%80%8B%E7%AC%AC27%E6%9D%A1%E3%80%81%E7%AC%AC54%E6%9D%A1%20%28be329b92d9dc%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/MilitaryService/ConscriptionAndNcoResettlement.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:de81c7674b98",
+      "primary_id": "de81c7674b98",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "军事设施保护法",
+      "articles": [
+        11,
+        19
+      ],
+      "citation_zh": "《军事设施保护法》第11条、第19条",
+      "department": "行政法",
+      "department_en": "Administrative Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "第 11、19 条双解释分歧定理：对特别重要的陆地、水域军事禁区由国务院和中央军委划定外围安全控制范围时， 严格文义读法返回 false 而体系读法返回 true",
+      "summary_zh": "第 11、19 条双解释分歧定理：对特别重要的陆地、水域军事禁区由国务院和中央军委划定外围安全控制范围时， 严格文义读法返回 false 而体系读法返回 true。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "特别重要的陆地、水域军事禁区",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Administrative/MilitaryFacilities/ProtectionAndApprovals.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Administrative/MilitaryFacilities/ProtectionAndApprovals.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Administrative.MilitaryFacilities.art11_art19_literal_vs_systematic_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "de81c7674b98"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%86%9B%E4%BA%8B%E8%AE%BE%E6%96%BD%E4%BF%9D%E6%8A%A4%E6%B3%95%E3%80%8B%E7%AC%AC11%E6%9D%A1%E3%80%81%E7%AC%AC19%E6%9D%A1%20%28de81c7674b98%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/MilitaryFacilities/ProtectionAndApprovals.lean"
+    },
+    {
       "id": "national_semantic_300:3a24049225a6",
       "primary_id": "3a24049225a6",
       "review_bucket": "candidate_to_review",
@@ -10288,6 +10378,48 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Administrative.lean"
     },
     {
+      "id": "deep_semantics_exposed:4dfa8e1f9512",
+      "primary_id": "4dfa8e1f9512",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "行政处罚法",
+      "articles": [],
+      "citation_zh": "《行政处罚法》",
+      "department": "行政法",
+      "department_en": "Administrative Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "《行政处罚法》存在形式化证成的规则冲突或数值边界问题",
+      "summary_zh": "《行政处罚法》存在形式化证成的规则冲突或数值边界问题。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Administrative/AdministrativePenalty/ProcedureSafeguards.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Administrative/AdministrativePenalty/ProcedureSafeguards.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards.penalty_bar_readings_diverge"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "4dfa8e1f9512"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E8%A1%8C%E6%94%BF%E5%A4%84%E7%BD%9A%E6%B3%95%E3%80%8B%20%284dfa8e1f9512%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/AdministrativePenalty/ProcedureSafeguards.lean"
+    },
+    {
       "id": "national_semantic_300:393593acde2f",
       "primary_id": "393593acde2f",
       "review_bucket": "candidate_to_review",
@@ -12296,6 +12428,50 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%85%B3%E7%A8%8E%E6%B3%95%E3%80%8B%E7%AC%AC47%E6%9D%A1%E3%80%81%E7%AC%AC48%E6%9D%A1%20%2852ff87e7a885%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Economic.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:623e478f214a",
+      "primary_id": "623e478f214a",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "农业技术推广法",
+      "articles": [
+        14
+      ],
+      "citation_zh": "《农业技术推广法》第14条",
+      "department": "经济法",
+      "department_en": "Economic Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "显性解释分歧定理（反隐藏冲突）：在自治县/民族乡/连片特困地区，经省级批准聘用中专学历人员， 但未通过县级以上专业技术水平考核时，读法 A 认定符合聘用条件（.estab…",
+      "summary_zh": "显性解释分歧定理（反隐藏冲突）：在自治县/民族乡/连片特困地区，经省级批准聘用中专学历人员， 但未通过县级以上专业技术水平考核时，读法 A 认定符合聘用条件（.established），读法 B 认定不符合（.negated）。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "特例是否豁免县级以上考核",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Economic/AgriculturalTechExtension/StaffingAndLiability.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Economic/AgriculturalTechExtension/StaffingAndLiability.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.special_area_exam_waiver_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "623e478f214a"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%86%9C%E4%B8%9A%E6%8A%80%E6%9C%AF%E6%8E%A8%E5%B9%BF%E6%B3%95%E3%80%8B%E7%AC%AC14%E6%9D%A1%20%28623e478f214a%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Economic/AgriculturalTechExtension/StaffingAndLiability.lean"
     },
     {
       "id": "deep_semantics_exposed:378d4f982423",

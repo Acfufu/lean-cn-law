@@ -1,4 +1,6 @@
 import Std
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 《中华人民共和国民法典》第724、731条。
@@ -15,6 +17,7 @@ namespace CnLaw.Semantics.LeaseHazard
 
 /-- Each Boolean represents an established factual or legal finding.
     Unknown findings require external review. -/
+@[legal_model]
 structure Facts where
   unusable : Bool
   nonTenantCause : Bool
@@ -36,23 +39,27 @@ structure Facts where
 
 /-- Article 724(1): lawful sealing or detention by the relevant
     public authority, causally preventing use. -/
+@[legal_model]
 def measureGround (f : Facts) : Bool :=
   ((f.sealed || f.detained) &&
     f.judicialOrAdministrative) &&
     (f.lawfulMeasure && f.measureCausesUnusable)
 
 /-- Article 724(2): a title dispute causally preventing use. -/
+@[legal_model]
 def titleGround (f : Facts) : Bool :=
   f.titleDisputed && f.titleCausesUnusable
 
 /-- Article 724(3): violation of mandatory use conditions
     prescribed by law or administrative regulation. -/
+@[legal_model]
 def violationGround (f : Facts) : Bool :=
   f.mandatoryUseViolation &&
     (f.lawOrAdministrativeRegulation &&
       f.violationCausesUnusable)
 
 /-- Entitlement under Article 724, not automatic termination. -/
+@[legal_model]
 def art724 (f : Facts) : Bool :=
   (f.unusable && f.nonTenantCause) &&
     (measureGround f ||
@@ -60,10 +67,12 @@ def art724 (f : Facts) : Bool :=
 
 /-- Independent entitlement under Article 731.
     Knowledge and ordinary quality defects are not gates. -/
+@[legal_model]
 def art731 (f : Facts) : Bool :=
   f.safetyRisk || f.healthRisk
 
 /-- Entitlement under at least one of the two articles. -/
+@[legal_model]
 def canTerminate (f : Facts) : Bool :=
   art724 f || art731 f
 
@@ -150,6 +159,7 @@ theorem art731_independent_gates (f : Facts) :
   rfl
 
 /-- Minimal negative fixture. -/
+@[legal_auxiliary "全假基线测试样本，不构成额外法律判断"]
 def emptyFacts : Facts where
   unusable := false
   nonTenantCause := false
@@ -168,6 +178,7 @@ def emptyFacts : Facts where
   qualityNonconforming := false
   knewQualityAtFormation := false
 
+@[legal_auxiliary "第724条第1项查封情形测试样本，不构成额外法律判断"]
 def sealCase : Facts :=
   { emptyFacts with
     unusable := true
@@ -177,9 +188,11 @@ def sealCase : Facts :=
     lawfulMeasure := true
     measureCausesUnusable := true }
 
+@[legal_auxiliary "第724条第1项扣押情形测试样本，不构成额外法律判断"]
 def detentionCase : Facts :=
   { sealCase with sealed := false, detained := true }
 
+@[legal_auxiliary "第724条第2项权属争议情形测试样本，不构成额外法律判断"]
 def titleCase : Facts :=
   { emptyFacts with
     unusable := true
@@ -187,6 +200,7 @@ def titleCase : Facts :=
     titleDisputed := true
     titleCausesUnusable := true }
 
+@[legal_auxiliary "第724条第3项违反强制性规定情形测试样本，不构成额外法律判断"]
 def violationCase : Facts :=
   { emptyFacts with
     unusable := true
@@ -195,6 +209,7 @@ def violationCase : Facts :=
     lawOrAdministrativeRegulation := true
     violationCausesUnusable := true }
 
+@[legal_auxiliary "第731条订约明知质量不合格情形测试样本，不构成额外法律判断"]
 def knownDefectCase : Facts :=
   { emptyFacts with
     qualityNonconforming := true
@@ -292,5 +307,125 @@ theorem empty_facts_no_ground :
     art731 emptyFacts = false ∧
     canTerminate emptyFacts = false := by
   decide
+
+/-! ## 法源绑定与逐条原文—规则机器核验投影（NormVerify：《民法典》第 724、731 条） -/
+
+open CnLaw CnLaw.LegalModel
+
+@[legal_model] def leaseArt724Binding :
+    LegalModel ((Facts → Bool) × (Facts → Bool) × (Facts → Bool) × (Facts → Bool) × (Facts → Bool)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 724, "1"⟩,
+      "有下列情形之一，非因承租人原因致使租赁物无法使用的，承租人可以解除合同："⟩
+    "第724条规定三项法定情形之一且非因承租人原因致使租赁物无法使用时承租人可以解除合同。"
+    "三项列举原文在下方 1.1–1.3 逐项映射；不替代合同效力与解除通知审查。"
+    (measureGround, titleGround, violationGround, art724, canTerminate)
+    (methods := [.literal, .systematic])
+    (supporting := [
+      .related ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 731, "1"⟩,
+        "租赁物危及承租人的安全或者健康的，即使承租人订立合同时明知该租赁物质量不合格，承租人仍然可以随时解除合同。"⟩ "第731条独立危及安全健康解除权。"])
+    (externalFacts := ["无法使用、非因承租人原因、查封扣押/权属争议/违法强制规定及因果关系。"])
+
+@[legal_model] def leaseArt731Binding : LegalModel (Facts → Bool) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 731, "1"⟩,
+      "租赁物危及承租人的安全或者健康的，即使承租人订立合同时明知该租赁物质量不合格，承租人仍然可以随时解除合同。"⟩
+    "第731条规定租赁物危及安全或健康时承租人可随时解除合同，订约时明知质量不合格不阻却解除权。"
+    "独立于第724条非因承租人原因及无法使用要件。"
+    art731
+    (methods := [.literal])
+    (externalFacts := ["租赁物危及安全或健康的客观危险事实。"])
+
+/-- 《民法典》第 724、731 条（租赁物无法使用三项解除事由与危及安全健康随时解除权）规范要素。 -/
+@[legal_model, legal_non_action]
+inductive LeaseHazardNormClause where
+  | art724LeadListedGrounds
+  | art724NonTenantUnusableCond
+  | art724LesseeCanLead
+  | art724TerminateRight
+  | art724Item1SeizureDetention
+  | art724Item2TitleDispute
+  | art724Item3MandatoryUseViolation
+  | art731SafetyOrHealthRiskCond
+  | art731EvenIfKnewDefectCond
+  | art731LesseeStillCanLead
+  | art731TerminateAnytimeRight
+  deriving DecidableEq, Repr
+
+@[legal_model] def art724p1Clauses : LegalModel (List LeaseHazardNormClause) :=
+  leaseArt724Binding.withExpected
+    [.art724LeadListedGrounds, .art724NonTenantUnusableCond, .art724LesseeCanLead, .art724TerminateRight]
+    "第724条第1款统领句规定具备三项情形之一且非因承租人原因致无法使用时承租人可以解除合同。"
+    "对应全国库第724条第1款权利记录；三项列举在下方 1.1–1.3 分别映射。"
+
+@[legal_model] def art724p1Mapping : EnumerationMapping art724p1Clauses :=
+  art724p1Clauses.mapAtoms
+    [("有下列情形之一", .art724LeadListedGrounds),
+     ("非因承租人原因致使租赁物无法使用的", .art724NonTenantUnusableCond),
+     ("承租人可以", .art724LesseeCanLead),
+     ("解除合同", .art724TerminateRight)]
+
+@[norm_projection] def art724p1Projection : EnumerationProjection art724p1Clauses :=
+  art724p1Mapping.statement .right "承租人"
+    (prerequisites := [
+      "有下列情形之一，非因承租人原因致使租赁物无法使用",
+      "租赁物被司法机关或者行政机关依法查封、扣押",
+      "租赁物权属有争议",
+      "租赁物具有违反法律、行政法规关于使用条件的强制性规定情形"])
+    (decode := fun text => do
+      let core ← art724p1Mapping.decode text
+      let l1 ← art724p1Mapping.decode "有下列情形之一"
+      let l2 ← art724p1Mapping.decode "非因承租人原因致使租赁物无法使用的"
+      let l3 ← art724p1Mapping.decode "承租人可以"
+      return l1 ++ l2 ++ l3 ++ core)
+    (variants := [(fun t => t.replace "解除合同" "强行续租", none)])
+    (wrongActors := ["出租人"])
+
+@[legal_model] def art724i1Clauses : LegalModel (List LeaseHazardNormClause) :=
+  LegalModel.literal ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 724, "1.1"⟩, "（一）租赁物被司法机关或者行政机关依法查封、扣押；"⟩
+    "第724条第1项：租赁物被司法机关或者行政机关依法查封、扣押。" "对应本模块 measureGround。" [.art724Item1SeizureDetention]
+
+@[legal_model] def art724i1Mapping : EnumerationMapping art724i1Clauses :=
+  art724i1Clauses.mapSingle "租赁物被司法机关或者行政机关依法查封、扣押"
+
+@[legal_model] def art724i2Clauses : LegalModel (List LeaseHazardNormClause) :=
+  LegalModel.literal ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 724, "1.2"⟩, "（二）租赁物权属有争议；"⟩
+    "第724条第2项：租赁物权属有争议。" "对应本模块 titleGround。" [.art724Item2TitleDispute]
+
+@[legal_model] def art724i2Mapping : EnumerationMapping art724i2Clauses :=
+  art724i2Clauses.mapSingle "租赁物权属有争议"
+
+@[legal_model] def art724i3Clauses : LegalModel (List LeaseHazardNormClause) :=
+  LegalModel.literal ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 724, "1.3"⟩, "（三）租赁物具有违反法律、行政法规关于使用条件的强制性规定情形。"⟩
+    "第724条第3项：租赁物具有违反法律、行政法规关于使用条件的强制性规定情形。" "对应本模块 violationGround。" [.art724Item3MandatoryUseViolation]
+
+@[legal_model] def art724i3Mapping : EnumerationMapping art724i3Clauses :=
+  art724i3Clauses.mapSingle "租赁物具有违反法律、行政法规关于使用条件的强制性规定情形"
+
+@[legal_model] def art731Clauses : LegalModel (List LeaseHazardNormClause) :=
+  leaseArt731Binding.withExpected
+    [.art731SafetyOrHealthRiskCond, .art731EvenIfKnewDefectCond, .art731LesseeStillCanLead, .art731TerminateAnytimeRight]
+    "第731条规定租赁物危及承租人安全或者健康时，即使订约时明知质量不合格仍可随时解除合同。"
+    "对应全国库第731条第1款权利记录。"
+
+@[legal_model] def art731Mapping : EnumerationMapping art731Clauses :=
+  art731Clauses.mapAtoms
+    [("租赁物危及承租人的安全或者健康的", .art731SafetyOrHealthRiskCond),
+     ("即使承租人订立合同时明知该租赁物质量不合格", .art731EvenIfKnewDefectCond),
+     ("承租人仍然可以", .art731LesseeStillCanLead),
+     ("随时解除合同", .art731TerminateAnytimeRight)]
+
+@[norm_projection] def art731Projection : EnumerationProjection art731Clauses :=
+  art731Mapping.statement .right "承租人"
+    (prerequisites := ["租赁物危及承租人的安全或者健康", "即使承租人订立合同时明知该租赁物质量不合格"])
+    (proceduralTiming := some "随时")
+    (decode := fun text => do
+      let core ← art731Mapping.decode text
+      let c1 ← art731Mapping.decode "租赁物危及承租人的安全或者健康的"
+      let c2 ← art731Mapping.decode "即使承租人订立合同时明知该租赁物质量不合格"
+      let l3 ← art731Mapping.decode "承租人仍然可以"
+      return c1 ++ c2 ++ l3 ++ core)
+    (variants := [(fun t => t.replace "随时解除" "期满解除", none)])
+    (wrongActors := ["出租人"])
 
 end CnLaw.Semantics.LeaseHazard

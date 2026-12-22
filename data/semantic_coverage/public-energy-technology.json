@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_07_011",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.PublicEnergy.TechnologyAndProcurement",
+    "theorem": "CnLaw.Semantics.PublicEnergy.TechnologyAndProcurement.energy_audit_followup"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.PublicEnergy.TechnologyAndProcurement",
+    "theorem": "CnLaw.Semantics.PublicEnergy.TechnologyAndProcurement.public_energy_purchase_scope"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.PublicEnergy.TechnologyAndProcurement",
+    "theorem": "CnLaw.Semantics.PublicEnergy.TechnologyAndProcurement.listed_equipment_still_barred"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.PublicEnergy.TechnologyAndProcurement",
+    "theorem": "CnLaw.Semantics.PublicEnergy.TechnologyAndProcurement.public_energy_unresolved"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.PublicEnergy.TechnologyAndProcurement",
+    "theorem": "CnLaw.Semantics.PublicEnergy.TechnologyAndProcurement.procurement_list_authority"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.PublicEnergy.TechnologyAndProcurement",
+    "theorem": "CnLaw.Semantics.PublicEnergy.TechnologyAndProcurement.energy_outline_cooperation"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.PublicEnergy.TechnologyAndProcurement",
+    "theorem": "CnLaw.Semantics.PublicEnergy.TechnologyAndProcurement.energy_research_support"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.PublicEnergy.TechnologyAndProcurement",
+    "theorem": "CnLaw.Semantics.PublicEnergy.TechnologyAndProcurement.energy_promotion_steps"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.PublicEnergy.TechnologyAndProcurement",
+    "theorem": "CnLaw.Semantics.PublicEnergy.TechnologyAndProcurement.outline_without_catalogue_publication"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.PublicEnergy.TechnologyAndProcurement",
+    "theorem": "CnLaw.Semantics.PublicEnergy.TechnologyAndProcurement.rural_energy_requirements"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.PublicEnergy.TechnologyAndProcurement",
+    "theorem": "CnLaw.Semantics.PublicEnergy.TechnologyAndProcurement.rural_energy_shortfall"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.PublicEnergy.TechnologyAndProcurement",
+    "theorem": "CnLaw.Semantics.PublicEnergy.TechnologyAndProcurement.rural_energy_funding"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.PublicEnergy.TechnologyAndProcurement",
+    "theorem": "CnLaw.Semantics.PublicEnergy.TechnologyAndProcurement.promotion_not_procurement"
+  }
+]

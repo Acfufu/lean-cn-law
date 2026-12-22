@@ -23,6 +23,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "beijing_social_insurance_bases_2026", 20260701, none⟩,
   ⟨.corpus "beneficial_ownership_measures", 20241101, none⟩,
   ⟨.corpus "bride_price_rules", 20240201, none⟩,
+  ⟨.corpus "cac_cross_border_flows_2024", 20240322, none⟩,
   ⟨.corpus "child_labor_prohibition", 20021201, none⟩,
   ⟨.corpus "civil_code_contract_general_interp", 20231205, none⟩,
   ⟨.corpus "civil_code_contracts", 20210101, none⟩,

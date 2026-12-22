@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_007",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_chain_both_duties"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_chain_oversight_independent"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_source_breach"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_source_limits"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_source_unknown_approval"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_receipt_performance"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_receipt_prohibition"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_herb_exception_still_barred"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_record_standards"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_record_conflict"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_original_refusal"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_prescriber_exception"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_resigning_needs_necessity"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_stock_omissions"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks",
+    "theorem": "CnLaw.Semantics.DrugAdministration.DistributionChecks.drug_stock_exit_independent"
+  }
+]

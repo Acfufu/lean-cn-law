@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_05_045",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravelInformation",
+    "theorem": "CnLaw.Semantics.Tourism.TravelInformation.travel_privacy_scope"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravelInformation",
+    "theorem": "CnLaw.Semantics.Tourism.TravelInformation.travel_contract_gap"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravelInformation",
+    "theorem": "CnLaw.Semantics.Tourism.TravelInformation.travel_sheet_order"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravelInformation",
+    "theorem": "CnLaw.Semantics.Tourism.TravelInformation.travel_sheet_ticks"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravelInformation",
+    "theorem": "CnLaw.Semantics.Tourism.TravelInformation.travel_sheet_missing"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravelInformation",
+    "theorem": "CnLaw.Semantics.Tourism.TravelInformation.travel_sale_dual_record"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravelInformation",
+    "theorem": "CnLaw.Semantics.Tourism.TravelInformation.travel_host_guide_gaps"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravelInformation",
+    "theorem": "CnLaw.Semantics.Tourism.TravelInformation.travel_group_reminder"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravelInformation",
+    "theorem": "CnLaw.Semantics.Tourism.TravelInformation.travel_notice_categories"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravelInformation",
+    "theorem": "CnLaw.Semantics.Tourism.TravelInformation.travel_notice_encounter"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravelInformation",
+    "theorem": "CnLaw.Semantics.Tourism.TravelInformation.travel_notice_renewed"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.Tourism.TravelInformation",
+    "theorem": "CnLaw.Semantics.Tourism.TravelInformation.travel_actor_unresolved"
+  }
+]

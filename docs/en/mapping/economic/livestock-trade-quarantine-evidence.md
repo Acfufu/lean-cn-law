@@ -1,0 +1,24 @@
+## When sale documentation fails, a marking ban is excluded or a transport check lacks a basis
+
+[Official text in Chinese](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_a0ccfd3dfa904c05833fbf9733c0f62d.html) · version effective 2023-03-01 · `cn_05_037`
+
+Module and namespace are both `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence`.
+
+Missing quarantine papers can settle the documentation check while a marking requirement is still unresolved. Positive cases alone cannot distinguish an open question about the ban from an excluded ban. Each proof concerns the evidence at one stage of the transaction. The proofs use the [existing model](../../../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantine.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 32](../../../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L14) | A licence with no established conflict suffices. Otherwise the statutory reason and explanation suffice if possession of the licence has not been established. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.application_established_iff` |
+| [Art. 32](../../../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L20) | A negative finding requires confirmed lack of a licence and a disproved reason or missing explanation. Conflicting licence records remain open. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.application_negated_iff` |
+| [Art. 32](../../../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L25) | Failure of technical standards suffices. Absence of assessment alone requires a confirmed first import. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.import_checks_negated_iff` |
+| [Art. 30](../../../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L30) | Either missing certificate is decisive. Missing pedigree alone counts only for confirmed breeding livestock. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.papers_negated_iff` |
+| [Art. 33](../../../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L36) | A confirmed sale within scope fails delivery exactly when at least one of the five items is known to be absent. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.buyer_delivery_negated_iff` |
+| [Art. 63](../../../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L47) | Both quality and technical requirements must hold. Either known failure is conclusive. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.trade_standards_outcomes` |
+| [Art. 63](../../../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L54) | The ban applies when the required mark is absent. A mark or absence of a marking requirement defeats this ban. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.mark_ban_outcomes` |
+| [Art. 63](../../../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L61) | No quarantine certificate fails the papers check. If a mark is absent but the marking requirement is unresolved, the ban remains open for all other paper inputs. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.papers_fail_while_ban_pending` |
+| [Art. 64](../../../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L66) | A known failure in disease prevention, safety, space, feeding or water suffices for a negative transport check. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.transport_negated_iff` |
+| [Art. 64](../../../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L71) | A check within scope lacks a basis only when both statutory and administrative regulation grounds are ruled out. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.inspection_negated_iff` |
+| [Art. 51](../../../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L76) | Only confirmed domestic migratory beekeeping transport yields a positive or negative certificate result. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.bee_paper_outcomes` |
+| [Art. 51](../../../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L83) | Ruling out the repeat quarantine ban requires covered transport, use of the specified certificate and a confirmed failure of validity. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.repeat_ban_negated_iff` |
+
+Ruling out a particular ban gives no general clearance to trade. For domestic bee transport, failure to confirm use of the specified certificate leaves the repeat inspection ban open and does not authorise another inspection.

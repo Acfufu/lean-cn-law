@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_09_002",
+    "article": "12",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_ground_yes"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "12",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_ground_no"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "12",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_inconsistent_application"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_finality_results"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_silence_finality"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "15",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_intermediate_routes"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "16",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_higher_limits"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "14",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_basic_residual"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "14",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_concurrent_grounds"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "14",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_basic_pending"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "3",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_appearance_switch"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "3",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_wrong_capacity"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "9",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_language_dual"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "9",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_translation_gap"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "9",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_translation_independent"
+  }
+]

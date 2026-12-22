@@ -1,4 +1,4 @@
-"""Generate and query the offline index of incoming corpus citations."""
+"""Generate and query the offline corpus citation index by target or source."""
 from __future__ import annotations
 
 import argparse
@@ -33,6 +33,14 @@ def target_key(article: str, paragraph: int | None) -> str:
 def has_location(corpus: dict | None, article: str, paragraph: int | None) -> bool:
     paragraphs = corpus["articles"].get(article) if corpus is not None else None
     return paragraphs is not None and (paragraph is None or paragraph in paragraphs)
+
+
+def describe_location(index: dict, corpus_id: str, article: str, paragraph: int | None) -> dict:
+    corpus = index["corpora"].get(corpus_id)
+    return {
+        "corpus": corpus_id, "law_id": corpus["law_id"] if corpus is not None else None,
+        "article": article, "paragraph": paragraph, "known": has_location(corpus, article, paragraph),
+    }
 
 
 def reference_order(ref: ExtractedRef) -> tuple:
@@ -131,17 +139,8 @@ def query(
     corpus = index["corpora"].get(corpus_id)
     targets = index["incoming"].get(corpus_id, {})
 
-    def target(para: int | None) -> dict:
-        return {
-            "corpus": corpus_id,
-            "law_id": corpus["law_id"] if corpus is not None else None,
-            "article": article,
-            "paragraph": para,
-            "known": has_location(corpus, article, para),
-        }
-
     key = target_key(article, paragraph)
-    requested = target(paragraph)
+    requested = describe_location(index, corpus_id, article, paragraph)
     # Use recorded addresses, including unresolved paragraphs absent from the inventory.
     paragraphs = []
     if include_paragraphs:
@@ -157,22 +156,50 @@ def query(
     references = targets.get(key, [])
     if include_paragraphs:
         references = [
-            {**row, "target": target(para)}
+            {**row, "target": describe_location(index, corpus_id, article, para)}
             for para in [None, *sorted(paragraphs)]
             for row in targets.get(target_key(article, para), [])
         ]
     return {"target": requested, "references": references}
 
 
+def query_outgoing(index: dict, corpus_id: str, article: str, paragraph: int | None) -> dict:
+    """Return recorded citations from one source paragraph or all paragraphs of an article."""
+    if corpus_id not in index["corpora"]:
+        raise ValueError(f"unknown corpus ID: {corpus_id}")
+    requested = describe_location(index, corpus_id, article, paragraph)
+    if not requested["known"]:
+        raise ValueError(f"unknown source: {corpus_id} {target_key(article, paragraph)}")
+
+    references = []
+    for target_corpus, targets in index["incoming"].items():
+        for address, rows in targets.items():
+            for row in rows:
+                source = row["source"]
+                if source["corpus"] != corpus_id or source["article"] != article:
+                    continue
+                if paragraph is not None and source["paragraph"] != paragraph:
+                    continue
+                number, sep, suffix = address.partition(":")
+                target = describe_location(index, target_corpus, number, int(suffix) if sep else None)
+                references.append({**row, "target": target})
+    references.sort(key=lambda row: row["source"]["paragraph"])
+    return {"source": requested, "references": references}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("corpus", help="target corpus ID from corpus/manifest.json or a recorded citation")
-    parser.add_argument("article", help="target article (e.g. 55, 133_1 or 91.3), unnumbered, or missing")
+    parser.add_argument("corpus", help="corpus ID from corpus/manifest.json or a recorded citation")
+    parser.add_argument("article", help="article (e.g. 55, 133_1 or 91.3), unnumbered, or a missing target")
+    parser.add_argument("--outgoing", action="store_true",
+                        help="show citations from this source; defaults to all its paragraphs")
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--paragraph", type=int, help="exact paragraph or unnumbered section")
     scope.add_argument("--include-paragraphs", action="store_true",
                        help="include paragraph hits after whole-article hits and label each target")
     args = parser.parse_args()
+    if args.outgoing and args.include_paragraphs:
+        parser.error("--include-paragraphs is for incoming queries; --outgoing already includes all source paragraphs")
     if not ARTICLE_KEY_RE.fullmatch(args.article):
         parser.error("article must be a positive number, base_suffix, dotted, unnumbered, or missing")
     if args.paragraph is not None and args.paragraph < 0:
@@ -182,7 +209,10 @@ def main() -> int:
         index = json.loads((Path(__file__).resolve().parents[1] / INDEX_PATH).read_text(encoding="utf-8"))
         if index["schema_version"] != SCHEMA_VERSION:
             raise ValueError("unsupported citation index schema; regenerate with scripts/build_skeleton.py")
-        result = query(index, args.corpus, args.article, args.paragraph, include_paragraphs=args.include_paragraphs)
+        if args.outgoing:
+            result = query_outgoing(index, args.corpus, args.article, args.paragraph)
+        else:
+            result = query(index, args.corpus, args.article, args.paragraph, include_paragraphs=args.include_paragraphs)
     except OSError as exc:
         parser.exit(1, f"Could not read the citation index: {exc}\nRun scripts/build_skeleton.py to regenerate it.\n")
     except (json.JSONDecodeError, KeyError) as exc:

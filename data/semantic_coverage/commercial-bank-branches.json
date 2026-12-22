@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_03_008",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.BranchLicensing",
+    "theorem": "CnLaw.Semantics.CommercialBank.BranchLicensing.branch_cap_exact"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.BranchLicensing",
+    "theorem": "CnLaw.Semantics.CommercialBank.BranchLicensing.branch_premises_criteria"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.BranchLicensing",
+    "theorem": "CnLaw.Semantics.CommercialBank.BranchLicensing.branch_license_stages"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.BranchLicensing",
+    "theorem": "CnLaw.Semantics.CommercialBank.BranchLicensing.branch_finance_criteria"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.BranchLicensing",
+    "theorem": "CnLaw.Semantics.CommercialBank.BranchLicensing.branch_six_month_neighbors"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.BranchLicensing",
+    "theorem": "CnLaw.Semantics.CommercialBank.BranchLicensing.branch_relocation_criteria"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_05_026",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.HighwayConstruction.ProjectSafeguards",
+    "theorem": "CnLaw.Semantics.HighwayConstruction.highway_systems_test"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.HighwayConstruction.ProjectSafeguards",
+    "theorem": "CnLaw.Semantics.HighwayConstruction.highway_feasibility_certificate"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.HighwayConstruction.ProjectSafeguards",
+    "theorem": "CnLaw.Semantics.HighwayConstruction.highway_selected_roles"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.HighwayConstruction.ProjectSafeguards",
+    "theorem": "CnLaw.Semantics.HighwayConstruction.highway_unverified_contractor"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.HighwayConstruction.ProjectSafeguards",
+    "theorem": "CnLaw.Semantics.HighwayConstruction.highway_approval_test"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.HighwayConstruction.ProjectSafeguards",
+    "theorem": "CnLaw.Semantics.HighwayConstruction.highway_quality_controls"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.HighwayConstruction.ProjectSafeguards",
+    "theorem": "CnLaw.Semantics.HighwayConstruction.highway_quality_outside"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.HighwayConstruction.ProjectSafeguards",
+    "theorem": "CnLaw.Semantics.HighwayConstruction.highway_site_trigger"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.HighwayConstruction.ProjectSafeguards",
+    "theorem": "CnLaw.Semantics.HighwayConstruction.highway_extraction_timing"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.HighwayConstruction.ProjectSafeguards",
+    "theorem": "CnLaw.Semantics.HighwayConstruction.highway_dual_protection"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.HighwayConstruction.ProjectSafeguards",
+    "theorem": "CnLaw.Semantics.HighwayConstruction.highway_defence_deviation"
+  }
+]

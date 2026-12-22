@@ -298,10 +298,38 @@ def _run(command: list[str]) -> None:
         print(result.stdout, end="", file=sys.stderr)
 
 
-def check_generated_registry() -> None:
-    """Preserve the aggregate checks from the no-argument advisory."""
-    _run([sys.executable, "scripts/build_norm_verify.py", "--check"])
-    _run(["lake", "build", "CnLaw.Generated.NormVerify"])
+def _topic_merge_base() -> str | None:
+    """Return `git merge-base HEAD origin/main` when running on a topic branch ahead of `origin/main`."""
+    head = subprocess.run(
+        ["git", "rev-parse", "--verify", "HEAD"],
+        cwd=ROOT, text=True, capture_output=True, check=False,
+    )
+    mb = subprocess.run(
+        ["git", "merge-base", "HEAD", "origin/main"],
+        cwd=ROOT, text=True, capture_output=True, check=False,
+    )
+    if head.returncode == 0 and mb.returncode == 0:
+        head_sha, base_sha = head.stdout.strip(), mb.stdout.strip()
+        if head_sha and base_sha and head_sha != base_sha:
+            return base_sha
+    return None
+
+
+def check_generated_registry(base: str | None = None) -> None:
+    """Preserve the aggregate checks from the no-argument advisory (with topic-branch isolation)."""
+    effective_base = _topic_merge_base() if base is None else base
+    check_cmd = [sys.executable, "scripts/build_norm_verify.py", "--check"]
+    if effective_base:
+        check_cmd.extend(["--base", effective_base])
+    _run(check_cmd)
+    targets = ["CnLaw.Generated.NormVerify"]
+    if effective_base:
+        affected = subprocess.run(
+            [sys.executable, "scripts/build_norm_verify.py", "--print-affected-generated", effective_base],
+            cwd=ROOT, text=True, capture_output=True, check=True,
+        )
+        targets.extend(m for m in affected.stdout.splitlines() if m and m not in targets)
+    _run(["lake", "build", *targets])
 
 
 def run_cases(ids: list[str]) -> list[dict]:

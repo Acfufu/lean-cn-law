@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_09_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse",
+    "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse.invitation_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse",
+    "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse.risk_duties_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse",
+    "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse.reporting_evidence_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse",
+    "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse.omissions_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse",
+    "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse.separate_reports"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse",
+    "theorem": "CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse.record_stages"
+  }
+]

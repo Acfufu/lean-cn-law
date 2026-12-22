@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "157",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.sec_account_route"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "158",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.sec_delivery_content"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "158",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.sec_net_duty"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "159",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.sec_use_limits"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "159",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.sec_asset_protection"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "160",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.sec_advice_entry"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "160",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.sec_filing_gap"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "161",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.sec_sharing_terms"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "161",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.sec_sharing_liability"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "161",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.sec_sharing_no_damage"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "163",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.sec_document_defects"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "163",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.sec_document_joint"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "163",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.sec_no_fault_proof"
+  }
+]

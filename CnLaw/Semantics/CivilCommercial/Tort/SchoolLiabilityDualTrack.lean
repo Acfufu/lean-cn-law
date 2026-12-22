@@ -1,4 +1,6 @@
 import Init
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # CnLaw.Semantics.SchoolLiabilityDualTrack — 《民法典》第 1199–1201 条教育机构双轨归责、第三人侵权补充责任与追偿权语义建模与守恒证明
@@ -63,12 +65,14 @@ namespace CnLaw.Semantics.SchoolLiabilityDualTrack
 /-! ## 一、学生行为能力类别与职责履行举证状态（第 1199–1200 条） -/
 
 /-- 学生民事行为能力类别：第 1199 条“无民事行为能力人”与第 1200 条“限制民事行为能力人”。 -/
+@[legal_model, legal_non_action]
 inductive StudentCapacity where
   | noCapacity
   | limitedCapacity
   deriving Repr, DecidableEq
 
 /-- 教育机构履行教育、管理职责的证明状态：已证明尽责、已证明未尽责、举证真伪不明。 -/
+@[legal_auxiliary "教育管理职责举证证明状态载体，非条文明列实体类别"]
 inductive DutyProofState where
   | provedFulfilled
   | provedBreached
@@ -76,12 +80,14 @@ inductive DutyProofState where
   deriving Repr, DecidableEq
 
 /-- 人身损害来源：机构内部一般人身损害（适用第 1199、1200 条）或机构以外第三人侵权（适用第 1201 条）。 -/
+@[legal_auxiliary "人身损害来源分支开关，用于衔接第1199—1201条"]
 inductive HarmSource where
   | internal
   | thirdParty
   deriving Repr, DecidableEq
 
 /-- 教育机构责任形态。 -/
+@[legal_auxiliary "教育机构归责评估输出状态，非条文明列封闭枚举"]
 inductive SchoolLiabilityOutcome where
   | outsideScope
   | directLiability
@@ -90,6 +96,7 @@ inductive SchoolLiabilityOutcome where
   deriving Repr, DecidableEq
 
 /-- 教育机构侵权案件输入。 -/
+@[legal_model]
 structure SchoolInjuryCase where
   capacity : StudentCapacity
   duringStudyOrLiving : Bool
@@ -100,6 +107,7 @@ structure SchoolInjuryCase where
 /-- 《民法典》第 1199–1201 条：判定教育机构的责任形态。
 非学习、生活期间返回 `outsideScope`；机构内部损害按第 1199 条过错推定与第 1200 条过错责任分轨判定；
 机构以外第三人侵权按第 1201 条以“未尽到管理职责”（`provedBreached`）作为承担相应补充责任的前提。 -/
+@[legal_model]
 def evaluateSchoolLiability (c : SchoolInjuryCase) : SchoolLiabilityOutcome :=
   if !c.duringStudyOrLiving then
     .outsideScope
@@ -120,6 +128,7 @@ def evaluateSchoolLiability (c : SchoolInjuryCase) : SchoolLiabilityOutcome :=
         | .unproved => .exempt
 
 /-- 第 1201 条：在学习、生活期间受到机构以外第三人人身损害时，“由第三人承担侵权责任”。 -/
+@[legal_model]
 def thirdPartyDirectLiable (c : SchoolInjuryCase) : Bool :=
   c.duringStudyOrLiving && (c.harmSource == .thirdParty)
 
@@ -233,6 +242,7 @@ theorem art1201_school_supplementary_iff_breach
 /-- 第 1201 条第三人侵权赔付核算输入（单位：分）。
 `totalDamageFen` 为核定总人身损害数额，`schoolSupplementaryCapFen` 为教育机构相应补充责任限额，
 两者任一未核定时为 `none`，不静默归零。 -/
+@[legal_model]
 structure ThirdPartySettlement where
   injuryCase : SchoolInjuryCase
   totalDamageFen : Option Nat
@@ -241,10 +251,12 @@ structure ThirdPartySettlement where
   deriving Repr, DecidableEq
 
 /-- 第三人在核定总损害范围内的有效赔付额（不超过核定总损害数额）。 -/
+@[legal_model]
 def effectiveThirdPartyPaidFen (total thirdPartyPaid : Nat) : Nat :=
   Nat.min total thirdPartyPaid
 
 /-- 教育机构在核定总损害与补充责任限额下的应承担补充赔付额（单位：分）。 -/
+@[legal_model]
 def computeSchoolSupplementaryFen (s : ThirdPartySettlement) : Option Nat :=
   match s.totalDamageFen, s.schoolSupplementaryCapFen with
   | none, _ => none
@@ -257,6 +269,7 @@ def computeSchoolSupplementaryFen (s : ThirdPartySettlement) : Option Nat :=
         some 0
 
 /-- 受害人在第三人有效赔付及教育机构补充赔付后的未获赔余额（单位：分）。 -/
+@[legal_model]
 def computeRemainingLossFen (s : ThirdPartySettlement) : Option Nat :=
   match s.totalDamageFen, computeSchoolSupplementaryFen s with
   | some total, some supp =>
@@ -265,12 +278,14 @@ def computeRemainingLossFen (s : ThirdPartySettlement) : Option Nat :=
 
 /-- 第 1201 条：“幼儿园、学校或者其他教育机构承担补充责任后，可以向第三人追偿。”
 教育机构实际承担补充赔付额大于 0 时享有追偿权，否则不享有追偿权。 -/
+@[legal_model]
 def canSchoolRecourseThirdParty (s : ThirdPartySettlement) : Bool :=
   match computeSchoolSupplementaryFen s with
   | some supp => supp > 0
   | none => false
 
 /-- 第 1201 条：教育机构承担补充责任后可向第三人追偿的上限数额（单位：分）。 -/
+@[legal_model]
 def schoolRecourseCeilingFen (s : ThirdPartySettlement) : Option Nat :=
   computeSchoolSupplementaryFen s
 
@@ -409,6 +424,7 @@ theorem art1201_third_party_supplementary_recourse_concrete :
   decide
 
 /-- Main.lean 演示输出入口：展示第 1199–1201 条双轨归责与第三人侵权补充责任及追偿权算例。 -/
+@[legal_auxiliary "命令行演示输出入口，不构成法律规则判断"]
 def demoOutput : IO Unit := do
   let noCapUnproved : SchoolInjuryCase :=
     { capacity := .noCapacity
@@ -433,5 +449,224 @@ def demoOutput : IO Unit := do
   IO.println "《民法典》第1199-1201条教育机构双轨归责与第三人侵权补充责任"
   IO.println s!"    - 真伪不明(无民事行为能力/限制民事行为能力): {repr (evaluateSchoolLiability noCapUnproved)} / {repr (evaluateSchoolLiability limCapUnproved)}"
   IO.println s!"    - 第三人致损100000元(第三人赔40000元/机构补充限额30000元): 机构补充(分)={repr (computeSchoolSupplementaryFen thirdPartyBreached)} 追偿权={repr (canSchoolRecourseThirdParty thirdPartyBreached)}"
+
+/-! ## 法源绑定与逐条原文—规则机器核验投影（NormVerify：《民法典》第 1199、1200、1201 条） -/
+
+open CnLaw CnLaw.LegalModel
+
+@[legal_model] def schoolLiabilityModelBinding :
+    LegalModel ((SchoolInjuryCase → SchoolLiabilityOutcome) × (SchoolInjuryCase → Bool) ×
+      (Nat → Nat → Nat) × (ThirdPartySettlement → Option Nat) ×
+      (ThirdPartySettlement → Option Nat) × (ThirdPartySettlement → Bool) ×
+      (ThirdPartySettlement → Option Nat)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1201, "1"⟩,
+      "无民事行为能力人或者限制民事行为能力人在幼儿园、学校或者其他教育机构学习、生活期间，受到幼儿园、学校或者其他教育机构以外的第三人人身损害的，由第三人承担侵权责任；幼儿园、学校或者其他教育机构未尽到管理职责的，承担相应的补充责任。幼儿园、学校或者其他教育机构承担补充责任后，可以向第三人追偿。"⟩
+    "第1199—1201条区分无民事行为能力人过错推定、限制民事行为能力人过错责任，以及第三人侵权时第三人直接责任、教育机构相应补充责任与追偿权。"
+    "相应补充责任限额与总损害由审理者核定；未核定数额以 none 保留，不静默归零。"
+    (evaluateSchoolLiability, thirdPartyDirectLiable, effectiveThirdPartyPaidFen,
+      computeSchoolSupplementaryFen, computeRemainingLossFen,
+      canSchoolRecourseThirdParty, schoolRecourseCeilingFen)
+    (methods := [.literal, .systematic])
+    (supporting := [
+      .related ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1199, "1"⟩,
+        "无民事行为能力人在幼儿园、学校或者其他教育机构学习、生活期间受到人身损害的，幼儿园、学校或者其他教育机构应当承担侵权责任；但是，能够证明尽到教育、管理职责的，不承担侵权责任。"⟩ "第1199条无民事行为能力人过错推定。",
+      .related ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1200, "1"⟩,
+        "限制民事行为能力人在学校或者其他教育机构学习、生活期间受到人身损害，学校或者其他教育机构未尽到教育、管理职责的，应当承担侵权责任。"⟩ "第1200条限制民事行为能力人过错责任。"])
+    (externalFacts := ["学习生活期间事实、管理职责履行举证、总损害与补充责任限额。"])
+
+@[legal_model] def studentCapacityScope : LegalModel (List StudentCapacity) :=
+  schoolLiabilityModelBinding.withExpected [.noCapacity, .limitedCapacity]
+    "第1201条并列覆盖无民事行为能力人与限制民事行为能力人两类受害主体。"
+    "对应本模块 StudentCapacity 枚举的两个法定构造子。"
+
+@[legal_model] def studentCapacityMapping : EnumerationMapping studentCapacityScope :=
+  studentCapacityScope.mapAtoms
+    [("无民事行为能力人", .noCapacity),
+     ("限制民事行为能力人", .limitedCapacity)]
+
+/-- 《民法典》第 1199、1200、1201 条教育机构侵权责任与第三人补充责任规范要素。 -/
+@[legal_model, legal_non_action]
+inductive SchoolTortNormClause where
+  | art1199InjuryCond
+  | art1199DirectLiability
+  | art1199Proviso
+  | art1199ProvedDutyCond
+  | art1199Exemption
+  | art1200InjuryCond
+  | art1200BreachCond
+  | art1200DirectLiability
+  | art1201Disjunction
+  | art1201StudyLivingPlace
+  | art1201ThirdPartyHarmCond
+  | art1201ThirdPartyActorLead
+  | art1201ThirdPartyTortDuty
+  | art1201SchoolActorBeforeBreach
+  | art1201ManagementBreachCond
+  | art1201SupplementaryDuty
+  | art1201SchoolAfterSupplementary
+  | art1201MayPrefix
+  | art1201RecourseRight
+  deriving DecidableEq, Repr
+
+@[legal_model] def art1199Clauses : LegalModel (List SchoolTortNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1199, "1"⟩,
+      "无民事行为能力人在幼儿园、学校或者其他教育机构学习、生活期间受到人身损害的，幼儿园、学校或者其他教育机构应当承担侵权责任；但是，能够证明尽到教育、管理职责的，不承担侵权责任。"⟩
+    "第1199条规定无民事行为能力人在教育机构期间受人身损害适用过错推定。"
+    "对应全国库第1199条第1款记录。"
+    [.art1199InjuryCond, .art1199DirectLiability, .art1199Proviso, .art1199ProvedDutyCond, .art1199Exemption]
+
+@[legal_model] def art1199Mapping : EnumerationMapping art1199Clauses :=
+  art1199Clauses.mapAtoms
+    [("无民事行为能力人在幼儿园、学校或者其他教育机构学习、生活期间受到人身损害的", .art1199InjuryCond),
+     ("幼儿园、学校或者其他教育机构应当承担侵权责任", .art1199DirectLiability),
+     ("但是", .art1199Proviso),
+     ("能够证明尽到教育、管理职责的", .art1199ProvedDutyCond),
+     ("不承担侵权责任", .art1199Exemption)]
+
+@[norm_projection] def art1199Projection : EnumerationProjection art1199Clauses :=
+  art1199Mapping.statement .duty "幼儿园、学校或者其他教育机构"
+    (prerequisites := ["无民事行为能力人在幼儿园、学校或者其他教育机构学习、生活期间受到人身损害"])
+    (exceptions := ["能够证明尽到教育、管理职责的，不承担侵权责任"])
+    (decode := fun text => do
+      let core ← art1199Mapping.decodeWrapped "幼儿园、学校或者其他教育机构应当" "" text
+      let cond ← art1199Mapping.decode "无民事行为能力人在幼儿园、学校或者其他教育机构学习、生活期间受到人身损害的"
+      let prov ← art1199Mapping.decode "但是"
+      let excC ← art1199Mapping.decode "能够证明尽到教育、管理职责的"
+      let excR ← art1199Mapping.decode "不承担侵权责任"
+      return cond ++ core ++ prov ++ excC ++ excR)
+    (variants := [(fun t => t.replace "侵权责任" "刑事责任", none)])
+    (wrongActors := ["监护人"])
+
+@[legal_model] def art1200Clauses : LegalModel (List SchoolTortNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1200, "1"⟩,
+      "限制民事行为能力人在学校或者其他教育机构学习、生活期间受到人身损害，学校或者其他教育机构未尽到教育、管理职责的，应当承担侵权责任。"⟩
+    "第1200条规定限制民事行为能力人在教育机构期间受人身损害适用过错责任。"
+    "对应全国库第1200条第1款记录。"
+    [.art1200InjuryCond, .art1200BreachCond, .art1200DirectLiability]
+
+@[legal_model] def art1200Mapping : EnumerationMapping art1200Clauses :=
+  art1200Clauses.mapAtoms
+    [("限制民事行为能力人在学校或者其他教育机构学习、生活期间受到人身损害", .art1200InjuryCond),
+     ("学校或者其他教育机构未尽到教育、管理职责的", .art1200BreachCond),
+     ("应当承担侵权责任", .art1200DirectLiability)]
+
+@[norm_projection] def art1200Projection : EnumerationProjection art1200Clauses :=
+  art1200Mapping.statement .duty "学校或者其他教育机构"
+    (prerequisites := ["限制民事行为能力人在学校或者其他教育机构学习、生活期间受到人身损害", "未尽到教育、管理职责"])
+    (decode := fun text => do
+      let core ← art1200Mapping.decodeWrapped "应当" "" text
+      let c1 ← art1200Mapping.decode "限制民事行为能力人在学校或者其他教育机构学习、生活期间受到人身损害"
+      let c2 ← art1200Mapping.decode "学校或者其他教育机构未尽到教育、管理职责的"
+      return c1 ++ c2 ++ core)
+    (variants := [(fun t => t.replace "侵权责任" "无过错责任", none)])
+    (wrongActors := ["监护人"])
+
+@[legal_model] def art1201LeadClauses : LegalModel (List SchoolTortNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1201, "1"⟩,
+      "或者限制民事行为能力人在幼儿园、学校或者其他教育机构学习、生活期间，受到幼儿园、学校或者其他教育机构以外的第三人人身损害的，"⟩
+    "第1201条第1句前半段限定学习生活期间及机构以外第三人致损条件。"
+    "补齐全国库节录之外的前置时空与加害人条件文本映射；两类行为能力主体由 studentCapacityMapping 映射。"
+    [.art1201Disjunction, .art1201StudyLivingPlace, .art1201ThirdPartyHarmCond]
+
+@[legal_model] def art1201LeadMapping : EnumerationMapping art1201LeadClauses :=
+  art1201LeadClauses.mapAtoms
+    [("或者", .art1201Disjunction),
+     ("在幼儿园、学校或者其他教育机构学习、生活期间", .art1201StudyLivingPlace),
+     ("受到幼儿园、学校或者其他教育机构以外的第三人人身损害的", .art1201ThirdPartyHarmCond)]
+
+@[legal_model] def art1201r0Clauses : LegalModel (List SchoolTortNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1201, "1"⟩,
+      "由第三人承担侵权责任"⟩
+    "第1201条第1句规定由机构以外的第三人承担直接侵权责任。"
+    "对应全国库第1201条第1条义务记录与 thirdPartyDirectLiable。"
+    [.art1201ThirdPartyActorLead, .art1201ThirdPartyTortDuty]
+
+@[legal_model] def art1201r0Mapping : EnumerationMapping art1201r0Clauses :=
+  art1201r0Clauses.mapAtoms
+    [("由第三人", .art1201ThirdPartyActorLead),
+     ("承担侵权责任", .art1201ThirdPartyTortDuty)]
+
+@[norm_projection] def art1201r0Projection : EnumerationProjection art1201r0Clauses :=
+  art1201r0Mapping.statement .duty "第三人"
+    (prerequisites := ["无民事行为能力人或者限制民事行为能力人在幼儿园、学校或者其他教育机构学习、生活期间受到第三人人身损害"])
+    (decode := fun text => do
+      let core ← art1201r0Mapping.decode text
+      let actor ← art1201r0Mapping.decode "由第三人"
+      return actor ++ core)
+    (variants := [(fun t => t.replace "侵权责任" "补充责任", none)])
+    (wrongActors := ["学校"])
+
+@[legal_model] def art1201SchoolLeadClauses : LegalModel (List SchoolTortNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1201, "1"⟩,
+      "幼儿园、学校或者其他教育机构未尽到管理职责的"⟩
+    "第1201条第1句后半段限定补充责任主体为幼儿园、学校或者其他教育机构。"
+    "补齐全国库节录之外的教育机构主体前缀映射。"
+    [.art1201SchoolActorBeforeBreach]
+
+@[legal_model] def art1201SchoolLeadMapping : EnumerationMapping art1201SchoolLeadClauses :=
+  art1201SchoolLeadClauses.mapSingle "幼儿园、学校或者其他教育机构"
+
+@[legal_model] def art1201r1Clauses : LegalModel (List SchoolTortNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1201, "1"⟩,
+      "未尽到管理职责的，承担相应的补充责任"⟩
+    "第1201条规定教育机构未尽到管理职责的承担相应的补充责任。"
+    "对应全国库第1201条第2条义务记录与 computeSchoolSupplementaryFen。"
+    [.art1201ManagementBreachCond, .art1201SupplementaryDuty]
+
+@[legal_model] def art1201r1Mapping : EnumerationMapping art1201r1Clauses :=
+  art1201r1Clauses.mapAtoms
+    [("未尽到管理职责的", .art1201ManagementBreachCond),
+     ("承担相应的补充责任", .art1201SupplementaryDuty)]
+
+@[norm_projection] def art1201r1Projection : EnumerationProjection art1201r1Clauses :=
+  art1201r1Mapping.statement .duty "幼儿园、学校或者其他教育机构"
+    (prerequisites := ["未尽到管理职责"])
+    (decode := fun text => do
+      let core ← art1201r1Mapping.decode text
+      let cond ← art1201r1Mapping.decode "未尽到管理职责的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "相应的补充责任" "连带责任", none)])
+    (wrongActors := ["第三人"])
+
+@[legal_model] def art1201RecourseLeadClauses : LegalModel (List SchoolTortNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1201, "1"⟩,
+      "幼儿园、学校或者其他教育机构承担补充责任后，"⟩
+    "第1201条第2句前半段限定追偿权前提为教育机构承担补充责任后。"
+    "补齐全国库节录之外的追偿权前置主语与条件文本映射。"
+    [.art1201SchoolAfterSupplementary]
+
+@[legal_model] def art1201RecourseLeadMapping : EnumerationMapping art1201RecourseLeadClauses :=
+  art1201RecourseLeadClauses.mapSingle "幼儿园、学校或者其他教育机构承担补充责任后"
+
+@[legal_model] def art1201r2Clauses : LegalModel (List SchoolTortNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1201, "1"⟩,
+      "可以向第三人追偿"⟩
+    "第1201条第2句规定教育机构承担补充责任后可以向第三人追偿。"
+    "对应全国库第1201条第3条权利记录与 canSchoolRecourseThirdParty。"
+    [.art1201MayPrefix, .art1201RecourseRight]
+
+@[legal_model] def art1201r2Mapping : EnumerationMapping art1201r2Clauses :=
+  art1201r2Clauses.mapAtoms
+    [("可以", .art1201MayPrefix),
+     ("向第三人追偿", .art1201RecourseRight)]
+
+@[norm_projection] def art1201r2Projection : EnumerationProjection art1201r2Clauses :=
+  art1201r2Mapping.statement .right "幼儿园、学校或者其他教育机构"
+    (prerequisites := ["承担补充责任后"])
+    (decode := fun text => do
+      let core ← art1201r2Mapping.decode text
+      let mayP ← art1201r2Mapping.decode "可以"
+      return mayP ++ core)
+    (variants := [(fun t => t.replace "第三人" "监护人", none)])
+    (wrongActors := ["第三人"])
 
 end CnLaw.Semantics.SchoolLiabilityDualTrack

@@ -1,0 +1,56 @@
+[
+ {
+  "law_id": "cn_05_063",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence",
+  "theorem": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.settlement_amount_iff"
+ },
+ {
+  "law_id": "cn_05_063",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence",
+  "theorem": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.different_prices_distinguish_control"
+ },
+ {
+  "law_id": "cn_05_063",
+  "article": "7",
+  "module": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence",
+  "theorem": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.securities_amount_iff"
+ },
+ {
+  "law_id": "cn_05_063",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence",
+  "theorem": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.medical_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_063",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence",
+  "theorem": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.supplies_after_medicine_check"
+ },
+ {
+  "law_id": "cn_05_063",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence",
+  "theorem": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.electronic_order_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_063",
+  "article": "13",
+  "module": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence",
+  "theorem": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.domestic_venue_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_063",
+  "article": "13",
+  "module": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence",
+  "theorem": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.residence_and_realty_diverge"
+ },
+ {
+  "law_id": "cn_05_063",
+  "article": "14",
+  "module": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence",
+  "theorem": "CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.overseas_routes_excluded_iff"
+ }
+]

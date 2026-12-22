@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "88",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_refusal_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "89",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_proof_burden"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "89",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_proof_failure"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "90",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_solicitation_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "92",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_trustee_acceptance"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "92",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_trustee_representation"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "92",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_partial_mandate_pending"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "94",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_mediation_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "94",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_proof_without_request"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_initial_threshold"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_initial_authority"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_fifty_boundary"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_registration_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_missing_count"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_individual_exit"
+  }
+]

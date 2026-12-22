@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_05_012",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementOversight.tax_obstruction_conditions"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementOversight.tax_complaint_parties"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementOversight.tax_complaint_negative"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementOversight.tax_excess_abuse"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementOversight.tax_excess_complaint"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementOversight.tax_supervision_outcomes"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementOversight.tax_recusal_trigger"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementOversight.tax_recusal_negative"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementOversight.tax_reporter_confidentiality"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.TaxCollection.EnforcementOversight.tax_reporter_before_verification"
+  }
+]

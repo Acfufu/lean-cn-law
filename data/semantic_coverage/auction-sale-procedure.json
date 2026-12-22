@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_03_011",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure",
+    "theorem": "CnLaw.Semantics.Auction.SaleProcedure.auction_display_known"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure",
+    "theorem": "CnLaw.Semantics.Auction.SaleProcedure.auction_display_missing"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure",
+    "theorem": "CnLaw.Semantics.Auction.SaleProcedure.auction_display_margin"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure",
+    "theorem": "CnLaw.Semantics.Auction.SaleProcedure.auction_briefing_both"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure",
+    "theorem": "CnLaw.Semantics.Auction.SaleProcedure.auction_reserve_routes"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure",
+    "theorem": "CnLaw.Semantics.Auction.SaleProcedure.auction_below_effects"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure",
+    "theorem": "CnLaw.Semantics.Auction.SaleProcedure.auction_reserve_cent"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure",
+    "theorem": "CnLaw.Semantics.Auction.SaleProcedure.auction_sale_conditions"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure",
+    "theorem": "CnLaw.Semantics.Auction.SaleProcedure.auction_sale_negative"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure",
+    "theorem": "CnLaw.Semantics.Auction.SaleProcedure.auction_certificate_roles"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "53",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure",
+    "theorem": "CnLaw.Semantics.Auction.SaleProcedure.auction_minutes_roles"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure",
+    "theorem": "CnLaw.Semantics.Auction.SaleProcedure.auction_hammer_short"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure",
+    "theorem": "CnLaw.Semantics.Auction.SaleProcedure.auction_public_at_reserve"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "53",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure",
+    "theorem": "CnLaw.Semantics.Auction.SaleProcedure.auction_missing_price"
+  }
+]

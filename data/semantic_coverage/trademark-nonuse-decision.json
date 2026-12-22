@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.ordinary"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.extended"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.unresolved"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.invalid_notice"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.invalid_application"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.distinct_receipts"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.dates_binding"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.month_end_contrast"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.revoke_binding"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.through_last_day"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.after_deadline"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.missing_deadline"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.other_use_after_deadline"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.next_day_contrasts"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkNonuseDecision.leap_day_window"
+  }
+]

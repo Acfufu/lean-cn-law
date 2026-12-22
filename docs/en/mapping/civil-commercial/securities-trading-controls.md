@@ -1,0 +1,20 @@
+## Securities Law — trading prohibitions and loss-based compensation
+
+Module `CnLaw.Semantics.CivilCommercial.Securities.TradingControls`, namespace `CnLaw.Semantics.Securities.TradingControls`.
+
+The [Securities Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212252/content.html) (cn_03_013) was revised and promulgated on 2019-12-28 and took effect on 2020-03-01. The [Ministry of Commerce database](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=69345) lists it as current. A search on 2026-12-19 found no later enactment amending or repealing it after 2026-08-28. The quoted passages match the pinned mirror `lexifina/china-law@8cfb75cf/法律/证券法`.
+
+Each test concerns one transaction or course of conduct. A negative result rules out only that path. Missing or conflicting evidence remains unresolved where decisive. Articles 54, 57 and 59 withhold a conclusion without a confirmed qualifying actor. Regulatory predicates, causation and open standards require external findings. No penalties or damages are calculated.
+
+| Provision | Test and boundary | Proof |
+| --- | --- | --- |
+| 54(1) | Confirm at least one of the seven staff categories. The person must obtain the information through their position and use it in breach of rules. It must be nonpublic and outside inside information. Related trading, explicit prompting or an implicit hint suffices. Only the prohibition is tested. | `securities_staff_scope`, `securities_privileged_paths` |
+| 55(1)(4) | Orders must lack an intent to execute, be frequent or large and be cancelled. Actual or intended effects on price or volume qualify. Even with unchanged price and volume, large orders intended to influence volume still require cancellation. Frequency and scale are assessed externally. | `securities_withdrawal_test`, `securities_intent_without_effect` |
+| 56(1), 56(4) | Fabrication or dissemination of false or misleading information must disrupt the market. Dissemination alone can qualify even if the information is misleading but true. Compensation additionally requires investor loss caused by the conduct. | `securities_disruption_test`, `securities_investor_claim`, `securities_misleading_loss` |
+| 57(1)(4), 57(2) | A securities firm or its employee induces unnecessary securities trades for commission. This listed conduct is treated as detrimental to the client without requiring receipt of commission. Compensation also requires resulting client loss. Conflicting identification as both firm and individual employee leaves both findings open. | `securities_commission_test`, `securities_commission_unverified` |
+| 58(1) | Check each party’s regulatory breach separately. The borrower must trade through the account. Given a loan and an independent basis for the lender’s breach, absence of trading defeats the lender test under a shared qualifier but satisfies it under a borrower-only qualifier. Unknown trading leaves the former open and the latter satisfied. | `securities_account_sides`, `securities_loan_without_trade`, `securities_account_disagreement` |
+| 59(2) | For a confirmed investor, match use in securities trading and the applicable restriction within each source, fiscal funds or bank credit. Either complete pair suffices. Evidence from different sources cannot be combined. | `securities_funding_test` |
+
+### Article 58 for legal review
+
+Parallel verbs suggest a shared trading requirement. Proximity suggests it qualifies borrowing alone. Article 23 of the [2022 registration and settlement measures](https://www.gov.cn/zhengce/zhengceku/2022-05/22/5691733/files/6c1f0b32e56c49c6921beb113aac851a.pdf#page=7) (effective 2022-06-20) repeats the wording. Article 25 addresses securities firms providing investor accounts to others. The [Jiangxi regulator’s case](https://www.csrc.gov.cn/jiangxi/c105770/c7452444/content.shtml) involved actual trading. Neither resolves the no-trading scenario here. The proof distinguishes textual hypotheses without establishing a conflict of authorities or a legislative defect.

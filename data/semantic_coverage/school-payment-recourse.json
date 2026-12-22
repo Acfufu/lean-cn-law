@@ -1,0 +1,8 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "1201",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.SchoolPaymentAndRecourse",
+    "theorem": "CnLaw.Semantics.Tort.SchoolPaymentAndRecourse.recourse_iff"
+  }
+]

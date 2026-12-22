@@ -1,0 +1,74 @@
+[
+ {
+  "law_id": "cn_05_060",
+  "article": "14",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.construction_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "14",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.conversion_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "14",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.preservation_failed_iff"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "38",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.housing_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "51",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.merger_conduct_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "51",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.merger_triggered_iff"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "51",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.merger_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "51",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.both_defects_iff"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "51",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.both_defects_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "55",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.settlement_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "61",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.investment_not_increased_iff"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "67",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.parcel_excluded_iff"
+ }
+]

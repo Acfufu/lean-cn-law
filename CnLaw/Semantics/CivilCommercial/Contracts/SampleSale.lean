@@ -1,4 +1,6 @@
 import Std
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # Sample sale: Civil Code Articles 635–636
@@ -25,6 +27,7 @@ No monetary or temporal calculation is involved.
 namespace CnLaw.Semantics.SampleSale
 
 /-- Established facts within the sample-sale context. -/
+@[legal_model]
 structure Facts where
   sampleSale : Bool := false
   sealed : Bool := false
@@ -41,14 +44,17 @@ structure Facts where
   deriving DecidableEq, Repr
 
 /-- Article 635: the parties must preserve the sample. -/
+@[legal_model]
 def sealDue (f : Facts) : Bool :=
   f.sampleSale
 
 /-- Assessment of the sealing obligation. -/
+@[legal_model]
 def sealBreach (f : Facts) : Bool :=
   f.sampleSale && !f.sealed
 
 /-- Description conformity is conditional on its presence. -/
+@[legal_model]
 def descriptionOK : Option Bool → Bool
   | none => true
   | some b => b
@@ -57,6 +63,7 @@ def descriptionOK : Option Bool → Bool
     This is not a final adjudication where Article 29
     of the SPC interpretation selects a conflicting
     contractual reference. -/
+@[legal_model]
 def rawQualityBreach (f : Facts) : Bool :=
   f.sampleSale && f.delivered &&
     (!f.sampleMatches || !descriptionOK f.descriptionMatch)
@@ -64,11 +71,13 @@ def rawQualityBreach (f : Facts) : Bool :=
 /-- Article 636 literal quality-duty layer.
     Constructive knowledge is not substituted for
     actual knowledge in this predicate. -/
+@[legal_model]
 def art636StandardDue (f : Facts) : Bool :=
   f.sampleSale && f.hiddenDefect && !f.buyerKnowsHidden
 
 /-- Failure to satisfy the additional ordinary standard
     upon delivery. -/
+@[legal_model]
 def art636QualityBreach (f : Facts) : Bool :=
   art636StandardDue f && f.delivered && !f.usualStandard
 
@@ -198,6 +207,7 @@ theorem outside_sample_sale (f : Facts)
 /-- A non-vacuous witness: a faithfully reproduced
     sample has an undisclosed hidden defect and
     delivered goods fail the ordinary standard. -/
+@[legal_auxiliary "第636条隐蔽瑕疵反例的固定测试样本，不构成额外法律判断"]
 def hiddenDefectWitness : Facts :=
   { sampleSale := true
     sealed := true
@@ -253,6 +263,7 @@ theorem known_defect_not_general_conformity :
 /-! ## SPC Sales Interpretation, Article 29 -/
 
 /-- Findings concerning the preserved sample. -/
+@[legal_auxiliary "买卖合同司法解释第29条封存样品状态证据载体，非民法典第635—636条明列类别"]
 inductive SampleCondition where
   | unchanged
   | changed
@@ -263,6 +274,7 @@ inductive SampleCondition where
 /-- Selection of the controlling contractual reference.
     Outside does not mean conformity.
     Unresolved does not mean automatic priority. -/
+@[legal_auxiliary "买卖合同司法解释第29条质量基准冲突选定输出状态，非民法典第635—636条明列类别"]
 inductive QualityBasis where
   | outside
   | sample
@@ -273,6 +285,7 @@ inductive QualityBasis where
 /-- The conflict between contractual sample quality and
     written description must be established independently
     of the delivered goods' conformity. -/
+@[legal_model]
 structure ConflictFacts where
   sampleSale : Bool := false
   sealed : Bool := false
@@ -282,6 +295,7 @@ structure ConflictFacts where
   condition : SampleCondition := .otherUnresolved
   deriving DecidableEq, Repr
 
+@[legal_model]
 def inConflictScope (f : ConflictFacts) : Bool :=
   f.sampleSale && f.writtenConflict &&
     f.dispute && f.noAgreement
@@ -289,6 +303,7 @@ def inConflictScope (f : ConflictFacts) : Bool :=
 /-- Article 29 reference selection.
     Cases without preservation or sufficient findings
     are retained for further adjudication. -/
+@[legal_model]
 def conflictBasis (f : ConflictFacts) : QualityBasis :=
   if inConflictScope f then
     if f.sealed then
@@ -336,6 +351,7 @@ theorem art29_unsealed_unresolved (f : ConflictFacts)
     conflictBasis f = .unresolved := by
   simp [conflictBasis, h, hz]
 
+@[legal_auxiliary "买卖合同司法解释第29条冲突场景测试样本，不构成额外法律判断"]
 def conflictWitness : ConflictFacts :=
   { sampleSale := true
     sealed := true
@@ -367,6 +383,7 @@ theorem art29_single_fact_boundary :
     Knowledge findings concern contract formation.
     The significant-utility-loss exception is an
     independently established statutory finding. -/
+@[legal_model]
 structure WarrantyFacts where
   defectAtIssue : Bool := false
   buyerKnowsGoodsDefect : Bool := false
@@ -376,6 +393,7 @@ structure WarrantyFacts where
 
 /-- This particular warranty-liability defence,
     not a complete determination of liability. -/
+@[legal_model]
 def art24Bar (f : WarrantyFacts) : Bool :=
   f.defectAtIssue &&
     (f.buyerKnowsGoodsDefect ||
@@ -403,6 +421,7 @@ theorem art24_utility_exception (f : WarrantyFacts)
     art24Bar f = false := by
   simp [art24Bar, he]
 
+@[legal_auxiliary "买卖合同司法解释第24条瑕疵担保抗辩测试样本，不构成额外法律判断"]
 def warrantyWitness : WarrantyFacts :=
   { defectAtIssue := true
     buyerKnowsGoodsDefect := false
@@ -432,5 +451,134 @@ theorem art24_knowledge_boundary :
         buyerShouldKnowGoodsDefect := false
         buyerKnowsGoodsDefect := true } = true :=
   ⟨rfl, rfl, rfl⟩
+
+/-! ## 法源绑定与逐条原文—规则机器核验投影（NormVerify：《民法典》第 635、636 条） -/
+
+open CnLaw CnLaw.LegalModel
+
+@[legal_model] def sampleSaleArt635Binding :
+    LegalModel ((Facts → Bool) × (Facts → Bool) × (Option Bool → Bool) × (Facts → Bool) ×
+      (ConflictFacts → Bool) × (ConflictFacts → QualityBasis)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 635, "1"⟩,
+      "凭样品买卖的当事人应当封存样品，并可以对样品质量予以说明。出卖人交付的标的物应当与样品及其说明的质量相同。"⟩
+    "第635条规定凭样品买卖当事人封存样品义务、样品质量说明许可及交付标的物与样品及说明质量相同义务，并衔接买卖合同司法解释第29条基准冲突。"
+    "封存义务、质量符合性与说明冲突处理各自独立。"
+    (sealDue, sealBreach, descriptionOK, rawQualityBreach, inConflictScope, conflictBasis)
+    (methods := [.literal, .systematic])
+    (externalFacts := ["样品封存状态、质量说明及与实物一致性事实。"])
+
+@[legal_model] def sampleSaleArt636Binding :
+    LegalModel ((Facts → Bool) × (Facts → Bool) × (WarrantyFacts → Bool)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 636, "1"⟩,
+      "凭样品买卖的买受人不知道样品有隐蔽瑕疵的，即使交付的标的物与样品相同，出卖人交付的标的物的质量仍然应当符合同种物的通常标准。"⟩
+    "第636条规定买受人不知道样品隐蔽瑕疵时标的物仍须符合同种物通常标准，并与买卖合同司法解释第24条瑕疵担保抗辩分层区分。"
+    "仅刻画文义义务与抗辩分层，不裁断违约赔偿数额。"
+    (art636StandardDue, art636QualityBreach, art24Bar)
+    (methods := [.literal, .systematic])
+    (externalFacts := ["样品隐蔽瑕疵、买受人知情状态及同种物通常标准。"])
+
+/-- 《民法典》第 635、636 条（凭样品买卖封存、说明、质量一致与隐蔽瑕疵通常标准）规范要素。 -/
+@[legal_model, legal_non_action]
+inductive SampleSaleNormClause where
+  | art635PartyActor
+  | art635SealSampleDuty
+  | art635DescribeQualityPerm
+  | art635SellerActor
+  | art635MatchSampleAndDescDuty
+  | art636UnknownHiddenDefectCond
+  | art636EvenIfMatchesSampleCond
+  | art636SellerActor
+  | art636UsualStandardDuty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art635r0Clauses : LegalModel (List SampleSaleNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 635, "1"⟩,
+      "凭样品买卖的当事人应当封存样品，并可以对样品质量予以说明。"⟩
+    "第635条第1句前段规定凭样品买卖当事人应当封存样品，并附质量说明许可。"
+    "对应全国库第635条第1条义务记录。"
+    [.art635PartyActor, .art635SealSampleDuty, .art635DescribeQualityPerm]
+
+@[legal_model] def art635r0Mapping : EnumerationMapping art635r0Clauses :=
+  art635r0Clauses.mapAtoms
+    [("凭样品买卖的当事人", .art635PartyActor),
+     ("应当封存样品", .art635SealSampleDuty),
+     ("并可以对样品质量予以说明", .art635DescribeQualityPerm)]
+
+@[norm_projection] def art635r0Projection : EnumerationProjection art635r0Clauses :=
+  art635r0Mapping.statement .duty "凭样品买卖的当事人"
+    (decode := fun text => do
+      let core ← art635r0Mapping.decodeWrapped "应当" "" text
+      let actor ← art635r0Mapping.decode "凭样品买卖的当事人"
+      let perm ← art635r0Mapping.decode "并可以对样品质量予以说明"
+      return actor ++ core ++ perm)
+    (variants := [(fun t => t.replace "封存样品" "销毁样品", none)])
+    (wrongActors := ["承运人"])
+
+@[legal_model] def art635r1Clauses : LegalModel (List SampleSaleNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 635, "1"⟩,
+      "并可以对样品质量予以说明。"⟩
+    "第635条第1句后段规定当事人可以对样品质量予以说明。"
+    "对应全国库第635条第2条许可记录。"
+    [.art635DescribeQualityPerm]
+
+@[legal_model] def art635r1Mapping : EnumerationMapping art635r1Clauses :=
+  art635r1Clauses.mapSingle "并可以对样品质量予以说明"
+
+@[norm_projection] def art635r1Projection : EnumerationProjection art635r1Clauses :=
+  art635r1Mapping.statement .permission "凭样品买卖的当事人"
+    (decode := art635r1Mapping.decodeWrapped "并可以" "")
+    (variants := [(fun t => t.replace "样品质量" "样品价格", none)])
+    (wrongActors := ["保管人"])
+
+@[legal_model] def art635r2Clauses : LegalModel (List SampleSaleNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 635, "1"⟩,
+      "出卖人交付的标的物应当与样品及其说明的质量相同。"⟩
+    "第635条第2句规定出卖人交付的标的物应当与样品及其说明的质量相同。"
+    "对应全国库第635条第3条义务记录。"
+    [.art635SellerActor, .art635MatchSampleAndDescDuty]
+
+@[legal_model] def art635r2Mapping : EnumerationMapping art635r2Clauses :=
+  art635r2Clauses.mapAtoms
+    [("出卖人", .art635SellerActor),
+     ("交付的标的物应当与样品及其说明的质量相同", .art635MatchSampleAndDescDuty)]
+
+@[norm_projection] def art635r2Projection : EnumerationProjection art635r2Clauses :=
+  art635r2Mapping.statement .duty "出卖人"
+    (decode := fun text => do
+      let core ← art635r2Mapping.decode text
+      let actor ← art635r2Mapping.decode "出卖人"
+      return actor ++ core)
+    (variants := [(fun t => t.replace "质量相同" "外观近似", none)])
+    (wrongActors := ["买受人"])
+
+@[legal_model] def art636Clauses : LegalModel (List SampleSaleNormClause) :=
+  sampleSaleArt636Binding.withExpected
+    [.art636UnknownHiddenDefectCond, .art636EvenIfMatchesSampleCond, .art636SellerActor, .art636UsualStandardDuty]
+    "第636条规定凭样品买卖买受人不知样品隐蔽瑕疵时，即使交付标的物与样品相同，仍应符合同种物通常标准。"
+    "对应全国库第636条第1款义务记录。"
+
+@[legal_model] def art636Mapping : EnumerationMapping art636Clauses :=
+  art636Clauses.mapAtoms
+    [("凭样品买卖的买受人不知道样品有隐蔽瑕疵的", .art636UnknownHiddenDefectCond),
+     ("即使交付的标的物与样品相同", .art636EvenIfMatchesSampleCond),
+     ("出卖人", .art636SellerActor),
+     ("交付的标的物的质量仍然应当符合同种物的通常标准", .art636UsualStandardDuty)]
+
+@[norm_projection] def art636Projection : EnumerationProjection art636Clauses :=
+  art636Mapping.statement .duty "出卖人"
+    (prerequisites := ["凭样品买卖的买受人不知道样品有隐蔽瑕疵", "即使交付的标的物与样品相同"])
+    (decode := fun text => do
+      let core ← art636Mapping.decode text
+      let c1 ← art636Mapping.decode "凭样品买卖的买受人不知道样品有隐蔽瑕疵的"
+      let c2 ← art636Mapping.decode "即使交付的标的物与样品相同"
+      let actor ← art636Mapping.decode "出卖人"
+      return c1 ++ c2 ++ actor ++ core)
+    (variants := [(fun t => t.replace "通常标准" "最低标准", none)])
+    (wrongActors := ["买受人"])
 
 end CnLaw.Semantics.SampleSale

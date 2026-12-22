@@ -1,0 +1,24 @@
+## Evidence against postal loss, inquiry and refund grounds under the Postal Law
+
+[Official text in Chinese](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4a75c57f63864fc88e8ccfcca0e8c352.html) · version effective 2015-04-24 · `cn_05_006`
+
+Module and namespace are both `CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence`.
+
+A timely inquiry with a receipt can leave a refund unresolved when the response deadline remains uncertain and the remittance has not been found. Positive tests alone cannot catch a premature denial. The proofs separate inquiry and reply periods and characterize eligibility without a refund. The proofs use the [existing model](../../../../CnLaw/Semantics/Economic/PostalServices/LossAndInquiry.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 45](../../../../CnLaw/Semantics/Economic/PostalServices/LossAndInquiryEvidence.lean#L14) | The chapter route fails outside universal service or when loss, damage and shortage are all excluded. | `CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.chapter_negated_iff` |
+| [Art. 45](../../../../CnLaw/Semantics/Economic/PostalServices/LossAndInquiryEvidence.lean#L19) | The civil referral requires a loss outside universal service. Universal service or exclusion of all losses defeats it. | `CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.civil_route_bounds` |
+| [Art. 45](../../../../CnLaw/Semantics/Economic/PostalServices/LossAndInquiryEvidence.lean#L29) | With scope unknown, both routes fail exactly when all three types of loss are ruled out. | `CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.no_route_with_unknown_scope_iff` |
+| [Art. 46](../../../../CnLaw/Semantics/Economic/PostalServices/LossAndInquiryEvidence.lean#L35) | Intentional harm or gross negligence causing loss defeats this ordinary mail exemption. | `CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.ordinary_exemption_negated_iff` |
+| [Art. 47](../../../../CnLaw/Semantics/Economic/PostalServices/LossAndInquiryEvidence.lean#L40) | Ruling out the bar on limits requires both fault grounds to fail and both notices to comply. | `CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.limit_bar_negated_iff` |
+| [Art. 48](../../../../CnLaw/Semantics/Economic/PostalServices/LossAndInquiryEvidence.lean#L46) | The force majeure ground is defeated by exclusion of that cause or by insured status. All four other causes must also be ruled out. | `CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.recorded_exemption_negated_iff` |
+| [Art. 49](../../../../CnLaw/Semantics/Economic/PostalServices/LossAndInquiryEvidence.lean#L54) | Use the receipt and only the applicable period, 180 days for international mail or one year for domestic mail. | `CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.inquiry_bounds` |
+| [Art. 49](../../../../CnLaw/Semantics/Economic/PostalServices/LossAndInquiryEvidence.lean#L65) | International or designated remote mail has a 60-day response period, other mail 30 days. An open period or a located item defeats referral. | `CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.reply_window_and_referral` |
+| [Art. 49](../../../../CnLaw/Semantics/Economic/PostalServices/LossAndInquiryEvidence.lean#L73) | An open inquiry period, timely inquiry or timely claim defeats the lapse ground. | `CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.lapse_negated_iff` |
+| [Art. 50](../../../../CnLaw/Semantics/Economic/PostalServices/LossAndInquiryEvidence.lean#L78) | A remittance inquiry requires a receipt and compliance with the one-year period. Either confirmed failure defeats it. | `CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.remittance_inquiry_bounds` |
+| [Art. 50](../../../../CnLaw/Semantics/Economic/PostalServices/LossAndInquiryEvidence.lean#L85) | No receipt, late inquiry, an open response period or a located remittance defeats this refund. Reply within 20 days. A due refund includes principal and fees. | `CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.refund_bounds` |
+| [Art. 50](../../../../CnLaw/Semantics/Economic/PostalServices/LossAndInquiryEvidence.lean#L92) | An eligible inquiry coexists with a defeated refund exactly when receipt and timing are confirmed and either the response period remains open or the remittance was found. | `CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.inquiry_without_refund_iff` |
+
+Articles 46 to 50 assume confirmed universal service and product type. Calendar periods, rollover and special international rules require external checks. Amounts are in fen. Principal plus fees applies only when a refund is due. No single defence determines final compensation.

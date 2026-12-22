@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_05_014",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.post_ratio_compliant_none_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.post_ratio_compliant_some_true_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.post_ratio_monotone_in_tier"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.hire_eligibility_dual_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.non_special_area_readings_agree"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.special_area_exam_waiver_divergence"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.trial_proven_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.unproved_tech_compensation_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.missing_safety_alone_triggers_compensation"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.coercion_liability_independent_of_trial_proof"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.coerced_application_compensation_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.state_public_welfare_must_be_free_and_not_paid"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.non_state_listed_form_may_charge_and_must_contract"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.non_state_unlisted_form_fee_and_contract_undetermined"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.state_non_welfare_service_outcomes"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.fund_misuse_breach_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.fund_misuse_liability_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.private_non_criminal_misuse_remedy_gap"
+  }
+]

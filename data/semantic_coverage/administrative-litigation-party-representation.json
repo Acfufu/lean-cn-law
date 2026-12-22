@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_09_002",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.kin_suit_criteria"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.joinder_headcount"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.joinder_two_routes"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.joinder_blocked"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.representative_conflict"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.representative_incomplete"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.representative_election_test"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.representative_consent_contrast"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "29",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.third_judgment_impact"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "29",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.third_appeal_scope"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "30",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.citizen_agency_stages"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "31",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.mandate_count_range"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "31",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.mandate_missing_count"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "31",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.mandate_principal_test"
+  }
+]

@@ -1,0 +1,18 @@
+## Who must step aside in tax enforcement, and who must protect a reporter’s identity?
+
+Module `CnLaw.Semantics.Economic.TaxCollection.EnforcementOversight`, namespace `CnLaw.Semantics.TaxCollection.EnforcementOversight`.
+
+The [third amendment](https://slhp.ezhou.gov.cn/zwgk/zc/qt/202110/t20211022_434577.html) to the [PRC Law on the Administration of Tax Collection](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5195081/content.html) (`cn_05_012`) was promulgated and took effect on 2015-04-24. The State Taxation Administration lists the full text as effective. The quotations match the pinned mirror `lexifina/china-law@8cfb75cf/法律/税收征收管理法`. A search through 2026-12-19 found a [draft released for comment after its first reading](https://www.chinatax.gov.cn/chinatax/n810219/n810780/c5253346/content.html) on 2026-11-06 and no newly adopted revision.
+
+| Provision | Test and boundary | Theorems |
+| --- | --- | --- |
+| 5.4 | The prohibition on obstruction applies to any entity or individual when a tax authority acts in the lawful performance of its duties. Even if obstruction occurred, a breach remains unresolved if lawfulness is unknown. | `tax_obstruction_conditions` |
+| 8.5 | A taxpayer or withholding agent may complain about and report a tax authority or officer for a violation of law or discipline. One status on each side and either kind of misconduct suffice. A negative finding requires confirmed standing on both sides and both kinds of misconduct ruled out. | `tax_complaint_parties`, `tax_complaint_negative` |
+| 9.3, 8.5 | The test covers excess collection through abuse of power. Once officer status, excess collection and the abuse causing it are confirmed, a withholding agent may complain and report. Excess collection alone leaves abuse unresolved. | `tax_excess_abuse`, `tax_excess_complaint` |
+| 10.2 | Once the hierarchy is confirmed, the superior tax authority must oversee the subordinate’s enforcement activity. Lawful supervision satisfies the duty while leaving its trigger intact. | `tax_supervision_outcomes` |
+| 12 | A tax officer collecting tax or investigating a tax violation must step aside for an interest involving the taxpayer, withholding agent or case itself. Investigation alone with an interest only in the case suffices. A negative finding requires both activities or all three interests to be ruled out. | `tax_recusal_trigger`, `tax_recusal_negative` |
+| 13.1, 8.5 | For a report under Article 13, either receipt or responsibility for investigation independently triggers confidentiality. The recipient owes the duty even if the reporter’s Article 8 status is unconfirmed. Disclosure is checked separately. If neither role applies, only the role test is negative and breach remains unresolved. | `tax_reporter_confidentiality`, `tax_reporter_before_verification` |
+
+Each test concerns one event. Verify status, lawfulness, interests and conduct externally. Enter conflicting evidence as unknown. Under Articles 8, 9, 10 and 12, an inapplicable or unverified party status leaves the individual assessment open. Negative results concern only the listed conditions. The test for grounds to complain imposes no prior proof requirement for receiving reports. An objection alone does not establish obstruction.
+
+Article 12 treats the activities as alternatives. Compare the express alternative in Article 85 and the specific activities and relationships in [Article 8 of the Implementing Rules](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5195082/content.html). Both references supply context only. Other recusal grounds, rewards, penalties and exemptions remain outside the model.

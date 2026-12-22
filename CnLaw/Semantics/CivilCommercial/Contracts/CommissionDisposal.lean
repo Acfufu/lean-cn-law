@@ -2,6 +2,7 @@ import Std
 import CnLaw.Kernel.Interpretation
 
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # Commission possession, safekeeping and disposal
@@ -525,5 +526,90 @@ example : refusalAwareModelBinding.expected .yes .yes .no .no .refused .yes .yes
     textualCandidateModelBinding.expected.isCurrent = false ∧
     refusalCandidateModelBinding.expected.isCurrent = false :=
   ⟨rfl, rfl, rfl⟩
+
+/-! ## 逐条原文—规则机器核验投影（NormVerify：《民法典》第 953、954 条） -/
+
+open CnLaw.LegalModel
+
+/-- 《民法典》第 953、954 条行纪人保管义务与双路径处分许可的规范要素。 -/
+@[legal_model, legal_non_action]
+inductive CommissionNormClause where
+  | possessionCondition
+  | properSafekeepingDuty
+  | deliveryDefectCondition
+  | principalConsentClause
+  | consentDisposalPermission
+  | unableToContactCondition
+  | reasonableDisposalPermission
+  deriving DecidableEq, Repr
+
+@[legal_model] def art953Clauses : CnLaw.LegalModel (List CommissionNormClause) :=
+  source2020Art953.literalModel
+    "第953条规定行纪人占有委托物的，应当妥善保管委托物。"
+    "对应本模块 careDutyModelBinding 与 careBreachModelBinding 的主法源。"
+    [.possessionCondition, .properSafekeepingDuty]
+
+@[legal_model] def art953ClausesMapping : EnumerationMapping art953Clauses :=
+  art953Clauses.mapAtoms
+    [("行纪人占有委托物的", .possessionCondition),
+     ("应当妥善保管委托物", .properSafekeepingDuty)]
+
+@[norm_projection] def art953Projection : EnumerationProjection art953Clauses :=
+  art953ClausesMapping.statement .duty "行纪人"
+    (prerequisites := ["行纪人占有委托物"])
+    (decode := fun text => do
+      let core ← art953ClausesMapping.decodeWrapped "应当" "" text
+      let cond ← art953ClausesMapping.decode "行纪人占有委托物的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "妥善保管" "随意处分", none)])
+    (wrongActors := ["委托人"])
+
+@[legal_model] def art954r0Clauses : CnLaw.LegalModel (List CommissionNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 954, "1"⟩,
+      "委托物交付给行纪人时有瑕疵或者容易腐烂、变质的，经委托人同意，行纪人可以处分该物"⟩
+    "第954条前段规定交付时有瑕疵或易腐烂变质的委托物经委托人同意可以处分。"
+    "对应本模块 disposalModelBinding 的同意处分路径。"
+    [.deliveryDefectCondition, .principalConsentClause, .consentDisposalPermission]
+
+@[legal_model] def art954r0Mapping : EnumerationMapping art954r0Clauses :=
+  art954r0Clauses.mapAtoms
+    [("委托物交付给行纪人时有瑕疵或者容易腐烂、变质的", .deliveryDefectCondition),
+     ("经委托人同意", .principalConsentClause),
+     ("行纪人可以处分该物", .consentDisposalPermission)]
+
+@[norm_projection] def art954r0Projection : EnumerationProjection art954r0Clauses :=
+  art954r0Mapping.statement .permission "行纪人"
+    (prerequisites := ["委托物交付给行纪人时有瑕疵或者容易腐烂、变质", "经委托人同意"])
+    (decode := fun text => do
+      let core ← art954r0Mapping.decodeExact "处分委托物" "行纪人可以处分该物" text
+      let deliv ← art954r0Mapping.decode "委托物交付给行纪人时有瑕疵或者容易腐烂、变质的"
+      let cons ← art954r0Mapping.decode "经委托人同意"
+      return deliv ++ cons ++ core)
+    (variants := [(fun t => t.replace "处分" "毁弃", none)])
+    (wrongActors := ["第三人"])
+
+@[legal_model] def art954r1Clauses : CnLaw.LegalModel (List CommissionNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 954, "1"⟩,
+      "不能与委托人及时取得联系的，行纪人可以合理处分。"⟩
+    "第954条后段规定不能与委托人及时取得联系时行纪人可以合理处分。"
+    "对应本模块 disposalModelBinding 与 refusalAwareModelBinding 的失联合理处分路径。"
+    [.unableToContactCondition, .reasonableDisposalPermission]
+
+@[legal_model] def art954r1Mapping : EnumerationMapping art954r1Clauses :=
+  art954r1Clauses.mapAtoms
+    [("不能与委托人及时取得联系的", .unableToContactCondition),
+     ("行纪人可以合理处分", .reasonableDisposalPermission)]
+
+@[norm_projection] def art954r1Projection : EnumerationProjection art954r1Clauses :=
+  art954r1Mapping.statement .permission "行纪人"
+    (prerequisites := ["不能与委托人及时取得联系"])
+    (decode := fun text => do
+      let core ← art954r1Mapping.decodeExact "合理处分委托物" "行纪人可以合理处分" text
+      let cond ← art954r1Mapping.decode "不能与委托人及时取得联系的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "合理处分" "任意处分", none)])
+    (wrongActors := ["第三人"])
 
 end CnLaw.Semantics.CommissionDisposal

@@ -1,0 +1,17 @@
+## Who must disclose auction defects and what fees follow withdrawal?
+
+Module `CnLaw.Semantics.CivilCommercial.Auction.Entrustment`, namespace `CnLaw.Semantics.Auction.Entrustment`.
+
+The [Auction Law of the People's Republic of China](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_b0cc21115c3545a58f3c27cdea7912b3.html) (`cn_03_011`) was adopted on 1996-07-05 and took effect on 1997-01-01. This model uses the [second amendment](https://www.hnziyang.gov.cn/jc_zy/63/82/content_15877.html), promulgated and effective on 2015-04-24. The quoted text matches the pinned mirror `lexifina/china-law@8cfb75cf/法律/拍卖法`. On 2026-12-19 we checked the [official list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) and searched for amendments after 2026-08-28. We found no later adopted version. The [decision amending fifteen laws on 2026-11-06](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html) did not amend this law.
+
+| Provision | Facts and effects | Theorems |
+| --- | --- | --- |
+| 18.1, 18.2 | The auctioneer may ask the principal about provenance and defects. Whether the auctioneer omitted a required defect disclosure to bidders remains open if the disclosure evidence is inconclusive. | `auction_request_both_matters`, `auction_bidder_omission_cases` |
+| 19 | The duty of safekeeping covers goods delivered by the principal for auction. If the lot is goods but delivery is uncertain, the duty remains unresolved. | `auction_custody_trigger` |
+| 20 | After acceptance, lack of consent triggers the bar. Without delegation to another auctioneer there is no breach of that bar. If delegation occurred after acceptance but consent is uncertain, both findings remain open. | `auction_delegation_bar`, `auction_delegation_breach` |
+| 21 | The auctioneer must protect each party’s identity on that party’s request. A request by the principal leaves the duty to the buyer unresolved if the buyer’s request is unknown. | `auction_secrecy_personal` |
+| 27, 18.2 | The principal must disclose both provenance and defects to the auctioneer without waiting for a request. Even complete disclosure can coexist with an omission by the auctioneer towards bidders. | `auction_principal_disclosure_cases`, `auction_disclosure_directions` |
+| 29, first sentence | An event index difference of −1 relative to the start puts proposed withdrawal inside the window. Both 0 and 1 fall outside. Unknown order leaves the result open. | `auction_withdrawal_strict`, `auction_withdrawal_edges` |
+| 29, second sentence | Withdrawal triggers payment to the auctioneer. Agreed fees apply where agreed. Reasonable expenses incurred for the auction apply only in the confirmed absence of an agreement. Uncertain terms leave both bases open while the duty stands. | `auction_withdrawal_fee_cases`, `auction_withdrawal_basis_known`, `auction_withdrawal_not_payment` |
+
+Each check concerns one lot. Incorrect or unverified roles leave the relevant results open. Other facts may be established, refuted or unresolved. Conflicting evidence is entered as unresolved. Article 20 tests consent at delegation. Removing this bar does not establish contract validity. Article 29 uses indices only for event order. If the effect of a late attempt is unclear, withdrawal remains unresolved. The model neither calculates amounts nor presumes payment and excludes Article 57 commissions.

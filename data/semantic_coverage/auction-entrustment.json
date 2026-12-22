@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_03_011",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Entrustment",
+    "theorem": "CnLaw.Semantics.Auction.Entrustment.auction_bidder_omission_cases"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Entrustment",
+    "theorem": "CnLaw.Semantics.Auction.Entrustment.auction_request_both_matters"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Entrustment",
+    "theorem": "CnLaw.Semantics.Auction.Entrustment.auction_custody_trigger"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Entrustment",
+    "theorem": "CnLaw.Semantics.Auction.Entrustment.auction_delegation_bar"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Entrustment",
+    "theorem": "CnLaw.Semantics.Auction.Entrustment.auction_delegation_breach"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "21",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Entrustment",
+    "theorem": "CnLaw.Semantics.Auction.Entrustment.auction_secrecy_personal"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Entrustment",
+    "theorem": "CnLaw.Semantics.Auction.Entrustment.auction_principal_disclosure_cases"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Entrustment",
+    "theorem": "CnLaw.Semantics.Auction.Entrustment.auction_disclosure_directions"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Entrustment",
+    "theorem": "CnLaw.Semantics.Auction.Entrustment.auction_withdrawal_strict"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Entrustment",
+    "theorem": "CnLaw.Semantics.Auction.Entrustment.auction_withdrawal_edges"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Entrustment",
+    "theorem": "CnLaw.Semantics.Auction.Entrustment.auction_withdrawal_fee_cases"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Entrustment",
+    "theorem": "CnLaw.Semantics.Auction.Entrustment.auction_withdrawal_basis_known"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.Entrustment",
+    "theorem": "CnLaw.Semantics.Auction.Entrustment.auction_withdrawal_not_payment"
+  }
+]

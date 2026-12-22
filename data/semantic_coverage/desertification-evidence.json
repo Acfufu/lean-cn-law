@@ -1,0 +1,62 @@
+[
+ {
+  "law_id": "cn_07_012",
+  "article": "28",
+  "module": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.planBreach_negated_iff"
+ },
+ {
+  "law_id": "cn_07_012",
+  "article": "29",
+  "module": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.certificate_negated_iff"
+ },
+ {
+  "law_id": "cn_07_012",
+  "article": "29",
+  "module": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.continuation_negated_iff"
+ },
+ {
+  "law_id": "cn_07_012",
+  "article": "29",
+  "module": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.inspection_evidence_gap"
+ },
+ {
+  "law_id": "cn_07_012",
+  "article": "41",
+  "module": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.violation_negated_iff"
+ },
+ {
+  "law_id": "cn_07_012",
+  "article": "41",
+  "module": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.order_negated_iff"
+ },
+ {
+  "law_id": "cn_07_012",
+  "article": "41",
+  "module": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.inspection_changes_second_ground"
+ },
+ {
+  "law_id": "cn_07_012",
+  "article": "41",
+  "module": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.fine_negated_iff"
+ },
+ {
+  "law_id": "cn_07_012",
+  "article": "41",
+  "module": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.proposed_fine_conditions"
+ },
+ {
+  "law_id": "cn_07_012",
+  "article": "41",
+  "module": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.unresolved_authority_at_cap"
+ }
+]

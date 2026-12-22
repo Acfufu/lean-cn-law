@@ -1,0 +1,86 @@
+[
+ {
+  "law_id": "cn_06_016",
+  "article": "46",
+  "module": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence",
+  "theorem": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.internal_negated_iff"
+ },
+ {
+  "law_id": "cn_06_016",
+  "article": "46",
+  "module": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence",
+  "theorem": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.escalation_negated_iff"
+ },
+ {
+  "law_id": "cn_06_016",
+  "article": "59",
+  "module": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence",
+  "theorem": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.worker_trigger"
+ },
+ {
+  "law_id": "cn_06_016",
+  "article": "59",
+  "module": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence",
+  "theorem": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.worker_report_result"
+ },
+ {
+  "law_id": "cn_06_016",
+  "article": "59",
+  "module": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence",
+  "theorem": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.site_report_changes_performance"
+ },
+ {
+  "law_id": "cn_06_016",
+  "article": "65",
+  "module": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence",
+  "theorem": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.orders_negated_iff"
+ },
+ {
+  "law_id": "cn_06_016",
+  "article": "65",
+  "module": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence",
+  "theorem": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.resumption_negated_iff"
+ },
+ {
+  "law_id": "cn_06_016",
+  "article": "65",
+  "module": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence",
+  "theorem": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.unresolved_order_and_resumption_scope"
+ },
+ {
+  "law_id": "cn_06_016",
+  "article": "70",
+  "module": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence",
+  "theorem": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.power_negated_iff"
+ },
+ {
+  "law_id": "cn_06_016",
+  "article": "70",
+  "module": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence",
+  "theorem": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.supplier_notice_iff"
+ },
+ {
+  "law_id": "cn_06_016",
+  "article": "70",
+  "module": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence",
+  "theorem": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.advance_negated_iff"
+ },
+ {
+  "law_id": "cn_06_016",
+  "article": "70",
+  "module": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence",
+  "theorem": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.cutoff_negated_iff"
+ },
+ {
+  "law_id": "cn_06_016",
+  "article": "70",
+  "module": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence",
+  "theorem": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.missing_hours_iff"
+ },
+ {
+  "law_id": "cn_06_016",
+  "article": "70",
+  "module": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence",
+  "theorem": "CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.urgent_cutoff_tracks_supplier_notice"
+ }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_044",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.DriverSafety",
+    "theorem": "CnLaw.Semantics.RoadTraffic.DriverSafety.nonmotor_registration_barrier"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.DriverSafety",
+    "theorem": "CnLaw.Semantics.RoadTraffic.DriverSafety.ordinary_driver_issue_conditions"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.DriverSafety",
+    "theorem": "CnLaw.Semantics.RoadTraffic.DriverSafety.foreign_driver_issue_conditions"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.DriverSafety",
+    "theorem": "CnLaw.Semantics.RoadTraffic.DriverSafety.predrive_vehicle_risk_test"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.DriverSafety",
+    "theorem": "CnLaw.Semantics.RoadTraffic.DriverSafety.predrive_inspection_independent"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.DriverSafety",
+    "theorem": "CnLaw.Semantics.RoadTraffic.DriverSafety.driver_impairment_bar_test"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.DriverSafety",
+    "theorem": "CnLaw.Semantics.RoadTraffic.DriverSafety.inspected_vehicle_driver_bar"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.DriverSafety",
+    "theorem": "CnLaw.Semantics.RoadTraffic.DriverSafety.licence_review_outstanding"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.DriverSafety",
+    "theorem": "CnLaw.Semantics.RoadTraffic.DriverSafety.licence_extension_eligibility"
+  }
+]

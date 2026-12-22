@@ -1,0 +1,202 @@
+{
+  "purpose": "Bounded transition for existing topical Semantics PRs touching the 13 newly complete_text-wired laws (#2745); only newly activated complete_text article-completeness gates on those 13 laws are advisory within the frozen semantics_paths below (22 snapshot PRs, of which #2573 and #2616 have since merged into main). Existing architecture, tests, and proofs remain strictly required.",
+  "snapshot_at": "2026-12-17T19:41:35Z",
+  "expires_on": "2026-12-28",
+  "excluded_negative_controls": [
+    1856,
+    2074,
+    2348
+  ],
+  "grandfathered_prs": [
+    1694,
+    2142,
+    2145,
+    2196,
+    2198,
+    2237,
+    2239,
+    2240,
+    2254,
+    2331,
+    2354,
+    2372,
+    2490,
+    2561,
+    2571,
+    2573,
+    2575,
+    2577,
+    2616,
+    2646,
+    2663,
+    2671
+  ],
+  "semantics_paths": {
+    "1694": [
+      "CnLaw/Semantics/CivilCommercial/Insurance/InsuranceLawDoubleInsurance.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborArbitrationLimitation.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborContractLawCross.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawContractFormation.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawContractTermination.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawDisputes.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawEmploymentPromotion.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawGeneralProvisions.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawInspection.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawLiability.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawSafety.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawSocialInsurance.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawSocialInsuranceRegistration.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawSocialInsuranceRemedies.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawSupplementary.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawVocationalTraining.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawWageRemedies.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawWages.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawWomenMinors.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawWomenProtectionRemedies.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborLawWorkingHoursSupplement.lean",
+      "CnLaw/Semantics/Social/LaborContract/LaborWorkingTime.lean",
+      "CnLaw/Semantics/Social/LaborContract/UnionNoticeCure.lean",
+      "CnLaw/Semantics/Social/TradeUnions/TradeUnionLawFull.lean",
+      "CnLaw/Semantics/Social/TradeUnions/UnionLaborLawCross.lean",
+      "CnLaw/Semantics/Social/TradeUnions/UnionSupervisionFinance.lean"
+    ],
+    "2142": [
+      "CnLaw/Semantics/CivilCommercial/Bankruptcy/MeetingReconsideration.lean",
+      "CnLaw/Semantics/CivilCommercial/Bankruptcy/ReorgToSettlement.lean"
+    ],
+    "2145": [
+      "CnLaw/Semantics/CivilCommercial/Company/InterpretationIV.lean"
+    ],
+    "2196": [
+      "CnLaw/Semantics/CivilCommercial/ConsumerProtection/ConsumerLiabilityRules.lean",
+      "CnLaw/Semantics/CivilCommercial/ConsumerProtection/ConsumerRemediesAndEnforcement.lean",
+      "CnLaw/Semantics/CivilCommercial/ConsumerProtection/ConsumerStandardTerms.lean",
+      "CnLaw/Semantics/CivilCommercial/ConsumerProtection/Editions.lean",
+      "CnLaw/Semantics/CivilCommercial/ConsumerProtection/Intermediaries.lean",
+      "CnLaw/Semantics/CivilCommercial/ConsumerProtection/QualityRemedies.lean"
+    ],
+    "2198": [
+      "CnLaw/Semantics/CivilCommercial/IntellectualProperty/PatentApplication.lean",
+      "CnLaw/Semantics/CivilCommercial/IntellectualProperty/PatentCompulsoryLicense.lean",
+      "CnLaw/Semantics/CivilCommercial/IntellectualProperty/PatentEligibility.lean",
+      "CnLaw/Semantics/CivilCommercial/IntellectualProperty/PatentEnforcement.lean",
+      "CnLaw/Semantics/CivilCommercial/IntellectualProperty/PatentExamination.lean",
+      "CnLaw/Semantics/CivilCommercial/IntellectualProperty/PatentOwnership.lean",
+      "CnLaw/Semantics/CivilCommercial/IntellectualProperty/PatentProcedures.lean",
+      "CnLaw/Semantics/CivilCommercial/IntellectualProperty/PatentPublicMeasures.lean",
+      "CnLaw/Semantics/CivilCommercial/IntellectualProperty/PatentRights.lean"
+    ],
+    "2237": [
+      "CnLaw/Semantics/CivilCommercial/Property/LostPropertyClaim.lean"
+    ],
+    "2239": [
+      "CnLaw/Semantics/Administrative/MaritimeTraffic/RescueRefusal.lean"
+    ],
+    "2240": [
+      "CnLaw/Semantics/Social/SocialInsurance/MaternityBase.lean"
+    ],
+    "2254": [
+      "CnLaw/Semantics/Social/LaborContract/FirstHireDoubleWage.lean"
+    ],
+    "2331": [
+      "CnLaw/Semantics/CivilCommercial/Contracts/SaleInspectionPeriodExactPeriod.lean",
+      "CnLaw/Semantics/CivilCommercial/Contracts/SuretyshipContractExactPeriod.lean",
+      "CnLaw/Semantics/CivilCommercial/Contracts/TerminationExactPeriod.lean",
+      "CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriageExactPeriod.lean",
+      "CnLaw/Semantics/CivilCommercial/Family/DivorceLitigationExactPeriod.lean",
+      "CnLaw/Semantics/CivilCommercial/Family/DivorceRegistrationHolidayBridge.lean",
+      "CnLaw/Semantics/CivilCommercial/GeneralProvisions/DuressRevocableWindowExactPeriod.lean",
+      "CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStartExactPeriod.lean",
+      "CnLaw/Semantics/CivilCommercial/GeneralProvisions/StatutoryHolidayCalendarBridge.lean",
+      "CnLaw/Semantics/CivilCommercial/Property/CoOwnershipPreemptionExactPeriod.lean",
+      "CnLaw/Semantics/CivilCommercial/Property/LostPropertyAcquisitionExactPeriod.lean",
+      "CnLaw/Semantics/CivilCommercial/Property/SecurityLiquidationAndLimitsExactPeriod.lean",
+      "CnLaw/Semantics/CivilCommercial/Property/UsufructHabitationPossessionExactPeriod.lean",
+      "CnLaw/Semantics/CivilCommercial/StatutoryHolidayCalendarBridge.lean",
+      "CnLaw/Semantics/CivilCommercial/Succession/LegacyAcceptanceHolidayBridge.lean",
+      "CnLaw/Semantics/Procedural/Arbitration/AwardSetAsideExactPeriod.lean",
+      "CnLaw/Semantics/Shared/GregorianPeriodBounds.lean"
+    ],
+    "2354": [
+      "CnLaw/Semantics/Administrative/RoadTraffic/Borrowing.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Crossing.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/CycleAcceptance.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/CycleJunctionAcceptance.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Expressway.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/ExpresswayAccess.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/ExpresswayIncident.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Facilities.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Following.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/HighwayAcceptance.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Indications.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Junction.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/JunctionPairs.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/JunctionReferences.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/JunctionReview.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/LaneAcceptance.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Lanes.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Loads.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/MotorJunctionAcceptance.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/MotorReview.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/NonMotorJunction.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/NonMotorUse.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Passing.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Pedestrian.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Signal.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/SignalAcceptance.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Special.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Speed.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/SpeedAcceptance.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/SpeedReview.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Stops.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Towing.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/WalkingAcceptance.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Warnings.lean",
+      "CnLaw/Semantics/Administrative/RoadTraffic/Works.lean"
+    ],
+    "2372": [
+      "CnLaw/Semantics/CivilCommercial/Contracts/SaleInspectionPeriod.lean"
+    ],
+    "2490": [
+      "CnLaw/Semantics/CivilCommercial/Tort/TrafficAccidentInterp2.lean"
+    ],
+    "2561": [
+      "CnLaw/Semantics/CivilCommercial/Company/CompanyVeil.lean",
+      "CnLaw/Semantics/Economic/GovernmentProcurement/ProcurementPanel.lean"
+    ],
+    "2571": [
+      "CnLaw/Semantics/Social/LaborContract/LaborDispatchFinePatched.lean"
+    ],
+    "2573": [
+      "CnLaw/Semantics/Administrative/CivilServant/Exit.lean",
+      "CnLaw/Semantics/CivilCommercial/Company/ReductionRepurchase.lean",
+      "CnLaw/Semantics/Constitutional/CourtOrganization/Adjudication.lean"
+    ],
+    "2575": [
+      "CnLaw/Semantics/CivilCommercial/Contracts/PropertyTemporal.lean",
+      "CnLaw/Semantics/Economic/FinancialRegulation/Futures/SupervisionMeasures.lean"
+    ],
+    "2577": [
+      "CnLaw/Semantics/Administrative/DefenseEducation/BasesAndLiability.lean",
+      "CnLaw/Semantics/Administrative/NuclearSafety/NuclearSafetyCore.lean",
+      "CnLaw/Semantics/Administrative/Prison/Intake.lean",
+      "CnLaw/Semantics/CivilCommercial/IntellectualProperty/PatentReward.lean",
+      "CnLaw/Semantics/CivilCommercial/IntellectualProperty/PressSubmissions.lean",
+      "CnLaw/Semantics/Ecology/YangtzeRiver/Controls.lean",
+      "CnLaw/Semantics/Ecology/YellowRiver/WaterControl.lean",
+      "CnLaw/Semantics/Economic/ProductQuality/Remedies.lean"
+    ],
+    "2616": [
+      "CnLaw/Semantics/CivilCommercial/Company/ReductionRepurchase.lean"
+    ],
+    "2646": [
+      "CnLaw/Semantics/Administrative/AdministrativePenalty/UnboundedDiscretionaryFine.lean"
+    ],
+    "2663": [
+      "CnLaw/Semantics/Administrative/AdministrativePenalty/OnSiteCollection.lean"
+    ],
+    "2671": [
+      "CnLaw/Semantics/CivilCommercial/Property/MovableSecurityPriority.lean"
+    ]
+  }
+}

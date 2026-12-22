@@ -1,0 +1,68 @@
+[
+ {
+  "law_id": "cn_05_054",
+  "article": "1",
+  "module": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.motorcycle_established_iff"
+ },
+ {
+  "law_id": "cn_05_054",
+  "article": "1",
+  "module": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.motorcycle_negated_iff"
+ },
+ {
+  "law_id": "cn_05_054",
+  "article": "1",
+  "module": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.displacement_three_outcomes"
+ },
+ {
+  "law_id": "cn_05_054",
+  "article": "3",
+  "module": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.repeat_bar_negated_iff"
+ },
+ {
+  "law_id": "cn_05_054",
+  "article": "11",
+  "module": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.filing_office_negated_iff"
+ },
+ {
+  "law_id": "cn_05_054",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.period_established_iff"
+ },
+ {
+  "law_id": "cn_05_054",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.period_negated_iff"
+ },
+ {
+  "law_id": "cn_05_054",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.timely_established_iff"
+ },
+ {
+  "law_id": "cn_05_054",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.timely_negated_iff"
+ },
+ {
+  "law_id": "cn_05_054",
+  "article": "13",
+  "module": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.registration_order_negated_iff"
+ },
+ {
+  "law_id": "cn_05_054",
+  "article": "13",
+  "module": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence",
+  "theorem": "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.late_payment_before_registration"
+ }
+]

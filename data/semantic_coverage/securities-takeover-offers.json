@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_disclosure_clock"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_disclosure_complete"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_disclosure_late"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_notice_neighbors"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_performance_order"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_invalid_counts"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_missing_counts"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_offer_required"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_offer_excluded"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_thirty_neighbors"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_report_routes"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_duty_before_issue"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_partial_clause"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_excess_unknown"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_partial_excess"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_partial_neighbors"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_revocation_notice"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "69",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers",
+    "theorem": "CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_class_comparison"
+  }
+]

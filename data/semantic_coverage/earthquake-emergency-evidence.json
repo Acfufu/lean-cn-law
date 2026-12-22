@@ -1,0 +1,80 @@
+[
+ {
+  "law_id": "cn_04_033",
+  "article": "24",
+  "module": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.avoidance_failed_iff"
+ },
+ {
+  "law_id": "cn_04_033",
+  "article": "24",
+  "module": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.addition_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_033",
+  "article": "24",
+  "module": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.replacement_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_033",
+  "article": "48",
+  "module": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.declaration_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_033",
+  "article": "51",
+  "module": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.field_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_033",
+  "article": "51",
+  "module": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.group_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_033",
+  "article": "59",
+  "module": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.placement_ready_iff"
+ },
+ {
+  "law_id": "cn_04_033",
+  "article": "59",
+  "module": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.placement_failed_iff"
+ },
+ {
+  "law_id": "cn_04_033",
+  "article": "60",
+  "module": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.site_ready_iff"
+ },
+ {
+  "law_id": "cn_04_033",
+  "article": "60",
+  "module": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.site_failed_iff"
+ },
+ {
+  "law_id": "cn_04_033",
+  "article": "61",
+  "module": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.handback_not_due_iff"
+ },
+ {
+  "law_id": "cn_04_033",
+  "article": "61",
+  "module": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.handback_combined_failed_iff"
+ },
+ {
+  "law_id": "cn_04_033",
+  "article": "61",
+  "module": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.return_requires_prior_reclamation"
+ }
+]

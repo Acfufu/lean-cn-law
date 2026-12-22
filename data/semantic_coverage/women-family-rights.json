@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_06_007",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren",
+    "theorem": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren.rural_listing_gap"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren",
+    "theorem": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren.rural_compensation_gaps"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren",
+    "theorem": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren.widow_protected_act"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren",
+    "theorem": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren.widow_rank_independent"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren",
+    "theorem": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren.widow_relation_unconfirmed"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren",
+    "theorem": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren.widow_rank_before_disposition"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren",
+    "theorem": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren.spousal_name_scope"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren",
+    "theorem": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren.spousal_name_asset_split"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "70",
+    "module": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren",
+    "theorem": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren.maternal_guardian_bar"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "71",
+    "module": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren",
+    "theorem": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren.maternal_priority_limits"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "71",
+    "module": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren",
+    "theorem": "CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren.maternal_guardianship_vs_priority"
+  }
+]

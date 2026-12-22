@@ -1,0 +1,8 @@
+{
+  "law": "cn_09_007",
+  "edition": "2007-12-29",
+  "complete_text": {
+    "manifest": "corpus/manifest.json",
+    "corpus_id": "labor_arbitration_law"
+  }
+}

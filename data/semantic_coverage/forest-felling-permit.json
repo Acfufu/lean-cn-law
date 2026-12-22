@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_07_002",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.survey_trigger"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.survey_exclusion"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.quota_boundary"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.quota_missing"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.prohibition_test"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.timely_test"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.excess_blocks"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "60",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.bar_trigger"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "60",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.bar_exclusion"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "60",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.fire_at_limit"
+  }
+]

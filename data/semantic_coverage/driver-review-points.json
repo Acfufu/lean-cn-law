@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_04_044",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints",
+    "theorem": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints.licence_review_due"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints",
+    "theorem": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints.licence_review_outstanding"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints",
+    "theorem": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints.licence_points_reached"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints",
+    "theorem": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints.licence_below_limit"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints",
+    "theorem": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints.licence_points_edges"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints",
+    "theorem": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints.licence_points_missing"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints",
+    "theorem": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints.licence_extension_record"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints",
+    "theorem": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints.licence_extension_missing"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints",
+    "theorem": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints.licence_extension_months"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints",
+    "theorem": "CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints.licence_extension_not_automatic"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "law": "cn_06_018",
+  "edition": "2012-12-28",
+  "declaration": "NormSemanticsPilot.laborContractLaw",
+  "owner": "CnLaw.Generated.Social.NormVerify",
+  "imports": [
+    "CnLaw.Semantics.Social.LaborContract.FirstHireDoubleWage",
+    "CnLawNormVerify.LaborContractPilot"
+  ],
+  "checks": [
+    {
+      "function": "CnLawNormVerify.LaborContractPilot.firstHireChecks",
+      "arguments": [
+        {
+          "declaration": "NormSemanticsPilot.laborContractLaw"
+        }
+      ]
+    }
+  ],
+  "complete_text": {
+    "manifest": "corpus/manifest.json",
+    "corpus_id": "labor_contract_law"
+  }
+}

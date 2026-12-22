@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "96",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeGovernance.OrganizationAndAccess",
+    "theorem": "CnLaw.Semantics.ExchangeGovernance.secex_decision_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "99",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeGovernance.OrganizationAndAccess",
+    "theorem": "CnLaw.Semantics.ExchangeGovernance.secex_charter_checks"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "99",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeGovernance.OrganizationAndAccess",
+    "theorem": "CnLaw.Semantics.ExchangeGovernance.secex_independent_authorities"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "100",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeGovernance.OrganizationAndAccess",
+    "theorem": "CnLaw.Semantics.ExchangeGovernance.secex_naming_by_identity"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "101",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeGovernance.OrganizationAndAccess",
+    "theorem": "CnLaw.Semantics.ExchangeGovernance.secex_distribution_cases"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "102",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeGovernance.OrganizationAndAccess",
+    "theorem": "CnLaw.Semantics.ExchangeGovernance.secex_board_pair"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "102",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeGovernance.OrganizationAndAccess",
+    "theorem": "CnLaw.Semantics.ExchangeGovernance.secex_manager_checks"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "102",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeGovernance.OrganizationAndAccess",
+    "theorem": "CnLaw.Semantics.ExchangeGovernance.secex_manager_neighbors"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "105",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeGovernance.OrganizationAndAccess",
+    "theorem": "CnLaw.Semantics.ExchangeGovernance.secex_participant_limit"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "105",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeGovernance.OrganizationAndAccess",
+    "theorem": "CnLaw.Semantics.ExchangeGovernance.secex_exchange_limit"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "105",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeGovernance.OrganizationAndAccess",
+    "theorem": "CnLaw.Semantics.ExchangeGovernance.secex_nonmember_split"
+  }
+]

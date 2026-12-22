@@ -1,6 +1,9 @@
 import Std
 import CnLaw.Semantics.CivilCommercial.Contracts.BrokerRemuneration
 import CnLaw.Kernel.Interpretation
+import CnLaw.Kernel.LegalModel
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 《中华人民共和国民法典》第962条（2021-01-01施行）。
@@ -14,28 +17,33 @@ import CnLaw.Kernel.Interpretation
 
 namespace CnLaw.Semantics.BrokerReport
 
+@[legal_auxiliary "三值事实认定状态载体：已查明、已否定、待查明"]
 inductive Finding where
   | no
   | unknown
   | yes
   deriving DecidableEq, Repr
 
+@[legal_auxiliary "三值事实认定合取运算辅助函数"]
 def Finding.conj : Finding → Finding → Finding
   | .no, _ => .no
   | _, .no => .no
   | .yes, .yes => .yes
   | _, _ => .unknown
 
+@[legal_auxiliary "三值事实认定析取运算辅助函数"]
 def Finding.disj : Finding → Finding → Finding
   | .yes, _ => .yes
   | _, .yes => .yes
   | .no, .no => .no
   | _, _ => .unknown
 
+@[legal_auxiliary "三值事实认定合取真值性质辅助引理"]
 theorem conj_yes (a b : Finding) :
     a.conj b = .yes ↔ a = .yes ∧ b = .yes := by
   cases a <;> cases b <;> decide
 
+@[legal_auxiliary "三值事实认定析取真值性质辅助引理"]
 theorem disj_yes (a b : Finding) :
     a.disj b = .yes ↔ a = .yes ∨ b = .yes := by
   cases a <;> cases b <;> decide
@@ -44,6 +52,7 @@ theorem disj_yes (a b : Finding) :
 All findings concern the same brokerage relationship and client.
 A negative finding is established absence, not missing evidence.
 -/
+@[legal_model]
 structure Facts where
   /-- Intentional concealment of material contract-related facts. -/
   concealment : Finding
@@ -59,16 +68,19 @@ structure Facts where
   compensableFen : Option Nat
   deriving DecidableEq, Repr
 
+@[legal_auxiliary "第962条第1款如实报告义务核验状态载体"]
 inductive ReportDuty where
   | requiredSatisfied
   | requiredBreached
   | requiredReview
   deriving DecidableEq, Repr
 
+@[legal_model]
 def reportBreach (f : Facts) : Finding :=
   (f.concealment.disj f.falseInformation).disj f.otherReportBreach
 
 /-- Paragraph one imposes the duty regardless of procurement or harm. -/
+@[legal_model]
 def reportDuty (f : Facts) : ReportDuty :=
   match reportBreach f with
   | .yes => .requiredBreached
@@ -77,16 +89,19 @@ def reportDuty (f : Facts) : ReportDuty :=
 
 /-- Each qualifying conduct must be linked to harm attributable to it.
 Joint causal contributions can be established externally. -/
+@[legal_model]
 def trigger (f : Facts) : Finding :=
   (f.concealment.conj f.concealmentHarm).disj
     (f.falseInformation.conj f.falseInformationHarm)
 
+@[legal_auxiliary "第962条第2款损害赔偿责任核验状态载体"]
 inductive Compensation where
   | notTriggered
   | review
   | due (fen : Option Nat)
   deriving DecidableEq, Repr
 
+@[legal_model]
 def damageResult (s : Finding) (fen : Option Nat) : Compensation :=
   match s with
   | .yes => .due fen
@@ -94,6 +109,7 @@ def damageResult (s : Finding) (fen : Option Nat) : Compensation :=
   | .unknown => .review
 
 /-- Article 962 can bar remuneration but cannot create entitlement. -/
+@[legal_model]
 def gateFee (s : Finding)
     (base : BrokerRemuneration.Fee) : BrokerRemuneration.Fee :=
   match s with
@@ -102,6 +118,7 @@ def gateFee (s : Finding)
   | .unknown =>
     if base = .barred then .barred else .review
 
+@[legal_model]
 structure Result where
   duty : ReportDuty
   fee : BrokerRemuneration.Fee
@@ -111,6 +128,7 @@ structure Result where
   ordinaryCosts : BrokerRemuneration.Expenses
   deriving DecidableEq, Repr
 
+@[legal_model]
 def assess (f : Facts) (base : BrokerRemuneration.Result) : Result :=
   ⟨reportDuty f,
     gateFee (trigger f) base.fee,
@@ -118,6 +136,7 @@ def assess (f : Facts) (base : BrokerRemuneration.Result) : Result :=
     base.costs⟩
 
 /-- Direct composition with the existing Articles 963–964 model. -/
+@[legal_model]
 def assessWithRemuneration (f : Facts)
     (success mediation : Option Bool)
     (basis : Option BrokerRemuneration.FeeBasis)
@@ -303,15 +322,18 @@ theorem amount_not_causation (n : Nat)
 
 /-- Comparison domain excludes concealment to isolate the disputed
 mental element of supplying false information. -/
+@[legal_model]
 structure ScopeCase where
   suppliedFalse : Bool
   intentional : Bool
   harm : Bool
   deriving DecidableEq, Repr
 
+@[legal_model]
 def scopeDomain (c : ScopeCase) : Prop :=
   c.suppliedFalse = true ∧ c.harm = true
 
+@[legal_model]
 private def scopeFacts (requireIntent : Bool) (c : ScopeCase) : Facts :=
   { concealment := .no
     concealmentHarm := .no
@@ -324,6 +346,7 @@ private def scopeFacts (requireIntent : Bool) (c : ScopeCase) : Facts :=
 
 /-- Hypothetical readings only; neither is an authenticated
 authoritative interpretation or selected by the operative model. -/
+@[legal_model]
 def scopeCandidate (requireIntent : Bool) :
     CnLaw.Interpretation.Candidate ScopeCase :=
   { id :=
@@ -351,5 +374,110 @@ theorem intent_scope_disagreement :
 
 theorem scope_candidates_not_current (requireIntent : Bool) :
     (scopeCandidate requireIntent).isCurrent = false := rfl
+
+/-! ## NormVerify 类型化法条锚定与投影 -/
+
+open CnLaw CnLaw.LawSource CnLaw.LegalModel
+
+@[legal_model, legal_non_action]
+inductive BrokerReportNormClause where
+  | art962p1Duty
+  | art962p2Cond
+  | art962p2FeeBar
+  | art962p2DamDuty
+  deriving DecidableEq, Repr
+
+@[legal_model]
+def art962P1RuleModel :
+    LegalModel ((Facts → Finding) × (Facts → ReportDuty)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 962, "1"⟩,
+      "中介人应当就有关订立合同的事项向委托人如实报告。"⟩
+    "第962条第1款规定中介人应当就有关订立合同的事项向委托人如实报告。"
+    "对应本模块 reportBreach 与 reportDuty。"
+    (reportBreach, reportDuty)
+
+@[legal_model]
+def art962P2FeeRuleModel :
+    LegalModel
+      ((Facts → Finding) × (Finding → BrokerRemuneration.Fee → BrokerRemuneration.Fee) ×
+       (Facts → BrokerRemuneration.Result → Result) ×
+       (Facts → Option Bool → Option Bool → Option BrokerRemuneration.FeeBasis →
+         Option Bool → Option Nat → Result) ×
+       (ScopeCase → Prop) × (Bool → CnLaw.Interpretation.Candidate ScopeCase)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 962, "2"⟩,
+      "中介人故意隐瞒与订立合同有关的重要事实或者提供虚假情况，损害委托人利益的，不得请求支付报酬"⟩
+    "第962条第2款前段规定中介人故意隐瞒重要事实或提供虚假情况损害委托人利益不得请求支付报酬。"
+    "对应本模块 trigger、gateFee、assess、assessWithRemuneration 及故意范围对照候选。"
+    (trigger, gateFee, assess, assessWithRemuneration, scopeDomain, scopeCandidate)
+
+@[legal_model]
+def art962P2DamagesRuleModel :
+    LegalModel (Finding → Option Nat → Compensation) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 962, "2"⟩,
+      "并应当承担赔偿责任。"⟩
+    "第962条第2款后段规定中介人违反前段情形损害委托人利益的并应当承担赔偿责任。"
+    "对应本模块 damageResult。"
+    damageResult
+
+@[legal_model]
+def art962P1Clauses : LegalModel (List BrokerReportNormClause) :=
+  art962P1RuleModel.withExpected [.art962p1Duty]
+    "第962条第1款中介人如实报告义务条款。"
+    "对应全国库第962条第1款义务记录。"
+
+@[legal_model]
+def art962P1Mapping : EnumerationMapping art962P1Clauses :=
+  art962P1Clauses.mapSingle "中介人应当就有关订立合同的事项向委托人如实报告"
+
+@[norm_projection]
+def art962P1Projection : EnumerationProjection art962P1Clauses :=
+  art962P1Mapping.statement .duty "中介人"
+    (decode := art962P1Mapping.decodeWrapped "中介人应当" "")
+    (variants := [(fun t => t.replace "如实报告" "隐瞒重要事项", none)])
+    (wrongActors := ["委托人"])
+
+@[legal_model]
+def art962P2FeeClauses : LegalModel (List BrokerReportNormClause) :=
+  art962P2FeeRuleModel.withExpected [.art962p2Cond, .art962p2FeeBar]
+    "第962条第2款前段中介人不得请求支付报酬条款。"
+    "对应全国库第962条第2款第1条禁止记录。"
+
+@[legal_model]
+def art962P2FeeMapping : EnumerationMapping art962P2FeeClauses :=
+  art962P2FeeClauses.mapAtoms
+    [("中介人故意隐瞒与订立合同有关的重要事实或者提供虚假情况，损害委托人利益的", .art962p2Cond),
+     ("不得请求支付报酬", .art962p2FeeBar)]
+
+@[norm_projection]
+def art962P2FeeProjection : EnumerationProjection art962P2FeeClauses :=
+  art962P2FeeMapping.statement .prohibition "中介人"
+    (prerequisites := ["故意隐瞒与订立合同有关的重要事实或者提供虚假情况，损害委托人利益"])
+    (decode := fun text => do
+      let core ← art962P2FeeMapping.decode text
+      let cond ← art962P2FeeMapping.decode "中介人故意隐瞒与订立合同有关的重要事实或者提供虚假情况，损害委托人利益的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "不得请求支付报酬" "有权双倍请求支付报酬", none)])
+    (wrongActors := ["委托人"])
+
+@[legal_model]
+def art962P2DamagesClauses : LegalModel (List BrokerReportNormClause) :=
+  art962P2DamagesRuleModel.withExpected [.art962p2DamDuty]
+    "第962条第2款后段中介人承担赔偿责任条款。"
+    "对应全国库第962条第2款第2条义务记录。"
+
+@[legal_model]
+def art962P2DamagesMapping : EnumerationMapping art962P2DamagesClauses :=
+  art962P2DamagesClauses.mapSingle "并应当承担赔偿责任"
+
+@[norm_projection]
+def art962P2DamagesProjection : EnumerationProjection art962P2DamagesClauses :=
+  art962P2DamagesMapping.statement .duty "中介人"
+    (prerequisites := ["故意隐瞒与订立合同有关的重要事实或者提供虚假情况，损害委托人利益"])
+    (decode := art962P2DamagesMapping.decodeWrapped "并应当" "")
+    (variants := [(fun t => t.replace "承担赔偿责任" "免除赔偿责任", none)])
+    (wrongActors := ["委托人"])
 
 end CnLaw.Semantics.BrokerReport

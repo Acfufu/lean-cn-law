@@ -1,0 +1,19 @@
+## Standing, representative election and appointment of agents in administrative litigation
+
+Module `CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation`, namespace `CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation`.
+
+The [Administrative Litigation Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ba3b20d736d14aeeb1ace665f0f51a21.html) (cn_09_002) was [amended for the second time and promulgated on 2017-06-27, effective 2017-07-01](https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=3&secFutrsLawId=746126805381630242). Checked on 2026-12-19. The excerpts match the pinned mirror `lexifina/china-law@8cfb75cf/法律/行政诉讼法`. The [2026-08-28 catalogue of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) lists that amendment. The search found no subsequent enactment amending this law.
+
+| Article.paragraph | Conditions and limits | Theorems |
+| --- | --- | --- |
+| 25.2 | The citizen must have had standing and died, and the applicant must be a close relative. If only kinship is unknown, this basis remains unresolved. | `kin_suit_criteria` |
+| 27.1 | Use the larger side’s count. One on each side does not suffice. Two on either side suffice for this count. Missing or zero counts leave it unresolved. The same act needs no consent. Similar acts require both court approval of joinder and consent of the parties. | `joinder_headcount`, `joinder_two_routes`, `joinder_blocked` |
+| 28.1 | A zero maximum or a finding of numerous parties despite only 1 on each side leaves election unresolved. With 1 on each side and no such finding yet, election fails. A confirmed finding permits testing joinder grounds even without a precise count. | `representative_conflict`, `representative_incomplete` |
+| 28.1 | With at least 2 on one side, election requires joinder and a finding that the electing side is numerous. Given that finding and court approval but no consent, the same act allows election while similarity alone does not. | `representative_election_test`, `representative_consent_contrast` |
+| 29.2 | Either an obligation imposed by judgment or an impairment of rights suffices for impact. Unless third-party status is confirmed, the individual’s appeal ground remains unresolved. | `third_judgment_impact`, `third_appeal_scope` |
+| 30.1 | A citizen lacking litigation capacity requires statutory representation. If the statutory agents shift responsibility to each other, the court must designate 1 of them. Uncertainty over this conduct leaves the first requirement intact. | `citizen_agency_stages` |
+| 31.1 | A proposed appointment of 1 or 2 agents meets the limit. With 0 there is no appointment, and 3 exceeds the limit. Missing counts leave both outputs unresolved. Without confirmed party or statutory agent status only the count can be assessed. | `mandate_count_range`, `mandate_missing_count`, `mandate_principal_test` |
+
+The [Supreme People’s Court interpretation](https://www.court.gov.cn/zixun/xiangqing/80342.html) (effective 2018-02-08) addresses mandatory joinder in Article 27 paragraph 3 and gives a general benchmark of 10 or more in Article 29 paragraph 1. The model takes the case-specific finding as input. It imposes no absolute cutoff. Only the first sentence of Article 28 is covered. Eligibility to elect establishes neither an actual election nor consent to dispose of claims.
+
+Standing and kinship require separate verification. The third-party appeal test concerns the effects of a judgment. The duty under Article 30 does not establish actual designation. Article 31 checks principal status and numbers only, leaving agent eligibility and valid authorization outside scope. A negative result excludes only the ground tested. Independent comparison with extracted rules and legal review remain pending.

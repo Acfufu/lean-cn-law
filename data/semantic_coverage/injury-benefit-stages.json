@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_06_020",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.WorkInjury.BenefitStages",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.BenefitStages.exclusion_exact"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.WorkInjury.BenefitStages",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.BenefitStages.conflict_exact"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkInjury.BenefitStages",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.BenefitStages.basic_exact"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkInjury.BenefitStages",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.BenefitStages.disability_exact"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.WorkInjury.BenefitStages",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.BenefitStages.cessation_exact"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.WorkInjury.BenefitStages",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.BenefitStages.waiting_vs_refusing"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.WorkInjury.BenefitStages",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.BenefitStages.missing_record"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.WorkInjury.BenefitStages",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.BenefitStages.contrary_record"
+  }
+]

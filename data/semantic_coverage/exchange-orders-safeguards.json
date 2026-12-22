@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "106",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards.mandate_channels_complete"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "106",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards.mandate_unlisted_route"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "107",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards.opening_check_omission"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "107",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards.broker_account_supply_test"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "107",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards.investor_traded_without_real_name"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "108",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards.broker_execution_and_result"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "108",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards.clearing_legs_outstanding"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "108",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards.clearing_transfer_outstanding"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "114",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards.fund_deposit_and_unauthorized_use"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "115",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards.exchange_rule_breach"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "115",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards.exchange_response_missing"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "116",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards.recusal_unverified_role"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "116",
+    "module": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards.exchange_recusal_conditions"
+  }
+]

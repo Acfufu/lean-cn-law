@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.TradingControls",
+    "theorem": "CnLaw.Semantics.Securities.TradingControls.securities_staff_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.TradingControls",
+    "theorem": "CnLaw.Semantics.Securities.TradingControls.securities_privileged_paths"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.TradingControls",
+    "theorem": "CnLaw.Semantics.Securities.TradingControls.securities_withdrawal_test"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.TradingControls",
+    "theorem": "CnLaw.Semantics.Securities.TradingControls.securities_intent_without_effect"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.TradingControls",
+    "theorem": "CnLaw.Semantics.Securities.TradingControls.securities_disruption_test"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.TradingControls",
+    "theorem": "CnLaw.Semantics.Securities.TradingControls.securities_investor_claim"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.TradingControls",
+    "theorem": "CnLaw.Semantics.Securities.TradingControls.securities_misleading_loss"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.TradingControls",
+    "theorem": "CnLaw.Semantics.Securities.TradingControls.securities_commission_test"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.TradingControls",
+    "theorem": "CnLaw.Semantics.Securities.TradingControls.securities_commission_unverified"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.TradingControls",
+    "theorem": "CnLaw.Semantics.Securities.TradingControls.securities_account_sides"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.TradingControls",
+    "theorem": "CnLaw.Semantics.Securities.TradingControls.securities_loan_without_trade"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.TradingControls",
+    "theorem": "CnLaw.Semantics.Securities.TradingControls.securities_account_disagreement"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "59",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.TradingControls",
+    "theorem": "CnLaw.Semantics.Securities.TradingControls.securities_funding_test"
+  }
+]

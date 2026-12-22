@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_05_012",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxPricing_adjustment"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxPricing_duty"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxReserved_prohibition"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxSecurity_disclosure"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxSecurity_inquiry"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxDocuments_receipt"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxDocuments_inventory"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxDocuments_actor"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxDebt_threshold"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxDisposal_duty"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxDisposal_missingAmount"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxDisposal_order"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxDisposal_noTime"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxDisposal_omission"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxDisposal_actor"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxNonRelease_effects"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards",
+    "theorem": "CnLaw.Semantics.TaxCollection.PropertySafeguards.taxNonRelease_actor"
+  }
+]

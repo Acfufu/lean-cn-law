@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_06_016",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.InspectionReports.refusal_steps_missing"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.InspectionReports.inspection_roles_unconfirmed"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.InspectionReports.inspection_transfer_triggers"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.InspectionReports.joint_inspection_referral_split"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.InspectionReports.transfer_without_receipt"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.InspectionReports.complaint_written_after_check"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.InspectionReports.complaint_referral_conditions"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.InspectionReports.fatal_report_organizer"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.InspectionReports.referral_and_death_review"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.InspectionReports.public_safety_grounds"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.InspectionReports.committee_discovery_duty"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.InspectionReports.committee_identity_unresolved"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "76",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.InspectionReports.safety_reward_routes"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "76",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.InspectionReports.ordinary_hazard_no_reward"
+  }
+]

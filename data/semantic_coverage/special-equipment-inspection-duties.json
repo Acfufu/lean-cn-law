@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_06_022",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.boiler_use_evidence"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.boiler_cleaning_evidence"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.boiler_inspections_independent"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "50",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_agency_entry"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_practitioner_entry"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_entry_separation"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_concurrency_count"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_concurrency_unknown"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_concurrency_edges"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "52",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_work_standards"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_hazard_outcomes"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_hazard_channels"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "54",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_unit_cooperation"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "54",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_cooperation_limits"
+  }
+]

@@ -8,13 +8,34 @@ import CnLaw.Semantics.CivilCommercial.Contracts.PropertyRenewal
 import CnLaw.Semantics.CivilCommercial.Contracts.PropertyTransition
 import CnLaw.Semantics.Shared.StatutoryTimePeriodBridge
 import CnLaw.Semantics.Shared.ComparisonConditions
-import CnLaw.Semantics.CivilCommercial.Company.ReductionRepurchase
-import CnLawNormVerify.ReductionRepurchase
 import CnLawNormVerify.Adapter
+import CnLaw.Semantics.CivilCommercial.Contracts.BrokerReport
+import CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt
+import CnLaw.Semantics.CivilCommercial.Contracts.CommissionDisposal
+import CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay
+import CnLaw.Semantics.CivilCommercial.Contracts.CustodyClaims
+import CnLaw.Semantics.CivilCommercial.Contracts.CustodyNotice
+import CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk
+import CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual
+import CnLaw.Semantics.CivilCommercial.Contracts.FreightDisclosure
+import CnLaw.Semantics.CivilCommercial.Contracts.LeaseHazard
+import CnLaw.Semantics.CivilCommercial.Contracts.LoanExtension
+import CnLaw.Semantics.CivilCommercial.Contracts.LoanProvision
+import CnLaw.Semantics.CivilCommercial.Contracts.MandateLoss
+import CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection
+import CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense
+import CnLaw.Semantics.CivilCommercial.Contracts.SampleSale
+import CnLaw.Semantics.CivilCommercial.Contracts.WarehouseLoss
+import CnLaw.Semantics.CivilCommercial.Contracts.WarehouseUrgency
+import CnLaw.Semantics.CivilCommercial.Contracts.WorkRemedies
+import CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors
+import CnLaw.Semantics.CivilCommercial.Succession.LastLetter
+import CnLaw.Semantics.CivilCommercial.Succession.NonHeirClaim
+import CnLaw.Semantics.CivilCommercial.Succession.RepresentationRelief
+import CnLaw.Semantics.CivilCommercial.Succession.WillPriority
+import CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack
 import CnLawNational.N.CivilCommercial.S001
 import CnLawNational.S.CivilCommercial.S001
-import CnLawNational.N.CivilCommercial.S007
-import CnLawNational.S.CivilCommercial.S007
 
 /-! 按法律归属生成的独立核验入口。 -/
 
@@ -23,12 +44,119 @@ def NormSemanticsPilot.civilCode : CnLawNormVerify.Snapshot :=
 #guard CnLawNormVerify.snapshotMatchesSource NormSemanticsPilot.civilCode CnLawNational.S.CivilCommercial.S001.statute "2021-01-01"
 #guard CnLawNational.S.CivilCommercial.S001.sha256 == "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5"
 
-def NormSemanticsPilot.companyLaw : CnLawNormVerify.Snapshot :=
-  { law := "cn_03_007", edition := "2023-12-29", items := CnLawNational.N.CivilCommercial.S007.items }
-#guard CnLawNormVerify.snapshotMatchesSource NormSemanticsPilot.companyLaw CnLawNational.S.CivilCommercial.S007.statute "2024-07-01"
-#guard CnLawNational.S.CivilCommercial.S007.sha256 == "e424c4b58fe9ef2c6a68fb830244f500894b4df3f3842330f162f7f7434fca34"
-
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",36,0,"2","学校、医疗机构、妇女联合会"],"owners":["CnLaw.Semantics.Social.FamilyViolence.Protection"],"spans":[[0,2],[3,7],[8,13]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",612,0,"1","出卖人就交付的标的物，负有保证第三人对该标的物不享有任何权利的义务，但是法律另有规定的除外。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense"],"spans":[[0,10],[11,33],[34,45]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",613,0,"1","买受人订立合同时知道或者应当知道第三人对买卖的标的物享有权利的，出卖人不承担前条规定的义务。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense"],"spans":[[0,31],[32,45]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",614,0,"1","买受人有确切证据证明第三人对标的物享有权利的，可以中止支付相应的价款，但是出卖人提供适当担保的除外。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense"],"spans":[[0,22],[23,34],[35,49]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",635,0,"1","凭样品买卖的当事人应当封存样品，并可以对样品质量予以说明。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.SampleSale"],"spans":[[0,15],[16,28]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",635,0,"1","凭样品买卖的当事人应当封存样品，并可以对样品质量予以说明。出卖人交付的标的物应当与样品及其说明的质量相同。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.SampleSale"],"spans":[[0,15],[16,28],[29,52]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",635,0,"1","出卖人交付的标的物应当与样品及其说明的质量相同。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.SampleSale"],"spans":[[0,23]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",635,0,"1","并可以对样品质量予以说明。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.SampleSale"],"spans":[[0,12]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",636,0,"1","凭样品买卖的买受人不知道样品有隐蔽瑕疵的，即使交付的标的物与样品相同，出卖人交付的标的物的质量仍然应当符合同种物的通常标准。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.SampleSale"],"spans":[[0,20],[21,34],[35,61]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",671,0,"1","贷款人未按照约定的日期、数额提供借款，造成借款人损失的，应当赔偿损失。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.LoanProvision"],"spans":[[0,18],[19,27],[28,34]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",671,0,"2","借款人未按照约定的日期、数额收取借款的，应当按照约定的日期、数额支付利息。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.LoanProvision"],"spans":[[0,19],[20,36]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",677,0,"1","借款人提前返还借款的，除当事人另有约定外，应当按照实际借款的期间计算利息。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.LoanExtension"],"spans":[[0,10],[11,20],[21,36]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",678,0,"1","借款人可以在还款期限届满前向贷款人申请展期；贷款人同意的，可以展期。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.LoanExtension"],"spans":[[0,21],[22,28],[29,33]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",724,0,"1","有下列情形之一，非因承租人原因致使租赁物无法使用的，承租人可以解除合同："],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.LeaseHazard"],"spans":[[0,7],[8,25],[26,35]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",724,0,"1.1","（一）租赁物被司法机关或者行政机关依法查封、扣押；"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.LeaseHazard"],"spans":[[3,24]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",724,0,"1.2","（二）租赁物权属有争议；"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.LeaseHazard"],"spans":[[3,11]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",724,0,"1.3","（三）租赁物具有违反法律、行政法规关于使用条件的强制性规定情形。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.LeaseHazard"],"spans":[[3,31]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",731,0,"1","租赁物危及承租人的安全或者健康的，即使承租人订立合同时明知该租赁物质量不合格，承租人仍然可以随时解除合同。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.LeaseHazard"],"spans":[[0,16],[17,38],[39,52]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",758,0,"1","当事人约定租赁期限届满租赁物归承租人所有，"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual"],"spans":[[0,20]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",758,0,"1","当事人约定租赁期限届满租赁物归承租人所有，承租人已经支付大部分租金，但是无力支付剩余租金，出租人因此解除合同收回租赁物，收回的租赁物的价值超过承租人欠付的租金以及其他费用的，承租人可以请求相应返还。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual"],"spans":[[0,20],[21,86],[87,98]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",758,0,"1","承租人可以请求相应返还"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual"],"spans":[[0,11]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",758,0,"1","承租人已经支付大部分租金，但是无力支付剩余租金，出租人因此解除合同收回租赁物，收回的租赁物的价值超过承租人欠付的租金以及其他费用的，"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual"],"spans":[[0,65]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",758,0,"2","出租人有权请求承租人给予合理补偿"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual"],"spans":[[0,16]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",758,0,"2","因租赁物毁损、灭失或者附合、混合于他物致使承租人不能返还的，"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual"],"spans":[[0,29]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",758,0,"2","当事人约定租赁期限届满租赁物归出租人所有，"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual"],"spans":[[0,20]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",758,0,"2","当事人约定租赁期限届满租赁物归出租人所有，因租赁物毁损、灭失或者附合、混合于他物致使承租人不能返还的，出租人有权请求承租人给予合理补偿。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual"],"spans":[[0,20],[21,50],[51,67]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",781,0,"1","承揽人交付的工作成果不符合质量要求的，定作人可以合理选择请求承揽人承担修理、重作、减少报酬、赔偿损失等违约责任。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.WorkRemedies"],"spans":[[0,18],[19,55]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",787,0,"1","定作人在承揽人完成工作前可以随时解除合同"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.WorkRemedies"],"spans":[[0,20]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",787,0,"1","定作人在承揽人完成工作前可以随时解除合同，造成承揽人损失的，应当赔偿损失。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.WorkRemedies"],"spans":[[0,20],[21,29],[30,36]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",787,0,"1","造成承揽人损失的，应当赔偿损失。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.WorkRemedies"],"spans":[[0,8],[9,15]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",798,0,"1","发包人没有及时检查的，承包人可以顺延工程日期，并有权请求赔偿停工、窝工等损失。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay"],"spans":[[0,10],[11,38]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",798,0,"1","隐蔽工程在隐蔽以前，承包人应当通知发包人检查。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay"],"spans":[[0,9],[10,22]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",803,0,"1","发包人未按照约定的时间和要求提供原材料、设备、场地、资金、技术资料的，承包人可以顺延工程日期，并有权请求赔偿停工、窝工等损失。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay"],"spans":[[0,34],[35,62]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",804,0,"1","因发包人的原因致使工程中途停建、缓建的，发包人应当采取措施弥补或者减少损失，赔偿承包人因此造成的停工、窝工、倒运、机械设备调迁、材料和构件积压等损失和实际费用。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay"],"spans":[[0,19],[20,79]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",825,0,"1","托运人办理货物运输，应当向承运人准确表明收货人的姓名、名称或者凭指示的收货人，货物的名称、性质、重量、数量，收货地点等有关货物运输的必要情况。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.FreightDisclosure"],"spans":[[0,9],[10,70]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",825,0,"2","因托运人申报不实或者遗漏重要情况，造成承运人损失的，托运人应当承担赔偿责任。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.FreightDisclosure"],"spans":[[0,25],[26,37]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",826,0,"1","货物运输需要办理审批、检验等手续的，托运人应当将办理完有关手续的文件提交承运人。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.FreightDisclosure"],"spans":[[0,17],[18,39]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",858,0,"1","技术开发合同履行过程中，因出现无法克服的技术困难，致使研究开发失败或者部分失败的，该风险由当事人约定；没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，风险由当事人合理分担。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk"],"spans":[[0,40],[41,93]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",858,0,"2","当事人一方发现前款规定的可能致使研究开发失败或者部分失败的情形时，应当及时通知另一方并采取适当措施减少损失；没有及时通知并采取适当措施，致使损失扩大的，应当就扩大的损失承担责任。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk"],"spans":[[0,32],[33,53],[54,88]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",893,0,"1","保管人因此受损失的，除保管人知道或者应当知道且未采取补救措施外，寄存人应当承担赔偿责任。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CustodyNotice"],"spans":[[0,31],[32,43]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",893,0,"1","寄存人交付的保管物有瑕疵或者根据保管物的性质需要采取特殊保管措施的，寄存人应当将有关情况告知保管人。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CustodyNotice"],"spans":[[0,33],[34,49]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",893,0,"1","寄存人未告知，致使保管物受损失的，保管人不承担赔偿责任；"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CustodyNotice"],"spans":[[0,16],[17,27]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",896,0,"1","第三人对保管物主张权利的，除依法对保管物采取保全或者执行措施外，保管人应当履行向寄存人返还保管物的义务。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CustodyClaims"],"spans":[[0,12],[13,31],[32,51]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",896,0,"2","第三人对保管人提起诉讼或者对保管物申请扣押的，保管人应当及时通知寄存人。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CustodyClaims"],"spans":[[0,22],[23,35]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",912,0,"1","保管人发现入库仓储物有变质或者其他损坏的，应当及时通知存货人或者仓单持有人。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.WarehouseUrgency"],"spans":[[0,20],[21,37]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",913,0,"1","但是，事后应当将该情况及时通知存货人或者仓单持有人。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.WarehouseUrgency"],"spans":[[0,2],[3,25]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",913,0,"1","保管人发现入库仓储物有变质或者其他损坏，危及其他仓储物的安全和正常保管的，应当催告存货人或者仓单持有人作出必要的处置。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.WarehouseUrgency"],"spans":[[0,36],[37,58]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",913,0,"1","保管人发现入库仓储物有变质或者其他损坏，危及其他仓储物的安全和正常保管的，应当催告存货人或者仓单持有人作出必要的处置。因情况紧急，保管人可以作出必要的处置；但是，事后应当将该情况及时通知存货人或者仓单持有人。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.WarehouseUrgency"],"spans":[[0,36],[37,58],[59,64],[65,77],[78,80],[81,103]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",913,0,"1","因情况紧急，保管人可以作出必要的处置；但是，事后应当将该情况及时通知存货人或者仓单持有人。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.WarehouseUrgency"],"spans":[[0,5],[6,18],[19,21],[22,44]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",917,0,"1","储存期内，因保管不善造成仓储物毁损、灭失的，保管人应当承担赔偿责任。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.WarehouseLoss"],"spans":[[0,21],[22,33]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",917,0,"1","储存期内，因保管不善造成仓储物毁损、灭失的，保管人应当承担赔偿责任。因仓储物本身的自然性质、包装不符合约定或者超过有效储存期造成仓储物变质、损坏的，保管人不承担赔偿责任。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.WarehouseLoss","CnLaw.Semantics.CivilCommercial.Contracts.WarehouseUrgency"],"spans":[[0,21],[22,33],[34,73],[74,84]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",917,0,"1","因仓储物本身的自然性质、包装不符合约定或者超过有效储存期造成仓储物变质、损坏的，保管人不承担赔偿责任。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.WarehouseLoss"],"spans":[[0,39],[40,50]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",929,0,"1","无偿的委托合同，因受托人的故意或者重大过失造成委托人损失的，委托人可以请求赔偿损失。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.MandateLoss"],"spans":[[0,29],[30,41]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",929,0,"1","有偿的委托合同，因受托人的过错造成委托人损失的，委托人可以请求赔偿损失。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.MandateLoss"],"spans":[[0,23],[24,35]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",929,0,"1","有偿的委托合同，因受托人的过错造成委托人损失的，委托人可以请求赔偿损失。无偿的委托合同，因受托人的故意或者重大过失造成委托人损失的，委托人可以请求赔偿损失。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.MandateLoss"],"spans":[[0,23],[24,35],[36,65],[66,77]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",929,0,"2","受托人超越权限造成委托人损失的，应当赔偿损失。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.MandateLoss"],"spans":[[0,15],[16,22]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",930,0,"1","受托人处理委托事务时，因不可归责于自己的事由受到损失的，可以向委托人请求赔偿损失。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.MandateLoss"],"spans":[[0,27],[28,40]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",939,0,"1","建设单位依法与物业服务人订立的前期物业服务合同，以及业主委员会与业主大会依法选聘的物业服务人订立的物业服务合同，对业主具有法律约束力。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyBinding"],"spans":[[0,4],[26,31]],"unmappedClauses":[]}
 
@@ -44,11 +172,93 @@ def NormSemanticsPilot.companyLaw : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",943,0,"1","物业服务人应当定期将服务的事项、负责人员、质量要求、收费项目、收费标准、履行情况，以及维修资金使用情况、业主共有部分的经营与收益情况等以合理方式向业主公开并向业主大会、业主委员会报告。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation"],"spans":[[10,15],[16,20],[21,25],[26,30],[31,35],[36,40],[43,51],[52,66],[73,77],[79,83],[84,91]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",944,0,"1","业主应当按照约定向物业服务人支付物业费。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection"],"spans":[[0,19]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",944,0,"1","物业服务人已经按照约定和有关规定提供服务的，业主不得以未接受或者无需接受相关物业服务为由拒绝支付物业费。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection"],"spans":[[0,21],[22,51]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",944,0,"2","业主违反约定逾期不支付物业费的，物业服务人可以催告其在合理期限内支付；"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection"],"spans":[[0,15],[16,34]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",944,0,"2","合理期限届满仍不支付的，物业服务人可以提起诉讼或者申请仲裁。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection"],"spans":[[0,11],[12,29]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",944,0,"3","物业服务人不得采取停止供电、供水、供热、供燃气等方式催交物业费。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection"],"spans":[[0,31]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",946,0,"1","业主依照法定程序共同决定解聘物业服务人的，可以解除物业服务合同。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt"],"spans":[[0,20],[21,31]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",946,0,"1","决定解聘的，应当提前六十日书面通知物业服务人，但是合同对通知期限另有约定的除外。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt"],"spans":[[0,5],[6,22],[23,39]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",946,0,"2","依据前款规定解除合同造成物业服务人损失的，除不可归责于业主的事由外，业主应当赔偿损失。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt"],"spans":[[0,33],[34,42]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",947,0,"2","物业服务期限届满前，物业服务人不同意续聘的，应当在合同期限届满前九十日书面通知业主或者业主委员会，但是合同对通知期限另有约定的除外。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyRenewal"],"spans":[[32,35],[39,41],[43,48],[51,62]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",948,0,"1","物业服务期限届满后，业主没有依法作出续聘或者另聘物业服务人的决定，物业服务人继续提供物业服务的，原物业服务合同继续有效，但是服务期限为不定期。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyRenewal"],"spans":[[18,20],[22,29]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",949,0,"1","物业服务合同终止的，原物业服务人应当在约定期限或者合理期限内退出物业服务区域，将物业服务用房、相关设施、物业服务所必需的相关资料等交还给业主委员会、决定自行管理的业主或者其指定的人，配合新物业服务人做好交接工作，并如实告知物业的使用和管理状况。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt"],"spans":[[0,9],[10,121]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",949,0,"2","原物业服务人违反前款规定的，不得请求业主支付物业服务合同终止后的物业费"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt"],"spans":[[0,13],[14,35]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",949,0,"2","造成业主损失的，应当赔偿损失。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt"],"spans":[[0,7],[8,14]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",950,0,"1","物业服务合同终止后，在业主或者业主大会选聘的新物业服务人或者决定自行管理的业主接管之前，原物业服务人应当继续处理物业服务事项，并可以请求业主支付该期间的物业费。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyTransition"],"spans":[[11,28],[30,39]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",953,0,"1","行纪人占有委托物的，应当妥善保管委托物。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CommissionDisposal"],"spans":[[0,9],[10,19]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",954,0,"1","不能与委托人及时取得联系的，行纪人可以合理处分。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CommissionDisposal"],"spans":[[0,13],[14,23]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",954,0,"1","委托物交付给行纪人时有瑕疵或者容易腐烂、变质的，经委托人同意，行纪人可以处分该物"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CommissionDisposal"],"spans":[[0,23],[24,30],[31,40]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",954,0,"1","委托物交付给行纪人时有瑕疵或者容易腐烂、变质的，经委托人同意，行纪人可以处分该物；不能与委托人及时取得联系的，行纪人可以合理处分。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.CommissionDisposal"],"spans":[[0,23],[24,30],[31,40],[41,54],[55,64]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",962,0,"1","中介人应当就有关订立合同的事项向委托人如实报告。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.BrokerReport"],"spans":[[0,23]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",962,0,"2","中介人故意隐瞒与订立合同有关的重要事实或者提供虚假情况，损害委托人利益的，不得请求支付报酬"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.BrokerReport"],"spans":[[0,36],[37,45]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",962,0,"2","并应当承担赔偿责任。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.BrokerReport"],"spans":[[0,9]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1128,0,"1","被继承人的子女先于被继承人死亡的，由被继承人的子女的直系晚辈血亲代位继承。"],"owners":["CnLaw.Semantics.CivilCommercial.Succession.RepresentationRelief"],"spans":[[0,16],[17,36]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1128,0,"2","被继承人的兄弟姐妹先于被继承人死亡的，由被继承人的兄弟姐妹的子女代位继承。"],"owners":["CnLaw.Semantics.CivilCommercial.Succession.RepresentationRelief"],"spans":[[0,18],[19,36]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1128,0,"3","代位继承人一般只能继承被代位继承人有权继承的遗产份额。"],"owners":["CnLaw.Semantics.CivilCommercial.Succession.RepresentationRelief"],"spans":[[0,26]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1129,0,"1","丧偶儿媳对公婆，丧偶女婿对岳父母，尽了主要赡养义务的，作为第一顺序继承人。"],"owners":["CnLaw.Semantics.CivilCommercial.Succession.RepresentationRelief"],"spans":[[0,7],[8,16],[17,26],[27,36]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1130,0,"1","同一顺序继承人继承遗产的份额，一般应当均等。"],"owners":["CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors"],"spans":[[0,14],[15,21]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1130,0,"2","对生活有特殊困难又缺乏劳动能力的继承人，分配遗产时，应当予以照顾。"],"owners":["CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors"],"spans":[[0,19],[20,25],[26,32]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1130,0,"3","对被继承人尽了主要扶养义务或者与被继承人共同生活的继承人，分配遗产时，可以多分。"],"owners":["CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors"],"spans":[[0,28],[29,34],[35,39]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1130,0,"4","有扶养能力和有扶养条件的继承人，不尽扶养义务的，分配遗产时，应当不分或者少分。"],"owners":["CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors"],"spans":[[0,15],[16,23],[24,29],[30,38]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1130,0,"5","继承人协商同意的，也可以不均等。"],"owners":["CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors"],"spans":[[0,8],[9,15]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1131,0,"1","对继承人以外的依靠被继承人扶养的人，或者继承人以外的对被继承人扶养较多的人，可以分给适当的遗产。"],"owners":["CnLaw.Semantics.CivilCommercial.Succession.NonHeirClaim"],"spans":[[0,17],[18,37],[38,47]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1134,0,"1","自书遗嘱由遗嘱人亲笔书写，签名，注明年、月、日。"],"owners":["CnLaw.Semantics.CivilCommercial.Succession.LastLetter"],"spans":[[0,12],[13,15],[16,23]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1142,0,"1","遗嘱人可以撤回、变更自己所立的遗嘱。"],"owners":["CnLaw.Semantics.CivilCommercial.Succession.WillPriority"],"spans":[[0,17]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1142,0,"2","立遗嘱后，遗嘱人实施与遗嘱内容相反的民事法律行为的，视为对遗嘱相关内容的撤回。"],"owners":["CnLaw.Semantics.CivilCommercial.Succession.WillPriority"],"spans":[[0,4],[5,25],[26,38]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1142,0,"3","立有数份遗嘱，内容相抵触的，以最后的遗嘱为准。"],"owners":["CnLaw.Semantics.CivilCommercial.Succession.WillPriority"],"spans":[[0,13],[14,22]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1199,0,"1","无民事行为能力人在幼儿园、学校或者其他教育机构学习、生活期间受到人身损害的，幼儿园、学校或者其他教育机构应当承担侵权责任；但是，能够证明尽到教育、管理职责的，不承担侵权责任。"],"owners":["CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack"],"spans":[[0,37],[38,60],[61,63],[64,78],[79,86]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1200,0,"1","限制民事行为能力人在学校或者其他教育机构学习、生活期间受到人身损害，学校或者其他教育机构未尽到教育、管理职责的，应当承担侵权责任。"],"owners":["CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack"],"spans":[[0,33],[34,55],[56,64]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1201,0,"1","可以向第三人追偿"],"owners":["CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack"],"spans":[[0,8]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1201,0,"1","幼儿园、学校或者其他教育机构承担补充责任后，"],"owners":["CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack"],"spans":[[0,21]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1201,0,"1","幼儿园、学校或者其他教育机构未尽到管理职责的"],"owners":["CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack"],"spans":[[0,14]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1201,0,"1","或者限制民事行为能力人在幼儿园、学校或者其他教育机构学习、生活期间，受到幼儿园、学校或者其他教育机构以外的第三人人身损害的，"],"owners":["CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack"],"spans":[[0,2],[11,33],[34,61]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1201,0,"1","无民事行为能力人或者限制民事行为能力人在幼儿园、学校或者其他教育机构学习、生活期间，受到幼儿园、学校或者其他教育机构以外的第三人人身损害的，由第三人承担侵权责任；幼儿园、学校或者其他教育机构未尽到管理职责的，承担相应的补充责任。幼儿园、学校或者其他教育机构承担补充责任后，可以向第三人追偿。"],"owners":["CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack"],"spans":[[0,41],[42,69],[70,80],[81,103],[104,113],[114,135],[136,144]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1201,0,"1","未尽到管理职责的，承担相应的补充责任"],"owners":["CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack"],"spans":[[0,8],[9,18]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",1201,0,"1","由第三人承担侵权责任"],"owners":["CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack"],"spans":[[0,10]],"unmappedClauses":[]}
 
 section
 /-! Local #1023 pilot. Only this test imports both libraries.
@@ -285,17 +495,626 @@ theorem art194_exact_calendar_and_residual_witness :
 end NormSemanticsPilot.ExactTimePeriod
 end
 
-#guard (fun results : List Bool => !results.isEmpty && results.all id)
-  (CnLaw.Semantics.CompanyLaw.ReductionRepurchase.timesBindingReview
-    CnLaw.Semantics.CompanyLaw.ReductionRepurchase.timesBinding
-    NormSemanticsPilot.companyLaw)
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.BrokerReport","key":["cn_03_001","2020-05-28",962,0,"1","中介人应当就有关订立合同的事项向委托人如实报告。","List CnLaw.Semantics.BrokerReport.BrokerReportNormClause","enumeration"]}
 
 #guard (fun results : List Bool => !results.isEmpty && results.all id)
-  (CnLaw.Semantics.CompanyLaw.ReductionRepurchase.votesBindingReview
-    CnLaw.Semantics.CompanyLaw.ReductionRepurchase.votesBinding
-    NormSemanticsPilot.companyLaw)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.BrokerReport.art962P1Clauses
+    CnLaw.Semantics.BrokerReport.art962P1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.BrokerReport","key":["cn_03_001","2020-05-28",962,0,"2","中介人故意隐瞒与订立合同有关的重要事实或者提供虚假情况，损害委托人利益的，不得请求支付报酬","List CnLaw.Semantics.BrokerReport.BrokerReportNormClause","enumeration"]}
 
 #guard (fun results : List Bool => !results.isEmpty && results.all id)
-  (CnLaw.Semantics.CompanyLaw.ReductionRepurchase.documentedBindingReview
-    CnLaw.Semantics.CompanyLaw.ReductionRepurchase.documentedBinding
-    NormSemanticsPilot.companyLaw)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.BrokerReport.art962P2FeeClauses
+    CnLaw.Semantics.BrokerReport.art962P2FeeProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.BrokerReport","key":["cn_03_001","2020-05-28",962,0,"2","并应当承担赔偿责任。","List CnLaw.Semantics.BrokerReport.BrokerReportNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.BrokerReport.art962P2DamagesClauses
+    CnLaw.Semantics.BrokerReport.art962P2DamagesProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt","key":["cn_03_001","2020-05-28",946,0,"1","业主依照法定程序共同决定解聘物业服务人的，可以解除物业服务合同。","List CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.PropertyMgmtTerminationNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art946P1TerminateClauses
+    CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art946P1TerminateProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt","key":["cn_03_001","2020-05-28",949,0,"2","造成业主损失的，应当赔偿损失。","List CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.PropertyMgmtTerminationNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art949P2DamagesClauses
+    CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art949P2DamagesProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt","key":["cn_03_001","2020-05-28",949,0,"1","物业服务合同终止的，原物业服务人应当在约定期限或者合理期限内退出物业服务区域，将物业服务用房、相关设施、物业服务所必需的相关资料等交还给业主委员会、决定自行管理的业主或者其指定的人，配合新物业服务人做好交接工作，并如实告知物业的使用和管理状况。","List CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.PropertyMgmtTerminationNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art949P1Clauses
+    CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art949P1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt","key":["cn_03_001","2020-05-28",946,0,"1","决定解聘的，应当提前六十日书面通知物业服务人，但是合同对通知期限另有约定的除外。","List CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.PropertyMgmtTerminationNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art946P1NoticeClauses
+    CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art946P1NoticeProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt","key":["cn_03_001","2020-05-28",949,0,"2","原物业服务人违反前款规定的，不得请求业主支付物业服务合同终止后的物业费","List CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.PropertyMgmtTerminationNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art949P2FeeClauses
+    CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art949P2FeeProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt","key":["cn_03_001","2020-05-28",946,0,"2","依据前款规定解除合同造成物业服务人损失的，除不可归责于业主的事由外，业主应当赔偿损失。","List CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.PropertyMgmtTerminationNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art946P2Clauses
+    CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art946P2Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CommissionDisposal","key":["cn_03_001","2020-05-28",954,0,"1","不能与委托人及时取得联系的，行纪人可以合理处分。","List CnLaw.Semantics.CommissionDisposal.CommissionNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CommissionDisposal.art954r1Clauses
+    CnLaw.Semantics.CommissionDisposal.art954r1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CommissionDisposal","key":["cn_03_001","2020-05-28",954,0,"1","委托物交付给行纪人时有瑕疵或者容易腐烂、变质的，经委托人同意，行纪人可以处分该物","List CnLaw.Semantics.CommissionDisposal.CommissionNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CommissionDisposal.art954r0Clauses
+    CnLaw.Semantics.CommissionDisposal.art954r0Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CommissionDisposal","key":["cn_03_001","2020-05-28",953,0,"1","行纪人占有委托物的，应当妥善保管委托物。","List CnLaw.Semantics.CommissionDisposal.CommissionNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CommissionDisposal.art953Clauses
+    CnLaw.Semantics.CommissionDisposal.art953Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay","key":["cn_03_001","2020-05-28",804,0,"1","因发包人的原因致使工程中途停建、缓建的，发包人应当采取措施弥补或者减少损失，赔偿承包人因此造成的停工、窝工、倒运、机械设备调迁、材料和构件积压等损失和实际费用。","List CnLaw.Semantics.ConstructionDelay.ConstructionDelayNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.ConstructionDelay.art804Clauses
+    CnLaw.Semantics.ConstructionDelay.art804Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay","key":["cn_03_001","2020-05-28",798,0,"1","隐蔽工程在隐蔽以前，承包人应当通知发包人检查。","List CnLaw.Semantics.ConstructionDelay.ConstructionDelayNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.ConstructionDelay.art798NoticeClauses
+    CnLaw.Semantics.ConstructionDelay.art798NoticeProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay","key":["cn_03_001","2020-05-28",798,0,"1","发包人没有及时检查的，承包人可以顺延工程日期，并有权请求赔偿停工、窝工等损失。","List CnLaw.Semantics.ConstructionDelay.ConstructionDelayNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.ConstructionDelay.art798RemediesClauses
+    CnLaw.Semantics.ConstructionDelay.art798RemediesProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay","key":["cn_03_001","2020-05-28",803,0,"1","发包人未按照约定的时间和要求提供原材料、设备、场地、资金、技术资料的，承包人可以顺延工程日期，并有权请求赔偿停工、窝工等损失。","List CnLaw.Semantics.ConstructionDelay.ConstructionDelayNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.ConstructionDelay.art803Clauses
+    CnLaw.Semantics.ConstructionDelay.art803Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CustodyClaims","key":["cn_03_001","2020-05-28",896,0,"1","第三人对保管物主张权利的，除依法对保管物采取保全或者执行措施外，保管人应当履行向寄存人返还保管物的义务。","List CnLaw.Semantics.CustodyClaims.Art896NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CustodyClaims.art896p1Clauses
+    CnLaw.Semantics.CustodyClaims.art896p1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CustodyClaims","key":["cn_03_001","2020-05-28",896,0,"2","第三人对保管人提起诉讼或者对保管物申请扣押的，保管人应当及时通知寄存人。","List CnLaw.Semantics.CustodyClaims.Art896NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CustodyClaims.art896p2Clauses
+    CnLaw.Semantics.CustodyClaims.art896p2Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CustodyNotice","key":["cn_03_001","2020-05-28",893,0,"1","保管人因此受损失的，除保管人知道或者应当知道且未采取补救措施外，寄存人应当承担赔偿责任。","List CnLaw.Semantics.CustodyNotice.CustodyNoticeNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CustodyNotice.art893LiabilityClauses
+    CnLaw.Semantics.CustodyNotice.art893LiabilityProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CustodyNotice","key":["cn_03_001","2020-05-28",893,0,"1","寄存人未告知，致使保管物受损失的，保管人不承担赔偿责任；","List CnLaw.Semantics.CustodyNotice.CustodyNoticeNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CustodyNotice.art893ExemptionClauses
+    CnLaw.Semantics.CustodyNotice.art893ExemptionProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CustodyNotice","key":["cn_03_001","2020-05-28",893,0,"1","寄存人交付的保管物有瑕疵或者根据保管物的性质需要采取特殊保管措施的，寄存人应当将有关情况告知保管人。","List CnLaw.Semantics.CustodyNotice.CustodyNoticeNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CustodyNotice.art893DisclosureClauses
+    CnLaw.Semantics.CustodyNotice.art893DisclosureProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk","key":["cn_03_001","2020-05-28",858,0,"2","当事人一方发现前款规定的可能致使研究开发失败或者部分失败的情形时，应当及时通知另一方并采取适当措施减少损失；没有及时通知并采取适当措施，致使损失扩大的，应当就扩大的损失承担责任。","List CnLaw.Semantics.DevelopmentRisk.DevelopmentRiskNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.DevelopmentRisk.art858P2Clauses
+    CnLaw.Semantics.DevelopmentRisk.art858P2Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk","key":["cn_03_001","2020-05-28",858,0,"1","技术开发合同履行过程中，因出现无法克服的技术困难，致使研究开发失败或者部分失败的，该风险由当事人约定；没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，风险由当事人合理分担。","List CnLaw.Semantics.DevelopmentRisk.DevelopmentRiskNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.DevelopmentRisk.art858P1Clauses
+    CnLaw.Semantics.DevelopmentRisk.art858P1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual","key":["cn_03_001","2020-05-28",758,0,"2","出租人有权请求承租人给予合理补偿","List CnLaw.Semantics.FinanceLeaseResidual.Art758NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.FinanceLeaseResidual.art758p2Clauses
+    CnLaw.Semantics.FinanceLeaseResidual.art758p2Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual","key":["cn_03_001","2020-05-28",758,0,"1","承租人可以请求相应返还","List CnLaw.Semantics.FinanceLeaseResidual.Art758NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.FinanceLeaseResidual.art758p1Clauses
+    CnLaw.Semantics.FinanceLeaseResidual.art758p1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.FreightDisclosure","key":["cn_03_001","2020-05-28",826,0,"1","货物运输需要办理审批、检验等手续的，托运人应当将办理完有关手续的文件提交承运人。","List CnLaw.Semantics.FreightDisclosure.FreightDisclosureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.FreightDisclosure.art826Clauses
+    CnLaw.Semantics.FreightDisclosure.art826Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.FreightDisclosure","key":["cn_03_001","2020-05-28",825,0,"2","因托运人申报不实或者遗漏重要情况，造成承运人损失的，托运人应当承担赔偿责任。","List CnLaw.Semantics.FreightDisclosure.FreightDisclosureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.FreightDisclosure.art825P2Clauses
+    CnLaw.Semantics.FreightDisclosure.art825P2Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.FreightDisclosure","key":["cn_03_001","2020-05-28",825,0,"1","托运人办理货物运输，应当向承运人准确表明收货人的姓名、名称或者凭指示的收货人，货物的名称、性质、重量、数量，收货地点等有关货物运输的必要情况。","List CnLaw.Semantics.FreightDisclosure.FreightDisclosureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.FreightDisclosure.art825P1Clauses
+    CnLaw.Semantics.FreightDisclosure.art825P1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.LeaseHazard","key":["cn_03_001","2020-05-28",731,0,"1","租赁物危及承租人的安全或者健康的，即使承租人订立合同时明知该租赁物质量不合格，承租人仍然可以随时解除合同。","List CnLaw.Semantics.LeaseHazard.LeaseHazardNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.LeaseHazard.art731Clauses
+    CnLaw.Semantics.LeaseHazard.art731Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.LeaseHazard","key":["cn_03_001","2020-05-28",724,0,"1","有下列情形之一，非因承租人原因致使租赁物无法使用的，承租人可以解除合同：","List CnLaw.Semantics.LeaseHazard.LeaseHazardNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.LeaseHazard.art724p1Clauses
+    CnLaw.Semantics.LeaseHazard.art724p1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.LoanExtension","key":["cn_03_001","2020-05-28",677,0,"1","借款人提前返还借款的，除当事人另有约定外，应当按照实际借款的期间计算利息。","List CnLaw.Semantics.LoanExtension.LoanExtensionNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.LoanExtension.art677Clauses
+    CnLaw.Semantics.LoanExtension.art677Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.LoanExtension","key":["cn_03_001","2020-05-28",678,0,"1","借款人可以在还款期限届满前向贷款人申请展期；贷款人同意的，可以展期。","List CnLaw.Semantics.LoanExtension.LoanExtensionNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.LoanExtension.art678Clauses
+    CnLaw.Semantics.LoanExtension.art678Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.LoanProvision","key":["cn_03_001","2020-05-28",671,0,"1","贷款人未按照约定的日期、数额提供借款，造成借款人损失的，应当赔偿损失。","List CnLaw.Semantics.LoanProvision.Art671NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.LoanProvision.art671p1Clauses
+    CnLaw.Semantics.LoanProvision.art671p1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.LoanProvision","key":["cn_03_001","2020-05-28",671,0,"2","借款人未按照约定的日期、数额收取借款的，应当按照约定的日期、数额支付利息。","List CnLaw.Semantics.LoanProvision.Art671NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.LoanProvision.art671p2Clauses
+    CnLaw.Semantics.LoanProvision.art671p2Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.MandateLoss","key":["cn_03_001","2020-05-28",929,0,"2","受托人超越权限造成委托人损失的，应当赔偿损失。","List CnLaw.Semantics.MandateLoss.MandateLossNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.MandateLoss.art929P2Clauses
+    CnLaw.Semantics.MandateLoss.art929P2Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.MandateLoss","key":["cn_03_001","2020-05-28",930,0,"1","受托人处理委托事务时，因不可归责于自己的事由受到损失的，可以向委托人请求赔偿损失。","List CnLaw.Semantics.MandateLoss.MandateLossNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.MandateLoss.art930Clauses
+    CnLaw.Semantics.MandateLoss.art930Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.MandateLoss","key":["cn_03_001","2020-05-28",929,0,"1","无偿的委托合同，因受托人的故意或者重大过失造成委托人损失的，委托人可以请求赔偿损失。","List CnLaw.Semantics.MandateLoss.MandateLossNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.MandateLoss.art929P1GratuitousClauses
+    CnLaw.Semantics.MandateLoss.art929P1GratuitousProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.MandateLoss","key":["cn_03_001","2020-05-28",929,0,"1","有偿的委托合同，因受托人的过错造成委托人损失的，委托人可以请求赔偿损失。","List CnLaw.Semantics.MandateLoss.MandateLossNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.MandateLoss.art929P1PaidClauses
+    CnLaw.Semantics.MandateLoss.art929P1PaidProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection","key":["cn_03_001","2020-05-28",944,0,"2","合理期限届满仍不支付的，物业服务人可以提起诉讼或者申请仲裁。","List CnLaw.Semantics.PropertyFeeCollection.PropertyFeeNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PropertyFeeCollection.art944P2SuitClauses
+    CnLaw.Semantics.PropertyFeeCollection.art944P2SuitProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection","key":["cn_03_001","2020-05-28",944,0,"2","业主违反约定逾期不支付物业费的，物业服务人可以催告其在合理期限内支付；","List CnLaw.Semantics.PropertyFeeCollection.PropertyFeeNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PropertyFeeCollection.art944P2DemandClauses
+    CnLaw.Semantics.PropertyFeeCollection.art944P2DemandProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection","key":["cn_03_001","2020-05-28",944,0,"1","业主应当按照约定向物业服务人支付物业费。","List CnLaw.Semantics.PropertyFeeCollection.PropertyFeeNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PropertyFeeCollection.art944P1PayClauses
+    CnLaw.Semantics.PropertyFeeCollection.art944P1PayProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection","key":["cn_03_001","2020-05-28",944,0,"3","物业服务人不得采取停止供电、供水、供热、供燃气等方式催交物业费。","List CnLaw.Semantics.PropertyFeeCollection.PropertyFeeNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PropertyFeeCollection.art944P3Clauses
+    CnLaw.Semantics.PropertyFeeCollection.art944P3Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection","key":["cn_03_001","2020-05-28",944,0,"1","物业服务人已经按照约定和有关规定提供服务的，业主不得以未接受或者无需接受相关物业服务为由拒绝支付物业费。","List CnLaw.Semantics.PropertyFeeCollection.PropertyFeeNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PropertyFeeCollection.art944P1RefusalClauses
+    CnLaw.Semantics.PropertyFeeCollection.art944P1RefusalProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense","key":["cn_03_001","2020-05-28",613,0,"1","买受人订立合同时知道或者应当知道第三人对买卖的标的物享有权利的，出卖人不承担前条规定的义务。","List CnLaw.Semantics.SaleTitleDefense.SaleTitleNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SaleTitleDefense.art613Clauses
+    CnLaw.Semantics.SaleTitleDefense.art613Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense","key":["cn_03_001","2020-05-28",614,0,"1","买受人有确切证据证明第三人对标的物享有权利的，可以中止支付相应的价款，但是出卖人提供适当担保的除外。","List CnLaw.Semantics.SaleTitleDefense.SaleTitleNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SaleTitleDefense.art614Clauses
+    CnLaw.Semantics.SaleTitleDefense.art614Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense","key":["cn_03_001","2020-05-28",612,0,"1","出卖人就交付的标的物，负有保证第三人对该标的物不享有任何权利的义务，但是法律另有规定的除外。","List CnLaw.Semantics.SaleTitleDefense.SaleTitleNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SaleTitleDefense.art612Clauses
+    CnLaw.Semantics.SaleTitleDefense.art612Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.SampleSale","key":["cn_03_001","2020-05-28",635,0,"1","出卖人交付的标的物应当与样品及其说明的质量相同。","List CnLaw.Semantics.SampleSale.SampleSaleNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SampleSale.art635r2Clauses
+    CnLaw.Semantics.SampleSale.art635r2Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.SampleSale","key":["cn_03_001","2020-05-28",636,0,"1","凭样品买卖的买受人不知道样品有隐蔽瑕疵的，即使交付的标的物与样品相同，出卖人交付的标的物的质量仍然应当符合同种物的通常标准。","List CnLaw.Semantics.SampleSale.SampleSaleNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SampleSale.art636Clauses
+    CnLaw.Semantics.SampleSale.art636Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.SampleSale","key":["cn_03_001","2020-05-28",635,0,"1","并可以对样品质量予以说明。","List CnLaw.Semantics.SampleSale.SampleSaleNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SampleSale.art635r1Clauses
+    CnLaw.Semantics.SampleSale.art635r1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.SampleSale","key":["cn_03_001","2020-05-28",635,0,"1","凭样品买卖的当事人应当封存样品，并可以对样品质量予以说明。","List CnLaw.Semantics.SampleSale.SampleSaleNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SampleSale.art635r0Clauses
+    CnLaw.Semantics.SampleSale.art635r0Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.WarehouseLoss","key":["cn_03_001","2020-05-28",917,0,"1","储存期内，因保管不善造成仓储物毁损、灭失的，保管人应当承担赔偿责任。","List CnLaw.Semantics.WarehouseLoss.Art917NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.WarehouseLoss.art917r0Clauses
+    CnLaw.Semantics.WarehouseLoss.art917r0Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.WarehouseLoss","key":["cn_03_001","2020-05-28",917,0,"1","因仓储物本身的自然性质、包装不符合约定或者超过有效储存期造成仓储物变质、损坏的，保管人不承担赔偿责任。","List CnLaw.Semantics.WarehouseLoss.Art917NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.WarehouseLoss.art917r1Clauses
+    CnLaw.Semantics.WarehouseLoss.art917r1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.WarehouseUrgency","key":["cn_03_001","2020-05-28",913,0,"1","保管人发现入库仓储物有变质或者其他损坏，危及其他仓储物的安全和正常保管的，应当催告存货人或者仓单持有人作出必要的处置。","List CnLaw.Semantics.WarehouseUrgency.WarehouseUrgencyNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.WarehouseUrgency.art913r0Clauses
+    CnLaw.Semantics.WarehouseUrgency.art913r0Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.WarehouseUrgency","key":["cn_03_001","2020-05-28",912,0,"1","保管人发现入库仓储物有变质或者其他损坏的，应当及时通知存货人或者仓单持有人。","List CnLaw.Semantics.WarehouseUrgency.WarehouseUrgencyNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.WarehouseUrgency.art912Clauses
+    CnLaw.Semantics.WarehouseUrgency.art912Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.WarehouseUrgency","key":["cn_03_001","2020-05-28",913,0,"1","因情况紧急，保管人可以作出必要的处置；但是，事后应当将该情况及时通知存货人或者仓单持有人。","List CnLaw.Semantics.WarehouseUrgency.WarehouseUrgencyNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.WarehouseUrgency.art913r1Clauses
+    CnLaw.Semantics.WarehouseUrgency.art913r1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.WarehouseUrgency","key":["cn_03_001","2020-05-28",913,0,"1","但是，事后应当将该情况及时通知存货人或者仓单持有人。","List CnLaw.Semantics.WarehouseUrgency.WarehouseUrgencyNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.WarehouseUrgency.art913r2Clauses
+    CnLaw.Semantics.WarehouseUrgency.art913r2Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.WorkRemedies","key":["cn_03_001","2020-05-28",787,0,"1","定作人在承揽人完成工作前可以随时解除合同","List CnLaw.Semantics.WorkRemedies.WorkRemediesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.WorkRemedies.art787r0Clauses
+    CnLaw.Semantics.WorkRemedies.art787r0Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.WorkRemedies","key":["cn_03_001","2020-05-28",787,0,"1","造成承揽人损失的，应当赔偿损失。","List CnLaw.Semantics.WorkRemedies.WorkRemediesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.WorkRemedies.art787r1Clauses
+    CnLaw.Semantics.WorkRemedies.art787r1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.WorkRemedies","key":["cn_03_001","2020-05-28",781,0,"1","承揽人交付的工作成果不符合质量要求的，定作人可以合理选择请求承揽人承担修理、重作、减少报酬、赔偿损失等违约责任。","List CnLaw.Semantics.WorkRemedies.WorkRemediesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.WorkRemedies.art781Clauses
+    CnLaw.Semantics.WorkRemedies.art781Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors","key":["cn_03_001","2020-05-28",1130,0,"4","有扶养能力和有扶养条件的继承人，不尽扶养义务的，分配遗产时，应当不分或者少分。","List CnLaw.Semantics.HeirShareFactors.Art1130NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.HeirShareFactors.art1130p4Clauses
+    CnLaw.Semantics.HeirShareFactors.art1130p4Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors","key":["cn_03_001","2020-05-28",1130,0,"1","同一顺序继承人继承遗产的份额，一般应当均等。","List CnLaw.Semantics.HeirShareFactors.Art1130NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.HeirShareFactors.art1130p1Clauses
+    CnLaw.Semantics.HeirShareFactors.art1130p1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors","key":["cn_03_001","2020-05-28",1130,0,"2","对生活有特殊困难又缺乏劳动能力的继承人，分配遗产时，应当予以照顾。","List CnLaw.Semantics.HeirShareFactors.Art1130NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.HeirShareFactors.art1130p2Clauses
+    CnLaw.Semantics.HeirShareFactors.art1130p2Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors","key":["cn_03_001","2020-05-28",1130,0,"3","对被继承人尽了主要扶养义务或者与被继承人共同生活的继承人，分配遗产时，可以多分。","List CnLaw.Semantics.HeirShareFactors.Art1130NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.HeirShareFactors.art1130p3Clauses
+    CnLaw.Semantics.HeirShareFactors.art1130p3Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors","key":["cn_03_001","2020-05-28",1130,0,"5","继承人协商同意的，也可以不均等。","List CnLaw.Semantics.HeirShareFactors.Art1130NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.HeirShareFactors.art1130p5Clauses
+    CnLaw.Semantics.HeirShareFactors.art1130p5Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Succession.LastLetter","key":["cn_03_001","2020-05-28",1134,0,"1","自书遗嘱由遗嘱人亲笔书写，签名，注明年、月、日。","List CnLaw.Semantics.LastLetter.Art1134NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.LastLetter.art1134Clauses
+    CnLaw.Semantics.LastLetter.art1134Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Succession.NonHeirClaim","key":["cn_03_001","2020-05-28",1131,0,"1","对继承人以外的依靠被继承人扶养的人，或者继承人以外的对被继承人扶养较多的人，可以分给适当的遗产。","List CnLaw.Semantics.Succession.NonHeirClaim.Art1131NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Succession.NonHeirClaim.art1131Clauses
+    CnLaw.Semantics.Succession.NonHeirClaim.art1131Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Succession.RepresentationRelief","key":["cn_03_001","2020-05-28",1128,0,"1","被继承人的子女先于被继承人死亡的，由被继承人的子女的直系晚辈血亲代位继承。","List CnLaw.Semantics.Succession.RepresentationRelief.SuccessionRepClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Succession.RepresentationRelief.art1128p1Clauses
+    CnLaw.Semantics.Succession.RepresentationRelief.art1128p1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Succession.RepresentationRelief","key":["cn_03_001","2020-05-28",1128,0,"3","代位继承人一般只能继承被代位继承人有权继承的遗产份额。","List CnLaw.Semantics.Succession.RepresentationRelief.SuccessionRepClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Succession.RepresentationRelief.art1128p3Clauses
+    CnLaw.Semantics.Succession.RepresentationRelief.art1128p3Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Succession.RepresentationRelief","key":["cn_03_001","2020-05-28",1128,0,"2","被继承人的兄弟姐妹先于被继承人死亡的，由被继承人的兄弟姐妹的子女代位继承。","List CnLaw.Semantics.Succession.RepresentationRelief.SuccessionRepClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Succession.RepresentationRelief.art1128p2Clauses
+    CnLaw.Semantics.Succession.RepresentationRelief.art1128p2Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Succession.RepresentationRelief","key":["cn_03_001","2020-05-28",1129,0,"1","丧偶儿媳对公婆，丧偶女婿对岳父母，尽了主要赡养义务的，作为第一顺序继承人。","List CnLaw.Semantics.Succession.RepresentationRelief.SuccessionRepClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Succession.RepresentationRelief.art1129Clauses
+    CnLaw.Semantics.Succession.RepresentationRelief.art1129Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Succession.WillPriority","key":["cn_03_001","2020-05-28",1142,0,"1","遗嘱人可以撤回、变更自己所立的遗嘱。","List CnLaw.Semantics.WillPriority.Art1142NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.WillPriority.art1142p1Clauses
+    CnLaw.Semantics.WillPriority.art1142p1Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Succession.WillPriority","key":["cn_03_001","2020-05-28",1142,0,"3","立有数份遗嘱，内容相抵触的，以最后的遗嘱为准。","List CnLaw.Semantics.WillPriority.Art1142NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.WillPriority.art1142p3Clauses
+    CnLaw.Semantics.WillPriority.art1142p3Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Succession.WillPriority","key":["cn_03_001","2020-05-28",1142,0,"2","立遗嘱后，遗嘱人实施与遗嘱内容相反的民事法律行为的，视为对遗嘱相关内容的撤回。","List CnLaw.Semantics.WillPriority.Art1142NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.WillPriority.art1142p2Clauses
+    CnLaw.Semantics.WillPriority.art1142p2Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack","key":["cn_03_001","2020-05-28",1200,0,"1","限制民事行为能力人在学校或者其他教育机构学习、生活期间受到人身损害，学校或者其他教育机构未尽到教育、管理职责的，应当承担侵权责任。","List CnLaw.Semantics.SchoolLiabilityDualTrack.SchoolTortNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SchoolLiabilityDualTrack.art1200Clauses
+    CnLaw.Semantics.SchoolLiabilityDualTrack.art1200Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack","key":["cn_03_001","2020-05-28",1201,0,"1","可以向第三人追偿","List CnLaw.Semantics.SchoolLiabilityDualTrack.SchoolTortNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SchoolLiabilityDualTrack.art1201r2Clauses
+    CnLaw.Semantics.SchoolLiabilityDualTrack.art1201r2Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack","key":["cn_03_001","2020-05-28",1199,0,"1","无民事行为能力人在幼儿园、学校或者其他教育机构学习、生活期间受到人身损害的，幼儿园、学校或者其他教育机构应当承担侵权责任；但是，能够证明尽到教育、管理职责的，不承担侵权责任。","List CnLaw.Semantics.SchoolLiabilityDualTrack.SchoolTortNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SchoolLiabilityDualTrack.art1199Clauses
+    CnLaw.Semantics.SchoolLiabilityDualTrack.art1199Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack","key":["cn_03_001","2020-05-28",1201,0,"1","由第三人承担侵权责任","List CnLaw.Semantics.SchoolLiabilityDualTrack.SchoolTortNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SchoolLiabilityDualTrack.art1201r0Clauses
+    CnLaw.Semantics.SchoolLiabilityDualTrack.art1201r0Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack","key":["cn_03_001","2020-05-28",1201,0,"1","未尽到管理职责的，承担相应的补充责任","List CnLaw.Semantics.SchoolLiabilityDualTrack.SchoolTortNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SchoolLiabilityDualTrack.art1201r1Clauses
+    CnLaw.Semantics.SchoolLiabilityDualTrack.art1201r1Projection
+    NormSemanticsPilot.civilCode)

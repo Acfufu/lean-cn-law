@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.exchange_method_routes"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.security_form_routes"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.employee_equity_permission"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.employee_sale_independent"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.trading_secret_disclosure"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.issue_bar_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.issue_dates_missing"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.issue_window_invalid"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.issue_six_month_interval"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.issue_terminal_days"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.trading_fee_publicity"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.trading_fee_combined"
+  }
+]

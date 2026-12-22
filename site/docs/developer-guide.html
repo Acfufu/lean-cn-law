@@ -139,6 +139,9 @@ python scripts/national_semantic_sweep.py --render-only --out-dir &quot;$TRIAL&q
 <p>已入库目标没有入边时，返回 <code>known: true</code> 和空的 <code>references</code>。<code>known</code> 只描述查询地址是否入库。若解析器记录了范围外或未解析的目标，即使该地址未入库也可反查。目标既未入库也无引用记录，或参数格式错误时，命令报错并返回退出码 2。</p>
 <p><code>status</code> 保留解析状态（<code>resolved</code>、<code>external</code>、<code>unresolved</code>）。<code>source_historical</code> 和 <code>target_historical</code> 分别标明端点是否是登记的历史版本或登记废止的确切款。布尔值反映登记情况，目标无法确认时用 <code>null</code>。例如首款中的非法“前款”按解析器的诊断地址保留在第 1 款，但其 <code>target_historical</code> 为 <code>null</code>。整条查询不会继承某一款的废止标记。索引收录现行语料的已抽取引用，历史版本可按自己的语料 ID 查询已入库位置。新旧条号的承继、引用是否过时，仍须另行核对。</p>
 <p>运行 <code>python scripts/build_skeleton.py</code> 生成 <code>reports/citation_index.json</code>，加上 <code>--check</code> 可对照磁盘内容。索引按目标地址分桶，沿用解析器去重口径，同一端点的不同诊断分别保留。</p>
+<h4>查询一条法律条文引用了哪些条款</h4>
+<pre><code>python scripts/citation_index.py civil_code_personality 1000 --paragraph 2 --outgoing</code></pre>
+<p>《民法典》第 1000 条第 2 款写到“行为人拒不承担前款规定的民事责任的”。上述命令返回引文“前款”、目标第 1000 条第 1 款和解析状态 <code>resolved</code>。每条记录保留来源款的文件和起始行。省略 <code>--paragraph</code> 可列出该条所有款的已收录引用，按来源款号排序。已入库的来源没有引用记录时，<code>references</code> 为空。范围外或未解析的目标保留原有状态和诊断。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/civil_code_personality.md#L39" target="_blank" rel="noopener">来源语料</a></p>
 <h4>批量核对司法解释的上位法登记与正文引用（M3.2）</h4>
 <pre><code>python scripts/authority_evidence.py</code></pre>
 <p>命令离线校验语料 SHA-256，复用引用索引的抽取器，向标准输出写入 UTF-8 JSON。按语料 ID 排序的 <code>interpretations</code> 为清单 <code>corpora</code> 中每部司法解释保留一行。先看原始登记 <code>parent_law_id</code>、登记状态 <code>registration</code> 和对应快照 <code>parent</code>，再看 <code>citations</code> 中指向全国性法律的普通引用。</p>

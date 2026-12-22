@@ -1,0 +1,19 @@
+## Traffic safety and roadside land during highway construction and maintenance
+
+Module `CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety`, namespace `CnLaw.Semantics.HighwayMaintenance`.
+
+The fifth amendment to the [Highway Law of the PRC](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202307/t20230721_3204633.html) (`cn_05_026`) was promulgated on 2017-11-04. The [amending decision](https://kjs.mof.gov.cn/gongzuodongtai/201711/t20171106_2744313.htm) took effect on 2017-11-05. The passages cited match the pinned mirror `lexifina/china-law@8cfb75cf/法律/公路法`. A search on 2026-12-19 found [a report of consultation on a draft amendment](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202609/t20260908_539404.html) and no later version adopted after 2026-08-28.
+
+| Provision | Conditions and conclusions | Theorems |
+| --- | --- | --- |
+| 31 | Check railway, water, power, postal and telecommunications, and other facilities individually. If construction affects normal use, subsequent compensation for damage cannot cure the project owner's failure to obtain prior consent from the relevant authorities. Repair to at least the original technical standard or appropriate monetary compensation satisfies the remedy requirement. | `highway_prior_gap`, `highway_damage_gap` |
+| 32, first sentence | During reconstruction the contractor must display conspicuous construction and safety signs at both ends. One confirmed omission defeats the four checks taken together. | `highway_both_ends` |
+| 34 | Local governments at or above county level determine highway land on each side from the outer edge of the side ditch, including an intercepting ditch or slope protection strip. With the opposite side compliant, 999 mm fails and 1000 and 1001 mm pass. If one width is unknown, a shortfall on the other side still establishes failure. Otherwise the result remains open. | `highway_strip_threshold`, `highway_width_pair`, `highway_width_missing`, `highway_width_edge` |
+| 35 | Check the highway administration's compliance with both the technical specifications and operating procedures prescribed by the State Council's transport authority. An overall positive finding also requires evidence of consistently good technical condition. | `highway_upkeep_checks` |
+| 39(2), first clause | The exemption from signs and markings governing route and direction requires a maintenance vehicle at work without interference with passing vehicles. | `highway_route_limits` |
+| 39(3) referring to 32 | Maintenance construction affecting either vehicles or pedestrians triggers the signs requirement. With only pedestrians affected, the vehicle may qualify for the route exemption while the contractor still lacks a safety sign at the far end. | `highway_sign_trigger`, `highway_missing_signs`, `highway_pedestrian_only` |
+| 41 | The highway administration is responsible for soil and water conservation on slopes or wasteland within highway land. Even compliant widths on both sides leave the location of a particular slope to be verified. | `highway_terrain_scope`, `highway_width_not_boundary` |
+
+Check one facility, section or parcel at a time. The tests concern objective conditions for the statutory actor. Where identity is uncertain or the actor is outside that role, they give no individual liability finding. Missing or conflicting evidence leaves the fact unresolved. Use exact millimetres without rounding. An uncertain starting point or width yields a missing measurement. A negative finding of omission can mean either no duty was triggered or the duty was fulfilled.
+
+Detours and temporary roads under Article 32, protective clothing, vehicle markings and passing traffic's duty of avoidance under Article 39 require separate checks. No general permission to travel, sanction or legislative defect is inferred. Independent comparison against statutory records and legal review remain pending.

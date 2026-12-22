@@ -1,0 +1,19 @@
+## Preschool access and assessment of admission disputes involving children with disabilities
+
+Module `CnLaw.Semantics.Administrative.Preschool.AdmissionSupport`, namespace `CnLaw.Semantics.Administrative.Preschool.AdmissionSupport`. [Source](../../../../CnLaw/Semantics/Administrative/Preschool/AdmissionSupport.lean).
+
+The [Preschool Education Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_f87d2d6e02044a51a8298ef377cbe81b.html) (`cn_04_080`) was adopted and promulgated on 2024-11-08 and took effect on 2025-06-01. The [2026-08-28 catalogue of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) lists the 2024 enactment. A search of legislative and government sites on 2026-12-19 found no subsequent decision amending or repealing it. The cited paragraphs in the official text match the pinned mirror `lexifina/china-law@8cfb75cf/法律/学前教育法`.
+
+| Article | Facts that change the assessment | Proofs |
+| --- | --- | --- |
+| 6(3) | For a child of eligible age, financial hardship, orphanhood, disability or being a rural left-behind child each suffices for state support. If all four are ruled out but another basis remains open, coverage is unresolved. | `preschool_guarantee_scope`, `preschool_guarantee_exclusion` |
+| 8(3) | A county government that plans locally and coordinates construction still falls short of the three duties if it fails to coordinate operations. | `preschool_county_planning` |
+| 9(1) | Education departments at or above county level must both manage and provide professional guidance. Conflicting level records leave performance unresolved. | `preschool_management_levels` |
+| 14(1) | Listening alone does not establish that educators understood the child’s views or treated the child equally. The model infers no duty to adopt those views. | `preschool_voice_checks` |
+| 16(1) | For a parent or other guardian, care and education can be assessed separately from providing conditions for preschool access. Uncertain age eligibility holds up only the latter check. | `preschool_family_identity`, `preschool_home_obligations` |
+| 17(2) | Check that a parent or other guardian disputes a child’s admission with a kindergarten and the case concerns a child with a disability. General management and guidance by a higher department cannot establish performance of the county department’s role. | `preschool_dispute_parties`, `preschool_handling_route`, `preschool_higher_authority` |
+| 17(2) | The county education department must organize a comprehensive assessment with the health department and other relevant bodies. Check physical condition, education and adaptation to kindergarten life, plus any remaining participation and coverage requirements. A complete assessment leaves proper resolution open if evidence of resolution is missing. | `preschool_review_complete`, `preschool_review_missing`, `preschool_resolution_independent` |
+
+Each check concerns one matter. Missing or contradictory evidence on a fact leaves it unresolved. Performance is left open for an actor outside the specified role. Classifying one person as both parent and other guardian leaves family performance and dispute handling unresolved. Territorial competence, age eligibility, additional grounds, completeness and proper resolution require external findings. Article 17(2) returns separate results for the duty to act, assessment and resolution. It presupposes no assessment outcome and makes no admission decision.
+
+The [public services module](../../../../CnLaw/Semantics/Administrative/PublicServices/Education.lean) already distinguishes testing under Article 15 from admission and disputes under Article 17. This topic develops only the party, authority and performance checks under Article 17(2).

@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_04_007",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising",
+    "theorem": "CnLaw.Semantics.DrugAdministration.PricingAndAdvertising.drug_pricing_routes"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising",
+    "theorem": "CnLaw.Semantics.DrugAdministration.PricingAndAdvertising.drug_price_data_gap"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising",
+    "theorem": "CnLaw.Semantics.DrugAdministration.PricingAndAdvertising.drug_disclosure_independent"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising",
+    "theorem": "CnLaw.Semantics.DrugAdministration.PricingAndAdvertising.drug_medical_reporting_channels"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising",
+    "theorem": "CnLaw.Semantics.DrugAdministration.PricingAndAdvertising.drug_trade_benefit"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising",
+    "theorem": "CnLaw.Semantics.DrugAdministration.PricingAndAdvertising.drug_trade_consistency"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising",
+    "theorem": "CnLaw.Semantics.DrugAdministration.PricingAndAdvertising.drug_ad_release_stages"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising",
+    "theorem": "CnLaw.Semantics.DrugAdministration.PricingAndAdvertising.drug_ad_no_prior_approval"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising",
+    "theorem": "CnLaw.Semantics.DrugAdministration.PricingAndAdvertising.drug_claim_elements"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising",
+    "theorem": "CnLaw.Semantics.DrugAdministration.PricingAndAdvertising.drug_claim_excluded"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising",
+    "theorem": "CnLaw.Semantics.DrugAdministration.PricingAndAdvertising.drug_approval_content_separate"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising",
+    "theorem": "CnLaw.Semantics.DrugAdministration.PricingAndAdvertising.drug_promotion_class"
+  }
+]

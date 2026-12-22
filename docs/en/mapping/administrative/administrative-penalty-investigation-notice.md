@@ -1,0 +1,20 @@
+## Administrative penalties from investigation to written decision and service
+
+Module `CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice`, namespace `CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice`.
+
+The [Administrative Penalty Law of the People's Republic of China](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html) (`cn_04_026`) was revised and promulgated on 2021-01-22 and took effect on 2021-07-15 under Article 86. The [Ministry of Commerce database](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=87972) lists it as in force. On 2026-12-19 the quoted passages in the Ministry of Industry and Information Technology text matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/中华人民共和国行政处罚法`. A search for amendments after 2026-08-28 found no later revision adopted.
+
+Does a duty to investigate automatically authorize an inspection? Even where investigation is mandatory, an unnecessary inspection fails the test under Article 54. Each positive, negative or unresolved answer concerns only the question in its row.
+
+| Provision | Scenario and boundary | Theorems |
+| --- | --- | --- |
+| 52 para. 1 | For an on-the-spot decision, refusal to sign for receipt triggers a duty to record the refusal. Recording it cures the omission without erasing the duty. A missing signature alone does not prove refusal. | `onsite_refusal_omission` |
+| 52 para. 2 | Either the officer's signature or the officer's seal satisfies the authentication clause. | `onsite_officer_alternatives` |
+| 54 para. 1 | On discovering punishable conduct outside the Article 51 exception, the authority must investigate comprehensively, objectively and impartially and gather relevant evidence. Eligibility for an on-the-spot decision controls the exception. An inspection in ordinary proceedings separately requires necessity and compliance with laws and regulations. | `penalty_inquiry_exception`, `penalty_inspection_conditions`, `inquiry_without_inspection` |
+| 55 para. 1 | During either investigation or inspection, the party or other person concerned may demand credentials. Uncertain presentation leaves the right to refuse unresolved. Failure to show credentials permits refusal even without a prior demand. The model does not assess proactive presentation or obstruction. | `penalty_credential_rights` |
+| 56 | Possible loss of evidence or difficulty obtaining it later suffices for the risk condition even if the other risk is unknown. Prior registration and preservation also requires advance approval from the head of the authority. | `preservation_risk_and_approval` |
+| 56 | For a disposition decision already made after preservation, count from actual preservation. The inclusive limit admits 6 and 7 days and excludes 8. A missing count leaves the result unresolved. Article 85 refers to working days. The start and holiday calendar are checked externally. Meeting the limit alone does not establish promptness. | `preservation_counted_days`, `preservation_missing_count`, `preservation_adjacent_days` |
+| 59 para. 1 item 4 and para. 2 | An ordinary written penalty decision must state both the manner and period of performance. It still needs the deciding authority's seal. The officer's signature rule for an on-the-spot decision cannot substitute for that seal. | `ordinary_performance_and_seal`, `penalty_distinct_marks` |
+| 61 para. 2 | For service by means such as fax or email the authority needs consent and a signed confirmation. Known consent with an unverified signature leaves eligibility unresolved. | `penalty_service_dual_consent` |
+
+Each test presupposes the actor and procedure specified in its row. Conflicting or missing evidence leaves the corresponding fact unresolved. An exception does not forbid investigation and permission does not establish performance. The other particulars in Article 59, the service period in Article 61 para. 1 and service by publication are outside scope. No conclusion follows about overall validity or legislative defects.

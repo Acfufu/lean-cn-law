@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_04_047",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Notarization.ReviewProcedure",
+    "theorem": "CnLaw.Semantics.Notarization.ReviewProcedure.revocation_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Notarization.ReviewProcedure",
+    "theorem": "CnLaw.Semantics.Notarization.ReviewProcedure.overlap_visible"
+  }
+]

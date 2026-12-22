@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_04_007",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy",
+    "theorem": "CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_staffing_routes"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy",
+    "theorem": "CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_intake_checks"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy",
+    "theorem": "CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_intake_bar"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy",
+    "theorem": "CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_setting_fit"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy",
+    "theorem": "CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_storage_both"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy",
+    "theorem": "CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_review_present"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy",
+    "theorem": "CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_review_missing"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy",
+    "theorem": "CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_initial_refusal"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy",
+    "theorem": "CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_later_route"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy",
+    "theorem": "CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_signature_alone"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy",
+    "theorem": "CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_absence_test"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy",
+    "theorem": "CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_permit_matrix"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy",
+    "theorem": "CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_outside_scope"
+  }
+]

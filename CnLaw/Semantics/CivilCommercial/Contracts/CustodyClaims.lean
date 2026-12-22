@@ -1,5 +1,6 @@
 import Std
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # CustodyClaims — 民法典第896条
@@ -450,5 +451,65 @@ theorem baseline_witnesses :
     presentReturn true .absent .absent .unresolved =
       .review := by
   decide
+
+/-! ## 逐条原文—规则机器核验投影（NormVerify：《民法典》第 896 条） -/
+
+open CnLaw.LegalModel
+
+/-- 《民法典》第 896 条两款（第三人主张权利不阻却返还及诉讼/扣押通知义务）的规范要素。 -/
+@[legal_model, legal_non_action]
+inductive Art896NormClause where
+  | thirdPartyClaimCond
+  | preservationOrExecutionExc
+  | keeperReturnDuty
+  | suitOrSeizureApplicationCond
+  | keeperTimelyNoticeDuty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art896p1Clauses : CnLaw.LegalModel (List Art896NormClause) :=
+  source2020Art896p1.literalModel
+    "第896条第1款规定第三人对保管物主张权利时，除依法采取保全或执行措施外，保管人仍应当向寄存人返还保管物。"
+    "对应本模块 returnEffectModelBinding 与 presentReturnModelBinding。"
+    [.thirdPartyClaimCond, .preservationOrExecutionExc, .keeperReturnDuty]
+
+@[legal_model] def art896p1Mapping : EnumerationMapping art896p1Clauses :=
+  art896p1Clauses.mapAtoms
+    [("第三人对保管物主张权利的", .thirdPartyClaimCond),
+     ("除依法对保管物采取保全或者执行措施外", .preservationOrExecutionExc),
+     ("保管人应当履行向寄存人返还保管物的义务", .keeperReturnDuty)]
+
+@[norm_projection] def art896p1Projection : EnumerationProjection art896p1Clauses :=
+  art896p1Mapping.statement .duty "保管人"
+    (prerequisites := ["第三人对保管物主张权利"])
+    (exceptions := ["依法对保管物采取保全或者执行措施"])
+    (decode := fun text => do
+      let core ← art896p1Mapping.decodeWrapped "保管人应当" "" text
+      let cond ← art896p1Mapping.decode "第三人对保管物主张权利的"
+      let exc ← art896p1Mapping.decode "除依法对保管物采取保全或者执行措施外"
+      return cond ++ exc ++ core)
+    (variants := [(fun t => t.replace "返还保管物" "提存保管物", none)])
+    (wrongActors := ["寄存人"])
+
+@[legal_model] def art896p2Clauses : CnLaw.LegalModel (List Art896NormClause) :=
+  source2020Art896p2.literalModel
+    "第896条第2款规定第三人对保管人提起诉讼或对保管物申请扣押时，保管人应当及时通知寄存人。"
+    "对应本模块 noticeRequiredModelBinding。"
+    [.suitOrSeizureApplicationCond, .keeperTimelyNoticeDuty]
+
+@[legal_model] def art896p2Mapping : EnumerationMapping art896p2Clauses :=
+  art896p2Clauses.mapAtoms
+    [("第三人对保管人提起诉讼或者对保管物申请扣押的", .suitOrSeizureApplicationCond),
+     ("保管人应当及时通知寄存人", .keeperTimelyNoticeDuty)]
+
+@[norm_projection] def art896p2Projection : EnumerationProjection art896p2Clauses :=
+  art896p2Mapping.statement .duty "保管人"
+    (prerequisites := ["第三人对保管人提起诉讼", "第三人对保管物申请扣押"])
+    (proceduralTiming := some "及时")
+    (decode := fun text => do
+      let core ← art896p2Mapping.decodeWrapped "保管人应当" "" text
+      let cond ← art896p2Mapping.decode "第三人对保管人提起诉讼或者对保管物申请扣押的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "通知寄存人" "返还第三人", none)])
+    (wrongActors := ["寄存人"])
 
 end CnLaw.Semantics.CustodyClaims

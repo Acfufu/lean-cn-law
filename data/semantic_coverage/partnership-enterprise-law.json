@@ -1,0 +1,932 @@
+[
+  {
+    "law_id": "cn_03_012",
+    "article": "1",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art1_protection_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "1",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art1_protection_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "2",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art2_liability_full_characterization"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "2",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art2_lp_cap_le_both"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "2",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art2_scope_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "2",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art2_scope_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "4",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art4_formation_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "4",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art4_formation_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "5",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art5_compliance_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "5",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art5_compliance_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "6",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art6_tax_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "6",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art6_tax_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art7_duty_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art7_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art8_protection_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art8_protection_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art9_complete_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art9_complete_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art10_outcome_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art11_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art12_branch_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art12_branch_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art13_change_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art13_change_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art14_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art14_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art15_name_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art15_name_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art17_fulfilled_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art17_fulfilled_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art18_complete_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art18_complete_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art19_amendment_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art19_amendment_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art19_effective_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art19_gap_filling_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.GeneralAndFormation.art19_sign_seal_candidates_disagree_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art20_property_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art20_property_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "21",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art21_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art22_internal_vs_external_asymmetry"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art22_transfer_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art23_preemption_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art23_preemption_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art24_partner_status_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art24_partner_status_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art25_pledge_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art26_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art27_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art28_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art29_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art30_default_majority_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art30_resolution_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art30_resolution_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art30_strict_majority_boundaries"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art34_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art34_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art35_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art36_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art36_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art38_conservation_and_deficit_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs.art40_recourse_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art43_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art44_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art44_pre_admission_unlimited_cannot_be_waived"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art45_withdraw_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art45_withdraw_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art47_liability_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art47_liability_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art50_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art52_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "53",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art53_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "53",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art53_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art55_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art56_name_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art56_name_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art57_full_characterization"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art57_innocent_partner_cap_le_both"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art58_indemnity_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art58_indemnity_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "59",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art59_compliant_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "59",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.AdmissionExitAndSpecialGP.art59_compliant_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "60",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art60_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "61",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art61_headcount_boundaries"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "61",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art61_headcount_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "61",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art61_headcount_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art62_name_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art62_name_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "63",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art63_complete_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "63",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art63_complete_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "64",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art64_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art65_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art66_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art66_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art67_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art68_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "75",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art75_full_characterization"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "76",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art76_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "77",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art77_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "79",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art79_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "79",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art79_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "80",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art80_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "80",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art80_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "81",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art81_full_coverage_candidates_disagree_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "81",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art81_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "81",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art81_readings_cap_strictly_disagree_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "82",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art82_conversion_authorization_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "82",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art82_to_84_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "83",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art83_art84_conversion_direction_symmetry"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "83",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art83_lp_to_gp_unlimited_liability_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnership.art84_gp_to_lp_unlimited_liability_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation.art85_dissolve_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation.art85_dissolve_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation.art85_item4_calendar_day30_witness"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation.art85_item4_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation.art85_item4_readings_disagree_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation.art86_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "87",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation.art87_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "88",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation.art88_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "89",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation.art89_waterfall_conservation_and_priority"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "90",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation.art90_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "90",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation.art90_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "91",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation.art91_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "91",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation.art91_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "92",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.DissolutionAndLiquidation.art92_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "93",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art93_fine_tiers_continuous_and_monotone"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "93",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art93_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "94",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art94_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art95_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art95_p2_no_fine_before_overdue"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "96",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art96_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art97_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art97_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art98_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art98_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "99",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art99_disgorgement_without_loss"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "99",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art99_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "100",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art100_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "101",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art101_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "102",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art102_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "102",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art102_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "103",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art103_arbitration_and_litigation_mutually_exclusive"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "103",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art103_full_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "104",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art104_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "104",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art104_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "105",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art105_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "105",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art105_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "106",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art106_civil_priority_conservation_and_order"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "107",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art107_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "107",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art107_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "108",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art108_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "108",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LiabilityAndSupplementary.art108_negated_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "109",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.Editions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.Editions.art109_effective_date_boundaries"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "109",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.Editions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.Editions.art109_effective_established_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "109",
+    "module": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.Editions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.Editions.art109_effective_negated_iff"
+  }
+]

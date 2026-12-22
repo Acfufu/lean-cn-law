@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "118",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_name_ban_cases"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "119",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_filing_day_cases"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "119",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_filing_missing"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "119",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_filing_endpoints"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "119",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_unlicensed_cases"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "120",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_margin_entry_cases"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "120",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_timely_but_unlicensed"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "123",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_related_recipient"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "123",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_related_exclusion"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "123",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_separate_guarantee"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "123",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_related_outside"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "128",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_business_pairs"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "128",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_business_missing"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "128",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_separation_outside"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "129",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_account_cases"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "129",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.securities_unmixed_account_loan"
+  }
+]

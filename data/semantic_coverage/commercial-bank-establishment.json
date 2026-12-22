@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_03_008",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_bans"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_name_scope"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_prerequisites"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_unmet"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_prudence"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_floors"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_capital_exact"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_capital_missing"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_capital_edges"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_initial_complete"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_initial_missing"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_initial_open"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_share_result"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_share_invalid"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_share_missing"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_share_edges"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_licensing_path"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment",
+    "theorem": "CnLaw.Semantics.CommercialBank.Establishment.bankEntry_approval_insufficient"
+  }
+]

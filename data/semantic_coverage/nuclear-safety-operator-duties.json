@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_04_066",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperatorDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperatorDuties.nuclear_responsibility_routes"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperatorDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperatorDuties.nuclear_culture_all_stages"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperatorDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperatorDuties.nuclear_technology_two_tasks"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperatorDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperatorDuties.nuclear_research_only"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperatorDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperatorDuties.nuclear_protection_requirements"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperatorDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperatorDuties.nuclear_protection_conflict"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperatorDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperatorDuties.nuclear_capacity_complete"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperatorDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperatorDuties.nuclear_capacity_shortfall"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperatorDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperatorDuties.nuclear_capacity_financial_boundary"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperatorDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperatorDuties.nuclear_defence_all_origins"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperatorDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperatorDuties.nuclear_periodic_independent"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.OperatorDuties",
+    "theorem": "CnLaw.Semantics.NuclearSafety.OperatorDuties.nuclear_supplier_scope"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_03_003",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentLicenseDisputes",
+    "theorem": "CnLaw.Semantics.PatentLicenseDisputes.directSuit_and_mediation"
+  },
+  {
+    "law_id": "cn_03_003",
+    "article": "60",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentLicenseDisputes",
+    "theorem": "CnLaw.Semantics.PatentLicenseDisputes.terminationDue_iff"
+  },
+  {
+    "law_id": "cn_03_003",
+    "article": "61",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentLicenseDisputes",
+    "theorem": "CnLaw.Semantics.PatentLicenseDisputes.conferred_iff"
+  },
+  {
+    "law_id": "cn_03_003",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentLicenseDisputes",
+    "theorem": "CnLaw.Semantics.PatentLicenseDisputes.feeRoute_cases"
+  },
+  {
+    "law_id": "cn_03_003",
+    "article": "63",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentLicenseDisputes",
+    "theorem": "CnLaw.Semantics.PatentLicenseDisputes.challenge_iff"
+  }
+]

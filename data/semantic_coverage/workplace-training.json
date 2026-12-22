@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_06_016",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.training_plan_evidence"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.training_record_evidence"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.safety_competence_evidence"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.training_roles_distinct"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.worker_training_bar"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.innovation_training_trigger"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.innovation_training_scope"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.innovation_training_omission"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.special_work_bar"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.combined_training_bar"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.combined_training_unresolved"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.equipment_training_no_substitute"
+  }
+]

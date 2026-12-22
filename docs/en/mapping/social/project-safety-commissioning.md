@@ -1,0 +1,18 @@
+## Can design submission replace acceptance inspection before a project enters service?
+
+Module `CnLaw.Semantics.Social.ProjectSafety.FacilityCommissioning`, namespace `CnLaw.Semantics.ProjectSafety.FacilityCommissioning`.
+
+The [Work Safety Law of the People's Republic of China](https://www.mem.gov.cn/fw/flfgbz/fg/202107/t20210716_416558.shtml) (`cn_06_016`) incorporates the [amendment promulgated on 2021-06-10](https://www.chinamine-safety.gov.cn/zfxxgk/fdzdgknr/zcfg/fl_01/202106/t20210616_388646.shtml), effective 2021-09-01. [Part II of the 2026-11-06 decision](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html) took effect on promulgation and changed only Article 8(1) of this law, leaving the cited provisions intact. On 2026-12-19 the quoted text on the Ministry of Emergency Management website matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/安全生产法`.
+
+A completed project for handling dangerous articles still lacks a prerequisite for use if the design was submitted but the safety facilities have yet to pass acceptance inspection. The checks cover only the listed duties and omissions. They do not decide overall authorization or penalties.
+
+| Provision | Conditions and outcomes | Theorems |
+| --- | --- | --- |
+| 32(1) | A mining or metal smelting project, or one for producing, storing or handling dangerous articles, requires a safety assessment under applicable national rules. Only exclusion of all five categories rules out this trigger. | `project_evaluation_scope` |
+| 33(2) | The same projects require submission of safety facility designs to the relevant department for review under national rules. Submission clears the omission without implying approval. | `facility_review_pending` |
+| 34(2) | For a completed project in scope, the project owner must organize acceptance inspection before production or use. The model separately checks for lack of a prior pass. Design submission leaves the inspection result open. | `facility_commissioning_conditions`, `facility_prior_acceptance` |
+| 35(1) | Check prominent safety warnings separately at premises with substantial hazards and on associated facilities and equipment. A posted sign at the premises leaves a missing equipment warning outstanding. | `facility_warning_local` |
+| 37(1) | Containers and transport equipment for dangerous articles qualify by use. Special equipment for offshore oil extraction or underground mining must also involve personal safety and pose substantial danger. Specialist manufacture, professional inspection body qualifications and a passing result are cumulative. Either a safe-use certificate or a safety mark suffices for documentation. A confirmed shortfall requires both coverage and a missing prerequisite. | `facility_device_scope`, `facility_device_prerequisites`, `facility_device_shortfall` |
+| 49(3) | For projects within Article 32, where the construction contractor subcontracts work to an organization, unresolved qualifications leave the prohibition pending. Confirmed lack of corresponding qualifications triggers it. Transfers of the entire work and unlawful qualification transfers are outside this check. | `facility_subcontract_bar`, `facility_subcontract_unknown` |
+
+Each check concerns one project, point or device. Assess category, hazard, qualifications and timing externally. Enter unresolved or conflicting evidence as unknown. Where a role is checked, a mismatch or unknown identity leaves the individual result open. A negative finding addresses only the question asked. The statutory text supplies no numerical hazard threshold here.

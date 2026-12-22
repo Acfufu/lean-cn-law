@@ -106,6 +106,15 @@ class ArticleIdTests(unittest.TestCase):
         )
         self.assertEqual(articles[1].header_raw, "第017条之一")
 
+    def test_directory_parser_preserves_distinct_dotted_articles(self):
+        for label in ("第91.3条", "第91条之三", "第91.03条", "第91条"):
+            (self.directory / f"{label}.md").write_text(f"# {label}\n测试正文。\n", encoding="utf-8")
+        articles = parse_china_law_dir("test", self.directory)
+        self.assertEqual(
+            [a.article_no for a in articles],
+            [91, ArticleId(91, dot="03"), ArticleId(91, dot="3"), ArticleId(91, 3)],
+        )
+
     def test_first_article_inserted_suffix_is_flagged_as_numbering_issue(self):
         arts = [
             Article(

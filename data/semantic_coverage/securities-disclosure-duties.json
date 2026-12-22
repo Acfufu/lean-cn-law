@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_domestic_trigger"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_unverified_obligor"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_opinion_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_explain_either"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_opinion_conflict"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_opinion_outside"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_direct_application"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_opinion_evidence"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "83",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_access_exceptions"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "83",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_secrecy_window"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_voluntary_limits"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_required_before_release"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "86",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_publication_pair"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "86",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_missing_site"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "87",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties",
+    "theorem": "CnLaw.Semantics.Securities.DisclosureDuties.securities_venue_scope"
+  }
+]

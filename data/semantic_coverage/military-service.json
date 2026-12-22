@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_006",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.each_exclusion_blocks"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.militaryBarred_eq"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.militaryExempt_eq"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.mustRegisterIn_iff"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.readings_agree_off_cap"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.militaryAdultWindow_iff"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.militaryAgeEligible_iff"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.deferral_presupposes_conscriptable"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.militaryDeferralAvailable_iff"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.conscriptable_iff"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.militaryNotConscripted_iff"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.law_cap_reaches_retirement"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.retire_grade_specialization_iff"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.disability_readings_diverge"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement",
+    "theorem": "CnLaw.Semantics.MilitaryService.militaryFallbackByGrade_iff"
+  }
+]

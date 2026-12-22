@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_05_030",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.within_band_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.fixed_price_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.listed_basis_established_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.listed_basis_negated_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.listed_basis_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.city_county_basis_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.departure_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.non_execution_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.both_lifted"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.city_departure_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.clear_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.pending_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.cap_after_thaw"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.feasible_after_thaw"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.feasible_with_freeze"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.incompatible_orders"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.freeze_after_cap_lifted"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.uncertain_freeze"
+  }
+]

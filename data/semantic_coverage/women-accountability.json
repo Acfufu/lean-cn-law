@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_06_007",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_report_personal"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_report_unassigned"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "80",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_prevention_results"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "80",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_prevention_escalation"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "80",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_prevention_unknown"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "80",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_prevention_contrast"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_lodging_band"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_lodging_edges"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_lodging_scope"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "82",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_dignity_powers"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "82",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_dignity_unclassified"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "84",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_official_harm"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "84",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_official_scope"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "85",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_parallel_grounds"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "85",
+    "module": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability.women_parallel_injury"
+  }
+]

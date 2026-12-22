@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_03_009",
+    "article": "94",
+    "module": "CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw",
+    "theorem": "CnLaw.Semantics.Bills.ChoiceOfLaw.art94_places"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw",
+    "theorem": "CnLaw.Semantics.Bills.ChoiceOfLaw.art95_treaty"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw",
+    "theorem": "CnLaw.Semantics.Bills.ChoiceOfLaw.art95_statute"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "96",
+    "module": "CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw",
+    "theorem": "CnLaw.Semantics.Bills.ChoiceOfLaw.art96_exception"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "96",
+    "module": "CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw",
+    "theorem": "CnLaw.Semantics.Bills.ChoiceOfLaw.art96_pending"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw",
+    "theorem": "CnLaw.Semantics.Bills.ChoiceOfLaw.art97_entries"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw",
+    "theorem": "CnLaw.Semantics.Bills.ChoiceOfLaw.art98_place_of_act"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "99",
+    "module": "CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw",
+    "theorem": "CnLaw.Semantics.Bills.ChoiceOfLaw.art99_recourse"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "100",
+    "module": "CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw",
+    "theorem": "CnLaw.Semantics.Bills.ChoiceOfLaw.art100_presentation_and_proof"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "101",
+    "module": "CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw",
+    "theorem": "CnLaw.Semantics.Bills.ChoiceOfLaw.art101_preservation"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw",
+    "theorem": "CnLaw.Semantics.Bills.ChoiceOfLaw.art95_override"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw",
+    "theorem": "CnLaw.Semantics.Bills.ChoiceOfLaw.art97_reservation"
+  }
+]

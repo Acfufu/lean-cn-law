@@ -1,4 +1,6 @@
 import Std
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # 融资租赁物收回后的价值返还与不能返还时的合理补偿
@@ -17,11 +19,14 @@ import Std
 namespace CnLaw.Semantics.FinanceLeaseResidual
 
 /-- 约定的租期届满归属，而非当前所有权。 -/
+@[legal_model, legal_non_action]
 inductive EndOwnership where
   | lessee
   | lessor
   | undetermined
   deriving DecidableEq, Repr
+
+attribute [legal_auxiliary "归属约定尚未查明的证据状态，非第758条明列归属主体"] EndOwnership.undetermined
 
 /--
 第758条的事实输入。
@@ -29,6 +34,7 @@ inductive EndOwnership where
 false 表示未确认成立，不区分反证与证据不足。
 金额字段均为已经核定的非负整数分。
 -/
+@[legal_model]
 structure Case where
   endOwner : EndOwnership
   mostRentPaid : Bool := false
@@ -46,6 +52,7 @@ structure Case where
   deriving Repr
 
 /-- 欠付租金与依法核定的其他费用之和。 -/
+@[legal_model]
 def debt (c : Case) : Nat :=
   c.unpaidRent + c.otherFees
 
@@ -54,6 +61,7 @@ def debt (c : Case) : Nat :=
 terminatedBecauseUnable 表示出租人因此解除合同；
 recoveredFollowingTermination 表示出租人据此实际收回租赁物。
 -/
+@[legal_model]
 def RefundGate (c : Case) : Prop :=
   c.endOwner = .lessee ∧
   c.mostRentPaid = true ∧
@@ -62,6 +70,7 @@ def RefundGate (c : Case) : Prop :=
   c.recoveredFollowingTermination = true
 
 /-- 第758条第1款的返还请求权要件。 -/
+@[legal_model]
 def RefundRight (c : Case) : Prop :=
   RefundGate c ∧ debt c < c.recoveredValue
 
@@ -74,6 +83,7 @@ instance (c : Case) : Decidable (RefundRight c) := by
 some 表示已满足本款请求权要件及其相应金额；
 none 表示本款请求权未获确认，并非实际返还零元。
 -/
+@[legal_model]
 def refund (c : Case) : Option Nat :=
   if RefundRight c then
     some (c.recoveredValue - debt c)
@@ -161,6 +171,7 @@ theorem refund_missing_gate (c : Case)
 每个 Caused 字段均表示对应原因与不能返还之间的因果关系，
 而不只是发生了相关事件。
 -/
+@[legal_model]
 def StatutoryReturnCause (c : Case) : Prop :=
   c.damageCaused = true ∨
   c.lossCaused = true ∨
@@ -168,6 +179,7 @@ def StatutoryReturnCause (c : Case) : Prop :=
   c.mixingCaused = true
 
 /-- 第758条第2款的合理补偿请求权要件。 -/
+@[legal_model]
 def CompensationRight (c : Case) : Prop :=
   c.endOwner = .lessor ∧
   c.cannotReturn = true ∧
@@ -181,6 +193,7 @@ instance (c : Case) : Decidable (CompensationRight c) := by
 出租人是否具备本款合理补偿请求权。
 不计算具体补偿额，不复用第1款的差额公式。
 -/
+@[legal_model]
 def compensationClaim (c : Case) : Bool :=
   decide (CompensationRight c)
 
@@ -257,6 +270,7 @@ theorem rights_disjoint (c : Case) (amount : Nat)
 
 /-! ## 边界与反例 -/
 
+@[legal_auxiliary "第758条第1款等值临界测试样本，不构成额外法律判断"]
 private def refundFixture : Case where
   endOwner := .lessee
   mostRentPaid := true
@@ -314,6 +328,7 @@ example :
     refund { refundFixture with endOwner := .lessor, recoveredValue := 10501 } =
       none := by decide
 
+@[legal_auxiliary "第758条第2款四类因果测试样本，不构成额外法律判断"]
 private def compensationFixture : Case where
   endOwner := .lessor
   cannotReturn := true
@@ -356,5 +371,144 @@ example :
 example :
     compensationClaim { compensationFixture with endOwner := .undetermined, lossCaused := true } =
       false := by decide
+
+/-! ## 法源绑定与逐条原文—规则机器核验投影（NormVerify：《民法典》第 758 条） -/
+
+open CnLaw CnLaw.LegalModel
+
+@[legal_model] def financeLeaseArt758p1Binding :
+    LegalModel ((Case → Nat) × (Case → Prop) × (Case → Prop) × (Case → Option Nat)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 758, "1"⟩,
+      "当事人约定租赁期限届满租赁物归承租人所有，承租人已经支付大部分租金，但是无力支付剩余租金，出租人因此解除合同收回租赁物，收回的租赁物的价值超过承租人欠付的租金以及其他费用的，承租人可以请求相应返还。"⟩
+    "第758条第1款规定约定租期届满租赁物归承租人所有且收回价值严格超过欠付租金及其他费用时承租人可请求相应返还。"
+    "金额按整数分精确核算，等值不触发；合同解除合法性与租赁物估值由外部核定。"
+    (debt, RefundGate, RefundRight, refund)
+    (methods := [.literal])
+    (externalFacts := ["归属约定、已付大部分租金、无力支付剩余租金、解除收回因果及估值与欠款。"])
+
+@[legal_model] def financeLeaseArt758p2Binding :
+    LegalModel ((Case → Prop) × (Case → Prop) × (Case → Bool)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 758, "2"⟩,
+      "当事人约定租赁期限届满租赁物归出租人所有，因租赁物毁损、灭失或者附合、混合于他物致使承租人不能返还的，出租人有权请求承租人给予合理补偿。"⟩
+    "第758条第2款规定约定租期届满租赁物归出租人所有且因毁损、灭失、附合或混合致不能返还时出租人有权请求合理补偿。"
+    "仅核验请求权成立要件，不预设合理补偿具体金额。"
+    (StatutoryReturnCause, CompensationRight, compensationClaim)
+    (methods := [.literal])
+    (externalFacts := ["归属约定、不能返还事实及四类法定因果关系。"])
+
+@[legal_model] def endOwnershipLesseeScope : LegalModel (List EndOwnership) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 758, "1"⟩,
+      "当事人约定租赁期限届满租赁物归承租人所有，"⟩
+    "第758条第1款明示租期届满租赁物归承租人所有的约定情形。"
+    "对应 EndOwnership.lessee。"
+    [.lessee]
+
+@[legal_model] def endOwnershipLesseeMapping : EnumerationMapping endOwnershipLesseeScope :=
+  endOwnershipLesseeScope.mapSingle "当事人约定租赁期限届满租赁物归承租人所有"
+
+@[legal_model] def endOwnershipLessorScope : LegalModel (List EndOwnership) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 758, "2"⟩,
+      "当事人约定租赁期限届满租赁物归出租人所有，"⟩
+    "第758条第2款明示租期届满租赁物归出租人所有的约定情形。"
+    "对应 EndOwnership.lessor。"
+    [.lessor]
+
+@[legal_model] def endOwnershipLessorMapping : EnumerationMapping endOwnershipLessorScope :=
+  endOwnershipLessorScope.mapSingle "当事人约定租赁期限届满租赁物归出租人所有"
+
+/-- 《民法典》第 758 条两款（融资租赁残值返还与不能返还合理补偿）规范要素。 -/
+@[legal_model, legal_non_action]
+inductive Art758NormClause where
+  | p1ConditionsLead
+  | p1LesseeCanPrefix
+  | p1RequestRefundRight
+  | p2CannotReturnCauseLead
+  | p2LessorEntitledPrefix
+  | p2RequestCompensationRight
+  deriving DecidableEq, Repr
+
+@[legal_model] def art758p1LeadClauses : LegalModel (List Art758NormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 758, "1"⟩,
+      "承租人已经支付大部分租金，但是无力支付剩余租金，出租人因此解除合同收回租赁物，收回的租赁物的价值超过承租人欠付的租金以及其他费用的，"⟩
+    "第758条第1款条件分句：已付大部分租金、无力支付剩余租金、解除收回及收回价值超过欠款费用。"
+    "补齐全国库节录之外的第1款条件文本映射。"
+    [.p1ConditionsLead]
+
+@[legal_model] def art758p1LeadMapping : EnumerationMapping art758p1LeadClauses :=
+  art758p1LeadClauses.mapSingle
+    "承租人已经支付大部分租金，但是无力支付剩余租金，出租人因此解除合同收回租赁物，收回的租赁物的价值超过承租人欠付的租金以及其他费用的"
+
+@[legal_model] def art758p1Clauses : LegalModel (List Art758NormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 758, "1"⟩,
+      "承租人可以请求相应返还"⟩
+    "第758条第1款结论句规定承租人可以请求相应返还。"
+    "对应全国库第758条第1款权利记录与本模块 refund。"
+    [.p1LesseeCanPrefix, .p1RequestRefundRight]
+
+@[legal_model] def art758p1Mapping : EnumerationMapping art758p1Clauses :=
+  art758p1Clauses.mapAtoms
+    [("承租人可以", .p1LesseeCanPrefix),
+     ("请求相应返还", .p1RequestRefundRight)]
+
+@[norm_projection] def art758p1Projection : EnumerationProjection art758p1Clauses :=
+  art758p1Mapping.statement .right "承租人"
+    (prerequisites := [
+      "当事人约定租赁期限届满租赁物归承租人所有",
+      "承租人已经支付大部分租金",
+      "承租人无力支付剩余租金",
+      "出租人因此解除合同收回租赁物",
+      "收回的租赁物的价值超过承租人欠付的租金以及其他费用"])
+    (proceduralTiming := some "租赁期限届满后解除合同收回租赁物时")
+    (quantityConstraint := some "相应返还（超出欠付租金及其他费用的部分）")
+    (decode := fun text => do
+      let core ← art758p1Mapping.decode text
+      let lead ← art758p1Mapping.decode "承租人可以"
+      return lead ++ core)
+    (variants := [(fun t => t.replace "相应返还" "全部租金返还", none)])
+    (wrongActors := ["出租人"])
+
+@[legal_model] def art758p2LeadClauses : LegalModel (List Art758NormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 758, "2"⟩,
+      "因租赁物毁损、灭失或者附合、混合于他物致使承租人不能返还的，"⟩
+    "第758条第2款条件分句：因毁损、灭失或附合、混合于他物致承租人不能返还。"
+    "补齐全国库节录之外的第2款条件文本映射。"
+    [.p2CannotReturnCauseLead]
+
+@[legal_model] def art758p2LeadMapping : EnumerationMapping art758p2LeadClauses :=
+  art758p2LeadClauses.mapSingle "因租赁物毁损、灭失或者附合、混合于他物致使承租人不能返还的"
+
+@[legal_model] def art758p2Clauses : LegalModel (List Art758NormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 758, "2"⟩,
+      "出租人有权请求承租人给予合理补偿"⟩
+    "第758条第2款结论句规定出租人有权请求承租人给予合理补偿。"
+    "对应全国库第758条第2款权利记录与本模块 compensationClaim。"
+    [.p2LessorEntitledPrefix, .p2RequestCompensationRight]
+
+@[legal_model] def art758p2Mapping : EnumerationMapping art758p2Clauses :=
+  art758p2Clauses.mapAtoms
+    [("出租人有权", .p2LessorEntitledPrefix),
+     ("请求承租人给予合理补偿", .p2RequestCompensationRight)]
+
+@[norm_projection] def art758p2Projection : EnumerationProjection art758p2Clauses :=
+  art758p2Mapping.statement .right "出租人"
+    (prerequisites := [
+      "当事人约定租赁期限届满租赁物归出租人所有",
+      "因租赁物毁损、灭失或者附合、混合于他物致使承租人不能返还"])
+    (proceduralTiming := some "租赁期限届满后")
+    (quantityConstraint := some "合理补偿")
+    (decode := fun text => do
+      let core ← art758p2Mapping.decode text
+      let lead ← art758p2Mapping.decode "出租人有权"
+      return lead ++ core)
+    (variants := [(fun t => t.replace "合理补偿" "惩罚性赔偿", none)])
+    (wrongActors := ["承租人"])
 
 end CnLaw.Semantics.FinanceLeaseResidual

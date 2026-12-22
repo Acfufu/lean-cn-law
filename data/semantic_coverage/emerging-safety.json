@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_06_016",
+    "article": "4",
+    "module": "CnLaw.Semantics.Social.EmergingSafety.Duties",
+    "theorem": "CnLaw.Semantics.EmergingSafety.Duties.emerging_performance_tests"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.EmergingSafety.Duties",
+    "theorem": "CnLaw.Semantics.EmergingSafety.Duties.union_consultation_tests"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.Social.EmergingSafety.Duties",
+    "theorem": "CnLaw.Semantics.EmergingSafety.Duties.safety_designation_trigger"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.Social.EmergingSafety.Duties",
+    "theorem": "CnLaw.Semantics.EmergingSafety.Duties.safety_designation_plan"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "4",
+    "module": "CnLaw.Semantics.Social.EmergingSafety.Duties",
+    "theorem": "CnLaw.Semantics.EmergingSafety.Duties.emerging_duties_before_assignment"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "11",
+    "module": "CnLaw.Semantics.Social.EmergingSafety.Duties",
+    "theorem": "CnLaw.Semantics.EmergingSafety.Duties.safety_standard_tests"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.EmergingSafety.Duties",
+    "theorem": "CnLaw.Semantics.EmergingSafety.Duties.commissioning_retention_tests"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.EmergingSafety.Duties",
+    "theorem": "CnLaw.Semantics.EmergingSafety.Duties.safety_commission_and_standard"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.Social.EmergingSafety.Duties",
+    "theorem": "CnLaw.Semantics.EmergingSafety.Duties.safety_list_department_tests"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.EmergingSafety.Duties",
+    "theorem": "CnLaw.Semantics.EmergingSafety.Duties.safety_list_publicity_tests"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.EmergingSafety.Duties",
+    "theorem": "CnLaw.Semantics.EmergingSafety.Duties.central_list_local_designation"
+  }
+]

@@ -61,7 +61,7 @@
    - `CnLaw/Semantics/` 普通模块不得导入 `CnLawNational.*`、`CnLawNormVerify.*` 或 `CnLaw.Generated.*.NormVerify`；新增或修改代码不得使用旧双字段 `ArticleId.mk`（`⟨n, s⟩`）、已弃用的 `ArticleKey` / `ArticleId.numbered` 或 `DatedReference`；
    - 人工核查 `@[legal_auxiliary "理由"]` 未被滥用于逃避实质法律规则绑定，`@[legal_action]` / `@[legal_non_action]` 角色分类及 `Shared.ActionVocabulary` 适配器忠实原文，未登记效力条款与混合条文未强套整法施行；
    - `scripts/**/*.lean` 属于仅允许删除式迁移的历史存量，严禁新增或改写；
-   - 若 PR 在仓库有界过渡清单内，核对准确适用范围与有效期：`scripts/verification/semantics_conformance_transition.json`（25 条历史 PR，至 `2026-12-20`，仅降级旧架构诊断）与 `scripts/verification/normverify_transition.json`（107 条在途 PR，按 `semantics_paths` 限域，至 `2026-12-28`）；清单外、路径外或过期 PR 必须严格全过。
+   - 若 PR 在仓库有界过渡清单内，核对准确适用范围与有效期：`scripts/verification/semantics_conformance_transition.json`（25 条历史 PR，至 `2026-12-20`，仅降级旧架构诊断）、`scripts/verification/normverify_transition.json`（107 条在途 PR，按 `semantics_paths` 限域，至 `2026-12-28`）与 `scripts/verification/complete_text_transition.json`（首批 13 部新接入独立全文法律的 22 条在途 PR，按 `semantics_paths` 限域，至 `2026-12-28`，排除负控 `1856`、`2074`、`2348`）；清单外、路径外或过期 PR 必须严格全过，到期后须按高影响清单第 4 项清退。
 4. **NormVerify 对照与 `verify-advisory` 日志审阅**：
    - 必看 PR CI 上 `verify-advisory` 任务的摘要与日志（包含 `build_norm_verify.py` 与 `CnLawNormVerify` 对照结果），明确处理差异和缺证，绝不能因其配置了 `continue-on-error` 使总检呈绿而静默忽略；
    - 若修改了 `@[norm_projection]`、NormVerify 登记、已纳入生成基线的词义映射或其他生成输入，确认已重新生成并通过 `lake build CnLaw.Generated.NormVerify CnLawNormVerify` 与只读校验。

@@ -1,0 +1,26 @@
+## Evidence for the scope of medical practice, delegated assessments and suspension
+
+[Statutory text](https://wjw.beijing.gov.cn/zwgk_20040/zcwj2022/flfg/202304/t20230407_2992842.html) (edition effective 2022-03-01, `cn_04_076`)
+
+Module and namespace: `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence`.
+
+Check training, documentation and professional safeguards. Distinguish assessment authority, delegation and filing, then separate the duty to issue an order, its whole-month terms and a subsequent assessment.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 14](../../../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L15) | For a confirmed physician, a missing prerequisite excludes the general route only if training or a pass is disproved. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.ordinary_expansion_evidence` |
+| [Art. 14](../../../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L22) | Only a confirmed absence of special requirements lets failure of the general conditions decide direct reliance. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.direct_route_negated_iff` |
+| [Art. 24](../../../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L27) | Rule out concealment, forgery and alteration, plus either destruction or its unauthorised character. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.records_negated_iff` |
+| [Art. 24](../../../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L35) | For an issued certificate, disprove falsehood, irrelevance to scope and category mismatch. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.certificate_negated_iff` |
+| [Art. 38](../../../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L41) | A disproved system, teaching incentive, benefit, process control or final assessment defeats the combined safeguards. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.residency_safeguards_negated_iff` |
+| [Art. 40](../../../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L48) | For an identified institution, disprove staffing, adherence to rules or adherence to the plan. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.education_guarantee_negated_iff` |
+| [Art. 42](../../../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L54) | Deny assessment authority only if both routes fail. Conflicting roles also suspend the delegation finding. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.assessor_routes_negated_iff` |
+| [Art. 42](../../../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L61) | A confirmed eligible delegate triggers the filing review unless a conflicting direct role is established. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.delegated_route_iff` |
+| [Art. 42](../../../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L66) | Once the delegation route applies, failure to file or the wrong recipient defeats compliance. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.filing_negated_iff` |
+| [Art. 42](../../../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L76) | For a physician, insufficient experience or an adverse record excludes simplification. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.simplified_negated_iff` |
+| [Art. 42](../../../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L81) | In scope the duty follows exam failure independently of the proposed order. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.corrective_duty_exact` |
+| [Art. 42](../../../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L86) | Once required, the order fails for no suspension, fewer than three or more than six months, or no training. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.corrective_terms_negated_iff` |
+| [Art. 42](../../../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L105) | On a valid whole-month schedule, an early result is reserved. On or after the anniversary the permission component tracks the retest. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.retest_after_calendar_months` |
+| [Art. 49](../../../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L113) | Rule out obstruction and disturbance, plus either a qualifying means or both harms to dignity and safety. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.interference_negated_iff` |
+
+Special qualifications are outside the general route. Conflicting roles remain open. No numeric threshold is added for long service. Calendar months start from a verified date and clamp to month end. The anniversary counts as due. A missing result is not a failed test.

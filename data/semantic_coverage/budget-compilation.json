@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_05_019",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Budget.Compilation",
+    "theorem": "CnLaw.Semantics.Budget.Compilation.budget_both_sides"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Budget.Compilation",
+    "theorem": "CnLaw.Semantics.Budget.Compilation.budget_known_omission"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Budget.Compilation",
+    "theorem": "CnLaw.Semantics.Budget.Compilation.budget_four_books"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Budget.Compilation",
+    "theorem": "CnLaw.Semantics.Budget.Compilation.budget_three_links"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.Budget.Compilation",
+    "theorem": "CnLaw.Semantics.Budget.Compilation.budget_unit_roster"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.Budget.Compilation",
+    "theorem": "CnLaw.Semantics.Budget.Compilation.budget_empty_roster"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Budget.Compilation",
+    "theorem": "CnLaw.Semantics.Budget.Compilation.budget_fund_pooling"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Budget.Compilation",
+    "theorem": "CnLaw.Semantics.Budget.Compilation.budget_fund_bases"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Budget.Compilation",
+    "theorem": "CnLaw.Semantics.Budget.Compilation.budget_capital_requirements"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.Budget.Compilation",
+    "theorem": "CnLaw.Semantics.Budget.Compilation.budget_insurance_dimensions"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.Budget.Compilation",
+    "theorem": "CnLaw.Semantics.Budget.Compilation.budget_insurance_joint"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.Budget.Compilation",
+    "theorem": "CnLaw.Semantics.Budget.Compilation.budget_same_project_contrast"
+  }
+]

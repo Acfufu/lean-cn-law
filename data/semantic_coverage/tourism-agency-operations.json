@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_05_045",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyOperations",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyOperations.agency_permit_scope"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyOperations",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyOperations.agency_permit_missing"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyOperations",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyOperations.agency_transfer_routes"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyOperations",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyOperations.agency_deposit_purpose"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyOperations",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyOperations.agency_rescue_uncertain"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyOperations",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyOperations.agency_publication_duty"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyOperations",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyOperations.agency_accuracy_matters"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyOperations",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyOperations.agency_arrangement_test"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyOperations",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyOperations.agency_staff_scope"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyOperations",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyOperations.agency_procurement_test"
+  }
+]

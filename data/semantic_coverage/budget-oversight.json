@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_05_019",
+    "article": "83",
+    "module": "CnLaw.Semantics.Economic.Budget.Oversight",
+    "theorem": "CnLaw.Semantics.Budget.Oversight.budget_local_reach"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "83",
+    "module": "CnLaw.Semantics.Economic.Budget.Oversight",
+    "theorem": "CnLaw.Semantics.Budget.Oversight.budget_town_reach"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.Budget.Oversight",
+    "theorem": "CnLaw.Semantics.Budget.Oversight.budget_investigation_grounds"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.Budget.Oversight",
+    "theorem": "CnLaw.Semantics.Budget.Oversight.budget_investigation_cooperation"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "85",
+    "module": "CnLaw.Semantics.Economic.Budget.Oversight",
+    "theorem": "CnLaw.Semantics.Budget.Oversight.budget_reply_trigger"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "85",
+    "module": "CnLaw.Semantics.Economic.Budget.Oversight",
+    "theorem": "CnLaw.Semantics.Budget.Oversight.budget_reply_negative"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "86",
+    "module": "CnLaw.Semantics.Economic.Budget.Oversight",
+    "theorem": "CnLaw.Semantics.Budget.Oversight.budget_window_partition"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "86",
+    "module": "CnLaw.Semantics.Economic.Budget.Oversight",
+    "theorem": "CnLaw.Semantics.Budget.Oversight.budget_annual_route"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "86",
+    "module": "CnLaw.Semantics.Economic.Budget.Oversight",
+    "theorem": "CnLaw.Semantics.Budget.Oversight.budget_annual_missing"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "86",
+    "module": "CnLaw.Semantics.Economic.Budget.Oversight",
+    "theorem": "CnLaw.Semantics.Budget.Oversight.budget_annual_edges"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "87",
+    "module": "CnLaw.Semantics.Economic.Budget.Oversight",
+    "theorem": "CnLaw.Semantics.Budget.Oversight.budget_regular_reporting"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "88",
+    "module": "CnLaw.Semantics.Economic.Budget.Oversight",
+    "theorem": "CnLaw.Semantics.Budget.Oversight.budget_finance_recipients"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "88",
+    "module": "CnLaw.Semantics.Economic.Budget.Oversight",
+    "theorem": "CnLaw.Semantics.Budget.Oversight.budget_finance_top"
+  }
+]

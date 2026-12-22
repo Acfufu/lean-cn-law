@@ -1,0 +1,68 @@
+[
+ {
+  "law_id": "cn_02_036",
+  "article": "10",
+  "module": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.default_displaced_iff"
+ },
+ {
+  "law_id": "cn_02_036",
+  "article": "11",
+  "module": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.instruction_excluded_iff"
+ },
+ {
+  "law_id": "cn_02_036",
+  "article": "11",
+  "module": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.textbook_excluded_iff"
+ },
+ {
+  "law_id": "cn_02_036",
+  "article": "12",
+  "module": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.annotation_excluded_iff"
+ },
+ {
+  "law_id": "cn_02_036",
+  "article": "13",
+  "module": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.approval_excluded_iff"
+ },
+ {
+  "law_id": "cn_02_036",
+  "article": "13",
+  "module": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.missing_approval_excluded_iff"
+ },
+ {
+  "law_id": "cn_02_036",
+  "article": "13",
+  "module": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.missing_approval_pending_iff"
+ },
+ {
+  "law_id": "cn_02_036",
+  "article": "14",
+  "module": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.joint_display_excluded_iff"
+ },
+ {
+  "law_id": "cn_02_036",
+  "article": "14",
+  "module": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.display_failed_iff"
+ },
+ {
+  "law_id": "cn_02_036",
+  "article": "17",
+  "module": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.digital_scope_excluded_iff"
+ },
+ {
+  "law_id": "cn_02_036",
+  "article": "21",
+  "module": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.training_excluded_iff"
+ }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_04_036",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault",
+    "theorem": "CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault.limits"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault",
+    "theorem": "CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault.on_time_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault",
+    "theorem": "CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault.exception_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault",
+    "theorem": "CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault.assessment_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault",
+    "theorem": "CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault.sixth_day_materials"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault",
+    "theorem": "CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault.different_people_do_not_combine"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault",
+    "theorem": "CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault.incomplete_file"
+  }
+]

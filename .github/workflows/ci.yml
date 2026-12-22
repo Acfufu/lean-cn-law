@@ -63,6 +63,7 @@ jobs:
       - name: Regenerate Lean skeleton, reports and bilingual docs without deployment bundles
         id: regenerate
         run: |
+          python3 scripts/onboard_national_source.py --check
           python3 scripts/verify_all.py --stage regenerate
 
           git add -- CnLaw/Generated reports results \
@@ -111,6 +112,7 @@ jobs:
             scripts/tests/test_triage_and_rsi.py scripts/tests/test_contribution_brief.py \
             scripts/tests/test_triage_coalescing.py scripts/tests/test_publish_community_workflow.py \
             scripts/tests/test_pr_governance.py \
+            scripts/tests/test_workflow_normverify_scale.py \
             | xargs -0 -n1 -P4 python3 -m unittest
 
       - name: Start corpus and offline Git regressions for core
@@ -228,16 +230,26 @@ jobs:
             set +e
             report="$RUNNER_TEMP/law-binding-report.txt"
             python3 scripts/build_norm_verify.py --report --coverage-base "$base" | tee "$report"
-            report_status=$?
-            python3 scripts/build_norm_verify.py --check
+            report_status=${PIPESTATUS[0]}
+            python3 scripts/build_norm_verify.py --check --base "$base"
             generation_status=$?
             # The gates and proofs use the same checkout. Join the required
             # proofs before running the final standalone Lake command.
             if [[ -n "$proofs_pid" ]]; then
               wait "$proofs_pid" || status=$?
             fi
-            lake build CnLaw.Generated.NormVerify CnLawNormVerify
-            build_status=$?
+            affected_generated=$(python3 scripts/build_norm_verify.py --print-affected-generated "$base")
+            print_status=$?
+            if (( print_status != 0 )); then
+              build_status=$print_status
+            elif [[ -z "$affected_generated" || "$affected_generated" = "CnLaw.Generated.NormVerify" ]]; then
+              lake build CnLaw.Generated.NormVerify CnLawNormVerify
+              build_status=$?
+            else
+              read -r -a generated_targets <<< "$(printf '%s' "$affected_generated" | tr '\r\n' '  ')"
+              lake build CnLawNormVerify "${generated_targets[@]}"
+              build_status=$?
+            fi
             {
               echo '### 法源绑定及 Norm–Semantics 核验（非合并门禁）'
               echo "Discovery: $report_status; generated freshness: $generation_status; independent Lean build: $build_status"

@@ -1,0 +1,74 @@
+[
+ {
+  "law_id": "cn_04_042",
+  "article": "12",
+  "module": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.temporary_ineligible_iff"
+ },
+ {
+  "law_id": "cn_04_042",
+  "article": "12",
+  "module": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.late_with_length_iff"
+ },
+ {
+  "law_id": "cn_04_042",
+  "article": "12",
+  "module": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.late_without_length_iff"
+ },
+ {
+  "law_id": "cn_04_042",
+  "article": "12",
+  "module": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.excessive_extension_unusable"
+ },
+ {
+  "law_id": "cn_04_042",
+  "article": "15",
+  "module": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.venue_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_042",
+  "article": "15",
+  "module": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.grounds_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_042",
+  "article": "15",
+  "module": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.inspection_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_042",
+  "article": "19",
+  "module": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.breach_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_042",
+  "article": "19",
+  "module": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.criminal_route_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_042",
+  "article": "19",
+  "module": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.noncriminal_route_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_042",
+  "article": "19",
+  "module": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.civil_route_excluded_iff"
+ },
+ {
+  "law_id": "cn_04_042",
+  "article": "19",
+  "module": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.harm_independent_of_classification"
+ }
+]

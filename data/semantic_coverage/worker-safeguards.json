@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_06_016",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights",
+    "theorem": "CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.injury_cover_both"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights",
+    "theorem": "CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.liability_cover_gap"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "52",
+    "module": "CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights",
+    "theorem": "CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.worker_contract_contents"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "52",
+    "module": "CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights",
+    "theorem": "CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.worker_record_and_payment"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "54",
+    "module": "CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights",
+    "theorem": "CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.unsafe_order_refusal"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights",
+    "theorem": "CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.accident_treatment_gap"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights",
+    "theorem": "CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.residual_accident_claim"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "57",
+    "module": "CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights",
+    "theorem": "CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.management_refusal_components"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "57",
+    "module": "CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights",
+    "theorem": "CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.on_shift_refusal"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights",
+    "theorem": "CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.union_evacuation_stages"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights",
+    "theorem": "CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.union_advice_pending"
+  }
+]

@@ -1,5 +1,6 @@
 import Std
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # Warehouse loss — Civil Code Article 917
@@ -628,5 +629,65 @@ example :
     expiryTimeModelBinding.expected 20 20 = false ∧
     expiryTimeModelBinding.expected 20 21 = true := by
   decide
+
+/-! ## 逐条原文—规则机器核验投影（NormVerify：《民法典》第 917 条） -/
+
+open CnLaw.LegalModel
+
+/-- 《民法典》第 917 条仓储物保管不善赔偿责任与三类免责事由的规范要素。 -/
+@[legal_model, legal_non_action]
+inductive Art917NormClause where
+  | poorCustodyCondition
+  | keeperLiabilityDuty
+  | naturalPackagingExpiryCondition
+  | keeperExemption
+  deriving DecidableEq, Repr
+
+@[legal_model] def art917r0Clauses : CnLaw.LegalModel (List Art917NormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 917, "1"⟩,
+      "储存期内，因保管不善造成仓储物毁损、灭失的，保管人应当承担赔偿责任。"⟩
+    "第917条第1句规定储存期内因保管不善造成仓储物毁损、灭失时保管人应当承担赔偿责任。"
+    "对应本模块 liabilityModelBinding。"
+    [.poorCustodyCondition, .keeperLiabilityDuty]
+
+@[legal_model] def art917r0Mapping : EnumerationMapping art917r0Clauses :=
+  art917r0Clauses.mapAtoms
+    [("储存期内，因保管不善造成仓储物毁损、灭失的", .poorCustodyCondition),
+     ("保管人应当承担赔偿责任", .keeperLiabilityDuty)]
+
+@[norm_projection] def art917r0Projection : EnumerationProjection art917r0Clauses :=
+  art917r0Mapping.statement .duty "保管人"
+    (prerequisites := ["储存期内，因保管不善造成仓储物毁损、灭失"])
+    (decode := fun text => do
+      let core ← art917r0Mapping.decodeWrapped "保管人应当" "" text
+      let cond ← art917r0Mapping.decode "储存期内，因保管不善造成仓储物毁损、灭失的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "赔偿责任" "刑事责任", none)])
+    (wrongActors := ["存货人"])
+
+@[legal_model] def art917r1Clauses : CnLaw.LegalModel (List Art917NormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 917, "1"⟩,
+      "因仓储物本身的自然性质、包装不符合约定或者超过有效储存期造成仓储物变质、损坏的，保管人不承担赔偿责任。"⟩
+    "第917条第2句规定因自然性质、包装不符合约定或超过有效储存期致变质损坏时保管人不承担赔偿责任。"
+    "对应本模块 exemptionModelBinding。"
+    [.naturalPackagingExpiryCondition, .keeperExemption]
+
+@[legal_model] def art917r1Mapping : EnumerationMapping art917r1Clauses :=
+  art917r1Clauses.mapAtoms
+    [("因仓储物本身的自然性质、包装不符合约定或者超过有效储存期造成仓储物变质、损坏的",
+      .naturalPackagingExpiryCondition),
+     ("保管人不承担赔偿责任", .keeperExemption)]
+
+@[norm_projection] def art917r1Projection : EnumerationProjection art917r1Clauses :=
+  art917r1Mapping.statement .exemption "保管人"
+    (prerequisites := ["因仓储物本身的自然性质、包装不符合约定或者超过有效储存期造成仓储物变质、损坏"])
+    (decode := fun text => do
+      let core ← art917r1Mapping.decodeWrapped "保管人" "" text
+      let cond ← art917r1Mapping.decode "因仓储物本身的自然性质、包装不符合约定或者超过有效储存期造成仓储物变质、损坏的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "不承担" "加重承担", none)])
+    (wrongActors := ["存货人"])
 
 end CnLaw.Semantics.WarehouseLoss

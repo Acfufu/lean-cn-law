@@ -1,0 +1,62 @@
+[
+ {
+  "law_id": "cn_05_032",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.invitation_excluded"
+ },
+ {
+  "law_id": "cn_05_032",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.costs_pending"
+ },
+ {
+  "law_id": "cn_05_032",
+  "article": "30",
+  "module": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.negotiation_excluded"
+ },
+ {
+  "law_id": "cn_05_032",
+  "article": "30",
+  "module": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.requirements_decide"
+ },
+ {
+  "law_id": "cn_05_032",
+  "article": "31",
+  "module": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.addition_excluded"
+ },
+ {
+  "law_id": "cn_05_032",
+  "article": "31",
+  "module": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.one_fen_with_missing_evidence"
+ },
+ {
+  "law_id": "cn_05_032",
+  "article": "31",
+  "module": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.sole_excluded"
+ },
+ {
+  "law_id": "cn_05_032",
+  "article": "31",
+  "module": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.after_excess"
+ },
+ {
+  "law_id": "cn_05_032",
+  "article": "32",
+  "module": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.inquiry_excluded"
+ },
+ {
+  "law_id": "cn_05_032",
+  "article": "32",
+  "module": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence",
+  "theorem": "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.stock_pending"
+ }
+]

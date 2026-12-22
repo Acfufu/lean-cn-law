@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_06_016",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.SiteProtection",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.SiteProtection.gas_alarm_shortfall"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.SiteProtection",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.SiteProtection.escape_route_requirements"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.SiteProtection",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.SiteProtection.worker_notice_contents"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.SiteProtection",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.SiteProtection.protective_equipment_checks"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "47",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.SiteProtection",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.SiteProtection.safety_budget_purposes"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.SiteProtection",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.SiteProtection.joint_work_obligations"
+  }
+]

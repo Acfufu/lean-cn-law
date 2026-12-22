@@ -13,6 +13,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.MandateDirectBinding
 import CnLaw.Semantics.CivilCommercial.Contracts.MultimodalFreight
 import CnLaw.Semantics.CivilCommercial.Contracts.PassengerDisruption
 import CnLaw.Semantics.CivilCommercial.Contracts.PriorityAssignee
+import CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation
 import CnLaw.Semantics.CivilCommercial.Contracts.SaleFruits
 import CnLaw.Semantics.CivilCommercial.Contracts.WarehouseDamageNotice
 import CnLaw.Semantics.CivilCommercial.Contracts.WarehousePickup
@@ -259,6 +260,17 @@ example (f : Facts) :
       issuance := .issued .negotiable }).document =
       .issuedMismatch .nonNegotiable .negotiable := rfl
 
+-- 第841条。损失已经确认，仍须单独核对它与托运人过错之间的因果关系。
+example (f : Facts) :
+    (evaluate f).consignor =
+      if f.consignorFault = .no ∨ f.causalLink = .no ∨ f.operatorLoss = .no then
+        .notEstablished
+      else if f.consignorFault = .yes ∧ f.causalLink = .yes ∧ f.operatorLoss = .yes then
+        .owesCompensation
+      else .pending := by
+  rcases f with ⟨_, _, _, _, _, fault, causal, loss, _, _, _⟩
+  cases fault <;> cases causal <;> cases loss <;> rfl
+
 end CnLaw.Semantics.MultimodalFreight
 
 namespace CnLaw.Semantics.FreightPacking
@@ -288,6 +300,24 @@ example (n market cap : Nat) :
 
 example : boundedAmount (assessAmount .unavailable .unavailable (.known 90)
     (.known 100) (.known 95)) = .known 90 := by decide
+
+-- 第833条。仅确认上一层不可用才递补。限额只能约束已核定的金额。
+example (sp a s m limit : Finding Nat) :
+    let source := match sp, a, s with
+      | .unavailable, .unavailable, .unavailable => m
+      | .unavailable, .unavailable, _ => s
+      | .unavailable, _, _ => a
+      | _, _, _ => sp
+    boundedAmount (assessAmount sp a s m limit) =
+      match source, limit with
+      | .conflict, _ | _, .conflict => .conflict
+      | .known n, .known cap => .known (min n cap)
+      | .known n, .unavailable => .known n
+      | _, _ => .missing := by
+  cases sp <;> cases limit <;> try rfl
+  all_goals cases a <;> try rfl
+  all_goals cases s <;> try rfl
+  all_goals cases m <;> rfl
 
 end CnLaw.Semantics.FreightEvidence
 
@@ -337,6 +367,12 @@ example (k : Category) (p : Nat) (s b : Account) :
 
 example : (sold .ordinary 100 ⟨.absent, some 4, none⟩ ⟨.agreed, some 9, some 7⟩).2 =
     .determined 7 2 := by decide
+
+-- 法定上限内的应收额已独立核定，保留与返还均按本方金额计算。
+example (price paid due : Nat) (terms : Terms) (hp : 0 < price) (hc : due * 20 ≤ price) :
+    checkSide price .statutoryCap ⟨terms, some paid, some due⟩ =
+      .determined (min paid due) (paid - due) := by
+  simp [checkSide, Nat.ne_of_gt hp, hc, settle]
 
 end CnLaw.Semantics.AuctionCommission
 
@@ -468,3 +504,35 @@ example (d : Nat) :
 example : opinionEnd 0 false = 10 := rfl
 
 end CnLaw.Semantics.ExtraditionReview
+
+namespace CnLaw.Semantics.PropertyDelegation
+
+-- 第942条第2款。直接按四项外部认定确定三态，不借用领域枚举或旧的合并认定。
+example (d : ViolationDomainFindings) (v : ViolationEvidence) :
+    let covered : Fact :=
+      if d.publicSecurity = .yes ∨ d.environmentalProtection = .yes ∨
+          d.fireSafety = .yes ∨ d.otherApplicable = .yes then .yes
+      else if d.publicSecurity = .no ∧ d.environmentalProtection = .no ∧
+          d.fireSafety = .no ∧ d.otherApplicable = .no then .no
+      else .unknown
+    domainCoveredViolation d = covered ∧
+      violationResponseForDomains v d =
+        checkWhen (both v.inServiceArea covered)
+          (conjoin [v.timelyReasonableStopping, v.reportToCompetentAuthority, v.assistHandling]) := by
+  intro covered
+  have h : domainCoveredViolation d = covered := by
+    dsimp only [covered]
+    rcases d with ⟨p, e, f, o⟩
+    cases p <;> cases e <;> cases f <;> cases o <;> decide
+  refine ⟨h, ?_⟩
+  simp only [violationResponseForDomains, violationEvidenceForDomains, violationResponse,
+    violationTrigger, h]
+
+-- 已证消防违法不因治安待查而消失。只撤去消防这一肯定认定，整体回到待定。
+example :
+    let v : ViolationEvidence := ⟨.yes, .no, .yes, .yes, .yes⟩
+    violationResponseForDomains v ⟨.unknown, .no, .yes, .no⟩ = .met ∧
+    violationResponseForDomains v ⟨.unknown, .no, .no, .no⟩ = .undetermined := by
+  decide
+
+end CnLaw.Semantics.PropertyDelegation

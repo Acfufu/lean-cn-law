@@ -1,0 +1,21 @@
+## Approvals and operating requirements for commercial bank branches
+
+Module `CnLaw.Semantics.Economic.FinancialRegulation.BranchLicensing`, namespace `CnLaw.Semantics.CommercialBank.BranchLicensing`.
+
+The [Commercial Bank Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_35aff5bda2374572b8eb87cafcd1541a.html) (`cn_03_008`) was amended for the second time on 2015-08-29. The [amending decision](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=7111) took effect on 2015-10-01. A search of National People’s Congress and government sites on 2026-12-19 found no revision or repeal adopted after 2026-08-28. The excerpts match the pinned mirror `lexifina/china-law@8cfb75cf/法律/商业银行法`. The introductory clauses in Articles 20 and 24 end in ASCII colons on the market regulator’s website and full-width colons in the mirror. Both supporting excerpts stop before the colon.
+
+| Provision | Conditions and boundaries | Theorems |
+| --- | --- | --- |
+| 19(1) | Approval by the banking regulator under the State Council is checked both at home and abroad. The territorial restriction applies only to domestic branches established along administrative divisions. | `branch_district_test` |
+| 19(2) | Total allocations to branches may equal 60% of head office capital. At an exact whole-fen boundary, 1 fen below also passes and 1 fen above fails. Either amount missing leaves the test unresolved. | `branch_cap_exact`, `branch_cap_neighbors`, `branch_cap_missing` |
+| 20(1)(5) | The applicant’s submissions to the regulator must cover premises, security measures and other business-related facilities. One confirmed omission defeats completeness. With two confirmed and one unknown, completeness remains open. | `branch_premises_criteria` |
+| 21 | Approval triggers the regulator’s duty to issue an operating permit. Registration with the industrial and commercial authority uses that permit and precedes collection of the business licence. Confirmation of a later step in that same sequence with an earlier step denied leaves all three outputs unresolved. | `branch_license_stages`, `branch_license_conflict` |
+| 22(1) | Bank-wide accounting, centralised allocation of funds and tiered management are cumulative. Centralised allocation alone does not establish tiered management. | `branch_finance_criteria` |
+| 23(1) | Approval triggers the regulator’s announcement duty. Even before registration, an approved branch with no announcement still awaits publication. | `branch_notice_pending`, `branch_notice_before_registration` |
+| 23(2) | Failure to open without good reason triggers revocation of the operating permit and public notice only after more than 6 months from receipt of the business licence. After opening, continuous voluntary suspension triggers both at 6 months. The first limb’s justification test does not carry over. | `branch_unopened_limit`, `branch_suspension_limit`, `branch_six_month_neighbors`, `branch_unknown_clock` |
+| 24(1)(3) | A change in either the head office or a branch location requires regulatory approval for the bank. No change in either location rules out this ground alone. | `branch_relocation_criteria` |
+| 19–24 | All case results remain unresolved if the party is outside scope or applicability or record consistency is unconfirmed. | `branch_unverified_scope` |
+
+Article 19 compares totals at the same time by cross multiplication, testing only the arithmetic limit even at zero capital. Inclusion of overseas allocations and adequacy for business scale require separate verification. The model leaves other application materials under Article 20, authority and liability under Article 22 and other changes under Article 24 outside this review.
+
+Article 23 covers branches here. The input is a signed day offset from an independently verified 6-calendar-month endpoint. Tests cover 1 day before, the endpoint and 1 day after. The model does not compute that date. An unknown operating stage remains unresolved. Even without an offset, confirmed justification for delayed opening or a confirmed absence of continuous voluntary suspension defeats the respective ground. The test addresses the current stage only. It establishes no actual revocation, publication or past liability. The different endpoints follow the wording and support no claim of a legislative defect.

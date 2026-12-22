@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.VenueAndOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesTrading.VenueAndOrders.tier_approval_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.VenueAndOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesTrading.VenueAndOrders.tier_unclassified"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.VenueAndOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesTrading.VenueAndOrders.regional_service_pair"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "106",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.VenueAndOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesTrading.VenueAndOrders.order_formalities_both"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "107",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.VenueAndOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesTrading.VenueAndOrders.broker_review_omission"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "107",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.VenueAndOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesTrading.VenueAndOrders.trading_account_independence"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "108",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.VenueAndOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesTrading.VenueAndOrders.floor_order_requirements"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "108",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.VenueAndOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesTrading.VenueAndOrders.broker_fill_separate"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "115",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.VenueAndOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesTrading.VenueAndOrders.exchange_rule_trigger"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "115",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.VenueAndOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesTrading.VenueAndOrders.exchange_breach_pending"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "115",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.VenueAndOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesTrading.VenueAndOrders.floor_breach_link"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "115",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.VenueAndOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesTrading.VenueAndOrders.exchange_response_alternatives"
+  }
+]

@@ -157,6 +157,7 @@ MODULE_NAMES: Dict[str, str] = {
     "public_institution_personnel_interp": "PublicInstitutionPersonnelInterp",
     "beneficial_ownership_measures": "BeneficialOwnershipMeasures",
     "public_fund_operation_measures": "PublicFundOperationMeasures",
+    "cac_cross_border_flows_2024": "CacCrossBorderFlows2024",
 }
 
 MODULE_NAMES.update(civil_modules())

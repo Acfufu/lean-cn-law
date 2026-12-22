@@ -1,0 +1,68 @@
+[
+ {
+  "law_id": "cn_05_040",
+  "article": "9",
+  "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence",
+  "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.fresh_zero"
+ },
+ {
+  "law_id": "cn_05_040",
+  "article": "9",
+  "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence",
+  "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.partly_used"
+ },
+ {
+  "law_id": "cn_05_040",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence",
+  "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.donation_gate"
+ },
+ {
+  "law_id": "cn_05_040",
+  "article": "9",
+  "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence",
+  "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.carry_excluded"
+ },
+ {
+  "law_id": "cn_05_040",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence",
+  "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.expiry_without_prohibition"
+ },
+ {
+  "law_id": "cn_05_040",
+  "article": "18",
+  "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence",
+  "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.extension_excluded"
+ },
+ {
+  "law_id": "cn_05_040",
+  "article": "18",
+  "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence",
+  "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.single_year"
+ },
+ {
+  "law_id": "cn_05_040",
+  "article": "54",
+  "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence",
+  "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.monthly_failure"
+ },
+ {
+  "law_id": "cn_05_040",
+  "article": "54",
+  "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence",
+  "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.quarter_failure"
+ },
+ {
+  "law_id": "cn_05_040",
+  "article": "54",
+  "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence",
+  "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.annual_failure"
+ },
+ {
+  "law_id": "cn_05_040",
+  "article": "55",
+  "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence",
+  "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.settlement_failure"
+ }
+]

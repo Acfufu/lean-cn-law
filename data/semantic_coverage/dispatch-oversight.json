@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_06_018",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection",
+    "theorem": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection.dispatch_return_grounds"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection",
+    "theorem": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection.dispatch_release_after_return"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection",
+    "theorem": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection.dispatch_post_duration"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection",
+    "theorem": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection.dispatch_post_edges"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection",
+    "theorem": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection.dispatch_post_pairs"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection",
+    "theorem": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection.dispatch_post_alternatives"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection",
+    "theorem": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection.dispatch_long_auxiliary"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection",
+    "theorem": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection.dispatch_local_limits"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection",
+    "theorem": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection.dispatch_inspection_both"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection",
+    "theorem": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection.dispatch_document_links"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection",
+    "theorem": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection.dispatch_access_pending"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "76",
+    "module": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection",
+    "theorem": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection.dispatch_sector_competence"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "76",
+    "module": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection",
+    "theorem": "CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection.dispatch_other_sector"
+  }
+]

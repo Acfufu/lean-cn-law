@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_07_003",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.vote_boundary"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.vote_unresolved"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.outside_test"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.adjustment_test"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.approvals_differ"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.priority_test"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.priority_survives_outside_approval"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.term_test"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.term_unresolved"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.leap_day_limit"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.transfer_test"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.missing_dates"
+  }
+]

@@ -65,13 +65,16 @@ class PreviewMergeTests(unittest.TestCase):
 
     def test_generated_only_groups_commands(self):
         self.diverge(PROOFS, AUDIT, "CnLaw.lean", "CnLaw/Generated/BoundaryWitnesses.lean",
+                     "results/unified_defects_ledger.json",
                      "site/en/research/phase-3.html")
         output = self.preview("left", "right")
         self.assertNotIn("人工处理", output)
         self.assertIn(PROOFS, output)
         self.assertIn(AUDIT, output)
         for command in ("build_skeleton.py", "search_boundaries.py",
-                        "sync_registry.py --sync-imports", "build_site.py"):
+                        "sync_registry.py --sync-imports",
+                        "build_defect_ledger.py",
+                        "build_site.py"):
             self.assertEqual(output.count(f"python scripts/{command}\n"), 1)
             self.assertEqual(output.count(f"python scripts/{command} --check\n"), 1)
 

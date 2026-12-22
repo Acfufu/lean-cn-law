@@ -1,4 +1,6 @@
 import Std
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # Civil Code Article 671: loan provision and receipt
@@ -39,11 +41,13 @@ basis or imply that all interest is unrecoverable.
 
 namespace CnLaw.Semantics.LoanProvision
 
+@[legal_model]
 structure Schedule where
   day : Nat
   fen : Int
   deriving DecidableEq, Repr
 
+@[legal_auxiliary "第679条自然人借款与一般借款成立路径的参数载体，非第671条明列类别"]
 inductive Formation where
   | naturalPersons
       (agreement : Bool)
@@ -52,20 +56,24 @@ inductive Formation where
       (established : Bool)
   deriving DecidableEq, Repr
 
+@[legal_model]
 def formed : Formation → Bool
   | .naturalPersons agreement delivery =>
       agreement && delivery.isSome
   | .other established => established
 
+@[legal_model]
 def isNatural : Formation → Bool
   | .naturalPersons _ _ => true
   | .other _ => false
 
+@[legal_model]
 def validSchedule (s : Schedule) : Bool :=
   decide (0 < s.fen)
 
 /-- The event concerns the particular contractual obligation,
 not necessarily the first delivery establishing the contract. -/
+@[legal_model]
 def mismatch (agreed : Schedule)
     (actual : Option Schedule) : Bool :=
   match actual with
@@ -73,6 +81,7 @@ def mismatch (agreed : Schedule)
   | some s =>
       validSchedule s && decide (s ≠ agreed)
 
+@[legal_model]
 structure Case where
   formation : Formation
   effective : Bool
@@ -85,6 +94,7 @@ structure Case where
   lossFen : Int
   deriving DecidableEq, Repr
 
+@[legal_model]
 def eligible (c : Case) : Bool :=
   formed c.formation &&
   c.effective &&
@@ -92,6 +102,7 @@ def eligible (c : Case) : Bool :=
 
 /-- Article 671(1). The loss amount is externally assessed
 under applicable compensation and mitigation rules. -/
+@[legal_model]
 def lenderTrigger (c : Case) : Bool :=
   eligible c &&
   mismatch c.agreed c.provided &&
@@ -101,11 +112,13 @@ def lenderTrigger (c : Case) : Bool :=
 
 /-- Article 671(2). No borrower-loss premise is required.
 Responsibility is not inferred solely from nonreceipt. -/
+@[legal_model]
 def receiptTrigger (c : Case) : Bool :=
   eligible c &&
   mismatch c.agreed c.received &&
   c.borrowerResponsible
 
+@[legal_model]
 def compensation (c : Case) : Option Int :=
   if lenderTrigger c then
     some c.lossFen
@@ -114,12 +127,14 @@ def compensation (c : Case) : Option Int :=
 
 /-- The agreed date and amount, not the actual receipt date
 and amount. This is not a monetary interest award. -/
+@[legal_model]
 def receiptBasis (c : Case) : Option Schedule :=
   if receiptTrigger c then
     some c.agreed
   else
     none
 
+@[legal_auxiliary "第680条利息约定状态输入载体，非第671条明列类别"]
 inductive InterestTerms where
   | unagreed
   | unclear
@@ -127,6 +142,7 @@ inductive InterestTerms where
   | agreed (annualRate : Int)
   deriving DecidableEq, Repr
 
+@[legal_auxiliary "民间借贷利率司法保护上限适用域输入载体，非第671条明列类别"]
 inductive RateScope where
   /-- Applicable current private-lending regime, with the
   one-year LPR at contract formation externally verified. -/
@@ -136,6 +152,7 @@ inductive RateScope where
   | unresolved
   deriving DecidableEq, Repr
 
+@[legal_auxiliary "利率合规初筛输出状态载体，非第671条明列类别"]
 inductive RateStatus where
   | noInterest
   | review
@@ -150,6 +167,7 @@ Articles 1, 24 and 25.
 `unclear` is assessed after applicable supplementation.
 `excess` rejects unrestricted enforcement of the agreed
 rate, not necessarily every recoverable part of interest. -/
+@[legal_model]
 def rateStatus (f : Formation)
     (terms : InterestTerms)
     (scope : RateScope) : RateStatus :=
@@ -173,6 +191,7 @@ def rateStatus (f : Formation)
 
 /-- Only the full agreed-rate path is selected here.
 The underlying receipt basis remains available separately. -/
+@[legal_model]
 def fullInterestBasis (c : Case)
     (terms : InterestTerms)
     (scope : RateScope) : Option Schedule :=
@@ -351,6 +370,7 @@ theorem full_interest_basis_iff
 -- Concrete witnesses and boundary counterexamples
 -- =========================================================
 
+@[legal_auxiliary "第671条借款提供与收取边界测试基准样本，不构成额外法律判断"]
 def sample : Case where
   formation := .other true
   effective := true
@@ -481,5 +501,88 @@ theorem excessive_rate_preserves_receipt_basis :
       { sample with received := some ⟨11, 99⟩ }
       (.agreed 401) (.privateCurrent 100) = none := by
   decide
+
+/-! ## 法源绑定与逐条原文—规则机器核验投影（NormVerify：《民法典》第 671 条） -/
+
+open CnLaw CnLaw.LegalModel
+
+@[legal_model] def loanProvisionCoreBinding :
+    LegalModel ((Formation → Bool) × (Formation → Bool) × (Schedule → Bool) ×
+      (Schedule → Option Schedule → Bool) × (Case → Bool) × (Case → Bool) × (Case → Option Int)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 671, "1"⟩,
+      "贷款人未按照约定的日期、数额提供借款，造成借款人损失的，应当赔偿损失。"⟩
+    "第671条第1款规定贷款人未按约定日期或数额提供借款造成借款人损失的赔偿路径。"
+    "自然人借款成立另依第679条；损失数额与因果关系由外部核定。"
+    (formed, isNatural, validSchedule, mismatch, eligible, lenderTrigger, compensation)
+    (methods := [.literal, .systematic])
+    (externalFacts := ["借款合同成立与生效、约定日期数额、实际放款与因果损失。"])
+
+@[legal_model] def loanReceiptInterestBinding :
+    LegalModel ((Case → Bool) × (Case → Option Schedule) ×
+      (Formation → InterestTerms → RateScope → RateStatus) ×
+      (Case → InterestTerms → RateScope → Option Schedule)) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 671, "2"⟩,
+      "借款人未按照约定的日期、数额收取借款的，应当按照约定的日期、数额支付利息。"⟩
+    "第671条第2款规定借款人未按约定日期或数额收取借款仍应按约定日期数额计息，利率保护上限另受第680条及民间借贷司法解释约束。"
+    "保留利率上限核查独立性，不因利率超限抹除第671条第2款基准。"
+    (receiptTrigger, receiptBasis, rateStatus, fullInterestBasis)
+    (methods := [.literal, .systematic])
+    (externalFacts := ["实际收款情况、利息约定及适用LPR保护上限。"])
+
+/-- 《民法典》第 671 条两款（未按约放款赔损与未按约收款计息）规范要素。 -/
+@[legal_model, legal_non_action]
+inductive Art671NormClause where
+  | lenderNonconformingProvisionCond
+  | borrowerLossCond
+  | lenderCompensateDuty
+  | borrowerNonconformingReceiptCond
+  | payInterestByAgreedScheduleDuty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art671p1Clauses : LegalModel (List Art671NormClause) :=
+  loanProvisionCoreBinding.withExpected
+    [.lenderNonconformingProvisionCond, .borrowerLossCond, .lenderCompensateDuty]
+    "第671条第1款规定贷款人未按约定日期数额放款造成借款人损失的应当赔偿损失。"
+    "对应全国库第671条第1款义务记录。"
+
+@[legal_model] def art671p1Mapping : EnumerationMapping art671p1Clauses :=
+  art671p1Clauses.mapAtoms
+    [("贷款人未按照约定的日期、数额提供借款", .lenderNonconformingProvisionCond),
+     ("造成借款人损失的", .borrowerLossCond),
+     ("应当赔偿损失", .lenderCompensateDuty)]
+
+@[norm_projection] def art671p1Projection : EnumerationProjection art671p1Clauses :=
+  art671p1Mapping.statement .duty "贷款人"
+    (prerequisites := ["未按照约定的日期、数额提供借款", "造成借款人损失"])
+    (decode := fun text => do
+      let core ← art671p1Mapping.decodeWrapped "应当" "" text
+      let c1 ← art671p1Mapping.decode "贷款人未按照约定的日期、数额提供借款"
+      let c2 ← art671p1Mapping.decode "造成借款人损失的"
+      return c1 ++ c2 ++ core)
+    (variants := [(fun t => t.replace "赔偿损失" "免除本金", none)])
+    (wrongActors := ["借款人"])
+
+@[legal_model] def art671p2Clauses : LegalModel (List Art671NormClause) :=
+  loanReceiptInterestBinding.withExpected
+    [.borrowerNonconformingReceiptCond, .payInterestByAgreedScheduleDuty]
+    "第671条第2款规定借款人未按约定日期数额收取借款的应当按照约定日期数额支付利息。"
+    "对应全国库第671条第2款义务记录。"
+
+@[legal_model] def art671p2Mapping : EnumerationMapping art671p2Clauses :=
+  art671p2Clauses.mapAtoms
+    [("借款人未按照约定的日期、数额收取借款的", .borrowerNonconformingReceiptCond),
+     ("应当按照约定的日期、数额支付利息", .payInterestByAgreedScheduleDuty)]
+
+@[norm_projection] def art671p2Projection : EnumerationProjection art671p2Clauses :=
+  art671p2Mapping.statement .duty "借款人"
+    (prerequisites := ["未按照约定的日期、数额收取借款"])
+    (decode := fun text => do
+      let core ← art671p2Mapping.decodeWrapped "应当" "" text
+      let cond ← art671p2Mapping.decode "借款人未按照约定的日期、数额收取借款的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "支付利息" "免付利息", none)])
+    (wrongActors := ["贷款人"])
 
 end CnLaw.Semantics.LoanProvision
