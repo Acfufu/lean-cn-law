@@ -76,5 +76,41 @@
   "article": "75",
   "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence",
   "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.subsidy_pending_without_seriousness"
+ },
+ {
+  "law_id": "cn_04_080",
+  "article": "70",
+  "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.common_finance_pending"
+ },
+ {
+  "law_id": "cn_04_080",
+  "article": "70",
+  "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.private_annual_consensus"
+ },
+ {
+  "law_id": "cn_04_080",
+  "article": "70",
+  "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.annual_pending_iff"
+ },
+ {
+  "law_id": "cn_04_080",
+  "article": "71",
+  "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.controls_at_eligible_level"
+ },
+ {
+  "law_id": "cn_04_080",
+  "article": "71",
+  "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.public_audit_after_controls"
+ },
+ {
+  "law_id": "cn_04_080",
+  "article": "71",
+  "module": "CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.fund_bans_pending_iff"
  }
 ]
