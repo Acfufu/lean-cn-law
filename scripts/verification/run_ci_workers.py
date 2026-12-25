@@ -112,6 +112,28 @@ def _has_link(root, path):
     return False
 
 
+def semantics_test_imports(seed):
+    """Project imports of standalone Lean tests under tests/semantics."""
+    folder = seed / "tests/semantics"
+    if _has_link(seed, folder) or not folder.is_dir():
+        return ()
+    targets = set()
+    for path in sorted(folder.glob("*.lean")):
+        if _has_link(seed, path) or not path.is_file():
+            continue
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError):
+            continue
+        for line in lines:
+            if line.startswith("import "):
+                module = line.removeprefix("import ").strip()
+                if (module.startswith(("CnLaw.", "CnLawNational."))
+                        and all(part.isidentifier() for part in module.split("."))):
+                    targets.add(module)
+    return tuple(sorted(targets))
+
+
 def seed_lake(root, seed, lane="core"):
     # Match individual source files first. This excludes deleted modules,
     # unrelated generated subtrees and stale cache entries without sources.
@@ -120,8 +142,9 @@ def seed_lake(root, seed, lane="core"):
     sources = {source for pattern in SEED_PATTERNS
                if not _has_link(seed, (seed / pattern).parent)
                for source in seed.glob(pattern + ".lean")}
-    if lane == "national":
-        sources.update(seed / (module + ".lean") for module in lake_inputs(seed, FAST_TARGETS))
+    extra_targets = FAST_TARGETS if lane == "national" else semantics_test_imports(seed)
+    if extra_targets:
+        sources.update(seed / (module + ".lean") for module in lake_inputs(seed, extra_targets))
     for source in sources:
         if _has_link(seed, source) or not source.is_file():
             continue
@@ -157,9 +180,10 @@ def regress(index, groups, seed):
         # Copy on write where available. Never hardlink writable build files.
         subprocess.run(["cp", "-a", "--reflink=auto", str(seed) + "/.", folder], check=True)
         env = dict(os.environ, CNLAW_TEST_LEAN_HEADER="1")
-        # Each probe already runs next to several independent compilers.
-        # Avoid a thread pool per tiny fixture on the four-core runners.
-        if "probes" in groups or "replays" in groups:
+        # Each Lean-capable regression worker runs next to several independent
+        # compilers and primary checks. Avoid per-fixture thread pools on
+        # four-core runners.
+        if any(name in groups for name in ("probes", "replays", "other")):
             env["LEAN_NUM_THREADS"] = "1"
         subprocess.run([sys.executable, "scripts/verification/run_regressions.py",
                         "--index", str(index), "--count", "4", *options],

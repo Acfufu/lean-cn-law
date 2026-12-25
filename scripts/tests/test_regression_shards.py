@@ -91,8 +91,12 @@ class RegressionShardTests(unittest.TestCase):
         self.assertCountEqual([case.id() for group in groups for case in group],
                               [case.id() for case in tests])
         for name in runner.SHARED_FIXTURES:
-            self.assertEqual(sum(any(case.id().startswith(name + ".") for case in group)
-                                 for group in groups), 1)
+            owners = [idx for idx, group in enumerate(groups)
+                      if any(case.id().startswith(name + ".") for case in group)]
+            self.assertEqual(len(owners), 1)
+            if name in ("test_review_evidence.EvidenceTests",
+                        "test_defect_ledger.UnifiedDefectLedgerTests"):
+                self.assertIn(owners[0], (1, 3))
         self.assertTrue(all(any(case.id().startswith("test_other.") for case in group)
                             for group in groups))
 
@@ -409,6 +413,65 @@ exit "$STATUS"
             self.assertFalse(any((seed / f).exists() for f in omitted))
             with patch.object(ci.subprocess, "check_output", side_effect=OSError("query unavailable")):
                 self.assertFalse(ci.lake_inputs(root, ci.FAST_TARGETS))
+
+    def test_core_seed_lake_seeds_semantics_test_imports_without_root_oleans(self):
+        from scripts.verification import run_ci_workers as ci
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            seed = root / "seed"
+            tests_dir = seed / "tests/semantics"
+            tests_dir.mkdir(parents=True)
+            (tests_dir / "ReviewOutputs.lean").write_text(
+                "import CnLaw.Semantics.CivilCommercial.Contracts.GiftDefect\n"
+                "import CnLaw\n"
+                "import CnLawNational\n"
+                "import CnLaw.Bad..Escape\n",
+                encoding="utf-8",
+            )
+            (tests_dir / "InvalidUtf8.lean").write_bytes(b"\xff\xfeimport CnLaw.Semantics.Administrative.Unrelated\n")
+            outside = root / "Outside.lean"
+            outside.write_text("import CnLaw.Semantics.Administrative.Unrelated\n", encoding="utf-8")
+            (tests_dir / "Symlinked.lean").symlink_to(outside)
+            direct = "CnLaw/Semantics/CivilCommercial/Contracts/GiftDefect"
+            transitive = "CnLaw/Semantics/CivilCommercial/Contracts/GiftHelper"
+            unrelated = "CnLaw/Semantics/Administrative/Unrelated"
+            for mod in (direct, transitive, unrelated):
+                src = seed / (mod + ".lean")
+                src.parent.mkdir(parents=True, exist_ok=True)
+                src.touch()
+            cache = Path(".lake/build/lib/lean")
+            for artifact in (
+                cache / (direct + ".olean"),
+                Path(".lake/build/ir") / (direct + ".c.hash"),
+                cache / (transitive + ".olean"),
+                cache / (unrelated + ".olean"),
+                cache / "CnLaw.olean",
+                cache / "CnLawNational.olean",
+            ):
+                (root / artifact).parent.mkdir(parents=True, exist_ok=True)
+                (root / artifact).write_bytes(b"cached")
+            self.assertEqual(
+                ci.semantics_test_imports(seed),
+                ("CnLaw.Semantics.CivilCommercial.Contracts.GiftDefect",),
+            )
+            response = transitive.replace("/", ".") + "\nCnLaw\nCnLawNational\n"
+            with patch.object(ci.subprocess, "check_output", return_value=response) as query:
+                ci.seed_lake(root, seed, "core")
+                self.assertIn("--no-build", query.call_args.args[0])
+                self.assertIn("+CnLaw.Semantics.CivilCommercial.Contracts.GiftDefect:transImports",
+                              query.call_args.args[0])
+            self.assertEqual((seed / cache / (direct + ".olean")).read_bytes(), b"cached")
+            self.assertEqual((seed / Path(".lake/build/ir") / (direct + ".c.hash")).read_bytes(), b"cached")
+            self.assertEqual((seed / cache / (transitive + ".olean")).read_bytes(), b"cached")
+            self.assertFalse((seed / cache / (unrelated + ".olean")).exists())
+            self.assertFalse((seed / cache / "CnLaw.olean").exists())
+            self.assertFalse((seed / cache / "CnLawNational.olean").exists())
+
+            # Symlinked tests/semantics parent directory must also be skipped cleanly.
+            moved_dir = tests_dir.rename(root / "moved_tests_semantics")
+            tests_dir.symlink_to(moved_dir, target_is_directory=True)
+            self.assertEqual(ci.semantics_test_imports(seed), ())
 
     def test_regression_workers_skip_symlinked_sources_and_artifacts(self):
         from scripts.verification import run_ci_workers as ci

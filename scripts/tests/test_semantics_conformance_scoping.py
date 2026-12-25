@@ -688,14 +688,14 @@ class ShardedRegistrationsAndCompleteTextTests(unittest.TestCase):
                         root=tmp_root,
                     )
                     self.assertIsNone(closure_res)
-                    all_imports, all_values, _ = csc.structural_snapshot_inputs(
-                        relevant_laws=closure_res,
-                        registrations=regs,
-                    )
-                    self.assertIn("CnLawNational.S.Administrative.S026", all_imports)
-                    self.assertIn("CnLawNational.S.Economic.S002", all_imports)
-                    self.assertIn("cn_04_026", all_values)
-                    self.assertIn("cn_05_002", all_values)
+            all_imports, all_values, _ = csc.structural_snapshot_inputs(
+                relevant_laws=None,
+                registrations=regs,
+            )
+            self.assertIn("CnLawNational.S.Administrative.S026", all_imports)
+            self.assertIn("CnLawNational.S.Economic.S002", all_imports)
+            self.assertIn("cn_04_026", all_values)
+            self.assertIn("cn_05_002", all_values)
 
             # Positive contrasts: literal opened constructor & literal Edition.Reference record
             # still scope strictly to {"cn_04_026"} and filter structural_snapshot_inputs.
@@ -780,13 +780,13 @@ class ShardedRegistrationsAndCompleteTextTests(unittest.TestCase):
                         root=tmp_root,
                     )
                     self.assertEqual(scoped_res, {"cn_04_026"})
-                    scoped_imports, scoped_values, _ = csc.structural_snapshot_inputs(
-                        relevant_laws=scoped_res,
-                        registrations=regs,
-                    )
-                    self.assertEqual(scoped_imports, ["CnLawNational.S.Administrative.S026"])
-                    self.assertIn("cn_04_026", scoped_values)
-                    self.assertNotIn("cn_05_002", scoped_values)
+            scoped_imports, scoped_values, _ = csc.structural_snapshot_inputs(
+                relevant_laws={"cn_04_026"},
+                registrations=regs,
+            )
+            self.assertEqual(scoped_imports, ["CnLawNational.S.Administrative.S026"])
+            self.assertIn("cn_04_026", scoped_values)
+            self.assertNotIn("cn_05_002", scoped_values)
 
     def test_parenthesized_law_identity_and_topic_part_are_not_skipped(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
