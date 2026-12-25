@@ -88,7 +88,12 @@ def is_normverify_input_path(rel: str) -> bool:
 
 
 def parse_norm_verify_report_diagnostics(output: str) -> list[str]:
-    """Extract actionable NormVerify report diagnostics so authors fail-fast before pushing."""
+    """Extract actionable NormVerify report diagnostics so authors fail-fast before pushing.
+
+    Advisory `TEXT COVERAGE` rows explicitly tagged `(not a legal completeness verdict)`
+    with `unmapped clauses=0` report models without enumeration-term lists (e.g. FactStatus
+    rules) and are non-blocking informational output in CI; do not escalate them to FAIL.
+    """
     issues: list[str] = []
     for raw_line in output.splitlines():
         line = raw_line.strip()
@@ -99,6 +104,11 @@ def parse_norm_verify_report_diagnostics(output: str) -> list[str]:
             continue
         if m.group(1) is not None and m.group(2) is not None:
             if int(m.group(1)) >= int(m.group(2)):
+                continue
+        body_line = line[2:] if line.startswith("- ") else line
+        if body_line.startswith("TEXT COVERAGE ") and "(not a legal completeness verdict)" in body_line:
+            um = re.search(r"\bunmapped clauses=(\d+)", body_line)
+            if um and int(um.group(1)) == 0:
                 continue
         issues.append(line[:220])
     return issues

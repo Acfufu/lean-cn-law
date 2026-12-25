@@ -306,6 +306,18 @@ class PreflightParityAndWorkflowSafetyTests(unittest.TestCase):
         self.assertEqual(len(issues), 3)
         self.assertFalse(any("art 1" in x for x in issues))
 
+    def test_normverify_report_diagnostics_skips_non_verdict_text_coverage_rows(self) -> None:
+        sample = (
+            "TEXT COVERAGE ['cn_02_043', '2025-06-01', 23, 0, '1'] mapped=0/220 gaps=1; unmapped clauses=0; ambiguous=0; mapped terms outside primary=0 (not a legal completeness verdict)\n"
+            "- TEXT COVERAGE ['cn_04_023', '2013-01-01', 9, 0, '1'] mapped=0/8 gaps=1; unmapped clauses=0; ambiguous=0; mapped terms outside primary=4 (not a legal completeness verdict)\n"
+            "TEXT COVERAGE ['cn_02_043', '2025-06-01', 23, 0, '1'] mapped=0/220 gaps=1; unmapped clauses=2; ambiguous=0 (not a legal completeness verdict)\n"
+            "ERROR [lost mapped source span] sample lost span\n"
+            "REVIEW cn_06_019 art 26 mapped=22 material=53\n"
+        )
+        issues = preflight_pr.parse_norm_verify_report_diagnostics(sample)
+        self.assertEqual(len(issues), 3)
+        self.assertFalse(any("unmapped clauses=0;" in x for x in issues))
+
     def test_batch_size_and_parity_tracks(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
