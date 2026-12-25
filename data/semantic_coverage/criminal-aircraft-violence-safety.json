@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "123",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AircraftViolenceSafetyCrime",
+    "theorem": "CnLaw.Semantics.CriminalAircraftViolenceSafety.art123_violence_against_aircraft_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "123",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AircraftViolenceSafetyCrime",
+    "theorem": "CnLaw.Semantics.CriminalAircraftViolenceSafety.art123_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "123",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AircraftViolenceSafetyCrime",
+    "theorem": "CnLaw.Semantics.CriminalAircraftViolenceSafety.art123_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "123",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AircraftViolenceSafetyCrime",
+    "theorem": "CnLaw.Semantics.CriminalAircraftViolenceSafety.art123_aggravated_fixed_term_bounds_iff"
+  }
+]
