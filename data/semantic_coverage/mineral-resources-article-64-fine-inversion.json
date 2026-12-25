@@ -1,0 +1,152 @@
+[
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64Paragraph1_established"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64Paragraph1_fine_characterization"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64Paragraph1_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64Paragraph1_trigger_negated_iff"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64P1CeilingFn_matches_low"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64P1CeilingFn_matches_high"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64P1_inversion_witness"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64P1_inversion_band"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64P1_recovery"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64P1_floor_step_at_threshold"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64P1PatchedCeilingFn_matches_low"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64P1PatchedCeilingFn_matches_high"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64P1PatchedCeilingFn_monotone"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64P1PatchedFloorFn_monotone"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64P1Patched_no_cliff_at_threshold"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64P1Patched_agrees_below_threshold"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64P1Patched_strict_improvement_in_band"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64Paragraph2_established"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64Paragraph2_fine_characterization"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64Paragraph2_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64Paragraph3_fine_characterization"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64Paragraph3_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64Paragraph3_trigger_negated_iff"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion",
+    "theorem": "CnLaw.Semantics.Ecology.MineralResources.Article64FineInversion.article64_tiers_identical_across_paragraphs"
+  }
+]
