@@ -5,6 +5,7 @@ from __future__ import annotations
 import pathlib
 import sys
 import unittest
+from itertools import permutations
 from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -41,6 +42,74 @@ def _make_statute(short: str, texts: dict[int, str], dept: str = "民法商法")
         sha256="0" * 64,
         articles=arts,
     )
+
+
+class DefinitionAuditTests(unittest.TestCase):
+    def test_full_body_comparison_for_paragraphs_and_items(self) -> None:
+        prefix = "共同" * 120
+        for item in (False, True):
+            for other, divergent in (
+                (prefix + "乙。", True),
+                ("共　同 " + prefix[2:] + "甲。", False),
+                (prefix + "甲", True),  # Punctuation remains significant.
+            ):
+                with self.subTest(item=item, divergent=divergent, ending=other[-2:]):
+                    laws = []
+                    for name, body in (("甲法", prefix + "甲。"), ("乙法", other)):
+                        text = f"本法所称“样本”，是指{body}"
+                        law = _make_statute(name, {1: "定义如下。" if item else text})
+                        if item:
+                            law.articles[1].paragraphs[0].items.append(f"（一）样本，是指{body}")
+                        laws.append(law)
+                    rows, stats = nba.audit_statutes(laws)
+                    hits = [r for r in rows if r["kind"] == "conflictingDefinition"]
+                    self.assertEqual(stats["total_definitions_extracted"], 2)
+                    self.assertEqual(stats["cross_statute_divergent_terms"], int(divergent))
+                    self.assertEqual(len(hits), int(divergent))
+                    if divergent:
+                        suffix = "第1条第1款" + ("项" if item else "")
+                        self.assertEqual(hits[0]["citation"], "《甲法》" + suffix)
+                        self.assertEqual(hits[0]["target_citation"], "《乙法》" + suffix)
+                        self.assertEqual(hits[0]["words"], "「样本」(甲法)：" + prefix[:120])
+                        self.assertEqual(hits[0]["id"], nba.stable_fault_id("def-conflict:样本"))
+
+    def test_first_divergent_pair_in_scan_order(self) -> None:
+        for bodies in (
+            {"甲法": ["红", "蓝"], "乙法": ["红"]},
+            {"甲法": ["红色", "蓝色"], "乙法": ["红 色"], "丙法": ["绿色"]},
+            {"甲法": ["红"], "乙法": ["红"], "丙法": ["蓝"]},
+        ):
+            for order in permutations(bodies):
+                with self.subTest(bodies=bodies, order=order):
+                    laws = [_make_statute(name, {
+                        n: f"本法所称样本，是指{body}。" for n, body in enumerate(bodies[name], 1)
+                    }, dept=name + "部门") for name in order]
+                    entries = [(law, n, body) for law in laws
+                               for n, body in enumerate(bodies[law.short_title], 1)]
+                    # Independent reference: first qualifying pair in nested-loop order.
+                    (left, i, text), (right, j, _) = next(
+                        (a, b) for pos, a in enumerate(entries) for b in entries[pos + 1:]
+                        if a[0] is not b[0] and "".join(a[2].split()) != "".join(b[2].split())
+                    )
+                    rows, stats = nba.audit_statutes(laws)
+                    hit, = [r for r in rows if r["kind"] == "conflictingDefinition"]
+                    self.assertEqual(stats["cross_statute_divergent_terms"], 1)
+                    self.assertEqual(hit["citation"], f"《{left.short_title}》第{i}条第1款")
+                    self.assertEqual(hit["target_citation"], f"《{right.short_title}》第{j}条第1款")
+                    self.assertEqual(hit["source_file"], left.articles[i].source_file)
+                    self.assertEqual(hit["department"], left.department)
+                    self.assertEqual(hit["words"], f"「样本」({left.short_title})：{text}。")
+                    self.assertEqual(hit["basis"], "mechanical")
+                    self.assertEqual(hit["id"], nba.stable_fault_id("def-conflict:样本"))
+
+    def test_same_statute_or_different_terms_do_not_form_a_pair(self) -> None:
+        rows, stats = nba.audit_statutes([
+            _make_statute("甲法", {1: "本法所称样本，是指红。", 2: "本法所称样本，是指蓝。"}),
+            _make_statute("乙法", {1: "本法所称标本，是指绿。"}),
+        ])
+        self.assertEqual(stats["total_definitions_extracted"], 3)
+        self.assertEqual(stats["cross_statute_divergent_terms"], 0)
+        self.assertFalse(any(r["kind"] == "conflictingDefinition" for r in rows))
 
 
 class NationalBatchAuditTests(unittest.TestCase):

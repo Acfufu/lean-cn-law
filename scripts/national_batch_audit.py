@@ -484,6 +484,34 @@ def build_short_title_lookup(statutes: list[StatuteRecord]) -> dict[str, Statute
     return lookup
 
 
+def _first_divergent_pair(
+    definitions: list[dict[str, Any]],
+) -> tuple[dict[str, Any], dict[str, Any]] | None:
+    """Return the first cross-statute pair in (left index, right index) order."""
+    if len(definitions) < 2:
+        return None
+    first = definitions[0]
+    body = re.sub(r"\s+", "", first["body"])
+    other_law = other_body = None
+    for i in range(1, len(definitions)):
+        entry = definitions[i]
+        different_law = entry["short_title"] != first["short_title"]
+        different_body = re.sub(r"\s+", "", entry["body"]) != body
+        if different_law and different_body:
+            return first, entry
+        if different_law and other_law is None:
+            other_law = i
+        if different_body and other_body is None:
+            other_body = i
+
+    # No match for the first entry: all other laws share its body, and every
+    # different body belongs to its law. The earliest of each form the first pair.
+    if other_law is None or other_body is None:
+        return None
+    left, right = sorted((other_law, other_body))
+    return definitions[left], definitions[right]
+
+
 def audit_statutes(
     statutes: list[StatuteRecord],
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -1031,7 +1059,7 @@ def audit_statutes(
                             "source_file": art.source_file,
                             "line": para.line_no,
                             "scope": dm.group("scope"),
-                            "body": body[:240],
+                            "body": body,
                         })
                 for item_txt in para.items:
                     im = DEF_ITEM_RE.match(item_txt.strip())
@@ -1048,7 +1076,7 @@ def audit_statutes(
                                 "source_file": art.source_file,
                                 "line": para.line_no,
                                 "scope": "项级定义",
-                                "body": body[:240],
+                                "body": body,
                             })
 
     # Post-process definitions: cross-statute conflicting definitions & circular leads
@@ -1056,10 +1084,10 @@ def audit_statutes(
     for term, defs in sorted(definitions_by_term.items()):
         distinct_statutes = {d["short_title"] for d in defs}
         if len(distinct_statutes) >= 2:
-            bodies = {re.sub(r"\s+", "", d["body"]) for d in defs}
-            if len(bodies) >= 2:
+            pair = _first_divergent_pair(defs)
+            if pair is not None:
                 cross_law_defs.append({"term": term, "count": len(distinct_statutes), "entries": defs})
-                first_d, second_d = defs[0], next(d for d in defs[1:] if d["short_title"] != defs[0]["short_title"])
+                first_d, second_d = pair
                 add_fault({
                     "id": stable_fault_id(f"def-conflict:{term}"),
                     "family": "logic",
