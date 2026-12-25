@@ -555,6 +555,48 @@ class NormVerifyShardingTest(unittest.TestCase):
         self.assertEqual(batched, mono)
         self.assertEqual(out_batched.getvalue(), out_mono.getvalue())
 
+    def test_article_cache_preserves_extraction_review_targets(self) -> None:
+        from parsers import parse_single_markdown
+
+        quote = "甲办理登记。"
+        parsed = parse_single_markdown("fixture", Path("fixture.md"), "fixture.md",
+                                       source_bytes=f"第一条 {quote}\n".encode())
+        source = dict(law="fixture", edition="v1", sha256="a" * 64)
+        binding = dict(module="Fixture", declaration="Fixture.rule", directModel=True,
+                       registration="registered", law="fixture", edition="v1", article=1,
+                       suffix=0, paragraph="1", quotation=quote, mappedText=[{"terms": ["登记"]}])
+        record = dict(path="1", quote=quote, verified=False,
+                      structured={"kind": "duty", "who": "甲", "what": "办理"})
+        row = dict(key=["fixture", "v1", 1, 0], records=[record], verifiedModels=[])
+        stdout = "ARTICLE RECORD RESULT " + json.dumps(row) + "\n"
+        prefix = "REVIEW NORM EXTRACTION "
+
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch.object(nv, "load_national_index", return_value=[]), \
+                patch.object(nv, "conclusions_input_fingerprint", return_value="tree"), \
+                patch.object(nv, "_verifier_core_digest", return_value="core"), \
+                patch.object(nv, "compute_law_fingerprint", return_value=("fp", parsed)), \
+                patch.object(nv, "render_article_coverage", return_value=("driver", [], 1)), \
+                patch.object(nv.subprocess, "check_output", side_effect=["a" * 40, "b" * 40]), \
+                patch.object(nv.subprocess, "run", return_value=subprocess.CompletedProcess(
+                    [], 0, stdout=stdout)) as run:
+            output = Path(tmp) / "report.json"
+
+            def reviews():
+                with contextlib.redirect_stdout(io.StringIO()) as log:
+                    nv.report_article_coverage([binding], {}, {"snap": source}, None, output, approved={})
+                return [json.loads(line.removeprefix(prefix))
+                        for line in log.getvalue().splitlines() if line.startswith(prefix)]
+
+            cold = reviews()
+            warm = reviews()
+            run.assert_called_once()
+            self.assertEqual(len(cold), 1)
+            self.assertEqual(cold[0]["sourceTerm"], "登记")
+            self.assertEqual(cold[0]["reviewTarget"]["revision"], "a" * 40)
+            cold[0]["reviewTarget"]["revision"] = "b" * 40
+            self.assertEqual(warm, cold)
+
     def test_article_batching_and_per_law_incremental_cache_hit_invalidation_and_no_cache(self) -> None:
         keys = [
             ("cn_01_001", "2018-03-11", i, 0) for i in range(1, 5)
