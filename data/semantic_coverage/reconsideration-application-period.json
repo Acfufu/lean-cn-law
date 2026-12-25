@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_04_036",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.ApplicationPeriod",
+    "theorem": "CnLaw.Semantics.ReconsiderationApplicationPeriod.cap_binds"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.ApplicationPeriod",
+    "theorem": "CnLaw.Semantics.ReconsiderationApplicationPeriod.sixty_binds"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.ApplicationPeriod",
+    "theorem": "CnLaw.Semantics.ReconsiderationApplicationPeriod.cap_boundary_witness"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.ApplicationPeriod",
+    "theorem": "CnLaw.Semantics.ReconsiderationApplicationPeriod.disclosed_ignores_cap"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.ApplicationPeriod",
+    "theorem": "CnLaw.Semantics.ReconsiderationApplicationPeriod.layered_witness"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.ApplicationPeriod",
+    "theorem": "CnLaw.Semantics.ReconsiderationApplicationPeriod.absolute_can_bind"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.ApplicationPeriod",
+    "theorem": "CnLaw.Semantics.ReconsiderationApplicationPeriod.last_day_le_absolute"
+  }
+]
