@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_03_010",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyClaimExpenses",
+    "theorem": "CnLaw.Semantics.PropertyClaimExpenses.performance_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyClaimExpenses",
+    "theorem": "CnLaw.Semantics.PropertyClaimExpenses.aggregate_cap_iff"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyClaimExpenses",
+    "theorem": "CnLaw.Semantics.PropertyClaimExpenses.pending_award"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyClaimExpenses",
+    "theorem": "CnLaw.Semantics.PropertyClaimExpenses.separate_payment"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "64",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyClaimExpenses",
+    "theorem": "CnLaw.Semantics.PropertyClaimExpenses.survey_only"
+  }
+]
