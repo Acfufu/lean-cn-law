@@ -601,9 +601,51 @@
   },
   {
     "law_id": "cn_04_010",
+    "article": "92",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.DetainedProperty",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.DetainedProperty.art92_saleStage_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "92",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.DetainedProperty",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.DetainedProperty.art92_saleRecords_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "92",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.DetainedProperty",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.DetainedProperty.art92_followUp_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "92",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.DetainedProperty",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.DetainedProperty.art92_confiscationAccounts_iff"
+  },
+  {
+    "law_id": "cn_04_010",
     "article": "93",
     "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
     "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art93_remedy_blocks_enforcement"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "93",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.DetainedProperty",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.DetainedProperty.art93_routes_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "93",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.DetainedProperty",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.DetainedProperty.art93_recordRoutes_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "93",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.DetainedProperty",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.DetainedProperty.art93_sale_excludes_routes"
   },
   {
     "law_id": "cn_04_010",
