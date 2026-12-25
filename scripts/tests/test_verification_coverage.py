@@ -435,13 +435,30 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         # the same suites separately with Lake, here we inspect the commands.
         from unittest.mock import patch
 
+        from semantic_mutation_check import direct_imports
+
+        def emulate_lean_index(cmd, **kwargs):
+            # This command-count test mocks Lean. Supply the side file requested
+            # by the real runner, using one import from the contract under test.
+            if cmd[:4] != ["lake", "env", "lean", "-i"]:
+                return
+            source = (Path(kwargs["cwd"]) / cmd[-1]).read_text(encoding="utf-8")
+            name = min(m for m in direct_imports(source) if m.startswith("CnLaw.Semantics."))
+            key = json.dumps({"c": {"m": name, "n": "example"}})
+            index = {
+                "directImports": [[name, False, False, False]],
+                "references": {key: {"usages": [[1, 0, 1, 7, "_example"]]}},
+            }
+            with Path(cmd[4]).open("x", encoding="utf-8") as output:
+                json.dump(index, output)
+
         by_runner = _semantic_runner_contracts(ROOT)
         self.assertTrue(by_runner)
         for runner, contracts in by_runner.items():
             with self.subTest(runner=runner):
                 suite = unittest.TestLoader().discover(str(ROOT / "scripts/tests"), pattern=Path(runner).name)
                 result = unittest.TestResult()
-                with patch.object(subprocess, "run") as run:
+                with patch.object(subprocess, "run", side_effect=emulate_lean_index) as run:
                     suite.run(result)
                 self.assertTrue(result.wasSuccessful(), result.errors + result.failures)
                 self.assertFalse(result.skipped)

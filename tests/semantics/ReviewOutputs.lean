@@ -32,6 +32,11 @@ import CnLaw.Semantics.Economic.SmePayments.SmeInterest
 import CnLaw.Semantics.Procedural.CivilProcedure.CourtFees
 import CnLaw.Semantics.Procedural.Extradition.ExtraditionReview
 
+-- 预期结果还直接引用下列模块，供变异检查按导入关系定位本测试。
+import CnLaw.Semantics.CivilCommercial.Company.CreditorNotice
+import CnLaw.Semantics.CivilCommercial.Company.Transactions
+import CnLaw.Semantics.Shared.ActionVocabulary
+
 /-! #3020 公开结果的全称约束与错接反例。检验既定模型，不扩展法条适用范围。 -/
 
 namespace CnLaw.Semantics.LeaseImprovement
