@@ -58,5 +58,29 @@
   "article": "22",
   "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
   "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.unknown_form"
+ },
+ {
+  "law_id": "cn_04_027",
+  "article": "22",
+  "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.branch_model_bounds"
+ },
+ {
+  "law_id": "cn_04_027",
+  "article": "22",
+  "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.branch_pending_iff"
+ },
+ {
+  "law_id": "cn_04_027",
+  "article": "22",
+  "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.branch_referred_deadlines"
+ },
+ {
+  "law_id": "cn_04_027",
+  "article": "22",
+  "module": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence",
+  "theorem": "CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.branch_overdue_pending_iff"
  }
 ]
