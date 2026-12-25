@@ -88,7 +88,7 @@ open CnLaw.Semantics.Shared.ActionVocabulary
   LegalModel.literal
     (publicityFamily.source .enacted2025 33 "2"
       "国家实行宪法宣誓制度，彰显宪法权威，激励和教育国家工作人员忠于宪法、遵守宪法、维护宪法。")
-    "第 33 条两款对全部国家工作人员实行宪法学习与宪法宣誓双重制度。"
+    "第 33 条区分国家加强宣传教育、实行宣誓制度与国家工作人员加强学习等职责。"
     "宪法宣誓的具体就职范围与程序另依全国人大常委会关于实行宪法宣誓制度的决定核验。"
     evalArt33ConstitutionDuty
     (supporting := [art33OfficialTiers.asRelatedSupport "第 33 条第 1 款国家工作人员宪法学习义务。"])
@@ -362,7 +362,7 @@ theorem art38_annual_report_full_iff (t : Option OfficialTier) (inc reg : FactSt
 @[legal_model] def art39Binding :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
   art39YouthPartners.withExpected evalArt39YouthSynergy
-    "国家、社会、学校、家庭协同配合、契合青少年身心特点和成长需求并普及必需法律知识与四项意识时，符合第 39 条要求。"
+    "国家、社会、学校、家庭协同配合、契合青少年身心特点和成长需求并开展法治宣传教育、普及必需法律知识、引导形成四项意识和行为习惯、维护自身并尊重他人合法权益时，符合第 39 条要求。"
 
 /-- 第 39 条全称定理。 -/
 theorem art39_youth_synergy_iff (a b c : FactStatus) :
@@ -381,7 +381,7 @@ theorem art39_youth_synergy_iff (a b c : FactStatus) :
   deriving DecidableEq, Repr
 
 /-- 第 40 条三款规则：
-- 第 1 款：融入各阶段 + 明确目标内容评价 + 融入教材并纳入综合素质评价（`stagesAndMaterialsAndEval`）；
+- 第 1 款：融入各阶段 + 明确目标内容评价 + 推广实践教学和案例教学 + 融入教材并纳入综合素质评价（`stagesAndMaterialsAndEval`）；
 - 第 2 款：加强师资培养培训并建立稳定专职或者兼职师资队伍（`hasFullTimeTeachers ∨ hasPartTimeTeachers`，且 `trainingStrengthened`）；
 - 第 3 款：加强对学校各类法治宣传教育活动的协调指导。 -/
 @[legal_model] def evalArt40EducationDept
@@ -652,7 +652,7 @@ theorem art42_school_support_iff (b : Option SchoolSupportBody) (p r c : FactSta
   LegalModel.literal
     (publicityFamily.source .enacted2025 43 "1"
       "未成年人的父母或者其他监护人应当提高对未成年人进行法治教育的意识和能力，针对不同年龄段未成年人的身心发展特点，教育未成年人增强自我保护意识，养成守法行为习惯。")
-    "第 43 条规定未成年人父母或其他监护人应针对不同年龄段身心发展特点，教育未成年人增强自我保护意识并养成守法行为习惯。"
+    "第 43 条规定未成年人父母或其他监护人应提高法治教育意识和能力，针对不同年龄段身心发展特点，教育未成年人增强自我保护意识并养成守法行为习惯。"
     "与家庭教育促进法及未成年人保护法监护职责衔接。"
     evalArt43GuardianDuty
 
@@ -674,7 +674,7 @@ theorem art43_guardian_duty_iff (g a b : FactStatus) :
   LegalModel.literal
     (publicityFamily.source .enacted2025 44 "1"
       "网络服务提供者应当依法开展未成年人网络法治宣传教育，履行未成年人网络保护义务，引导未成年人养成文明网络行为习惯，营造有利于未成年人身心健康的网络环境。")
-    "第 44 条对网络服务提供者叠加未成年人网络法治宣传教育与未成年人网络保护双重“应当依法”义务。"
+    "第 44 条对网络服务提供者叠加未成年人网络法治宣传教育、网络保护、文明网络行为习惯引导及健康网络环境建设职责。"
     "与第 31 条第 2 款面向一般从业人员和网络用户的强制义务相叠加。"
     evalArt44MinorCyberProtection
 
@@ -685,5 +685,586 @@ theorem art44_minor_cyber_protection_iff (n p o : FactStatus) :
     (evalArt44MinorCyberProtection n p o = .negated ↔
         n = .negated ∨ p = .negated ∨ o = .negated) := by
   cases n <;> cases p <;> cases o <;> decide
+
+
+/-! ## 六、逐款核对抽取字段
+
+以下枚举是核验所用的事实维度。并列出现的字段不自动表示合取，
+尤其须区别第 40、41 条的选择条件和第 41 条的任意性许可。
+同款多条记录按各自原句定位。抽取补出的主体标签不能单独证明职责归属。 -/
+
+/-- 第 33 条核验维度。 -/
+@[legal_model, legal_non_action] inductive OfficialConstitutionField where
+  | study
+  | awareness
+  | principles
+  | spirit
+  | mission
+  | statePublicity
+  | oathSystem
+  | authority
+  | loyalty | observance | upholding
+  deriving DecidableEq, Repr
+
+@[legal_model] def officialLearningFields : LegalModel (List OfficialConstitutionField) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 33 "1"
+      "国家工作人员应当加强宪法学习，树立宪法意识，恪守宪法原则，弘扬宪法精神，履行宪法使命。")
+    "国家工作人员学习宪法并履行宪法使命。"
+    "学习等五项对应第 1 款第二句。"
+    [.study, .awareness, .principles, .spirit, .mission]
+
+@[legal_model] def officialLearningTerms : EnumerationMapping officialLearningFields :=
+  officialLearningFields.mapAtoms
+    [("国家工作人员应当加强宪法学习", .study),
+     ("树立宪法意识", .awareness),
+     ("恪守宪法原则", .principles),
+     ("弘扬宪法精神", .spirit),
+     ("履行宪法使命", .mission)]
+
+@[norm_projection] def officialLearningProjection : EnumerationProjection officialLearningFields :=
+  officialLearningTerms.statement .duty "国家工作人员"
+    (decode := officialLearningTerms.decodeParts "，" ["国家工作人员应当", "", "", "", ""])
+    (variants := [(fun t => t.replace "履行宪法使命" "", none)])
+
+@[legal_model] def stateConstitutionEducationFields : LegalModel (List OfficialConstitutionField) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 33 "1"
+      "国家加强国家工作人员宪法宣传教育。")
+    "国家加强面向国家工作人员的宪法宣传教育。"
+    "该项由国家承担，与个人学习分别核对。"
+    [.statePublicity]
+
+@[legal_model] def stateConstitutionEducationTerms : EnumerationMapping stateConstitutionEducationFields :=
+  stateConstitutionEducationFields.mapAtoms
+    [("国家加强国家工作人员宪法宣传教育", .statePublicity)]
+
+@[norm_projection] def stateConstitutionEducationProjection : EnumerationProjection stateConstitutionEducationFields :=
+  stateConstitutionEducationTerms.statement .duty "国家"
+    (decode := stateConstitutionEducationTerms.decodeWrapped "国家")
+
+@[legal_model] def constitutionalOathFields : LegalModel (List OfficialConstitutionField) :=
+  ⟨art33Binding.reading,
+    [.oathSystem, .authority, .loyalty, .observance, .upholding]⟩
+
+@[legal_model] def constitutionalOathTerms : EnumerationMapping constitutionalOathFields :=
+  constitutionalOathFields.mapEntries
+    [("国家实行宪法宣誓制度", [.oathSystem]),
+     ("彰显宪法权威", [.authority]),
+     ("激励和教育国家工作人员忠于宪法、遵守宪法、维护宪法", [.loyalty, .observance, .upholding])]
+
+@[norm_projection] def constitutionalOathProjection : EnumerationProjection constitutionalOathFields :=
+  constitutionalOathTerms.statement .procedure "国家"
+    (decode := constitutionalOathTerms.decodeParts "，" ["国家", "", ""])
+    (variants := [(fun t => t.replace "维护宪法" "", none)])
+
+/-- 第 34 条核验维度。 -/
+@[legal_model, legal_non_action] inductive ExemplaryField where
+  | respect | study | observance | use
+  | lawfulPerformance
+  | fiveCapabilities
+  deriving DecidableEq, Repr
+
+@[legal_model] def exemplaryConductFields : LegalModel (List ExemplaryField) :=
+  ⟨art34Binding.reading,
+    [.respect, .study, .observance, .use, .lawfulPerformance, .fiveCapabilities]⟩
+
+@[legal_model] def exemplaryConductTerms : EnumerationMapping exemplaryConductFields :=
+  exemplaryConductFields.mapEntries
+    [("国家工作人员应当带头尊法学法守法用法", [.respect, .study, .observance, .use]),
+     ("树立依法履职的法治观念", [.lawfulPerformance]),
+     ("提高运用法治思维和法治方式深化改革、推动发展、化解矛盾、维护稳定、应对风险的能力", [.fiveCapabilities])]
+
+@[norm_projection] def exemplaryConductProjection : EnumerationProjection exemplaryConductFields :=
+  exemplaryConductTerms.statement .duty "国家工作人员"
+    (decode := exemplaryConductTerms.decodeParts "，" ["国家工作人员应当", "", ""])
+    (variants := [(fun t => t.replace "应对风险" "", none)])
+
+/-- 第 35 条核验维度。 -/
+@[legal_model, legal_non_action] inductive RecruitmentField where
+  | recruitmentScope
+  | legalKnowledgeInExam
+  deriving DecidableEq, Repr
+
+@[legal_model] def recruitmentExamFields : LegalModel (List RecruitmentField) :=
+  ⟨art35Binding.reading,
+    [.recruitmentScope, .legalKnowledgeInExam]⟩
+
+@[legal_model] def recruitmentExamTerms : EnumerationMapping recruitmentExamFields :=
+  recruitmentExamFields.mapAtoms
+    [("录用国家工作人员", .recruitmentScope),
+     ("应当将有关法律知识纳入录用考试内容", .legalKnowledgeInExam)]
+
+@[norm_projection] def recruitmentExamProjection : EnumerationProjection recruitmentExamFields :=
+  recruitmentExamTerms.statement .duty "录用国家工作人员的单位"
+    (decode := recruitmentExamTerms.decodeSplit "，" "录用国家工作人员，应当")
+    (prerequisites := ["录用国家工作人员"])
+
+/-- 第 36 条核验维度。 -/
+@[legal_model, legal_non_action] inductive DailyStudyField where
+  | workNature | workFeatures
+  | variedEducation
+  | dailySystem
+  | trainingProgram
+  | trainingPlan
+  deriving DecidableEq, Repr
+
+@[legal_model] def employerEducationFields : LegalModel (List DailyStudyField) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 36 "1"
+      "国家工作人员所在单位应当根据工作性质和特点，采取多种形式开展法治教育。")
+    "所在单位结合工作性质和特点开展多种形式的法治教育。"
+    "只核对所在单位职责。"
+    [.workNature, .workFeatures, .variedEducation]
+
+@[legal_model] def employerEducationTerms : EnumerationMapping employerEducationFields :=
+  employerEducationFields.mapEntries
+    [("国家工作人员所在单位应当根据工作性质和特点", [.workNature, .workFeatures]),
+     ("采取多种形式开展法治教育", [.variedEducation])]
+
+@[norm_projection] def employerEducationProjection : EnumerationProjection employerEducationFields :=
+  employerEducationTerms.statement .duty "国家工作人员所在单位"
+    (decode := employerEducationTerms.decodeParts "，" ["国家工作人员所在单位应当", ""])
+
+@[legal_model] def dailyStudySystemFields : LegalModel (List DailyStudyField) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 36 "1"
+      "健全国家工作人员日常学法制度。")
+    "健全日常学法制度。"
+    "原句未明列主体，“国家”仅标识抽取记录。"
+    [.dailySystem]
+
+@[legal_model] def dailyStudySystemTerms : EnumerationMapping dailyStudySystemFields :=
+  dailyStudySystemFields.mapAtoms
+    [("健全国家工作人员日常学法制度", .dailySystem)]
+
+@[norm_projection] def dailyStudySystemProjection : EnumerationProjection dailyStudySystemFields :=
+  dailyStudySystemTerms.statement .other "国家"
+
+@[legal_model] def trainingPlansFields : LegalModel (List DailyStudyField) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 36 "2"
+      "有关部门应当将法治教育纳入国家工作人员教育培训规划、计划。")
+    "有关部门将法治教育纳入教育培训规划和计划。"
+    "与所在单位职责分开核验。"
+    [.trainingProgram, .trainingPlan]
+
+@[legal_model] def trainingPlansTerms : EnumerationMapping trainingPlansFields :=
+  trainingPlansFields.mapAtoms
+    [("有关部门应当将法治教育纳入国家工作人员教育培训规划", .trainingProgram),
+     ("计划", .trainingPlan)]
+
+@[norm_projection] def trainingPlansProjection : EnumerationProjection trainingPlansFields :=
+  trainingPlansTerms.statement .duty "有关部门"
+    (decode := trainingPlansTerms.decodeParts "、" ["有关部门应当", ""])
+
+/-- 第 37 条核验维度。 -/
+@[legal_model, legal_non_action] inductive CadreListField where
+  | partyRulesList
+  | lawsList
+  | constitution | dutyRelatedLaws
+  | dynamicAdjustment
+  deriving DecidableEq, Repr
+
+@[legal_model] def cadreListSystemFields : LegalModel (List CadreListField) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 37 "1"
+      "实行领导干部应知应会党内法规和法律法规清单制度。")
+    "实行领导干部应知应会党内法规和法律法规清单制度。"
+    "“国家”为抽取标签，第 2 款另列有关部门、单位。"
+    [.partyRulesList, .lawsList]
+
+@[legal_model] def cadreListSystemTerms : EnumerationMapping cadreListSystemFields :=
+  cadreListSystemFields.mapAtoms
+    [("实行领导干部应知应会党内法规", .partyRulesList),
+     ("和法律法规清单制度", .lawsList)]
+
+@[norm_projection] def cadreListSystemProjection : EnumerationProjection cadreListSystemFields :=
+  cadreListSystemTerms.statement .procedure "国家"
+    (decode := cadreListSystemTerms.decodeParts "和" ["", "和"])
+
+@[legal_model] def cadreListContentFields : LegalModel (List CadreListField) :=
+  ⟨art37Binding.reading,
+    [.constitution, .dutyRelatedLaws, .dynamicAdjustment]⟩
+
+@[legal_model] def cadreListContentTerms : EnumerationMapping cadreListContentFields :=
+  cadreListContentFields.mapEntries
+    [("有关部门、单位应当将宪法和与履职密切相关的法律法规纳入领导干部应知应会法律法规清单", [.constitution, .dutyRelatedLaws]),
+     ("并动态调整", [.dynamicAdjustment])]
+
+@[norm_projection] def cadreListContentProjection : EnumerationProjection cadreListContentFields :=
+  cadreListContentTerms.statement .duty "有关部门、单位"
+    (decode := cadreListContentTerms.decodeParts "，" ["有关部门、单位应当", ""])
+    (variants := [(fun t => t.replace "，并动态调整" "", none)])
+
+/-- 第 38 条核验维度。 -/
+@[legal_model, legal_non_action] inductive CadreReviewField where
+  | studyAndUseOversight
+  | studyAndUseInReport | accordingToRules
+  deriving DecidableEq, Repr
+
+@[legal_model] def cadreSupervisionFields : LegalModel (List CadreReviewField) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 38 "1"
+      "加强对领导干部学法用法情况的监督。")
+    "加强领导干部学法用法情况监督。"
+    "“有关部门”为抽取标签，原句未指定具体监督机关。"
+    [.studyAndUseOversight]
+
+@[legal_model] def cadreSupervisionTerms : EnumerationMapping cadreSupervisionFields :=
+  cadreSupervisionFields.mapAtoms
+    [("加强对领导干部学法用法情况的监督", .studyAndUseOversight)]
+
+@[norm_projection] def cadreSupervisionProjection : EnumerationProjection cadreSupervisionFields :=
+  cadreSupervisionTerms.statement .duty "有关部门"
+
+@[legal_model] def cadreAnnualReportFields : LegalModel (List CadreReviewField) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 38 "1"
+      "领导干部学法用法情况应当按照规定列入年度述职内容。")
+    "领导干部学法用法情况按照规定列入年度述职内容。"
+    "年度述职时为抽取的时间字段，具体程序另核。"
+    [.studyAndUseInReport, .accordingToRules]
+
+@[legal_model] def cadreAnnualReportTerms : EnumerationMapping cadreAnnualReportFields :=
+  cadreAnnualReportFields.mapEntries
+    [("领导干部学法用法情况应当按照规定列入年度述职内容", [.studyAndUseInReport, .accordingToRules])]
+
+@[norm_projection] def cadreAnnualReportProjection : EnumerationProjection cadreAnnualReportFields :=
+  cadreAnnualReportTerms.statement .duty "领导干部"
+    (decode := cadreAnnualReportTerms.decodeWrapped "领导干部")
+    (proceduralTiming := some "年度述职时")
+
+/-- 第 39 条核验维度。 -/
+@[legal_model, legal_non_action] inductive YouthSynergyField where
+  | coordination
+  | physicalMentalFit | growthNeeds
+  | youthPublicity
+  | familyKnowledge | schoolKnowledge | socialKnowledge
+  | lawAwareness | rules | integrity | prevention
+  | legalObservance
+  | selfRegulation
+  | ownRights
+  | othersRights
+  deriving DecidableEq, Repr
+
+@[legal_model] def youthEducationFields : LegalModel (List YouthSynergyField) :=
+  ⟨art39Binding.reading,
+    [.coordination, .physicalMentalFit, .growthNeeds, .youthPublicity,
+     .familyKnowledge, .schoolKnowledge, .socialKnowledge, .lawAwareness, .rules, .integrity,
+     .prevention, .legalObservance, .selfRegulation, .ownRights, .othersRights]⟩
+
+@[legal_model] def youthEducationTerms : EnumerationMapping youthEducationFields :=
+  youthEducationFields.mapEntries
+    [("国家、社会、学校、家庭加强协同配合", [.coordination]),
+     ("根据青少年的身心特点和成长需求", [.physicalMentalFit, .growthNeeds]),
+     ("对青少年开展法治宣传教育", [.youthPublicity]),
+     ("普及青少年在家庭生活、校园学习、社会活动中所必需的法律知识", [.familyKnowledge, .schoolKnowledge, .socialKnowledge]),
+     ("教育引导青少年树立守法意识、规则意识、诚信意识和防范违法犯罪的意识", [.lawAwareness, .rules, .integrity, .prevention]),
+     ("自觉遵守法律规定", [.legalObservance]),
+     ("规范自身行为", [.selfRegulation]),
+     ("维护自身合法权益", [.ownRights]),
+     ("尊重他人合法权益", [.othersRights])]
+
+@[norm_projection] def youthEducationProjection : EnumerationProjection youthEducationFields :=
+  youthEducationTerms.statement .duty "国家、社会、学校、家庭"
+    (decode := youthEducationTerms.decodeParts "，" ["国家、社会、学校、家庭", "", "", "", "", "", "", "", ""])
+    (variants := [(fun t => t.replace "，尊重他人合法权益" "", none)])
+
+/-- 第 40 条核验维度。 -/
+@[legal_model, legal_non_action] inductive EducationDeptField where
+  | allStages
+  | goals | content | evaluationRequirements
+  | practicalTeaching | caseTeaching
+  | materials
+  | literacyAssessment
+  | teacherPreparation | teacherTraining
+  | stableFullTime | stablePartTime
+  | activityCoordination | activityGuidance
+  deriving DecidableEq, Repr
+
+@[legal_model] def schoolCurriculumFields : LegalModel (List EducationDeptField) :=
+  ⟨art40Binding.reading,
+    [.allStages, .goals, .content, .evaluationRequirements, .practicalTeaching, .caseTeaching, .materials, .literacyAssessment]⟩
+
+@[legal_model] def schoolCurriculumTerms : EnumerationMapping schoolCurriculumFields :=
+  schoolCurriculumFields.mapEntries
+    [("教育行政部门应当将法治教育融入学校教育的各个阶段", [.allStages]),
+     ("明确各级各类学校法治教育目标、内容以及评价要求", [.goals, .content, .evaluationRequirements]),
+     ("推广法治实践教学和案例教学", [.practicalTeaching, .caseTeaching]),
+     ("将法治教育内容融入相关教材", [.materials]),
+     ("将法治素养纳入学生综合素质评价范围", [.literacyAssessment])]
+
+@[norm_projection] def schoolCurriculumProjection : EnumerationProjection schoolCurriculumFields :=
+  schoolCurriculumTerms.statement .duty "教育行政部门"
+    (decode := schoolCurriculumTerms.decodeParts "，" ["教育行政部门应当", "", "", "", ""])
+    (variants := [(fun t => t.replace "和案例教学" "", none)])
+
+@[legal_model] def teacherTeamFields : LegalModel (List EducationDeptField) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 40 "2"
+      "教育行政部门应当加强法治教育师资培养和培训，建立稳定的专职或者兼职法治教育师资队伍。")
+    "加强师资培养和培训，建立稳定的专职或者兼职师资队伍。"
+    "队伍形式为析取，培养和培训均需核对。"
+    [.teacherPreparation, .teacherTraining, .stableFullTime, .stablePartTime]
+
+@[legal_model] def teacherTeamTerms : EnumerationMapping teacherTeamFields :=
+  teacherTeamFields.mapEntries
+    [("教育行政部门应当加强法治教育师资培养和培训", [.teacherPreparation, .teacherTraining]),
+     ("建立稳定的专职或者兼职法治教育师资队伍", [.stableFullTime, .stablePartTime])]
+
+@[norm_projection] def teacherTeamProjection : EnumerationProjection teacherTeamFields :=
+  teacherTeamTerms.statement .duty "教育行政部门"
+    (decode := teacherTeamTerms.decodeParts "，" ["教育行政部门应当", ""])
+    (variants := [(fun t => t.replace "或者" "和", none)])
+
+@[legal_model] def schoolActivityGuidanceFields : LegalModel (List EducationDeptField) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 40 "3"
+      "教育行政部门应当加强对学校各类法治宣传教育活动的协调指导。")
+    "教育行政部门加强对学校各类法治宣传教育活动的协调指导。"
+    "第 3 款与课程、师资两款分别核对。"
+    [.activityCoordination, .activityGuidance]
+
+@[legal_model] def schoolActivityGuidanceTerms : EnumerationMapping schoolActivityGuidanceFields :=
+  schoolActivityGuidanceFields.mapEntries
+    [("教育行政部门应当加强对学校各类法治宣传教育活动的协调指导", [.activityCoordination, .activityGuidance])]
+
+@[norm_projection] def schoolActivityGuidanceProjection : EnumerationProjection schoolActivityGuidanceFields :=
+  schoolActivityGuidanceTerms.statement .duty "教育行政部门"
+    (decode := schoolActivityGuidanceTerms.decodeWrapped "教育行政部门应当")
+
+/-- 第 41 条核验维度。 -/
+@[legal_model, legal_non_action] inductive SchoolField where
+  | courses
+  | practiceVenues
+  | vicePrincipal
+  | professionalPreparation | specialTraining | competence
+  | counselorPermission
+  | educationIntegration | dailyManagement
+  | thematicEducation
+  | campusCulture
+  deriving DecidableEq, Repr
+
+@[legal_model] def schoolPracticeFields : LegalModel (List SchoolField) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 41 "1"
+      "各级各类学校应当开设法治教育课程，利用青少年法治教育实践基地等场所开展法治实践教育。")
+    "各级各类学校开设课程并利用实践基地等场所开展实践教育。"
+    "实践基地是例示，场所范围开放。"
+    [.courses, .practiceVenues]
+
+@[legal_model] def schoolPracticeTerms : EnumerationMapping schoolPracticeFields :=
+  schoolPracticeFields.mapAtoms
+    [("各级各类学校应当开设法治教育课程", .courses),
+     ("利用青少年法治教育实践基地等场所开展法治实践教育", .practiceVenues)]
+
+@[norm_projection] def schoolPracticeProjection : EnumerationProjection schoolPracticeFields :=
+  schoolPracticeTerms.statement .duty "各级各类学校"
+    (decode := schoolPracticeTerms.decodeParts "，" ["各级各类学校应当", ""])
+
+@[legal_model] def schoolStaffFields : LegalModel (List SchoolField) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 41 "1"
+      "中小学校应当按照要求聘任法治副校长，配备受过专业培养或者经过专门培训、能够胜任法治教育任务的教师，可以聘任校外法治辅导员。")
+    "中小学校按要求聘任法治副校长并配备合格教师。"
+    "专业培养或专门培训满足其一，另须胜任。句末许可单独核验。"
+    [.vicePrincipal, .professionalPreparation, .specialTraining, .competence]
+
+@[legal_model] def schoolStaffTerms : EnumerationMapping schoolStaffFields :=
+  schoolStaffFields.mapEntries
+    [("中小学校应当按照要求聘任法治副校长", [.vicePrincipal]),
+     ("配备受过专业培养或者经过专门培训、能够胜任法治教育任务的教师", [.professionalPreparation, .specialTraining, .competence])]
+
+@[norm_projection] def schoolStaffProjection : EnumerationProjection schoolStaffFields :=
+  schoolStaffTerms.statement .duty "中小学校"
+    (decode := schoolStaffTerms.decodeParts "，" ["中小学校应当", ""])
+    (variants := [(fun t => t.replace "或者" "且", none)])
+    (wrongActors := ["各级各类学校"])
+
+@[legal_model] def schoolCounselorFields : LegalModel (List SchoolField) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 41 "1"
+      "可以聘任校外法治辅导员。")
+    "中小学校可以聘任校外法治辅导员。"
+    "承接同句中小学校主体，不作为强制条件。"
+    [.counselorPermission]
+
+@[legal_model] def schoolCounselorTerms : EnumerationMapping schoolCounselorFields :=
+  schoolCounselorFields.mapAtoms
+    [("可以聘任校外法治辅导员", .counselorPermission)]
+
+@[norm_projection] def schoolCounselorProjection : EnumerationProjection schoolCounselorFields :=
+  schoolCounselorTerms.statement .permission "中小学校"
+    (variants := [(fun t => t.replace "可以" "应当", none)])
+    (wrongActors := ["各级各类学校"])
+
+@[legal_model] def schoolCultureFields : LegalModel (List SchoolField) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 41 "2"
+      "各级各类学校应当将法治宣传教育融入学校教育与日常管理，开展多种形式的法治主题教育，加强校园法治文化建设。")
+    "各级各类学校将法治宣传教育融入教育和管理，开展主题教育并加强校园法治文化建设。"
+    "本款适用于中小学校和其他学校。"
+    [.educationIntegration, .dailyManagement, .thematicEducation, .campusCulture]
+
+@[legal_model] def schoolCultureTerms : EnumerationMapping schoolCultureFields :=
+  schoolCultureFields.mapEntries
+    [("各级各类学校应当将法治宣传教育融入学校教育与日常管理", [.educationIntegration, .dailyManagement]),
+     ("开展多种形式的法治主题教育", [.thematicEducation]),
+     ("加强校园法治文化建设", [.campusCulture])]
+
+@[norm_projection] def schoolCultureProjection : EnumerationProjection schoolCultureFields :=
+  schoolCultureTerms.statement .duty "各级各类学校"
+    (decode := schoolCultureTerms.decodeParts "，" ["各级各类学校应当", "", ""])
+
+/-- 第 42 条核验维度。 -/
+@[legal_model, legal_non_action] inductive SchoolSupportField where
+  | teachingPlan
+  | practiceResources
+  | departmentCourses | schoolCourses
+  deriving DecidableEq, Repr
+
+@[legal_model] def schoolAssistanceFields : LegalModel (List SchoolSupportField) :=
+  ⟨art42Binding.reading,
+    [.teachingPlan, .practiceResources, .departmentCourses, .schoolCourses]⟩
+
+@[legal_model] def schoolAssistanceTerms : EnumerationMapping schoolAssistanceFields :=
+  schoolAssistanceFields.mapEntries
+    [("审判机关、检察机关以及公安、司法行政等部门，律师协会等社会组织，应当支持学校按照教育教学计划开展法治教育", [.teachingPlan]),
+     ("提供法治实践教育资源", [.practiceResources]),
+     ("支持教育行政部门、学校开发法治教育课程", [.departmentCourses, .schoolCourses])]
+
+@[norm_projection] def schoolAssistanceProjection : EnumerationProjection schoolAssistanceFields :=
+  schoolAssistanceTerms.statement .duty "审判机关、检察机关以及公安、司法行政等部门，律师协会等社会组织"
+    (decode := schoolAssistanceTerms.decodeParts "，" ["审判机关、检察机关以及公安、司法行政等部门，律师协会等社会组织，应当", "", ""])
+    (variants := [(fun t => t.replace "教育行政部门、" "", none)])
+
+/-- 第 43 条核验维度。 -/
+@[legal_model, legal_non_action] inductive GuardianField where
+  | awareness | ability
+  | ageSpecificFit
+  | selfProtection
+  | lawfulHabits
+  deriving DecidableEq, Repr
+
+@[legal_model] def guardianEducationFields : LegalModel (List GuardianField) :=
+  ⟨art43Binding.reading,
+    [.awareness, .ability, .ageSpecificFit, .selfProtection, .lawfulHabits]⟩
+
+@[legal_model] def guardianEducationTerms : EnumerationMapping guardianEducationFields :=
+  guardianEducationFields.mapEntries
+    [("未成年人的父母或者其他监护人应当提高对未成年人进行法治教育的意识和能力", [.awareness, .ability]),
+     ("针对不同年龄段未成年人的身心发展特点", [.ageSpecificFit]),
+     ("教育未成年人增强自我保护意识", [.selfProtection]),
+     ("养成守法行为习惯", [.lawfulHabits])]
+
+@[norm_projection] def guardianEducationProjection : EnumerationProjection guardianEducationFields :=
+  guardianEducationTerms.statement .duty "未成年人的父母或者其他监护人"
+    (decode := guardianEducationTerms.decodeParts "，" ["未成年人的父母或者其他监护人应当", "", "", ""])
+    (variants := [(fun t => t.replace "和能力" "", none)])
+
+/-- 第 44 条核验维度。 -/
+@[legal_model, legal_non_action] inductive MinorNetworkField where
+  | lawfulPublicity
+  | onlineProtection
+  | civilHabits
+  | healthyEnvironment
+  deriving DecidableEq, Repr
+
+@[legal_model] def minorNetworkProtectionFields : LegalModel (List MinorNetworkField) :=
+  ⟨art44Binding.reading,
+    [.lawfulPublicity, .onlineProtection, .civilHabits, .healthyEnvironment]⟩
+
+@[legal_model] def minorNetworkProtectionTerms : EnumerationMapping minorNetworkProtectionFields :=
+  minorNetworkProtectionFields.mapAtoms
+    [("网络服务提供者应当依法开展未成年人网络法治宣传教育", .lawfulPublicity),
+     ("履行未成年人网络保护义务", .onlineProtection),
+     ("引导未成年人养成文明网络行为习惯", .civilHabits),
+     ("营造有利于未成年人身心健康的网络环境", .healthyEnvironment)]
+
+@[norm_projection] def minorNetworkProtectionProjection : EnumerationProjection minorNetworkProtectionFields :=
+  minorNetworkProtectionTerms.statement .duty "网络服务提供者"
+    (decode := minorNetworkProtectionTerms.decodeParts "，" ["网络服务提供者应当", "", "", ""])
+    (variants := [(fun t => t.replace "，营造有利于未成年人身心健康的网络环境" "", none)])
+
+/-! ## 七、从分项事实核对第 39、40、43、44 条
+
+调用者提供各项事实状态，未查明的分项应填 `.undetermined`。
+培养、引导等字段指责任主体开展的教育工作，不要求青少年已经实现全部教育目标。
+旧接口仍接受汇总事实，以下入口将分项对应到旧接口，并按投影词表复核。 -/
+
+@[legal_auxiliary "展开汇总事实时调整强三值合取的括号"]
+private theorem publicity_and_assoc (a b c : FactStatus) :
+    (a.and b).and c = a.and (b.and c) := by
+  cases a <;> cases b <;> cases c <;> rfl
+
+@[legal_model] def evalArt39Details (f : YouthSynergyField → FactStatus) : FactStatus :=
+  evalArt39YouthSynergy (f .coordination) ((f .physicalMentalFit).and (f .growthNeeds))
+    (FactStatus.all [f .youthPublicity, f .familyKnowledge, f .schoolKnowledge, f .socialKnowledge,
+      f .lawAwareness, f .rules, f .integrity, f .prevention, f .legalObservance,
+      f .selfRegulation, f .ownRights, f .othersRights])
+
+@[legal_model] def art39DetailsBinding : LegalModel ((YouthSynergyField → FactStatus) → FactStatus) :=
+  art39Binding.withExpected evalArt39Details
+    "按四方协同、身心特点与成长需求、宣传教育和具体教育内容核对各项事实。"
+
+theorem art39_details_status (f : YouthSynergyField → FactStatus) :
+    evalArt39Details f = FactStatus.all (youthEducationFields.expected.map f) := by
+  simp [evalArt39Details, evalArt39YouthSynergy, youthEducationFields, FactStatus.all,
+    FactStatus.and_established, publicity_and_assoc]
+
+@[legal_model] def evalArt40Details (f : EducationDeptField → FactStatus) : Art40EducationDeptDuty :=
+  evalArt40EducationDept
+    (FactStatus.all [f .allStages, f .goals, f .content, f .evaluationRequirements,
+      f .practicalTeaching, f .caseTeaching, f .materials, f .literacyAssessment])
+    ((f .teacherPreparation).and (f .teacherTraining)) (f .stableFullTime) (f .stablePartTime)
+    ((f .activityCoordination).and (f .activityGuidance))
+
+@[legal_model] def art40DetailsBinding :
+    LegalModel ((EducationDeptField → FactStatus) → Art40EducationDeptDuty) :=
+  art40Binding.withExpected evalArt40Details
+    "推广实践教学和案例教学均列入第一款。第二款核对培养、培训以及稳定专职或兼职师资队伍，第三款核对协调指导。"
+
+theorem art40_details_status (f : EducationDeptField → FactStatus) :
+    let curriculum := FactStatus.all (schoolCurriculumFields.expected.map f)
+    let team := FactStatus.all [f .teacherPreparation, f .teacherTraining,
+      (f .stableFullTime).or (f .stablePartTime)]
+    let activities := FactStatus.all (schoolActivityGuidanceFields.expected.map f)
+    evalArt40Details f =
+      ⟨curriculum, team, activities, FactStatus.all [curriculum, team, activities]⟩ := by
+  simp [evalArt40Details, evalArt40EducationDept, schoolCurriculumFields, schoolActivityGuidanceFields,
+    LegalModel.literal, FactStatus.all, FactStatus.and_established, publicity_and_assoc]
+
+@[legal_model] def evalArt43Details (guardian : FactStatus) (f : GuardianField → FactStatus) : FactStatus :=
+  (evalArt43GuardianDuty guardian (f .ageSpecificFit)
+    ((f .selfProtection).and (f .lawfulHabits))).and ((f .awareness).and (f .ability))
+
+@[legal_model] def art43DetailsBinding :
+    LegalModel (FactStatus → (GuardianField → FactStatus) → FactStatus) :=
+  art43Binding.withExpected evalArt43Details
+    "父母或者其他监护人提高教育意识和能力，结合年龄段身心发展特点开展自我保护和守法习惯教育。"
+
+theorem art43_details_status (g : FactStatus) (f : GuardianField → FactStatus) :
+    evalArt43Details g f = g.and (FactStatus.all (guardianEducationFields.expected.map f)) := by
+  have swap (a b c : FactStatus) : a.and (b.and c) = b.and (a.and c) := by
+    cases a <;> cases b <;> cases c <;> rfl
+  have comm (a b : FactStatus) : a.and b = b.and a := by cases a <;> cases b <;> rfl
+  simp [evalArt43Details, evalArt43GuardianDuty, guardianEducationFields, FactStatus.all,
+    swap, comm]
+
+@[legal_model] def evalArt44Details (provider : FactStatus) (f : MinorNetworkField → FactStatus) :
+    FactStatus :=
+  (evalArt44MinorCyberProtection provider (f .lawfulPublicity) (f .onlineProtection)).and
+    ((f .civilHabits).and (f .healthyEnvironment))
+
+@[legal_model] def art44DetailsBinding :
+    LegalModel (FactStatus → (MinorNetworkField → FactStatus) → FactStatus) :=
+  art44Binding.withExpected evalArt44Details
+    "网络服务提供者分别核对依法宣传、网络保护、文明习惯引导和有利于未成年人身心健康的网络环境。"
+
+theorem art44_details_status (p : FactStatus) (f : MinorNetworkField → FactStatus) :
+    evalArt44Details p f = p.and (FactStatus.all (minorNetworkProtectionFields.expected.map f)) := by
+  simp [evalArt44Details, evalArt44MinorCyberProtection, minorNetworkProtectionFields,
+    FactStatus.all, FactStatus.and_established, publicity_and_assoc]
 
 end CnLaw.Semantics.Constitutional.LegalPublicity

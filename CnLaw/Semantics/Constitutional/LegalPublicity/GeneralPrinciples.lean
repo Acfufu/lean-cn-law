@@ -142,7 +142,7 @@ theorem art2_guiding_compliance_iff (a b c d : FactStatus) :
 @[legal_model] def art3FrameworkBinding :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → Art3FrameworkStatus) :=
   art3MechanismRoles.withExpected evalArt3Framework
-    "第 3 条原则融合四要件与五方工作机制健全同时成立时，整体符合本条工作原则与机制要求。"
+    "合并核验四组原则与五方机制。该输出限于这五个输入，不判定践行社会主义核心价值观的事实。"
 
 /-- 第 3 条全输出全称定理。 -/
 theorem art3_framework_full_iff (a b c d m : FactStatus) :
@@ -171,7 +171,7 @@ theorem art3_framework_full_iff (a b c d m : FactStatus) :
   LegalModel.literal
     (publicityFamily.source .enacted2025 4 "1"
       "国家实行公民终身法治教育制度，将法治教育纳入国民教育、干部教育、社会教育体系。")
-    "第 4 条确立公民终身法治教育制度，须将法治教育同步纳入国民教育、干部教育、社会教育三大体系。"
+    "第 4 条确立公民终身法治教育制度，须将法治教育纳入国民教育、干部教育、社会教育三大体系。"
     "分别与第二章社会法治宣传教育、第三章国家工作人员法治宣传教育、第四章青少年法治宣传教育相衔接。"
     [.nationalEducation, .cadreEducation, .socialEducation]
 
@@ -189,7 +189,7 @@ theorem art3_framework_full_iff (a b c d m : FactStatus) :
 @[legal_model] def art4LifelongBinding :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
   art4EducationTracks.withExpected evalArt4LifelongSystem
-    "法治教育同步纳入国民教育、干部教育与社会教育体系三项均成立时，全面落实第 4 条公民终身法治教育制度。"
+    "三项均成立时确认法治教育已纳入国民教育、干部教育与社会教育体系，不另设同一时点的要求。"
 
 /-- 第 4 条全称定理。 -/
 theorem art4_lifelong_system_iff (n c s : FactStatus) :
@@ -355,7 +355,7 @@ theorem art6_planning_full_iff (lv : Option PlanningRegionLevel) (pf bn al : Fac
     (publicityFamily.source .enacted2025 8 "1"
       "国家机关和武装力量、各政党和各群团组织、事业单位，应当结合各自的职责组织开展法治宣传教育。")
     "第 8 条第 1 款对国家机关、武装力量、各政党、各群团组织与事业单位设定法定普法职责。"
-    "区别于第 8 条第 2 款仅属鼓励支持对象的企业、其他组织和个人；但特定市场主体另依第 31、44、49 条承担特别法定义务。"
+    "区别于第 8 条第 2 款仅属鼓励支持对象的企业、其他组织和个人；特定主体另依第 31、44、49 条等承担特别法定义务。"
     [.stateOrgan, .armedForces, .politicalParty, .massOrganization, .publicInstitution]
 
 @[legal_model] def art8p1MandatoryActorsMapping : EnumerationMapping art8p1MandatoryActors :=
@@ -378,7 +378,7 @@ theorem art6_planning_full_iff (lv : Option PlanningRegionLevel) (pf bn al : Fac
     (publicityFamily.source .enacted2025 8 "2"
       "鼓励和支持企业、其他组织以及个人开展和参与法治宣传教育。")
     "第 8 条第 2 款对一般企业、其他组织与个人采取鼓励和支持立场，本条本身不设定普遍强制普法义务。"
-    "不排除第 31、44、49 条对公共场所经营管理者、网络服务提供者与金融机构另行设定的特别法定义务。"
+    "不排除第 31、44、49 条对公共场所经营管理者、网络服务提供者、金融机构及新闻媒体等另行设定的特别法定义务。"
     [.enterprise, .otherOrganization, .individual]
 
 @[legal_model] def art8p2EncouragedActorsMapping : EnumerationMapping art8p2EncouragedActors :=
@@ -455,7 +455,7 @@ theorem art8p2_encouraged_actor_exempt_from_art57_prompt
   LegalModel.literal
     (publicityFamily.source .enacted2025 9 "1"
       "国家机关按照“谁执法谁普法”的精神，实行普法责任制。")
-    "国家机关按“谁执法谁普法”精神实行普法责任制，须同时确认主体为国家机关且承担相应执法或法定履职任务。"
+    "国家机关实行普法责任制。本函数核对具体任务是否同时属于国家机关及其执法或法定履职范围。"
     "本条责任制适用于国家机关；群团组织、企事业单位按第 8、27、31 条等对应条款确定义务。"
     appliesArt9ResponsibilitySystem
     (externalFacts := ["主体是否属于国家机关及其法定执法/履职范围。"])
@@ -539,7 +539,7 @@ theorem art10_foreign_related_iff (comm expl enc act : FactStatus) :
 @[legal_model] def art11ComplianceBinding :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
   art11ComplianceFloors.withExpected evalArt11Compliance
-    "开展法治宣传教育同时遵守宪法和法律、遵守公共秩序、尊重社会公德时合规；任一底线被否定即违规，未核定保持未决。"
+    "开展法治宣传教育同时遵守宪法和法律、遵守公共秩序、尊重社会公德时合规；任一底线被否定即违规，无否定但仍有待核项时保持未决。"
 
 /-- 第 11 条全称定理（附第 62 条无不良社会影响时不触发处置的跨条对照）。 -/
 theorem art11_compliance_iff (l o m : FactStatus) :
@@ -594,5 +594,384 @@ theorem art12_commendation_iff
   cases rec with
   | none => cases ach <;> cases rules <;> decide
   | some r => cases r <;> cases ach <;> cases rules <;> decide
+
+/-! ## 六、逐款核对抽取记录
+
+抽取主体和关系仅用于定位及比对。第 8、10 条的鼓励支持和第 12 条的表彰奖励
+在抽取层标为 permission，不据此推导许可、裁量范围或新的义务主体。 -/
+
+/-- 第 1 条末句是立法依据与制定行为，不列作第六项目的。
+抽取事项只保留“制定本法以……”及五项目的，不能由此反推已抽取宪法依据。 -/
+@[legal_model] def art1Enactment : LegalModel (List Action) :=
+  art1Purposes.withExpected [.enact] "本法以宪法为制定依据。"
+
+@[legal_model] def art1EnactmentMapping : EnumerationMapping art1Enactment :=
+  art1Enactment.mapSingle "根据宪法，制定本法"
+
+@[norm_projection] def art1PurposesProjection : EnumerationProjection art1Purposes :=
+  art1PurposesMapping.statement .purpose "国家"
+    (decode := art1PurposesMapping.decodeStrippedSplit "，" "制定本法以" "" "为了")
+    (variants := [(fun t => t.replace "制定本法以" "", none)])
+
+/-- 第 2 条指导思想各组成部分和后两项目标分别定位。目标不转为个案合规前提。 -/
+@[legal_model, legal_non_action] inductive PublicityGuidance where
+  | partyLeadership
+  | marxismLeninism
+  | maoZedongThought
+  | dengXiaopingTheory
+  | threeRepresents
+  | scientificOutlookOnDevelopment
+  | xiThoughtOnSocialism
+  | xiRuleOfLawThought
+  | socialistRuleOfLawSpirit
+  | socialConsensusAndBasicNorm
+  | legalEnvironmentForModernization
+  deriving DecidableEq, Repr
+
+@[legal_model] def art2Guidance : LegalModel (List PublicityGuidance) :=
+  art2GuidingBinding.withExpected
+    [.partyLeadership, .marxismLeninism, .maoZedongThought, .dengXiaopingTheory,
+     .threeRepresents, .scientificOutlookOnDevelopment, .xiThoughtOnSocialism,
+     .xiRuleOfLawThought, .socialistRuleOfLawSpirit, .socialConsensusAndBasicNorm,
+     .legalEnvironmentForModernization]
+    "区分党的领导、六项指导思想、贯彻与弘扬的内容，以及社会共识和现代化建设法治环境目标。"
+
+@[legal_model] def art2GuidanceMapping : EnumerationMapping art2Guidance :=
+  art2Guidance.mapAtoms
+    [("法治宣传教育坚持中国共产党的领导", .partyLeadership),
+     ("坚持以马克思列宁主义", .marxismLeninism), ("毛泽东思想", .maoZedongThought),
+     ("邓小平理论", .dengXiaopingTheory), ("“三个代表”重要思想", .threeRepresents),
+     ("科学发展观", .scientificOutlookOnDevelopment),
+     ("习近平新时代中国特色社会主义思想为指导", .xiThoughtOnSocialism),
+     ("贯彻习近平法治思想", .xiRuleOfLawThought),
+     ("弘扬社会主义法治精神", .socialistRuleOfLawSpirit),
+     ("推动法治成为社会共识和基本准则", .socialConsensusAndBasicNorm),
+     ("为全面建设社会主义现代化国家营造良好法治环境", .legalEnvironmentForModernization)]
+
+@[norm_projection] def art2GuidanceProjection : EnumerationProjection art2Guidance :=
+  art2GuidanceMapping.statement .purpose "法治宣传教育工作"
+    (decode := fun text => do
+      let [leadership, ideology, thought, spirit, consensus, environment] := text.splitOn "，" | none
+      let lead ← art2GuidanceMapping.decodeWrapped "法治宣传教育" "" leadership
+      let ideas ← art2GuidanceMapping.decodeParts "、" ["", "", "", "", "", ""] ideology
+      let goals ← [thought, spirit, consensus, environment].mapM art2GuidanceMapping.decode
+      return lead ++ ideas ++ goals.flatten)
+    (variants := [(fun t => t.replace "、科学发展观" "", none)])
+
+/-- 第 3 条的工作原则、价值要求和五方机制。沿用五种角色，不将践行核心价值观
+混入任一角色，也不把原有四组原则的核验扩大解释为全部要求的核验。 -/
+@[legal_model, legal_non_action] inductive PublicityFrameworkElement where
+  | peopleCentered
+  | serveOverallInterests
+  | integrityAndInnovation
+  | governanceAndPractice
+  | lawAndVirtue
+  | stateLawAndPartyRules
+  | coreSocialistValues
+  | mechanism (role : WorkMechanismRole)
+  deriving DecidableEq, Repr
+
+@[legal_model] def art3Elements : LegalModel (List PublicityFrameworkElement) :=
+  art3MechanismRoles.withExpected
+    ([.peopleCentered, .serveOverallInterests, .integrityAndInnovation, .governanceAndPractice,
+      .lawAndVirtue, .stateLawAndPartyRules, .coreSocialistValues] ++
+      art3MechanismRoles.expected.map PublicityFrameworkElement.mechanism)
+    "分别核对以人民为中心、服务大局、守正创新、三项融合统一要求、核心价值观及工作机制。"
+
+@[legal_model] def art3ElementsMapping : EnumerationMapping art3Elements :=
+  art3Elements.mapAtoms
+    [("法治宣传教育坚持以人民为中心", .peopleCentered), ("服务大局", .serveOverallInterests),
+     ("守正创新", .integrityAndInnovation), ("坚持与依法治理、法治实践相融合", .governanceAndPractice),
+     ("坚持依法治国和以德治国相结合", .lawAndVirtue),
+     ("坚持依法治国和依规治党有机统一", .stateLawAndPartyRules),
+     ("践行社会主义核心价值观", .coreSocialistValues),
+     ("健全党委领导", .mechanism .partyCommitteeLeadership),
+     ("人大监督", .mechanism .npcSupervision), ("政府主导", .mechanism .governmentLeading),
+     ("各方协同", .mechanism .multiPartyCoordination),
+     ("社会参与的工作机制", .mechanism .socialParticipation)]
+
+@[norm_projection] def art3ElementsProjection : EnumerationProjection art3Elements :=
+  art3ElementsMapping.statement .purpose "法治宣传教育工作"
+    (decode := fun text => do
+      let [principles, practice, virtue, unity, values, mechanism] := text.splitOn "，" | none
+      let basis ← art3ElementsMapping.decodeParts "、" ["法治宣传教育", "", ""] principles
+      let common ← [practice, virtue, unity, values].mapM art3ElementsMapping.decode
+      let roles ← art3ElementsMapping.decodeParts "、" ["", "", "", "", ""] mechanism
+      return basis ++ common.flatten ++ roles)
+    (variants := [(fun t => t.replace "践行社会主义核心价值观，" "", none),
+                  (fun t => t.replace "、各方协同" "", none)])
+
+/-- 终身制度和三项纳入范围分开定位。 -/
+@[legal_model, legal_non_action] inductive LifelongEducationElement where
+  | citizenLifelongSystem
+  | inclusion (track : EducationSystemTrack)
+  deriving DecidableEq, Repr
+
+@[legal_model] def art4System : LegalModel (List LifelongEducationElement) :=
+  art4EducationTracks.withExpected
+    (.citizenLifelongSystem :: art4EducationTracks.expected.map LifelongEducationElement.inclusion)
+
+@[legal_model] def art4SystemMapping : EnumerationMapping art4System :=
+  art4System.mapAtoms
+    [("国家实行公民终身法治教育制度", .citizenLifelongSystem),
+     ("将法治教育纳入国民教育", .inclusion .nationalEducation),
+     ("干部教育", .inclusion .cadreEducation), ("社会教育体系", .inclusion .socialEducation)]
+
+@[norm_projection] def art4SystemProjection : EnumerationProjection art4System :=
+  art4SystemMapping.statement .duty "国家"
+    (decode := fun text => do
+      let [system, tracks] := text.splitOn "，" | none
+      let rule ← art4SystemMapping.decodeWrapped "国家" "" system
+      let included ← art4SystemMapping.decodeParts "、" ["", "", ""] tracks
+      return rule ++ included)
+    (proceduralTiming := some "终身")
+    (variants := [(fun t => t.replace "、干部教育" "", none)])
+
+/-- 实际引文只到冒号。将已有六项的逐项法源按印刷顺序复原为第 1 款全文，
+使事项词项在正文中也有独立坐标，保留原始 1.1 至 1.6 路径。 -/
+@[legal_model] def art5PrintedContent : LegalModel (List PublicityContentCategory) :=
+  art5ContentCategories.atSource
+    (publicityFamily.source .enacted2025 5 "1"
+      (String.intercalate "\n" (art5ContentCategories.quotation ::
+        art5ContentCategories.supporting.map LawSource.SourceText.quotation)))
+    art5ContentCategories.expected
+
+@[legal_model] def art5PrintedMapping : EnumerationMapping art5PrintedContent :=
+  art5ContentCategoriesMapping.rebind rfl
+
+/-- 第 5 条统领句确定六类内容的共同范围。实际记录以统领句作引文，
+事项字段合并了全部六项，逐项解码后才能核对该范围。 -/
+@[legal_model] def art5ContentHeading : EnumerationMapping art5ContentCategories :=
+  art5ContentCategories.mapSingle "法治宣传教育的主要内容包括："
+
+@[norm_projection] def art5ContentProjection : EnumerationProjection art5ContentCategories :=
+  art5ContentCategoriesMapping.statement .composition "法治宣传教育"
+    (decode := fun text => do
+      let [heading, items] := text.splitOn "：" | none
+      let scope ← art5ContentHeading.decodeWrapped "法治宣传教育的" "：" heading
+      let contents ← art5PrintedMapping.decodeSplit "；" "" "" items
+      guard (contents.length == scope.length)
+      return contents)
+    (variants := [(fun t => t.replace "；其他应当纳入法治宣传教育的内容" "", none),
+                  (fun t => t.replace "应当纳入" "可以纳入", none)])
+
+/-- 第 6 条第 1 款只核对全国规划的编制。 -/
+@[legal_model] def art6NationalPlan : LegalModel (List PlanningRegionLevel) :=
+  art6PlanningLevels.withExpected [.national] "国家编制全国法治宣传教育规划。"
+
+@[legal_model] def art6NationalPlanMapping : EnumerationMapping art6NationalPlan :=
+  art6NationalPlan.mapSingle "国家编制全国法治宣传教育规划"
+
+@[norm_projection] def art6NationalPlanProjection : EnumerationProjection art6NationalPlan :=
+  art6NationalPlanMapping.statement .duty "国家"
+    (decode := art6NationalPlanMapping.decodeWrapped "国家")
+    (wrongActors := ["省、自治区、直辖市"])
+
+/-- 对应省级分支的全国规划依据、实际情况和本行政区域规划三个独立核验维度。 -/
+@[legal_model, legal_non_action] inductive ProvincialPlanningElement where
+  | nationalPlanBasis
+  | localCircumstances
+  | regionalPlan
+  deriving DecidableEq, Repr
+
+@[legal_model] def art6RegionalPlan : LegalModel (List ProvincialPlanningElement) :=
+  art6PlanningLevels.atSource
+    (publicityFamily.source .enacted2025 6 "2"
+      "省、自治区、直辖市应当依据全国法治宣传教育规划，结合实际情况制定本行政区域相关规划。")
+    [.nationalPlanBasis, .localCircumstances, .regionalPlan]
+    "省、自治区、直辖市制定本行政区域相关规划须依据全国规划且结合实际情况。"
+
+@[legal_model] def art6RegionalPlanMapping : EnumerationMapping art6RegionalPlan :=
+  art6RegionalPlan.mapAtoms
+    [("省、自治区、直辖市应当依据全国法治宣传教育规划", .nationalPlanBasis),
+     ("结合实际情况", .localCircumstances), ("制定本行政区域相关规划", .regionalPlan)]
+
+@[norm_projection] def art6RegionalPlanProjection : EnumerationProjection art6RegionalPlan :=
+  art6RegionalPlanMapping.statement .duty "省、自治区、直辖市"
+    (decode := fun text => do
+      let [basis, formulation] := text.splitOn "，" | none
+      let plan ← art6RegionalPlanMapping.decodeWrapped "省、自治区、直辖市应当" "" basis
+      let localPlan ← art6RegionalPlanMapping.decodeChain ["结合实际情况"] formulation
+      return plan ++ localPlan)
+    (prerequisites := ["依据全国法治宣传教育规划"])
+    (wrongActors := ["省、自治区"])
+    (variants := [(fun t => t.replace "结合实际情况" "", none)])
+
+/-- 第 8 条保留主体间的并列词，分别核对五类职责主体和三类鼓励支持对象。 -/
+@[legal_model] def art8DutySubjects : EnumerationMapping art8p1MandatoryActors :=
+  art8p1MandatoryActors.mapAtoms
+    [("国家机关", .stateOrgan), ("和武装力量", .armedForces),
+     ("各政党", .politicalParty), ("和各群团组织", .massOrganization), ("事业单位", .publicInstitution)]
+
+@[norm_projection] def art8DutySubjectsProjection : EnumerationProjection art8p1MandatoryActors :=
+  art8DutySubjects.subject .duty "结合各自的职责组织开展法治宣传教育"
+    (decode := fun text => do
+      let [first, second, last] := text.splitOn "、" | none
+      let state ← art8DutySubjects.decodeChain ["国家机关"] first
+      let groups ← art8DutySubjects.decodeChain ["各政党"] second
+      let institution ← art8DutySubjects.decode last
+      return state ++ groups ++ institution)
+    (prerequisites := ["结合各自的职责"])
+    (wrongStatements := ["组织开展法治宣传教育"])
+
+@[legal_model] def art8DutyWork : LegalModel (List Action) :=
+  art8p1MandatoryActors.withExpected [.organize, .conduct]
+    "各主体结合各自职责组织开展法治宣传教育。"
+
+@[legal_model] def art8DutyWorkMapping : EnumerationMapping art8DutyWork :=
+  art8DutyWork.mapAtoms [("应当结合各自的职责组织", .organize), ("开展法治宣传教育", .conduct)]
+
+@[norm_projection] def art8DutyWorkProjection : EnumerationProjection art8DutyWork :=
+  art8DutyWorkMapping.statement .duty "国家机关和武装力量、各政党和各群团组织、事业单位"
+    (decode := fun text => art8DutyWorkMapping.decodeChain ["应当结合各自的职责组织"] ("应当" ++ text))
+    (prerequisites := ["结合各自的职责"])
+    (variants := [(fun t => t.replace "组织" "", none)])
+
+@[legal_model] def art8ParticipationSubjects : EnumerationMapping art8p2EncouragedActors :=
+  art8p2EncouragedActors.mapAtoms
+    [("企业", .enterprise), ("其他组织", .otherOrganization), ("以及个人", .individual)]
+
+@[norm_projection] def art8ParticipationSubjectsProjection : EnumerationProjection art8p2EncouragedActors :=
+  art8ParticipationSubjects.subject .permission "开展和参与法治宣传教育"
+    (decode := fun text => do
+      let [business, others] := text.splitOn "、" | none
+      let enterprise ← art8ParticipationSubjects.decode business
+      let rest ← art8ParticipationSubjects.decodeChain ["其他组织"] others
+      return enterprise ++ rest)
+    (wrongStatements := ["开展法治宣传教育"])
+
+/-- 鼓励和支持同时指向开展、参与两种形式，不要求同一主体兼做两者。 -/
+@[legal_model, legal_non_action] inductive PublicityParticipationMode where
+  | conducting
+  | participating
+  deriving DecidableEq, Repr
+
+@[legal_model] def art8Participation : LegalModel (List PublicityParticipationMode) :=
+  art8p2EncouragedActors.withExpected [.conducting, .participating]
+
+@[legal_model] def art8ParticipationMapping : EnumerationMapping art8Participation :=
+  art8Participation.mapAtoms [("开展", .conducting), ("和参与法治宣传教育", .participating)]
+
+@[legal_model] def art8ParticipationSupport : EnumerationMapping art8Participation :=
+  art8Participation.mapSingle "鼓励和支持"
+
+@[norm_projection] def art8ParticipationProjection : EnumerationProjection art8Participation :=
+  art8ParticipationMapping.statement .permission "企业、其他组织以及个人"
+    (decode := art8ParticipationMapping.decodeChain ["开展"])
+    (wrongActors := ["企业、其他组织"])
+    (variants := [(fun t => t.replace "和参与" "", none)])
+
+/-- 第 9 条区分责任分配原则与制度。抽取主体是国家机关，原有两输入函数
+核对具体履职场景，不用是否已实施执法行为限制法定主体。 -/
+@[legal_model] def art9Responsibility : LegalModel (List Action) :=
+  art9ResponsibilityBinding.withExpected [.beResponsible, .implement]
+    "国家机关按照谁执法谁普法的精神实行普法责任制。"
+
+@[legal_model] def art9ResponsibilityMapping : EnumerationMapping art9Responsibility :=
+  art9Responsibility.mapAtoms
+    [("国家机关按照“谁执法谁普法”的精神", .beResponsible), ("实行普法责任制", .implement)]
+
+@[norm_projection] def art9ResponsibilityProjection : EnumerationProjection art9Responsibility :=
+  art9ResponsibilityMapping.statement .duty "国家机关"
+    (decode := art9ResponsibilityMapping.decodeParts "，" ["国家机关", ""])
+    (wrongActors := ["执法机关"])
+
+/-- 第 10 条第 1 款的总体方向、传播能力与积极阐释的三类对象。 -/
+@[legal_model, legal_non_action] inductive ForeignPublicityElement where
+  | foreignRelatedEducation
+  | internationalCommunicationCapacity
+  | concepts
+  | positions
+  | successfulPractice
+  deriving DecidableEq, Repr
+
+@[legal_model] def art10ForeignPublicity : LegalModel (List ForeignPublicityElement) :=
+  art10ForeignRelatedBinding.withExpected
+    [.foreignRelatedEducation, .internationalCommunicationCapacity, .concepts, .positions, .successfulPractice]
+    "加强涉外普法，提升传播能力，积极阐释中国特色涉外法治理念、主张和成功实践。"
+
+@[legal_model] def art10ForeignPublicityMapping : EnumerationMapping art10ForeignPublicity :=
+  art10ForeignPublicity.mapAtoms
+    [("国家加强涉外法治宣传教育", .foreignRelatedEducation),
+     ("提升法治文化国际传播能力", .internationalCommunicationCapacity),
+     ("积极阐释中国特色涉外法治理念", .concepts), ("主张", .positions), ("和成功实践", .successfulPractice)]
+
+@[norm_projection] def art10ForeignPublicityProjection : EnumerationProjection art10ForeignPublicity :=
+  art10ForeignPublicityMapping.statement .duty "国家"
+    (decode := fun text => do
+      let [education, capacity, objects] := text.splitOn "，" | none
+      let main ← art10ForeignPublicityMapping.decodeWrapped "国家" "" education
+      let ability ← art10ForeignPublicityMapping.decode capacity
+      let [concepts, rest] := objects.splitOn "、" | none
+      let ideas ← art10ForeignPublicityMapping.decode concepts
+      let more ← art10ForeignPublicityMapping.decodeChain ["主张"] rest
+      return main ++ ability ++ ideas ++ more)
+    (variants := [(fun t => t.replace "和成功实践" "", none)])
+
+/-- 第 10 条第 2 款的两个政策对象，均不表示已发生交流活动。 -/
+@[legal_model, legal_non_action] inductive InternationalPublicityField where
+  | exchange
+  | cooperation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art10Exchange : LegalModel (List InternationalPublicityField) :=
+  art10ForeignRelatedBinding.atSource
+    (publicityFamily.source .enacted2025 10 "2" "国家鼓励和支持开展法治宣传教育国际交流合作。")
+    [.exchange, .cooperation] "国家鼓励和支持法治宣传教育领域的国际交流合作。"
+
+@[legal_model] def art10ExchangeMapping : EnumerationMapping art10Exchange :=
+  art10Exchange.mapAtoms [("开展法治宣传教育国际交流", .exchange), ("合作", .cooperation)]
+
+@[legal_model] def art10ExchangeSupport : EnumerationMapping art10Exchange :=
+  art10Exchange.mapSingle "国家鼓励和支持"
+
+@[norm_projection] def art10ExchangeProjection : EnumerationProjection art10Exchange :=
+  art10ExchangeMapping.statement .permission "国家"
+    (decode := fun text => do
+      let activities ← text.dropPrefix? "鼓励和支持"
+      art10ExchangeMapping.decodeChain ["开展法治宣传教育国际交流"] activities.toString)
+    (variants := [(fun t => t.replace "鼓励和支持" "应当", none)])
+
+/-- 第 11 条以开展活动为适用范围，三项底线共用“应当”。 -/
+@[legal_model] def art11ActivityMapping : EnumerationMapping art11ComplianceFloors :=
+  art11ComplianceFloors.mapSingle "开展法治宣传教育，应当"
+
+@[norm_projection] def art11ComplianceProjection : EnumerationProjection art11ComplianceFloors :=
+  art11ComplianceFloorsMapping.statement .duty "开展法治宣传教育的单位或个人"
+    (decode := art11ComplianceFloorsMapping.decodeParts "，" ["", "", ""])
+    (variants := [(fun t => t.replace "，尊重社会公德" "", none)])
+
+/-- 第 12 条的成绩条件适用于两类对象，国家有关规定约束表彰、奖励。
+抽取主体“国家”仅为核对标签，条文没有具体列出授予机关。 -/
+@[legal_model, legal_non_action] inductive CommendationElement where
+  | outstandingAchievement
+  | recipient (kind : CommendationRecipient)
+  | nationalRules
+  | recognition (form : Action)
+  deriving DecidableEq, Repr
+
+@[legal_model] def art12Recognition : LegalModel (List CommendationElement) :=
+  art12Recipients.withExpected
+    [.outstandingAchievement, .recipient .unit, .recipient .individual, .nationalRules,
+     .recognition .award, .recognition .reward]
+
+@[legal_model] def art12RecognitionMapping : EnumerationMapping art12Recognition :=
+  art12Recognition.mapAtoms
+    [("对在法治宣传教育工作中做出显著成绩的", .outstandingAchievement),
+     ("单位", .recipient .unit), ("和个人", .recipient .individual),
+     ("按照国家有关规定", .nationalRules), ("给予表彰", .recognition .award), ("奖励", .recognition .reward)]
+
+@[norm_projection] def art12RecognitionProjection : EnumerationProjection art12Recognition :=
+  art12RecognitionMapping.statement .permission "国家"
+    (decode := fun text => do
+      let [people, forms] := text.splitOn "，" | none
+      let recipients ← art12RecognitionMapping.decodeChain ["对在法治宣传教育工作中做出显著成绩的", "单位"] people
+      let [commend, reward] := forms.splitOn "、" | none
+      let first ← art12RecognitionMapping.decodeChain ["按照国家有关规定"] commend
+      let second ← art12RecognitionMapping.decode reward
+      return recipients ++ first ++ second)
+    (prerequisites := ["在法治宣传教育工作中做出显著成绩"])
+    (variants := [(fun t => t.replace "按照国家有关规定" "", none),
+                  (fun t => t.replace "、奖励" "", none)])
 
 end CnLaw.Semantics.Constitutional.LegalPublicity

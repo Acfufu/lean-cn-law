@@ -3,6 +3,7 @@ import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.TimePeriod
+import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability
 import CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples
@@ -917,5 +918,713 @@ theorem art32_outbound_publicity_iff
   cases t with
   | none => cases svc <;> cases cn <;> cases loc <;> decide
   | some k => cases k <;> cases svc <;> cases cn <;> cases loc <;> decide
+
+/-! ## 六、第二章逐款抽取对照
+
+沿用上文的主引文、受众、方式和主题。下列类型表示每款的核对维度，区分主体、
+场合、措施与目标。列全明示词项仅用于发现漏抽，不能把“等”读成封闭范围，
+也不把目的或例示方式逐一加入履职的合取条件。第 28—30 条的 duty 是抽取分类，
+不据此添加“应当”或推导制裁。 -/
+
+/-- 依原句次序切分混合标点和连接词。标点作边界，实词保留在右项。
+主体、条件等独立字段由投影另核；这里只补回原文与事项字段之间的固定差异。 -/
+@[legal_auxiliary "逐项解码第二章混合分隔的短语，拒绝缺段、空段和词表以外的表达"]
+private def decodeEducationFields {α : Type} {model : LegalModel (List α)}
+    (mapping : EnumerationMapping model) (prefixText : String) (boundaries : List String)
+    (text : String) : Option (List α) := do
+  guard (!text.isEmpty)
+  let mut remaining := prefixText ++ text
+  let mut lead := ""
+  let mut values := []
+  for split in boundaries do
+    guard (!split.isEmpty)
+    let head :: tail := remaining.splitOn split | none
+    guard (!head.isEmpty && !tail.isEmpty)
+    let part ← mapping.decode (lead ++ head)
+    values := values ++ part
+    remaining := String.intercalate split tail
+    lead := if ["，", "；", "、"].contains split then "" else split
+  guard (!remaining.isEmpty)
+  let last ← mapping.decode (lead ++ remaining)
+  return values ++ last
+
+/-- 第十三条第一款的宣传要求及目标。常态化和长效化分别定位，目标不作日期判定条件。 -/
+@[legal_model, legal_non_action] inductive ConstitutionAim where
+  | publicityIntensity | regularity | durability | publicAwareness
+  | constitutionalSpirit | implementation
+  deriving DecidableEq, Repr
+
+@[legal_model] def constitutionAimsText : LegalModel (List ConstitutionAim) :=
+  ⟨art13ConstitutionPublicityBinding.reading,
+    [.publicityIntensity, .regularity, .durability, .publicAwareness,
+     .constitutionalSpirit, .implementation]⟩
+
+@[legal_model] def constitutionAimsTerms : EnumerationMapping constitutionAimsText :=
+  constitutionAimsText.mapAtoms
+    [("国家加强宪法宣传教育", .publicityIntensity),
+     ("推动宪法宣传教育常态化", .regularity),
+     ("长效化", .durability),
+     ("增强全社会的宪法意识", .publicAwareness),
+     ("弘扬宪法精神", .constitutionalSpirit),
+     ("加强宪法实施", .implementation)]
+
+@[norm_projection] def constitutionAimsProjection : EnumerationProjection constitutionAimsText :=
+  constitutionAimsTerms.statement .purpose "国家"
+    (decode := decodeEducationFields constitutionAimsTerms "国家"
+      ["，", "、", "，", "，", "，"])
+    (variants := [(fun s => s.replace "长效化" "", none)])
+
+/-- 第十三条第二款的年度月日与活动形式。活动履行仍由综合模型独立核验。 -/
+@[legal_model, legal_non_action] inductive ConstitutionObservance where
+  | annualDay (month day : Nat)
+  | diverseActivities
+  deriving DecidableEq, Repr
+
+@[legal_model] def constitutionObservanceText : LegalModel (List ConstitutionObservance) :=
+  ⟨art13ConstitutionDayBinding.reading,
+    [.annualDay 12 4, .diverseActivities]⟩
+
+@[legal_model] def constitutionObservanceTerms : EnumerationMapping constitutionObservanceText :=
+  constitutionObservanceText.mapAtoms
+    [("每年12月4日为国家宪法日", .annualDay 12 4),
+     ("国家通过多种形式开展宪法宣传教育活动", .diverseActivities)]
+
+@[norm_projection] def constitutionObservanceProjection : EnumerationProjection constitutionObservanceText :=
+  constitutionObservanceTerms.statement .procedure "国家"
+    (decode := constitutionObservanceTerms.decodeParts "，" ["", ""])
+    (proceduralTiming := some "每年12月4日")
+    (variants := [(fun s => s.replace "每年" "", none)])
+
+/-- 第十四条的两项教育内容、两地同胞及其维护宪制秩序的意识。 -/
+@[legal_model, legal_non_action] inductive SarEducationFocus where
+  | constitution | basicLaw
+  | audience (group : SarCompatriotGroup)
+  | constitutionalOrderAwareness
+  deriving DecidableEq, Repr
+
+@[legal_model] def sarEducationText : LegalModel (List SarEducationFocus) :=
+  ⟨art14SarGroups.reading,
+    [.constitution, .basicLaw, .audience .hongKongSar, .audience .macaoSar,
+     .constitutionalOrderAwareness]⟩
+
+@[legal_model] def sarEducationTerms : EnumerationMapping sarEducationText :=
+  sarEducationText.mapAtoms
+    [("国家加强宪法", .constitution),
+     ("和特别行政区基本法宣传教育", .basicLaw),
+     ("增强香港特别行政区同胞", .audience .hongKongSar),
+     ("澳门特别行政区同胞", .audience .macaoSar),
+     ("维护宪法和基本法确定的特别行政区宪制秩序的意识", .constitutionalOrderAwareness)]
+
+@[norm_projection] def sarEducationProjection : EnumerationProjection sarEducationText :=
+  sarEducationTerms.statement .purpose "国家"
+    (decode := decodeEducationFields sarEducationTerms "国家"
+      ["和", "，", "、", "维护"])
+    (variants := [(fun s => s.replace "澳门特别行政区同胞" "", none)])
+
+/-- 第十五条的多种形式与全民国家安全意识分别对应两个核验输入。 -/
+@[legal_model, legal_non_action] inductive SecurityEducationFocus where
+  | diverseFormats | nationalSecurityAwareness
+  deriving DecidableEq, Repr
+
+@[legal_model] def securityEducationText : LegalModel (List SecurityEducationFocus) :=
+  ⟨art15Binding.reading,
+    [.diverseFormats, .nationalSecurityAwareness]⟩
+
+@[legal_model] def securityEducationTerms : EnumerationMapping securityEducationText :=
+  securityEducationText.mapAtoms
+    [("国家通过多种形式开展国家安全法治宣传教育", .diverseFormats),
+     ("增强全民国家安全意识", .nationalSecurityAwareness)]
+
+@[norm_projection] def securityEducationProjection : EnumerationProjection securityEducationText :=
+  securityEducationTerms.statement .purpose "国家"
+    (decode := securityEducationTerms.decodeParts "，" ["国家", ""])
+    (variants := [(fun s => s.replace "多种形式" "", none)])
+
+/-- 第十六条的时机、活动、融入场景和基本观念。节点与观念均为开放列举。 -/
+@[legal_model, legal_non_action] inductive MassEducationFocus where
+  | majorFestival | anniversary | promulgationAndCommencement | massActivities
+  | sustainedUniversalEducation | legalPractice | grassrootsGovernance
+  | dailyLife
+  | concept (concept : BasicLegalConcept)
+  deriving DecidableEq, Repr
+
+@[legal_model] def massEducationText : LegalModel (List MassEducationFocus) :=
+  ⟨art16BasicConcepts.reading,
+    [.majorFestival, .anniversary, .promulgationAndCommencement, .massActivities,
+     .sustainedUniversalEducation, .legalPractice, .grassrootsGovernance, .dailyLife,
+     .concept .supremacyOfConstitutionAndLaw, .concept .equalityBeforeLaw]⟩
+
+@[legal_model] def massEducationTerms : EnumerationMapping massEducationText :=
+  massEducationText.mapAtoms
+    [("国家利用重大节日", .majorFestival),
+     ("纪念日等", .anniversary),
+     ("结合法律法规的公布施行", .promulgationAndCommencement),
+     ("组织开展群众性法治宣传教育活动", .massActivities),
+     ("持续深入开展全民普法", .sustainedUniversalEducation),
+     ("推动法治宣传教育融入法治实践", .legalPractice),
+     ("基层治理", .grassrootsGovernance),
+     ("和日常生活", .dailyLife),
+     ("在全社会树立宪法法律至上", .concept .supremacyOfConstitutionAndLaw),
+     ("法律面前人人平等等基本法治观念", .concept .equalityBeforeLaw)]
+
+@[norm_projection] def massEducationProjection : EnumerationProjection massEducationText :=
+  massEducationTerms.statement .purpose "国家"
+    (decode := decodeEducationFields massEducationTerms "国家"
+      ["、", "，", "，", "，", "，", "、", "和", "，", "、"])
+    (variants := [(fun s => s.replace "日常生活" "", none)])
+
+/-- 第十七条的全过程宣传、信息沟通、参与形式与立法普法结合。五类形式不构成逐项必选条件。 -/
+@[legal_model, legal_non_action] inductive LegislativeEducationFocus where
+  | wholeProcessInterpretation | informationRelease | situationBriefing
+  | publicConcerns
+  | form (form : LegislativeParticipationForm)
+  | participation | integration
+  deriving DecidableEq, Repr
+
+@[legal_model] def legislativeEducationText : LegalModel (List LegislativeEducationFocus) :=
+  ⟨art17ParticipationForms.reading,
+    [.wholeProcessInterpretation, .informationRelease, .situationBriefing,
+     .publicConcerns, .form .publicConsultation, .form .symposium,
+     .form .expertDemonstration, .form .hearing,
+     .form .grassrootsLegislativeContactPoint, .participation, .integration]⟩
+
+@[legal_model] def legislativeEducationTerms : EnumerationMapping legislativeEducationText :=
+  legislativeEducationText.mapAtoms
+    [("法律法规制定机关应当加强立法全过程宣传解读", .wholeProcessInterpretation),
+     ("积极采取多种形式发布信息", .informationRelease),
+     ("介绍情况", .situationBriefing),
+     ("回应关切", .publicConcerns),
+     ("通过公开征求意见", .form .publicConsultation),
+     ("召开座谈会", .form .symposium),
+     ("论证会", .form .expertDemonstration),
+     ("听证会", .form .hearing),
+     ("设立基层立法联系点等形式", .form .grassrootsLegislativeContactPoint),
+     ("扩大社会参与", .participation),
+     ("将立法与法治宣传教育有机结合", .integration)]
+
+@[norm_projection] def legislativeEducationProjection : EnumerationProjection legislativeEducationText :=
+  legislativeEducationTerms.statement .duty "法律法规制定机关"
+    (decode := decodeEducationFields legislativeEducationTerms "法律法规制定机关应当"
+      ["，", "、", "、", "；", "，", "、", "、", "，", "，", "，"])
+    (variants := [(fun s => s.replace "论证会" "", none)])
+
+/-- 第十八条的四类履职环节和综合运用的示例方式。保留其他方式。 -/
+@[legal_model, legal_non_action] inductive AdminEducationFocus where
+  | management | services | enforcement | disputeResolution
+  | method (method : AdminPublicityMethod)
+  | legalEducation
+  deriving DecidableEq, Repr
+
+@[legal_model] def adminEducationText : LegalModel (List AdminEducationFocus) :=
+  ⟨art18AdminMethods.reading,
+    [.management, .services, .enforcement, .disputeResolution,
+     .method .legalReasoningExplanation, .method .guidanceAndResponse,
+     .method .demonstrationGuidance, .method .organizingHearings,
+     .method .publishingTypicalCases, .legalEducation]⟩
+
+@[legal_model] def adminEducationTerms : EnumerationMapping adminEducationText :=
+  adminEducationText.mapAtoms
+    [("行政机关应当将法治宣传教育融入日常管理", .management),
+     ("服务", .services),
+     ("执法", .enforcement),
+     ("和争议解决过程", .disputeResolution),
+     ("综合运用释法说理", .method .legalReasoningExplanation),
+     ("疏导回应", .method .guidanceAndResponse),
+     ("指导示范", .method .demonstrationGuidance),
+     ("组织听证", .method .organizingHearings),
+     ("发布解读典型案例等方式", .method .publishingTypicalCases),
+     ("开展法治宣传教育", .legalEducation)]
+
+@[norm_projection] def adminEducationProjection : EnumerationProjection adminEducationText :=
+  adminEducationTerms.statement .duty "行政机关"
+    (decode := decodeEducationFields adminEducationTerms "行政机关应当"
+      ["、", "、", "和", "，", "、", "、", "、", "、", "，"])
+    (variants := [(fun s => s.replace "争议解决" "", none)])
+
+/-- 第十九条的办案过程、职责边界和例示方式。公开审理受依法限定。 -/
+@[legal_model, legal_non_action] inductive CaseEducationFocus where
+  | organ (organ : CaseHandlingOrgan)
+  | caseIntegration | respectiveDuties | lawfulOpenTrial | reasoningInDocuments
+  | typicalCaseExplanation | legalEducation
+  deriving DecidableEq, Repr
+
+@[legal_model] def caseEducationText : LegalModel (List CaseEducationFocus) :=
+  ⟨art19CaseHandlingOrgans.reading,
+    [.organ .supervisoryOrgan, .organ .judicialOrgan, .organ .procuratorialOrgan,
+     .caseIntegration, .respectiveDuties, .lawfulOpenTrial, .reasoningInDocuments,
+     .typicalCaseExplanation, .legalEducation]⟩
+
+@[legal_model] def caseEducationTerms : EnumerationMapping caseEducationText :=
+  caseEducationText.mapAtoms
+    [("监察机关", .organ .supervisoryOrgan),
+     ("审判机关", .organ .judicialOrgan),
+     ("检察机关等", .organ .procuratorialOrgan),
+     ("应当将法治宣传教育融入案件办理过程", .caseIntegration),
+     ("结合各自的职责", .respectiveDuties),
+     ("运用依法公开审理案件", .lawfulOpenTrial),
+     ("法律文书释法说理", .reasoningInDocuments),
+     ("发布解读典型案例等方式", .typicalCaseExplanation),
+     ("开展法治宣传教育", .legalEducation)]
+
+@[legal_model, legal_organization_use] def caseEducationRefs :
+    OrganizationReferences caseEducationTerms :=
+  ⟨fun
+    | .organ .supervisoryOrgan => some (.organizationType CnLaw.Semantics.OrganizationAuthority.supervisionType)
+    | .organ .judicialOrgan => some (.organizationType CnLaw.Semantics.OrganizationAuthority.peopleCourtType)
+    | .organ .procuratorialOrgan => some (.organizationType CnLaw.Semantics.OrganizationAuthority.peopleProcuratorateType)
+    | _ => none⟩
+
+@[norm_projection] def caseEducationProjection : EnumerationProjection caseEducationText :=
+  caseEducationTerms.statement .duty "监察机关、审判机关、检察机关等"
+    (decode := decodeEducationFields caseEducationTerms "监察机关、审判机关、检察机关等应当"
+      ["、", "、", "应当", "，", "，", "、", "、", "，"])
+    (variants := [(fun s => s.replace "依法" "", none)])
+
+/-- 第二十条的主线、教育内容及团结进步、凝聚力、共同体建设目标。 -/
+@[legal_model, legal_non_action] inductive EthnicEducationFocus where
+  | sharedIdentityMainLine | legalEducation | unityAndProgress | cohesion
+  | communityBuilding
+  deriving DecidableEq, Repr
+
+@[legal_model] def ethnicEducationText : LegalModel (List EthnicEducationFocus) :=
+  ⟨art20Binding.reading,
+    [.sharedIdentityMainLine, .legalEducation, .unityAndProgress, .cohesion,
+     .communityBuilding]⟩
+
+@[legal_model] def ethnicEducationTerms : EnumerationMapping ethnicEducationText :=
+  ethnicEducationText.mapAtoms
+    [("民族事务部门应当以铸牢中华民族共同体意识为主线", .sharedIdentityMainLine),
+     ("开展法治宣传教育", .legalEducation),
+     ("促进民族团结进步", .unityAndProgress),
+     ("增强中华民族凝聚力", .cohesion),
+     ("推进中华民族共同体建设", .communityBuilding)]
+
+@[norm_projection] def ethnicEducationProjection : EnumerationProjection ethnicEducationText :=
+  ethnicEducationTerms.statement .duty "民族事务部门"
+    (decode := ethnicEducationTerms.decodeParts "，" ["民族事务部门应当", "", "", "", ""])
+    (variants := [(fun s => s.replace "中华民族凝聚力" "", none)])
+
+/-- 第二十一条的引导对象、维护宪法法律权威与依法活动范围。 -/
+@[legal_model, legal_non_action] inductive ReligiousEducationFocus where
+  | educationIntensity | religiousCommunity | believers
+  | constitutionalAndLegalAuthority | lawfulActivityScope
+  deriving DecidableEq, Repr
+
+@[legal_model] def religiousEducationText : LegalModel (List ReligiousEducationFocus) :=
+  ⟨art21Binding.reading,
+    [.educationIntensity, .religiousCommunity, .believers,
+     .constitutionalAndLegalAuthority, .lawfulActivityScope]⟩
+
+@[legal_model] def religiousEducationTerms : EnumerationMapping religiousEducationText :=
+  religiousEducationText.mapAtoms
+    [("宗教事务部门应当加强法治宣传教育", .educationIntensity),
+     ("引导宗教界人士", .religiousCommunity),
+     ("和信教群众", .believers),
+     ("自觉维护宪法法律权威", .constitutionalAndLegalAuthority),
+     ("在法律法规规定范围内开展活动", .lawfulActivityScope)]
+
+@[norm_projection] def religiousEducationProjection : EnumerationProjection religiousEducationText :=
+  religiousEducationTerms.statement .duty "宗教事务部门"
+    (decode := decodeEducationFields religiousEducationTerms "宗教事务部门应当"
+      ["，", "和", "自觉", "，"])
+    (variants := [(fun s => s.replace "信教群众" "", none)])
+
+/-- 第二十二条的两类受众、守法与公德引导及网络环境目标。 -/
+@[legal_model, legal_non_action] inductive CyberEducationFocus where
+  | department (dept : CyberPublicityDept)
+  | providers | users | legalCompliance | socialMorality
+  | civilizedSafeEnvironment
+  deriving DecidableEq, Repr
+
+@[legal_model] def cyberEducationText : LegalModel (List CyberEducationFocus) :=
+  ⟨art22CyberDepts.reading,
+    [.department .cyberspaceAdmin, .department .telecomAdmin,
+     .department .publicSecurity, .providers, .users, .legalCompliance,
+     .socialMorality, .civilizedSafeEnvironment]⟩
+
+@[legal_model] def cyberEducationTerms : EnumerationMapping cyberEducationText :=
+  cyberEducationText.mapAtoms
+    [("网信", .department .cyberspaceAdmin),
+     ("电信", .department .telecomAdmin),
+     ("公安等部门", .department .publicSecurity),
+     ("应当加强对网络服务提供者", .providers),
+     ("和网络用户的法治宣传教育", .users),
+     ("引导其自觉遵守法律法规", .legalCompliance),
+     ("尊重社会公德", .socialMorality),
+     ("营造文明安全的网络环境", .civilizedSafeEnvironment)]
+
+@[norm_projection] def cyberEducationProjection : EnumerationProjection cyberEducationText :=
+  cyberEducationTerms.statement .duty "网信、电信、公安等部门"
+    (decode := decodeEducationFields cyberEducationTerms "网信、电信、公安等部门应当"
+      ["、", "、", "应当", "和", "，", "、", "，"])
+    (variants := [(fun s => s.replace "尊重社会公德" "", none)])
+
+/-- 第二十三条的四类事件应对普法及全社会预防、应对能力目标。 -/
+@[legal_model, legal_non_action] inductive EmergencyEducationFocus where
+  | emergencyManagement | health | publicSecurity
+  | event (category : EmergencyEventCategory)
+  | preventionCapacity | responseCapacity
+  deriving DecidableEq, Repr
+
+@[legal_model] def emergencyEducationText : LegalModel (List EmergencyEducationFocus) :=
+  ⟨art23EmergencyCategories.reading,
+    [.emergencyManagement, .health, .publicSecurity, .event .naturalDisaster,
+     .event .accidentDisaster, .event .publicHealthEvent,
+     .event .socialSecurityEvent, .preventionCapacity, .responseCapacity]⟩
+
+@[legal_model] def emergencyEducationTerms : EnumerationMapping emergencyEducationText :=
+  emergencyEducationText.mapAtoms
+    [("应急管理", .emergencyManagement),
+     ("卫生健康", .health),
+     ("公安等部门", .publicSecurity),
+     ("应当组织开展自然灾害", .event .naturalDisaster),
+     ("事故灾难", .event .accidentDisaster),
+     ("公共卫生事件", .event .publicHealthEvent),
+     ("和社会安全事件应对的法治宣传教育", .event .socialSecurityEvent),
+     ("推动全社会提高突发事件预防", .preventionCapacity),
+     ("和应对能力", .responseCapacity)]
+
+@[norm_projection] def emergencyEducationProjection : EnumerationProjection emergencyEducationText :=
+  emergencyEducationTerms.statement .duty "应急管理、卫生健康、公安等部门"
+    (decode := decodeEducationFields emergencyEducationTerms "应急管理、卫生健康、公安等部门应当"
+      ["、", "、", "应当", "、", "、", "和", "，", "和"])
+    (variants := [(fun s => s.replace "公共卫生事件" "", none)])
+
+/-- 第二十四条第一款根据群体需求和特点开展针对性普法。明列对象保留开放性。 -/
+@[legal_model, legal_non_action] inductive TargetedEducationFocus where
+  | civilAffairs | humanResourcesAndSocialSecurity
+  | group (group : VulnerableGroup)
+  | needsAndCharacteristics | targetedPublicity | rightsAwareness
+  | rightsCapacity
+  deriving DecidableEq, Repr
+
+@[legal_model] def targetedEducationText : LegalModel (List TargetedEducationFocus) :=
+  ⟨art24p1TargetGroups.reading,
+    [.civilAffairs, .humanResourcesAndSocialSecurity, .group .elderly,
+     .group .personsWithDisabilities, .group .migrantWorkers,
+     .needsAndCharacteristics, .targetedPublicity, .rightsAwareness, .rightsCapacity]⟩
+
+@[legal_model] def targetedEducationTerms : EnumerationMapping targetedEducationText :=
+  targetedEducationText.mapAtoms
+    [("民政", .civilAffairs),
+     ("人力资源社会保障等部门", .humanResourcesAndSocialSecurity),
+     ("应当根据老年人", .group .elderly),
+     ("残疾人", .group .personsWithDisabilities),
+     ("进城务工人员", .group .migrantWorkers),
+     ("等群体的需求和特点", .needsAndCharacteristics),
+     ("开展有针对性的法治宣传教育", .targetedPublicity),
+     ("提高其依法维护自身合法权益的意识", .rightsAwareness),
+     ("和能力", .rightsCapacity)]
+
+@[norm_projection] def targetedEducationProjection : EnumerationProjection targetedEducationText :=
+  targetedEducationTerms.statement .duty "民政、人力资源社会保障等部门"
+    (decode := decodeEducationFields targetedEducationTerms "民政、人力资源社会保障等部门应当"
+      ["、", "应当", "、", "、", "等", "，", "，", "和"])
+    (variants := [(fun s => s.replace "进城务工人员" "", none)])
+
+/-- 第二十四条第二款抽取主体中的“部门”仅作定位。原文限老年人、残疾人且条件具备时同步提供无障碍交流，方式开放。 -/
+@[legal_model, legal_non_action] inductive AccessibleEducationFocus where
+  | group (group : VulnerableGroup)
+  | availableConditions
+  | format (format : AccessibleFormat)
+  deriving DecidableEq, Repr
+
+@[legal_model] def accessibleEducationText : LegalModel (List AccessibleEducationFocus) :=
+  ⟨art24p2AccessibleFormats.reading,
+    [.group .elderly, .group .personsWithDisabilities, .availableConditions,
+     .format .audioVoice, .format .largePrint, .format .braille,
+     .format .signLanguage]⟩
+
+@[legal_model] def accessibleEducationTerms : EnumerationMapping accessibleEducationText :=
+  accessibleEducationText.mapAtoms
+    [("对老年人", .group .elderly),
+     ("残疾人开展法治宣传教育", .group .personsWithDisabilities),
+     ("条件具备的", .availableConditions),
+     ("同步采取语音", .format .audioVoice),
+     ("大字", .format .largePrint),
+     ("盲文", .format .braille),
+     ("手语等无障碍信息交流方式", .format .signLanguage)]
+
+@[norm_projection] def accessibleEducationProjection : EnumerationProjection accessibleEducationText :=
+  accessibleEducationTerms.statement .duty "对老年人、残疾人开展法治宣传教育的部门"
+    (decode := decodeEducationFields accessibleEducationTerms "对老年人、残疾人开展法治宣传教育，条件具备的"
+      ["、", "，", "同步", "、", "、", "、"])
+    (prerequisites := ["条件具备"])
+    (variants := [(fun s => s.replace "同步" "", none)])
+
+/-- 第二十五条的基层普法、村居委员会支持措施与村居民权利引导，适用于各级人民政府。 -/
+@[legal_model, legal_non_action] inductive GrassrootsEducationFocus where
+  | grassrootsPublicity | support | guidance | assistance | villageCommittee
+  | residentsCommittee | villagers | residents | lawfulRightsProtection
+  | expressionOfDemands | disputeResolution
+  deriving DecidableEq, Repr
+
+@[legal_model] def grassrootsEducationText : LegalModel (List GrassrootsEducationFocus) :=
+  ⟨art25Binding.reading,
+    [.grassrootsPublicity, .support, .guidance, .assistance, .villageCommittee,
+     .residentsCommittee, .villagers, .residents, .lawfulRightsProtection,
+     .expressionOfDemands, .disputeResolution]⟩
+
+@[legal_model] def grassrootsEducationTerms : EnumerationMapping grassrootsEducationText :=
+  grassrootsEducationText.mapAtoms
+    [("各级人民政府应当加强基层法治宣传教育", .grassrootsPublicity),
+     ("支持", .support),
+     ("指导", .guidance),
+     ("和帮助", .assistance),
+     ("村民委员会", .villageCommittee),
+     ("居民委员会开展法治宣传教育", .residentsCommittee),
+     ("引导村民", .villagers),
+     ("居民", .residents),
+     ("依法维护自身合法权益", .lawfulRightsProtection),
+     ("表达诉求", .expressionOfDemands),
+     ("解决纠纷", .disputeResolution)]
+
+@[legal_model, legal_organization_use] def grassrootsEducationRefs :
+    OrganizationReferences grassrootsEducationTerms :=
+  ⟨fun
+    | .villageCommittee => some (.organizationType CnLaw.Semantics.Constitution.LocalOrgans.villageCommitteeType)
+    | .residentsCommittee => some (.organizationType CnLaw.Semantics.Constitution.LocalOrgans.residentCommitteeType)
+    | _ => none⟩
+
+@[norm_projection] def grassrootsEducationProjection : EnumerationProjection grassrootsEducationText :=
+  grassrootsEducationTerms.statement .duty "各级人民政府"
+    (decode := decodeEducationFields grassrootsEducationTerms "各级人民政府应当"
+      ["，", "、", "和", "村民", "、", "，", "、", "依法", "、", "、"])
+    (variants := [(fun s => s.replace "村民委员会" "", none)])
+
+/-- 第二十六条的发展需要、组织和人员及权利义务引导，不设县级门槛。 -/
+@[legal_model, legal_non_action] inductive NewEconomyEducationFocus where
+  | developmentNeeds | organizations | personnel | rightsProtection
+  | statutoryDuties
+  deriving DecidableEq, Repr
+
+@[legal_model] def newEconomyEducationText : LegalModel (List NewEconomyEducationFocus) :=
+  ⟨art26Binding.reading,
+    [.developmentNeeds, .organizations, .personnel, .rightsProtection,
+     .statutoryDuties]⟩
+
+@[legal_model] def newEconomyEducationTerms : EnumerationMapping newEconomyEducationText :=
+  newEconomyEducationText.mapAtoms
+    [("各级人民政府应当根据新经济新领域发展需要", .developmentNeeds),
+     ("加强对相关组织", .organizations),
+     ("和人员的法治宣传教育", .personnel),
+     ("引导其依法维护自身合法权益", .rightsProtection),
+     ("履行法定义务", .statutoryDuties)]
+
+@[norm_projection] def newEconomyEducationProjection : EnumerationProjection newEconomyEducationText :=
+  newEconomyEducationTerms.statement .duty "各级人民政府"
+    (decode := decodeEducationFields newEconomyEducationTerms "各级人民政府应当"
+      ["，", "和", "，", "、"])
+    (prerequisites := ["根据新经济新领域发展需要"])
+    (variants := [(fun s => s.replace "履行法定义务" "", none)])
+
+/-- 第二十七条的六类明列组织，在各自职责范围内普法。 -/
+@[legal_model, legal_non_action] inductive MassOrgEducationScope where
+  | organization (org : MassOrganizationType)
+  | respectiveDuties
+  deriving DecidableEq, Repr
+
+@[legal_model] def massOrgEducationText : LegalModel (List MassOrgEducationScope) :=
+  ⟨art27MassOrgs.reading,
+    [.organization .tradeUnion, .organization .communistYouthLeague,
+     .organization .womensFederation, .organization .federationOfIndustryAndCommerce,
+     .organization .chinaLawSociety, .organization .disabledPersonsFederation,
+     .respectiveDuties]⟩
+
+@[legal_model] def massOrgEducationTerms : EnumerationMapping massOrgEducationText :=
+  massOrgEducationText.mapAtoms
+    [("工会", .organization .tradeUnion),
+     ("共产主义青年团", .organization .communistYouthLeague),
+     ("妇女联合会", .organization .womensFederation),
+     ("工商业联合会", .organization .federationOfIndustryAndCommerce),
+     ("法学会", .organization .chinaLawSociety),
+     ("残疾人联合会等群团组织", .organization .disabledPersonsFederation),
+     ("应当在各自的职责范围内开展法治宣传教育", .respectiveDuties)]
+
+@[norm_projection] def massOrgEducationProjection : EnumerationProjection massOrgEducationText :=
+  massOrgEducationTerms.statement .duty "工会、共产主义青年团、妇女联合会、工商业联合会、法学会、残疾人联合会等群团组织"
+    (decode := decodeEducationFields massOrgEducationTerms
+      "工会、共产主义青年团、妇女联合会、工商业联合会、法学会、残疾人联合会等群团组织，应当"
+      ["、", "、", "、", "、", "、", "，"])
+    (territorialScope := some "各自的职责范围内")
+    (variants := [(fun s => s.replace "各自的职责范围内" "", none)])
+
+/-- 第二十八条的会员教育、维权与风险防范能力和行业治理目标。 -/
+@[legal_model, legal_non_action] inductive IndustryEducationFocus where
+  | association | chamber | memberEducation | rightsProtection | riskPrevention
+  | sectorGovernance
+  deriving DecidableEq, Repr
+
+@[legal_model] def industryEducationText : LegalModel (List IndustryEducationFocus) :=
+  ⟨art28Binding.reading,
+    [.association, .chamber, .memberEducation, .rightsProtection, .riskPrevention,
+     .sectorGovernance]⟩
+
+@[legal_model] def industryEducationTerms : EnumerationMapping industryEducationText :=
+  industryEducationText.mapAtoms
+    [("行业协会", .association),
+     ("商会等", .chamber),
+     ("加强对会员的法治宣传教育", .memberEducation),
+     ("提高会员维护自身合法权益", .rightsProtection),
+     ("防范法律风险的能力", .riskPrevention),
+     ("提升行业治理法治化水平", .sectorGovernance)]
+
+@[norm_projection] def industryEducationProjection : EnumerationProjection industryEducationText :=
+  industryEducationTerms.statement .duty "行业协会、商会等"
+    (decode := decodeEducationFields industryEducationTerms "行业协会、商会等"
+      ["、", "加强", "，", "、", "，"])
+    (variants := [(fun s => s.replace "防范法律风险" "", none)])
+
+/-- 第二十九条的职工培训、管理人员学法用法制度的建立与实施和管理目标。 -/
+@[legal_model, legal_non_action] inductive EnterpriseEducationFocus where
+  | employeeTraining | systemEstablishment | systemImplementation
+  | managementLegality
+  deriving DecidableEq, Repr
+
+@[legal_model] def enterpriseEducationText : LegalModel (List EnterpriseEducationFocus) :=
+  ⟨art29Binding.reading,
+    [.employeeTraining, .systemEstablishment, .systemImplementation,
+     .managementLegality]⟩
+
+@[legal_model] def enterpriseEducationTerms : EnumerationMapping enterpriseEducationText :=
+  enterpriseEducationText.mapAtoms
+    [("企业加强对职工的法治教育培训", .employeeTraining),
+     ("建立", .systemEstablishment),
+     ("并实施管理人员学法用法制度", .systemImplementation),
+     ("提升管理法治化水平", .managementLegality)]
+
+@[norm_projection] def enterpriseEducationProjection : EnumerationProjection enterpriseEducationText :=
+  enterpriseEducationTerms.statement .duty "企业"
+    (decode := decodeEducationFields enterpriseEducationTerms "企业"
+      ["，", "并", "，"])
+    (variants := [(fun s => s.replace "建立" "", none)])
+
+/-- 第三十条的两类工作场合与结合工作普法，两个场合不要求同时发生。 -/
+@[legal_model, legal_non_action] inductive ServiceEducationFocus where
+  | institution | worker | legalServices | disputeMediation | workIntegration
+  deriving DecidableEq, Repr
+
+@[legal_model] def serviceEducationText : LegalModel (List ServiceEducationFocus) :=
+  ⟨art30Binding.reading,
+    [.institution, .worker, .legalServices, .disputeMediation, .workIntegration]⟩
+
+@[legal_model] def serviceEducationTerms : EnumerationMapping serviceEducationText :=
+  serviceEducationText.mapAtoms
+    [("法律服务机构", .institution),
+     ("和法律服务工作者", .worker),
+     ("在提供法律服务", .legalServices),
+     ("调解处理矛盾纠纷时", .disputeMediation),
+     ("结合工作开展法治宣传教育", .workIntegration)]
+
+@[norm_projection] def serviceEducationProjection : EnumerationProjection serviceEducationText :=
+  serviceEducationTerms.statement .duty "法律服务机构和法律服务工作者"
+    (decode := decodeEducationFields serviceEducationTerms "法律服务机构和法律服务工作者"
+      ["和", "在", "、", "，"])
+    (prerequisites := ["在提供法律服务、调解处理矛盾纠纷时"])
+    (variants := [(fun s => s.replace "调解处理矛盾纠纷" "", none)])
+
+/-- 第三十一条第一款的经营管理场所、群众关心的问题与普法义务，六个主题不封闭。 -/
+@[legal_model, legal_non_action] inductive VenueEducationFocus where
+  | operator | manager | managedPremises
+  | topic (topic : PublicVenueTopic)
+  | legalEducation
+  deriving DecidableEq, Repr
+
+@[legal_model] def venueEducationText : LegalModel (List VenueEducationFocus) :=
+  ⟨art31p1Topics.reading,
+    [.operator, .manager, .managedPremises, .topic .consumerProtection,
+     .topic .antiTelecomFraud, .topic .foodAndDrugSafety, .topic .fireSafety,
+     .topic .personalInfoProtection, .topic .productLiability, .legalEducation]⟩
+
+@[legal_model] def venueEducationTerms : EnumerationMapping venueEducationText :=
+  venueEducationText.mapAtoms
+    [("公共场所的经营者", .operator),
+     ("管理者", .manager),
+     ("应当依法在其经营管理的场所内", .managedPremises),
+     ("围绕消费者权益保护", .topic .consumerProtection),
+     ("反电信网络诈骗", .topic .antiTelecomFraud),
+     ("食品药品安全", .topic .foodAndDrugSafety),
+     ("消防安全", .topic .fireSafety),
+     ("个人信息保护", .topic .personalInfoProtection),
+     ("产品责任等群众关心的问题", .topic .productLiability),
+     ("开展法治宣传教育", .legalEducation)]
+
+@[norm_projection] def venueEducationProjection : EnumerationProjection venueEducationText :=
+  venueEducationTerms.statement .duty "公共场所的经营者、管理者"
+    (decode := decodeEducationFields venueEducationTerms "公共场所的经营者、管理者应当"
+      ["、", "应当", "，", "、", "、", "、", "、", "、", "，"])
+    (territorialScope := some "其经营管理的场所内")
+    (variants := [(fun s => s.replace "个人信息保护" "", none)])
+
+/-- 第三十一条第二、三款的两组受众，人员和服务对象分别核对。 -/
+@[legal_model, legal_non_action] inductive ServiceAudience where
+  | practitioners | networkUsers | financialStaff | clients
+  deriving DecidableEq, Repr
+
+@[legal_model] def networkAudienceText : LegalModel (List ServiceAudience) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 31 "2"
+      "网络服务提供者应当依法对从业人员和网络用户开展法治宣传教育。")
+    "第三十一条第二款的从业人员与网络用户分别对应人员及用户覆盖。"
+    "两类受众均需覆盖，对应 evalArt31OperatorDuty 的两个独立覆盖输入。"
+    [.practitioners, .networkUsers]
+
+@[legal_model] def networkAudienceTerms : EnumerationMapping networkAudienceText :=
+  networkAudienceText.mapAtoms
+    [("网络服务提供者应当依法对从业人员", .practitioners),
+     ("和网络用户开展法治宣传教育", .networkUsers)]
+
+@[norm_projection] def networkAudienceProjection : EnumerationProjection networkAudienceText :=
+  networkAudienceTerms.statement .duty "网络服务提供者"
+    (decode := networkAudienceTerms.decodeParts "和" ["网络服务提供者应当", "和"])
+    (variants := [(fun s => s.replace "网络用户" "", none)])
+
+@[legal_model] def financeAudienceText : LegalModel (List ServiceAudience) :=
+  LegalModel.literal
+    (publicityFamily.source .enacted2025 31 "3"
+      "金融机构应当依法对工作人员和客户开展法治宣传教育。")
+    "第三十一条第三款的工作人员与客户分别对应人员及客户覆盖。"
+    "两类受众均需覆盖，对应 evalArt31OperatorDuty 的两个独立覆盖输入。"
+    [.financialStaff, .clients]
+
+@[legal_model] def financeAudienceTerms : EnumerationMapping financeAudienceText :=
+  financeAudienceText.mapAtoms
+    [("金融机构应当依法对工作人员", .financialStaff),
+     ("和客户开展法治宣传教育", .clients)]
+
+@[norm_projection] def financeAudienceProjection : EnumerationProjection financeAudienceText :=
+  financeAudienceTerms.statement .duty "金融机构"
+    (decode := financeAudienceTerms.decodeParts "和" ["金融机构应当", "和"])
+    (variants := [(fun s => s.replace "客户" "", none)])
+
+/-- 第三十二条的明列涉外对象、法律服务、两地法律及风险防范和应对。 -/
+@[legal_model, legal_non_action] inductive OutboundEducationFocus where
+  | target (target : OutboundTargetCategory)
+  | foreignLegalServices | chineseLaw | localLaw | riskPrevention
+  | riskResponse
+  deriving DecidableEq, Repr
+
+@[legal_model] def outboundEducationText : LegalModel (List OutboundEducationFocus) :=
+  ⟨art32OutboundTargets.reading,
+    [.target .outboundInvestmentEnterprise, .target .foreignAidEnterprise,
+     .target .outboundPersonnel, .foreignLegalServices, .chineseLaw, .localLaw,
+     .riskPrevention, .riskResponse]⟩
+
+@[legal_model] def outboundEducationTerms : EnumerationMapping outboundEducationText :=
+  outboundEducationText.mapAtoms
+    [("国家加强对开展境外投资合作", .target .outboundInvestmentEnterprise),
+     ("对外援助的企业", .target .foreignAidEnterprise),
+     ("以及出境人员等的法治宣传教育", .target .outboundPersonnel),
+     ("提供涉外法律服务", .foreignLegalServices),
+     ("引导其遵守我国", .chineseLaw),
+     ("和当地法律", .localLaw),
+     ("防范", .riskPrevention),
+     ("和应对法律风险", .riskResponse)]
+
+@[norm_projection] def outboundEducationProjection : EnumerationProjection outboundEducationText :=
+  outboundEducationTerms.statement .duty "国家"
+    (decode := decodeEducationFields outboundEducationTerms "国家"
+      ["、", "以及", "，", "，", "和", "，", "和"])
+    (variants := [(fun s => s.replace "当地法律" "", none)])
 
 end CnLaw.Semantics.Constitutional.LegalPublicity

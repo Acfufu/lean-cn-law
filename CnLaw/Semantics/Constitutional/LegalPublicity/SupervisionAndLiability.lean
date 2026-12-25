@@ -1,3 +1,4 @@
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Edition
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.GeneralPrinciples.StateOrgans
@@ -17,7 +18,7 @@ import CnLaw.Semantics.Shared.ActionVocabulary
 3. **普法提示与双项义务（第 57 条）**：三值逻辑刻画县级以上人民政府司法行政部门对同级负有法治宣传教育职责的部门、单位发出普法提示的四项法定前提，以及收到提示后的“采取改进措施”与“反馈相关情况”两项义务。
 4. **人大常委会监督与政府报告（第 58 条）**：明列四种法定监督方式（听取和审议专项工作报告、执法检查、专题询问、专题调研）及县级以上人民政府向本级人大常委会报告义务。
 5. **法律责任阶梯与结构留白（第 59—62 条）**：
-   - 第 59 条第 1 款：司法行政部门未依法履职的三级责任与双处置机关（本级人民政府或者上级司法行政部门）；对“情节严重”是否以“逾期未改正”为前提并列建模两种候选读法，显性证明解释分歧。
+   - 第 59 条第 1 款：司法行政部门未依法履职的三级责任与两类责令限期改正机关（本级人民政府或者上级司法行政部门）；对“情节严重”是否以“逾期未改正”为前提并列建模两种候选读法，显性证明解释分歧。
    - 第 59 条第 2 款：收到普法提示未及时采取改进措施的通报批评与处分；如实显性化两处规范留白——（a）条文未明示通报批评的作出主体（`none`）；（b）第 57 条规定的“反馈相关情况”义务未在第 59 条第 2 款中配置对应责任（已及时改进但未反馈时触发第 57 条违约而第 59 条第 2 款无罚则）。
    - 第 60 条：违反经费管理规定的两级责任（无“通报批评”中间档）。
    - 第 61 条：侵占、破坏设施或损毁展品、器材的直接并用措施（责令限期改正 + 批评教育，无不良社会影响门槛）。
@@ -34,13 +35,6 @@ namespace CnLaw.Semantics.Constitutional.LegalPublicity
 open CnLaw CnLaw.Edition CnLaw.Organization CnLaw.Semantics.Shared.ActionVocabulary
 /-! ## 一、版本与施行时间（第 65 条） -/
 inductive PublicityEdition where | enacted2025 deriving DecidableEq
-@[legal_edition_family] def publicityFamily : Edition.Family PublicityEdition :=
-  { instrument := "cn_02_054", registered := [(.enacted2025, ⟨⟨"cn_02_054", "2025-11-01"⟩, "中华人民共和国法治宣传教育法"⟩)]
-    nonempty := by decide, sameInstrument := by decide, uniqueKeys := by decide, uniqueValues := by decide }
-@[legal_source] def source2025Art65 : LawSource.SourceText where
-  provision := LawSource.Provision.fromFamily publicityFamily .enacted2025 65 "1"
-  quotation := "本法自2025年11月1日起施行。"
-
 /-- 《中华人民共和国法治宣传教育法》2025 年首次颁行版本（2025 年 9 月 12 日通过，2025 年 11 月 1 日施行）。 -/
 @[legal_model] def legalPublicity2025 : Edition.Version where
   instrument := "cn_02_054"
@@ -48,6 +42,15 @@ inductive PublicityEdition where | enacted2025 deriving DecidableEq
   sha256 := "1b2ac8cfaa2c29494d967a317a77ee8c4e7abb84c0c846824a77a51601a844dc"
   firstDay := 20251101
   ending := none
+
+/-- 固定全文以通过日登记，施行日另由第 65 条决定。 -/
+@[legal_edition_family] def publicityFamily : Edition.Family PublicityEdition :=
+  { instrument := "cn_02_054", registered := [(.enacted2025, ⟨⟨"cn_02_054", "2025-09-12"⟩, "中华人民共和国法治宣传教育法"⟩)]
+    pinnedVersions := [(.enacted2025, ⟨⟨"cn_02_054", "2025-09-12"⟩, legalPublicity2025⟩)]
+    nonempty := by decide, sameInstrument := by decide, uniqueKeys := by decide, uniqueValues := by decide }
+@[legal_source] def source2025Art65 : LawSource.SourceText where
+  provision := LawSource.Provision.fromFamily publicityFamily .enacted2025 65 "1"
+  quotation := "本法自2025年11月1日起施行。"
 
 /-- 按给定公历日期（`YYYYMMDD`）查询《法治宣传教育法》在案生效版本。 -/
 @[legal_model] def lookupEdition (day : Edition.Day) : Edition.Lookup :=
@@ -217,9 +220,9 @@ theorem shouldIssuePublicityPrompt_status (level : Option AdminLevel) (same duty
     LegalModel (Option AdminLevel → FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := source2025Art57
      methods := [.literal]
-     conclusion := "发出普法提示须同时满足发出机关为县级以上司法行政部门、对象为同级、对象负有普法职责、以及未依法履职四项条件。"
+     conclusion := "发出普法提示须同时满足发出机关为县级以上司法行政部门、对象为同级、对象负有普法职责、以及发出机关已发现该对象未依法履职四项条件。"
      scopeNote := "不适用于跨级发出提示，也不适用于第 8 条第 2 款仅属鼓励支持对象而不负法定普法职责的主体。"
-     externalFacts := ["发出机关层级、对象是否同级且负有法定普法职责、未依法履职事实是否查明。"] },
+     externalFacts := ["发出机关层级、对象是否同级且负有法定普法职责、未依法履职及发出机关是否发现该事实。"] },
    shouldIssuePublicityPrompt⟩
 
 /-- 第 57 条前句：发出普法提示成立当且仅当四项法定前提全部成立。 -/
@@ -456,7 +459,9 @@ theorem art58_gov_report_established_iff (govLevel : Option AdminLevel) :
      methods := [.literal, .systematic]
      conclusion := "将第 59—62 条五类处置措施映射到跨专题抽象动作概念，不改变各自适用条件与处置机关。"
      scopeNote := "仅提供动作词义成分，不赋予任何机关未明示权限。"
-     supporting := [⟨source2025Art61, .relatedProvision, "第 61 条责令限期改正与给予批评教育。"⟩,
+     supporting := [⟨source2025Art59p2, .relatedProvision, "第 59 条第 2 款规定通报批评和处分，不据此确定处置机关。"⟩,
+                    ⟨source2025Art60, .relatedProvision, "第 60 条规定责令限期改正和处分。"⟩,
+                    ⟨source2025Art61, .relatedProvision, "第 61 条责令限期改正与给予批评教育。"⟩,
                     ⟨source2025Art62, .relatedProvision, "第 62 条予以制止与给予批评教育。"⟩] },
    fun
    | .orderRectification => [.takeMeasure]
@@ -468,8 +473,8 @@ theorem art58_gov_report_established_iff (govLevel : Option AdminLevel) :
 @[legal_model] def art59p1Authorities : LegalModel (List SanctionAuthority) :=
   ⟨{ source := source2025Art59p1
      methods := [.literal]
-     conclusion := "第 59 条第 1 款的处置机关为本级人民政府或者上级司法行政部门。"
-     scopeNote := "两者为选择关系（‘或者’）。" },
+     conclusion := "第 59 条第 1 款明示的责令限期改正机关为本级人民政府或者上级司法行政部门。"
+     scopeNote := "两者为选择关系（‘或者’），不由此确定处分机关。" },
    [.sameLevelGov, .higherJusticeDept]⟩
 
 @[legal_model] def art59p1AuthoritiesMapping : LegalModel.EnumerationMapping art59p1Authorities :=
@@ -509,8 +514,8 @@ inductive SeriousTierReading where
     (breach overdue serious : Bool) : List SanctionMeasure :=
   if !breach then []
   else
-    let base := [SanctionMeasure.orderRectification]
-    let withCrit := if overdue then base ++ [.circulateCriticism] else base
+    let rectification := [SanctionMeasure.orderRectification]
+    let withCrit := if overdue then rectification ++ [.circulateCriticism] else rectification
     let triggerDisc := match reading with
       | .independentOfOverdue => serious
       | .requiresOverdue => overdue && serious
@@ -539,22 +544,22 @@ theorem art59p1_no_breach_empty (reading : SeriousTierReading) (overdue serious 
   rfl
 
 /-- 第 59 条第 2 款：收到普法提示的部门、单位未及时采取改进措施时的法定责任。
-注意：条文仅以 `failedTimelyImprovement` 为触发条件，未将第 57 条的 `failedFeedback` 列入罚则。 -/
+注意：收件后以 `failedTimelyImprovement` 为通报条件，未将第 57 条的 `failedFeedback` 列入罚则。 -/
 @[legal_model] def evalArt59p2
     (receivedPrompt failedTimelyImprovement serious : Bool) : List SanctionMeasure :=
   if !(receivedPrompt && failedTimelyImprovement) then []
   else if serious then [.circulateCriticism, .disciplinarySanction]
   else [.circulateCriticism]
 
-/-- 第 59 条第 2 款的法定处置主体：`none` 如实记录条文原文未明示通报批评的作出机关（`interpretiveGap`）。 -/
+/-- 第 59 条第 2 款的法定处置主体：`none` 如实记录条文原文未明示通报批评的作出机关，其法律性质待核。 -/
 @[legal_model] def art59p2Authority : Option (List SanctionAuthority) := none
 
 @[legal_model] def art59p2Binding :
     LegalModel ((Bool → Bool → Bool → List SanctionMeasure) × Option (List SanctionAuthority)) :=
   ⟨{ source := source2025Art59p2
      methods := [.literal, .systematic]
-     conclusion := "收到普法提示后未及时采取改进措施，直接予以通报批评（不再另设责令限期改正缓冲）；情节严重的叠加处分。条文未明示通报批评作出主体，且未对‘已改进但未反馈’配置罚则。"
-     scopeNote := "处置主体归属（同级司法行政部门、本级政府或上级主管部门）须由配套实施细则或有权解释明确。"
+     conclusion := "收到普法提示后未及时采取改进措施，直接予以通报批评（不再另设责令限期改正缓冲）；情节严重的叠加处分。条文未明示通报批评作出主体，且未对‘已及时改进但未反馈’配置罚则。"
+     scopeNote := "本款未明示通报机关。具体权限和个人归责依据另核。"
      supporting := [⟨source2025Art57, .relatedProvision, "第 57 条同时规定采取改进措施与反馈相关情况两项义务。"⟩]
      externalFacts := ["是否收到普法提示、是否及时采取改进措施、是否情节严重。"] },
    (evalArt59p2, art59p2Authority)⟩
@@ -766,5 +771,330 @@ theorem art64_armed_forces_dual_basis (branch : ArmedForceBranch) :
 -- 回归：第 63 条未违反本法时候选清单为空；全真时保留三个待核入口，仍须核对刑行衔接。
 example : evalArt63 false true true true = [] := by decide
 example : evalArt63 true true true true = [.civilLiability, .publicSecurityPenalty, .criminalLiability] := by decide
+
+/-! ## 普法提示的发出、收件与补证（第 57、59 条）
+
+《中华人民共和国法治宣传教育法》2025 年 9 月 12 日通过，依第 65 条自 11 月 1 日起施行。
+核对文本 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_deb49e5cac3a4b24b582f7d8d9ad83d8.html
+限施行后同一提示、同一对象、同一核查时点。提示适格性与事实关联须另核。
+“应当及时发出”不能证明已发出或已收到。两款的受规制主体及责任条件分开处理。 -/
+
+open FactStatus
+
+/-- 第 57 条前句。将未履职与司法行政部门发现该事实合并为旧接口第四项。 -/
+@[legal_model] def timelyPromptRequired (level : Option AdminLevel)
+    (same duty failure discovered : FactStatus) : FactStatus :=
+  shouldIssuePublicityPrompt level same duty (failure.and discovered)
+
+@[legal_model] def timelyPromptBinding :
+    LegalModel (Option AdminLevel → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  LegalModel.literal source2025Art57
+    "县级以上人民政府司法行政部门发现同级有职责部门、单位未依法履职时，应当及时发出普法提示。"
+    "仅判断及时发出的义务，不推断实际送达，也不设统一天数。" timelyPromptRequired
+    (externalFacts := ["发出机关层级、同级关系、对象法定职责、未依法履职及发现情况。"])
+
+theorem art57_discovery_status (level : Option AdminLevel)
+    (same duty failure discovered : FactStatus) :
+    timelyPromptRequired level same duty failure discovered =
+      ((level.elim .undetermined (fun l => ofBool (decide (l ≠ .belowCounty)))).and
+        (same.and (duty.and failure))).and discovered := by
+  have assoc (a b c : FactStatus) : a.and (b.and c) = (a.and b).and c := by
+    cases a <;> cases b <;> cases c <;> rfl
+  rw [timelyPromptRequired, shouldIssuePublicityPrompt_status, assoc duty failure discovered,
+    assoc same _ discovered, assoc _ _ discovered]
+
+/-- 第 57 条同款两条义务记录按主体分别定位。抽取的前句事项省略“单位”后的逗号。 -/
+@[legal_model] def promptIssueText : LegalModel (List Action) :=
+  ⟨timelyPromptBinding.reading, [.issue]⟩
+
+@[legal_model] def promptIssueTerms : LegalModel.EnumerationMapping promptIssueText :=
+  promptIssueText.mapSingle
+    "县级以上人民政府司法行政部门发现同级负有法治宣传教育职责的部门、单位，未依法履行法治宣传教育职责的，应当及时发出普法提示"
+
+@[norm_projection] def promptIssueProjection : LegalModel.EnumerationProjection promptIssueText :=
+  promptIssueTerms.statement .duty "县级以上人民政府司法行政部门"
+    (decode := promptIssueTerms.decodeExact
+      "发现同级负有法治宣传教育职责的部门、单位未依法履行法治宣传教育职责的，应当及时发出普法提示"
+      "县级以上人民政府司法行政部门发现同级负有法治宣传教育职责的部门、单位，未依法履行法治宣传教育职责的，应当及时发出普法提示")
+    (prerequisites := ["发现同级负有法治宣传教育职责的部门、单位未依法履行法治宣传教育职责"])
+    (paragraphRelations := [.duty, .duty])
+
+@[legal_model] def promptResponseText : LegalModel (List PromptDuty) :=
+  ⟨art57DutyBreachBinding.reading, [.takeImprovementMeasures, .feedbackStatus]⟩
+
+@[legal_model] def promptResponseTerms : LegalModel.EnumerationMapping promptResponseText :=
+  promptResponseText.mapAtoms
+    [("有关部门、单位收到普法提示后，应当及时采取改进措施", .takeImprovementMeasures),
+     ("并反馈相关情况", .feedbackStatus)]
+
+@[norm_projection] def promptResponseProjection : LegalModel.EnumerationProjection promptResponseText :=
+  promptResponseTerms.statement .duty "有关部门、单位"
+    (decode := promptResponseTerms.decodeParts "并" ["有关部门、单位", "并"])
+    (prerequisites := ["收到普法提示"]) (paragraphRelations := [.duty, .duty])
+
+/-- 第 59 条第 1 款。保留责令机关的选择关系，处分对象限于两类责任人员。 -/
+@[legal_model] def justiceTierText : LegalModel (List SanctionMeasure) :=
+  ⟨art59p1Binding.reading, [.orderRectification, .circulateCriticism, .disciplinarySanction]⟩
+
+@[legal_model] def justiceTierTerms : LegalModel.EnumerationMapping justiceTierText :=
+  justiceTierText.mapAtoms
+    [("县级以上人民政府司法行政部门未依法履行法治宣传教育工作职责的，由本级人民政府或者上级司法行政部门责令限期改正", .orderRectification),
+     ("逾期未改正的，予以通报批评", .circulateCriticism),
+     ("情节严重的，对负有责任的领导人员和直接责任人员依法给予处分", .disciplinarySanction)]
+
+@[norm_projection] def justiceTierProjection : LegalModel.EnumerationProjection justiceTierText :=
+  justiceTierTerms.statement .penalty "县级以上人民政府司法行政部门"
+    (decode := justiceTierTerms.decodeParts "；" ["县级以上人民政府司法行政部门", "", ""])
+    (prerequisites := ["未依法履行法治宣传教育工作职责"])
+
+/-- 第 1 款两读法仅改变处分门槛，不改变责令限期改正和通报批评的条件。 -/
+theorem art59p1_tiers (reading : SeriousTierReading) (breach overdue serious : Bool) :
+    evalArt59p1 reading breach overdue serious =
+      (if breach then [.orderRectification] else []) ++
+      (if breach && overdue then [.circulateCriticism] else []) ++
+      (if breach && serious && (overdue || decide (reading = .independentOfOverdue))
+        then [.disciplinarySanction] else []) := by
+  cases reading <;> cases breach <;> cases overdue <;> cases serious <;> decide
+
+/-- 第 2 款。收件与未及时改进是通报及严重档的共同前提，未反馈不在该条件中。 -/
+@[legal_model] def promptTierText : LegalModel (List SanctionMeasure) :=
+  ⟨art59p2Binding.reading, [.circulateCriticism, .disciplinarySanction]⟩
+
+@[legal_model] def promptTierTerms : LegalModel.EnumerationMapping promptTierText :=
+  promptTierText.mapAtoms
+    [("有关部门、单位收到普法提示后，未及时采取改进措施的，予以通报批评", .circulateCriticism),
+     ("情节严重的，对负有责任的领导人员和直接责任人员依法给予处分", .disciplinarySanction)]
+
+@[norm_projection] def promptTierProjection : LegalModel.EnumerationProjection promptTierText :=
+  promptTierTerms.statement .penalty "有关部门、单位"
+    (decode := promptTierTerms.decodeParts "；" ["有关部门、单位", ""])
+    (prerequisites := ["收到普法提示后未及时采取改进措施"])
+
+/-- 四项依次为收到提示、未及时改进、未反馈、情节严重。每项待核均保留两种取值。
+列表中每对分别表示第 57 条后句的违反与第 59 条第 2 款的措施种类。
+空措施仅排除本款措施。处分涉及责任人员，列表不表示程序先后或个人已归责。 -/
+@[legal_model] def promptOptions (receipt delay silence serious : FactStatus) :
+    List (Bool × List SanctionMeasure) :=
+  (if receipt ≠ established ∨ (delay ≠ established ∧ silence ≠ established)
+    then [(false, [])] else []) ++
+  (if receipt ≠ negated ∧ delay ≠ established ∧ silence ≠ negated
+    then [(true, [])] else []) ++
+  (if receipt ≠ negated ∧ delay ≠ negated ∧ serious ≠ established
+    then [(true, [.circulateCriticism])] else []) ++
+  (if receipt ≠ negated ∧ delay ≠ negated ∧ serious ≠ negated
+    then [(true, [.circulateCriticism, .disciplinarySanction])] else [])
+
+@[legal_model] def promptOptionsBinding :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → List (Bool × List SanctionMeasure)) :=
+  LegalModel.literal source2025Art59p2
+    "按同一组补全事实联合判断收件义务违反及通报批评、处分。仅未反馈不足以触发本款。"
+    "仅限同一适格提示和同一对象。未见材料不推定未反馈。通报机关、个人归责及程序另核。"
+    promptOptions (methods := [.literal, .systematic])
+    (supporting := [⟨source2025Art57, .relatedProvision, "收件后及时改进并反馈两项义务。"⟩])
+    (assumptions := ["逐项独立补全。证据有联动时须同步更新并排除不相容组合。"])
+    (externalFacts := ["实际收到、改进及时性、反馈义务履行及严重程度须在同一时点核定。"])
+
+/-- 补全只为待核项赋值，已查明项维持原值。 -/
+@[legal_auxiliary "FactStatus 与布尔值之间的相容关系，供补全证明使用，无独立规范判断"]
+def promptCompatible (status : FactStatus) (value : Bool) : Prop :=
+  status = undetermined ∨ status = ofBool value
+
+private theorem promptBranch {p : Prop} [Decidable p] (x y : Bool × List SanctionMeasure) :
+    x ∈ (if p then [y] else []) ↔ p ∧ y = x := by
+  by_cases h : p <;> simp [h, eq_comm]
+
+/-- 两个结论必须共用收件与未及时改进的取值，不能拼接来自不同补全的判断。 -/
+theorem promptOptions_exact (r m f s : FactStatus) (o : Bool × List SanctionMeasure) :
+    o ∈ promptOptions r m f s ↔
+      ∃ a b c d : Bool, promptCompatible r a ∧ promptCompatible m b ∧
+        promptCompatible f c ∧ promptCompatible s d ∧
+        (breachedArt57PromptDuty a b c, evalArt59p2 a b d) = o := by
+  simp only [promptOptions, List.mem_append, promptBranch, Bool.exists_bool]
+  simp [promptCompatible, ofBool, breachedArt57PromptDuty, evalArt59p2]
+  cases r <;> cases m <;> cases f <;> cases s <;> simp <;> grind
+
+/-- 无事实联动限制时总有补全，每种联合结果只列一次。 -/
+theorem promptOptions_shape (r m f s : FactStatus) :
+    promptOptions r m f s ≠ [] ∧ (promptOptions r m f s).Nodup := by
+  cases r <;> cases m <;> cases f <;> cases s <;> decide
+
+theorem promptOptions_refine (r m f s r' m' f' s' : FactStatus)
+    (hr : r = undetermined ∨ r = r') (hm : m = undetermined ∨ m = m')
+    (hf : f = undetermined ∨ f = f') (hs : s = undetermined ∨ s = s') :
+    promptOptions r' m' f' s' ⊆ promptOptions r m f s := by
+  intro o h
+  rw [promptOptions_exact] at h ⊢
+  obtain ⟨a, b, c, d, ha, hb, hc, hd, he⟩ := h
+  exact ⟨a, b, c, d, by unfold promptCompatible at *; grind⟩
+
+theorem promptOptions_complete (r m f s : Bool) :
+    promptOptions (ofBool r) (ofBool m) (ofBool f) (ofBool s) =
+      [(breachedArt57PromptDuty r m f, evalArt59p2 r m s)] := by
+  cases r <;> cases m <;> cases f <;> cases s <;> decide
+
+/-- 以下四个判据固定其余证据，比较一项待核事实的两种核定方向。 -/
+theorem promptReceipt_matters (m f s : FactStatus) :
+    promptOptions established m f s ≠ promptOptions negated m f s ↔
+      m ≠ negated ∨ f ≠ negated := by
+  cases m <;> cases f <;> cases s <;> decide
+
+theorem promptDelay_matters (r f s : FactStatus) :
+    promptOptions r established f s ≠ promptOptions r negated f s ↔ r ≠ negated := by
+  cases r <;> cases f <;> cases s <;> decide
+
+theorem promptSilence_matters (r m s : FactStatus) :
+    promptOptions r m established s ≠ promptOptions r m negated s ↔
+      r ≠ negated ∧ m ≠ established := by
+  cases r <;> cases m <;> cases s <;> decide
+
+theorem promptSeverity_matters (r m f : FactStatus) :
+    promptOptions r m f established ≠ promptOptions r m f negated ↔
+      r ≠ negated ∧ m ≠ negated := by
+  cases r <;> cases m <;> cases f <;> decide
+
+/-- 实际查明未反馈须收件已定且未及时改进尚未证实，才会排除原有结果。
+查明已反馈只须收件仍可能且未及时改进尚未证实。 -/
+theorem promptSilence_refinement (r m s : FactStatus) :
+    (promptOptions r m established s ≠ promptOptions r m undetermined s ↔
+      r = established ∧ m ≠ established) ∧
+    (promptOptions r m negated s ≠ promptOptions r m undetermined s ↔
+      r ≠ negated ∧ m ≠ established) := by
+  cases r <;> cases m <;> cases s <;> decide
+
+/-- 固定全文与原查询对任意日期给出相同结果，通过日至施行前不提前生效。 -/
+theorem art65_pinned_lookup (day : Edition.Day) :
+    publicityFamily.reference? .enacted2025 = some ⟨"cn_02_054", "2025-09-12"⟩ ∧
+    publicityFamily.textAt [.enacted2025] day = lookupEdition day := by
+  exact ⟨by decide, rfl⟩
+
+/-! ## 同模块其余各款的文字对照
+
+第 7 条第 1 款按机关分别核对主管范围。第 2 款的部署、落实不授予主管权。 -/
+
+@[legal_model] def nationalScopeText : LegalModel (List JurisdictionScope) :=
+  ⟨statutoryJurisdictionScopes.reading, [.nationwide]⟩
+
+@[legal_model] def nationalScopeTerms : LegalModel.EnumerationMapping nationalScopeText :=
+  nationalScopeText.mapSingle "国务院司法行政部门主管全国法治宣传教育工作"
+
+@[norm_projection] def nationalScopeProjection : LegalModel.EnumerationProjection nationalScopeText :=
+  nationalScopeTerms.statement .authority "国务院司法行政部门"
+    (decode := nationalScopeTerms.decodeWrapped "国务院司法行政部门")
+    (paragraphRelations := [.authority, .authority]) (territorialScope := some "全国")
+
+@[legal_model] def localScopeText : LegalModel (List JurisdictionScope) :=
+  ⟨statutoryJurisdictionScopes.reading, [.localAdministrativeRegion]⟩
+
+@[legal_model] def localScopeTerms : LegalModel.EnumerationMapping localScopeText :=
+  localScopeText.mapSingle "县级以上地方人民政府司法行政部门主管本行政区域的法治宣传教育工作"
+
+@[norm_projection] def localScopeProjection : LegalModel.EnumerationProjection localScopeText :=
+  localScopeTerms.statement .authority "县级以上地方人民政府司法行政部门"
+    (decode := localScopeTerms.decodeWrapped "县级以上地方人民政府司法行政部门")
+    (paragraphRelations := [.authority, .authority]) (territorialScope := some "本行政区域")
+
+@[legal_model] def departmentalPlanText : LegalModel (List Action) :=
+  LegalModel.literal source2025Art7p2
+    "中央和国家机关各部门应将普法工作纳入本部门、本系统法治建设总体部署并组织落实。"
+    "限本部门、本系统，部署与落实两者均须履行。" [.prepare, .organize, .implement]
+
+@[legal_model] def departmentalPlanTerms : LegalModel.EnumerationMapping departmentalPlanText :=
+  departmentalPlanText.mapEntries
+    [("中央和国家机关各部门应当将法治宣传教育工作纳入本部门、本系统法治建设总体部署", [.prepare]),
+     ("并组织落实", [.organize, .implement])]
+
+@[norm_projection] def departmentalPlanProjection : LegalModel.EnumerationProjection departmentalPlanText :=
+  departmentalPlanTerms.statement .duty "中央和国家机关各部门"
+    (decode := departmentalPlanTerms.decodeParts "并" ["中央和国家机关各部门应当", "并"])
+
+/-- 第 58 条第 1 款保留“等方式”，只列条文明示的四项。 -/
+@[legal_model] def oversightTerms : LegalModel.EnumerationMapping npcSupervisionMethods :=
+  npcSupervisionMethods.mapAtoms
+    [("各级人民代表大会常务委员会应当通过听取和审议专项工作报告", .hearAndDeliberateReport),
+     ("执法检查", .lawEnforcementInspection), ("专题询问", .specialInquiry),
+     ("专题调研等方式，加强对法治宣传教育工作的监督", .specialResearch)]
+
+@[norm_projection] def oversightProjection : LegalModel.EnumerationProjection npcSupervisionMethods :=
+  oversightTerms.statement .duty "各级人民代表大会常务委员会"
+    (decode := oversightTerms.decodeParts "、" ["各级人民代表大会常务委员会应当", "", "", ""])
+
+@[legal_model] def reportingText : LegalModel (List Action) :=
+  LegalModel.literal source2025Art58p2
+    "县级以上人民政府向本级人大常委会报告法治宣传教育工作情况，依法接受监督。"
+    "接受监督不产生监督权，报告程序另核。" [.report, .receive]
+
+@[legal_model] def reportingTerms : LegalModel.EnumerationMapping reportingText :=
+  reportingText.mapAtoms
+    [("县级以上人民政府应当向本级人民代表大会常务委员会报告法治宣传教育工作情况", .report),
+     ("依法接受监督", .receive)]
+
+@[norm_projection] def reportingProjection : LegalModel.EnumerationProjection reportingText :=
+  reportingTerms.statement .duty "县级以上人民政府"
+    (decode := reportingTerms.decodeParts "，" ["县级以上人民政府应当", ""])
+
+/-- 第 60、63 条的抽取主体是定位标签，不据此扩大原文适用主体。 -/
+@[legal_model] def fundingText : LegalModel (List SanctionMeasure) :=
+  ⟨art60Binding.reading, [.orderRectification, .disciplinarySanction]⟩
+
+@[legal_model] def fundingTerms : LegalModel.EnumerationMapping fundingText :=
+  fundingText.mapAtoms
+    [("违反法治宣传教育经费管理规定的，由有关主管部门责令限期改正", .orderRectification),
+     ("情节严重的，对负有责任的领导人员和直接责任人员依法给予处分", .disciplinarySanction)]
+
+@[norm_projection] def fundingProjection : LegalModel.EnumerationProjection fundingText :=
+  fundingTerms.statement .penalty "违反法治宣传教育经费管理规定的单位或个人"
+    (decode := fundingTerms.decodeParts "；" ["违反法治宣传教育经费管理规定的，", ""])
+    (prerequisites := ["违反法治宣传教育经费管理规定"])
+
+@[legal_model] def facilityTerms : LegalModel.EnumerationMapping art61Measures :=
+  art61Measures.mapAtoms
+    [("侵占、破坏法治宣传教育设施，损毁展品、器材的，由有关主管部门责令限期改正", .orderRectification),
+     ("并给予批评教育", .criticismEducation)]
+
+@[norm_projection] def facilityProjection : LegalModel.EnumerationProjection art61Measures :=
+  facilityTerms.statement .penalty "有关主管部门"
+    (decode := facilityTerms.decodeParts "，" ["侵占、破坏法治宣传教育设施，损毁展品、器材的，由有关主管部门", ""])
+    (prerequisites := ["侵占、破坏法治宣传教育设施，损毁展品、器材"])
+
+@[legal_model] def adverseImpactTerms : LegalModel.EnumerationMapping art62Measures :=
+  art62Measures.mapAtoms
+    [("违反本法规定开展法治宣传教育，造成不良社会影响的，由有关主管部门予以制止", .orderStop),
+     ("并给予批评教育", .criticismEducation)]
+
+@[norm_projection] def adverseImpactProjection : LegalModel.EnumerationProjection art62Measures :=
+  adverseImpactTerms.statement .penalty "有关主管部门"
+    (decode := adverseImpactTerms.decodeParts "，" ["违反本法规定开展法治宣传教育，造成不良社会影响的，由有关主管部门", ""])
+    (prerequisites := ["违反本法规定开展法治宣传教育，造成不良社会影响"])
+
+/-- 三项前提依序对应三个转致入口，不作共同合取。 -/
+@[legal_model] def referralTerms : LegalModel.EnumerationMapping statutoryExternalTracks :=
+  statutoryExternalTracks.mapAtoms
+    [("违反本法规定，造成他人损害的，依法承担民事责任", .civilLiability),
+     ("构成违反治安管理行为的，依法给予治安管理处罚", .publicSecurityPenalty),
+     ("构成犯罪的，依法追究刑事责任", .criminalLiability)]
+
+@[norm_projection] def referralProjection : LegalModel.EnumerationProjection statutoryExternalTracks :=
+  referralTerms.statement .penalty "违反本法规定的行为人"
+    (decode := referralTerms.decodeParts "；" ["违反本法规定，造成他人损害的，", "构成违反治安管理行为的，", "构成犯罪的，"])
+    (prerequisites := ["违反本法规定，造成他人损害", "构成违反治安管理行为", "构成犯罪"])
+
+@[legal_model] def militaryTerms : LegalModel.EnumerationMapping armedForcesBases :=
+  armedForcesBases.mapAtoms
+    [("中国人民解放军、中国人民武装警察部队依照本法", .thisLaw),
+     ("和中央军事委员会的有关规定开展法治宣传教育工作", .cmcRegulations)]
+
+@[norm_projection] def militaryProjection : LegalModel.EnumerationProjection armedForcesBases :=
+  militaryTerms.statement .duty "中国人民解放军、中国人民武装警察部队"
+    (decode := militaryTerms.decodeParts "和" ["中国人民解放军、中国人民武装警察部队", "和"])
+
+@[legal_model] def commencementText : LegalModel (List Edition.Day) :=
+  ⟨art65EffectiveBinding.reading, [legalPublicity2025.firstDay]⟩
+
+@[legal_model] def commencementTerms : LegalModel.EnumerationMapping commencementText :=
+  commencementText.mapSingle "本法自2025年11月1日起施行"
+
+@[norm_projection] def commencementProjection : LegalModel.EnumerationProjection commencementText :=
+  commencementTerms.statement .effect "本法"
+    (decode := commencementTerms.decodeWrapped "本法") (proceduralTiming := some "2025年11月1日")
 
 end CnLaw.Semantics.Constitutional.LegalPublicity

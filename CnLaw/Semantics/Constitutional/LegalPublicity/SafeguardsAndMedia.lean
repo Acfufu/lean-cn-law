@@ -660,4 +660,631 @@ theorem art56_plan_evaluation_full_iff (ja ev pub sup : FactStatus) :
         ja = .negated ∨ ev = .negated ∨ pub = .negated ∨ sup = .negated) := by
   cases ja <;> cases ev <;> cases pub <;> cases sup <;> decide
 
+/-! ## 五、按款核对保障与监督事项
+
+下列类型标识原规则的核验对象和事实分项。明列次序用于原文定位，不据此增设履行顺序，
+也不把开放举例变为全部必选。第 47、48、54、55 条的 permission 沿用抽取关系，
+鼓励和支持的规范性质仍依各款解释。
+-/
+
+/-- 第 45 条第 1 款。三项纳入范围，与总体部署核验的三个事实一一对应。 -/
+@[legal_model, legal_non_action] inductive DeploymentDomain where
+  | localPlan | spiritualCivilization | peacefulConstruction
+  deriving DecidableEq, Repr
+
+@[legal_model] def deploymentDomainText : LegalModel (List DeploymentDomain) :=
+  art45Binding.withExpected [.localPlan, .spiritualCivilization, .peacefulConstruction]
+    "三项纳入范围，与总体部署核验的三个事实一一对应。"
+
+@[legal_model] def deploymentDomainTerms : EnumerationMapping deploymentDomainText :=
+  deploymentDomainText.mapAtoms
+    [("县级以上人民政府应当将法治宣传教育工作纳入本地区法治建设总体部署", .localPlan),
+     ("纳入精神文明建设", .spiritualCivilization),
+     ("和平安建设", .peacefulConstruction)]
+
+@[norm_projection] def deploymentDomainProjection : EnumerationProjection deploymentDomainText :=
+  deploymentDomainTerms.statement .duty "县级以上人民政府"
+    (decode := fun text => do
+      let [plan, other] := text.splitOn "，" | none
+      let first ← deploymentDomainTerms.decodeWrapped "县级以上人民政府应当" "" plan
+      let rest ← deploymentDomainTerms.decodeParts "和" ["", "和"] other
+      return first ++ rest)
+
+/-- 第 46 条第 1 款。会同建设及分层分类培训共同构成第一款培训事实。 -/
+@[legal_model, legal_non_action] inductive TalentTrainingField where
+  | jointWorkforce | tieredTraining
+  deriving DecidableEq, Repr
+
+@[legal_model] def talentTrainingFieldText : LegalModel (List TalentTrainingField) :=
+  art46Binding.withExpected [.jointWorkforce, .tieredTraining]
+    "会同建设及分层分类培训共同构成第一款培训事实。"
+
+@[legal_model] def talentTrainingFieldTerms : EnumerationMapping talentTrainingFieldText :=
+  talentTrainingFieldText.mapAtoms
+    [("司法行政部门应当会同有关部门、单位加强法治宣传教育人才队伍建设", .jointWorkforce),
+     ("分层分类开展培训", .tieredTraining)]
+
+@[norm_projection] def talentTrainingFieldProjection : EnumerationProjection talentTrainingFieldText :=
+  talentTrainingFieldTerms.statement .duty "司法行政部门"
+    (decode := talentTrainingFieldTerms.decodeParts "，" ["司法行政部门应当", ""])
+
+/-- 第 46 条第 2 款。基层人员的素养、经验与示范能力均须核实，指导支持涉及普法和带头实践。 -/
+@[legal_model, legal_non_action] inductive GrassrootsTalentField where
+  | literacy | experience | exemplaryCapacity | guidanceAndSupport | leadingPractice
+  deriving DecidableEq, Repr
+
+@[legal_model] def grassrootsTalentFieldText : LegalModel (List GrassrootsTalentField) :=
+  art46Binding.atSource
+    (publicityFamily.source .enacted2025 46 "2"
+      "司法行政部门在基层群众中培养具有较好法治素养和基层工作经验，能发挥示范作用的人员，指导、支持其积极开展法治宣传教育，带头参与法治实践。")
+    [.literacy, .experience, .exemplaryCapacity, .guidanceAndSupport, .leadingPractice]
+    "基层人员的素养、经验与示范能力均须核实，指导支持涉及普法和带头实践。"
+
+@[legal_model] def grassrootsTalentFieldTerms : EnumerationMapping grassrootsTalentFieldText :=
+  grassrootsTalentFieldText.mapAtoms
+    [("司法行政部门在基层群众中培养具有较好法治素养", .literacy),
+     ("和基层工作经验", .experience),
+     ("能发挥示范作用的人员", .exemplaryCapacity),
+     ("指导、支持其积极开展法治宣传教育", .guidanceAndSupport),
+     ("带头参与法治实践", .leadingPractice)]
+
+@[norm_projection] def grassrootsTalentFieldProjection : EnumerationProjection grassrootsTalentFieldText :=
+  grassrootsTalentFieldTerms.statement .duty "司法行政部门"
+    (decode := fun text => do
+      let [skills, capacity, support, practice] := text.splitOn "，" | none
+      let qualifications ← grassrootsTalentFieldTerms.decodeParts "和" ["司法行政部门", "和"] skills
+      let duties ← [capacity, support, practice].mapM grassrootsTalentFieldTerms.decode
+      return qualifications ++ duties.flatten)
+
+/-- 第 47 条第 1 款。司法行政部门的三项工作共同构成 builtAndActive。 -/
+@[legal_model, legal_non_action] inductive ExpertPoolField where
+  | poolDevelopment | lecturerSelection | publicLectures
+  deriving DecidableEq, Repr
+
+@[legal_model] def expertPoolFieldText : LegalModel (List ExpertPoolField) :=
+  art47Binding.withExpected [.poolDevelopment, .lecturerSelection, .publicLectures]
+    "司法行政部门的三项工作共同构成 builtAndActive。"
+
+@[legal_model] def expertPoolFieldTerms : EnumerationMapping expertPoolFieldText :=
+  expertPoolFieldText.mapAtoms
+    [("司法行政部门应当推进法治宣传教育专家库建设", .poolDevelopment),
+     ("选聘优秀法治人才组成普法讲师团", .lecturerSelection),
+     ("组织开展法治宣讲活动", .publicLectures)]
+
+@[norm_projection] def expertPoolFieldProjection : EnumerationProjection expertPoolFieldText :=
+  expertPoolFieldTerms.statement .duty "司法行政部门"
+    (decode := expertPoolFieldTerms.decodeParts "，" ["司法行政部门应当", "", ""])
+    (paragraphRelations := [.duty, .permission])
+
+/-- 第 47 条第 1 款。其他部门按需建设的两类选择，不推定实际需要，亦不要求兼建。 -/
+@[legal_model, legal_non_action] inductive DepartmentalResource where
+  | specializedPool | specializedLecturers
+  deriving DecidableEq, Repr
+
+@[legal_model] def departmentalResourceText : LegalModel (List DepartmentalResource) :=
+  art47Binding.withExpected [.specializedPool, .specializedLecturers]
+    "其他部门按需建设的两类选择，不推定实际需要，亦不要求兼建。"
+
+@[legal_model] def departmentalResourceTerms : EnumerationMapping departmentalResourceText :=
+  departmentalResourceText.mapAtoms
+    [("其他部门可以根据需要，建设具有部门工作特点的法治宣传教育专家库", .specializedPool),
+     ("或者讲师团", .specializedLecturers)]
+
+@[norm_projection] def departmentalResourceProjection : EnumerationProjection departmentalResourceText :=
+  departmentalResourceTerms.statement .permission "其他部门"
+    (decode := departmentalResourceTerms.decodeParts "或者" ["其他部门", "或者"])
+    (prerequisites := ["根据需要"])
+    (paragraphRelations := [.duty, .permission])
+
+/-- 第 47 条第 2 款。志愿服务与参与有关部门、单位活动均属鼓励支持，活动示例开放。 -/
+@[legal_model, legal_non_action] inductive VolunteerActivity where
+  | volunteerService | consultation | lectureOrSimilar
+  deriving DecidableEq, Repr
+
+@[legal_model] def volunteerActivityText : LegalModel (List VolunteerActivity) :=
+  art47p2VolunteerGroups.withExpected [.volunteerService, .consultation, .lectureOrSimilar]
+    "志愿服务与参与有关部门、单位活动均属鼓励支持，活动示例开放。"
+
+@[legal_model] def volunteerActivityTerms : EnumerationMapping volunteerActivityText :=
+  volunteerActivityText.mapAtoms
+    [("开展普法志愿服务", .volunteerService),
+     ("参与有关部门和单位开展的法律咨询", .consultation),
+     ("法治讲座等活动", .lectureOrSimilar)]
+
+@[norm_projection] def volunteerActivityProjection : EnumerationProjection volunteerActivityText :=
+  volunteerActivityTerms.statement .permission "国家工作人员，从事法学教育、研究工作的人员和法学专业学生，以及从事法律服务工作的人员等"
+    (decode := fun text => do
+      let [service, activities] := text.splitOn "，" | none
+      let main ← volunteerActivityTerms.decode service
+      let examples ← volunteerActivityTerms.decodeParts "、" ["", ""] activities
+      return main ++ examples)
+
+/-- 第 48 条第 1 款。理论研究支持和人才培养分别核验，传播与文化为人才方向示例。 -/
+@[legal_model, legal_non_action] inductive ResearchSupportField where
+  | theory | communication | cultureAndRelated
+  deriving DecidableEq, Repr
+
+@[legal_model] def researchSupportFieldText : LegalModel (List ResearchSupportField) :=
+  art48Binding.withExpected [.theory, .communication, .cultureAndRelated]
+    "理论研究支持和人才培养分别核验，传播与文化为人才方向示例。"
+
+@[legal_model] def researchSupportFieldTerms : EnumerationMapping researchSupportFieldText :=
+  researchSupportFieldText.mapAtoms
+    [("国家鼓励和支持法治宣传教育理论研究", .theory),
+     ("加强法治传播", .communication),
+     ("法治文化等相关人才培养", .cultureAndRelated)]
+
+@[norm_projection] def researchSupportFieldProjection : EnumerationProjection researchSupportFieldText :=
+  researchSupportFieldTerms.statement .permission "国家"
+    (decode := fun text => do
+      let [research, talent] := text.splitOn "，" | none
+      let support ← researchSupportFieldTerms.decodeWrapped "国家" "" research
+      let fields ← researchSupportFieldTerms.decodeParts "、" ["", ""] talent
+      return support ++ fields)
+
+/-- 第 49 条第 1 款。国家制度建设与引导履责。抽取事项省略媒体举例和公益宣传目的，二者仅由原文引句核对。 -/
+@[legal_model, legal_non_action] inductive MediaGuidanceField where
+  | publicInterestSystem | guidanceForPublicEducation
+  deriving DecidableEq, Repr
+
+@[legal_model] def mediaGuidanceFieldText : LegalModel (List MediaGuidanceField) :=
+  art49Binding.atSource
+    (publicityFamily.source .enacted2025 49 "1"
+      "国家健全媒体公益普法制度，引导报刊、广播、电视等新闻媒体和网络服务提供者履行公益普法责任，开展公益法治宣传教育。")
+    [.publicInterestSystem, .guidanceForPublicEducation]
+    "国家制度建设与引导履责。抽取事项省略媒体举例和公益宣传目的，二者仅由原文引句核对。"
+
+@[legal_model] def mediaGuidanceFieldTerms : EnumerationMapping mediaGuidanceFieldText :=
+  mediaGuidanceFieldText.mapAtoms
+    [("国家健全媒体公益普法制度", .publicInterestSystem),
+     ("引导报刊、广播、电视等新闻媒体和网络服务提供者履行公益普法责任，开展公益法治宣传教育", .guidanceForPublicEducation)]
+
+@[norm_projection] def mediaGuidanceFieldProjection : EnumerationProjection mediaGuidanceFieldText :=
+  mediaGuidanceFieldTerms.statement .duty "国家"
+    (decode := fun text => do
+      let [system, guidance] := text.splitOn "，" | none
+      let policy ← mediaGuidanceFieldTerms.decodeWrapped "国家" "" system
+      let direction ← mediaGuidanceFieldTerms.decodeExact "引导新闻媒体和网络服务提供者履行公益普法责任"
+        "引导报刊、广播、电视等新闻媒体和网络服务提供者履行公益普法责任，开展公益法治宣传教育" guidance
+      return policy ++ direction)
+
+/-- 第 49 条第 2 款。三类形式是示例，另有经核实的适格形式仍由 otherQualifiedForm 处理。 -/
+@[legal_model, legal_non_action] inductive MediaPublicityForm where
+  | column | publicServiceAd | legalNews
+  deriving DecidableEq, Repr
+
+@[legal_model] def mediaPublicityFormText : LegalModel (List MediaPublicityForm) :=
+  art49Binding.withExpected [.column, .publicServiceAd, .legalNews]
+    "三类形式是示例，另有经核实的适格形式仍由 otherQualifiedForm 处理。"
+
+@[legal_model] def mediaPublicityFormTerms : EnumerationMapping mediaPublicityFormText :=
+  mediaPublicityFormText.mapAtoms
+    [("报刊、广播、电视等新闻媒体和网络服务提供者应当通过开设法治专栏专题", .column),
+     ("刊播法治公益广告", .publicServiceAd),
+     ("报道法治新闻等形式，加强法治宣传教育", .legalNews)]
+
+@[norm_projection] def mediaPublicityFormProjection : EnumerationProjection mediaPublicityFormText :=
+  mediaPublicityFormTerms.statement .duty "报刊、广播、电视等新闻媒体和网络服务提供者"
+    (decode := mediaPublicityFormTerms.decodeParts "、" ["报刊、广播、电视等新闻媒体和网络服务提供者应当", "", ""])
+
+/-- 第 50 条第 1 款。建设职责与五类作品的创作生产、宣传推广支持，作品类型不限定主管部门分工。 -/
+@[legal_model, legal_non_action] inductive CultureSupportField where
+  | cultureBuilding | artisticWork | publication | broadcasting | film | onlineAudiovisual | production | promotion
+  deriving DecidableEq, Repr
+
+@[legal_model] def cultureSupportFieldText : LegalModel (List CultureSupportField) :=
+  art50Binding.withExpected [.cultureBuilding, .artisticWork, .publication, .broadcasting, .film, .onlineAudiovisual, .production, .promotion]
+    "建设职责与五类作品的创作生产、宣传推广支持，作品类型不限定主管部门分工。"
+
+@[legal_model] def cultureSupportFieldTerms : EnumerationMapping cultureSupportFieldText :=
+  cultureSupportFieldText.mapAtoms
+    [("文化和旅游、新闻出版、广播电视、电影、网信等部门应当加强法治文化建设", .cultureBuilding),
+     ("鼓励和支持优秀法治文艺作品", .artisticWork),
+     ("出版物", .publication),
+     ("广播电视", .broadcasting),
+     ("电影", .film),
+     ("和网络视听作品", .onlineAudiovisual),
+     ("的创作生产", .production),
+     ("和宣传推广", .promotion)]
+
+@[norm_projection] def cultureSupportFieldProjection : EnumerationProjection cultureSupportFieldText :=
+  cultureSupportFieldTerms.statement .duty "文化和旅游、新闻出版、广播电视、电影、网信等部门"
+    (decode := fun text => do
+      let [culture, works] := text.splitOn "，" | none
+      let general ← cultureSupportFieldTerms.decodeWrapped "文化和旅游、新闻出版、广播电视、电影、网信等部门应当" "" culture
+      let [art, books, broadcasting, last] := works.splitOn "、" | none
+      let first ← [art, books, broadcasting].mapM cultureSupportFieldTerms.decode
+      let rest ← cultureSupportFieldTerms.decodeChain ["电影", "和网络视听作品", "的创作生产"] last
+      return general ++ first.flatten ++ rest)
+
+/-- 第 51 条第 1 款。遗产、人物、社会主义法治文化及传统法律文化的两个发展方向。 -/
+@[legal_model, legal_non_action] inductive HeritageField where
+  | heritage | figures | socialistCulture | creativeTransformation | innovativeDevelopment
+  deriving DecidableEq, Repr
+
+@[legal_model] def heritageFieldText : LegalModel (List HeritageField) :=
+  art51Binding.withExpected [.heritage, .figures, .socialistCulture, .creativeTransformation, .innovativeDevelopment]
+    "遗产、人物、社会主义法治文化及传统法律文化的两个发展方向。"
+
+@[legal_model] def heritageFieldTerms : EnumerationMapping heritageFieldText :=
+  heritageFieldText.mapAtoms
+    [("县级以上人民政府应当加强对法治文化相关文物等文化遗产的保护和利用", .heritage),
+     ("宣传代表性人物的事迹和精神", .figures),
+     ("弘扬社会主义法治文化", .socialistCulture),
+     ("推动中华优秀传统法律文化的创造性转化", .creativeTransformation),
+     ("创新性发展", .innovativeDevelopment)]
+
+@[norm_projection] def heritageFieldProjection : EnumerationProjection heritageFieldText :=
+  heritageFieldTerms.statement .duty "县级以上人民政府"
+    (decode := fun text => do
+      let [heritage, figures, culture, tradition] := text.splitOn "，" | none
+      let first ← heritageFieldTerms.decodeWrapped "县级以上人民政府应当" "" heritage
+      let middle ← [figures, culture].mapM heritageFieldTerms.decode
+      let last ← heritageFieldTerms.decodeParts "、" ["", ""] tradition
+      return first ++ middle.flatten ++ last)
+
+/-- 第 52 条第 1 款。国土空间规划依据、因地制宜的场所规划建设及两类公共场景中的法治元素。 -/
+@[legal_model, legal_non_action] inductive VenuePlanningField where
+  | spatialBasis | localPlanning | construction | facilityConstruction | spaceUse
+  deriving DecidableEq, Repr
+
+@[legal_model] def venuePlanningFieldText : LegalModel (List VenuePlanningField) :=
+  art52Binding.withExpected [.spatialBasis, .localPlanning, .construction, .facilityConstruction, .spaceUse]
+    "国土空间规划依据、因地制宜的场所规划建设及两类公共场景中的法治元素。"
+
+@[legal_model] def venuePlanningFieldTerms : EnumerationMapping venuePlanningFieldText :=
+  venuePlanningFieldText.mapAtoms
+    [("县级以上人民政府应当依据国土空间规划", .spatialBasis),
+     ("因地制宜统筹规划", .localPlanning),
+     ("建设法治文化场所", .construction),
+     ("在公共设施建设", .facilityConstruction),
+     ("和公共空间利用时体现法治元素", .spaceUse)]
+
+@[norm_projection] def venuePlanningFieldProjection : EnumerationProjection venuePlanningFieldText :=
+  venuePlanningFieldTerms.statement .duty "县级以上人民政府"
+    (decode := fun text => do
+      let [basis, venues, elements] := text.splitOn "，" | none
+      let plan ← venuePlanningFieldTerms.decodeWrapped "县级以上人民政府应当" "" basis
+      let sites ← venuePlanningFieldTerms.decodeParts "、" ["", ""] venues
+      let contexts ← venuePlanningFieldTerms.decodeParts "和" ["", "和"] elements
+      return plan ++ sites ++ contexts)
+
+/-- 第 52 条第 2 款。司法行政部门的名录建立和向社会公布分别核验。 -/
+@[legal_model, legal_non_action] inductive VenueDirectoryField where
+  | directory | publicDisclosure
+  deriving DecidableEq, Repr
+
+@[legal_model] def venueDirectoryFieldText : LegalModel (List VenueDirectoryField) :=
+  art52Binding.atSource
+    (publicityFamily.source .enacted2025 52 "2"
+      "司法行政部门应当建立法治文化场所名录，向社会公布。")
+    [.directory, .publicDisclosure]
+    "司法行政部门的名录建立和向社会公布分别核验。"
+
+@[legal_model] def venueDirectoryFieldTerms : EnumerationMapping venueDirectoryFieldText :=
+  venueDirectoryFieldText.mapAtoms
+    [("司法行政部门应当建立法治文化场所名录", .directory),
+     ("向社会公布", .publicDisclosure)]
+
+@[norm_projection] def venueDirectoryFieldProjection : EnumerationProjection venueDirectoryFieldText :=
+  venueDirectoryFieldTerms.statement .duty "司法行政部门"
+    (decode := venueDirectoryFieldTerms.decodeParts "，" ["司法行政部门应当", ""])
+
+/-- 第 53 条第 1 款。需求、方法、典型示范、两类故事、针对性和实效性、戒除形式主义。典型例示不作封闭清单。 -/
+@[legal_model, legal_non_action] inductive TargetedPublicityField where
+  | needs | methods | exemplars | constitutionStories | ruleOfLawStories | relevanceAndEffectiveness | antiFormalism
+  deriving DecidableEq, Repr
+
+@[legal_model] def targetedPublicityFieldText : LegalModel (List TargetedPublicityField) :=
+  art53Binding.withExpected [.needs, .methods, .exemplars, .constitutionStories, .ruleOfLawStories, .relevanceAndEffectiveness, .antiFormalism]
+    "需求、方法、典型示范、两类故事、针对性和实效性、戒除形式主义。典型例示不作封闭清单。"
+
+@[legal_model] def targetedPublicityFieldTerms : EnumerationMapping targetedPublicityFieldText :=
+  targetedPublicityFieldText.mapAtoms
+    [("负有法治宣传教育职责的部门、单位应当根据不同地区、行业、群体的法治需求精准开展法治宣传教育", .needs),
+     ("采取生动活泼、通俗易懂、群众喜闻乐见的形式和方法", .methods),
+     ("发挥法治人物、见义勇为人员等典型示范作用", .exemplars),
+     ("讲好中国宪法故事", .constitutionStories),
+     ("中国法治故事", .ruleOfLawStories),
+     ("增强法治宣传教育的针对性和实效性", .relevanceAndEffectiveness),
+     ("力戒形式主义", .antiFormalism)]
+
+@[norm_projection] def targetedPublicityFieldProjection : EnumerationProjection targetedPublicityFieldText :=
+  targetedPublicityFieldTerms.statement .duty "负有法治宣传教育职责的部门、单位"
+    (decode := fun text => do
+      let [needs, methods, examples, stories, results, discipline] := text.splitOn "，" | none
+      let target ← targetedPublicityFieldTerms.decodeWrapped "负有法治宣传教育职责的部门、单位应当" "" needs
+      let means ← [methods, examples].mapM targetedPublicityFieldTerms.decode
+      let narratives ← targetedPublicityFieldTerms.decodeParts "、" ["", ""] stories
+      let ends ← [results, discipline].mapM targetedPublicityFieldTerms.decode
+      return target ++ means.flatten ++ narratives ++ ends.flatten)
+
+/-- 第 54 条第 1 款。鼓励创新及支持使用的方式。抽取主体“国家”仅作定位，不从无主句推定排他主体。 -/
+@[legal_model, legal_non_action] inductive InnovationField where
+  | innovation | platforms | technologies | products | accessibility
+  deriving DecidableEq, Repr
+
+@[legal_model] def innovationFieldText : LegalModel (List InnovationField) :=
+  art54Binding.atSource
+    (publicityFamily.source .enacted2025 54 "1"
+      "鼓励创新法治宣传教育形式和方法，支持运用新平台新技术新产品和无障碍方式开展法治宣传教育。")
+    [.innovation, .platforms, .technologies, .products, .accessibility]
+    "鼓励创新及支持使用的方式。抽取主体“国家”仅作定位，不从无主句推定排他主体。"
+
+@[legal_model] def innovationFieldTerms : EnumerationMapping innovationFieldText :=
+  innovationFieldText.mapAtoms
+    [("鼓励创新法治宣传教育形式和方法", .innovation),
+     ("支持运用新平台", .platforms),
+     ("新技术", .technologies),
+     ("新产品", .products),
+     ("和无障碍方式开展法治宣传教育", .accessibility)]
+
+@[norm_projection] def innovationFieldProjection : EnumerationProjection innovationFieldText :=
+  innovationFieldTerms.statement .permission "国家"
+    (decode := fun text => do
+      let [innovation, methods] := text.splitOn "，" | none
+      let principle ← innovationFieldTerms.decode innovation
+      let means ← innovationFieldTerms.decodeChain ["支持运用新平台", "新技术", "新产品"] methods
+      return principle ++ means)
+
+/-- 第 54 条第 2 款。准确与清楚共同构成内容质量要求，避免误导单独核验。 -/
+@[legal_model, legal_non_action] inductive ContentQualityField where
+  | accuracy | clarity | nonMisleading
+  deriving DecidableEq, Repr
+
+@[legal_model] def contentQualityFieldText : LegalModel (List ContentQualityField) :=
+  art54Binding.withExpected [.accuracy, .clarity, .nonMisleading]
+    "准确与清楚共同构成内容质量要求，避免误导单独核验。"
+
+@[legal_model] def contentQualityFieldTerms : EnumerationMapping contentQualityFieldText :=
+  contentQualityFieldText.mapAtoms
+    [("法治宣传教育的内容应当准确", .accuracy),
+     ("清楚", .clarity),
+     ("避免误导公众", .nonMisleading)]
+
+@[norm_projection] def contentQualityFieldProjection : EnumerationProjection contentQualityFieldText :=
+  contentQualityFieldTerms.statement .duty "法治宣传教育主体"
+    (decode := fun text => do
+      let [quality, risk] := text.splitOn "，" | none
+      let criteria ← contentQualityFieldTerms.decodeParts "、" ["", ""] quality
+      let safeguard ← contentQualityFieldTerms.decode risk
+      return criteria ++ safeguard)
+
+/-- 第 55 条第 1 款。本级预算、资金管理、使用效益及工作需要限于第一款核验。 -/
+@[legal_model, legal_non_action] inductive BudgetField where
+  | budget | management | efficiency | workNeeds
+  deriving DecidableEq, Repr
+
+@[legal_model] def budgetFieldText : LegalModel (List BudgetField) :=
+  art55Binding.withExpected [.budget, .management, .efficiency, .workNeeds]
+    "本级预算、资金管理、使用效益及工作需要限于第一款核验。"
+
+@[legal_model] def budgetFieldTerms : EnumerationMapping budgetFieldText :=
+  budgetFieldText.mapAtoms
+    [("县级以上人民政府应当将法治宣传教育经费列入本级预算", .budget),
+     ("加强资金管理", .management),
+     ("提高资金使用效益", .efficiency),
+     ("保障法治宣传教育工作需要", .workNeeds)]
+
+@[norm_projection] def budgetFieldProjection : EnumerationProjection budgetFieldText :=
+  budgetFieldTerms.statement .duty "县级以上人民政府"
+    (decode := budgetFieldTerms.decodeParts "，" ["县级以上人民政府应当", "", "", ""])
+
+/-- 第 55 条第 2 款。单位经费安排与工作开展保障，不另加资金管理前提。 -/
+@[legal_model, legal_non_action] inductive UnitFundingField where
+  | reasonableArrangement | workSupport
+  deriving DecidableEq, Repr
+
+@[legal_model] def unitFundingFieldText : LegalModel (List UnitFundingField) :=
+  art55Binding.atSource
+    (publicityFamily.source .enacted2025 55 "2"
+      "国家机关、群团组织、事业单位应当合理安排经费，保障法治宣传教育工作开展。")
+    [.reasonableArrangement, .workSupport]
+    "单位经费安排与工作开展保障，不另加资金管理前提。"
+
+@[legal_model] def unitFundingFieldTerms : EnumerationMapping unitFundingFieldText :=
+  unitFundingFieldText.mapAtoms
+    [("国家机关、群团组织、事业单位应当合理安排经费", .reasonableArrangement),
+     ("保障法治宣传教育工作开展", .workSupport)]
+
+@[norm_projection] def unitFundingFieldProjection : EnumerationProjection unitFundingFieldText :=
+  unitFundingFieldTerms.statement .duty "国家机关、群团组织、事业单位"
+    (decode := unitFundingFieldTerms.decodeParts "，" ["国家机关、群团组织、事业单位应当", ""])
+
+/-- 第 55 条第 3 款。国家鼓励引导与依法管理，不要求社会资金已经出资。 -/
+@[legal_model, legal_non_action] inductive SocialFundingField where
+  | encouragement | guidance | lawfulManagement
+  deriving DecidableEq, Repr
+
+@[legal_model] def socialFundingFieldText : LegalModel (List SocialFundingField) :=
+  art55Binding.atSource
+    (publicityFamily.source .enacted2025 55 "3"
+      "国家鼓励、引导社会资金参与法治宣传教育工作，并依法加强管理。")
+    [.encouragement, .guidance, .lawfulManagement]
+    "国家鼓励引导与依法管理，不要求社会资金已经出资。"
+
+@[legal_model] def socialFundingFieldTerms : EnumerationMapping socialFundingFieldText :=
+  socialFundingFieldText.mapAtoms
+    [("国家鼓励", .encouragement),
+     ("引导社会资金参与法治宣传教育工作", .guidance),
+     ("并依法加强管理", .lawfulManagement)]
+
+@[norm_projection] def socialFundingFieldProjection : EnumerationProjection socialFundingFieldText :=
+  socialFundingFieldTerms.statement .permission "国家"
+    (decode := fun text => do
+      let [participation, management] := text.splitOn "，" | none
+      let guidance ← socialFundingFieldTerms.decodeParts "、" ["国家", ""] participation
+      let control ← socialFundingFieldTerms.decode management
+      return guidance ++ control)
+
+/-- 第 56 条第 1 款。组织评估、公布结果、接受监督三个事实。 -/
+@[legal_model, legal_non_action] inductive PlanEvaluationField where
+  | evaluation | publication | publicSupervision
+  deriving DecidableEq, Repr
+
+@[legal_model] def planEvaluationFieldText : LegalModel (List PlanEvaluationField) :=
+  art56Binding.withExpected [.evaluation, .publication, .publicSupervision]
+    "组织评估、公布结果、接受监督三个事实。"
+
+@[legal_model] def planEvaluationFieldTerms : EnumerationMapping planEvaluationFieldText :=
+  planEvaluationFieldText.mapAtoms
+    [("司法行政部门组织对法治宣传教育规划实施情况进行评估", .evaluation),
+     ("并将评估结果向社会公布", .publication),
+     ("接受社会监督", .publicSupervision)]
+
+@[norm_projection] def planEvaluationFieldProjection : EnumerationProjection planEvaluationFieldText :=
+  planEvaluationFieldTerms.statement .duty "司法行政部门"
+    (decode := planEvaluationFieldTerms.decodeParts "，" ["司法行政部门", "", ""])
+
+/-- 第 47 条第二款的“等”保留开放性，四类人员只是明列主体。 -/
+@[legal_model] def volunteerSubjectTerms : EnumerationMapping art47p2VolunteerGroups :=
+  art47p2VolunteerGroups.mapAtoms
+    [("鼓励和支持国家工作人员", .stateFunctionary),
+     ("从事法学教育、研究工作的人员", .legalEducatorOrResearcher),
+     ("和法学专业学生", .lawStudent),
+     ("以及从事法律服务工作的人员等", .legalServiceWorker)]
+
+@[norm_projection] def volunteerSubjectProjection : EnumerationProjection art47p2VolunteerGroups :=
+  volunteerSubjectTerms.subject .permission
+    "开展普法志愿服务，参与有关部门和单位开展的法律咨询、法治讲座等活动"
+    (decode := fun text => do
+      let [officials, academic, service] := text.splitOn "，" | none
+      let first ← volunteerSubjectTerms.decodeWrapped "鼓励和支持" "" officials
+      let middle ← volunteerSubjectTerms.decodeParts "和" ["", "和"] academic
+      let last ← volunteerSubjectTerms.decode service
+      return first ++ middle ++ last)
+
+@[legal_model] def mediaSubjectTerms : EnumerationMapping art49MediaSubjects :=
+  art49MediaSubjects.mapAtoms
+    [("报刊", .newspaperAndPeriodical), ("广播", .radioBroadcast),
+     ("电视等新闻媒体", .television), ("和网络服务提供者", .networkServiceProvider)]
+
+@[norm_projection] def mediaSubjectProjection : EnumerationProjection art49MediaSubjects :=
+  mediaSubjectTerms.subject .duty
+    "通过开设法治专栏专题、刊播法治公益广告、报道法治新闻等形式，加强法治宣传教育"
+    (decode := fun text => do
+      let [media, provider] := text.splitOn "和" | none
+      let press ← mediaSubjectTerms.decodeParts "、" ["", "", ""] media
+      let network ← mediaSubjectTerms.decodeWrapped "和" "" provider
+      return press ++ network)
+
+@[legal_model] def cultureDeptTerms : EnumerationMapping art50CultureDepts :=
+  art50CultureDepts.mapAtoms
+    [("文化和旅游", .cultureAndTourism), ("新闻出版", .pressAndPublication),
+     ("广播电视", .radioAndTelevision), ("电影", .filmAdmin), ("网信等部门", .cyberspaceAdmin)]
+
+@[norm_projection] def cultureDeptProjection : EnumerationProjection art50CultureDepts :=
+  cultureDeptTerms.subject .duty
+    "加强法治文化建设，鼓励和支持优秀法治文艺作品、出版物、广播电视、电影和网络视听作品的创作生产和宣传推广"
+    (decode := cultureDeptTerms.decodeParts "、" ["", "", "", "", ""])
+
+/-- 第 55 条第二款明列的经费安排主体。 -/
+@[legal_model, legal_non_action] inductive FundingUnit where
+  | stateOrgan | massOrganization | publicInstitution
+  deriving DecidableEq, Repr
+
+@[legal_model] def fundingUnits : LegalModel (List FundingUnit) :=
+  unitFundingFieldText.withExpected [.stateOrgan, .massOrganization, .publicInstitution]
+    "国家机关、群团组织、事业单位各自承担本款的合理安排与保障职责。"
+
+@[legal_model] def fundingUnitTerms : EnumerationMapping fundingUnits :=
+  fundingUnits.mapAtoms
+    [("国家机关", .stateOrgan), ("群团组织", .massOrganization), ("事业单位", .publicInstitution)]
+
+@[norm_projection] def fundingUnitProjection : EnumerationProjection fundingUnits :=
+  fundingUnitTerms.subject .duty "合理安排经费，保障法治宣传教育工作开展"
+    (decode := fundingUnitTerms.decodeParts "、" ["", "", ""])
+
+/-! ## 六、将原综合输入细分为可分别待核的事实
+
+以下扩展保留既有接口。事实由外部核定，未核定的项目不默认满足或不满足。
+-/
+
+/-- 第 51 条另核弘扬社会主义法治文化，传统法律文化的转化与发展分别取证。 -/
+@[legal_model] def evalArt51HeritageFields (level : Option AdminLevel)
+    (evidence : HeritageField → FactStatus) : FactStatus :=
+  FactStatus.and
+    (evalArt51CulturalHeritage level (evidence .heritage) (evidence .figures)
+      (FactStatus.and (evidence .creativeTransformation) (evidence .innovativeDevelopment)))
+    (evidence .socialistCulture)
+
+@[legal_model] def art51HeritageFieldsBinding :
+    LegalModel (Option AdminLevel → (HeritageField → FactStatus) → FactStatus) :=
+  art51Binding.withExpected evalArt51HeritageFields
+    "区分弘扬社会主义法治文化与推动中华优秀传统法律文化创造性转化、创新性发展。"
+
+theorem art51_heritage_fields_iff (level : Option AdminLevel) (e : HeritageField → FactStatus) :
+    (evalArt51HeritageFields level e = .established ↔
+      (level = some .stateCouncil ∨ level = some .countyOrAboveLocal) ∧
+      e .heritage = .established ∧ e .figures = .established ∧
+      e .creativeTransformation = .established ∧ e .innovativeDevelopment = .established ∧
+      e .socialistCulture = .established) ∧
+    (evalArt51HeritageFields level e = .negated ↔
+      level = some .belowCounty ∨ e .heritage = .negated ∨ e .figures = .negated ∨
+      e .creativeTransformation = .negated ∨ e .innovativeDevelopment = .negated ∨
+      e .socialistCulture = .negated) := by
+  simp only [evalArt51HeritageFields, FactStatus.and_eq_established_iff,
+    FactStatus.and_eq_negated_iff, (art51_cultural_heritage_iff _ _ _ _).1,
+    (art51_cultural_heritage_iff _ _ _ _).2, and_assoc, or_assoc, and_self]
+
+/-- 第 53 条的典型示范按整体核实，不要求每一类示例同时出现。 -/
+@[legal_model] def evalArt53PublicityFields (duty : FactStatus)
+    (e : TargetedPublicityField → FactStatus) : FactStatus :=
+  evalArt53TargetedEffectiveness duty
+    (FactStatus.all [e .needs, e .methods, e .exemplars, e .constitutionStories,
+      e .ruleOfLawStories, e .relevanceAndEffectiveness]) (e .antiFormalism)
+
+@[legal_model] def art53PublicityFieldsBinding :
+    LegalModel (FactStatus → (TargetedPublicityField → FactStatus) → FactStatus) :=
+  art53Binding.withExpected evalArt53PublicityFields
+    "分别核实需求、形式方法、典型示范、宪法故事、法治故事、针对性和实效性以及力戒形式主义。"
+
+theorem art53_publicity_fields_iff (d : FactStatus) (e : TargetedPublicityField → FactStatus) :
+    (evalArt53PublicityFields d e = .established ↔
+      d = .established ∧ e .needs = .established ∧ e .methods = .established ∧
+      e .exemplars = .established ∧ e .constitutionStories = .established ∧
+      e .ruleOfLawStories = .established ∧ e .relevanceAndEffectiveness = .established ∧
+      e .antiFormalism = .established) ∧
+    (evalArt53PublicityFields d e = .negated ↔
+      d = .negated ∨ e .needs = .negated ∨ e .methods = .negated ∨
+      e .exemplars = .negated ∨ e .constitutionStories = .negated ∨
+      e .ruleOfLawStories = .negated ∨ e .relevanceAndEffectiveness = .negated ∨
+      e .antiFormalism = .negated) := by
+  simp [evalArt53PublicityFields, evalArt53TargetedEffectiveness, FactStatus.all,
+    FactStatus.and_eq_established_iff, FactStatus.and_eq_negated_iff, and_assoc, or_assoc]
+
+/-- 第 55 条第一款增加使用效益和保障工作需要两个事实。后两款仍按原轨道独立核验。 -/
+@[legal_model] def evalArt55FundingWithNeeds (f : Art55FundingFacts)
+    (improvesEfficiency ensuresWorkNeeds : FactStatus) : FactStatus :=
+  match f.track with
+  | .countyOrAboveGovernmentBudget =>
+    FactStatus.all [evalArt55Funding f, improvesEfficiency, ensuresWorkNeeds]
+  | .organMassOrgOrInstitutionArrangement | .socialFunds => evalArt55Funding f
+
+@[legal_model] def art55FundingWithNeedsBinding :
+    LegalModel (Art55FundingFacts → FactStatus → FactStatus → FactStatus) :=
+  art55Binding.withExpected evalArt55FundingWithNeeds
+    "第一款另核提高资金使用效益与保障工作需要，两项均不移用于单位安排和社会资金。"
+
+theorem art55_funding_with_needs_iff (f : Art55FundingFacts) (eff needs : FactStatus) :
+    (evalArt55FundingWithNeeds f eff needs = .established ↔
+      (f.track = .countyOrAboveGovernmentBudget ∧
+        (f.govLevel = some .stateCouncil ∨ f.govLevel = some .countyOrAboveLocal) ∧
+        f.govBudgetIncluded = .established ∧ f.managedLawfully = .established ∧
+        eff = .established ∧ needs = .established) ∨
+      (f.track = .organMassOrgOrInstitutionArrangement ∧ f.unitReasonablyArranged = .established) ∨
+      (f.track = .socialFunds ∧ f.stateEncouragesAndGuidesSocialFunds = .established ∧
+        f.managedLawfully = .established)) ∧
+    (evalArt55FundingWithNeeds f eff needs = .negated ↔
+      (f.track = .countyOrAboveGovernmentBudget ∧
+        (f.govLevel = some .belowCounty ∨ f.govBudgetIncluded = .negated ∨
+         f.managedLawfully = .negated ∨ eff = .negated ∨ needs = .negated)) ∨
+      (f.track = .organMassOrgOrInstitutionArrangement ∧ f.unitReasonablyArranged = .negated) ∨
+      (f.track = .socialFunds ∧ (f.stateEncouragesAndGuidesSocialFunds = .negated ∨
+        f.managedLawfully = .negated))) := by
+  cases h : f.track <;>
+    simp [evalArt55FundingWithNeeds, h, FactStatus.all, FactStatus.and_eq_established_iff,
+      FactStatus.and_eq_negated_iff, (art55_funding_iff f).1, (art55_funding_iff f).2.1,
+      and_assoc, or_assoc]
+
 end CnLaw.Semantics.Constitutional.LegalPublicity

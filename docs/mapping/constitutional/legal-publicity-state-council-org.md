@@ -1,11 +1,11 @@
 ## 《法治宣传教育法》与《国务院组织法》条文语义映射
 
-本专题为宪法相关法部门两部全国性法律剩余的 **74 个条号**补充 Lean 4 形式化语义模型与全称证明。分片登记 77 条映射，涉及 74 个不同条号，七个模块共定义 92 条显式公开定理。结合仓库既有模块，两部法律的条号登记分别达到 **20/20** 与 **65/65**。条号登记齐全不等于逐款逐项证明了全部要件。各模块的 `scopeNote` 与 `externalFacts` 说明了外部事实真实性、政策成效与未单独判定的次级要素等边界。
+本分片涉及两部法律的 **74 个不同条号**，共登记 84 条法条与定理的对应关系。七个模块定义 100 条显式公开定理。合计其他专题，《国务院组织法》已登记 20/20 条，《法治宣传教育法》已登记 65/65 条。登记按条号统计，同一条可以对应多条定理。模型的事实前提、适用范围和未单独判定的事项见各模块的 `scopeNote` 与 `externalFacts`。
 
 1. **[《中华人民共和国国务院组织法》](http://www.npc.gov.cn/npc/c2/kgfb/202403/t20240312_435950.html)**（2024 年 3 月 11 日第十四届全国人民代表大会第二次会议修订通过并公布施行，全国目录 `cn_02_007`）：[OrganizationAndMeetings.lean](../../../CnLaw/Semantics/Constitutional/StateCouncilOrg/OrganizationAndMeetings.lean)（第 1—10 条）、[MeetingDuties.lean](../../../CnLaw/Semantics/Constitutional/StateCouncilOrg/MeetingDuties.lean)（第 8 条）与 [DepartmentsAndGovernance.lean](../../../CnLaw/Semantics/Constitutional/StateCouncilOrg/DepartmentsAndGovernance.lean)（第 11—20 条，第 14 条与既有 [Organization/Authority.lean](../../../CnLaw/Semantics/Constitutional/Organization/Authority.lean) 部门规章主体映射相衔接）共同覆盖全法 **20/20** 条；第 2—20 条完成逐款规范投影核验，第 1 条已完成全文词项映射，因上游结构化抽取省略“根据宪法，制定本法”并改写主体为“国家”而如实保留部分覆盖（`partial`）待复核。
-2. **[《中华人民共和国法治宣传教育法》](http://www.npc.gov.cn/npc/c2/c30834/202509/t20250912_447756.html)**（2025 年 9 月 12 日第十四届全国人民代表大会常务委员会第十七次会议通过，2025 年 11 月 1 日起施行，全国目录 `cn_02_054`）：补齐第 1—6、8—56 条共 **55 条**（衔接既有 [SupervisionAndLiability.lean](../../../CnLaw/Semantics/Constitutional/LegalPublicity/SupervisionAndLiability.lean) 第 7、57—65 条，实现 **65/65** 条号登记），拆分为 [GeneralPrinciples.lean](../../../CnLaw/Semantics/Constitutional/LegalPublicity/GeneralPrinciples.lean)、[SocialEducation.lean](../../../CnLaw/Semantics/Constitutional/LegalPublicity/SocialEducation.lean)、[OfficialsAndYouth.lean](../../../CnLaw/Semantics/Constitutional/LegalPublicity/OfficialsAndYouth.lean) 与 [SafeguardsAndMedia.lean](../../../CnLaw/Semantics/Constitutional/LegalPublicity/SafeguardsAndMedia.lean)。
+2. **[《中华人民共和国法治宣传教育法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_deb49e5cac3a4b24b582f7d8d9ad83d8.html)**（2025 年 9 月 12 日第十四届全国人民代表大会常务委员会第十七次会议通过，2025 年 11 月 1 日起施行，全国目录 `cn_02_054`）：登记第 1—6、8—56 条共 **55 条**（衔接既有 [SupervisionAndLiability.lean](../../../CnLaw/Semantics/Constitutional/LegalPublicity/SupervisionAndLiability.lean) 第 7、57—65 条，实现 **65/65** 条号登记），拆分为 [GeneralPrinciples.lean](../../../CnLaw/Semantics/Constitutional/LegalPublicity/GeneralPrinciples.lean)、[SocialEducation.lean](../../../CnLaw/Semantics/Constitutional/LegalPublicity/SocialEducation.lean)、[OfficialsAndYouth.lean](../../../CnLaw/Semantics/Constitutional/LegalPublicity/OfficialsAndYouth.lean) 与 [SafeguardsAndMedia.lean](../../../CnLaw/Semantics/Constitutional/LegalPublicity/SafeguardsAndMedia.lean)。
 
-七个模块共引用这 74 条条文 118 次，去重后为 111 处引文，均与仓库语料逐字一致。法条原文已核对国家官方发布文本与固定官方镜像 `lexifina/china-law@8cfb75cf`。条文覆盖明细见[条文登记分片](../../../data/semantic_coverage/constitutional-legal-publicity-state-council-org.json)。
+七个模块共引用这 74 条条文 143 次，去重后为 121 处引文，按条号与仓库语料核对（忽略排版空白，《法治宣传教育法》第 5 条统领句和六项合并引用另计一次）。法条原文已核对国家官方发布文本与固定官方镜像 `lexifina/china-law@8cfb75cf`。条文覆盖明细见[条文登记分片](../../../data/semantic_coverage/constitutional-legal-publicity-state-council-org.json)。
 
 ### 一、《中华人民共和国国务院组织法》（第 1—20 条）
 
@@ -33,20 +33,78 @@
 
 命名空间 `CnLaw.Semantics.Constitutional.LegalPublicity`
 
-| 依据 | 核验内容 | 所在模块与代表定理 |
+四个模块涉及 55 条，定义 67 条公开定理，本分片登记其中 64 条。第 7、57—65 条见[主管体制、监督与责任专题](legal-publicity-supervision-liability.md)。
+
+下表区分两种核对。87 个投影把原文中的主体、事项、条件等与 75 个款级节点中的 81 条结构化记录对照，同一记录可分别核对主体和事项。定理说明给定输入时函数如何判断。原文中单独定位的内容未必是函数的独立输入。抽取标签不能决定法律性质，事实是否成立、政策是否奏效仍需外部证据。
+
+分项判定保留成立、否定、未定三种结果。必要项已明确不满足时，其他项待核也不改变合取的否定结果。没有决定性证据时保留未定。具体主体超出某项规定的适用范围，不等于违法。
+
+#### 总则
+
+模块 `CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples`，共 16 个投影。
+
+| 依据 | 原文核对与模型边界 | 公开定理 |
 |---|---|---|
-| 第 1—6 条 | 立法宗旨、指导思想与五方工作机制；公民终身法治教育三大体系；六项主要内容（保留第（六）项开放兜底）；国家与省级两级规划编制层级（排除省以下强制编规划） | `LegalPublicity.GeneralPrinciples` · `art1_purpose_alignment_iff`、`art2_guiding_compliance_iff`、`art3_framework_full_iff`、`art4_lifelong_system_iff`、`art5_statutory_content_iff`、`art6_planning_full_iff` |
-| 第 8—12 条 | 五类一般强制职责主体与三类鼓励支持主体二分（仅就第 8 条一般职责分量代入第 57 条入口时不触发提示，不涵盖第 29、31 条等特别法定义务）；“谁执法谁普法”责任制；第 10 条涉外普法与第 2 款国家鼓励支持（严格区分国家鼓励支持与交流活动实际举办）；三项合规底线（衔接第 62 条不良社会影响门槛）；显著成绩表彰奖励 | `LegalPublicity.GeneralPrinciples` · `art8_actor_classification_iff`、`art8p2_encouraged_actor_exempt_from_art57_prompt`、`art9_responsibility_system_iff`、`art10_foreign_related_iff`、`art11_compliance_iff`、`art12_commendation_iff` |
-| 第 13—19 条 | 第 13 条两款综合核验：每年 12 月 4 日国家宪法日 `CnLaw.TimePeriod.Ymd` 精确公历判定（含非法日期 `none` 与邻日反例）及第 1 款常态化长效化宣传、第 2 款多种形式活动独立履职判定；宪法与港澳特区基本法双重宣教；国家安全与全民普法；立法、行政与监察审判检察全过程普法 | `LegalPublicity.SocialEducation` · `art13_constitution_day_iff`、`art13_constitution_publicity_conduct_iff`、`art14_sar_education_iff`、`art15_national_security_iff`、`art16_mass_publicity_iff`、`art17_legislative_publicity_iff`、`art18_admin_publicity_iff`、`art19_case_handling_iff` |
-| 第 20—24 条 | 民族事务、宗教事务、网信电信公安网络普法、四类突发事件应对普法；第 24 条支持多重重叠身份——第 1 款覆盖老年人/残疾人/进城务工人员，第 2 款附条件无障碍交流义务仅凭务工身份不单独触发、但同时具老年或残疾身份仍依法触发，且条件不具备时即否定 | `LegalPublicity.SocialEducation` · `art20_ethnic_affairs_iff`、`art21_religious_affairs_iff`、`art22_cyber_publicity_iff`、`art23_emergency_publicity_iff`、`art24_vulnerable_groups_full_iff` |
-| 第 25—32 条 | 各级人民政府（含乡镇级，与第 7、45、55 条县级以上门槛对照）基层与新经济普法；六类群团组织“应当”职责与行业协会（第 28 条）/企业（第 29 条）/法律服务（第 30 条）分条建模（不从第 28—30 条未写“应当”直接推定纯属倡议）；第 31 条公共场所/网络服务提供者/金融机构特别强制义务；第 32 条境外投资与出境人员双法遵守引导 | `LegalPublicity.SocialEducation` · `art25_all_levels_including_township_iff`、`art26_new_economy_iff`、`art27_mass_org_duty_iff`、`art28_industry_association_iff`、`art29_enterprise_education_iff`、`art30_legal_service_iff`、`art31_operator_duty_full_iff`、`art8_vs_art31_enterprise_special_mandatory_override`、`art32_outbound_publicity_iff` |
-| 第 33—38 条 | 国家工作人员宪法学习与宣誓、带头守法五项能力、录用考试必含法律知识、所在单位日常学法与培训规划；严格区分领导干部专属的应知应会动态清单（第 37 条）与年度述职（第 38 条）制度 | `LegalPublicity.OfficialsAndYouth` · `art33_constitution_duty_full_iff`、`art34_exemplary_duty_iff`、`art35_recruitment_exam_iff`、`art36_daily_study_and_training_iff`、`art37_cadre_list_full_iff`、`art38_annual_report_full_iff` |
-| 第 39—44 条 | 青少年四方协同与教育行政部门教材评价/专兼职师资职责；第 41 条完整绑定第 1 款与第 2 款，区分各级各类学校四项普遍义务（开课实践、融入学校教育与日常管理、开展多种形式法治主题教育、加强校园法治文化建设，单缺主题教育时两类学校均不通过）、中小学校法治副校长与受培胜任教师强制义务（专业培养或专门培训析取 ∧ 胜任合取）以及“可以聘任校外法治辅导员”非强制许可；外部机关律协支持、监护人家庭教育与网络未成年人保护 | `LegalPublicity.OfficialsAndYouth` · `art39_youth_synergy_iff`、`art40_education_dept_full_iff`、`art41_school_duties_full_iff`、`art41_overall_compliance_iff`、`art42_school_support_iff`、`art43_guardian_duty_iff`、`art44_minor_cyber_protection_iff` |
-| 第 45—56 条 | 县级以上政府总体部署/文化遗产/文化场所建设/本级预算（排除乡镇）；司法行政部门人才培养、专家库讲师团强制建设（对照其他部门“可以根据需要”任意性权限）、文化场所名录公布与规划评估结果公布；第 49 条第 1 款国家制度引导与第 2 款媒体公益普法（显式保留“等形式”其他适格形式入口）；精准普法力戒形式主义、内容准确清楚底线与第 55 条分轨经费保障（第 1 轨政府预算与资金管理；第 2 轨单位合理安排经费并保障开展，仅由 `unitReasonablyArranged` 决定且与资金管理字段 `managedLawfully` 解耦，单位另有经费管理违规另依第 60 条独立核验；第 3 轨社会资金仅核国家鼓励引导与依法管理，不要求实际出资） | `LegalPublicity.SafeguardsAndMedia` · `art45_overall_deployment_iff`、`art46_talent_full_iff`、`art47_expert_pool_full_iff`、`art48_theory_and_talent_iff`、`art49_media_duty_iff`、`art50_culture_construction_iff`、`art51_cultural_heritage_iff`、`art52_cultural_venues_full_iff`、`art53_targeted_effectiveness_iff`、`art54_innovation_and_accuracy_iff`、`art55_funding_iff`、`art55p2_unit_arrangement_independent_of_managed_lawfully`、`art56_plan_evaluation_full_iff` |
+| 第 1 条 | 逐项核对五个立法目的。宪法依据与制定行为另按原文定位，抽取事项未独立载明宪法依据。 | `art1_purpose_alignment_iff` |
+| 第 2—3 条 | 核对党的领导、六项指导思想、贯彻与弘扬要求和目标，以及三项原则、三组结合关系、核心价值观与五方工作机制。目标不另作个案门槛。第 3 条原函数只汇总四组原则与五方机制，不判断践行核心价值观的事实。 | `art2_guiding_compliance_iff`、`art3_framework_full_iff` |
+| 第 4—5 条 | 终身教育纳入国民、干部、社会教育体系，无须同一时点纳入。第 5 条按原文拼合引句与六项，合并事项逐项核对，第六项保留开放范围。抽取引句仅含统领句，未逐项引录正文。 | `art4_lifelong_system_iff`、`art5_statutory_content_iff` |
+| 第 6 条 | 国家编制全国规划。省、自治区、直辖市依据全国规划并结合当地实际制定区域规划。第二款不向省级以下扩展。 | `art6_planning_full_iff` |
+| 第 8 条 | 两款各分主体和事项。第一款五类主体结合职责组织开展，第二款鼓励支持企业、其他组织和个人开展与参与。仅凭后一身份不能触发第 57 条提示，特别职责另核。 | `art8_actor_classification_iff`、`art8p2_encouraged_actor_exempt_from_art57_prompt` |
+| 第 9—10 条 | 第 9 条核对国家机关的执法普法责任制，原函数核对具体任务是否属于执法或法定履职范围。第 10 条分查涉外宣传、国际传播和理念主张实践的阐释，以及国家鼓励支持国际交流合作。实际举办活动另需证据。 | `art9_responsibility_system_iff`、`art10_foreign_related_iff` |
+| 第 11—12 条 | 开展普法须守宪守法、遵守公共秩序、尊重社会公德。第 62 条的不良社会影响另核。表彰奖励核对单位或个人的显著成绩与国家有关规定，抽取标签不指定具体授予机关。 | `art11_compliance_iff`、`art12_commendation_iff` |
+
+#### 社会法治宣传教育
+
+模块 `CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation`，共 24 个投影。
+
+| 依据 | 原文核对与模型边界 | 公开定理 |
+|---|---|---|
+| 第 13 条 | 每年 12 月 4 日为国家宪法日，前后一天均不匹配，非法公历日期无结果。常态化、长效化宣传及目标与当日多种形式的活动分款核对，日期不能证明履职。 | `art13_constitution_day_iff`、`art13_constitution_publicity_conduct_iff` |
+| 第 14—16 条 | 国家面向港澳同胞开展宪法与基本法教育，面向全民开展多种形式的国家安全普法。群众性普法核对节日纪念日等时机、法律法规公布施行、融入场景和基本观念，例示保持开放。 | `art14_sar_education_iff`、`art15_national_security_iff`、`art16_mass_publicity_iff` |
+| 第 17—19 条 | 制定机关核对立法全过程解读、沟通与公众参与，行政机关核对管理、服务、执法和争议解决。办案普法按职责关联监察机关、人民法院、人民检察院，公开审理须依法。例示方式无须逐项采用。 | `art17_legislative_publicity_iff`、`art18_admin_publicity_iff`、`art19_case_handling_iff` |
+| 第 20—23 条 | 民族事务部门核对共同体意识与团结目标，宗教事务部门面向宗教界人士和信教群众引导依法活动。网信、电信、公安等部门面向网络服务提供者和用户。应急管理、卫生健康、公安等部门核对四类突发事件的预防与应对能力目标。 | `art20_ethnic_affairs_iff`、`art21_religious_affairs_iff`、`art22_cyber_publicity_iff`、`art23_emergency_publicity_iff` |
+| 第 24 条 | 民政、人力资源社会保障等部门依老年人、残疾人、进城务工人员等群体需求和特点开展普法。同步无障碍交流须有老年或残疾身份且条件具备。务工身份可重叠，单独不足。符合身份而条件待核时保留未定，条件明确不具备时不触发。 | `art24_vulnerable_groups_full_iff` |
+| 第 25—27 条 | 各级政府含乡镇。村委会、居委会是政府支持、指导、帮助的对象，村民居民获得维权等引导。新经济新领域按发展需要面向相关组织和人员。第 27 条六类明列群团组织按各自职责普法。 | `art25_all_levels_including_township_iff`、`art26_new_economy_iff`、`art27_mass_org_duty_iff` |
+| 第 28—30 条 | 行业协会、商会等面向会员讲解维权与风险防范。企业培训职工并建立、实施管理人员学法用法制度。法律服务机构与工作者在提供服务或调解处理纠纷时结合工作普法。抽取关系不决定制裁，未写“应当”也不足以认定纯属倡议。 | `art28_industry_association_iff`、`art29_enterprise_education_iff`、`art30_legal_service_iff` |
+| 第 31 条 | 公共场所经营者、管理者在所经营管理场所针对群众关切开展普法。网络服务提供者面向从业人员和网络用户，金融机构面向工作人员和客户。普通企业身份不足以触发本条，兼具特别身份的另核。 | `art31_operator_duty_full_iff`、`art8_vs_art31_enterprise_special_mandatory_override` |
+| 第 32 条 | 国家面向境外投资合作、对外援助企业及出境人员等加强普法、提供涉外法律服务，核对遵守我国和当地法律及防范应对风险的引导。 | `art32_outbound_publicity_iff` |
+
+#### 国家工作人员与青少年
+
+模块 `CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth`，共 23 个投影。
+
+| 依据 | 原文核对与模型边界 | 公开定理 |
+|---|---|---|
+| 第 33—34 条 | 分别核对国家的宪法宣传、国家工作人员学习履职要求和国家宣誓制度。宣誓目的不推成个人任职条件。第 34 条核对带头尊法学法守法用法、依法履职观念与五项能力。 | `art33_constitution_duty_full_iff`、`art34_exemplary_duty_iff` |
+| 第 35—36 条 | 录用考试须纳入有关法律知识。录用待核且明确未纳入时结果仍待核。日常学法制度、所在单位依工作性质特点开展多种形式教育及有关部门纳入培训规划计划分别定位。 | `art35_recruitment_exam_iff`、`art36_daily_study_and_training_iff` |
+| 第 37—38 条 | 清单制度涉及党内法规和法律法规，核对宪法、履职相关法律法规及动态调整。监督学法用法与按规定纳入年度述职分开。普通工作人员不属领导干部专门范围，不能据此认定不履职。 | `art37_cadre_list_full_iff`、`art38_annual_report_full_iff` |
+| 第 39 条 | 国家、社会、学校、家庭协同，结合青少年身心特点和成长需求，核对家庭、校园、社会所需知识，守法、规则、诚信、防范违法犯罪四项意识，以及行为规范、自身权益与他人权益引导。分项结果取全部要素的合取。 | `art39_youth_synergy_iff`、`art39_details_status` |
+| 第 40 条 | 教育行政部门分别核对课程与评价、师资、活动协调指导，并汇总三项。各阶段目标、内容、评价要求、实践与案例教学、教材和素养评价均计入。师资须培养和培训，稳定队伍可为专职或兼职。 | `art40_education_dept_full_iff`、`art40_details_status` |
+| 第 41 条 | 各级各类学校均须开课与实践、融入教育与日常管理、开展多种形式主题教育、建设校园法治文化。缺主题教育即不能通过。中小学另须聘法治副校长，教师须胜任，并具备专业培养、专门培训两者之一。校外辅导员可聘，许可单列。 | `art41_school_duties_full_iff`、`art41_overall_compliance_iff` |
+| 第 42 条 | 审判、检察机关及公安、司法行政等部门和律师协会等社会组织支持学校按计划教学、提供实践资源，并支持教育行政部门和学校开发课程。两处列举均开放。 | `art42_school_support_iff` |
+| 第 43 条 | 未成年人的父母或其他监护人身份与各项教育事实共同核对，包括教育意识和能力、适应不同年龄身心特点、自我保护意识和守法习惯。 | `art43_guardian_duty_iff`、`art43_details_status` |
+| 第 44 条 | 网络服务提供者身份与依法开展未成年人网络普法、网络保护、文明网络行为习惯引导及健康网络环境共同核对。第 31 条一般受众核验不能替代本条。 | `art44_minor_cyber_protection_iff`、`art44_details_status` |
+
+#### 保障与媒体
+
+模块 `CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia`，共 24 个投影。
+
+| 依据 | 原文核对与模型边界 | 公开定理 |
+|---|---|---|
+| 第 45—46 条 | 县级以上政府将普法纳入法治建设总体部署、精神文明建设和平安建设。司法行政部门会同有关部门、单位建设队伍并分层分类培训，另核基层人员素养、经验、示范能力以及指导支持普法和带头实践。 | `art45_overall_deployment_iff`、`art46_talent_full_iff` |
+| 第 47—48 条 | 司法行政部门推进专家库建设、组建讲师团并组织宣讲。其他部门可按需建库或组团，权限不证明实际需要。志愿服务人选与活动另核，列举开放。国家鼓励支持理论研究、加强传播和文化等人才培养，不据此推导个人义务。 | `art47_expert_pool_full_iff`、`art48_theory_and_talent_iff` |
+| 第 49 条 | 第一款核对国家健全制度与引导。抽取事项概括了媒体和网络服务提供者，媒体例示与末尾公益宣传表述依完整引句核对。第二款另核主体，专栏专题、公益广告、法治新闻或其他适格形式均可。 | `art49_media_duty_iff` |
+| 第 50 条 | 核对文化和旅游、新闻出版、广播电视、电影、网信五类明列部门，法治文化建设和五类作品的创作生产与宣传推广。原主体类型限明列项，其他部门是否适格需另核。 | `art50_culture_construction_iff` |
+| 第 51 条 | 县级以上政府的分项判定核对遗产保护与利用、代表人物事迹和精神宣传、弘扬社会主义法治文化，并分别核对中华优秀传统法律文化的创造性转化与创新性发展。 | `art51_cultural_heritage_iff`、`art51_heritage_fields_iff` |
+| 第 52 条 | 县级以上政府依据国土空间规划、结合当地情况规划建设场所，在公共设施和空间中体现法治元素。司法行政部门建立名录并向社会公布，单独核验。 | `art52_cultural_venues_full_iff` |
+| 第 53 条 | 先辨明部门、单位有无普法职责。分项核对地区、行业、群体需求，形式方法，典型示范，宪法故事和法治故事，针对性与实效性及力戒形式主义。两类故事分查，典型示范整体取证。 | `art53_targeted_effectiveness_iff`、`art53_publicity_fields_iff` |
+| 第 54 条 | 分开核对鼓励创新、支持新平台新技术新产品和无障碍方式，以及内容准确、清楚、避免误导的要求。抽取主体标签仅作定位。 | `art54_innovation_and_accuracy_iff` |
+| 第 55 条 | 原政府分支核对县级以上、本级预算和资金管理。扩展判定另核使用效益和保障工作需要。新增两项不影响国家机关、群团组织、事业单位合理安排经费保障开展的判定，也不影响国家鼓励引导社会资金并依法管理的判定。社会资金无须实际到账。 | `art55_funding_iff`、`art55p2_unit_arrangement_independent_of_managed_lawfully`、`art55_funding_with_needs_iff` |
+| 第 56 条 | 司法行政部门组织评估规划实施情况，向社会公布结果并接受社会监督。组织评估与公布、监督分别核对。 | `art56_plan_evaluation_full_iff` |
 
 ### 三、关键跨条对照与边界说明（供人工法学复核，不作为已证法律漏洞）
 
 1. **《国务院组织法》第 5 条第 1 款与《宪法》第 86 条组成人员清单对照及《中国人民银行法》第 10 条衔接**：2024 年修订的《国务院组织法》第 5 条第 1 款明列 8 类国务院组成人员（含“中国人民银行行长”），而《宪法》第 86 条明列 7 类，未单列中国人民银行行长；`art5_pboc_governor_present_in_organic_law_absent_in_const_art86` 证成两份名单完整无重、其余七类具体双射及行长无像（名单差别本身不证明立法动机或制度冲突）。中国人民银行行长正职提名、决定与任免直接依据《中华人民共和国中国人民银行法》（2003 年修正，2004-02-01 施行）第 10 条；该条将副行长写作“国务院总理任免”，与《国务院组织法》第 12 条第 3 款“国务院任免”及第 9 条总理签署规则存在法条范围与协调解释问题（国务院机关行为与总理负责/签署可并存，单凭机关行为不推出签署事实，亦不据此断定冲突），留交人工法学复核（`needs-legal-review`）。
 2. **《国务院组织法》第 8 条第 3 款会议公布范围及第 12 条与第 13 条不同机构职数配置**：第 8 条第 3 款仅针对全体会议与常务会议讨论决定事项，办公会、专题会未触发该款不足以认定公开制度存在解释空白；第 12 条组成部门（1 正 + 2—4 副，合计 ≥ 3）与第 13 条直属机构/办事机构（每机构负责人 2—5 人）比较的是不同机构的法定配置，不构成制度缺陷（`art12_vs_art13_minimum_leadership_contrast`）。
-3. **《法治宣传教育法》第 8 条第 2 款、第 31 条与第 57 条适用范围限定**：`art8p2_encouraged_actor_exempt_from_art57_prompt` 仅证成**单凭第 8 条一般强制职责分量（`.negated`）代入第 57 条入口时不触发提示**，绝不主张任何企业无条件豁免第 57 条提示——例如网络服务提供者、金融机构、公共场所经营管理者另负第 31 条“应当依法”特别强制义务（`art8_vs_art31_enterprise_special_mandatory_override`），在同级单位资格、法定职责与未履行均获独立核定时仍可落入第 57 条判断；同时本模型不推定任一企业当然属于“同级单位”，亦不从第 28—30 条未出现“应当”直接推出纯属倡议。
-4. **《法治宣传教育法》多层次主体、经费分轨与权限区分**：乡镇级人民政府依第 25、26 条承担基层及新经济普法职责，但不在第 7 条司法行政主管权及第 45、51、52、55 条县级以上政府专属义务范围内；第 41 条“可以聘任校外法治辅导员”与第 47 条其他部门“可以根据需要”建设专家库均按任意性规范建模，不将许可误编码为强制义务；第 55 条第 2 款单位安排轨仅由该款自身安排与保障开展事实（`unitReasonablyArranged`）决定，单改资金管理合规字段（`managedLawfully`）不翻转本款结果，另有经费管理违规由第 60 条独立入口核验（`art55p2_unit_arrangement_independent_of_managed_lawfully`）。
+3. **第 8、31、57 条的主体范围**。将企业、其他组织或个人在第 8 条第二款下的一般职责结果单独代入第 57 条，不会触发提示。企业兼具第 31 条所列经营者等身份时，须另核特别职责。依[第 57 条的提示规则](legal-publicity-supervision-liability.md)，还须核实发出提示的是县级以上人民政府司法行政部门、对象是同级负有该职责的部门或单位，且确有未依法履职的事实。不能仅凭企业身份认定同级关系。
+4. **政府层级、许可与经费**。乡镇政府在第 25、26 条范围内。第 7 条地方司法行政主管权及第 45、51、52、55 条的政府层级要求另有县级以上限制。第 41 条聘校外辅导员和第 47 条其他部门按需建库或组团均为许可。第 55 条第二款只核单位合理安排经费并保障开展的事实（`unitReasonablyArranged`）。仅改变资金管理事实（`managedLawfully`）不会改变该款结果。违反经费管理规定的责任依第 60 条另核。

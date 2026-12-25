@@ -76,5 +76,77 @@
     "article": "58",
     "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
     "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.mustReportToSameLevelStandingCommittee_status"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art57_discovery_status"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art59p1_tiers"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.promptOptions_exact"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.promptOptions_shape"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.promptOptions_refine"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.promptOptions_complete"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.promptReceipt_matters"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.promptDelay_matters"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.promptSilence_matters"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.promptSeverity_matters"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.promptSilence_refinement"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art65_pinned_lookup"
   }
 ]

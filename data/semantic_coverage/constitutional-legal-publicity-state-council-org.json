@@ -355,9 +355,21 @@
   },
   {
     "law_id": "cn_02_054",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art39_details_status"
+  },
+  {
+    "law_id": "cn_02_054",
     "article": "40",
     "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
     "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art40_education_dept_full_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art40_details_status"
   },
   {
     "law_id": "cn_02_054",
@@ -379,9 +391,21 @@
   },
   {
     "law_id": "cn_02_054",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art43_details_status"
+  },
+  {
+    "law_id": "cn_02_054",
     "article": "44",
     "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
     "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art44_minor_cyber_protection_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art44_details_status"
   },
   {
     "law_id": "cn_02_054",
@@ -427,6 +451,12 @@
   },
   {
     "law_id": "cn_02_054",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art51_heritage_fields_iff"
+  },
+  {
+    "law_id": "cn_02_054",
     "article": "52",
     "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
     "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art52_cultural_venues_full_iff"
@@ -439,6 +469,12 @@
   },
   {
     "law_id": "cn_02_054",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art53_publicity_fields_iff"
+  },
+  {
+    "law_id": "cn_02_054",
     "article": "54",
     "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
     "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art54_innovation_and_accuracy_iff"
@@ -448,6 +484,12 @@
     "article": "55",
     "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
     "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art55_funding_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art55_funding_with_needs_iff"
   },
   {
     "law_id": "cn_02_054",
