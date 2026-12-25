@@ -8,6 +8,7 @@ import sys
 import unittest
 from fractions import Fraction
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -507,6 +508,63 @@ class Z3SolverEngineTests(unittest.TestCase):
                     self.assertEqual((len(findings), monotone, clamped), (1, 0, 0))
                     self.assertEqual(findings[0]["mode"], "severity_prop_vs_fixed")
                     self.assertEqual(findings[0]["z3"]["witness_x_fen"], 100)
+
+    def test_threshold_floor_only_report(self) -> None:
+        # Synthetic sentences. Only the mirror and its index are substituted.
+        def sentence(rate: str, threshold: str = "一万", fixed: str = "三万元以上六万") -> str:
+            return (f"处违法所得{rate}以下罚款；没有违法所得或者违法所得不足{threshold}元的，"
+                    f"处{fixed}元以下罚款。")
+
+        sentences = [
+            sentence("二倍以上十倍"),
+            sentence("二倍以上六倍"),  # equal ceilings
+            sentence("百分之三以上十倍", "1.01", "1元以上6"),
+            sentence("十倍"),  # no explicit proportional minimum
+            sentence("二倍以上五倍"),  # both invert
+            sentence("三倍以上五倍"),  # ceiling only
+            sentence("三倍以上六倍"),  # neither
+        ]
+        article = SimpleNamespace(
+            source_file="法律/合成样本/第001条.md",
+            paragraphs=[SimpleNamespace(para_no=i, text=s) for i, s in enumerate(sentences, 1)],
+        )
+        law = SimpleNamespace(short_title="合成样本", department="测试", articles={1: article})
+        index = {"合成样本": {"law_id": "test", "effective_date": "2000-01-01"}}
+        with patch("build_national_skeleton.load_live_300_complete", return_value=[law]), patch.object(
+            z3s, "load_index_map", return_value=index
+        ):
+            rows = z3s.run_national_z3_sweep(Path("unused"))["findings"]
+        by_sentence = {r["words"]: r for r in rows}
+        self.assertCountEqual([r["words"] for r in rows], sentences[:-1])
+        row = by_sentence[sentences[0]]
+        witness = json.loads(row["z3_witness"])
+        self.assertEqual(witness["base_x_fen"], 1_000_000)
+        self.assertEqual(witness["lighter_or_low_floor_fen"], 3_000_000)
+        self.assertEqual(witness["heavier_or_high_floor_fen"], "2000000")
+        self.assertEqual(witness["lighter_or_low_ceil_fen"], 6_000_000)
+        self.assertEqual(witness["heavier_or_high_ceil_fen"], "10000000")
+        self.assertEqual(row["id"], z3s.canonical_finding_id(
+            "z3|class_a|test|art1|p1|threshold_ceiling_inversion|1000000|6000000|10"
+        ))
+        for s in sentences[:2]:
+            with self.subTest(sentence=s):
+                r = by_sentence[s]
+                band = "[1万元, 15,000元)"
+                self.assertEqual(r["inversion_or_conflict_band"], band)
+                self.assertIn("下限由3万元降至2万元", r["explanation_zh"])
+                self.assertIn("降幅为1万元", r["explanation_zh"])
+                self.assertIn("minimum fine drops from 3万元 to 2万元.", r["explanation_en"])
+                self.assertIn(band, r["explanation_en"])
+                self.assertIn("下限", r["amendment_hint_zh"])
+                self.assertNotIn("上限", r["amendment_hint_zh"])
+        fractional = by_sentence[sentences[2]]
+        self.assertEqual(fractional["inversion_or_conflict_band"], "[1.01元, 100/3 元)")
+        self.assertIn("303/10000 元", fractional["explanation_en"])
+        self.assertIn("9697/10000 元", fractional["explanation_zh"])
+        self.assertEqual(by_sentence[sentences[3]]["inversion_or_conflict_band"], "[1万元, +∞)")
+        for s in sentences[4:6]:
+            self.assertEqual(by_sentence[s]["inversion_or_conflict_band"], "[1万元, 12,000元)")
+            self.assertIn("Threshold ceiling inversion", by_sentence[s]["explanation_en"])
 
     def test_class_a_threshold_ceiling_inversion_and_monotone_filter(self) -> None:
         # Commercial Bank Law Art. 73(2): <5w -> [5w, 50w], >=5w -> 1-5x => inversion at 50,000 RMB

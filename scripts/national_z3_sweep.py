@@ -350,6 +350,13 @@ def format_frac_yuan_zh(fen_frac: Fraction) -> str:
     return f"{_yuan_decimal(round(fen_frac))}（精确值 {yuan.numerator}/{yuan.denominator} 元）"
 
 
+def _exact_floor_amount(fen: Fraction) -> str:
+    """Keep even sub-fen bounds exact without displaying a rounded endpoint."""
+    if fen.denominator == 1:
+        return format_yuan_zh(fen.numerator)
+    return f"{fen / 100} 元"
+
+
 def format_rate_zh(rate: Fraction) -> str:
     if rate == 0:
         return "0"
@@ -1298,7 +1305,30 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
                             prop_ceil_at_w = p_hi * wx
                             prop_floor_at_w = p_lo * wx
 
-                            if inv["subkind"] == "threshold_ceiling_inversion":
+                            # Keep the historical subkind in the witness and stable ID.
+                            if (inv["subkind"] == "threshold_ceiling_inversion"
+                                    and zr["floor_inversion"] and not zr["ceiling_inversion"]):
+                                upper = zr["floor_band_upper_fen"]
+                                end = _exact_floor_amount(upper) if upper is not None else "+∞"
+                                band = f"[{format_yuan_zh(thr)}, {end})"
+                                fixed = format_yuan_zh(f_lo)
+                                minimum = _exact_floor_amount(prop_floor_at_w)
+                                drop = _exact_floor_amount(f_lo - prop_floor_at_w)
+                                exp_zh = (
+                                    f"基数达到{format_yuan_zh(wx)}时，由定额档切换到比例档，"
+                                    f"模型中的罚款下限由{fixed}降至{minimum}，降幅为{drop}。"
+                                    f"基数在{band}内时，比例档下限均低于定额档下限。"
+                                )
+                                exp_en = (
+                                    f"At a base of {format_yuan_zh(wx)}, "
+                                    f"the modeled minimum fine drops from {fixed} to {minimum}. "
+                                    f"For every base in {band}, the proportional minimum is below the fixed minimum."
+                                )
+                                amend_zh = (
+                                    f"可考虑为比例档设置{fixed}的保底金额，"
+                                    f"以原比例档下限与{fixed}中的较高者作为罚款下限。"
+                                )
+                            elif inv["subkind"] == "threshold_ceiling_inversion":
                                 low_sample = thr - 100
                                 band = f"[{format_yuan_zh(thr)}, {format_frac_yuan_zh(zr['ceiling_band_upper_fen'])})"
                                 exp_zh = (
