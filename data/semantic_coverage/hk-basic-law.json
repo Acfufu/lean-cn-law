@@ -325,6 +325,12 @@
   },
   {
     "law_id": "cn_02_017",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawDissolutionFunding",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.DissolutionFunding.no_deadline_substitute"
+  },
+  {
+    "law_id": "cn_02_017",
     "article": "52",
     "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
     "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art52_any_ground_triggers_mandatory_resignation"
@@ -442,6 +448,12 @@
     "article": "70",
     "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
     "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art70_three_month_reelection_boundary"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "70",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawDissolutionFunding",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.DissolutionFunding.no_order_substitute"
   },
   {
     "law_id": "cn_02_017",

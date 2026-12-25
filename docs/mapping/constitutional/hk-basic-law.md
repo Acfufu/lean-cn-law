@@ -1,6 +1,8 @@
 ## 《中华人民共和国香港特别行政区基本法》全法宪制规则、中央与特区关系及跨条边界建模
 
-[《中华人民共和国香港特别行政区基本法》](https://www.npc.gov.cn/zgrdw/npc/lfzt/rlys/2008-08/21/content_1882895.htm)（`cn_02_017`）于 1990 年 4 月 4 日经第七届全国人民代表大会第三次会议通过，自 1997 年 7 月 1 日起施行，正文共 9 章 160 条。仓内核验基准锚定仓库既有规范层 `CnLawNational/N/Constitutional/S017/Part001–002.lean`、骨架层 `CnLawNational/S/Constitutional/S017/Part001–002.lean` 与固定镜像索引 `corpus/catalog/mirror_8cfb75c.json:L4116–L4123`（`path: 法律/香港特别行政区基本法`，`articles: 160`，`sha256: 15c2d4dd8a8f02ccc984a8dcf847e5394d9c42fcbfb770d96ef6af28ff38625b`；全文尚未以 Markdown 单独收录至 `corpus/`），全部 159 条 / 249 处 `.inEdition` 引文的仓内分层核验回执详见第四节。
+分章命名空间 `CnLaw.Semantics.Constitutional.HongKongBasicLaw`。跨条模块 `CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawDissolutionFunding`，命名空间 `CnLaw.Semantics.Constitutional.HongKongBasicLaw.DissolutionFunding`。
+
+[《中华人民共和国香港特别行政区基本法》](https://www.npc.gov.cn/zgrdw/npc/lfzt/rlys/2008-08/21/content_1882895.htm)（`cn_02_017`）于 1990 年 4 月 4 日经第七届全国人民代表大会第三次会议通过，自 1997 年 7 月 1 日起施行，正文共 9 章 160 条。仓内核验基准锚定仓库既有规范层 `CnLawNational/N/Constitutional/S017/Part001–002.lean`、骨架层 `CnLawNational/S/Constitutional/S017/Part001–002.lean` 与固定镜像索引 `corpus/catalog/mirror_8cfb75c.json:L4116–L4123`（`path: 法律/香港特别行政区基本法`，`articles: 160`，`sha256: 15c2d4dd8a8f02ccc984a8dcf847e5394d9c42fcbfb770d96ef6af28ff38625b`；逐条全文见 `corpus/national/cn_02_017/articles/`），全部 159 条 / 249 处 `.inEdition` 引文的仓内分层核验回执详见第四节。
 
 本专题在既有行政长官任职资格模型（`CnLaw.Semantics.Constitutional.PublicOffice.Eligibility`，已于 `data/semantic_coverage/public-office.json` 登记第 44 条）的基础上，于独立目录 `CnLaw/Semantics/Constitutional/PublicOffice/` 下按章设立八个实质语义模块与一个纯技术辅助模块 `HkBasicLawCommon.lean`，完成其余全部 159 条条文（第 1 至 43 条、第 45 至 160 条）的形式化建模与覆盖登记（本法在 `data/semantic_coverage/` 中的条号登记覆盖达到 160/160 条）。其中登记覆盖、定理形式前提与法学专家复核状态彼此独立：双候选分歧与争议解释边界均标为待法学复核，不以模型输出替代法学裁断。所有自然月/年期限均复用 `CnLaw.Kernel.TimePeriod` 精确公历运算，表决人数与比例门槛均复用 `CnLaw.VotingThreshold`，金额与百分比比例均采用整数“分”与整数交叉相乘；外部事实判断（含第 53 条第 1 款三司司长代理可履职性）采用三态 `FactStatus` 保护未决事实 `FactStatus.undetermined`，仅路径分流器与数值计数器字段（`Bool`/`Nat`）要求输入已核定的结构分类或精确数值。
 
@@ -16,6 +18,19 @@
 | `EconomyAndFinance` | 第 105 至 123 条 | 征用财产实际价值补偿、财政独立与中央不在港征税、量入为出预算、独立低税制、港元法偿/特区政府发行权/100% 准备金精确底线/发行与准备金制度法定/政府确知与发钞银行权限、无外汇管制、自由港与法定关税例外、单独关税地区、“中国香港”名义、八大行业与环保兼顾、超越 `1997-06-30` 原有土地契约承继、`1985-05-27` 至 `1997-06-30` 批出/续期且不超 `2047-06-30` 契约不补地价及 3% 应课差饷租值精确整数年租（附与第 5 条公历边界对齐定理）、1898 年原有乡村居民父系农村土地租金冻结与成立后无续期权满期契约处理 | `art105_under_value_compensation_violates_art105`、`art106_cpg_tax_in_hksar_prohibited`、`art111_reserve_shortfall_by_one_fen_violates_full_backing`、`art111_statutory_system_and_gov_satisfaction_required`、`art120_boundary_dates`、`art5_art121_2047_calendar_alignment`、`art122_rent_increase_violates_frozen_rent_guarantee` |
 | `ShippingAviationAndSocialCulture` | 第 124 至 149 条 | 航运管理、“中国香港”船舶登记、外国军用船只须中央特别许可、民航飞机登记册与外国国家航空器须中央特别许可、内地—香港往返航班中央磋商安排、涉经停内地国际航线协定中央签订、不涉内地定期航班特区经中央具体授权按续改旧约/新订协定/无既有协定临时协议三路径分立谈签与发照发证、教育政策与院校学术自由、宗教不干预与不限制合法宗教活动、专业资格评审与新专业咨询承认、八大领域民间团体资助政策保留、与内地民间/宗教团体“互不隶属、互不干涉、互相尊重”三原则及国际交往冠用“中国香港” | `art126_foreign_warship_requires_cpg_special_permission`、`art129_foreign_state_aircraft_requires_cpg_special_permission`、`art132_mainland_touching_asa_must_be_concluded_by_cpg`、`art133_mainland_route_excluded_from_hksar_asa`、`art133_provisional_excludes_existing_agreement_and_preserves_renewal`、`art141_lawful_religious_activity_cannot_be_restricted`、`art148_requires_all_three_principles` |
 | `ExternalAffairsInterpretationAndAmendment` | 第 150 至 160 条 | 特区代表参加中央直接涉港外交谈判、“中国香港”八大领域单独缔约、国家为单位与非国家为单位国际组织参与规则、中国缔结国际协议征询决定适用与既有适用协议延续、特区护照/旅行证件获证资格与返回权文书记载分离及出入境管制权限与实际行使分离、外国在港领事/官方/半官方机构中央批准及三档外交承认分级（未承认国家仅限民间机构）、第 158 条常委会释法权与终审法院三要件强制提请释法及既判力保护、第 159 条全国人大专属修改权/香港提案三重同意门槛/基本法委员会研究并提出意见/既定基本方针政策永恒红线、第 160 条成立时原有法律采用、事后发现抵触可依程序改停权限与实际办理程序合规分离 | `art152_state_level_org_requires_cpg_channel`、`art153_prc_treaty_not_applicable_without_cpg_decision`、`art154_separates_eligibility_endorsement_and_authority_from_exercise`、`art157_unrecognized_state_cannot_set_official_or_semiofficial_mission`、`art158_mandatory_referral_and_res_judicata_guarantees`、`art159_committee_opinion_required_after_study`、`art160_separates_post_discovery_permission_from_unlawful_procedure` |
+
+#### 解散后拨款与重选能否共用一个期限判断？
+
+[第四章第51、68、70条](https://www.basiclaw.gov.hk/sc/basiclaw/chapter4.html)涉及同一次实际选出事件。假设行政长官于2024年11月30日依法解散立法会，拟于2025年2月27日批准临时短期拨款，第68条程序已核实。按模型的公历月末口径，2月26日和28日选出均合期，只有后者满足拟批准在先。改为3月1日选出，拟批准仍在先，重选已逾期。同日须查严格先后。解散是否合法、解散当日的事件顺序、适用期间其余要求和[附件二](https://www.basiclaw.gov.hk/sc/basiclaw/annex2.html)程序另核。
+
+| 条文 | 核验对象与边界 | 定理 |
+| --- | --- | --- |
+| 第51条第一句 | 拒批触发申请条件，不推定已申请或仍能受理 | `application_trigger_only` |
+| 第51条第二句 | 核验解散致不能批准、选出前及上一财年开支标准。旧模型另合取拒批并以可比金额上限表示标准，拒批已证且采用该标准时结果一致 | `funding_states`、`legacy_approval_factors`、`confirmed_refusal_agreement` |
+| 第51、70条 | 日期无效、早于解散或缺证时，相应时间判断待核。其他必要条件已否定仍排除对应合取 | `dated_order`、`invalid_chronology`、`missing_election`、`same_day_evidence`、`election_states` |
+| 第51、70条 | 固定解散日、拟批准日和程序合规，重选结果与选出前判断仍不能相互推出 | `no_deadline_substitute`、`no_order_substitute` |
+
+跨条模块按[公布文本](https://www.basiclaw.gov.hk/sc/basiclaw/basiclaw.html)及固定全文的版别键 `1990-04-04` 绑定三处引文，另于下文分章统计之外。`requestProjection`、`approvalProjection` 分别对应 `i_84` 两项，第二项没有重述拒批。`electionProjection` 对应 `i_111`，其主体字段只列特区，立法会出现在条件与事项中。投影不裁定拒批是否必要、开支标准的法律含义、逾期效力或整条核验状态。
 
 ### 二、已用纯内核证明的七项跨条边界、结构联动与双读法分歧（待法学复核定性）
 
@@ -38,13 +53,13 @@
 
 ### 三、版本、公历口径与既有模块隔离说明
 
-- **版本锚点与骨架分款说明**：全部八个实质模块统一使用 `.inEdition ⟨"cn_02_017", "1997-07-01"⟩` 精确绑定施行版别与条号款次，不修改既有 `CnLaw/Semantics/Constitutional/PublicOffice/Eligibility.lean` 或 `data/semantic_coverage/public-office.json`（第 44 条继续由既有模块承接，无重复登记）。其中第 48 条在官方正文中为连续十三项列举（模型按 `paragraph "1"` 整段绑定），而仓库骨架 `CnLawNational/S/Constitutional/S017/Part001.lean` 因原文换行切分将第（四）至（十三）项归于第 2 款，两处对应同一条完整正文。
+- **版本锚点与骨架分款说明**：原有八个分章模块统一使用 `.inEdition ⟨"cn_02_017", "1997-07-01"⟩` 精确绑定施行版别与条号款次，不修改既有 `CnLaw/Semantics/Constitutional/PublicOffice/Eligibility.lean` 或 `data/semantic_coverage/public-office.json`（第 44 条继续由既有模块承接，无重复登记）。其中第 48 条在官方正文中为连续十三项列举（模型按 `paragraph "1"` 整段绑定），而仓库骨架 `CnLawNational/S/Constitutional/S017/Part001.lean` 因原文换行切分将第（四）至（十三）项归于第 2 款，两处对应同一条完整正文。
 - **附件与待法学复核边界**：本专题建模范围为《香港特别行政区基本法》正文第 1 至 160 条；附件一（2010 年修正、2021 年修订）、附件二（2010 年修正、2021 年修订）与附件三全国性法律增减决定作为配套变迁规范，在相关条款的适用范围说明中保留衔接指引。另就第 48 条第（十一）项“安全和重大公共利益”系并列合取或择一满足、以及第 121 条（3% 差饷租值地租）与第 122 条（新界旧批约/丁屋原租冻结）交叉适用关系，已标注留交法学专家复核，不以局部输出替代法学裁定。
 
 ### 四、全量 159 条 / 249 处引文仓内核验回执表
 
-经脚本对 `CnLaw/Semantics/Constitutional/PublicOffice/` 全部 9 个 `.lean` 模块逐处解析，共检出 `.inEdition ⟨"cn_02_017", "1997-07-01"⟩` 法条引文 **249 处**（覆盖全部 159 条新增条文；第 44 条保留于既有 `PublicOffice.Eligibility`）。对照仓内 `CnLawNational/N/Constitutional/S017/Part001–002.lean` 与固定镜像索引 `corpus/catalog/mirror_8cfb75c.json:L4116–L4123`（`articles: 160`，`sha256: 15c2d4dd8a8f02ccc984a8dcf847e5394d9c42fcbfb770d96ef6af28ff38625b`）的分层核验结果如下（**0 处措辞异文，0 处仓内无依据的纯镜像孤立引文**）：
-- 仓内 `S017` 单条/多款 `Norm.quote` 逐字完全一致：**213 处**（单条 191 处 + 多款拼接 22 处）；
+经脚本对 `CnLaw/Semantics/Constitutional/PublicOffice/` 原有 9 个 `.lean` 模块逐处解析，共检出 `.inEdition ⟨"cn_02_017", "1997-07-01"⟩` 法条引文 **249 处**（覆盖全部 159 条新增条文；第 44 条保留于既有 `PublicOffice.Eligibility`）。对照仓内 `CnLawNational/N/Constitutional/S017/Part001–002.lean` 与固定镜像索引 `corpus/catalog/mirror_8cfb75c.json:L4116–L4123`（`articles: 160`，`sha256: 15c2d4dd8a8f02ccc984a8dcf847e5394d9c42fcbfb770d96ef6af28ff38625b`）的分层核验结果如下（**0 处措辞异文，0 处仓内无依据的纯镜像孤立引文**）：
+- 仓内 `S017` 单条/多记录 `Norm.quote` 逐字完全一致：**213 处**（单条 191 处 + 多记录拼接 22 处）；
 - 仓内 `S017` 分句/句末标点规范化后逐字一致（零措辞异文）：**6 处**（第 49、84、85、87、93、160 条）；
 - 仓内 `S017` 骨架结构字段完整一致或首句/分句逐字子集匹配、完整整段/分项依托固定镜像 `8cfb75cfc5` 与[全国人大官网原文页](https://www.npc.gov.cn/zgrdw/npc/lfzt/rlys/2008-08/21/content_1882895.htm)：**30 处**（其中 8 处完整见于 `S017` 结构字段，22 处为 `S017` `Norm.quote` 逐字截断/首句或分句切分）；
 - 仓内 `S017` 无匹配的纯镜像引文：**0 处**。
@@ -152,7 +167,7 @@
 | 80 | 第 49 条第 1 款 | `ChiefExecutiveAndExecutive.lean:L284` | `S017/Part001.lean:L89` (`i_81`) | 仓内分句标点规范化一致（零异文） |
 | 81 | 第 50 条第 1 款 | `ChiefExecutiveAndExecutive.lean:L333` | `S017/Part001.lean:L90` (`i_82`) | 仓内逐字一致 |
 | 82 | 第 50 条第 2 款 | `ChiefExecutiveAndExecutive.lean:L345` | `S017/Part001.lean:L90–L91` | 仓内多款拼接逐字一致 |
-| 83 | 第 51 条第 1 款 | `ChiefExecutiveAndExecutive.lean:L511` | `S017/Part001.lean:L92` | 仓内多款拼接逐字一致 |
+| 83 | 第 51 条第 1 款 | `ChiefExecutiveAndExecutive.lean:L511` | `S017/Part001.lean:L92` (`i_84`) | 同款两句拼接逐字一致 |
 | 84 | 第 52 条第 1 款 | `ChiefExecutiveAndExecutive.lean:L538` | `S017/Part001.lean:L93` (`i_85`) | 仓内骨架截断/首句一致 + 固定镜像 `8cfb75cfc5` |
 | 85 | 第 53 条第 1 款 | `ChiefExecutiveAndExecutive.lean:L594` | `S017/Part001.lean:L94` (`i_86`) | 仓内逐字一致 |
 | 86 | 第 53 条第 2 款 | `ChiefExecutiveAndExecutive.lean:L629` | `S017/Part001.lean:L94–L95` | 仓内多款拼接逐字一致 |
@@ -319,3 +334,130 @@
 | 247 | 第 159 条第 4 款 | `ExternalAffairsInterpretationAndAmendment.lean:L505` | `S017/Part002.lean:L128` (`i_248`) | 仓内逐字一致 |
 | 248 | 第 160 条第 1 款 | `ExternalAffairsInterpretationAndAmendment.lean:L569` | `S017/Part002.lean:L129` (`i_249`) | 仓内分句标点规范化一致（零异文） |
 | 249 | 第 160 条第 2 款 | `ExternalAffairsInterpretationAndAmendment.lean:L582` | `S017/Part002.lean:L130` (`i_250`) | 仓内逐字一致 |
+
+### 五、分章登记定理补表
+
+下表补列第一节代表定理之外的分章登记项。定理名省略共同前缀 `CnLaw.Semantics.Constitutional.HongKongBasicLaw`，首段对应第一节的模块简称。行号指向定理声明，法条引文位置见第四节。
+
+| 条文 | 核验主题 | 声明行号 | 定理 |
+| --- | --- | --- | --- |
+| 第 1 条 | 不可分离原则 | L61 | `GeneralAndCentralRelations.art1_separation_violates_inalienability` |
+| 第 2 条 | 高度自治授权 | L106 | `GeneralAndCentralRelations.art2_autonomy_requires_npc_authorization_and_basic_law` |
+| 第 3 条 | 行政立法机关组成 | L138 | `GeneralAndCentralRelations.art3_executive_or_legislature_requires_permanent_residents` |
+| 第 4 条 | 权利保护对象 | L171 | `GeneralAndCentralRelations.art4_covers_both_residents_and_other_persons` |
+| 第 5 条 | 五十年不变期间 | L224 | `GeneralAndCentralRelations.art5_within_period_forbids_socialist_system` |
+| 第 6 条 | 私有财产权保护 | L252 | `GeneralAndCentralRelations.art6_private_property_requires_protection_without_infringement` |
+| 第 7 条 | 土地归属与管理 | L284 | `GeneralAndCentralRelations.art7_hk_land_requires_state_ownership_and_hksar_disposal` |
+| 第 9 条 | 正式语文 | L363 | `GeneralAndCentralRelations.art9_chinese_or_english_is_official` |
+| 第 10 条 | 区旗区徽 | L405 | `GeneralAndCentralRelations.art10_regional_symbols_must_match_spec` |
+| 第 11 条 | 特区立法与基本法的一致性 | L442 | `GeneralAndCentralRelations.art11_contravening_hksar_law_invalid` |
+| 第 12 条 | 特区法律地位 | L466 | `GeneralAndCentralRelations.art12_three_status_elements_conjunctive` |
+| 第 13 条 | 处理对外事务的授权 | L504 | `GeneralAndCentralRelations.art13_external_affairs_require_cpg_authorization` |
+| 第 14 条 | 驻军协助请求 | L557 | `GeneralAndCentralRelations.art14_garrison_intervention_requires_hksar_request` |
+| 第 15 条 | 中央任命 | L623 | `GeneralAndCentralRelations.art15_requires_cpg_appointment_and_ch4` |
+| 第 16 条 | 行政管理权 | L646 | `GeneralAndCentralRelations.art16_administrative_autonomy_iff` |
+| 第 17 条 | 法律备案与生效 | L709 | `GeneralAndCentralRelations.art17_filing_does_not_block_entry_into_force` |
+| 第 18 条 | 全国性法律在港适用 | L763 | `GeneralAndCentralRelations.art18_non_annex_national_law_blocked_absent_emergency` |
+| 第 20 条 | 其他权力的授予 | L841 | `GeneralAndCentralRelations.art20_any_central_grantor_suffices` |
+| 第 21 条 | 参与管理国家事务 | L877 | `GeneralAndCentralRelations.art21_requires_hk_resident_chinese_citizen` |
+| 第 22 条 | 在港设立机构的同意与批准 | L935 | `GeneralAndCentralRelations.art22_hk_office_requires_both_consent_and_approval` |
+| 第 25 条 | 法律面前平等 | L216 | `FundamentalRights.art25_unjustified_differential_treatment_violates_equality` |
+| 第 27 条 | 表达、结社等自由 | L294 | `FundamentalRights.art27_unlawful_restriction_violates_freedom` |
+| 第 29 条 | 住所搜查 | L356 | `FundamentalRights.art29_arbitrary_home_search_prohibited` |
+| 第 31 条 | 持证离境 | L422 | `FundamentalRights.art31_unrestrained_valid_holder_needs_no_special_auth` |
+| 第 32 条 | 信仰自由 | L460 | `FundamentalRights.art32_requires_all_three_belief_dimensions` |
+| 第 33 条 | 选择职业 | L484 | `FundamentalRights.art33_unjustified_occupation_bar_violates_art33` |
+| 第 34 条 | 学术与文化活动 | L507 | `FundamentalRights.art34_protects_academic_and_cultural_activity` |
+| 第 35 条 | 司法救济与行政诉讼 | L541 | `FundamentalRights.art35_requires_judicial_access_and_admin_suit_right` |
+| 第 36 条 | 社会福利与退休保障 | L571 | `FundamentalRights.art36_protects_resident_welfare_and_labour_retirement` |
+| 第 37 条 | 婚姻与生育自由 | L595 | `FundamentalRights.art37_protects_both_marriage_and_voluntary_birth` |
+| 第 38 条 | 其他依法享有的权利 | L619 | `FundamentalRights.art38_extends_to_other_hksar_law_rights` |
+| 第 40 条 | 新界原居民传统权益 | L699 | `FundamentalRights.art40_protects_lawful_traditional_rights` |
+| 第 41 条 | 在港非居民 | L726 | `FundamentalRights.art41_covers_non_residents_in_hk_territory` |
+| 第 42 条 | 遵守法律的义务 | L766 | `FundamentalRights.art42_binds_both_residents_and_other_persons` |
+| 第 43 条 | 行政长官双重负责 | L64 | `ChiefExecutiveAndExecutive.art43_requires_both_cpg_and_hksar_accountability` |
+| 第 45 条 | 中央任命行政长官 | L98 | `ChiefExecutiveAndExecutive.art45_appointment_by_cpg_mandatory` |
+| 第 46 条 | 连任限制 | L142 | `ChiefExecutiveAndExecutive.art46_blocks_third_consecutive_term` |
+| 第 47 条 | 财产申报对象 | L171 | `ChiefExecutiveAndExecutive.art47_asset_declaration_requires_cfa_chief_justice` |
+| 第 48 条 | 决定政府官员等是否作证和提供证据时对安全和重大公共利益的考虑（是否须同时满足待核） | L246 | `ChiefExecutiveAndExecutive.art48_testimony_privilege_requires_security_or_vital_interest` |
+| 第 52 条 | 必须辞职的事由 | L578 | `ChiefExecutiveAndExecutive.art52_any_ground_triggers_mandatory_resignation` |
+| 第 54 条 | 行政会议的职能 | L774 | `ChiefExecutiveAndExecutive.art54_exco_assists_without_usurping_ce` |
+| 第 55 条 | 行政会议成员资格 | L811 | `ChiefExecutiveAndExecutive.art55_foreign_right_of_abode_bars_exco_membership` |
+| 第 56 条 | 征询意见与理由记录 | L855 | `ChiefExecutiveAndExecutive.art56_non_exempt_decision_requires_consultation_and_dissent_record` |
+| 第 57 条 | 廉政公署独立性与问责 | L881 | `ChiefExecutiveAndExecutive.art57_icac_requires_independence_and_ce_accountability` |
+| 第 58 条 | 审计独立性与问责 | L904 | `ChiefExecutiveAndExecutive.art58_audit_requires_independence_and_ce_accountability` |
+| 第 59 条 | 政府的地位 | L928 | `ChiefExecutiveAndExecutive.art59_gov_is_executive_authority` |
+| 第 60 条 | 政府首长与机构 | L958 | `ChiefExecutiveAndExecutive.art60_requires_ce_head_and_three_departments` |
+| 第 62 条 | 政府处理对外事务的授权 | L1039 | `ChiefExecutiveAndExecutive.art62_external_affairs_power_requires_cpg_auth` |
+| 第 63 条 | 刑事检察独立 | L1062 | `ChiefExecutiveAndExecutive.art63_prosecution_must_be_independent` |
+| 第 64 条 | 征税与立法会批准 | L1089 | `ChiefExecutiveAndExecutive.art64_tax_without_legco_approval_violates_art64` |
+| 第 65 条 | 咨询组织制度 | L1110 | `ChiefExecutiveAndExecutive.art65_advisory_system_retained_iff` |
+| 第 66 条 | 立法会的地位 | L70 | `Legislature.art66_legco_is_legislature` |
+| 第 68 条 | 立法会选举与附件二 | L131 | `Legislature.art68_requires_election_and_annex2` |
+| 第 69 条 | 首届与其后任期 | L154 | `Legislature.art69_first_term_two_years_subsequent_four_years` |
+| 第 71 条 | 立法会主席年龄与居港年限 | L216 | `Legislature.art71_age40_and_residence20_boundaries` |
+| 第 72 条 | 政府议案的议程优先权 | L273 | `Legislature.art72_gov_motion_must_have_agenda_priority` |
+| 第 74 条 | 涉及政府政策的提案与书面同意 | L409 | `Legislature.art74_policy_bill_requires_written_ce_consent` |
+| 第 76 条 | 法案通过、签署与公布 | L472 | `Legislature.art76_requires_pass_sign_and_promulgate` |
+| 第 77 条 | 会议发言豁免 | L496 | `Legislature.art77_immunity_limited_to_meeting_statements` |
+| 第 78 条 | 出席会议及途中免受逮捕 | L517 | `Legislature.art78_immunity_covers_attending_or_en_route` |
+| 第 79 条 | 缺席与丧失资格 | L613 | `Legislature.art79_absence_consent_or_explanation_blocks_ground2` |
+| 第 80 条 | 法院行使审判权 | L55 | `JudiciaryDistrictsAndCivilService.art80_courts_exercise_judicial_power` |
+| 第 81 条 | 原有司法制度的保留 | L111 | `JudiciaryDistrictsAndCivilService.art81_unjustified_departure_from_previous_system_barred` |
+| 第 82 条 | 受邀法官所属司法管辖区 | L139 | `JudiciaryDistrictsAndCivilService.art82_invited_judge_must_be_from_common_law_jurisdiction` |
+| 第 83 条 | 法院组织与职权的法律依据 | L160 | `JudiciaryDistrictsAndCivilService.art83_requires_statutory_basis_for_structure_and_powers` |
+| 第 84 条 | 审判适用的法律 | L182 | `JudiciaryDistrictsAndCivilService.art84_requires_art18_law_basis` |
+| 第 85 条 | 司法职务豁免 | L209 | `JudiciaryDistrictsAndCivilService.art85_immunity_scoped_to_judicial_functions` |
+| 第 86 条 | 陪审制度原则 | L228 | `JudiciaryDistrictsAndCivilService.art86_jury_principle_satisfied_iff` |
+| 第 87 条 | 无罪推定 | L260 | `JudiciaryDistrictsAndCivilService.art87_arrested_person_presumed_innocent_until_conviction` |
+| 第 88 条 | 法官推荐与任命 | L286 | `JudiciaryDistrictsAndCivilService.art88_appointment_requires_independent_commission_and_ce` |
+| 第 91 条 | 其他司法人员制度 | L399 | `JudiciaryDistrictsAndCivilService.art91_maintains_other_judicial_personnel_system` |
+| 第 92 条 | 司法人员选用标准 | L422 | `JudiciaryDistrictsAndCivilService.art92_requires_merit_and_common_law_source_if_overseas` |
+| 第 94 条 | 律师执业规管 | L485 | `JudiciaryDistrictsAndCivilService.art94_lawyer_regulation_iff` |
+| 第 95 条 | 与内地的司法协助 | L509 | `JudiciaryDistrictsAndCivilService.art95_mainland_judicial_assistance_requires_consultation_and_law` |
+| 第 96 条 | 与外国的司法协助 | L534 | `JudiciaryDistrictsAndCivilService.art96_foreign_judicial_assistance_requires_cpg_assist_or_auth` |
+| 第 97 条 | 区域组织性质 | L561 | `JudiciaryDistrictsAndCivilService.art97_district_org_must_be_non_political_power` |
+| 第 98 条 | 区域组织的职权与组成 | L580 | `JudiciaryDistrictsAndCivilService.art98_requires_statutory_powers_and_composition` |
+| 第 99 条 | 公务人员对政府负责 | L614 | `JudiciaryDistrictsAndCivilService.art99_exceptions_never_waive_duty_to_government` |
+| 第 100 条 | 留用人员薪金 | L638 | `JudiciaryDistrictsAndCivilService.art100_pay_reduction_violates_art100` |
+| 第 102 条 | 退休金与居住地 | L788 | `JudiciaryDistrictsAndCivilService.art102_residency_based_pension_denial_barred` |
+| 第 107 条 | 预算原则 | L130 | `EconomyAndFinance.art107_budget_principle_conjunction` |
+| 第 108 条 | 税收制度 | L159 | `EconomyAndFinance.art108_taxation_system_conjunction` |
+| 第 109 条 | 国际金融中心的经济与法律环境 | L183 | `EconomyAndFinance.art109_requires_economic_and_legal_environment` |
+| 第 110 条 | 货币金融制度 | L215 | `EconomyAndFinance.art110_monetary_system_conjunction` |
+| 第 112 条 | 外汇管制 | L316 | `EconomyAndFinance.art112_fx_control_violates_art112` |
+| 第 113 条 | 外汇基金 | L337 | `EconomyAndFinance.art113_exchange_fund_iff` |
+| 第 114 条 | 关税与法定例外 | L359 | `EconomyAndFinance.art114_tariff_without_statutory_exception_prohibited` |
+| 第 115 条 | 自由贸易与流动 | L384 | `EconomyAndFinance.art115_requires_all_three_element_freedoms` |
+| 第 116 条 | 单独关税地区 | L417 | `EconomyAndFinance.art116_separate_customs_conjunction` |
+| 第 117 条 | 产地来源证与原产地规则 | L439 | `EconomyAndFinance.art117_certificate_requires_prevailing_rules_of_origin` |
+| 第 118 条 | 投资环境 | L461 | `EconomyAndFinance.art118_environment_conjunction` |
+| 第 119 条 | 产业政策与环境保护 | L516 | `EconomyAndFinance.art119_sector_policy_requires_environmental_regard` |
+| 第 123 条 | 无续期权土地契约届满 | L682 | `EconomyAndFinance.art123_post_1997_non_renewable_lease_under_hksar_autonomy` |
+| 第 124 条 | 航运制度 | L56 | `ShippingAviationAndSocialCulture.art124_shipping_system_iff` |
+| 第 125 条 | 船舶登记授权与名义 | L79 | `ShippingAviationAndSocialCulture.art125_shipping_register_requires_cpg_auth_and_hk_china_name` |
+| 第 127 条 | 私营航运与码头 | L127 | `ShippingAviationAndSocialCulture.art127_protects_private_shipping_and_terminals` |
+| 第 128 条 | 航空中心地位 | L149 | `ShippingAviationAndSocialCulture.art128_aviation_centre_iff` |
+| 第 130 条 | 民航日常管理 | L204 | `ShippingAviationAndSocialCulture.art130_routine_management_conjunction` |
+| 第 131 条 | 航线安排中的协商与航空公司资格 | L228 | `ShippingAviationAndSocialCulture.art131_requires_cpg_consultation_and_eligible_airline` |
+| 第 134 条 | 外国航空公司的内地航班 | L375 | `ShippingAviationAndSocialCulture.art134_foreign_airline_mainland_flight_excluded` |
+| 第 135 条 | 原有航空公司继续营运 | L397 | `ShippingAviationAndSocialCulture.art135_grandfathered_airlines_may_continue` |
+| 第 136 条 | 教育政策 | L430 | `ShippingAviationAndSocialCulture.art136_education_conjunction` |
+| 第 137 条 | 宗教学校课程 | L464 | `ShippingAviationAndSocialCulture.art137_religious_school_may_offer_religious_courses` |
+| 第 138 条 | 医疗卫生服务 | L487 | `ShippingAviationAndSocialCulture.art138_medical_services_iff` |
+| 第 139 条 | 科技政策 | L516 | `ShippingAviationAndSocialCulture.art139_scitech_conjunction` |
+| 第 140 条 | 文化保护 | L538 | `ShippingAviationAndSocialCulture.art140_culture_protection_iff` |
+| 第 142 条 | 新专业承认与咨询 | L618 | `ShippingAviationAndSocialCulture.art142_new_profession_recognition_requires_consultation` |
+| 第 143 条 | 体育政策 | L640 | `ShippingAviationAndSocialCulture.art143_sports_policy_iff` |
+| 第 144 条 | 资助与人员延续 | L662 | `ShippingAviationAndSocialCulture.art144_subvention_and_staff_continuity_iff` |
+| 第 145 条 | 社会福利政策 | L685 | `ShippingAviationAndSocialCulture.art145_social_welfare_policy_conjunction` |
+| 第 146 条 | 志愿服务形式 | L709 | `ShippingAviationAndSocialCulture.art146_lawful_voluntary_service_form_is_autonomous` |
+| 第 147 条 | 劳工政策自主权 | L731 | `ShippingAviationAndSocialCulture.art147_labour_autonomy_iff` |
+| 第 149 条 | 民间组织国际联系 | L777 | `ShippingAviationAndSocialCulture.art149_intl_ngo_relations_conjunction` |
+| 第 150 条 | 参加外交谈判 | L59 | `ExternalAffairsInterpretationAndAmendment.art150_diplomatic_participation_conjunction` |
+| 第 151 条 | 对外缔约名义 | L113 | `ExternalAffairsInterpretationAndAmendment.art151_requires_hk_china_name` |
+| 第 154 条 | 护照签发资格 | L234 | `ExternalAffairsInterpretationAndAmendment.art154_passport_restricted_to_permanent_id_chinese_citizens` |
+| 第 155 条 | 签证协议的协助或授权 | L270 | `ExternalAffairsInterpretationAndAmendment.art155_visa_agreement_requires_cpg_assist_or_auth` |
+| 第 156 条 | 境外机构备案 | L294 | `ExternalAffairsInterpretationAndAmendment.art156_overseas_mission_requires_cpg_filing` |
+| 第 159 条 | 修法提案与基本方针政策 | L511 | `ExternalAffairsInterpretationAndAmendment.art159_hksar_triple_lock_and_eternity_clause` |
+| 第 160 条 | 原有法律的采用与抵触声明 | L588 | `ExternalAffairsInterpretationAndAmendment.art160_npcsc_contravention_declaration_blocks_adoption` |
