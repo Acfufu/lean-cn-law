@@ -58,5 +58,29 @@
     "article": "41",
     "module": "CnLaw.Semantics.Ecology.Desertification.Treatment",
     "theorem": "CnLaw.Semantics.Desertification.zero_cost"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Treatment",
+    "theorem": "CnLaw.Semantics.Desertification.inspection_actions_status"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Treatment",
+    "theorem": "CnLaw.Semantics.Desertification.inspection_trigger_none_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Treatment",
+    "theorem": "CnLaw.Semantics.Desertification.continuation_ground"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Treatment",
+    "theorem": "CnLaw.Semantics.Desertification.second_ground_undetermined_iff"
   }
 ]

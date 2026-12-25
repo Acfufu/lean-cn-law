@@ -1,12 +1,17 @@
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Organization
+import CnLaw.Kernel.LegalModel.Builders
+import CnLaw.Semantics.Shared.ActionVocabulary
 
 /-!
 # 中华人民共和国防沙治沙法：按方案治理、验收与第41条责任
 
 2001年8月31日通过，2002年1月1日起施行，采用2018年10月26日修正施行文本。
 生态环境部 https://www.mee.gov.cn/ywgz/fgbz/fl/201811/t20181114_673626.shtml
-依次核验第28条第1款、第29条、第41条。同一治理项目、同一治理者、同一次验收。
+依次核验第28条、第29条、第41条。同一治理项目、同一治理者、同一次验收。
+文末按原文分句核对主体、事项和前提。第28条第2款另涉他人活动，不进入第41条。
+2026年11月6日修改决定第十项仅改本法第11、46条，此处仍按上述版别定位。
+https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html
 -/
 namespace CnLaw.Semantics.Desertification
 open CnLaw CnLaw.Organization
@@ -181,5 +186,154 @@ example :
     additionalFine .established (some 1) 0 = .negated ∧
     additionalFine .established (some 1) 2 = .established ∧
     additionalFine .established (some 1) 4 = .negated := by decide
+
+/-! ## 治理义务与责任的逐项对照
+
+共享动作只表示本句的行为成分。主体、条件、义务强度及并罚裁量均按该句核对。
+第29条第二句的分号分隔两个结果分支，分别使用实际记录所对应的节录。
+-/
+open CnLaw.Semantics.Shared.ActionVocabulary
+
+@[legal_model] def planDutyActions : LegalModel (List Action) :=
+  art28p1.literalModel
+    "营利性治沙单位和个人必须按方案治理。"
+    "义务主体与是否履行分别取证。" [.comply]
+
+@[legal_model] def planDutyTerms : LegalModel.EnumerationMapping planDutyActions :=
+  planDutyActions.mapSingleExplicit "从事营利性治沙活动的单位和个人，必须按照治理方案进行治理。" [.comply]
+
+@[norm_projection] def planDutyProjection : LegalModel.EnumerationProjection planDutyActions :=
+  planDutyTerms.statement .duty "从事营利性治沙活动的单位和个人"
+    (decode := planDutyTerms.decodeWrapped "从事营利性治沙活动的单位和个人，必须" "。")
+
+@[legal_model] def operatorRightActions : LegalModel (List Action) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_012", "2018-10-26"⟩ 28 "2"
+    "国家保护沙化土地治理者的合法权益。").literalModel
+    "国家保护沙化土地治理者的合法权益。"
+    "抽取从权利人一侧表述，权益是否合法须另核。" [.protect]
+
+@[legal_model] def operatorRightTerms : LegalModel.EnumerationMapping operatorRightActions :=
+  operatorRightActions.mapSingleExplicit "国家保护沙化土地治理者的合法权益。" [.protect]
+
+@[norm_projection] def operatorRightProjection : LegalModel.EnumerationProjection operatorRightActions :=
+  operatorRightTerms.statement .right "沙化土地治理者"
+    (decode := operatorRightTerms.decodeExact "合法权益受国家保护" "国家保护沙化土地治理者的合法权益。")
+
+@[legal_model] def outsideActivityActions : LegalModel (List Action) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_012", "2018-10-26"⟩ 28 "2"
+    "在治理者取得合法土地权属的治理范围内，未经治理者同意，其他任何单位和个人不得从事治理或者开发利用活动。").literalModel
+    "治理者取得合法土地权属的治理范围内，其他单位和个人未经同意不得治理或开发利用。"
+    "两种活动择一即可。权属、范围、同意和活动事实外核，第42条责任另核。" [.conduct]
+
+@[legal_model] def outsideActivityTerms : LegalModel.EnumerationMapping outsideActivityActions :=
+  outsideActivityActions.mapSingleExplicit "在治理者取得合法土地权属的治理范围内，未经治理者同意，其他任何单位和个人不得从事治理或者开发利用活动。" [.conduct]
+
+@[norm_projection] def outsideActivityProjection : LegalModel.EnumerationProjection outsideActivityActions :=
+  outsideActivityTerms.statement .prohibition "其他任何单位和个人"
+    (decode := outsideActivityTerms.decodeWrapped "在治理者取得合法土地权属的治理范围内，未经治理者同意，其他任何单位和个人" "。")
+    (prerequisites := ["在治理者取得合法土地权属的治理范围内", "未经治理者同意"])
+
+@[legal_model] def applicationActions : LegalModel (List Action) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_012", "2018-10-26"⟩ 29 "1"
+    "治理者完成治理任务后，应当向县级以上地方人民政府受理治理申请的行政主管部门提出验收申请。").literalModel
+    "完成任务后治理者应向受理治理申请的法定部门申请验收。"
+    "只核验收申请的触发，区别于第26条开始治理前的申请。" [.submit]
+
+@[legal_model] def applicationTerms : LegalModel.EnumerationMapping applicationActions :=
+  applicationActions.mapSingleExplicit "治理者完成治理任务后，应当向县级以上地方人民政府受理治理申请的行政主管部门提出验收申请。" [.submit]
+
+@[norm_projection] def applicationProjection : LegalModel.EnumerationProjection applicationActions :=
+  applicationTerms.statement .procedure "治理者"
+    (decode := applicationTerms.decodeWrapped "治理者完成治理任务后，应当" "。")
+    (prerequisites := ["完成治理任务后"])
+    (proceduralTiming := some "完成治理任务后")
+
+@[legal_model] def certificateActions : LegalModel (List Action) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_012", "2018-10-26"⟩ 29 "1"
+    "经验收合格的，受理治理申请的行政主管部门应当发给治理合格证明文件").literalModel
+    "合格触发受理治理申请的行政主管部门发证义务。"
+    "不从任务完成推定验收合格或已发证。" [.issue]
+
+@[legal_model] def certificateTerms : LegalModel.EnumerationMapping certificateActions :=
+  certificateActions.mapSingleExplicit "经验收合格的，受理治理申请的行政主管部门应当发给治理合格证明文件" [.issue]
+
+@[norm_projection] def certificateProjection : LegalModel.EnumerationProjection certificateActions :=
+  certificateTerms.statement .duty "受理治理申请的行政主管部门"
+    (decode := certificateTerms.decodeWrapped "经验收合格的，受理治理申请的行政主管部门应当" "")
+    (prerequisites := ["经验收合格"])
+
+@[legal_model] def continuationActions : LegalModel (List Action) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_012", "2018-10-26"⟩ 29 "1"
+    "经验收不合格的，治理者应当继续治理。").literalModel
+    "验收不合格触发治理者继续治理义务。"
+    "不合格与未按要求继续治理分别取证。" [.implement]
+
+@[legal_model] def continuationTerms : LegalModel.EnumerationMapping continuationActions :=
+  continuationActions.mapSingleExplicit "经验收不合格的，治理者应当继续治理。" [.implement]
+
+@[norm_projection] def continuationProjection : LegalModel.EnumerationProjection continuationActions :=
+  continuationTerms.statement .duty "治理者"
+    (decode := continuationTerms.decodeWrapped "经验收不合格的，治理者应当" "。")
+    (prerequisites := ["经验收不合格"])
+
+@[legal_model] def enforcementActions : LegalModel (List Action) :=
+  art41.literalModel
+    "两项违法事由择一。主管部门责令停止、限期改正，可以并处治理费用一至三倍的罚款。"
+    "责令与可选并罚分列。抽取主体沿用两事由的概括，不据此推定营利性或机关资格。" [.prescribe, .discipline]
+
+@[legal_model] def enforcementTerms : LegalModel.EnumerationMapping enforcementActions :=
+  enforcementActions.mapSingleExplicit "违反本法第二十八条第一款规定，不按照治理方案进行治理的，或者违反本法第二十九条规定，经验收不合格又不按要求继续治理的，由县级以上地方人民政府负责受理营利性治沙申请的行政主管部门责令停止违法行为，限期改正，可以并处相当于治理费用一倍以上三倍以下的罚款。" [.prescribe, .discipline]
+
+@[norm_projection] def enforcementProjection : LegalModel.EnumerationProjection enforcementActions :=
+  enforcementTerms.statement .penalty "违反本法第二十八条第一款规定不按照治理方案进行治理的，或者违反本法第二十九条规定经验收不合格又不按要求继续治理的单位或个人"
+    (decode := enforcementTerms.decodeWrapped "违反本法第二十八条第一款规定，不按照治理方案进行治理的，或者违反本法第二十九条规定，经验收不合格又不按要求继续治理的，" "。")
+    (prerequisites := ["违反本法第二十八条第一款规定，不按照治理方案进行治理", "或者违反本法第二十九条规定，经验收不合格又不按要求继续治理"])
+    (quantityConstraint := some "相当于治理费用一倍以上三倍以下")
+
+
+/-- 仅将本次验收三句解出的事项接回既有义务。其他动作没有这里的触发语义。 -/
+@[legal_model] def inspectionTrigger : LegalModel (FactStatus → Inspection → Action → Option FactStatus) :=
+  art29.literalModel "按申请、发证、继续治理三个事项分别读取同次验收的触发状态。"
+    "仅适用于本款经主体和条件核对的动作。事实未定保留在 some 内。"
+    (fun c r action => match action with
+      | .submit => some (duties c r).applyForInspection
+      | .issue => some (duties c r).issueCertificate
+      | .implement => some (duties c r).continueTreatment
+      | _ => none)
+
+/-- 第29条只识别申请、发证和继续治理。即使事实待核，已识别的动作也有状态。 -/
+theorem inspection_trigger_none_iff (c : FactStatus) (r : Inspection) (a : Action) :
+    inspectionTrigger.expected c r a = none ↔
+      a ≠ .submit ∧ a ≠ .issue ∧ a ≠ .implement := by
+  constructor
+  · intro h
+    refine ⟨?_, ?_, ?_⟩ <;> intro e <;> subst a <;> cases h
+  · rintro ⟨hs, hi, hc⟩
+    cases a <;> first | rfl | contradiction
+
+/-- 按法条顺序逐项核对。尚未验收时后两项均未触发，情况未知时均待核。 -/
+theorem inspection_actions_status (c : FactStatus) (r : Inspection) :
+    (applicationActions.expected ++ certificateActions.expected ++ continuationActions.expected).map
+      (inspectionTrigger.expected c r) =
+    [some c, some (if r = .unknown then .undetermined else .ofBool (decide (r = .passed))),
+      some (if r = .unknown then .undetermined else .ofBool (decide (r = .failed)))] := by
+  cases r <;> rfl
+
+/-- 无论完成事实能否查清，继续治理义务与履行证据相结合才形成第二事由。 -/
+theorem continuation_ground (c p f k : FactStatus) (r : Inspection) :
+    (inspectionTrigger.expected c r .implement).map
+      (fun duty => (planBreach p f).or (duty.and k.not)) = some (violation p f r k) := by
+  cases r <;> rfl
+
+/-- 排除第一事由后，验收不明但按要求继续治理已证，足以排除第二事由。 -/
+theorem second_ground_undetermined_iff (p f k : FactStatus) (r : Inspection)
+    (h : p = .negated ∨ f = .established) :
+    violation p f r k = .undetermined ↔
+      (r = .unknown ∧ k ≠ .established) ∨ (r = .failed ∧ k = .undetermined) := by
+  have hn : planBreach p f = .negated := by
+    simp only [planBreach, FactStatus.and_eq_negated_iff, FactStatus.not_eq_negated_iff]
+    exact h
+  rw [violation, hn]
+  cases r <;> cases k <;> decide
 
 end CnLaw.Semantics.Desertification
