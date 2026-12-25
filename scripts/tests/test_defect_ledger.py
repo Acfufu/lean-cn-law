@@ -713,6 +713,377 @@ end CnLaw.Semantics.DemoLaw
                 ["CnLaw.Semantics.DemoLaw.art12_penalty_inversion_witness"],
             )
 
+    def test_deep_semantics_scanner_quote_must_be_verbatim_official_and_enums_cleaned(self) -> None:
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = pathlib.Path(tmp)
+            mod = sandbox / "CnLaw" / "Semantics" / "Economic" / "DemoLaw.lean"
+            mod.parent.mkdir(parents=True)
+            mod.write_text(
+                """/-!
+# 《示范经济法》第12条数值边界与冲突证明（引号片段：“10% 与 51 人取大值之严格参考口径”）
+-/
+namespace CnLaw.Semantics.DemoLaw
+
+/-- 核心缺陷定理（第 12 条罚则倒挂，legislativeDefect）：引文“五万元以上的，处五万元以上罚款”与上限冲突。 -/
+theorem art12_penalty_inversion_demo : True := True.intro
+
+end CnLaw.Semantics.DemoLaw
+""",
+                encoding="utf-8",
+                newline="\n",
+            )
+            with mock.patch.object(
+                bdl,
+                "extract_verified_article_texts",
+                return_value={"full_texts": ["违法所得五万元以上的，处五万元以上罚款。"], "norm_quotes_by_article": {}},
+            ):
+                found = bdl.scan_deep_semantics_conflicts(sandbox)
+            self.assertEqual(len(found), 1)
+            # Header pseudo-quote is not in official text; theorem doc quote is verbatim.
+            self.assertEqual(found[0]["quote"], "五万元以上的，处五万元以上罚款")
+            self.assertNotIn("legislativeDefect", found[0]["title_zh"])
+            self.assertNotIn("legislativeDefect", found[0]["summary_zh"])
+
+            # When official text lookup fails, quote must fail closed to "" and source_id stays unchanged.
+            with mock.patch.object(
+                bdl, "extract_verified_article_texts", side_effect=FileNotFoundError("no corpus")
+            ):
+                found_empty = bdl.scan_deep_semantics_conflicts(sandbox)
+            self.assertEqual(len(found_empty), 1)
+            self.assertEqual(found_empty[0]["quote"], "")
+            self.assertEqual(found[0]["source_id"], found_empty[0]["source_id"])
+
+    def test_clean_unreviewed_enum_codes_tidy_punctuation(self) -> None:
+        self.assertEqual(
+            bdl._clean_unreviewed_enum_codes("（第 250 条上限充要条件，legislativeDefect）： 内容"),
+            "（第 250 条上限充要条件）： 内容",
+        )
+        self.assertEqual(
+            bdl._clean_unreviewed_enum_codes("（待法学复核，interpretiveGap 线索，非夸大）： 内容"),
+            "（待法学复核，非夸大）： 内容",
+        )
+        self.assertEqual(
+            bdl._clean_unreviewed_enum_codes("说明（interpretiveGap）结束"),
+            "说明结束",
+        )
+        self.assertEqual(
+            bdl._clean_unreviewed_enum_codes("说明（legislativeDefect，详见下文）"),
+            "说明（详见下文）",
+        )
+        self.assertEqual(
+            bdl._clean_unreviewed_enum_codes("说明（interpretiveGap 候选）"),
+            "说明",
+        )
+        self.assertEqual(
+            bdl._clean_unreviewed_enum_codes("说明 (falsePositive) 结束"),
+            "说明 结束",
+        )
+        self.assertEqual(
+            bdl._clean_unreviewed_enum_codes("foo_legislativeDefect_bar"),
+            "foo_legislativeDefect_bar",
+        )
+
+    def test_deep_semantics_quote_rejects_cross_article_splice_empty_law_and_too_short(self) -> None:
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = pathlib.Path(tmp)
+            statutes = {
+                "cn_05_900": {
+                    "law_id": "cn_05_900",
+                    "short_title": "示范商法",
+                    "title_zh": "中华人民共和国示范商法",
+                }
+            }
+            with mock.patch.object(
+                bdl,
+                "extract_verified_article_texts",
+                return_value={
+                    "full_texts": [
+                        "第十条内容以甲条原文结尾。",
+                        "乙条原文开头属于第十一条。",
+                    ],
+                    "norm_quotes_by_article": {},
+                },
+            ) as mocked_extract:
+                official_cache: dict[tuple[str, tuple[int, ...]], tuple[str, ...]] = {}
+                # Cross-article splice must be rejected; single-article verbatim substring succeeds.
+                self.assertEqual(
+                    bdl._verified_deep_semantics_quote(
+                        sandbox,
+                        "示范商法",
+                        [10, 11],
+                        ["甲条原文结尾。乙条原文开头"],
+                        statutes_cache=statutes,
+                        parsed_corpus_cache={},
+                        official_cache=official_cache,
+                    ),
+                    "",
+                )
+                self.assertEqual(
+                    bdl._verified_deep_semantics_quote(
+                        sandbox,
+                        "示范商法",
+                        [10, 11],
+                        ["甲条原文结尾。乙条原文开头", "甲条原文结尾。"],
+                        statutes_cache=statutes,
+                        parsed_corpus_cache={},
+                        official_cache=official_cache,
+                    ),
+                    "甲条原文结尾。",
+                )
+                # Candidates shorter than min stripped length (6 chars) must be rejected.
+                self.assertEqual(
+                    bdl._verified_deep_semantics_quote(
+                        sandbox,
+                        "示范商法",
+                        [10, 11],
+                        ["   原 文   "],
+                        statutes_cache=statutes,
+                        parsed_corpus_cache={},
+                        official_cache=official_cache,
+                    ),
+                    "",
+                )
+                # Empty law name (or only guillemets) must fail closed without calling extractor.
+                calls_before = mocked_extract.call_count
+                for empty_law in ("", "   ", "《》"):
+                    self.assertEqual(
+                        bdl._verified_deep_semantics_quote(
+                            sandbox,
+                            empty_law,
+                            [10],
+                            ["甲条原文结尾。"],
+                            statutes_cache=statutes,
+                            parsed_corpus_cache={},
+                            official_cache={},
+                        ),
+                        "",
+                    )
+                self.assertEqual(mocked_extract.call_count, calls_before)
+
+    def test_national_corpus_source_json_per_article_dir_and_single_md_end_to_end(self) -> None:
+        import hashlib
+        from corpus_checksums import article_directory_digest
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = pathlib.Path(tmp)
+            # 1) per_article_dir using relative "file": "articles" and "directory_sha256" fallback
+            art33_text = "# 第三十三条\n\n出口经营者未取得许可出口管制物项的，由国家出口管制管理部门责令停止违法行为，没收违法所得。\n"
+            art33_bytes = art33_text.encode("utf-8")
+            art33_sha = hashlib.sha256(art33_bytes).hexdigest()
+            dir_pins = {"第033条.md": art33_sha}
+            dir_sha = article_directory_digest(dir_pins)
+            art33_path = sandbox / "corpus" / "national" / "cn_05_901" / "articles" / "第033条.md"
+            art33_path.parent.mkdir(parents=True, exist_ok=True)
+            art33_path.write_bytes(art33_bytes)
+            (sandbox / "corpus" / "national" / "cn_05_901" / "source.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "law_id": "cn_05_901",
+                            "file": "articles",
+                            "format": "per_article_dir",
+                            "files_sha256": dir_pins,
+                            "directory_sha256": dir_sha,
+                        }
+                    ],
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+                newline="\n",
+            )
+
+            # 2) single_md using relative "file": "cn_04_902.md" and "body_sha256" fallback
+            single_text = "# 示范单文件法\n\n第二条　行政机关实施检查时，应当由两名以上执法人员出示执法证件。\n"
+            single_bytes = single_text.encode("utf-8")
+            single_sha = hashlib.sha256(single_bytes).hexdigest()
+            single_path = sandbox / "corpus" / "national" / "cn_04_902" / "cn_04_902.md"
+            single_path.parent.mkdir(parents=True, exist_ok=True)
+            single_path.write_bytes(single_bytes)
+            (sandbox / "corpus" / "national" / "cn_04_902" / "source.json").write_text(
+                json.dumps(
+                    {
+                        "law_id": "cn_04_902",
+                        "file": "cn_04_902.md",
+                        "format": "single_md",
+                        "body_sha256": single_sha,
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+                newline="\n",
+            )
+
+            # 3) single_md unnumbered_decision using "parser": "unnumbered_decision" and "body_sha256"
+            unnum_text = "# 示范决定\n\n<!-- INFO END -->\n# 示范决定\n\n为了便于实施相关法律，特作如下决定。\n"
+            unnum_bytes = unnum_text.encode("utf-8")
+            unnum_sha = hashlib.sha256(unnum_bytes).hexdigest()
+            unnum_path = sandbox / "corpus" / "national" / "cn_02_903" / "cn_02_903.md"
+            unnum_path.parent.mkdir(parents=True, exist_ok=True)
+            unnum_path.write_bytes(unnum_bytes)
+            (sandbox / "corpus" / "national" / "cn_02_903" / "source.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "law_id": "cn_02_903",
+                            "file": "cn_02_903.md",
+                            "format": "single_md",
+                            "parser": "unnumbered_decision",
+                            "body_sha256": unnum_sha,
+                        }
+                    ],
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+                newline="\n",
+            )
+
+            # 4) traversal escape outside corpus/ must raise ValueError (never swallowed)
+            (sandbox / "outside.md").write_text("# 第一条\n\n外部越界文本。\n", encoding="utf-8", newline="\n")
+            esc_dir = sandbox / "corpus" / "national" / "cn_04_904"
+            esc_dir.mkdir(parents=True, exist_ok=True)
+            (esc_dir / "source.json").write_text(
+                json.dumps(
+                    {
+                        "law_id": "cn_04_904",
+                        "file": "../../../outside.md",
+                        "format": "single_md",
+                        "body_sha256": hashlib.sha256(b"# \xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1\n\n\xe5\xa4\x96\xe9\x83\xa8\xe8\xb6\x8a\xe7\x95\x8c\xe6\x96\x87\xe6\x9c\xac\xe3\x80\x82\n").hexdigest(),
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+                newline="\n",
+            )
+
+            # Write national_300_skeleton_index.json
+            (sandbox / "reports").mkdir(parents=True, exist_ok=True)
+            (sandbox / "reports" / "national_300_skeleton_index.json").write_text(
+                json.dumps(
+                    {
+                        "totals": {"live_statutes": 4},
+                        "statutes": [
+                            {
+                                "law_id": "cn_05_901",
+                                "module": "CnLawNational.S.Economic.S901",
+                                "short_title": "示范出口法",
+                                "title_zh": "中华人民共和国示范出口法",
+                                "mirror_path": "",
+                            },
+                            {
+                                "law_id": "cn_04_902",
+                                "module": "CnLawNational.S.Administrative.S902",
+                                "short_title": "示范单文件法",
+                                "title_zh": "中华人民共和国示范单文件法",
+                                "mirror_path": "",
+                            },
+                            {
+                                "law_id": "cn_02_903",
+                                "module": "CnLawNational.S.Constitutional.S903",
+                                "short_title": "示范决定",
+                                "title_zh": "示范决定",
+                                "mirror_path": "",
+                            },
+                            {
+                                "law_id": "cn_04_904",
+                                "module": "CnLawNational.S.Administrative.S904",
+                                "short_title": "示范越界法",
+                                "title_zh": "示范越界法",
+                                "mirror_path": "",
+                            },
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+                newline="\n",
+            )
+
+            # Non-mocked scan_deep_semantics_conflicts across per_article_dir and single_md
+            mod1 = sandbox / "CnLaw" / "Semantics" / "Economic" / "DemoExport.lean"
+            mod1.parent.mkdir(parents=True, exist_ok=True)
+            mod1.write_text(
+                """/-!
+# 《示范出口法》第33条罚则倒挂
+-/
+namespace CnLaw.Semantics.DemoExport
+
+/-- 第 33 条罚则倒挂：引文“出口经营者未取得许可出口管制物项的，由国家出口管制管理部门责令停止违法行为，没收违法所得”存在边界倒挂。 -/
+theorem art33_penalty_inversion : True := True.intro
+
+end CnLaw.Semantics.DemoExport
+""",
+                encoding="utf-8",
+                newline="\n",
+            )
+            mod2 = sandbox / "CnLaw" / "Semantics" / "Administrative" / "DemoSingleMd.lean"
+            mod2.parent.mkdir(parents=True, exist_ok=True)
+            mod2.write_text(
+                """/-!
+# 《示范单文件法》第2条程序冲突
+-/
+namespace CnLaw.Semantics.DemoSingleMd
+
+/-- 第 2 条程序死锁：引文“应当由两名以上执法人员出示执法证件”存在冲突。 -/
+theorem art2_procedure_deadlock : True := True.intro
+
+end CnLaw.Semantics.DemoSingleMd
+""",
+                encoding="utf-8",
+                newline="\n",
+            )
+
+            found = bdl.scan_deep_semantics_conflicts(sandbox)
+            by_law = {item["law"]: item for item in found}
+            self.assertEqual(
+                by_law["示范出口法"]["quote"],
+                "出口经营者未取得许可出口管制物项的，由国家出口管制管理部门责令停止违法行为，没收违法所得",
+            )
+            self.assertEqual(
+                by_law["示范单文件法"]["quote"],
+                "应当由两名以上执法人员出示执法证件",
+            )
+
+            # Unnumbered single_md decision parses into "body"
+            unnum_res = bdl.extract_verified_article_texts(sandbox, law_id="cn_02_903", article_keys=["body"])
+            self.assertTrue(any("为了便于实施相关法律" in t for t in unnum_res["full_texts"]))
+
+            # Traversal escape raises ValueError and is NOT silently swallowed by _verified_deep_semantics_quote
+            with self.assertRaises(ValueError):
+                bdl.extract_verified_article_texts(sandbox, law_id="cn_04_904", article_keys=["1"])
+            with self.assertRaises(ValueError):
+                bdl._verified_deep_semantics_quote(
+                    sandbox,
+                    "示范越界法",
+                    [1],
+                    ["外部越界文本。"],
+                    statutes_cache=bdl._statutes(sandbox),
+                    parsed_corpus_cache={},
+                    official_cache={},
+                )
+
+            # Tampered corpus file checksum mismatch must also fail closed (never silently swallowed)
+            single_path.write_text("# 示范单文件法\n\n第二条　被篡改的正文。\n", encoding="utf-8", newline="\n")
+            with self.assertRaises(ValueError):
+                bdl._verified_deep_semantics_quote(
+                    sandbox,
+                    "示范单文件法",
+                    [2],
+                    ["被篡改的正文"],
+                    statutes_cache=bdl._statutes(sandbox),
+                    parsed_corpus_cache={},
+                    official_cache={},
+                )
+
+            # Live repo check: real national corpus laws (per_article_dir & single_md) resolve without error
+            export_res = bdl.extract_verified_article_texts(ROOT, law_id="cn_05_059", article_keys=["33"])
+            self.assertTrue(export_res["full_texts"], "cn_05_059 Art 33 must load from corpus/national/cn_05_059")
+            single_live = bdl.extract_verified_article_texts(ROOT, law_id="cn_02_008", article_keys=["body"])
+            self.assertTrue(single_live["full_texts"], "cn_02_008 single_md must load from corpus/national/cn_02_008")
+
     def test_review_decision_events_advance_ledger_and_fail_closed(self) -> None:
         import build_review
 
