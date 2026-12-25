@@ -343,9 +343,95 @@ class PreflightOrchestrationTests(unittest.TestCase):
             self.assertTrue(any("verify_all.py --stage topic --base" in c for c in joined_cmds))
             self.assertTrue(any("theorem_map_build.py --check-topic --base" in c for c in joined_cmds))
             self.assertTrue(any("check_semantics_conformance.py --base" in c for c in joined_cmds))
+            self.assertTrue(any(f"build_norm_verify.py --check --base {'a' * 40}" in c for c in joined_cmds))
             self.assertTrue(any("build_norm_verify.py --required-base" in c for c in joined_cmds))
             self.assertTrue(any("scripts.tests.test_human_readability" in c for c in joined_cmds))
             self.assertTrue(any("semantic_mutation_check.py --file CnLaw/Semantics/Social/Demo/Rule.lean" in c for c in joined_cmds))
+
+    def test_norm_verify_triggers_on_shard_registration_and_generated_leaf_with_base(self) -> None:
+        base_sha = "b" * 40
+        for rel in (
+            "scripts/norm_verify_registrations/cn_04_004.json",
+            "CnLaw/Generated/Administrative/S004/NormVerify.lean",
+        ):
+            with self.subTest(changed_path=rel), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                target = root / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("{}\n" if rel.endswith(".json") else "-- @norm-verify-advisory\n", encoding="utf-8", newline="\n")
+                seen_cmds: list[list[str]] = []
+
+                def fake_run(cmd: list[str], cwd: Path) -> tuple[int, str]:
+                    seen_cmds.append(cmd)
+                    return 0, ""
+
+                with (
+                    patch.object(preflight_pr, "resolve_base_sha", return_value=base_sha),
+                    patch.object(
+                        preflight_pr,
+                        "collect_git_changes",
+                        return_value={
+                            "mapping": [],
+                            "committed": [rel],
+                            "uncommitted": [],
+                            "all": [rel],
+                        },
+                    ),
+                    patch.object(preflight_pr, "_run_subprocess", side_effect=fake_run),
+                ):
+                    code, results = preflight_pr.run_preflight(root, "origin/main", fast=True)
+
+                self.assertEqual(code, 0, results)
+                statuses = {r.name: r.status for r in results}
+                self.assertEqual(statuses["semantics_conformance"], "SKIP")
+                self.assertEqual(statuses["norm_verify"], "PASS")
+                joined_cmds = [" ".join(c) for c in seen_cmds]
+                self.assertTrue(
+                    any(f"build_norm_verify.py --check --base {base_sha}" in c for c in joined_cmds),
+                    joined_cmds,
+                )
+                self.assertTrue(
+                    any(f"build_norm_verify.py --required-base {base_sha}" in c for c in joined_cmds),
+                    joined_cmds,
+                )
+                self.assertTrue(
+                    any(f"build_norm_verify.py --require-complete-base {base_sha}" in c for c in joined_cmds),
+                    joined_cmds,
+                )
+
+    def test_unrelated_doc_change_skips_norm_verify(self) -> None:
+        base_sha = "c" * 40
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = root / "docs/notes.md"
+            doc.parent.mkdir(parents=True, exist_ok=True)
+            doc.write_text("# Notes\n", encoding="utf-8", newline="\n")
+            seen_cmds: list[list[str]] = []
+
+            def fake_run(cmd: list[str], cwd: Path) -> tuple[int, str]:
+                seen_cmds.append(cmd)
+                return 0, ""
+
+            with (
+                patch.object(preflight_pr, "resolve_base_sha", return_value=base_sha),
+                patch.object(
+                    preflight_pr,
+                    "collect_git_changes",
+                    return_value={
+                        "mapping": [],
+                        "committed": ["docs/notes.md"],
+                        "uncommitted": [],
+                        "all": ["docs/notes.md"],
+                    },
+                ),
+                patch.object(preflight_pr, "_run_subprocess", side_effect=fake_run),
+            ):
+                code, results = preflight_pr.run_preflight(root, "origin/main", fast=True)
+
+            self.assertEqual(code, 0, results)
+            statuses = {r.name: r.status for r in results}
+            self.assertEqual(statuses["norm_verify"], "SKIP")
+            self.assertFalse(any("build_norm_verify.py" in " ".join(c) for c in seen_cmds))
 
     def test_pr_receipt_current_prose_and_examples(self) -> None:
         receipt = dict(version="merge-base-files-v1", base="a" * 40, head="b" * 40,
