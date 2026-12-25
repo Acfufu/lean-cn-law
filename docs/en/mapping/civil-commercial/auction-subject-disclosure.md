@@ -1,0 +1,20 @@
+## Auction Law: auction subjects, defect disclosure and defect liability (`CnLaw/Semantics/Economic/MarketRegulation/AuctionSubjectDisclosure.lean`)
+
+Source: `corpus/auction_law.md`, Articles 6, 7, 8, 18, 27, 28, 33, 41, 42, 43, 58 and 61 (second amendment of 2015-04-24). Title and power to dispose, prohibited subjects, approval and relic appraisal/licensing, defect disclosure, valuation, consignment documents and disclaimer are entered as external three-valued facts; damages amounts, administrative sanctions and the Product Quality Law liability referred to in paragraph 4 are outside the model.
+
+Time-period input: the one-year period in Article 61(3) is decided by `limitationWithin` comparing two Gregorian dates, the "legally determined period end date" and the "claim date"; no fixed 365-day approximation is used. The start is the date on which the party knew or ought to have known of the harm. The anniversary corresponding day, the end-of-month rule where a corresponding day is absent (e.g. 29 February in a leap year; Civil Code Arts. 200 and 202), extensions for statutory holidays, suspension and interruption are determined externally and reflected in the end date. `anniversary_in_leap_year` instantiates 2023-03-01 to 2024-03-01, 366 days apart: the anniversary day itself is still within the period and only the next day is late.
+
+| Provision and boundary | Executable definitions | Universal theorems |
+|---|---|---|
+| Arts. 6, 7: owned or lawfully disposable by the principal, and not a prohibited subject | `subjectRights`, `subjectEligible` | `subjectRights_iff`, `subjectEligible_iff`, `prohibited_subject_ineligible`, `no_right_no_disposal_ineligible` |
+| Art. 8(1): pre-auction approval for subjects requiring it; violation is needing approval without approval | `approvalSatisfied`, `approvalViolation` | `approvalSatisfied_iff`, `approvalViolation_iff` |
+| Art. 8(2): relic auctions require appraisal and licence from the local heritage authority | `relicApprovalSatisfied` | `relicApprovalSatisfied_iff` |
+| Arts. 18, 27: auctioneer discloses defects to bidders; principal independently discloses origin (failing to disclose origin breaches Art. 27 even without any defect) and existing defects to the auctioneer | `auctioneerNondisclosure`, `principalNondisclosure` | `auctioneerNondisclosure_iff`, `principalNondisclosure_iff`, `principal_unexplained_origin_without_defect_breaches` |
+| Art. 28: state-owned assets requiring valuation are valued by an appraisal institution to set the reserve | `evaluationSatisfied` | `evaluationSatisfied_iff`, `missing_evaluation_fails` |
+| Art. 33: bidders must meet special conditions imposed by law or administrative regulation | `bidderConditionSatisfied` | `bidderConditionSatisfied_iff` |
+| Arts. 41, 42: principal supplies identity, title or disposal proof and other materials; acceptance requires a written contract | `principalDocuments`, `acceptanceFormalized` | `principalDocuments_iff`, `missing_identity_fails`, `acceptanceFormalized_iff`, `accepted_without_writing_fails` |
+| Art. 43(2): appraisal inconsistent with the contract's stated condition allows variation or termination | `discrepancyRemedy` | `discrepancyRemedy_iff` |
+| Art. 58: liability for unauthorised disposal; joint liability where the auctioneer knew | `principalSubjectLiability`, `auctioneerJointLiability` | `principalSubjectLiability_iff`, `auctioneerJointLiability_iff`, `auctioneer_unaware_no_joint_liability` |
+| Art. 61(1): damages for non-disclosed defects causing harm; recourse where the principal is responsible | `defectDamages`, `auctioneerRecourse` | `defectDamages_iff`, `auctioneerRecourse_iff` |
+| Art. 61(2): pre-auction disclaimer of authenticity or quality excludes warranty liability | `warrantyLiability` | `warrantyLiability_iff`, `disclaimer_excludes_warranty` |
+| Art. 61(3): one-year period compares the legally determined end date with the claim date | `limitationWithin`, `defectClaim` | `limitationWithin_iff`, `defectClaim_iff`, `claim_after_one_year_barred`, `anniversary_in_leap_year` |

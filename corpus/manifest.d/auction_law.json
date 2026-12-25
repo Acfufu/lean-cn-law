@@ -1,0 +1,20 @@
+{
+  "id": "auction_law",
+  "department": "Economic",
+  "local_file": "corpus/auction_law.md",
+  "lawrefbook_path": "",
+  "china_law_path": "法律/拍卖法",
+  "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_d43e5c5380444abb9b2e4522e2e6fbcf.html",
+  "title_zh": "中华人民共和国拍卖法",
+  "title_en": "Auction Law of the People's Republic of China",
+  "norm_level": "nationalLaw",
+  "enacted_date": "1996-07-05",
+  "amended_date": "2015-04-24",
+  "effective_date": "2015-04-24",
+  "expected_start_article": 1,
+  "parent_law_id": null,
+  "sha256": "806254fd312d9288fa4b82bccbf4a12d59a676a2a3a74e74a8c3dee3adfc3675",
+  "bytes": 13910,
+  "lines": 251,
+  "document_number": "中华人民共和国主席令第二十四号（修改决定）"
+}
