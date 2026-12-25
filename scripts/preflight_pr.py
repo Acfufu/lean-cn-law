@@ -772,6 +772,31 @@ def run_preflight(
     else:
         results.append(CheckResult("semantics_conformance", "SKIP", "No committed CnLaw/Semantics/*.lean changes"))
 
+    committed_lean_sources = [
+        p for p in changes["committed"]
+        if p.endswith(".lean") and p.startswith(("CnLaw/", "CnLawNormVerify/"))
+    ]
+    if committed_lean_sources:
+        rc_sq, sq_out = _run_subprocess(
+            [py, "scripts/verification/audit_source_quotes.py", "--check-new", "--base", base_sha], root
+        )
+        sq_items = [
+            ln[:220] for ln in sq_out.splitlines()
+            if ln.startswith("[new-quote-mismatch]") or ln.startswith("[source-error]")
+        ]
+        results.append(
+            CheckResult(
+                "source_quote_fidelity",
+                "PASS" if rc_sq == 0 else "FAIL",
+                "No newly introduced non-verbatim SourceText quotations vs base corpus"
+                if rc_sq == 0
+                else f"New non-verbatim quotation(s) or source resolution failure (exit {rc_sq})",
+                sq_items[:12],
+            )
+        )
+    else:
+        results.append(CheckResult("source_quote_fidelity", "SKIP", "No committed CnLaw/CnLawNormVerify .lean changes"))
+
     if committed_nv_inputs:
         nv_rc = 0
         nv_diag_items: list[str] = []
