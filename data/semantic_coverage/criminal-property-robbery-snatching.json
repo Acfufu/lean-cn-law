@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "263",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.fixedTermMonthBounds_and_lifeDeath_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "263",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.fixedTermMonthsWithinTier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "263",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.art263Conviction_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "263",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.art263Sentencing_basic_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "263",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.art263Sentencing_aggravated_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "263",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.householdRobbery_qualification_and_shopDwelling_exclusion"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "263",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.publicTransportRobbery_iff_and_smallTaxi_exclusion"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "263",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.financialRobbery_iff_and_armoredVehicle_boundary"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "263",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.hugeRobberyAmount_iff_and_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "263",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.firearmRobbery_iff_and_fakeOrConcealedGun_exclusion"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "263",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.robberyHomicide_single_vs_cumulative_bifurcation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "267",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.validSnatchingThresholds_iff_and_strict_separation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "267",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.snatchingLargerEntry_iff_and_halfAmount_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "267",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.snatchingEscalation_items12_vs_items3to10_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "267",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.armedSnatching_twoProng_conversion_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "267",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.vehicleRobberyConversion_iff_and_mereVehicleSnatch_contrast"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "267",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.art267Disposition_and_sentencing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "267",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.art267PureSnatching_amount_monotonic"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "268",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.art268Conviction_iff_and_ordinaryFollower_exclusion"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "268",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.art268Sentencing_iff_and_tenYear_cap"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "269",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.art269Conversion_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "269",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.art269Conversion_nonPredicate_or_offScene_excluded"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "269",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.art269ConvertedSentencing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "269",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching.art269_subThresholdPredicate_jumps_to_art263_floor"
+  }
+]

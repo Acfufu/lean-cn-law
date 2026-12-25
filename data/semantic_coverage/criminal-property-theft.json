@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.theftTier_custodial_bounds_characterization"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.regionalThresholds_valid_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.regionalThresholds_strict_six_level_separation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.repeatedTheft_iff_and_count_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.burglary_conjunctive_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.armedTheft_bifurcation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.pickpocketing_location_and_onPerson_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.halfEntry_vs_art6Escalation_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.completedTheft_convicted_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.completedTheft_especiallyHuge_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.completedTheft_hugeOrSerious_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.completedTheft_amount_monotonicity_and_fen_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.art7_minorPlot_leniency_gate_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.art8_familyTheft_carveOut_and_coOffender_split"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.stateMuseumRelic_grading_characterization"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.art12_attemptedTheft_prosecution_iff_and_lowValue_exclusion"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.art12_mixedCompletion_concurrence_characterization"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.art14_literal_sub500yuan_specialRoute_empty_interval"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.art14_standard_and_halfAmount_nonempty_agreement"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.unitOrganizedTheft_individual_attribution_characterization"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "265",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.art265_telecomTheft_forProfit_and_conversion_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "265",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.Theft.art265_without_profit_excluded_and_tier_boundaries"
+  }
+]

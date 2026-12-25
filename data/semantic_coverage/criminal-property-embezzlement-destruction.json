@@ -1,0 +1,164 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "270",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art270MonthBounds_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "270",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art270SubstantiveConviction_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "270",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art270_pairing_and_complaint_gate"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "270",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art270ProsecutableSentencing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "271",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art271FixedTermBounds_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "271",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art271JointChargeAttribution_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "271",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art271_joint_principal_pivot_and_fail_closed"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "271",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art271_temporal_regime_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "271",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art271_amendmentXI_20210301_transition_and_no_old_mandatory_fine"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "271",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art271_temporal_transition_20260430_vs_20260501"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "271",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art271Evaluation_state_redirect_and_conviction_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "272",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art272MonthBounds_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "272",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art272_pathway_temporal_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "272",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art272_amendmentXI_20210301_transition"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "272",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art272_temporal_and_fen_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "272",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art272_three_pathway_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "272",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art272Evaluation_state_redirect_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "272",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art272PreProsecutionReturnGate_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "273",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.threeSevenMonthBounds_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "273",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art273_spp2003_social_security_relief_inclusion"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "273",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art273_official_diversion_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "273",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art273_vs_art384_personal_use_redirect_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "275",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art275Sentencing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "275",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art275_standalone_fine_only_in_basic_tier"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "276",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art276Sentencing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "276",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art275_vs_art276_purpose_production_bifurcation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "276",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction.art275_vs_art276_serious_circumstances_tier_shift"
+  }
+]

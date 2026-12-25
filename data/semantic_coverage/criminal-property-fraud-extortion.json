@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "266",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.fraudRegionalStandardValid_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "266",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.fraudCloseRelativeSafeHarbor_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "266",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.art266CompletedFraud_liability_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "266",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.art266CompletedFraud_tier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "266",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.art266CompletedFraud_monotonic_in_amount"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "266",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.art266AttemptedFraud_sentencing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "266",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.fraudMixedCompletion_resolution_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "266",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.fraudMinorNonProsecutionEligible_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "266",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.fraudKnowingAssistanceAccomplice_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "266",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.fraudLexSpecialis_and_art8Competition_bifurcation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "266",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.fraudThirdPartyClawback_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "266",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.art266Fraud_all_fen_and_telecom_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "274",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.extortionRegionalStandardValid_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "274",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.extortionDualEntry_and_halfThreshold_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "274",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.art274Extortion_tier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "274",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.extortion_asymmetric_50pct_entry_vs_80pct_escalation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "274",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.art274Extortion_monotonic_in_amount"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "274",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.extortionArt6_relative_and_victimFault_boundary_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "274",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.extortionMinorNonProsecutionEligible_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "274",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.extortionKnowingAssistanceAccomplice_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "274",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.extortionFineCompliant_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "274",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion.art274Extortion_all_fen_count_and_fine_boundaries"
+  }
+]
