@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_04_047",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsProjection",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsProjection.rebuttal_alignment"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsProjection",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsProjection.application_alignment"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsProjection",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsProjection.court_alignment"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsProjection",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsProjection.execution_boundaries"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsProjection",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.EffectsProjection.referral_alignment"
+  }
+]
