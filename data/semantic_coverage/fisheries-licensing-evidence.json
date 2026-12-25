@@ -64,5 +64,47 @@
   "article": "36",
   "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
   "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.inspection_breach_excluded_iff"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "32",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.issue_thresholds"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "32",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.prohibited_forms"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "32",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.exemption_bounds"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "33",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.decoded_conditions"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "33",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.licence_review_cases"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "33",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.local_pending_iff"
+ },
+ {
+  "law_id": "cn_07_004",
+  "article": "33",
+  "module": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence",
+  "theorem": "CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.no_vessel_pending_iff"
  }
 ]
