@@ -70,5 +70,35 @@
   "article": "67",
   "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
   "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.parcel_excluded_iff"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "50",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.integration_evidence"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "51",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.layout_evidence"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "51",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.decoded_merger"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "51",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.omission_loss"
+ },
+ {
+  "law_id": "cn_05_060",
+  "article": "52",
+  "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence",
+  "theorem": "CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.network_evidence"
  }
 ]
