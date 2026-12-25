@@ -811,6 +811,42 @@
   },
   {
     "law_id": "cn_09_001",
+    "article": "288",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.ReconciliationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.ReconciliationProcedure.admission_status"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "288",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.ReconciliationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.ReconciliationProcedure.prior_effect"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "289",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.ReconciliationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.ReconciliationProcedure.reviewed_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "290",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.ReconciliationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.ReconciliationProcedure.measures_by_actor"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "290",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.ReconciliationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.ReconciliationProcedure.options_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "290",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.ReconciliationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.ReconciliationProcedure.prior_to_decision"
+  },
+  {
+    "law_id": "cn_09_001",
     "article": "291",
     "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
     "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art291_absentia_scope_iff"
