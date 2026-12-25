@@ -373,6 +373,24 @@
   },
   {
     "law_id": "cn_07_007",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.DisputeResolution",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.DisputeResolution.art56_resolution_eq"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.DisputeResolution",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.DisputeResolution.art57_resolution_eq"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.DisputeResolution",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.DisputeResolution.art58_resolution_eq"
+  },
+  {
+    "law_id": "cn_07_007",
     "article": "59",
     "module": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision",
     "theorem": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision.art59_supervision_iff"
