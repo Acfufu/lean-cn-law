@@ -1,0 +1,20 @@
+{
+  "id": "tender_bidding_law",
+  "department": "CivilCommercial",
+  "local_file": "corpus/tender_bidding_law.md",
+  "lawrefbook_path": "",
+  "china_law_path": "",
+  "source_url": "http://www.npc.gov.cn/zgrdw/npc/xinwen/2018-01/04/content_2036284.htm",
+  "title_zh": "中华人民共和国招标投标法",
+  "title_en": "Tendering and Bidding Law of the People's Republic of China",
+  "norm_level": "nationalLaw",
+  "enacted_date": "1999-08-30",
+  "amended_date": "2017-12-27",
+  "effective_date": "2017-12-28",
+  "expected_start_article": 1,
+  "parent_law_id": null,
+  "sha256": "560e894f14c07e32bba59b6b54c65296d0bb4d0e61b3efed4c950b899d4131a5",
+  "bytes": 22602,
+  "lines": 263,
+  "document_number": "中华人民共和国主席令第八十六号（2017年修正）"
+}
