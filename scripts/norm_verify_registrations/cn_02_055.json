@@ -1,0 +1,10 @@
+{
+  "law": "cn_02_055",
+  "edition": "2026-03-12",
+  "declaration": "CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12",
+  "owner": "CnLaw.Generated.Constitutional.NormVerify",
+  "complete_text": {
+    "manifest": "corpus/national/cn_02_055/source.json",
+    "file": "articles"
+  }
+}

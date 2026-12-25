@@ -63,7 +63,11 @@
       "items": "CnLawNational.N.Constitutional.S002.items",
       "statute": "CnLawNational.S.Constitutional.S002.statute",
       "fingerprint": "CnLawNational.S.Constitutional.S002.sha256",
-      "sha256": "cba15630587f8afcacbbdc457105f5ff688e00eceb4c15d7f0d17ec2c8cc930d"
+      "sha256": "cba15630587f8afcacbbdc457105f5ff688e00eceb4c15d7f0d17ec2c8cc930d",
+      "complete_text": {
+        "manifest": "corpus/national/cn_02_002/source.json",
+        "file": "articles"
+      }
     },
     {
       "declaration": "NormSemanticsPilot.legislation2023",
@@ -89,7 +93,11 @@
       "items": "CnLawNational.N.Procedural.S009.items",
       "statute": "CnLawNational.S.Procedural.S009.statute",
       "fingerprint": "CnLawNational.S.Procedural.S009.sha256",
-      "sha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23"
+      "sha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "complete_text": {
+        "manifest": "corpus/national/cn_09_009/source.json",
+        "file": "articles"
+      }
     },
     {
       "declaration": "NormSemanticsPilot.snapshot_cn_02_016",
@@ -100,7 +108,11 @@
       "items": "CnLawNational.N.Constitutional.S016.items",
       "statute": "CnLawNational.S.Constitutional.S016.statute",
       "fingerprint": "CnLawNational.S.Constitutional.S016.sha256",
-      "sha256": "b1a7f0954972e7f84660a847aac91f7e9a1332808d27e8de1e3574a8d4d0fe5b"
+      "sha256": "b1a7f0954972e7f84660a847aac91f7e9a1332808d27e8de1e3574a8d4d0fe5b",
+      "complete_text": {
+        "manifest": "corpus/national/cn_02_016/source.json",
+        "file": "articles"
+      }
     },
     {
       "declaration": "NormSemanticsPilot.snapshot_cn_02_033",
@@ -111,7 +123,11 @@
       "items": "CnLawNational.N.Constitutional.S033.items",
       "statute": "CnLawNational.S.Constitutional.S033.statute",
       "fingerprint": "CnLawNational.S.Constitutional.S033.sha256",
-      "sha256": "0b239e7cc312e813535ea57741412c91d630cdece9b0f0bf9bb19c196420e1e9"
+      "sha256": "0b239e7cc312e813535ea57741412c91d630cdece9b0f0bf9bb19c196420e1e9",
+      "complete_text": {
+        "manifest": "corpus/national/cn_02_033/source.json",
+        "file": "articles"
+      }
     },
     {
       "declaration": "NormSemanticsPilot.snapshot_cn_02_001",
@@ -122,7 +138,11 @@
       "items": "CnLawNational.N.Constitutional.S001.items",
       "statute": "CnLawNational.S.Constitutional.S001.statute",
       "fingerprint": "CnLawNational.S.Constitutional.S001.sha256",
-      "sha256": "3e40ec12ec1b0bdd4f388728f42efd1489b76fbba35ca149e217ccb378928bc2"
+      "sha256": "3e40ec12ec1b0bdd4f388728f42efd1489b76fbba35ca149e217ccb378928bc2",
+      "complete_text": {
+        "manifest": "corpus/national/cn_02_001/source.json",
+        "file": "articles"
+      }
     }
   ],
   "groups": [

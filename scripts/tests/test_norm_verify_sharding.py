@@ -958,6 +958,39 @@ class NormVerifyShardingTest(unittest.TestCase):
                 (False, None),
             )
 
+    def test_six_previously_unbound_sources_carry_complete_text_and_resolve_units(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        raw_regs = nv.load_registrations(root=root)
+        with_snap = nv.with_validity_snapshots(raw_regs)
+        sources = nv.registered_sources(with_snap)
+
+        expected = {
+            'cn_02_001': ('2022-03-11', [73, 81, 88]),
+            'cn_02_002': ('2020-10-17', [54, 55]),
+            'cn_02_016': ('2025-10-28', [3, 24, 42]),
+            'cn_02_033': ('2025-10-28', [9, 25, 40]),
+            'cn_02_055': ('2026-03-12', [1, 33, 65]),
+            'cn_09_009': ('2010-08-28', [7, 14, 24]),
+        }
+        for law, (edition, sample_articles) in expected.items():
+            with self.subTest(law=law):
+                matching = [s for s in sources.values() if s['law'] == law and s['edition'] == edition]
+                self.assertEqual(len(matching), 1, f'{law} {edition} must have exactly one snapshot source')
+                src = matching[0]
+                self.assertEqual(
+                    src.get('complete_text'),
+                    {'manifest': f'corpus/national/{law}/source.json', 'file': 'articles'},
+                )
+                parsed = nv._complete_source_articles(src, root=root)
+                for art in sample_articles:
+                    units = nv.independently_pinned_units(src, art, 0, parsed)
+                    self.assertIn('0', units)
+                    self.assertTrue(units['0'].strip())
+
+        decl55 = 'CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12'
+        self.assertIn(decl55, sources)
+        self.assertEqual(sources[decl55]['complete_text']['manifest'], 'corpus/national/cn_02_055/source.json')
+
     def test_directory_marker_cleanup_preserves_dotted_article_order(self) -> None:
         import parsers
 
