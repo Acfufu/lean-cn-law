@@ -65,9 +65,14 @@ def _rows(text: str) -> list[_Row]:
     fence = ""
     lines = text.splitlines()
     for i, line in enumerate(lines):
-        if line.lstrip().startswith(("```", "~~~")):
-            marker = line.lstrip()[:3]
-            fence = "" if fence == marker else fence or marker
+        # A shorter marker or an info string inside an example cannot close it.
+        if match := re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line):
+            marker, info = match.groups()
+            if fence:
+                if marker.startswith(fence) and not info.strip(" \t"):
+                    fence = ""
+            elif marker[0] == "~" or "`" not in info:
+                fence = marker
         if fence or not line.startswith("|"):
             headers = []
         elif i and mapping.TABLE_SEP.match(line) and lines[i - 1].startswith("|"):

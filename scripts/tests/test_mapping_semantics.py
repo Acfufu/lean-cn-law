@@ -38,6 +38,37 @@ class MappingSemanticsTests(unittest.TestCase):
     def pair(self, zh, en):
         return self.scan(f"| 第七条 | {zh} | `rule_iff` |", f"| Art. 7 | {en} | `rule_iff` |")
 
+    def test_fenced_examples_do_not_supply_or_hide_mapping_rows(self):
+        zh = "| 条款 | 规则 | 定理 |\n|---|---|---|\n| 第七条 | 答复三日。 | `rule_iff` |"
+        en = "| Article | Rule | Theorem |\n|---|---|---|\n| Art. 7 | Reply in 4 days. | `rule_iff` |"
+        for prefix in ["```inline```", "    ~~~"]:
+            with self.subTest(prefix=prefix):
+                self.write(ZH, f"{prefix}\n\n{zh}")
+                self.write(EN, en)
+                report = scan_mapping_semantics(self.root, [EN])
+                self.assertEqual(report["status"], "WARN", report)
+                self.assertIn(f"{ZH}:5 / {EN}:3", report["items"][0])
+
+        for opening, inner, closing in [
+            ("~~~~markdown", "~~~", "~~~~"),
+            ("````md", "```", "  ````` "),
+            ("```", "```text", "```"),
+            ("~~~", "    ~~~", "~~~"),
+            ("~~~", "```", "~~~"),
+        ]:
+            with self.subTest(opening=opening, inner=inner, closed=False):
+                for path, table in [(ZH, zh), (EN, en)]:
+                    self.write(path, f"{opening}\n{inner}\n{table}")
+                report = scan_mapping_semantics(self.root, [ZH])
+                self.assertEqual(report["status"], "SKIP", report)
+            with self.subTest(opening=opening, inner=inner, closed=True):
+                for path, table in [(ZH, zh), (EN, en)]:
+                    self.write(path, f"{opening}\n{inner}\n{table}\n{closing}\n{table}")
+                report = scan_mapping_semantics(self.root, [ZH])
+                self.assertEqual(report["status"], "WARN", report)
+                self.assertEqual(len(report["items"]), 1)
+                self.assertIn(f"{ZH}:9 / {EN}:9", report["items"][0])
+
     def test_role_swap_with_unchanged_values_and_reordered_text(self):
         zh = "普通申请须在十五日内提交，紧急申请须在二日内提交。"
         en = "Urgent applications must be submitted within 2 days. Ordinary applications within 15 days."
