@@ -13,6 +13,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.BrokerReport
 import CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt
 import CnLaw.Semantics.CivilCommercial.Contracts.CommissionDisposal
 import CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay
+import CnLaw.Semantics.CivilCommercial.Contracts.ConstructionPricePriorityPeriod
 import CnLaw.Semantics.CivilCommercial.Contracts.CustodyClaims
 import CnLaw.Semantics.CivilCommercial.Contracts.CustodyNotice
 import CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk
@@ -76,6 +77,10 @@ def NormSemanticsPilot.civilCode : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",101,0,"1","居民委员会、村民委员会具有基层群众性自治组织法人资格，可以从事为履行职能所需要的民事活动。"],"owners":["CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons"],"spans":[[0,5],[6,26],[27,44]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",101,0,"2","未设立村集体经济组织的，村民委员会可以依法代行村集体经济组织的职能。"],"owners":["CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons"],"spans":[[0,11],[12,33]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",203,0,"1","期间的最后一日是法定休假日的，以法定休假日结束的次日为期间的最后一日。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.ConstructionPricePriorityPeriod"],"spans":[[0,14],[15,34]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",203,0,"2","期间的最后一日的截止时间为二十四时；有业务时间的，停止业务活动的时间为截止时间。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.ConstructionPricePriorityPeriod"],"spans":[[0,17],[18,39]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",289,0,"1","法律、法规对处理相邻关系有规定的，依照其规定；法律、法规没有规定的，可以按照当地习惯。"],"owners":["CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties"],"spans":[[0,22],[23,42]],"unmappedClauses":[]}
 
@@ -670,6 +675,22 @@ end
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.ConstructionDelay.art803Clauses
     CnLaw.Semantics.ConstructionDelay.art803Projection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.ConstructionPricePriorityPeriod","key":["cn_03_001","2020-05-28",203,0,"1","期间的最后一日是法定休假日的，以法定休假日结束的次日为期间的最后一日。","List CnLaw.Semantics.ConstructionPricePriority.PeriodClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.ConstructionPricePriority.holidayClauses
+    CnLaw.Semantics.ConstructionPricePriority.holidayProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.ConstructionPricePriorityPeriod","key":["cn_03_001","2020-05-28",203,0,"2","期间的最后一日的截止时间为二十四时；有业务时间的，停止业务活动的时间为截止时间。","List CnLaw.Semantics.ConstructionPricePriority.PeriodClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.ConstructionPricePriority.clockClauses
+    CnLaw.Semantics.ConstructionPricePriority.clockProjection
     NormSemanticsPilot.civilCode)
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.CustodyClaims","key":["cn_03_001","2020-05-28",896,0,"1","第三人对保管物主张权利的，除依法对保管物采取保全或者执行措施外，保管人应当履行向寄存人返还保管物的义务。","List CnLaw.Semantics.CustodyClaims.Art896NormClause","enumeration"]}
