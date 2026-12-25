@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_03_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeExitSettlement",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeExitSettlement.agreement_false_confirmation"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeExitSettlement",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeExitSettlement.pending_agreement_at_exit"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeExitSettlement",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeExitSettlement.settlement_pending_iff"
+  }
+]
