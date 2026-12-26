@@ -233,7 +233,7 @@ One commit, a single comment, a discussion reply, or a legal review counts—lis
 <p>
   <a href="https://github.com/1152405245hwc-coder" title="@1152405245hwc-coder"><img src="https://avatars.githubusercontent.com/u/279400421?v=4&amp;s=96" width="52" height="52" alt="@1152405245hwc-coder" /></a>
   <a href="https://github.com/2334602112-collab" title="@2334602112-collab"><img src="https://avatars.githubusercontent.com/u/306141445?v=4&amp;s=96" width="52" height="52" alt="@2334602112-collab" /></a>
-  <a href="https://github.com/394112866-spec" title="@394112866-spec"><img src="https://avatars.githubusercontent.com/u/246461481?u=6a74395546173f1dc11e649a5e15eeb2dddf13bd&amp;v=4&amp;s=96" width="52" height="52" alt="@394112866-spec" /></a>
+  <a href="https://github.com/394112866-spec" title="@394112866-spec"><img src="https://avatars.githubusercontent.com/u/246461481?v=4&amp;s=96" width="52" height="52" alt="@394112866-spec" /></a>
   <a href="https://github.com/940919261" title="@940919261"><img src="https://avatars.githubusercontent.com/u/353994453?v=4&amp;s=96" width="52" height="52" alt="@940919261" /></a>
   <a href="https://github.com/a764506248" title="@a764506248"><img src="https://avatars.githubusercontent.com/u/23287112?v=4&amp;s=96" width="52" height="52" alt="@a764506248" /></a>
   <a href="https://github.com/Acfufu" title="@Acfufu"><img src="https://avatars.githubusercontent.com/u/73582072?v=4&amp;s=96" width="52" height="52" alt="@Acfufu" /></a>
@@ -292,7 +292,7 @@ One commit, a single comment, a discussion reply, or a legal review counts—lis
   <a href="https://github.com/nintendomustdie" title="@nintendomustdie"><img src="https://avatars.githubusercontent.com/u/207826285?v=4&amp;s=96" width="52" height="52" alt="@nintendomustdie" /></a>
   <a href="https://github.com/nishantpurohit04" title="@nishantpurohit04"><img src="https://avatars.githubusercontent.com/u/116972523?v=4&amp;s=96" width="52" height="52" alt="@nishantpurohit04" /></a>
   <a href="https://github.com/panh99" title="@panh99"><img src="https://avatars.githubusercontent.com/u/134433891?v=4&amp;s=96" width="52" height="52" alt="@panh99" /></a>
-  <a href="https://github.com/Parity-W" title="@Parity-W"><img src="https://avatars.githubusercontent.com/u/111476469?u=b39a1e8f6e625e38b826b3f6cb0ba64a757dae0f&amp;v=4&amp;s=96" width="52" height="52" alt="@Parity-W" /></a>
+  <a href="https://github.com/Parity-W" title="@Parity-W"><img src="https://avatars.githubusercontent.com/u/111476469?v=4&amp;s=96" width="52" height="52" alt="@Parity-W" /></a>
   <a href="https://github.com/Penryn-wu" title="@Penryn-wu"><img src="https://avatars.githubusercontent.com/u/317384188?v=4&amp;s=96" width="52" height="52" alt="@Penryn-wu" /></a>
   <a href="https://github.com/picasso250" title="@picasso250"><img src="https://avatars.githubusercontent.com/u/1884104?v=4&amp;s=96" width="52" height="52" alt="@picasso250" /></a>
   <a href="https://github.com/Practicalladder" title="@Practicalladder"><img src="https://avatars.githubusercontent.com/u/93530685?v=4&amp;s=96" width="52" height="52" alt="@Practicalladder" /></a>
