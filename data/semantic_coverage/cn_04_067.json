@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_04_067",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.content_iff"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.content_review"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.minor_route"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.no_delivery"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.minor_pending"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.public_route"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.outside_readings"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.outside_others"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.ban_conditions"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.base_iff"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.base_negated_iff"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.discretion_iff"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.unavailable_iff"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.direct_iff"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.direct_negated_iff"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.other_only"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.security_cases"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.permission_pending"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.seriousness_pending"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.base_implies_breach"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ActivityLiability.serious_inside"
+  }
+]
