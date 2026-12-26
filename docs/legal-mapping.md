@@ -41281,6 +41281,18 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+模块 `CnLaw.Semantics.Economic.NetworkData.IllegalDataActivities`，命名空间 `CnLaw.Semantics.NetworkData.IllegalDataActivities`。
+
+本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第八条第一款，仅核验第一款明列的禁止利用网络数据从事非法活动、非法获取、非法出售或向他人提供网络数据三类禁止行为（不排除“等非法网络数据处理活动”兜底情形，第二款相关帮助行为禁止不在本模型范围内）。
+
+| 核验项 | 合规判断 | 主要定理 |
+| --- | --- | --- |
+| 第八条第一款明列三类禁止（利用网络数据从事非法活动、窃取或非法获取、非法出售或非法向他人提供） | 三类行为均明确未发生才合规（不排除“等非法网络数据处理活动”兜底）；任一明确发生即不合规；无明确发生但有待核事项时保持未定 | `art8_exact`、`art8_established_iff`、`art8_negated_iff` |
+
+模型以 `FactStatus` 记录第八条第一款明列的三类禁止行为；条文“等非法网络数据处理活动”兜底与第八条第二款（提供专门程序工具、技术支持与帮助禁止）不在本模型范围内；行为非法性、获取方式与出售提供行为由外部依据核定。
+
+---
+
 ## 《网络数据安全管理条例》重要数据识别、安全治理、风险评估与年度报告
 
 [《网络数据安全管理条例》](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192949a1da4355d)（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第28、29条第2款、第30条至第33条及第62条第（四）、（八）项。本专题由两个模块组成：`CnLaw.Semantics.NetworkData.ImportantDataOversight`（`CnLaw/Semantics/Economic/NetworkData/ImportantDataOversight.lean`，第28、29条第2款、第30条）与 `CnLaw.Semantics.NetworkData.ImportantDataAssessment`（`CnLaw/Semantics/Economic/NetworkData/ImportantDataAssessment.lean`，第31条至第33条、第62条第（四）、（八）项）。

@@ -13001,6 +13001,11 @@ python scripts/check_semantics_conformance.py --base origin/main</code></pre>
 <div class="table-scroll"><table><thead><tr><th>核验项</th><th>合规判断</th><th>主要定理</th></tr></thead><tbody><tr><td>为国家机关提供服务的信息系统参照电子政务管理要求加强网络数据安全管理</td><td>非此类系统时不触发；属此类系统时加强管理为合规，明确未加强即不合规；事实待核保持未定</td><td><code>art17_exact</code>、<code>art17_established_iff</code>、<code>art17_negated_iff</code></td></tr></tbody></table></div>
 <p>模型以 <code>FactStatus</code> 记录触发与合规；具体电子政务管理要求和技术标准由外部依据核定。</p>
 <hr>
+<p>模块 <code>CnLaw.Semantics.Economic.NetworkData.IllegalDataActivities</code>，命名空间 <code>CnLaw.Semantics.NetworkData.IllegalDataActivities</code>。</p>
+<p>本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 <code>network_data_security_regulation</code>）第八条第一款，仅核验第一款明列的禁止利用网络数据从事非法活动、非法获取、非法出售或向他人提供网络数据三类禁止行为（不排除“等非法网络数据处理活动”兜底情形，第二款相关帮助行为禁止不在本模型范围内）。</p>
+<div class="table-scroll"><table><thead><tr><th>核验项</th><th>合规判断</th><th>主要定理</th></tr></thead><tbody><tr><td>第八条第一款明列三类禁止（利用网络数据从事非法活动、窃取或非法获取、非法出售或非法向他人提供）</td><td>三类行为均明确未发生才合规（不排除“等非法网络数据处理活动”兜底）；任一明确发生即不合规；无明确发生但有待核事项时保持未定</td><td><code>art8_exact</code>、<code>art8_established_iff</code>、<code>art8_negated_iff</code></td></tr></tbody></table></div>
+<p>模型以 <code>FactStatus</code> 记录第八条第一款明列的三类禁止行为；条文“等非法网络数据处理活动”兜底与第八条第二款（提供专门程序工具、技术支持与帮助禁止）不在本模型范围内；行为非法性、获取方式与出售提供行为由外部依据核定。</p>
+<hr>
 <h3>《网络数据安全管理条例》重要数据识别、安全治理、风险评估与年度报告</h3>
 <p><a href="https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192949a1da4355d" target="_blank" rel="noopener">《网络数据安全管理条例》</a>（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 <code>network_data_security_regulation</code>）第28、29条第2款、第30条至第33条及第62条第（四）、（八）项。本专题由两个模块组成：<code>CnLaw.Semantics.NetworkData.ImportantDataOversight</code>（<code>CnLaw/Semantics/Economic/NetworkData/ImportantDataOversight.lean</code>，第28、29条第2款、第30条）与 <code>CnLaw.Semantics.NetworkData.ImportantDataAssessment</code>（<code>CnLaw/Semantics/Economic/NetworkData/ImportantDataAssessment.lean</code>，第31条至第33条、第62条第（四）、（八）项）。</p>
 <p>三值事实状态中，未核事实保持未决；否定仅表示已核事实排除该条件，不代表免责。人数与用户数均用自然数（人），法条“以上”含本数。本专题只核重要数据识别、治理、评估与报告义务；第35条数据出境条件与第55至58条处罚归属及罚款分档已分别由既有 <code>CnLaw.Semantics.DataExport.Conditions</code>、<code>CnLaw.Semantics.DataExport.Liability</code> 模块覆盖，第37至39条数据出境评估与禁止性规则留待后续建模，第40条属于第六章网络平台服务提供者义务，不在本专题范围内。</p>

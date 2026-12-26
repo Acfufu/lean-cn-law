@@ -35175,6 +35175,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NetworkData.GovernmentSystemSecurity.art17_established_iff
 #print axioms CnLaw.Semantics.NetworkData.GovernmentSystemSecurity.art17_exact
 #print axioms CnLaw.Semantics.NetworkData.GovernmentSystemSecurity.art17_negated_iff
+-- CnLaw.Semantics.Economic.NetworkData.IllegalDataActivities
+#print axioms CnLaw.Semantics.NetworkData.IllegalDataActivities.art8_edges
+#print axioms CnLaw.Semantics.NetworkData.IllegalDataActivities.art8_established_iff
+#print axioms CnLaw.Semantics.NetworkData.IllegalDataActivities.art8_exact
+#print axioms CnLaw.Semantics.NetworkData.IllegalDataActivities.art8_negated_iff
 -- CnLaw.Semantics.Economic.NetworkData.ImportantDataAssessment
 #print axioms CnLaw.Semantics.NetworkData.ImportantDataAssessment.and_eq_negated_iff
 #print axioms CnLaw.Semantics.NetworkData.ImportantDataAssessment.and_eq_undetermined_iff

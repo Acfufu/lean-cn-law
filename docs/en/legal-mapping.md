@@ -43385,6 +43385,18 @@ Trigger and compliance are tracked with `FactStatus`; specific e-government mana
 
 ---
 
+Module `CnLaw.Semantics.Economic.NetworkData.IllegalDataActivities`; namespace `CnLaw.Semantics.NetworkData.IllegalDataActivities`.
+
+This topic verifies Article 8(1) of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): the three enumerated prohibitions on using network data for illegal activities, illegally obtaining data, and illegally selling or providing data to others (excluding open-ended "other illegal network data processing activities" under "等非法网络数据处理活动" and Article 8(2)).
+
+| Check | Compliance rule | Main theorems |
+| --- | --- | --- |
+| Article 8(1) three enumerated prohibitions (illegal use, theft/illegal acquisition, illegal sale or provision) | Compliance requires all three not to occur (without excluding open-ended "other illegal network data processing activities"); any explicit occurrence is non-compliance; undetermined facts remain undetermined | `art8_exact`, `art8_established_iff`, `art8_negated_iff` |
+
+The three enumerated prohibitions in Article 8(1) are tracked with `FactStatus`; open-ended "other illegal network data processing activities" and Article 8(2) (specialized programs/tools and knowing support/assistance) are outside scope; illegality, acquisition method and sale/provision are external facts.
+
+---
+
 ## Identification, security governance, risk assessment and annual reporting for important data under the Regulations on Network Data Security Management
 
 The [Regulations on Network Data Security Management](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192949a1da4355d) (State Council Order No. 790, promulgated 2024-09-24, effective 2025-01-01, registered corpus ID `network_data_security_regulation`) Articles 28, 29(2), 30–33 and 62(4), (8). This topic has two modules: `CnLaw.Semantics.NetworkData.ImportantDataOversight` (`CnLaw/Semantics/Economic/NetworkData/ImportantDataOversight.lean`, Articles 28, 29(2) and 30) and `CnLaw.Semantics.NetworkData.ImportantDataAssessment` (`CnLaw/Semantics/Economic/NetworkData/ImportantDataAssessment.lean`, Articles 31–33 and 62(4), (8)).
