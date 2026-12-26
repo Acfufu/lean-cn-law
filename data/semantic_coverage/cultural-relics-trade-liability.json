@@ -1,0 +1,158 @@
+[
+  {
+    "law_id": "cn_04_004",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.donation_defect_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.restricted_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.collection_outcomes"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.restricted_negated_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.sales_licence_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.formation_without_operation"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.auction_licence_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.separation_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.formation_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.outside_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.business_outcomes"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.formation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.exclusive_tracks"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.revocation_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.pending_identity"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.unknown_turnover"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.ordinary_band"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.dealer_band"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.admissible_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.dealer_limits"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.enforcement_outcomes"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.fine_outcomes"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.band_outcome"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.unlicensed_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.unlicensed_band"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability",
+    "theorem": "CnLaw.Semantics.CulturalRelics.TradeLiability.permission_pending"
+  }
+]

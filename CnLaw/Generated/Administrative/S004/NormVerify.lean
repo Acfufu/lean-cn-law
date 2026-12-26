@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Administrative.CulturalRelics.Discovery
 import CnLaw.Semantics.Administrative.CulturalRelics.Protection
+import CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability
 import CnLawNational.N.Administrative.S004
 import CnLawNational.S.Administrative.S004
 
@@ -125,6 +126,28 @@ def NormSemanticsPilot.snapshot_cn_04_004 : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",67,0,"2","文物收藏单位以外的公民、组织收藏的前款文物可以依法流通。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.Protection"],"spans":[[0,27]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",69,0,"1","国家鼓励文物收藏单位以外的公民、组织将其收藏的文物捐赠给文物收藏单位或者出借给文物收藏单位展览和研究。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability"],"spans":[[0,50]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",69,0,"2","文物收藏单位应当尊重并按照捐赠人的意愿，对受赠的文物妥善收藏、保管和展示。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability"],"spans":[[0,36]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",69,0,"3","国家禁止出境的文物，不得转让、出租、抵押、质押给境外组织或者个人。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability"],"spans":[[0,32]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",70,0,"1","文物销售单位应当取得省、自治区、直辖市人民政府文物行政部门颁发的文物销售许可证。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability"],"spans":[[0,39]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",70,0,"2","文物销售单位不得从事文物拍卖经营活动，不得设立文物拍卖企业。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability"],"spans":[[0,29]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",71,0,"1","依法设立的拍卖企业经营文物拍卖的，应当取得省、自治区、直辖市人民政府文物行政部门颁发的文物拍卖许可证。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability"],"spans":[[0,50]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",71,0,"2","文物拍卖企业不得从事文物销售经营活动，不得设立文物销售单位。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability"],"spans":[[0,29]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",72,0,"1","文物行政部门的工作人员不得举办或者参与举办文物销售单位或者文物拍卖企业。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability"],"spans":[[0,35]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",72,0,"2","文物收藏单位及其工作人员不得举办或者参与举办文物销售单位或者文物拍卖企业。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability"],"spans":[[0,36]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",72,0,"3","禁止设立外商投资的文物销售单位或者文物拍卖企业。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability"],"spans":[[0,23]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",72,0,"4","除文物销售单位、文物拍卖企业外，其他单位或者个人不得从事文物商业经营活动。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability"],"spans":[[0,36]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",76,0,"1","拣选文物除供银行研究所必需的历史货币可以由中国人民银行留用外，应当移交当地文物行政部门。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.Discovery"],"spans":[[0,43]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",76,0,"1","移交拣选文物，应当给予合理补偿。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.Discovery"],"spans":[[0,15]],"unmappedClauses":[]}
@@ -132,6 +155,12 @@ def NormSemanticsPilot.snapshot_cn_04_004 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",76,0,"1","银行、冶炼厂、造纸厂以及废旧物资回收单位，应当与当地文物行政部门共同负责拣选掺杂在金银器和废旧物资中的文物。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.Discovery"],"spans":[[0,53]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",76,0,"1","银行、冶炼厂、造纸厂以及废旧物资回收单位，应当与当地文物行政部门共同负责拣选掺杂在金银器和废旧物资中的文物。拣选文物除供银行研究所必需的历史货币可以由中国人民银行留用外，应当移交当地文物行政部门。移交拣选文物，应当给予合理补偿。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.Discovery"],"spans":[[0,53],[54,97],[98,113]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",88,0,"1","买卖国家禁止买卖的文物或者将国家禁止出境的文物转让、出租、抵押、质押给境外组织或者个人的，由县级以上人民政府文物行政部门责令改正，没收违法所得、非法经营的文物；违法经营额五千元以上的，并处违法经营额二倍以上十倍以下的罚款；没有违法经营额或者违法经营额不足五千元的，并处一万元以上五万元以下的罚款。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability"],"spans":[[0,147]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",88,0,"2","文物销售单位、文物拍卖企业有前款规定的违法行为的，由县级以上人民政府文物行政部门没收违法所得、非法经营的文物；违法经营额三万元以上的，并处违法经营额二倍以上十倍以下的罚款；没有违法经营额或者违法经营额不足三万元的，并处五万元以上二十五万元以下的罚款；情节严重的，由原发证机关吊销许可证书。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability"],"spans":[[0,143]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",89,0,"1","未经许可擅自从事文物商业经营活动的，由县级以上人民政府文物行政部门责令改正，给予警告或者通报批评，没收违法所得、非法经营的文物；违法经营额三万元以上的，并处违法经营额二倍以上十倍以下的罚款；没有违法经营额或者违法经营额不足三万元的，并处五万元以上二十五万元以下的罚款。"],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability"],"spans":[[0,133]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_004","2024-11-08",91,0,"1","有下列行为之一的，由县级以上人民政府文物行政部门会同公安机关、海上执法机关追缴文物，给予警告；情节严重的，对单位处十万元以上三百万元以下的罚款，对个人处五千元以上五万元以下的罚款："],"owners":["CnLaw.Semantics.Administrative.CulturalRelics.Discovery"],"spans":[[0,90]],"unmappedClauses":[]}
 
@@ -481,4 +510,116 @@ def NormSemanticsPilot.snapshot_cn_04_004 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.CulturalRelics.Protection.art42ConsultClause
     CnLaw.Semantics.CulturalRelics.Protection.art42ConsultProjection
+    NormSemanticsPilot.snapshot_cn_04_004)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability","key":["cn_04_004","2024-11-08",70,0,"2","文物销售单位不得从事文物拍卖经营活动，不得设立文物拍卖企业。","List CnLaw.Semantics.CulturalRelics.TradeLiability.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art70p2
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art70p2Projection
+    NormSemanticsPilot.snapshot_cn_04_004)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability","key":["cn_04_004","2024-11-08",69,0,"2","文物收藏单位应当尊重并按照捐赠人的意愿，对受赠的文物妥善收藏、保管和展示。","List CnLaw.Semantics.CulturalRelics.TradeLiability.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art69p2
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art69p2Projection
+    NormSemanticsPilot.snapshot_cn_04_004)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability","key":["cn_04_004","2024-11-08",70,0,"1","文物销售单位应当取得省、自治区、直辖市人民政府文物行政部门颁发的文物销售许可证。","List CnLaw.Semantics.CulturalRelics.TradeLiability.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art70p1
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art70p1Projection
+    NormSemanticsPilot.snapshot_cn_04_004)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability","key":["cn_04_004","2024-11-08",71,0,"1","依法设立的拍卖企业经营文物拍卖的，应当取得省、自治区、直辖市人民政府文物行政部门颁发的文物拍卖许可证。","List CnLaw.Semantics.CulturalRelics.TradeLiability.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art71p1
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art71p1Projection
+    NormSemanticsPilot.snapshot_cn_04_004)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability","key":["cn_04_004","2024-11-08",72,0,"2","文物收藏单位及其工作人员不得举办或者参与举办文物销售单位或者文物拍卖企业。","List CnLaw.Semantics.CulturalRelics.TradeLiability.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art72p2
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art72p2Projection
+    NormSemanticsPilot.snapshot_cn_04_004)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability","key":["cn_04_004","2024-11-08",72,0,"3","禁止设立外商投资的文物销售单位或者文物拍卖企业。","List CnLaw.Semantics.CulturalRelics.TradeLiability.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art72p3
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art72p3Projection
+    NormSemanticsPilot.snapshot_cn_04_004)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability","key":["cn_04_004","2024-11-08",89,0,"1","未经许可擅自从事文物商业经营活动的，由县级以上人民政府文物行政部门责令改正，给予警告或者通报批评，没收违法所得、非法经营的文物；违法经营额三万元以上的，并处违法经营额二倍以上十倍以下的罚款；没有违法经营额或者违法经营额不足三万元的，并处五万元以上二十五万元以下的罚款。","List CnLaw.Semantics.CulturalRelics.TradeLiability.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art89p1
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art89p1Projection
+    NormSemanticsPilot.snapshot_cn_04_004)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability","key":["cn_04_004","2024-11-08",72,0,"4","除文物销售单位、文物拍卖企业外，其他单位或者个人不得从事文物商业经营活动。","List CnLaw.Semantics.CulturalRelics.TradeLiability.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art72p4
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art72p4Projection
+    NormSemanticsPilot.snapshot_cn_04_004)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability","key":["cn_04_004","2024-11-08",69,0,"3","国家禁止出境的文物，不得转让、出租、抵押、质押给境外组织或者个人。","List CnLaw.Semantics.CulturalRelics.TradeLiability.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art69p3
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art69p3Projection
+    NormSemanticsPilot.snapshot_cn_04_004)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability","key":["cn_04_004","2024-11-08",88,0,"2","文物销售单位、文物拍卖企业有前款规定的违法行为的，由县级以上人民政府文物行政部门没收违法所得、非法经营的文物；违法经营额三万元以上的，并处违法经营额二倍以上十倍以下的罚款；没有违法经营额或者违法经营额不足三万元的，并处五万元以上二十五万元以下的罚款；情节严重的，由原发证机关吊销许可证书。","List CnLaw.Semantics.CulturalRelics.TradeLiability.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art88p2
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art88p2Projection
+    NormSemanticsPilot.snapshot_cn_04_004)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability","key":["cn_04_004","2024-11-08",71,0,"2","文物拍卖企业不得从事文物销售经营活动，不得设立文物销售单位。","List CnLaw.Semantics.CulturalRelics.TradeLiability.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art71p2
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art71p2Projection
+    NormSemanticsPilot.snapshot_cn_04_004)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability","key":["cn_04_004","2024-11-08",72,0,"1","文物行政部门的工作人员不得举办或者参与举办文物销售单位或者文物拍卖企业。","List CnLaw.Semantics.CulturalRelics.TradeLiability.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art72p1
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art72p1Projection
+    NormSemanticsPilot.snapshot_cn_04_004)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability","key":["cn_04_004","2024-11-08",69,0,"1","国家鼓励文物收藏单位以外的公民、组织将其收藏的文物捐赠给文物收藏单位或者出借给文物收藏单位展览和研究。","List CnLaw.Semantics.CulturalRelics.TradeLiability.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art69p1
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art69p1Projection
+    NormSemanticsPilot.snapshot_cn_04_004)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CulturalRelics.TradeLiability","key":["cn_04_004","2024-11-08",88,0,"1","买卖国家禁止买卖的文物或者将国家禁止出境的文物转让、出租、抵押、质押给境外组织或者个人的，由县级以上人民政府文物行政部门责令改正，没收违法所得、非法经营的文物；违法经营额五千元以上的，并处违法经营额二倍以上十倍以下的罚款；没有违法经营额或者违法经营额不足五千元的，并处一万元以上五万元以下的罚款。","List CnLaw.Semantics.CulturalRelics.TradeLiability.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art88p1
+    CnLaw.Semantics.CulturalRelics.TradeLiability.art88p1Projection
     NormSemanticsPilot.snapshot_cn_04_004)
