@@ -1,0 +1,290 @@
+[
+  {
+    "law_id": "cn_03_022",
+    "article": "2",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions.applicableLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "3",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions.expressChoice_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "4",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions.mandatoryOverride_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "5",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions.publicOrderOverride_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "6",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions.multiRegionLaw_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "7",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions.limitationLaw_eq"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "8",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions.characterizationLaw_eq"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "9",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions.excludeRenvoi_eq"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "10",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions.partyProvisionDuty_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "10",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions.lawAfterAscertainment_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "51",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions.laterLawPriority_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "11",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus.rightCapacityLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "12",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus.capacityLaw_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "13",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus.declarationLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "14",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus.legalPersonLaw_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "14",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus.legalPersonHabitual_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "15",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus.personalityContentLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "16",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus.agencyLaw_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "16",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus.entrustedAgencyLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "17",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus.trustCandidates_none_mem_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "18",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus.arbitrationCandidates_none_mem_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "21",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations.marriageConditionsLaw_none_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "22",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations.marriageFormValid_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations.maritalStatusLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations.maritalPropertyLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations.parentChildCandidates_mem_none"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "26",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations.consensualDivorceLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations.litigationDivorceLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations.adoptionConditionsLaw_mem_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations.adoptionEffectLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations.adoptionDissolutionCandidates_mem_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "29",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations.maintenanceCandidates_mem_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "30",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations.guardianshipCandidates_mem_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "36",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.immovablePropertyLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "37",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.movablePropertyLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "38",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.transportedPropertyLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "39",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.securitiesCandidates_mem_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "40",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.pledgeLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "41",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.contractCandidates_none_mem_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "42",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.consumerContractLaw_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "43",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.laborContractLaw_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "44",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.tortLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "45",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.productLiabilityCandidates_switch_mem_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "46",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.personalityTortLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "47",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.unjustEnrichmentNegotiorumLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.ipOwnershipLaw_some_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "49",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.ipTransferCandidates_none_mem_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "50",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations",
+    "theorem": "CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations.ipInfringementLaw_iff"
+  }
+]

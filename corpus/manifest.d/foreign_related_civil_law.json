@@ -1,0 +1,19 @@
+{
+  "id": "foreign_related_civil_law",
+  "department": "CivilCommercial",
+  "local_file": "corpus/foreign_related_civil_law.md",
+  "lawrefbook_path": "",
+  "china_law_path": "法律/涉外民事关系法律适用法",
+  "source_url": "http://www.npc.gov.cn/c2/c10134/201905/t20190522_175816.html",
+  "title_zh": "中华人民共和国涉外民事关系法律适用法",
+  "title_en": "Law of the People's Republic of China on the Application of Law to Foreign-Related Civil Relations",
+  "norm_level": "nationalLaw",
+  "enacted_date": "2010-10-28",
+  "amended_date": "2010-10-28",
+  "effective_date": "2011-04-01",
+  "expected_start_article": 1,
+  "parent_law_id": null,
+  "sha256": "854748b8a6d93e48c6bf88e4207cb7adeda061be8d1cffb351dc4e204979fda9",
+  "bytes": 9039,
+  "lines": 137
+}
