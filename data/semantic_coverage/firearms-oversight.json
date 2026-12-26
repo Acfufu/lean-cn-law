@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_030",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.Oversight",
+    "theorem": "CnLaw.Semantics.FirearmsControl.Oversight.authority_roles"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.Oversight",
+    "theorem": "CnLaw.Semantics.FirearmsControl.Oversight.local_limits"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.Oversight",
+    "theorem": "CnLaw.Semantics.FirearmsControl.Oversight.county_boundary"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.Oversight",
+    "theorem": "CnLaw.Semantics.FirearmsControl.Oversight.inspection_limits"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.Oversight",
+    "theorem": "CnLaw.Semantics.FirearmsControl.Oversight.duty_without_power"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.Oversight",
+    "theorem": "CnLaw.Semantics.FirearmsControl.Oversight.local_overlap"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.Oversight",
+    "theorem": "CnLaw.Semantics.FirearmsControl.Oversight.jurisdiction_independent"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.Oversight",
+    "theorem": "CnLaw.Semantics.FirearmsControl.Oversight.mixed_business"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.Oversight",
+    "theorem": "CnLaw.Semantics.FirearmsControl.Oversight.seller_cases"
+  }
+]
