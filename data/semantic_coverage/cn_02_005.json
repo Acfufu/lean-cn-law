@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_02_005",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.domestic_iff"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.domestic_sources"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.consensus_iff"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.exclusion_iff"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.overseas_iff"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.overseas_scope"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.pending_iff"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.settlement_pending"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.settlement_boundary"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.no_rule_iff"
+  }
+]
