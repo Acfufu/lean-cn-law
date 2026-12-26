@@ -40,8 +40,8 @@
 
 | 条款 | 模型与定理 | 法定要件、边界与说明 |
 | --- | --- | --- |
-| 第 15 条 | `tempStayRules`、`art15_temp_stay_iff`、`art15_boundary_witnesses` | 常住地市、县以外城市非旅店暂住满 3 日以上（2 日不触发、3 日触发）须申报暂住登记并离开前注销；暂住旅店一律由旅店随时登记；常住地市、县以内及以外农村非旅店暂住免办暂住登记。 |
-| 第 16 条 | `exceedsThreeCalendarMonths`、`extendedPrivateStayDuties`、`art16_three_month_threshold`、`art16_return_duty_iff`、`art16_calendar_boundary_witnesses` | 因私外出暂住严格超过三个自然月（如 1958-01-31 至 1958-04-30 尚未超过，1958-05-01 超过）须申请延期或办理迁移；既无延期理由又无迁移条件时应返回常住地。 |
+| 第 15 条 | `tempStayRules`、`art15_temp_stay_iff`、`art15_boundary_witnesses`、`ordinaryStayDelays`、`art15_delay_status_iff`、`art15_delays_iff`、`art15_delay_examples` | 常住地市、县以外城市非旅店暂住满 3 日以上（2 日不触发、3 日触发）须申报暂住登记并离开前申报注销；暂住旅店一律由旅店随时登记；常住地市、县以内及以外农村非旅店暂住免办暂住登记。 |
+| 第 16 条 | `exceedsThreeCalendarMonths`、`extendedPrivateStayDuties`、`art16_three_month_threshold`、`art16_return_duty_iff`、`art16_calendar_boundary_witnesses`、`privateStayOutstanding`、`art16_missing_date`、`art16_outstanding_iff`、`art16_return_gap_negated_iff`、`art16_hotel_return`、`art16_timely_stay_still_outstanding`、`art16_outstanding_examples` | 因私外出暂住严格超过三个自然月（如 1958-01-31 至 1958-04-30 尚未超过，1958-05-01 超过）须申请延期或办理迁移；既无延期理由又无迁移条件时应返回常住地。 |
 | 第 17 条 | `changeOrCorrectionRules`、`art17_rules_iff` | 内容需变更或更正时由户主或本人申报；机关须经审查属实方予变更更正；认为必要时可向申请人索取有关证明，三项后果彼此独立。 |
 | 第 18 条 | `nameChangeEligible`、`art18_name_change_iff`、`art18_age_boundary` | 未满 18 周岁需要变更姓名的，本人、父母或收养人均可申请；满 18 周岁以上只能由本人申请（17 周岁与 18 周岁为精确分界）。 |
 | 第 19 条 | `householdChangeDeclarationDuty`、`art19_change_duty_iff` | 结婚、离婚、收养、认领、分户、并户、失踪、寻回或其他事由实际引起户口变动时，由户主或本人申报变更登记。 |
@@ -50,3 +50,11 @@
 | 第 22 条 | `documentFormAuthority`、`costFeePaymentDuty`、`art22_authority_and_fee_iff` | 公安部统一制定户口簿、册、表格、证件式样，省、自治区、直辖市公安机关统筹印制；公民领取户口簿和迁移证应缴纳工本费。 |
 | 第 23 条 | `separateMeasuresAuthority`、`art23_separate_measures_iff` | 民族自治地方的自治机关根据本条例精神并结合当地具体情况，可以制定单行办法。 |
 | 第 24 条 | `regulationInForceOn`、`art24_commencement_boundary` | 本条例自 1958 年 1 月 9 日公布之日起施行；1958-01-08 否定、1958-01-09 成立、非法日期否定、日期缺失待核。 |
+
+#### 暂住登记按时办完，因私外出超过三个月还要办什么？
+
+[《中华人民共和国户口登记条例》第 15、16、24 条（潜江市政府转载自国家法律法规数据库）](https://www.hbqj.gov.cn/hkz/zfxxgk/fdzdgknr/gysyjs_34501/hjgl_36244/202604/t20260421_5918625.html)适用本专题固定的 [1958 年 1 月 9 日公布施行文本](https://henanrd.gov.cn/2024/07-30/198856.html)。以下核对申报与返回事实，不判断审批结果、处罚或救济。 两组记录须对应同一公民的同次行程。依第 2 条另核现役军人登记及外国人、无国籍人员适用规则，申报主体及受理机关也须另核。
+
+- 第 15 条第 1 款前句由 `art15DelayBinding` 分别核对两次申报。公民在常住地市、县外的城市非旅店暂住五日，暂住地户主或本人应在三日以内向户口登记机关申报。第三日仍及时，第四日才申报则迟延。申报注销须早于离开，以申报时点为准，机关办结可能更晚。同时发生不符合“离开前”，仅知同日而先后不明时传入 `none`。申报日序从 1 起，日序为 0 或缺件时相应时间事实待核。普通登记义务明确不适用时，即使缺件，两项迟延也都为否。第 1 款后句和第 2 款的旅店登记、区域免办与旅店例外沿用 `tempStayRules`，普通迟延为否不能证明旅店已履行登记义务。
+- 第 16 条由 `art16OutstandingBinding` 按因私离开常住地的时长核对。离开日或核查日缺失时，是否超期待核。若于 2024 年 11 月 30 日离开，模型按公历加三个月并截至月末，至 2025 年 2 月 28 日恰满三个月。即使途中五日暂住手续按时办妥，3 月 1 日仍已超期。向户口登记机关申请延长时间或办理迁移手续，任一已办即排除“两者均未办”，一项未办、另一项待核则结果待核。若既无延期理由又无迁移条件，已申请仍应返回常住地。无迁移条件且未返回时，理由未明则“应返回而未返回”待核。已返回即排除该项。模型不裁断返回能否替代手续。
+- 复现时运行 `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_04_001 --articles 15 16`，对照第 15 条三条和第 16 条两条原投影。运行 `lake env lean CnLaw/Semantics/Administrative/PublicServices/HouseholdRegistrationStayAndChanges.lean` 检验上表定理与算例。

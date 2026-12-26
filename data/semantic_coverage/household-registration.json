@@ -91,9 +91,21 @@
   },
   {
     "law_id": "cn_04_001",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges.art15_delays_iff"
+  },
+  {
+    "law_id": "cn_04_001",
     "article": "16",
     "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges",
     "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges.art16_return_duty_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges.art16_outstanding_iff"
   },
   {
     "law_id": "cn_04_001",

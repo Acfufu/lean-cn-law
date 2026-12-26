@@ -173,6 +173,168 @@ theorem art16_calendar_boundary_witnesses :
       .established .negated = (.established, .negated) := by
   decide
 
+/-! ## 第 15、16 条：暂住期间的履行核对 -/
+
+/-- 第 15 条第 1 款普通登记路径上，分别核对申报是否迟于第三日、申报注销是否未先于离开。
+申报日按已核定的暂住日序（第一日为 1）输入，0 或缺失时日序待核。申报注销、离开采用同一时间轴的
+事件时点，允许同日先后。仅核对暂住地户主或本人向登记机关办理的记录，不从缺件推定未办。 -/
+@[legal_model] def ordinaryStayDelays (area : TempStayArea) (days : Nat) (hotel : FactStatus)
+    (reportDay : Option Nat) (cancelAndLeave : Option (Nat × Nat)) : FactStatus × FactStatus :=
+  let duty := (tempStayRules area days hotel).1
+  let lateReport : FactStatus := match reportDay with
+    | none | some 0 => .undetermined
+    | some (n + 1) => .ofBool (decide (3 < n + 1))
+  let lateCancellation : FactStatus := match cancelAndLeave with
+    | none => .undetermined
+    | some (cancel, leave) => .ofBool (decide (leave ≤ cancel))
+  (duty.and lateReport, duty.and lateCancellation)
+
+@[legal_model] def art15DelayBinding : LegalModel (TempStayArea → Nat → FactStatus →
+    Option Nat → Option (Nat × Nat) → FactStatus × FactStatus) :=
+  LegalModel.literal art15Binding.reading.source
+    "普通暂住申报第三日仍在限内，申报注销必须早于离开。"
+    "分别核查两个迟延事实。否定也可能源于普通登记义务不适用，不证明旅店已登记。"
+    ordinaryStayDelays
+    (methods := [.literal, .systematic])
+    (supporting := art15Binding.reading.supporting)
+    (externalFacts := ["地域、暂住日数、旅店属性、暂住地户主或本人向登记机关申报的日序、申报注销与离开的可比时点。"])
+
+/-- 任意两项记录下，各项迟延分别刻画肯定与否定。义务不适用时，即使缺件也排除迟延。 -/
+theorem art15_delay_status_iff (area : TempStayArea) (days : Nat) (hotel : FactStatus)
+    (report : Option Nat) (events : Option (Nat × Nat)) :
+    let delays := ordinaryStayDelays area days hotel report events
+    let required := area = .outsideHomeCityCountyUrban ∧ 3 ≤ days ∧ hotel = .negated
+    let excluded := area = .withinHomeCityCounty ∨ area = .outsideHomeCityCountyRural ∨
+      days < 3 ∨ hotel = .established
+    ((delays.1 = .established ↔ required ∧ (match report with
+      | none => False | some n => 3 < n)) ∧
+     (delays.1 = .negated ↔ excluded ∨ (match report with
+      | none => False | some n => 0 < n ∧ n ≤ 3))) ∧
+    ((delays.2 = .established ↔ required ∧ (match events with
+      | none => False | some e => e.2 ≤ e.1)) ∧
+     (delays.2 = .negated ↔ excluded ∨ (match events with
+      | none => False | some e => e.1 < e.2))) := by
+  have duty := art15_temp_stay_iff area days hotel
+  constructor
+  · cases report with
+    | none => simp [ordinaryStayDelays, FactStatus.and_eq_established_iff,
+        FactStatus.and_eq_negated_iff, duty.2.1]
+    | some n =>
+      cases n <;> simp [ordinaryStayDelays, FactStatus.and_eq_established_iff,
+        FactStatus.and_eq_negated_iff, duty.1, duty.2.1,
+        FactStatus.ofBool_eq_established_iff, FactStatus.ofBool_eq_negated_iff]
+  · cases events <;> simp [ordinaryStayDelays, FactStatus.and_eq_established_iff,
+      FactStatus.and_eq_negated_iff, duty.1, duty.2.1,
+      FactStatus.ofBool_eq_established_iff, FactStatus.ofBool_eq_negated_iff]
+
+theorem art15_delays_iff (area : TempStayArea) (days : Nat) (hotel : FactStatus)
+    (report cancel leave : Nat) :
+    let delays := ordinaryStayDelays area days hotel (some report) (some (cancel, leave))
+    (delays.1 = .established ↔
+      area = .outsideHomeCityCountyUrban ∧ 3 ≤ days ∧ hotel = .negated ∧ 3 < report) ∧
+    (delays.2 = .established ↔
+      area = .outsideHomeCityCountyUrban ∧ 3 ≤ days ∧ hotel = .negated ∧ leave ≤ cancel) := by
+  have h := art15_delay_status_iff area days hotel (some report) (some (cancel, leave))
+  simpa only [and_assoc] using And.intro h.1.1 h.2.1
+
+example : ordinaryStayDelays .outsideHomeCityCountyUrban 5 .negated (some 0) (some (8, 9)) =
+      (.undetermined, .negated) := by decide
+
+theorem art15_delay_examples :
+    ordinaryStayDelays .outsideHomeCityCountyUrban 5 .negated (some 3) (some (8, 9)) =
+      (.negated, .negated) ∧
+    ordinaryStayDelays .outsideHomeCityCountyUrban 5 .negated (some 4) (some (8, 9)) =
+      (.established, .negated) ∧
+    ordinaryStayDelays .outsideHomeCityCountyUrban 5 .negated none (some (9, 9)) =
+      (.undetermined, .established) ∧
+    ordinaryStayDelays .outsideHomeCityCountyUrban 5 .undetermined (some 4) none =
+      (.undetermined, .undetermined) ∧
+    ordinaryStayDelays .outsideHomeCityCountyRural 5 .negated none none =
+      (.negated, .negated) := by decide
+
+/-- 第 16 条两个分句分别核对。第一项问触发后是否两种手续均未办，第二项问
+有返回义务而尚未返回是否成立。申请与获准分开，两个结果不裁断返回能否替代手续。 -/
+@[legal_model] def privateStayOutstanding (priv : FactStatus) (dep chk : Option Ymd)
+    (reason eligible applied migrated returned : FactStatus) : FactStatus × FactStatus :=
+  let duties := extendedPrivateStayDuties priv dep chk reason eligible
+  (duties.1.and (applied.or migrated).not, duties.2.and returned.not)
+
+@[legal_model] def art16OutstandingBinding : LegalModel (FactStatus → Option Ymd → Option Ymd →
+    FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
+  LegalModel.literal art16Binding.reading.source
+    "核查因私超期后的择一手续与双无条件下的返回情况。"
+    "任一手续已办即排除两者均未办。申请延期不等于具有延期理由，也不直接排除返回义务。"
+    privateStayOutstanding
+    (externalFacts := ["因私事由、离开与核查日期、延期理由、迁移条件、向户口登记机关申请延期或办理迁移手续及返回常住地的记录。"])
+
+theorem art16_missing_date (dep chk : Option Ymd) (missing : dep = none ∨ chk = none) :
+    exceedsThreeCalendarMonths dep chk = .undetermined := by
+  rcases missing with rfl | rfl
+  · rfl
+  · cases dep <;> rfl
+
+theorem art16_outstanding_iff (priv : FactStatus) (dep chk : Option Ymd)
+    (reason eligible applied migrated returned : FactStatus) :
+    let gaps := privateStayOutstanding priv dep chk reason eligible applied migrated returned
+    (gaps.1 = .established ↔ priv = .established ∧
+      exceedsThreeCalendarMonths dep chk = .established ∧ applied = .negated ∧ migrated = .negated) ∧
+    (gaps.1 = .negated ↔ priv = .negated ∨
+      exceedsThreeCalendarMonths dep chk = .negated ∨ applied = .established ∨ migrated = .established) ∧
+    (gaps.2 = .established ↔ priv = .established ∧
+      exceedsThreeCalendarMonths dep chk = .established ∧ reason = .negated ∧
+      eligible = .negated ∧ returned = .negated) := by
+  simp [privateStayOutstanding, extendedPrivateStayDuties, FactStatus.and_eq_established_iff,
+    FactStatus.and_eq_negated_iff, FactStatus.not_eq_negated_iff, FactStatus.not_eq_established_iff,
+    FactStatus.or_eq_negated_iff, FactStatus.or_eq_established_iff, and_assoc, or_assoc]
+
+/-- 已返回即可排除“应返回而未返回”，即便延期理由或迁移条件仍待核。 -/
+theorem art16_return_gap_negated_iff (priv : FactStatus) (dep chk : Option Ymd)
+    (reason eligible applied migrated returned : FactStatus) :
+    (privateStayOutstanding priv dep chk reason eligible applied migrated returned).2 = .negated ↔
+      priv = .negated ∨ exceedsThreeCalendarMonths dep chk = .negated ∨
+      reason = .established ∨ eligible = .established ∨ returned = .established := by
+  simp [privateStayOutstanding, FactStatus.and_eq_negated_iff, FactStatus.not_eq_negated_iff,
+    (art16_return_duty_iff priv dep chk reason eligible).2, or_assoc]
+
+/-- 即使旅店路径排除普通申报迟延，因私超期且双无时仍须独立核对是否返回。 -/
+theorem art16_hotel_return (area : TempStayArea) (days : Nat) (report : Option Nat)
+    (events : Option (Nat × Nat)) (dep chk : Option Ymd) (applied migrated : FactStatus)
+    (over : exceedsThreeCalendarMonths dep chk = .established) :
+    ordinaryStayDelays area days .established report events = (.negated, .negated) ∧
+    (privateStayOutstanding .established dep chk .negated .negated applied migrated
+      .negated).2 = .established := by
+  constructor
+  · have h := (art15_temp_stay_iff area days .established).2.1.mpr (.inr (.inr (.inr rfl)))
+    simp [ordinaryStayDelays, h, FactStatus.and]
+  · exact (art16_outstanding_iff _ _ _ _ _ _ _ _).2.2.mpr ⟨rfl, over, rfl, rfl, rfl⟩
+
+/-- 第三日申报并在离开前申报注销，仍不能代替因私超期后的两种手续之一。 -/
+theorem art16_timely_stay_still_outstanding (days cancel leave : Nat)
+    (dep chk : Option Ymd) (reason eligible returned : FactStatus)
+    (longEnough : 3 ≤ days) (before : cancel < leave)
+    (over : exceedsThreeCalendarMonths dep chk = .established) :
+    ordinaryStayDelays .outsideHomeCityCountyUrban days .negated (some 3) (some (cancel, leave)) =
+      (.negated, .negated) ∧
+    (privateStayOutstanding .established dep chk reason eligible .negated .negated
+      returned).1 = .established := by
+  constructor
+  · have h := (art15_temp_stay_iff .outsideHomeCityCountyUrban days .negated).1.mpr
+      ⟨rfl, longEnough, rfl⟩
+    simp [ordinaryStayDelays, h, Nat.not_le.mpr before, FactStatus.ofBool, FactStatus.and]
+  · exact (art16_outstanding_iff _ _ _ _ _ _ _ _).1.mpr ⟨rfl, over, rfl, rfl⟩
+
+theorem art16_outstanding_examples :
+    privateStayOutstanding .established (some ⟨2024, 11, 30⟩) (some ⟨2025, 2, 28⟩)
+      .negated .negated .negated .negated .negated = (.negated, .negated) ∧
+    privateStayOutstanding .established (some ⟨2024, 11, 30⟩) (some ⟨2025, 3, 1⟩)
+      .negated .negated .established .undetermined .negated = (.negated, .established) ∧
+    privateStayOutstanding .established (some ⟨2024, 11, 30⟩) (some ⟨2025, 3, 1⟩)
+      .undetermined .established .negated .established .negated = (.negated, .negated) ∧
+    privateStayOutstanding .established (some ⟨2024, 11, 30⟩) (some ⟨2025, 3, 1⟩)
+      .undetermined .negated .negated .negated .negated = (.established, .undetermined) ∧
+    privateStayOutstanding .established none (some ⟨2025, 3, 1⟩)
+      .negated .negated .negated .negated .negated = (.undetermined, .undetermined) := by decide
+
 /-! ## 第 17 条：户口内容变更更正申报、审查属实办理与必要证明索取权 -/
 
 @[legal_model, legal_non_action] inductive ChangeNeed where
