@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_05_003",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Statistics.EnforcementReview",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.EnforcementReview.priority"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Statistics.EnforcementReview",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.EnforcementReview.national_scope"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Statistics.EnforcementReview",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.EnforcementReview.local_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Statistics.EnforcementReview",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.EnforcementReview.local_pending_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Statistics.EnforcementReview",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.EnforcementReview.organizer_identity"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Statistics.EnforcementReview",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.EnforcementReview.partial_origin"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Statistics.EnforcementReview",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.EnforcementReview.concurrent_grounds"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.Statistics.EnforcementReview",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.EnforcementReview.options_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.Statistics.EnforcementReview",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.EnforcementReview.outside_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.Statistics.EnforcementReview",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.EnforcementReview.pending_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.Statistics.EnforcementReview",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.EnforcementReview.partial_issuer"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.Statistics.EnforcementReview",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.EnforcementReview.decision_controls"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.Statistics.EnforcementReview",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.EnforcementReview.covered_iff"
+  }
+]
