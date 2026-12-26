@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Social.MilitaryInsurance.Benefits
 import CnLaw.Semantics.Social.MilitaryInsurance.Medical
+import CnLaw.Semantics.Social.MilitaryInsurance.Recovery
 import CnLawNational.N.Social.S021
 import CnLawNational.S.Social.S021
 
@@ -54,6 +55,16 @@ def NormSemanticsPilot.snapshot_cn_06_021 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_06_021","2012-04-27",32,0,"1","军人应当缴纳的保险费，由其所在单位代扣代缴。"],"owners":["CnLaw.Semantics.Social.MilitaryInsurance.Medical"],"spans":[[0,21]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_06_021","2012-04-27",32,0,"2","随军未就业的军人配偶应当缴纳的保险费，由军人所在单位代扣代缴。"],"owners":["CnLaw.Semantics.Social.MilitaryInsurance.Medical"],"spans":[[0,30]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_021","2012-04-27",37,0,"1","任何单位和个人不得贪污、侵占、挪用，不得变更支出项目、扩大支出范围或者改变支出标准。"],"owners":["CnLaw.Semantics.Social.MilitaryInsurance.Recovery"],"spans":[[0,41]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_021","2012-04-27",37,0,"1","军人保险基金应当专款专用，按照规定的项目、范围和标准支出"],"owners":["CnLaw.Semantics.Social.MilitaryInsurance.Recovery"],"spans":[[0,28]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_021","2012-04-27",46,0,"1","贪污、侵占、挪用军人保险基金的，由军队后勤（联勤）机关责令限期退回，对直接负责的主管人员和其他直接责任人员依法给予处分。"],"owners":["CnLaw.Semantics.Social.MilitaryInsurance.Recovery"],"spans":[[0,59]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_021","2012-04-27",47,0,"1","以欺诈、伪造证明材料等手段骗取军人保险待遇的，由军队后勤（联勤）机关和社会保险行政部门责令限期退回，并依法给予处分。"],"owners":["CnLaw.Semantics.Social.MilitaryInsurance.Recovery"],"spans":[[0,57]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_021","2012-04-27",48,0,"1","违反本法规定，构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Social.MilitaryInsurance.Recovery"],"spans":[[0,21]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_06_021","2012-04-27",49,0,"1","军人退出现役后参加失业保险的，其服现役年限视同失业保险缴费年限，与入伍前和退出现役后参加失业保险的缴费年限合并计算。"],"owners":["CnLaw.Semantics.Social.MilitaryInsurance.Benefits"],"spans":[[0,57]],"unmappedClauses":[]}
 
@@ -183,4 +194,44 @@ def NormSemanticsPilot.snapshot_cn_06_021 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.MilitaryInsurance.nvArt23P1R1Model
     CnLaw.Semantics.MilitaryInsurance.nvArt23P1R1Projection
+    NormSemanticsPilot.snapshot_cn_06_021)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.MilitaryInsurance.Recovery","key":["cn_06_021","2012-04-27",37,0,"1","任何单位和个人不得贪污、侵占、挪用，不得变更支出项目、扩大支出范围或者改变支出标准。","List CnLaw.Semantics.MilitaryInsurance.Recovery.Ban","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.MilitaryInsurance.Recovery.bans
+    CnLaw.Semantics.MilitaryInsurance.Recovery.banProjection
+    NormSemanticsPilot.snapshot_cn_06_021)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.MilitaryInsurance.Recovery","key":["cn_06_021","2012-04-27",46,0,"1","贪污、侵占、挪用军人保险基金的，由军队后勤（联勤）机关责令限期退回，对直接负责的主管人员和其他直接责任人员依法给予处分。","List CnLaw.Semantics.MilitaryInsurance.Recovery.Effect","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.MilitaryInsurance.Recovery.fundEffects
+    CnLaw.Semantics.MilitaryInsurance.Recovery.fundProjection
+    NormSemanticsPilot.snapshot_cn_06_021)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.MilitaryInsurance.Recovery","key":["cn_06_021","2012-04-27",47,0,"1","以欺诈、伪造证明材料等手段骗取军人保险待遇的，由军队后勤（联勤）机关和社会保险行政部门责令限期退回，并依法给予处分。","List CnLaw.Semantics.MilitaryInsurance.Recovery.Effect","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.MilitaryInsurance.Recovery.benefitEffects
+    CnLaw.Semantics.MilitaryInsurance.Recovery.benefitProjection
+    NormSemanticsPilot.snapshot_cn_06_021)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.MilitaryInsurance.Recovery","key":["cn_06_021","2012-04-27",48,0,"1","违反本法规定，构成犯罪的，依法追究刑事责任。","List CnLaw.Semantics.MilitaryInsurance.Recovery.Effect","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.MilitaryInsurance.Recovery.criminalEffects
+    CnLaw.Semantics.MilitaryInsurance.Recovery.criminalProjection
+    NormSemanticsPilot.snapshot_cn_06_021)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.MilitaryInsurance.Recovery","key":["cn_06_021","2012-04-27",37,0,"1","军人保险基金应当专款专用，按照规定的项目、范围和标准支出","List CnLaw.Semantics.MilitaryInsurance.Recovery.Check","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.MilitaryInsurance.Recovery.requirements
+    CnLaw.Semantics.MilitaryInsurance.Recovery.requirementProjection
     NormSemanticsPilot.snapshot_cn_06_021)
