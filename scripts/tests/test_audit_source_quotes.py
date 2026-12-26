@@ -476,6 +476,125 @@ class AuditSourceQuotesTest(unittest.TestCase):
             self.assertEqual(rc3, 2)
             self.assertIn("simulated base read failure", err3.getvalue())
 
+    def test_check_topic_cli_modes_and_mutual_exclusion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = io.StringIO()
+            with (
+                patch.object(audit, "check_new_quotes") as check_new,
+                patch.object(audit, "audit_offline") as audit_offline,
+                redirect_stdout(out),
+            ):
+                rc = audit.main(["--check-topic", "--root", str(root)])
+            self.assertEqual(rc, 0)
+            self.assertIn("skipped (no --base provided; push/main mode)", out.getvalue())
+            check_new.assert_not_called()
+            audit_offline.assert_not_called()
+
+            # Explicit empty --base must fail closed (exit 2), never silently skip.
+            err = io.StringIO()
+            with redirect_stdout(io.StringIO()), redirect_stderr(err):
+                rc_empty = audit.main(["--check-topic", "--base", "", "--root", str(root)])
+            self.assertEqual(rc_empty, 2)
+            self.assertTrue(err.getvalue().strip())
+
+            # Backward compatibility: --check-new without --base defaults to origin/main.
+            with patch.object(audit, "check_new_quotes", return_value=0) as check_new_compat:
+                self.assertEqual(audit.main(["--check-new", "--root", str(root)]), 0)
+            check_new_compat.assert_called_once_with(root, "origin/main")
+
+            # Mutually exclusive mode flags and misplaced --base exit with argparse error (2).
+            for bad_argv in (
+                ["--check-new", "--check-topic"],
+                ["--mirror", str(root), "--check-topic"],
+                ["--mirror", str(root), "--check-new"],
+                ["--base", "origin/main"],
+            ):
+                with self.subTest(argv=bad_argv), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exc:
+                    audit.main(bad_argv)
+                self.assertEqual(exc.exception.code, 2)
+
+    def test_check_topic_on_shallow_pr_merge_checkout_passes_clean_and_blocks_new_bad_quote(self):
+        """Simulate GitHub Actions fetch-depth: 2 PR merge (HEAD^1 base, HEAD^2 PR head)."""
+        stack = self._patch_fake_env()
+        for p in stack:
+            p.start()
+            self.addCleanup(p.stop)
+
+        good_line = '⟨.registered "cn_02_043", "2025-06-01", 23, "1"⟩, "第一款原文内容。"'
+        legacy_bad = '⟨.registered "cn_02_043", "2025-06-01", 23, "1"⟩, "历史存量错引文"'
+        new_bad = '⟨.registered "cn_02_043", "2025-06-01", 23, "2"⟩, "本PR新增错引文"'
+
+        with tempfile.TemporaryDirectory() as tmp:
+            origin = Path(tmp) / "origin"
+            origin.mkdir()
+            self._init_temp_git_repo(origin)
+            (origin / "docs").mkdir(parents=True, exist_ok=True)
+            (origin / "docs/notes.md").write_text("base\n", encoding="utf-8", newline="\n")
+            (origin / "CnLaw/Semantics/Legacy.lean").write_text(legacy_bad + "\n", encoding="utf-8", newline="\n")
+            (origin / "CnLaw/Semantics/Topic.lean").write_text(good_line + "\n", encoding="utf-8", newline="\n")
+            self._git_commit_all(origin, "base commit")
+            base_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=origin, text=True).strip()
+
+            def make_shallow_pr_clone(name: str, edit_fn) -> Path:
+                subprocess.run(["git", "checkout", "-q", "-B", name, base_sha], cwd=origin, check=True)
+                edit_fn(origin)
+                self._git_commit_all(origin, f"pr {name}")
+                pr_head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=origin, text=True).strip()
+                tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=origin, text=True).strip()
+                merge_sha = subprocess.check_output(
+                    [
+                        "git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                        "-c", "commit.gpgSign=false", "commit-tree", tree, "-p", base_sha, "-p", pr_head,
+                        "-m", f"merge {name}",
+                    ],
+                    cwd=origin, text=True,
+                ).strip()
+                subprocess.run(["git", "update-ref", f"refs/heads/merge-{name}", merge_sha], cwd=origin, check=True)
+                shallow = Path(tmp) / f"shallow-{name}"
+                subprocess.run(
+                    ["git", "clone", "-q", "--depth=2", "--branch", f"merge-{name}", f"file://{origin}", str(shallow)],
+                    check=True,
+                )
+                return shallow
+
+            # 1) No .lean diff -> fast skip, exit 0
+            shallow_docs = make_shallow_pr_clone(
+                "docs-only",
+                lambda r: (r / "docs/notes.md").write_text("updated\n", encoding="utf-8", newline="\n"),
+            )
+            out1 = io.StringIO()
+            with redirect_stdout(out1):
+                rc1 = audit.main(["--check-topic", "--base", "HEAD^1", "--root", str(shallow_docs)])
+            self.assertEqual(rc1, 0, out1.getvalue())
+            self.assertIn("no committed CnLaw/CnLawNormVerify .lean changes (skip)", out1.getvalue())
+
+            # 2) Clean .lean edit + grandfathered bad quote untouched -> exit 0
+            shallow_clean = make_shallow_pr_clone(
+                "clean-lean",
+                lambda r: (r / "CnLaw/Semantics/Topic.lean").write_text(
+                    "-- comment\n" + good_line + "\n", encoding="utf-8", newline="\n"
+                ),
+            )
+            out2 = io.StringIO()
+            with redirect_stdout(out2):
+                rc2 = audit.main(["--check-topic", "--base", "HEAD^1", "--root", str(shallow_clean)])
+            self.assertEqual(rc2, 0, out2.getvalue())
+            self.assertIn("new quote-mismatch=0", out2.getvalue())
+
+            # 3) New non-verbatim quote added -> fail closed with exit 1
+            shallow_bad = make_shallow_pr_clone(
+                "bad-lean",
+                lambda r: (r / "CnLaw/Semantics/Topic.lean").write_text(
+                    good_line + "\n" + new_bad + "\n", encoding="utf-8", newline="\n"
+                ),
+            )
+            out3 = io.StringIO()
+            with redirect_stdout(out3):
+                rc3 = audit.main(["--check-topic", "--base", "HEAD^1", "--root", str(shallow_bad)])
+            self.assertEqual(rc3, 1, out3.getvalue())
+            self.assertIn("[new-quote-mismatch]", out3.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

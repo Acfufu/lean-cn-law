@@ -733,6 +733,25 @@ def check_semantic_evidence(root: Path, base_sha: str, path: Path) -> CheckResul
         return CheckResult("semantic_crosscheck_author", "FAIL", f"Cannot replay supplied evidence: {exc}")
 
 
+def _parse_verify_all_source_quote_status(output: str) -> tuple[str | None, list[str]]:
+    """Infer audit_source_quotes result from full verify_all output to avoid double execution."""
+    lines = output.splitlines()
+    sq_items = [
+        ln[:220] for ln in lines
+        if ln.startswith(("[new-quote-mismatch]", "[source-error]"))
+    ]
+    if sq_items:
+        return "FAIL", sq_items[:12]
+    for ln in lines:
+        if (
+            ln.startswith("Offline source-quote check on ")
+            and "new quote-mismatch=0" in ln
+            and "source-error=0" in ln
+        ) or ln.startswith("Offline source-quote check: no committed "):
+            return "PASS", []
+    return None, []
+
+
 def run_preflight(
     root: Path,
     base: str,
@@ -777,6 +796,8 @@ def run_preflight(
 
     # 3. verify_all (full or fast topic subset)
     hotspot_args = ["--allow-hotspots"] if allow_hotspots else []
+    verify_all_rc = 0
+    verify_all_out = ""
     if fast:
         rc1, _ = _run_subprocess(
             [py, "scripts/verify_all.py", "--stage", "topic", "--base", base_sha, *hotspot_args], root
@@ -792,12 +813,14 @@ def run_preflight(
             )
         )
     else:
-        rc, _ = _run_subprocess([py, "scripts/verify_all.py", "--base", base_sha, *hotspot_args], root)
+        verify_all_rc, verify_all_out = _run_subprocess(
+            [py, "scripts/verify_all.py", "--base", base_sha, *hotspot_args], root
+        )
         results.append(
             CheckResult(
                 "verify_all",
-                "PASS" if rc == 0 else "FAIL",
-                "Full verify_all.py passed" if rc == 0 else f"verify_all.py failed (exit {rc})",
+                "PASS" if verify_all_rc == 0 else "FAIL",
+                "Full verify_all.py passed" if verify_all_rc == 0 else f"verify_all.py failed (exit {verify_all_rc})",
             )
         )
 
@@ -837,26 +860,53 @@ def run_preflight(
         p for p in changes["committed"]
         if p.endswith(".lean") and p.startswith(("CnLaw/", "CnLawNormVerify/"))
     ]
-    if committed_lean_sources:
-        rc_sq, sq_out = _run_subprocess(
-            [py, "scripts/verification/audit_source_quotes.py", "--check-new", "--base", base_sha], root
-        )
-        sq_items = [
-            ln[:220] for ln in sq_out.splitlines()
-            if ln.startswith("[new-quote-mismatch]") or ln.startswith("[source-error]")
-        ]
+    if not committed_lean_sources:
+        results.append(CheckResult("source_quote_fidelity", "SKIP", "No committed CnLaw/CnLawNormVerify .lean changes"))
+    elif not fast and verify_all_rc == 0:
         results.append(
             CheckResult(
                 "source_quote_fidelity",
-                "PASS" if rc_sq == 0 else "FAIL",
-                "No newly introduced non-verbatim SourceText quotations vs base corpus"
-                if rc_sq == 0
-                else f"New non-verbatim quotation(s) or source resolution failure (exit {rc_sq})",
-                sq_items[:12],
+                "PASS",
+                "Verified via full verify_all.py checks stage (no newly introduced non-verbatim SourceText quotations)",
             )
         )
     else:
-        results.append(CheckResult("source_quote_fidelity", "SKIP", "No committed CnLaw/CnLawNormVerify .lean changes"))
+        prior_status, prior_items = (None, []) if fast else _parse_verify_all_source_quote_status(verify_all_out)
+        if prior_status == "PASS":
+            results.append(
+                CheckResult(
+                    "source_quote_fidelity",
+                    "PASS",
+                    "Verified via full verify_all.py checks stage (no newly introduced non-verbatim SourceText quotations)",
+                )
+            )
+        elif prior_status == "FAIL":
+            results.append(
+                CheckResult(
+                    "source_quote_fidelity",
+                    "FAIL",
+                    f"New non-verbatim quotation(s) or source resolution failure in verify_all.py (exit {verify_all_rc})",
+                    prior_items,
+                )
+            )
+        else:
+            rc_sq, sq_out = _run_subprocess(
+                [py, "scripts/verification/audit_source_quotes.py", "--check-topic", "--base", base_sha], root
+            )
+            sq_items = [
+                ln[:220] for ln in sq_out.splitlines()
+                if ln.startswith(("[new-quote-mismatch]", "[source-error]"))
+            ]
+            results.append(
+                CheckResult(
+                    "source_quote_fidelity",
+                    "PASS" if rc_sq == 0 else "FAIL",
+                    "No newly introduced non-verbatim SourceText quotations vs base corpus"
+                    if rc_sq == 0
+                    else f"New non-verbatim quotation(s) or source resolution failure (exit {rc_sq})",
+                    sq_items[:12],
+                )
+            )
 
     if committed_nv_inputs:
         nv_rc = 0

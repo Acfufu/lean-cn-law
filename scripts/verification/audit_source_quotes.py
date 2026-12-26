@@ -16,10 +16,13 @@
    退出码：存在 `quote-mismatch`（引文文字未见于所引本条原文）或 `source-error`（语料解析/一致性异常，fail-closed）时为 1，否则为 0。
    `wrong-position`（引文在本条内但跨款）、`missing-item`、`missing-paragraph`、自定义路径标签等
    在汇总中单独计数提示，不触发离线非零退出（仓库允许跨款引用与非标准路径标签写法）。
-2. 增量门禁（供 `scripts/preflight_pr.py` 调用）：只比对 base 与 HEAD 两侧 `CnLaw/`、
-   `CnLawNormVerify/` 变更 `.lean` 文件中的 `quote-mismatch` 多重集差集，只拦截本 PR 新增或
-   改写的非逐字引文；存量未改错引文、跨文件移动与行号变化不计入新增：
-   `python3 scripts/verification/audit_source_quotes.py --check-new --base <base_sha>`
+2. 增量门禁（已接入 `verify_all.py --stage checks` 与 `scripts/preflight_pr.py`）：只比对
+   base 与 HEAD 两侧 `CnLaw/`、`CnLawNormVerify/` 变更 `.lean` 文件中的 `quote-mismatch`
+   多重集差集，只拦截本 PR 新增或改写的非逐字引文；存量未改错引文、跨文件移动与行号变化
+   不计入新增：
+   `python3 scripts/verification/audit_source_quotes.py --check-topic --base <base_sha>`
+   （`--check-topic` 未传 `--base` 时自动按 push/main 或 `--no-base` 模式跳过返回 0；
+   `--check-new` 保持兼容且省略 `--base` 时默认对比 `origin/main`。）
 3. 外部镜像严格模式（保留原有行为）：传入 `--mirror` 时按原规则逐条输出全部待核问题（含
    `wrong-position` 等定位问题），任一问题即退出 1：
    `python3 scripts/verification/audit_source_quotes.py --mirror <lexifina/china-law 检出目录>`
@@ -457,17 +460,27 @@ def check_new_quotes(root: Path, base: str) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--mirror", type=Path, help="固定提交的 lexifina/china-law 检出目录（传入则启用原严格模式）")
-    parser.add_argument("--check-new", action="store_true", help="只检查变更 .lean 文件相对 --base 新增的 quote-mismatch")
-    parser.add_argument("--base", default="origin/main", help="--check-new 的对比基线 Git 提交或引用（默认 origin/main）")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--mirror", type=Path, help="固定提交的 lexifina/china-law 检出目录（传入则启用原严格模式）")
+    mode.add_argument("--check-new", action="store_true", help="只检查变更 .lean 文件相对 --base 新增的 quote-mismatch（默认基线 origin/main）")
+    mode.add_argument(
+        "--check-topic",
+        action="store_true",
+        help="专题/CI 增量门禁：传入 --base 时检查新增 quote-mismatch；未传 --base 时（push/main 或 --no-base 模式）跳过返回 0",
+    )
+    parser.add_argument(
+        "--base",
+        default=None,
+        help="--check-new / --check-topic 的对比基线 Git 提交或引用（--check-new 省略时默认 origin/main）",
+    )
     parser.add_argument("--root", type=Path, default=None, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     root = args.root if args.root is not None else ROOT
+    if args.base is not None and not (args.check_new or args.check_topic):
+        parser.error("--base 只能与 --check-new 或 --check-topic 一起使用")
     if args.mirror is not None:
         if not (args.mirror / "法律").is_dir():
             parser.error(f"{args.mirror} 下没有“法律”目录")
-        if args.check_new:
-            parser.error("--check-new 与 --mirror 不能同时使用")
         counts, problems, editions = audit(root, args.mirror)
         if not counts or not (counts["ok"] or counts["official-variant"] or problems):
             parser.error("没有可核对的法源，请检查骨架及镜像目录")
@@ -477,8 +490,14 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"[edition-keys] {law} 使用多个版别键，请核对是否为不同版本：{dict(keys)}")
         print("\n".join(problems))
         return 1 if problems else 0
-    if args.check_new:
+    if args.check_topic:
+        if args.base is None:
+            print("Offline source-quote check skipped (no --base provided; push/main mode).")
+            return 0
         return check_new_quotes(root, args.base)
+    if args.check_new:
+        base = "origin/main" if args.base is None else args.base
+        return check_new_quotes(root, base)
     return audit_offline(root)
 
 

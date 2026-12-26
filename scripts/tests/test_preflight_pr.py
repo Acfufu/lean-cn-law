@@ -395,7 +395,7 @@ class PreflightOrchestrationTests(unittest.TestCase):
                     _, results = preflight_pr.run_preflight(root, "origin/main", fast=True)
                 sq_calls = [c for c in seen_cmds if "audit_source_quotes.py" in " ".join(c)]
                 self.assertEqual(len(sq_calls), 1)
-                self.assertIn("--check-new", sq_calls[0])
+                self.assertIn("--check-topic", sq_calls[0])
                 self.assertEqual(sq_calls[0][-2:], ["--base", "b" * 40])
                 check = next(r for r in results if r.name == "source_quote_fidelity")
                 self.assertEqual(check.status, expected_status)
@@ -413,6 +413,150 @@ class PreflightOrchestrationTests(unittest.TestCase):
             ):
                 sub.return_value = (0, "")
                 _, results = preflight_pr.run_preflight(root, "origin/main", fast=True)
+            sq_check = next(r for r in results if r.name == "source_quote_fidelity")
+            self.assertEqual(sq_check.status, "SKIP")
+            for call_args in sub.call_args_list:
+                self.assertNotIn("audit_source_quotes.py", " ".join(call_args.args[0]))
+
+    def test_source_quote_fidelity_fast_vs_full_deduplication_and_parity(self) -> None:
+        base_changes = {
+            "mapping": [],
+            "committed": ["CnLaw/Semantics/Social/Demo/Rule.lean"],
+            "uncommitted": [],
+            "all": ["CnLaw/Semantics/Social/Demo/Rule.lean"],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lean = root / "CnLaw/Semantics/Social/Demo/Rule.lean"
+            lean.parent.mkdir(parents=True, exist_ok=True)
+            lean.write_text("@[legal_model] def ok : Nat := 1\n", encoding="utf-8", newline="\n")
+
+            cases = [
+                (
+                    "full_verify_all_passes_no_double_exec",
+                    False,
+                    0,
+                    "",
+                    0,
+                    "",
+                    0,
+                    "PASS",
+                    0,
+                ),
+                (
+                    "full_verify_all_fails_inside_quote_check_no_double_exec",
+                    False,
+                    1,
+                    "Offline source-quote check on 1 changed .lean file(s): 1 static citation(s), 1 compared against current edition (0 ok); new quote-mismatch=1, unchanged pre-existing bad=0, source-error=0\n"
+                    "[new-quote-mismatch] ×1 Rule.lean:1 cn_02_043 第23条 1：引文未见于所引本条现行原文（错句…）\n",
+                    0,
+                    "",
+                    0,
+                    "FAIL",
+                    1,
+                ),
+                (
+                    "full_verify_all_passes_quote_check_then_fails_later_no_double_exec",
+                    False,
+                    1,
+                    "Offline source-quote check on 1 changed .lean file(s): 1 static citation(s), 1 compared against current edition (1 ok); new quote-mismatch=0, unchanged pre-existing bad=0, source-error=0\n"
+                    "verify.py failed later\n",
+                    0,
+                    "",
+                    0,
+                    "PASS",
+                    1,
+                ),
+                (
+                    "full_verify_all_fails_before_checks_falls_back_to_direct_quote_check",
+                    False,
+                    1,
+                    "sync_registry.py failed in topic stage\n",
+                    1,
+                    "[new-quote-mismatch] ×1 Rule.lean:1 cn_02_043 第23条 1：引文未见于所引本条现行原文（错句…）\n",
+                    1,
+                    "FAIL",
+                    1,
+                ),
+                (
+                    "fast_mode_invokes_quote_check_directly",
+                    True,
+                    0,
+                    "",
+                    0,
+                    "Offline source-quote check on 1 changed .lean file(s): 1 static citation(s), 1 compared against current edition (1 ok); new quote-mismatch=0, unchanged pre-existing bad=0, source-error=0\n",
+                    1,
+                    "PASS",
+                    0,
+                ),
+            ]
+
+            for (
+                label,
+                fast,
+                va_rc,
+                va_out,
+                direct_rc,
+                direct_out,
+                expected_direct_calls,
+                expected_sq_status,
+                expected_code,
+            ) in cases:
+                with self.subTest(case=label):
+                    seen_cmds: list[list[str]] = []
+
+                    def fake_run(
+                        cmd: list[str],
+                        cwd: Path,
+                        _va_rc: int = va_rc,
+                        _va_out: str = va_out,
+                        _d_rc: int = direct_rc,
+                        _d_out: str = direct_out,
+                    ) -> tuple[int, str]:
+                        seen_cmds.append(cmd)
+                        joined = " ".join(cmd)
+                        if "scripts/verify_all.py" in joined:
+                            return _va_rc, _va_out
+                        if "audit_source_quotes.py" in joined:
+                            return _d_rc, _d_out
+                        if "--json-out" in cmd:
+                            self.write_mutation(cmd, [])
+                        return 0, "survived=0\n"
+
+                    with (
+                        patch.object(preflight_pr, "resolve_base_sha", return_value="b" * 40),
+                        patch.object(preflight_pr, "collect_git_changes", return_value=base_changes),
+                        patch.object(preflight_pr, "_run_subprocess", side_effect=fake_run),
+                    ):
+                        code, results = preflight_pr.run_preflight(
+                            root, "origin/main", fast=fast, skip_mutation=True
+                        )
+
+                    sq_calls = [c for c in seen_cmds if "audit_source_quotes.py" in " ".join(c)]
+                    self.assertEqual(len(sq_calls), expected_direct_calls, seen_cmds)
+                    if expected_direct_calls:
+                        self.assertEqual(
+                            sq_calls[0][1:],
+                            ["scripts/verification/audit_source_quotes.py", "--check-topic", "--base", "b" * 40],
+                        )
+                    sq_check = next(r for r in results if r.name == "source_quote_fidelity")
+                    self.assertEqual(sq_check.status, expected_sq_status, sq_check)
+                    self.assertEqual(code, expected_code, results)
+                    if expected_sq_status == "FAIL":
+                        self.assertTrue(
+                            sq_check.items and sq_check.items[0].startswith("[new-quote-mismatch]"),
+                            sq_check.items,
+                        )
+
+            # Full mode with non-Lean changes skips source_quote_fidelity with zero direct calls.
+            non_lean_changes = dict(base_changes, committed=["docs/ROADMAP.md"], all=["docs/ROADMAP.md"])
+            with (
+                patch.object(preflight_pr, "resolve_base_sha", return_value="b" * 40),
+                patch.object(preflight_pr, "collect_git_changes", return_value=non_lean_changes),
+                patch.object(preflight_pr, "_run_subprocess", return_value=(0, "")) as sub,
+            ):
+                code, results = preflight_pr.run_preflight(root, "origin/main", fast=False, skip_mutation=True)
+            self.assertEqual(code, 0, results)
             sq_check = next(r for r in results if r.name == "source_quote_fidelity")
             self.assertEqual(sq_check.status, "SKIP")
             for call_args in sub.call_args_list:
