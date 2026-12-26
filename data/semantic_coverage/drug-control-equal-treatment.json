@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_051",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.EqualTreatment",
+    "theorem": "CnLaw.Semantics.DrugControl.EqualTreatment.scope_exact"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.EqualTreatment",
+    "theorem": "CnLaw.Semantics.DrugControl.EqualTreatment.assistance_test"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.EqualTreatment",
+    "theorem": "CnLaw.Semantics.DrugControl.EqualTreatment.assistance_negated"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.EqualTreatment",
+    "theorem": "CnLaw.Semantics.DrugControl.EqualTreatment.correction_test"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.EqualTreatment",
+    "theorem": "CnLaw.Semantics.DrugControl.EqualTreatment.compensation_test"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.EqualTreatment",
+    "theorem": "CnLaw.Semantics.DrugControl.EqualTreatment.compensation_pending"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.EqualTreatment",
+    "theorem": "CnLaw.Semantics.DrugControl.EqualTreatment.causation_pending"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.EqualTreatment",
+    "theorem": "CnLaw.Semantics.DrugControl.EqualTreatment.named_orders"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.EqualTreatment",
+    "theorem": "CnLaw.Semantics.DrugControl.EqualTreatment.omission_alone"
+  }
+]
