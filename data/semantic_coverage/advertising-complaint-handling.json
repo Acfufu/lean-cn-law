@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_05_022",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.step_boundaries"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.complaint_result"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.complaint_on_time"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.report_readings"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.review_route"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.protection_and_channels"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.confidentiality_result"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.missed_notice"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.omission_result"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.omission_iff"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.report_without_clock"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.no_source"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.staff_result"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.staff_iff"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.criminal_result"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.criminal_iff"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.ComplaintHandling.unmatched_crime"
+  }
+]
