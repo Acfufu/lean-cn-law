@@ -1,0 +1,158 @@
+[
+  {
+    "law_id": "cn_05_020",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.document_outcomes"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.submission_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.provider_secret"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.cooperation_status"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.cooperation_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.cooperation_pending"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.disclosure_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.investigation_scope"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.investigation_to_discipline"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.disclosure_outcomes"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.knowledge_outcomes"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.source_pending_diverges"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.staff_scope"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.department_not_staff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.independent_misconduct"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.property_outcomes"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.receipt_outcomes"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.property_scope"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.receipt_agreement"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.receipt_requires_benefit"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.demand_outcomes"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.demand_difference"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.no_office_no_ground"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.remedy_outcomes"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.routes_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.InvestigationConfidentiality.act_pending"
+  }
+]
