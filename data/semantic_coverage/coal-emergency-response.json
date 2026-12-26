@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_07_010",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.CoalLaw.EmergencyResponse.response_iff"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.CoalLaw.EmergencyResponse.breach_status"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.CoalLaw.EmergencyResponse.report_no_substitute"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.CoalLaw.EmergencyResponse.intervention_status"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.CoalLaw.EmergencyResponse.scope_disagreement"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.CoalLaw.EmergencyResponse.hazard_route"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.EmergencyResponse",
+    "theorem": "CnLaw.Semantics.CoalLaw.EmergencyResponse.removable_union_route"
+  }
+]
