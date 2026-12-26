@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_076",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.exam_status"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.obtain_status"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.certificate_status"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.departure_status"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.unlicensed_status"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.exam_months_iff"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.cancellation_status"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.corresponding_only"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.certificate_fine_iff"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.lending_confiscation"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.certificate_revocation"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.departure_fine_iff"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.serious_options"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.departure_revocation"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.nonphysician_fine_iff"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.identity_exclusion"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.higher_band_iff"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.pending_identity"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.missing_gain"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions",
+    "theorem": "CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.common_fine_iff"
+  }
+]

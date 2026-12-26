@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Administrative.Physicians.ClinicalConsent
 import CnLaw.Semantics.Administrative.Physicians.Practice
+import CnLaw.Semantics.Administrative.Physicians.PracticeSanctions
 import CnLawNational.N.Administrative.S076
 import CnLawNational.S.Administrative.S076
 
@@ -114,6 +115,16 @@ def NormSemanticsPilot.snapshot_cn_04_076 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_04_076","2021-08-20",29,0,"2","在尚无有效或者更好治疗手段等特殊情况下，医师取得患者明确知情同意后，可以采用药品说明书中未明确但具有循证医学证据的药品用法实施治疗。"],"owners":["CnLaw.Semantics.Administrative.Physicians.ClinicalConsent"],"spans":[[0,65]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_076","2021-08-20",29,0,"2","在尚无有效或者更好治疗手段等特殊情况下，医师取得患者明确知情同意后，可以采用药品说明书中未明确但具有循证医学证据的药品用法实施治疗。医疗机构应当建立管理制度，对医师处方、用药医嘱的适宜性进行审核，严格规范医师用药行为。"],"owners":["CnLaw.Semantics.Administrative.Physicians.ClinicalConsent"],"spans":[[0,65],[66,108]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_076","2021-08-20",54,0,"1","在医师资格考试中有违反考试纪律等行为，情节严重的，一年至三年内禁止参加医师资格考试。"],"owners":["CnLaw.Semantics.Administrative.Physicians.PracticeSanctions"],"spans":[[0,41]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_076","2021-08-20",54,0,"2","以不正当手段取得医师资格证书或者医师执业证书的，由发给证书的卫生健康主管部门予以撤销，三年内不受理其相应申请。"],"owners":["CnLaw.Semantics.Administrative.Physicians.PracticeSanctions"],"spans":[[0,54]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_076","2021-08-20",54,0,"3","伪造、变造、买卖、出租、出借医师执业证书的，由县级以上人民政府卫生健康主管部门责令改正，没收违法所得，并处违法所得二倍以上五倍以下的罚款，违法所得不足一万元的，按一万元计算；情节严重的，吊销医师执业证书。"],"owners":["CnLaw.Semantics.Administrative.Physicians.PracticeSanctions"],"spans":[[0,101]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_076","2021-08-20",57,0,"1","违反本法规定，医师未按照注册的执业地点、执业类别、执业范围执业的，由县级以上人民政府卫生健康主管部门或者中医药主管部门责令改正，给予警告，没收违法所得，并处一万元以上三万元以下的罚款；情节严重的，责令暂停六个月以上一年以下执业活动直至吊销医师执业证书。"],"owners":["CnLaw.Semantics.Administrative.Physicians.PracticeSanctions"],"spans":[[0,125]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_076","2021-08-20",59,0,"1","违反本法规定，非医师行医的，由县级以上人民政府卫生健康主管部门责令停止非法执业活动，没收违法所得和药品、医疗器械，并处违法所得二倍以上十倍以下的罚款，违法所得不足一万元的，按一万元计算。"],"owners":["CnLaw.Semantics.Administrative.Physicians.PracticeSanctions"],"spans":[[0,92]],"unmappedClauses":[]}
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Physicians.ClinicalConsent","key":["cn_04_076","2021-08-20",29,0,"2","在尚无有效或者更好治疗手段等特殊情况下，医师取得患者明确知情同意后，可以采用药品说明书中未明确但具有循证医学证据的药品用法实施治疗。","List CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.Art29p2OffLabelPerm","enumeration"]}
 
@@ -417,4 +428,44 @@ def NormSemanticsPilot.snapshot_cn_04_076 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.Physicians.Practice.art20p1Scope
     CnLaw.Semantics.Physicians.Practice.art20p1Projection
+    NormSemanticsPilot.snapshot_cn_04_076)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Physicians.PracticeSanctions","key":["cn_04_076","2021-08-20",59,0,"1","违反本法规定，非医师行医的，由县级以上人民政府卫生健康主管部门责令停止非法执业活动，没收违法所得和药品、医疗器械，并处违法所得二倍以上十倍以下的罚款，违法所得不足一万元的，按一万元计算。","List CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.Effect","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.unlicensedEffects
+    CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.unlicensedProjection
+    NormSemanticsPilot.snapshot_cn_04_076)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Physicians.PracticeSanctions","key":["cn_04_076","2021-08-20",57,0,"1","违反本法规定，医师未按照注册的执业地点、执业类别、执业范围执业的，由县级以上人民政府卫生健康主管部门或者中医药主管部门责令改正，给予警告，没收违法所得，并处一万元以上三万元以下的罚款；情节严重的，责令暂停六个月以上一年以下执业活动直至吊销医师执业证书。","List CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.Effect","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.departureEffects
+    CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.departureProjection
+    NormSemanticsPilot.snapshot_cn_04_076)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Physicians.PracticeSanctions","key":["cn_04_076","2021-08-20",54,0,"1","在医师资格考试中有违反考试纪律等行为，情节严重的，一年至三年内禁止参加医师资格考试。","List CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.Effect","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.examEffects
+    CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.examProjection
+    NormSemanticsPilot.snapshot_cn_04_076)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Physicians.PracticeSanctions","key":["cn_04_076","2021-08-20",54,0,"2","以不正当手段取得医师资格证书或者医师执业证书的，由发给证书的卫生健康主管部门予以撤销，三年内不受理其相应申请。","List CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.Effect","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.obtainEffects
+    CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.obtainProjection
+    NormSemanticsPilot.snapshot_cn_04_076)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Physicians.PracticeSanctions","key":["cn_04_076","2021-08-20",54,0,"3","伪造、变造、买卖、出租、出借医师执业证书的，由县级以上人民政府卫生健康主管部门责令改正，没收违法所得，并处违法所得二倍以上五倍以下的罚款，违法所得不足一万元的，按一万元计算；情节严重的，吊销医师执业证书。","List CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.Effect","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.certificateEffects
+    CnLaw.Semantics.Administrative.Physicians.PracticeSanctions.certificateProjection
     NormSemanticsPilot.snapshot_cn_04_076)
