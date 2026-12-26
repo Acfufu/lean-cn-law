@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_02_040",
+    "article": "80",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.Assistance",
+    "theorem": "CnLaw.Semantics.NationalSecurity.joint_review_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "80",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.Assistance",
+    "theorem": "CnLaw.Semantics.NationalSecurity.linked_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "80",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.Assistance",
+    "theorem": "CnLaw.Semantics.NationalSecurity.danger_review_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "81",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.Assistance",
+    "theorem": "CnLaw.Semantics.NationalSecurity.loss_review_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "81",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.Assistance",
+    "theorem": "CnLaw.Semantics.NationalSecurity.independent_routes"
+  }
+]
