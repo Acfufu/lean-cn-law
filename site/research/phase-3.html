@@ -13080,6 +13080,11 @@ python scripts/check_semantics_conformance.py --base origin/main</code></pre>
 <div class="table-scroll"><table><thead><tr><th>核验项</th><th>合规判断</th><th>主要定理</th></tr></thead><tbody><tr><td>提供委托处理时合同约定目的方式范围与安全义务、监督接收方履约、记录至少保存三年</td><td>未提供/委托时不触发；触发时三项均成立才合规；任一明确否定即不合规；待核保持未定</td><td><code>art12p1_exact</code>、<code>art12p1_established_iff</code>、<code>art12p1_negated_iff</code></td></tr></tbody></table></div>
 <p>模型以 <code>FactStatus</code> 记录触发与三项义务；合同充分性、监督方式与记录保存起算由外部依据核定；第十二条第二、三款另行核验。</p>
 <hr>
+<p>模块 <code>CnLaw.Semantics.Economic.NetworkData.ProductDefectRemedy</code>，命名空间 <code>CnLaw.Semantics.NetworkData.ProductDefectRemedy</code>。</p>
+<p>本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 <code>network_data_security_regulation</code>）第十条，核验产品服务符合强制性国家标准、发现安全缺陷漏洞后的补救告知报告以及涉国安公益时24小时内报告的义务。</p>
+<div class="table-scroll"><table><thead><tr><th>核验项</th><th>合规判断</th><th>主要定理</th></tr></thead><tbody><tr><td>强制标准符合、发现缺陷立即补救与告知报告、涉国安公益24小时内报告</td><td>三组条件义务均未触发或均满足才合规；任一组触发且关键措施明确否定即不合规；无明确不合规但有待核事项时保持未定</td><td><code>art10_exact</code>、<code>art10_established_iff</code>、<code>art10_negated_iff</code>、<code>art10_edges</code></td></tr></tbody></table></div>
+<p>模型以 <code>FactStatus</code> 记录各项事实；标准适用、缺陷漏洞与危害认定由外部依据核定。</p>
+<hr>
 <p>模块 <code>CnLaw.Semantics.Economic.NetworkData.RiskInfoResponse</code>，命名空间 <code>CnLaw.Semantics.NetworkData.RiskInfoResponse</code>。</p>
 <p>本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 <code>network_data_security_regulation</code>）第四十九条，核验国家网信部门统筹协调风险信息汇总研判共享发布、监测预警与应急处置三项职责。</p>
 <div class="table-scroll"><table><thead><tr><th>核验项</th><th>合规判断</th><th>主要定理</th></tr></thead><tbody><tr><td>统筹风险信息汇总研判共享发布、加强风险监测预警与事件应急处置</td><td>三项均成立才合规；任一明确否定即不合规；无否定但有待核事项时保持未定</td><td><code>art49_exact</code>、<code>art49_established_iff</code>、<code>art49_negated_iff</code></td></tr></tbody></table></div>

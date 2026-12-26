@@ -1928,6 +1928,7 @@ import CnLaw.Semantics.Economic.NetworkData.PlatformGovernance
 import CnLaw.Semantics.Economic.NetworkData.PlatformObligations
 import CnLaw.Semantics.Economic.NetworkData.PrivacyRulesDisclosure
 import CnLaw.Semantics.Economic.NetworkData.ProcessingAgreementSupervision
+import CnLaw.Semantics.Economic.NetworkData.ProductDefectRemedy
 import CnLaw.Semantics.Economic.NetworkData.RiskInfoResponse
 import CnLaw.Semantics.Economic.NetworkData.SectorSupervision
 import CnLaw.Semantics.Economic.NetworkData.SecurityDuties

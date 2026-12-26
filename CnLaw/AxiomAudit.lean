@@ -35309,6 +35309,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NetworkData.ProcessingAgreementSupervision.art12p1_established_iff
 #print axioms CnLaw.Semantics.NetworkData.ProcessingAgreementSupervision.art12p1_exact
 #print axioms CnLaw.Semantics.NetworkData.ProcessingAgreementSupervision.art12p1_negated_iff
+-- CnLaw.Semantics.Economic.NetworkData.ProductDefectRemedy
+#print axioms CnLaw.Semantics.NetworkData.ProductDefectRemedy.art10_edges
+#print axioms CnLaw.Semantics.NetworkData.ProductDefectRemedy.art10_established_iff
+#print axioms CnLaw.Semantics.NetworkData.ProductDefectRemedy.art10_exact
+#print axioms CnLaw.Semantics.NetworkData.ProductDefectRemedy.art10_negated_iff
 -- CnLaw.Semantics.Economic.NetworkData.RiskInfoResponse
 #print axioms CnLaw.Semantics.NetworkData.RiskInfoResponse.art49_edges
 #print axioms CnLaw.Semantics.NetworkData.RiskInfoResponse.art49_established_iff
