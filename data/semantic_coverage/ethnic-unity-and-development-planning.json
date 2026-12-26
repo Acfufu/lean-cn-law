@@ -501,6 +501,36 @@
     "law_id": "cn_02_056",
     "article": "16",
     "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.prior_attachment_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.research_before_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.invitation_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.draft_ready_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.draft_failure_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
     "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art16_npc_submission_iff"
   },
   {
@@ -529,9 +559,21 @@
   },
   {
     "law_id": "cn_02_056",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.session_audit_iff"
+  },
+  {
+    "law_id": "cn_02_056",
     "article": "22",
     "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
     "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art22_implementation_chain_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.implementation_audit_iff"
   },
   {
     "law_id": "cn_02_056",
@@ -541,9 +583,21 @@
   },
   {
     "law_id": "cn_02_056",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.annual_audit_iff"
+  },
+  {
+    "law_id": "cn_02_056",
     "article": "24",
     "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
     "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art24_plan_alignment_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.coordination_audit_result"
   },
   {
     "law_id": "cn_02_056",
@@ -553,9 +607,21 @@
   },
   {
     "law_id": "cn_02_056",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.macro_audit_result"
+  },
+  {
+    "law_id": "cn_02_056",
     "article": "26",
     "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
     "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art26_policy_subordination_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.policy_audit_result"
   },
   {
     "law_id": "cn_02_056",
@@ -565,9 +631,21 @@
   },
   {
     "law_id": "cn_02_056",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.resources_audit_result"
+  },
+  {
+    "law_id": "cn_02_056",
     "article": "28",
     "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
     "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.art28_dynamic_monitoring_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation.monitoring_audit_result"
   },
   {
     "law_id": "cn_02_056",
