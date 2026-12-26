@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_05_038",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions",
+    "theorem": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions.assessment_exact"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions",
+    "theorem": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions.eligible_seller"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions",
+    "theorem": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions.general_ban_survives"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions",
+    "theorem": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions.trigger_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions",
+    "theorem": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions.exclusion_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions",
+    "theorem": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions.bands_exact"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions",
+    "theorem": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions.fine_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions",
+    "theorem": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions.missing_value"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions",
+    "theorem": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions.common_fine_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions",
+    "theorem": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions.below_floor"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions",
+    "theorem": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions.known_value_status"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions",
+    "theorem": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions.pending_completions"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions",
+    "theorem": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions.seller_threshold"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions",
+    "theorem": "CnLaw.Semantics.Economic.AgriProductQuality.MarkSanctions.distinct_evidence"
+  }
+]
