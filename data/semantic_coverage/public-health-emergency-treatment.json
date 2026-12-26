@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_081",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Treatment.review_cases"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Treatment.consent_order"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Treatment.care_status"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Treatment.combined_status"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Treatment.transport_status"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Treatment.underway"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Treatment.offLabel_status"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Treatment.emergency_status"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Treatment.transfer_does_not_decide_medication"
+  }
+]

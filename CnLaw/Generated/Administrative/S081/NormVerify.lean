@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Administrative.PublicHealthEmergency.Reporting
 import CnLaw.Semantics.Administrative.PublicHealthEmergency.Response
+import CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment
 import CnLawNational.N.Administrative.S081
 import CnLawNational.S.Administrative.S081
 
@@ -72,6 +73,18 @@ def NormSemanticsPilot.snapshot_cn_04_081 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_04_081","2025-09-12",40,0,"2","可以确定措施实施期限的，应当同时公告实施期限；"],"owners":["CnLaw.Semantics.Administrative.PublicHealthEmergency.Response"],"spans":[[0,22]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_081","2025-09-12",40,0,"2","解除措施的，应当发布公告。"],"owners":["CnLaw.Semantics.Administrative.PublicHealthEmergency.Response"],"spans":[[0,12]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_081","2025-09-12",42,0,"1","医疗机构应当开展突发公共卫生事件医疗救治，优化诊疗方案，提高诊断和救治能力。"],"owners":["CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment"],"spans":[[0,37]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_081","2025-09-12",42,0,"1","在医疗救治中，应当注重发挥中西医各自优势，提高救治效果。"],"owners":["CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment"],"spans":[[0,27]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_081","2025-09-12",42,0,"2","县级以上地方人民政府应当建立衔接顺畅的患者快速转运机制，根据突发公共卫生事件应急处置需要，及时将患者转至具备相应救治能力的医疗机构。"],"owners":["CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment"],"spans":[[0,65]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_081","2025-09-12",42,0,"2","在患者转运过程中，应当采取必要的防护措施。"],"owners":["CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment"],"spans":[[0,20]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_081","2025-09-12",43,0,"1","因突发公共卫生事件医疗救治紧急需要，医师可以按照国家统一制定的诊疗方案，在一定范围和期限内采用药品说明书中未明确的药品用法进行救治。"],"owners":["CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment"],"spans":[[0,65]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_081","2025-09-12",43,0,"2","发生特别重大突发公共卫生事件时，国务院卫生健康主管部门根据突发公共卫生事件医疗救治需要提出紧急使用药物的建议，经国务院药品监督管理部门组织论证同意后可以在一定范围和期限内紧急使用。"],"owners":["CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment"],"spans":[[0,89]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_081","2025-09-12",46,0,"1","突发公共卫生事件应急处置期间，县级以上地方人民政府应当采取措施维持社会基本运行，保障食品、饮用水等基本生活必需品的供应，提供基本医疗服务；对未成年人、老年人、残疾人、孕产期和哺乳期的妇女以及需要及时救治的伤病人员等群体给予特殊照顾和安排，并确保相关人员获得医疗救治。"],"owners":["CnLaw.Semantics.Administrative.PublicHealthEmergency.Response"],"spans":[[0,132]],"unmappedClauses":[]}
 
@@ -337,4 +350,52 @@ def NormSemanticsPilot.snapshot_cn_04_081 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.PublicHealthEmergency.Response.art9Para1Model
     CnLaw.Semantics.PublicHealthEmergency.Response.art9Para1Projection
+    NormSemanticsPilot.snapshot_cn_04_081)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment","key":["cn_04_081","2025-09-12",42,0,"2","县级以上地方人民政府应当建立衔接顺畅的患者快速转运机制，根据突发公共卫生事件应急处置需要，及时将患者转至具备相应救治能力的医疗机构。","List CnLaw.Semantics.PublicHealthEmergency.Treatment.TreatmentClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PublicHealthEmergency.Treatment.transportText
+    CnLaw.Semantics.PublicHealthEmergency.Treatment.transportProjection
+    NormSemanticsPilot.snapshot_cn_04_081)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment","key":["cn_04_081","2025-09-12",42,0,"1","医疗机构应当开展突发公共卫生事件医疗救治，优化诊疗方案，提高诊断和救治能力。","List CnLaw.Semantics.PublicHealthEmergency.Treatment.TreatmentClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PublicHealthEmergency.Treatment.careText
+    CnLaw.Semantics.PublicHealthEmergency.Treatment.careProjection
+    NormSemanticsPilot.snapshot_cn_04_081)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment","key":["cn_04_081","2025-09-12",43,0,"2","发生特别重大突发公共卫生事件时，国务院卫生健康主管部门根据突发公共卫生事件医疗救治需要提出紧急使用药物的建议，经国务院药品监督管理部门组织论证同意后可以在一定范围和期限内紧急使用。","List CnLaw.Semantics.PublicHealthEmergency.Treatment.TreatmentClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PublicHealthEmergency.Treatment.emergencyText
+    CnLaw.Semantics.PublicHealthEmergency.Treatment.emergencyProjection
+    NormSemanticsPilot.snapshot_cn_04_081)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment","key":["cn_04_081","2025-09-12",43,0,"1","因突发公共卫生事件医疗救治紧急需要，医师可以按照国家统一制定的诊疗方案，在一定范围和期限内采用药品说明书中未明确的药品用法进行救治。","List CnLaw.Semantics.PublicHealthEmergency.Treatment.TreatmentClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PublicHealthEmergency.Treatment.offLabelText
+    CnLaw.Semantics.PublicHealthEmergency.Treatment.offLabelProjection
+    NormSemanticsPilot.snapshot_cn_04_081)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment","key":["cn_04_081","2025-09-12",42,0,"2","在患者转运过程中，应当采取必要的防护措施。","List CnLaw.Semantics.PublicHealthEmergency.Treatment.TreatmentClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PublicHealthEmergency.Treatment.protectionText
+    CnLaw.Semantics.PublicHealthEmergency.Treatment.protectionProjection
+    NormSemanticsPilot.snapshot_cn_04_081)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.PublicHealthEmergency.Treatment","key":["cn_04_081","2025-09-12",42,0,"1","在医疗救治中，应当注重发挥中西医各自优势，提高救治效果。","List CnLaw.Semantics.PublicHealthEmergency.Treatment.TreatmentClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PublicHealthEmergency.Treatment.combinedText
+    CnLaw.Semantics.PublicHealthEmergency.Treatment.combinedProjection
     NormSemanticsPilot.snapshot_cn_04_081)
