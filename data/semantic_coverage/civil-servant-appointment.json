@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_045",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.secret_blocks"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "101",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.proposal_test"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "101",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.method_choice"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "101",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.unknown_staff"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "101",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.missing_limits"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.signing_test"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.filing_independent"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.event_review"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.listed_terms"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.duration_limits"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.span_evidence"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.omitted_or_unknown"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.uncertain_trial"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.pay_rules"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "104",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.dual_basis"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "105",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.independent_windows"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "105",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.missing_days"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "105",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.panel_test"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "105",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.missing_representative"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "105",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Appointment",
+    "theorem": "CnLaw.Semantics.CivilServant.Appointment.other_party"
+  }
+]
