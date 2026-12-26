@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "113",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art113_death_penalty_exact_partition_and_confiscation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "103",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art103p1_vs_art105p1_sentence_parity_death_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "106",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art106_foreign_collusion_and_art107_funding_scope_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "109",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art109_defection_subject_shift_and_aggravation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "110",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art110_art111_art112_structure_and_wartime_gate_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "369",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art369_intentional_fashi2007_13_tiers_and_boundaries_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "369",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art369_negligent_vs_intentional_repeat_asymmetry_and_wartime_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "369",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.fashi2007_13_art5_construction_supervisor_split_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "369",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.fashi2007_13_art6_concurrence_routing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "375",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.fashi2011_16_art1_docs_fivefold_ladder_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "375",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.fashi2011_16_art2_uniforms_thresholds_and_boundaries_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "375",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.fashi2011_16_art3_plates_fivefold_and_calendar_duration_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "375",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art375_unit_crime_asymmetry_and_concurrence_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "375",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.knowing_three_layer_separation_art375_ji5_and_art370_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "368",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art368_and_art372_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "370",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art370_intentional_negligent_and_unit_asymmetry_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "377",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art377_and_art381_wartime_only_gates_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "450",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art450_subject_scope_and_art451_wartime_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "421",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.chapterX_wartime_only_articles_421_422_423_424_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "425",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.chapterX_wartime_aggravated_articles_425_432_435_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "431",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art431_military_secrets_domestic_vs_foreign_and_no_wartime_tier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "451",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.chapterX_no_hiding_wartime_partition"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "449",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art449_wartime_probation_gates_and_boundaries_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "449",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty.art449_vs_art72_76_probation_expungement_contrast"
+  }
+]

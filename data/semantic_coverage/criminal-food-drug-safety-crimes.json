@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "141",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art141_vs_art142_entry_gate_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "141",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art141_tier_classification_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "142",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art142_tier_classification_and_no_money_escalation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "141",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art141_art142_medical_provider_and_safe_harbor"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "142_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art142_1_entry_and_tier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "142_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art142_1_concurrence_heavier_provision_wins"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "143",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art143_vs_art144_entry_gate_and_death_linkage"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "143",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art143_tier_classification_and_no_money_tier3"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "144",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art144_tier_classification_and_toxic_substances"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "143",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.food_calendar_six_month_and_two_year_windows"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "144",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art144_knowing_three_layer_separation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "141",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.drug_intent_three_layer_separation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "141",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.monetary_mutual_exclusion_accounting_no_double_count"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "336",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art336_edition_split_2008_vs_2016"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "336",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art336_p1_tier_classification_and_death_causation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "336",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art336_repeat_admin_penalty_no_time_window_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "336",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art336_p2_family_planning_surgery_and_concurrence"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "144",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.art141_art144_death_penalty_ceiling_comparison"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "142_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.drug_and_food_three_valued_undetermined_preservation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "225",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes.food_ji_art18_illegal_business_thresholds"
+  }
+]

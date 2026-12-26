@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "45",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.art99_art45_secFxCustodialBounds_and_withinTier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "180",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.proportionalFine_1to5x_zeroGainCollapse_vs_art181_fixedFineFloor"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "225",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.withinTwoCalendarYears_exactCalendar_leapYear_and_chronology_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "180",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.fashi2012No6_2026Amend_art2_3_threeLayerPresumption_and_rebuttalSeparation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "180",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.fashi2012No6_2026Amend_art9_exculpatorySafeHarbors_and_2026TightenedProvisos_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "180",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.fashi2012No6_2026Amend_art6_preliminaryIntentionStart_and_sensitivePeriod_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "180",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.fashi2012No6_2026Amend_art7_8_10_mutualExclusion_tipperFine_and_jointCap_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "180",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.art180p1_2026Edition_serious_thresholds_and_aggravatedHalving_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "180",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.art180p1_2026Edition_especiallySerious_10x_and_noHalvedAggravationTrack_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "180",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.art180p4_fashi2019No10_serious_thresholds_and_aggravatedTrack_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "180",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.art180p4_fashi2019No10_art7_referral_especiallySerious_and_sentenceRouting_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "180",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.art180p4_vs_art180p1_volumeIrrelevance_and_thresholdMixing_counterexamples"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "181",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.art181_para1_singleTier_vs_para2_twoTier_and_specialSubjectGate_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "182",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.art182_amendmentXI_vs_fashi2019No9_crosswalk_and_citationLag"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "182",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.art182_crossMultiply_shareVolumeWithdraw_and_strictPositionExceeds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "182",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.art182_fashi2019No9_art9_marketOpenTradingDays_vs_actorDaysIrrelevance"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "182",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.art182_fashi2019No9_art5_controlledAccount_rebuttalScope_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "182",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.art182_serious_especiallySerious_allBranches_and_spoofingTier2Gap_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "182",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.art182_fashi2019No9_art10_neeqExclusion_scope_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "225",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.fashi2019No1_art1_2_item3_vs_item4_routing_and_art6_mutualExclusion_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "225",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.fashi2019No1_art7_onePerThousandGainFallback_and_zeroGainFineRescue_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "225",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.art225_fashi2019No1_5x_escalation_mandatoryVsPermissive_and_twoYearWindow_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "225",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.fashi2019No1_art5_concurrence_art225_vs_art191_heavierProvision_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "231",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes.unitCrime_art30_art180p4Omission_fiveYearCaps_vs_art182p2_art231_fullReferral_iff"
+  }
+]

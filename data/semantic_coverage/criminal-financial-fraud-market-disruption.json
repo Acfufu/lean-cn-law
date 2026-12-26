@@ -1,0 +1,158 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "177_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art177_1_tier_complete_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "177_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art177_1_thresholds_and_cliffs_concrete"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "177_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art177_1_para3_staff_aggravation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "177_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art177_1_fraudulent_id_application_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "196",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art196_theft_vs_impersonation_route_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "196",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art196_tenfold_threshold_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "196",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art196_tier_complete_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "196",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art196_thresholds_cliffs_concrete"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "196",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.maliciousOverdraft_calendar_and_collection_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "196",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.maliciousOverdraft_leap_year_and_ninety_day_divergence"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "196",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.maliciousOverdraft_intent_layer_separation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "196",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.maliciousOverdraft_conviction_gate_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "196",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.maliciousOverdraft_principal_excl_fees_equivalence"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "196",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art10_leniency_complete_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "196",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.maliciousOverdraft_end_to_end_pipeline_concrete"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "198",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art198_subject_role_asymmetry_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "198",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art198_para2_cumulative_punishment_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "198",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art198_para4_specialist_accomplice_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "198",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art198_unit_vs_individual_penalty_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "193",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art193_art224_statutory_penalty_comparison"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "224",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art224_contract_fraud_penalty_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "224_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art224_1_base_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "224_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art224_1_penalty_band_and_epistemic_honesty"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "200",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art200_section5_exact_scope_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "200",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.unit_crime_asymmetry_across_financial_and_market_offences"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "200",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption.art200_vs_art198p3_unit_penalty_asymmetry_and_art287"
+  }
+]
