@@ -8759,13 +8759,34 @@ lake env lean CnLaw/Semantics/Constitutional/JudgeSelection/Appraisal.lean
 | [第4条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L26) | 漏奏排除 | 已经奏唱，或者全部应奏事由已排除。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.omission_negated_iff` |
 | [第4条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L31) | 只排除开幕和闭幕 | 两阶段均不适用时，无论人大或政协会议身份如何，改动会议类别不影响其余应奏依据。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.ordinary_agenda` |
 | [第6条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L40) | 排除奏唱形式违反 | 未奏唱，或歌词、曲谱均符合且形式无损尊严。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.manner_negated_iff` |
-| [第6条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L46) | 歌词不符已查明 | 即便曲谱和形式另待认定，歌词不符时是否违反与实际奏唱状态一致。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.lyrics_mismatch_tracks_performance` |
-| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L50) | 排除第一款选版违反 | 非应奏场合、确未奏唱、用了标准曲谱、用了官方录音，任一足够。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.version_negated_iff` |
-| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L57) | 无奏唱记录 | 升旗仪式已确认，但是否奏唱和所用曲谱均不明，未用官方录音。漏奏和选版违反都待核。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.missing_performance_evidence` |
-| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L68) | 已奏，录音身份待核 | 升旗时已奏且未用标准曲谱。排除漏奏，选版违反随录音证据在三态间变化。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.recording_decides_at_flag_raising` |
-| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L79) | 选版与尊严判断分开 | 实际使用标准演奏曲谱足以排除选版违反，仍可能以有损尊严的形式奏唱。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.standard_score_does_not_excuse_manner` |
+| [第6条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L45) | 歌词不符已查明 | 即便曲谱和形式另待认定，歌词不符时是否违反与实际奏唱状态一致。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.lyrics_mismatch_tracks_performance` |
+| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L49) | 排除第一款选版违反 | 非应奏场合、确未奏唱、用了标准曲谱、用了官方录音，任一足够。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.version_negated_iff` |
+| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L59) | 无奏唱记录 | 升旗仪式已确认，但是否奏唱和所用曲谱均不明，未用官方录音。漏奏和选版违反都待核。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.missing_performance_evidence` |
+| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L67) | 已奏，录音身份待核 | 升旗时已奏且未用标准曲谱。排除漏奏，选版违反随录音证据在三态间变化。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.recording_decides_at_flag_raising` |
+| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L75) | 选版与尊严判断分开 | 实际使用标准演奏曲谱足以排除选版违反，仍可能以有损尊严的形式奏唱。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.standard_score_does_not_excuse_manner` |
 
 同一场合下判断。重大性、等列及兜底事由、尊严和版本身份均由外部核定。第10条第1款沿用至少一种版本即可的解释。未处理特殊场合的其他规则、提供版本的职责或处罚。
+
+### 同一场合有几种可能经过，能确定什么？
+
+升国旗仪式属于第4条第（四）项。假设仅有两种可能，一种是没有奏唱，另一种是奏唱时歌词不符。两种经过都至少有一项未满足，但不能据此指认漏奏或歌词不符。若还可能使用官方录音且词谱与形式均合规，综合判断就须保留待定。
+
+`reviewBinding` 对照[第4、6条和第10条第1款](https://www.hmo.gov.cn/2026/08/21/ARTID1HoXzfgwQOKqL1VtN7c260821.shtml)。同一场合下，调用者须列全仍可能的经过。是否奏唱不明时同时保留 `.absent` 和 `.performed`，同一经过的事实一起输入。`review` 在每个经过都至少一项未满足时返回 `.established`，全部通过时返回 `.negated`，空表、结论不一致或任一经过待核时返回 `.undetermined`。这项检查不评判证据效力或处罚。 两类经过是证据假设，法条未列举证据类型。若场合随经过变化，须分开核查。
+
+| 法条 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第4条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L152) | 没有奏唱 | 漏奏状态与应奏义务一致，包括应奏事由仍待核的情形。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.absence_tracks_duty` |
+| [第6条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L139) | 已奏时确认违反（合看第6条与第10条第1款） | 歌词或曲谱不符、形式有损尊严、应奏且两版均未用，任一足够。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.performed_shortfall_iff` |
+| [第6条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L145) | 已奏时排除违反（合看第6条与第10条第1款） | 须词谱均符且形式无损尊严，并排除应奏义务或证实至少使用一版。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.performed_clear_iff` |
+| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L124) | 多种经过的共同结论 | 确认或排除综合违反，当且仅当备选非空且每个经过独立得出该结论。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.review_iff` |
+| [第4条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L158) | 应奏但是否奏唱不明 | 若未奏和已奏各有一种可能，仅当已奏经过也存在违反才能确认综合违反，否则待核。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.omission_or_performance` |
+| [第6条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L173) | 可能漏奏，也可能唱错歌词 | 应奏时两种经过都至少违反一项，依据不同。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.absence_or_wrong_lyrics` |
+| [第4条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L179) | 升国旗仪式上能否锁定违反项 | 已奏排除漏奏，未奏排除奏唱方式与版本违反。没有一项在两种经过中都成立。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.flag_no_common_breach` |
+| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L166) | 两种经过各用一版 | 词谱相符且形式无损尊严时，两种经过都通过核查。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.alternative_versions` |
+| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L191) | 可能漏奏，也可能使用官方录音 | 应奏场合只剩未奏和已奏两种可能。已奏时歌词和曲谱均与附件相符、形式无损尊严、未用标准演奏曲谱。若已用官方录音或是否使用仍待核，综合判断均待定。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.unresolved_recording` |
+| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L213) | 任一经过尚待核 | 即使其余经过结论相同，也不得忽略待核的经过。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.pending_account` |
+
+在仓库根目录运行 `lake env lean CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean` 可复核。第6条及第10条四款沿用 `Performance` 投影。第10条第2至4款的提供、审定录制与发布不参与现场判断。第4条已有全文映射，抽取遗漏第（六）至（九）项，仍为部分核验。
 
 ---
 
@@ -9337,6 +9358,37 @@ python3 -B scripts/normverify_scaffold.py inspect --law-id cn_02_021 --articles 
 事实分别记为成立、否定或未定。正当理由、国籍、定居、代理身份及机关管辖关系均需外部核实。第 14 条的代办许可不等同于强制代办，超出该许可也不能推定其他委托方式违法。第 16 条的两项结果分别表示发证义务是否触发、批准和公安部发证是否均已核实。证书未核实不能倒推申请未获批准。
 
 逐条原文—规则机器核验（NormVerify）对照七项结构化记录，分别检查申请资格、批准后限制、申请手续及例外、代办许可、受理地点、审批机关和发证条件。第 9 条只作关联依据。模型限于一般申请程序，出生时的国籍、特别行政区的专门适用规范、审批裁量、越权决定效力及证书证明力另核。
+
+---
+
+## 在国外出生的孩子，何时适用国籍法第五条但书？
+
+模块 `CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth`，命名空间 `CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth`。
+
+[《中华人民共和国国籍法》](https://www.nia.gov.cn/n741440/n741547/c1013967/content.html)（`cn_02_005`）于1980年9月10日通过并公布，依第18条当日施行。[固定文本](../corpus/national/cn_02_005/source.json)和[模型](../CnLaw/Semantics/Constitutional/PublicOffice/NationalityAtBirth.lean)采用该版第4至6条各第1款。第17条保留公布前已取得或已丧失中国国籍的效力，适用日期须另核。
+
+孩子出生在外国，父母中仅一人为中国公民，该人在孩子出生时已定居外国。如果孩子出生时即具有外国国籍，第5条但书明确排除中国国籍。如果孩子到次日才取得外国国籍，出生时仍按第5条前段判断。后来是否丧失中国国籍需要另查。
+
+| 条款 | 出生时要核实什么 | 定理 |
+| --- | --- | --- |
+| 第4条第1款 | 国内出生时，第4条或第6条任一成立即具有中国国籍，且只有这两条路径。第5条但书不介入。 | `domestic_iff` |
+| 第4条第1款 | 分别核对两条国内依据。第4条要求在中国出生且至少一名家长为中国公民。第6条另查父母身份和在华定居。 | `domestic_sources` |
+| 第4条第1款 | 合读第4至6条，给出某一结论当且仅当所有备选情形都得出该结论。 | `consensus_iff` |
+| 第5条第1款 | 单独核对第5条。在中国出生时该条不适用，在外国出生时该条与三条合读结果一致。 | `overseas_scope` |
+| 第5条第1款 | 在外国出生且至少一名家长为中国公民，只要中方定居条件不成立或孩子出生时尚无外国国籍，就具有中国国籍。这也穷尽了国外出生的肯定情形。 | `overseas_iff` |
+| 第5条第1款 | 明文排除须且只须孩子在外国出生、至少一名家长为中国公民且中方定居外国的条件成立、孩子出生时即有外国国籍。 | `exclusion_iff` |
+| 第5条第1款 | 在外国出生，仅一名家长为中国公民且只有该方定居状况待核。当且仅当孩子出生即有外国国籍时，两种情形结论不同。 | `settlement_pending` |
+| 第5条第1款 | 合读第4至6条，当且仅当有备选情形与首个情形的结论不同，结果待核。 | `pending_iff` |
+| 第6条第1款 | 父母无国籍或国籍不明，两类都要求父母定居中国且本人在中国出生。 | `settlement_boundary` |
+| 第6条第1款 | 合读三条，只有父母均非中国公民且第6条也不成立时才无结论，反之亦然。 | `no_rule_iff` |
+
+把 `⟨false, .oneChinese true, .atBirth⟩` 的出生地改为中国，其他事实不变，`overseas.expected` 返回 `.noRule`，`atBirth.expected` 依第4条返回 `.chinese`。
+
+复现取得时点的算例时，比较 `atBirth.expected ⟨false, .oneChinese true, .atBirth⟩` 与末项改成 `.laterOnly` 的输出，依次为 `.excludedByProviso` 和 `.chinese`。首项表示是否在中国出生。若定居待查，向 `consensus.expected` 传入第一种情形及其余所有可能组合。出生即有外国国籍时，定居与否会改变结论，返回 `none`。三条均未命中则单独记作 `.noRule`，不能据此认定无中国国籍。
+
+父母身份按条文整体归类。材料欠缺不能直接填作国籍不明。双方中国籍而定居情况不同、父母身份混合时的归类，以及外国法上的取得时点均由外部核定。备选组合的完整性须由使用者保证。模型不处理特别行政区专门规范、申请手续、证件签发或救济。三项原文投影分别核对本人、具有中国国籍、出生时、各项前提及第5条例外。
+
+在仓库根目录运行 `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_02_005 --articles 4 5 6` 查看记录。运行 `python3 -B scripts/normverify_fast.py --module CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth` 复核投影。
 
 ---
 
@@ -41003,6 +41055,31 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 三值状态复用 CnLaw.Kernel.Organization 的 FactStatus 强克莱尼语义：合取由 negated 主导，析取由 established 主导。每次只核所问条款与要件，未核实事实保持 undetermined；「可以」裁量授权与「应当」羁束义务分列；禁止规范、用途限制、豁免与顺位后果作恒等映射，不以 .not 倒置；授权、批准、认定、证明、期间时点与除外事实作必要条失败关闭；开放列举与兜底由外部事实核定，不臆断穷尽。第52条「一年」「三个月」按公历月年计期由外部依 CnLaw.Kernel.TimePeriod 语义核定，「三十日」为原文直写的固定日数期间由外部核定起算日与端点，均不硬编码 90/180/365 天近似；第62条「三万元以下」按整数分、第63条与第64条比例区间按正分母有理数交叉相乘由外部核定，第60条计征汇率与第53条利息标准亦不硬编码数值；日期不裸用 Nat。镜像仅存引导句记录的列举项按官方逐条全文核对并由外部事实核定，已在相应范围说明中披露。
 
 适用边界：第1条至第51条的纳税人、税率、完税价格、减免与申报缴纳规则，第66条至第72条的救济、处分刑责、特别法转致与附则，以及《中华人民共和国海关法》《中华人民共和国进出口关税条例》（已废止）等配套法律法规与规章不在本专题内，须另查对应条款与现行配套规范。本专题不作立法技术瑕疵、解释空白或有意留白的定性。
+
+---
+
+## 部门将履职所得信息另作他用，哪些人员应受处分？
+
+模块 `CnLaw.Semantics.Economic.Cybersecurity.OfficialDiscipline`，命名空间 `CnLaw.Semantics.Cybersecurity.OfficialDiscipline`
+
+[《中华人民共和国网络安全法》](https://www.cac.gov.cn/2025-12/29/c_1768735112911946.htm)（`cn_05_048`）于2025年10月28日修正，[此次修正自2026年1月1日起施行](https://www.cac.gov.cn/2025-10/29/c_1763461514706581.htm)。第32条和第75条三款正文及标点与固定语料一致。
+
+以同一部门、同一被审查人和待查行为为单位。假设有关部门把履行网络安全保护职责时取得的信息同时用于维护网络安全的需要和另一已认定的其他用途。即使犯罪定性待核，已确认负其他直接责任的人仍符合第75条第1款。若该人只是普通工作人员，已排除两类直接责任，但已认定滥用职权，则犯罪定性待核时第2款待核，确认尚不构成犯罪时第2款成立。
+
+| 条款与投影 | 逐人判断 | 定理 |
+| --- | --- | --- |
+| 32.1 `purposeProjection` | 网信部门或有关部门、履行上述职责中取得、存在其他用途三项均须成立。仅用于维护网络安全的需要或未使用均排除此项违反。 | `misuse_iff` |
+| 75.1 `directProjection` | 第32条违反成立，且本人为直接负责的主管人员或其他直接责任人员，依法给予处分。 | `direct_iff` |
+| 75.2 `staffProjection` | 该部门工作人员玩忽职守、滥用职权、徇私舞弊任一成立且尚不构成犯罪，依法给予处分。无需证明信息另作他用。 | `staff_iff` |
+| 75.1–2 | 任一款成立即有依据，两款均排除才否定，其余待核。 | `discipline_iff` |
+| 75.1–2 | 其余事实不变，专作他用与两种用途并存的处分依据判断相同。未使用与仅用于维护网络安全需要的判断也相同。 | `purpose_completions` |
+| 75.1 | 所涉部门履职所得信息兼作他用，本人负其他直接责任时，无论犯罪定性如何，第1款已提供处分依据。 | `mixed_direct_suffices` |
+| 75.2 | 所涉部门仅将信息用于维护网络安全的需要，工作人员滥用职权已确认，构罪待核时，本条汇总结果待核。 | `pending_crime` |
+| 75.1–2 | 所涉部门工作人员两类直接责任均排除、徇私舞弊已确认时，无论用途如何，尚不构成犯罪则有处分依据，构成犯罪则本条两款均排除，构罪待核则汇总待核。 | `separate_bases` |
+
+`CaseFacts` 的用途取 `some .mixed` 或 `some .otherOnly` 表示查明有其他用途。已排除其他用途时，未使用记作 `some .unused`，仅用于维护网络安全的需要记作 `some .needOnly`。若只查清有无其他用途，可分别代入同组两种可能。是否存在其他用途尚不清楚用 `none`。各身份、取得场合、失职事由和构罪判断由外部提供，未知用 `.undetermined`。模型不从职务推定直接责任，不认定犯罪，不选择处分种类或叠加次数。否定仅排除所问依据。
+
+在仓库根目录运行 `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_05_048 --articles 32,75`，依次核对 i_41、i_102、i_103。用 `lake env lean CnLaw/Semantics/Economic/Cybersecurity/OfficialDiscipline.lean` 复验定理与例子。
 
 ---
 

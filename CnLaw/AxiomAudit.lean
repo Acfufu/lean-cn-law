@@ -23087,14 +23087,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NationalAnthem.required_iff
 #print axioms CnLaw.Semantics.NationalAnthem.versionBreach_iff
 -- CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.absence_or_wrong_lyrics
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.absence_tracks_duty
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.alternative_versions
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.flag_no_common_breach
 #print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.lyrics_mismatch_tracks_performance
 #print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.manner_negated_iff
 #print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.missing_performance_evidence
 #print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.omission_negated_iff
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.omission_or_performance
 #print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.ordinary_agenda
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.pending_account
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.performed_clear_iff
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.performed_shortfall_iff
 #print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.recording_decides_at_flag_raising
 #print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.required_negated_iff
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.review_iff
 #print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.standard_score_does_not_excuse_manner
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.unresolved_recording
 #print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.version_negated_iff
 -- CnLaw.Semantics.Constitutional.NationalDefense.Compensation
 #print axioms CnLaw.Semantics.NationalDefense.cause_pending
@@ -24097,6 +24107,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication.restoration_eligibility_iff
 #print axioms CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication.retention_independent_of_certificate
 #print axioms CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication.retention_requires_approval
+-- CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth
+#print axioms CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.consensus_iff
+#print axioms CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.domestic_iff
+#print axioms CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.domestic_sources
+#print axioms CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.exclusion_iff
+#print axioms CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.no_rule_iff
+#print axioms CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.overseas_iff
+#print axioms CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.overseas_scope
+#print axioms CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.pending_iff
+#print axioms CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.settlement_boundary
+#print axioms CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth.settlement_pending
 -- CnLaw.Semantics.Constitutional.PublicOffice.Restrictions
 #print axioms CnLaw.Semantics.PublicOffice.FormerJudge.dismissal_reaches_other_cases
 #print axioms CnLaw.Semantics.PublicOffice.FormerJudge.distinct_capacities
@@ -31331,6 +31352,15 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art65_residual_penalty_referral_negated_iff
 #print axioms CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art65_residual_penalty_referral_provision_article
 #print axioms CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art65_residual_penalty_referral_states
+-- CnLaw.Semantics.Economic.Cybersecurity.OfficialDiscipline
+#print axioms CnLaw.Semantics.Cybersecurity.OfficialDiscipline.direct_iff
+#print axioms CnLaw.Semantics.Cybersecurity.OfficialDiscipline.discipline_iff
+#print axioms CnLaw.Semantics.Cybersecurity.OfficialDiscipline.misuse_iff
+#print axioms CnLaw.Semantics.Cybersecurity.OfficialDiscipline.mixed_direct_suffices
+#print axioms CnLaw.Semantics.Cybersecurity.OfficialDiscipline.pending_crime
+#print axioms CnLaw.Semantics.Cybersecurity.OfficialDiscipline.purpose_completions
+#print axioms CnLaw.Semantics.Cybersecurity.OfficialDiscipline.separate_bases
+#print axioms CnLaw.Semantics.Cybersecurity.OfficialDiscipline.staff_iff
 -- CnLaw.Semantics.Economic.Cybersecurity.Operations
 #print axioms CnLaw.Semantics.Cybersecurity.Operations.annual_count
 #print axioms CnLaw.Semantics.Cybersecurity.Operations.annual_edges

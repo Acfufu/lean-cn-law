@@ -8731,13 +8731,34 @@ At a flag raising, uncertainty about the version differs from uncertainty about 
 | [Art. 4](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L26) | Performance or the exclusion of all grounds rules out omission. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.omission_negated_iff` |
 | [Art. 4](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L31) | Outside both opening and closing, meeting type cannot change the effect of the other grounds. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.ordinary_agenda` |
 | [Art. 6](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L40) | Exclude performance or confirm both lyrics and score and rule out harm to dignity. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.manner_negated_iff` |
-| [Art. 6](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L46) | A confirmed lyrics mismatch makes the result track performance for every score and dignity assessment. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.lyrics_mismatch_tracks_performance` |
-| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L50) | No duty, no performance, a standard score or an official recording each excludes a version breach. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.version_negated_iff` |
-| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L57) | At a flag raising, unknown performance and score with no official recording leave both omission and version breach unresolved. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.missing_performance_evidence` |
-| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L68) | Performance at a flag raising excludes omission. Without a standard score the status of the official recording decides the version issue. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.recording_decides_at_flag_raising` |
-| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L79) | Using the standard score excludes a version breach even when the manner of performance harms dignity. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.standard_score_does_not_excuse_manner` |
+| [Art. 6](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L45) | A confirmed lyrics mismatch makes the result track performance for every score and dignity assessment. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.lyrics_mismatch_tracks_performance` |
+| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L49) | No duty, no performance, a standard score or an official recording each excludes a version breach. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.version_negated_iff` |
+| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L59) | At a flag raising, unknown performance and score with no official recording leave both omission and version breach unresolved. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.missing_performance_evidence` |
+| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L67) | Performance at a flag raising excludes omission. Without a standard score the status of the official recording decides the version issue. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.recording_decides_at_flag_raising` |
+| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L75) | Using the standard score excludes a version breach even when the manner of performance harms dignity. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.standard_score_does_not_excuse_manner` |
 
 One occasion is assessed. Significance, comparable and residual grounds, dignity and version identity are external facts. Article 10(1) accepts at least one of the two versions under the existing reading. Special rules, duties to supply versions and sanctions are outside scope.
+
+### What if the evidence supports several accounts?
+
+At a flag raising under Article 4(4), suppose the only possibilities are silence and a performance with incorrect lyrics. Both accounts fail at least one test. The evidence alone cannot identify which test failed. If a proper performance using the official recording is also possible, the overall result becomes unresolved.
+
+`reviewBinding` checks one occasion. Supply all remaining accounts, including both `.absent` and `.performed` if performance itself is uncertain. Keep correlated facts together. Under [Articles 4, 6 and 10(1)](https://www.hmo.gov.cn/2026/08/21/ARTID1HoXzfgwQOKqL1VtN7c260821.shtml), `review` returns `.established` for a shortfall in every account, `.negated` if all accounts pass, and `.undetermined` for an empty list, disagreement or an unresolved account. This tests sensitivity to facts. It does not weigh evidence or determine sanctions. These are evidence scenarios. If the occasion changes with the account, assess each occasion separately.
+
+| Article | Result | Theorem |
+| --- | --- | --- |
+| [Art. 4](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L152) | In the absence of performance, omission tracks the duty, even if the duty is unresolved. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.absence_tracks_duty` |
+| [Art. 6](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L139) | Under Articles 6 and 10(1) together, a mismatch in either lyrics or music, harm to dignity, or use of neither version on a mandatory occasion suffices. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.performed_shortfall_iff` |
+| [Art. 6](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L145) | Under Articles 6 and 10(1) together, clearance requires both matches, no harm to dignity, and either exclusion of the duty or use of at least one version. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.performed_clear_iff` |
+| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L124) | A definite result holds exactly when there is at least one account and every account yields that result. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.review_iff` |
+| [Art. 4](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L158) | With omission and one performance possible on a mandatory occasion, only a breach in the performance branch settles the overall result. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.omission_or_performance` |
+| [Art. 6](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L173) | Omission and singing the wrong lyrics each fail a different test on a mandatory occasion. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.absence_or_wrong_lyrics` |
+| [Art. 4](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L179) | At a flag raising, performance rules out omission. Silence rules out both manner and version breaches. No single breach holds across both accounts. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.flag_no_common_breach` |
+| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L166) | One account uses just the standard score, the other just the official recording. Both pass with matching lyrics and score and no harm to dignity. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.alternative_versions` |
+| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L191) | On a mandatory occasion the only accounts are omission and a performance matching both lyrics and music in the annex, without harm to dignity or use of the standard score. If use of the official recording is established or unresolved, the combined result remains open. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.unresolved_recording` |
+| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L213) | An unresolved account anywhere in the list blocks a definite result. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.pending_account` |
+
+Replay with `lake env lean CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean`. Article 6 and all four paragraphs of Article 10 reuse the projections in `Performance`. Article 10(2)–(4) concern supply and publication. The Article 4 extraction omits items 6–9 and remains partial despite the full source mapping.
 
 ---
 
@@ -9309,6 +9330,37 @@ Consider a 17-year-old foreign national who previously held Chinese nationality 
 Findings may be established, negated or undetermined. Legitimate reasons, nationality, settlement, representative capacity and local competence require external assessment. Article 14 permits representation without requiring it. Falling outside that permission does not settle other forms of representation. The two results for Article 16 track whether certification is due and whether both approval and issuance by the Ministry are established. Missing evidence of issuance cannot establish a refusal.
 
 The article-by-article checks (NormVerify) compare seven structured records for eligibility, restrictions after approval, the filing requirement and its exception, representation, receiving offices, approval powers and certification. Article 9 serves only as a supporting provision. The model covers ordinary applications. Nationality at birth, special arrangements in the special administrative regions, discretion, the effect of decisions outside an authority’s powers and the evidentiary weight of certificates require separate analysis.
+
+---
+
+## When does the Article 5 exception apply to a child born abroad?
+
+Module `CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth`, namespace `CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth`.
+
+The [Nationality Law of the People’s Republic of China](https://www.nia.gov.cn/n741440/n741547/c1013967/content.html) (`cn_02_005`) was adopted and promulgated on 10 September 1980 and took effect that day under Article 18. The [pinned text](../../corpus/national/cn_02_005/source.json) and [model](../../CnLaw/Semantics/Constitutional/PublicOffice/NationalityAtBirth.lean) use the sole paragraph of each of Articles 4–6. Article 17 preserves prior acquisitions and losses of nationality. The caller checks the applicable date.
+
+A child is born abroad. The only Chinese parent was settled abroad when the child was born. If the child already had foreign nationality at birth, the Article 5 exception excludes Chinese nationality. If the child first acquired foreign nationality the next day, the opening rule still gives Chinese nationality at birth. Any subsequent loss requires separate assessment.
+
+| Provision | Test at birth | Theorems |
+| --- | --- | --- |
+| Article 4(1) | For birth in China, Chinese nationality follows exactly when Article 4 or 6 applies. The Article 5 exception cannot apply. | `domestic_iff` |
+| Article 4(1) | Check the two domestic grounds separately. Article 4 requires birth in China and at least one Chinese parent. Article 6 has its own parental status and settlement tests. | `domestic_sources` |
+| Article 4(1) | Across Articles 4–6, a given answer is returned exactly when every alternative yields it. | `consensus_iff` |
+| Article 5(1) | Article 5 alone gives no ruling for birth in China. For birth abroad its result agrees with the combined assessment. | `overseas_scope` |
+| Article 5(1) | For birth abroad, Chinese nationality follows exactly when at least one parent is Chinese and either the settlement condition for the Chinese parent or parents fails or the child lacks foreign nationality at birth. | `overseas_iff` |
+| Article 5(1) | The exception applies exactly when the child is born abroad, at least one parent is Chinese, the settlement condition abroad for the Chinese parent or parents is met and the child has foreign nationality at birth. | `exclusion_iff` |
+| Article 5(1) | For a child born abroad with just one Chinese parent, if only that parent’s settlement is unresolved, the alternatives diverge exactly when the child has foreign nationality at birth. | `settlement_pending` |
+| Article 5(1) | Across Articles 4–6, the result is pending exactly when an alternative disagrees with the first scenario. | `pending_iff` |
+| Article 6(1) | For stateless parents or parents of unclear nationality, both parental settlement in China and birth in China are required. | `settlement_boundary` |
+| Article 6(1) | The three articles supply no conclusion exactly when neither parent is Chinese and Article 6 also fails. | `no_rule_iff` |
+
+Change only the birthplace in `⟨false, .oneChinese true, .atBirth⟩` to China. Now `overseas.expected` gives `.noRule` and `atBirth.expected` gives `.chinese` under Article 4.
+
+To reproduce the timing example, compare `atBirth.expected ⟨false, .oneChinese true, .atBirth⟩` with the same input ending in `.laterOnly`. The results are `.excludedByProviso` and `.chinese`. The first flag records birth in China. If settlement is unresolved, pass the first scenario and all remaining alternatives to `consensus.expected`. With foreign nationality at birth the two settlement possibilities give different results, so the answer is `none`. A finding of `.noRule` means these provisions supply no conclusion.
+
+Missing evidence alone cannot establish unclear parental nationality. External assessment supplies the joint parental classification, including mixed statuses, the settlement condition when two Chinese parents have different residences, and the time of acquisition under foreign law. The caller must include all viable combinations. Special administrative region rules, applications, travel documents and remedies are outside scope. Each projection checks the person, Chinese nationality, timing at birth and prerequisites, with a separate exception field for Article 5.
+
+From the repository root run `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_02_005 --articles 4 5 6` to inspect the records. Run `python3 -B scripts/normverify_fast.py --module CnLaw.Semantics.Constitutional.PublicOffice.NationalityAtBirth` to verify the projections.
 
 ---
 
@@ -43118,6 +43170,31 @@ The Customs Duty Law of the People's Republic of China (cn_05_066), adopted on 2
 Three-valued states reuse the strong Kleene semantics of FactStatus in CnLaw.Kernel.Organization: conjunction is dominated by negated, disjunction by established. Each model checks only the article and elements in question, leaving unverified facts undetermined; discretionary permissions ('may') and binding duties ('shall') are kept separate; prohibitions, purpose limitations, exemptions and priority consequences are identity mappings, never inverted by .not; authorisations, approvals, determinations, proof, time anchors and exclusion facts are fail-closed necessary conditions; open enumerations and fallbacks are externally determined without presuming exhaustiveness. The 'one year' and 'three months' in Article 52 are Gregorian month/year periods determined externally under CnLaw.Kernel.TimePeriod semantics, and 'thirty days' is a fixed day-count period written directly in the statute whose starting point and endpoints are determined externally: no 90/180/365-day approximations are hardcoded. The RMB 30,000 ceiling in Article 62 is determined externally in integral fen, the ratio bands in Articles 63 and 64 by positive-denominator rational cross-multiplication, and the assessment exchange rate in Article 60 and the interest standard in Article 53 likewise carry no invented figures; dates never use a bare Nat. Listed circumstances surviving only as introductory mirror records are checked against the official per-article text and determined externally, as disclosed in the relevant scope notes.
 
 Scope boundary: taxpayer, rate, dutiable value, exemption and declaration rules in Articles 1 to 51, remedies, disciplinary and criminal liability, special-law referrals and supplementary provisions in Articles 66 to 72, and supporting laws, regulations and rules such as the Customs Law and the repealed Regulations on Import and Export Customs Duties lie outside this topic and require their own provisions and current supporting regulations. This topic makes no classification of legislative defects, interpretive gaps or constructive leave.
+
+---
+
+## Who faces discipline when a department uses information for another purpose?
+
+Module `CnLaw.Semantics.Economic.Cybersecurity.OfficialDiscipline`, namespace `CnLaw.Semantics.Cybersecurity.OfficialDiscipline`
+
+The [Cybersecurity Law of the People’s Republic of China](https://www.cac.gov.cn/2025-12/29/c_1768735112911946.htm) (`cn_05_048`) was amended on 28 October 2025. [The amendment took effect on 1 January 2026](https://www.cac.gov.cn/2025-10/29/c_1763461514706581.htm). All three paragraphs of Articles 32 and 75 match the pinned text, including punctuation.
+
+Consider one department, one person and the conduct under review. A covered department uses information obtained while performing its cybersecurity protection duties both to meet a cybersecurity need and for an established outside purpose. A person confirmed to bear other direct responsibility falls within Article 75(1) even while criminal classification is pending. For a staff member with neither direct role and a finding of abuse of power, Article 75(2) remains pending until the criminal question is resolved. A finding that the conduct falls short of a crime establishes that basis.
+
+| Provision and projection | Individual assessment | Theorems |
+| --- | --- | --- |
+| 32.1 `purposeProjection` | A cyberspace administration or other relevant department must have obtained the information in those duties and used it for another purpose. Non-use and exclusive use for the stated need both exclude this breach. | `misuse_iff` |
+| 75.1 `directProjection` | An Article 32 breach entails discipline according to law for the supervisor directly in charge and other directly responsible persons. Either role suffices for the individual. | `direct_iff` |
+| 75.2 `staffProjection` | Staff of a covered department face discipline according to law for any of neglect of duty, abuse of power or malpractice for personal gain where the conduct falls short of a crime. Misuse of information is unnecessary. | `staff_iff` |
+| 75.1–2 | Either established basis suffices. Both must be excluded for a negative result. All other combinations remain pending. | `discipline_iff` |
+| 75.1–2 | With all other facts fixed, adding a cybersecurity use leaves the overall assessment unchanged within each pair (outside use alone or mixed use, non-use or use solely for the stated need). | `purpose_completions` |
+| 75.1 | If a covered department puts information obtained in those duties to mixed use and the person bears other direct responsibility, the first basis suffices regardless of criminal classification. | `mixed_direct_suffices` |
+| 75.2 | Where a covered department uses the information solely for that need and a staff member has abused power, pending criminal classification leaves the overall result pending. | `pending_crime` |
+| 75.1–2 | For a staff member of a covered department with neither direct role and an established finding of malpractice for personal gain, any use finding yields the same rule. The overall result is positive if the conduct falls short of a crime, negative if it constitutes one and pending if unresolved. | `separate_bases` |
+
+In `CaseFacts`, both `some .mixed` and `some .otherOnly` establish outside use. When outside use is excluded, use `some .unused` for non-use and `some .needOnly` for exclusive use for the stated need. If only the presence or absence of outside use is known, evaluate both possibilities in the corresponding pair. Use `none` when outside use itself remains uncertain. Supply external findings on status, acquisition, misconduct and criminal classification, using `.undetermined` for unresolved facts. The model infers no direct responsibility from rank, determines no crime and selects no type or number of sanctions. A negative result excludes only the basis tested.
+
+From the repository root run `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_05_048 --articles 32,75` to inspect i_41, i_102 and i_103 in order. Run `lake env lean CnLaw/Semantics/Economic/Cybersecurity/OfficialDiscipline.lean` to reproduce the proofs and examples.
 
 ---
 
