@@ -4,7 +4,7 @@
 
 [《中华人民共和国海上交通安全法》](https://www.js.msa.gov.cn/art/2021/9/9/art_842_842.html)（2021年4月29日修订，2021年9月1日起施行，`cn_04_005`）。第46、104条五款正文与 lexifina/china-law@8cfb75cf 逐字一致，含标点。另见范围外的第113条，镜像仅有条头，官方有正文，本专题未引用或登记该条。
 
-模块 `CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage`，定理前缀 `CnLaw.Semantics.MaritimeTraffic.PortPassage`。船舶限本法第117条口径。每次查询一个进出事件，区分成立、否定、待定。
+模块 `CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage`，命名空间 `CnLaw.Semantics.MaritimeTraffic.PortPassage`。船舶限本法第117条口径。每次查询一个进出事件，区分成立、否定、待定。
 
 | 条款 | 可复核的法律效果 | 定理 |
 | --- | --- | --- |
@@ -12,10 +12,32 @@
 | 第46条第2、3款 | 外国籍船舶临时进入非对外开放水域须依国务院有关规定取得许可。国内航行船舶进出港口或港外装卸站任一地点即须向海事管理机构报告，内容包括航次计划、适航状态、船员配备和客货载运等。 | `temporary_iff`、`report_iff` |
 | 第104条第1款 | 国际航行船舶未经许可进出口岸且情节严重，吊销船长、责任船员的船员适任证书。仅属其他责任人员者未列入吊证对象。 | `revoke_iff` |
 | 第104条第2款 | 国内航行应报而未依法报告，对违法船舶所有人、经营人或者管理人罚 3,000–30,000 元，对船长、责任船员或者其他责任人员罚 500–5,000 元。已依法报告即排除该款。 | `domesticFine_iff`、`fine_pending_iff` |
-| 第104条第1款（补登记） | [#1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) 的国际航行未经许可进出口岸罚款，两组分别为 3,000–30,000 元、2,000–20,000 元，交集为 3,000–20,000 元。 | `CnLaw.Semantics.FixedFine.VesselClearance` 下的 `admissible_iff`、`edges1`、`edges2`、`common_positive_iff` |
+| 第104条第1款（补登记，命名空间 `CnLaw.Semantics.FixedFine.VesselClearance`） | [#1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) 的国际航行未经许可进出口岸罚款，两组分别为 3,000–30,000 元、2,000–20,000 元，交集为 3,000–20,000 元。 | `admissible_iff`、`edges1`、`edges2`、`common_positive_iff` |
 
 进出地点、吊证身份及国内罚款身份与档次分别见 `reportPlaceMapping`、`revocationPartyMapping`、`domesticBandMapping`。四组边界回归保留为匿名 `example`。
 
 按身份分别核验普通罚款，不合计。金额为整数分，含两端，向外各 1 分越界，0 表示省略。国内航行先核违法事实，待定时不据金额给出结论。申请不等于获准，船籍不决定航行性质。
 
 工作日数由外部核定，未计算日历或推定逾期许可。报告合规性须结合[《中华人民共和国船舶安全监督规则》](https://xxgk.mot.gov.cn/jigou/fgs/202209/t20220928_3687057.html)（2022年修正文本第10–13条，供对照）等适用规范复核，不能由资料缺失推定未报。特殊船舶、应急情形、条约适用、情节严重及个案减免另核。尚待独立 Norm 对照和法学复核，未认定立法缺陷。
+
+## 海上交通安全法 · 严重自危能否证明中心已同意退出搜救？
+
+[《中华人民共和国海上交通安全法》第75、76条](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=bc74b6becf1848cd9688fe144a96576f)（`cn_04_005`，2021年4月29日修订，第122条规定2021年9月1日起施行）。
+模块 `CnLaw.Semantics.Administrative.MaritimeTraffic.RescueWithdrawal`，命名空间 `CnLaw.Semantics.MaritimeTraffic.RescueWithdrawal`。
+
+参救船已收到求救信号，行动持续，中心明确未同意退出。若实施救助会严重危及本船安全，第75条尽力义务的安全条件不成立，第76条第2款的退出限制仍须审查。只将同意改为已获同意，未经同意的条件消失，安全条件不变。两项各取成立、否定、待核，见 `risk_consent_grid`、`independence`。
+
+| 条款与原文定位 | 审查问题 | 定理 |
+| --- | --- | --- |
+| 第75条第1款，`i_137` | 船舶、海上设施、航空器收到求救信号或发现有人遭遇生命危险，且不严重自危才须尽力。抽取例外栏中的“不严重危及自身安全”按必要条件计算。未救成不能证明未尽力。 | `effort_spec`、`effort_gap_spec`、`aircraft_before_joining` |
+| 第76条第1款前句，`i_138[0]` | 中心接报后立即核实，及时组织、协调、指挥各方力量并指定现场指挥。仅及时而未立即核实有缺口。 | `center_spec`、`independent_timing` |
+| 第76条第1款后句，`i_138[1]` | 参救主体还包括人员。服从现场指挥、及时报告动态和结果各审一项。结果尚不可报告与到期未报有别。 | `participant_spec`、`field_spec`、`person_reporting` |
+| 第76条第2款前句，`i_139[0]` | 中止、恢复、终止决定逐项核中心权限，不能替代个别同意。 | `authority_spec` |
+| 第76条第2款后句，`i_139[1]` | 按退出前参救状态判断。申请、现场指挥知情或未找到回复均不能单独证明同意或拒绝。实际退出与擅自性另核。 | `restriction_spec`、`withdrawal_spec` |
+| 第76条第3款，`i_140` | 军队参救依有关法律、行政法规。转致未排除时暂缓肯定普通路径下的参救义务和擅退结论，另查特别规范。 | `referral_spec`、`temporary_departure` |
+| 第75条、第76条第2款 | 固定其他事实，改变严重危险不改变退出限制，改变同意不改变尽力义务。实际退出和擅自性须另有证据。 | `risk_consent_grid`、`independence` |
+| 第76条第1款 | 分别核对中心五项、参救者三项履行缺口何时排除。中心未接报也可能已有参救者。 | `gaps_negated_iff`、`separate_triggers` |
+
+第76条第1款以“立即”约束核实，以“及时”约束组织、协调、指挥和报告。五种时间记录是外部证据分类。已确认立即、仅及时、迟延、到期遗漏和证据待核分别记录。仅及时须已排除立即。只知及时而无法判断是否立即时，核实项保留待核。未设分钟数。
+
+以同一主体、行动和时点为限。海域、期间、条约、主体资格和特别规定另核。中止期间或终止效果不明时保留待核。危险可能改变暂离是否属于擅退的事实评价。模型不认定应否留场、处罚或免责。

@@ -64,5 +64,77 @@
     "article": "104",
     "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
     "theorem": "CnLaw.Semantics.FixedFine.VesselClearance.common_positive_iff"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.RescueWithdrawal",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.RescueWithdrawal.effort_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.RescueWithdrawal",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.RescueWithdrawal.effort_gap_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.RescueWithdrawal",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.RescueWithdrawal.risk_consent_grid"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.RescueWithdrawal",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.RescueWithdrawal.center_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.RescueWithdrawal",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.RescueWithdrawal.participant_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.RescueWithdrawal",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.RescueWithdrawal.field_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.RescueWithdrawal",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.RescueWithdrawal.gaps_negated_iff"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.RescueWithdrawal",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.RescueWithdrawal.authority_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.RescueWithdrawal",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.RescueWithdrawal.restriction_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.RescueWithdrawal",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.RescueWithdrawal.withdrawal_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.RescueWithdrawal",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.RescueWithdrawal.referral_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.RescueWithdrawal",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.RescueWithdrawal.independence"
   }
 ]
