@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_06_023",
+    "article": "33",
+    "module": "CnLaw.Semantics.Social.DomesticViolence.Liability",
+    "theorem": "CnLaw.Semantics.Social.DomesticViolence.Liability.violence_paths"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "33",
+    "module": "CnLaw.Semantics.Social.DomesticViolence.Liability",
+    "theorem": "CnLaw.Semantics.Social.DomesticViolence.Liability.any_violence_basis"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.DomesticViolence.Liability",
+    "theorem": "CnLaw.Semantics.Social.DomesticViolence.Liability.mandatory_paths"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.DomesticViolence.Liability",
+    "theorem": "CnLaw.Semantics.Social.DomesticViolence.Liability.fine_limit"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.DomesticViolence.Liability",
+    "theorem": "CnLaw.Semantics.Social.DomesticViolence.Liability.detention_limit"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.DomesticViolence.Liability",
+    "theorem": "CnLaw.Semantics.Social.DomesticViolence.Liability.discretion_requires_admonition"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.DomesticViolence.Liability",
+    "theorem": "CnLaw.Semantics.Social.DomesticViolence.Liability.crime_excludes_others"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.DomesticViolence.Liability",
+    "theorem": "CnLaw.Semantics.Social.DomesticViolence.Liability.pending_crime"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.DomesticViolence.Liability",
+    "theorem": "CnLaw.Semantics.Social.DomesticViolence.Liability.breach_without_new_violence"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "33",
+    "module": "CnLaw.Semantics.Social.DomesticViolence.Liability",
+    "theorem": "CnLaw.Semantics.Social.DomesticViolence.Liability.violence_without_breach"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.DomesticViolence.Liability",
+    "theorem": "CnLaw.Semantics.Social.DomesticViolence.Liability.pending_fine"
+  }
+]
