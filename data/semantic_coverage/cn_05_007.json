@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_05_007",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.StandardNumbering",
+    "theorem": "CnLaw.Semantics.MarketDuties.StandardNumbering.breach_classification"
+  },
+  {
+    "law_id": "cn_05_007",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.StandardNumbering",
+    "theorem": "CnLaw.Semantics.MarketDuties.StandardNumbering.never_numbered"
+  }
+]
