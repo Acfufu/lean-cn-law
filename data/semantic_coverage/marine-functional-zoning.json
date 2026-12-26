@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_07_013",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.submission_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.submission_negated_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.wrong_recipient"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.filing_status"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.review_first"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.proposal_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.proposal_negated_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.prohibition_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.prohibition_negated_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.document_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.document_negated_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.departure_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.departure_negated_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.defence_document"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.referral_is_not_approval"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.no_special_need"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.outstanding_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.publication_status"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.mixed_plan"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.SeaUseRights.Zoning",
+    "theorem": "CnLaw.Semantics.SeaUseRights.Zoning.filed_county"
+  }
+]

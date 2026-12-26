@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Ecology.MarineProject.Approval
 import CnLaw.Semantics.Ecology.SeaUseRights.Recovery
+import CnLaw.Semantics.Ecology.SeaUseRights.Zoning
 import CnLawNational.N.Ecology.S013
 import CnLawNational.S.Ecology.S013
 
@@ -12,6 +13,22 @@ def NormSemanticsPilot.snapshot_cn_07_013 : CnLawNormVerify.Snapshot :=
   { law := "cn_07_013", edition := "2001-10-27", items := CnLawNational.N.Ecology.S013.items }
 #guard CnLawNormVerify.snapshotMatchesSource NormSemanticsPilot.snapshot_cn_07_013 CnLawNational.S.Ecology.S013.statute "2002-01-01"
 #guard CnLawNational.S.Ecology.S013.sha256 == "8258550151c757215c332efea940c60487be01b7dde0ef524ad8bf1f02ef32ef"
+
+-- @norm-verify-text-mapping {"key":["cn_07_013","2001-10-27",12,0,"1","海洋功能区划实行分级审批。"],"owners":["CnLaw.Semantics.Ecology.SeaUseRights.Zoning"],"spans":[[0,12]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_07_013","2001-10-27",12,0,"2","全国海洋功能区划，报国务院批准。"],"owners":["CnLaw.Semantics.Ecology.SeaUseRights.Zoning"],"spans":[[0,15]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_07_013","2001-10-27",12,0,"3","沿海省、自治区、直辖市海洋功能区划，经该省、自治区、直辖市人民政府审核同意后，报国务院批准。"],"owners":["CnLaw.Semantics.Ecology.SeaUseRights.Zoning"],"spans":[[0,45]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_07_013","2001-10-27",12,0,"4","沿海市、县海洋功能区划，经该市、县人民政府审核同意后，报所在的省、自治区、直辖市人民政府批准，报国务院海洋行政主管部门备案。"],"owners":["CnLaw.Semantics.Ecology.SeaUseRights.Zoning"],"spans":[[0,61]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_07_013","2001-10-27",13,0,"1","未经批准，不得改变海洋功能区划确定的海域功能。"],"owners":["CnLaw.Semantics.Ecology.SeaUseRights.Zoning"],"spans":[[0,22]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_07_013","2001-10-27",13,0,"1","海洋功能区划的修改，由原编制机关会同同级有关部门提出修改方案，报原批准机关批准；"],"owners":["CnLaw.Semantics.Ecology.SeaUseRights.Zoning"],"spans":[[0,39]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_07_013","2001-10-27",13,0,"2","经国务院批准，因公共利益、国防安全或者进行大型能源、交通等基础设施建设，需要改变海洋功能区划的，根据国务院的批准文件修改海洋功能区划。"],"owners":["CnLaw.Semantics.Ecology.SeaUseRights.Zoning"],"spans":[[0,66]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_07_013","2001-10-27",14,0,"1","海洋功能区划经批准后，应当向社会公布；但是，涉及国家秘密的部分除外。"],"owners":["CnLaw.Semantics.Ecology.SeaUseRights.Zoning"],"spans":[[0,33]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_07_013","2001-10-27",16,0,"1","单位和个人可以向县级以上人民政府海洋行政主管部门申请使用海域。"],"owners":["CnLaw.Semantics.Ecology.MarineProject.Approval"],"spans":[[0,30]],"unmappedClauses":[]}
 
@@ -243,4 +260,68 @@ def NormSemanticsPilot.snapshot_cn_07_013 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.SeaUseRights.Recovery.art28ProcScope
     CnLaw.Semantics.SeaUseRights.Recovery.art28ProcProjection
+    NormSemanticsPilot.snapshot_cn_07_013)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Ecology.SeaUseRights.Zoning","key":["cn_07_013","2001-10-27",12,0,"1","海洋功能区划实行分级审批。","List CnLaw.Semantics.SeaUseRights.Zoning.Issue","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SeaUseRights.Zoning.submissionScope
+    CnLaw.Semantics.SeaUseRights.Zoning.submissionProjection
+    NormSemanticsPilot.snapshot_cn_07_013)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Ecology.SeaUseRights.Zoning","key":["cn_07_013","2001-10-27",14,0,"1","海洋功能区划经批准后，应当向社会公布；但是，涉及国家秘密的部分除外。","List CnLaw.Semantics.SeaUseRights.Zoning.Issue","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SeaUseRights.Zoning.publicationScope
+    CnLaw.Semantics.SeaUseRights.Zoning.publicationProjection
+    NormSemanticsPilot.snapshot_cn_07_013)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Ecology.SeaUseRights.Zoning","key":["cn_07_013","2001-10-27",12,0,"4","沿海市、县海洋功能区划，经该市、县人民政府审核同意后，报所在的省、自治区、直辖市人民政府批准，报国务院海洋行政主管部门备案。","List CnLaw.Semantics.SeaUseRights.Zoning.Issue","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SeaUseRights.Zoning.localPlanScope
+    CnLaw.Semantics.SeaUseRights.Zoning.localPlanProjection
+    NormSemanticsPilot.snapshot_cn_07_013)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Ecology.SeaUseRights.Zoning","key":["cn_07_013","2001-10-27",12,0,"2","全国海洋功能区划，报国务院批准。","List CnLaw.Semantics.SeaUseRights.Zoning.Issue","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SeaUseRights.Zoning.nationalScope
+    CnLaw.Semantics.SeaUseRights.Zoning.nationalProjection
+    NormSemanticsPilot.snapshot_cn_07_013)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Ecology.SeaUseRights.Zoning","key":["cn_07_013","2001-10-27",13,0,"1","未经批准，不得改变海洋功能区划确定的海域功能。","List CnLaw.Semantics.SeaUseRights.Zoning.Issue","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SeaUseRights.Zoning.unapprovedChangeScope
+    CnLaw.Semantics.SeaUseRights.Zoning.unapprovedChangeProjection
+    NormSemanticsPilot.snapshot_cn_07_013)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Ecology.SeaUseRights.Zoning","key":["cn_07_013","2001-10-27",13,0,"1","海洋功能区划的修改，由原编制机关会同同级有关部门提出修改方案，报原批准机关批准；","List CnLaw.Semantics.SeaUseRights.Zoning.Issue","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SeaUseRights.Zoning.proposalScope
+    CnLaw.Semantics.SeaUseRights.Zoning.proposalProjection
+    NormSemanticsPilot.snapshot_cn_07_013)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Ecology.SeaUseRights.Zoning","key":["cn_07_013","2001-10-27",12,0,"3","沿海省、自治区、直辖市海洋功能区划，经该省、自治区、直辖市人民政府审核同意后，报国务院批准。","List CnLaw.Semantics.SeaUseRights.Zoning.Issue","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SeaUseRights.Zoning.provincialScope
+    CnLaw.Semantics.SeaUseRights.Zoning.provincialProjection
+    NormSemanticsPilot.snapshot_cn_07_013)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Ecology.SeaUseRights.Zoning","key":["cn_07_013","2001-10-27",13,0,"2","经国务院批准，因公共利益、国防安全或者进行大型能源、交通等基础设施建设，需要改变海洋功能区划的，根据国务院的批准文件修改海洋功能区划。","List CnLaw.Semantics.SeaUseRights.Zoning.Issue","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SeaUseRights.Zoning.byDocumentScope
+    CnLaw.Semantics.SeaUseRights.Zoning.byDocumentProjection
     NormSemanticsPilot.snapshot_cn_07_013)
