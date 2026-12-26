@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_05_004",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.AccountingRecords",
+    "theorem": "CnLaw.Semantics.MarketDuties.AccountingRecords.fiscal_year_iff"
+  },
+  {
+    "law_id": "cn_05_004",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.AccountingRecords",
+    "theorem": "CnLaw.Semantics.MarketDuties.AccountingRecords.only_one_functional_currency"
+  },
+  {
+    "law_id": "cn_05_004",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.AccountingRecords",
+    "theorem": "CnLaw.Semantics.MarketDuties.AccountingRecords.voucher_correction_iff"
+  },
+  {
+    "law_id": "cn_05_004",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.AccountingRecords",
+    "theorem": "CnLaw.Semantics.MarketDuties.AccountingRecords.every_downstream_stage_needs_audit"
+  },
+  {
+    "law_id": "cn_05_004",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.AccountingRecords",
+    "theorem": "CnLaw.Semantics.MarketDuties.AccountingRecords.report_needs_audited_ledger"
+  },
+  {
+    "law_id": "cn_05_004",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.AccountingRecords",
+    "theorem": "CnLaw.Semantics.MarketDuties.AccountingRecords.chief_accountant_adds_exactly_one"
+  },
+  {
+    "law_id": "cn_05_004",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.AccountingRecords",
+    "theorem": "CnLaw.Semantics.MarketDuties.AccountingRecords.chinese_is_always_required"
+  },
+  {
+    "law_id": "cn_05_004",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.AccountingRecords",
+    "theorem": "CnLaw.Semantics.MarketDuties.AccountingRecords.internal_control_list_is_open"
+  },
+  {
+    "law_id": "cn_05_004",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.AccountingRecords",
+    "theorem": "CnLaw.Semantics.MarketDuties.AccountingRecords.cashier_ban_covers_every_listed_post"
+  },
+  {
+    "law_id": "cn_05_004",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.AccountingRecords",
+    "theorem": "CnLaw.Semantics.MarketDuties.AccountingRecords.disbarment_lifetime_iff"
+  },
+  {
+    "law_id": "cn_05_004",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.AccountingRecords",
+    "theorem": "CnLaw.Semantics.MarketDuties.AccountingRecords.art40_unit_cap_meets_art41_fixed_floor"
+  },
+  {
+    "law_id": "cn_05_004",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.AccountingRecords",
+    "theorem": "CnLaw.Semantics.MarketDuties.AccountingRecords.art41_multiple_exceeds_fixed_cap"
+  },
+  {
+    "law_id": "cn_05_004",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.AccountingRecords",
+    "theorem": "CnLaw.Semantics.MarketDuties.AccountingRecords.art40_art41_art42_tiers_contiguous"
+  }
+]
