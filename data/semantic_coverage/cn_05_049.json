@@ -1,0 +1,140 @@
+[
+  {
+    "law_id": "cn_05_049",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.accrual_and_quarter"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.event_anchor_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.venue_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.venue_evidence"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.distinct_modes"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.unresolved_event"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.packet_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.concentration_and_request"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.timely_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.late_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.quarterly_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.absence_cutoff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.accuracy_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.permission_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.no_permission_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.pending_permission_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.event_referral_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.fiscal_agreement"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.late_payment_only"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.competing_anchors"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.evidence_edges"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.opinion_and_adjustment"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxFiling.separate_duties"
+  }
+]
