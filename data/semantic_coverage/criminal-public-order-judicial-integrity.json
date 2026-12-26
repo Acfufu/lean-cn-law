@@ -1,0 +1,140 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "277",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.art277_obstruction_vs_police_assault_fine_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "277",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.violent_assault_positive_and_negative_classification"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "277",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.police_assault_target_routing"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "277",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.police_enforcement_fault_leniency_ladder"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "277",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.police_assault_injury_and_aggravator_ladder"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "277",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.public_order_penalty_regime_matrix"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "284_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.non_statutory_exam_never_art284_1"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "284_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.substitute_exam_zero_imprisonment_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "284_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.art2_vs_art5_serious_circumstance_thresholds"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "284_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.exam_cheating_completion_and_concurrence_routing"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "291_2",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.high_altitude_throwing_heavier_offence_competition"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "292",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.affray_ringleader_active_only_and_aggravator_ladder"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "293",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.quarrel_motive_trichotomy"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "293",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.quarrel_beating_and_property_threshold_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "293",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.quarrel_gathering_escalation_and_forgiveness_gate"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "303",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.gathering_gambling_thresholds_and_entertainment_exclusion"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "303",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.gambling_three_paragraph_band_structure"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "303",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.gambling_accomplice_and_aggravation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "307_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.false_litigation_fabrication_and_harm_gate"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "307_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.false_litigation_serious_thresholds"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "307_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.false_litigation_judicial_collusion_and_leniency_bar"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "310",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.harboring_serious_life_ten_five_year_ladder"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "310",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity.harboring_prior_conspiracy_and_route_priority"
+  }
+]

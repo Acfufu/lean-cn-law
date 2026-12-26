@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "151",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art3GunPartsConversion_and_art4BulletComponents_art5ReplicaGun_routing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "151",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art151Para1WeaponsAmmo_threeTierLadder_and_plotStepUp_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "151",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art151Para1CounterfeitCurrency_tenfoldLadder_and_marketInflow_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "151",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art151Para2CulturalRelics_oneThreeNineGradeLadder_and_fossilBridge_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "151",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art151Para2RareWildlife_valueTableLadder_and_souvenirExemption_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "151",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art151Para3ProhibitedGoods_sixProngFivefoldLadder_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "152",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art152Para1ObsceneArticles_purposeGate_and_fivefoldLadder_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "152",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art152Para2SmugglingWaste_inboundTonnage_and_pollutionJump_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "151",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art151Para4And152Para3_unitIdenticalThresholds_and_dualPunishment_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "153",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art153Para1NaturalPerson_taxLadder_and_aggravatorDiscount_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "153",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art153RepeatSmuggling_zeroTaxThresholdEntry_and_firstPenaltyAnchor_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "52",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art153RepeatSmuggling_zeroTaxFineCollapse_and_art52Tension_noHiding"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "153",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art153Para2UnitSmuggling_2xThresholds_and_responsiblePersonLadder_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "153",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art153Para1_vs_art153Para2_tripleAsymmetry_threshold_lifeCeiling_and_fine"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "153",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art153Para3CumulativeUnhandledTax_exclusionOfHandled_and_monotonicity"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "154",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art154BondedAndTaxExemptUnauthorizedSale_fourConjunctiveGates_and_art153Route_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "155",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art155IndirectDeemedSmuggling_directPurchase_vs_maritime_and_categoryRouting_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "151",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.fashi2014_10_art21RestrictedGoodsLicense_unlicensedBorrowed_vs_overQuota_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "151",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.fashi2014_10_art22ConcealedContraband_and_art23ConsummationModes_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "156",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art156ConspiracyAssistance_accompliceGate_vs_nonConspiracyExclusion_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "157",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art157Para1ArmedEscort_singleCrimeElevation_to_art151Para1Heavy_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "157",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art157Para2ViolentResistance_mandatoryCumulativePunishment_with_art277_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "157",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.art157Para1_vs_art157Para2_sharpDuality_and_combinedDualTrigger_theorem"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "151",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences.smugglingThreeValuedFactStatus_undeterminedPreservation_noSilentCollapse"
+  }
+]

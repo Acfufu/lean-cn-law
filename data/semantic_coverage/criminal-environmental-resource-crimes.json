@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "338",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.heavyMetalExceedsThreshold_crossMultiply_iff_and_classI_vs_classII_boundary"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "338",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.fashi2023Art19_totalLossAndTwoYearWindow_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "338",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.art338_threeTier_routing_iff_and_hazardousWaste_loss_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "338",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.art338_drinkingWater12Hours_threeLevel_adminHierarchy_jump"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "338",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.art338_farmland_and_casualty_tier2_to_tier3_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "338",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.fashi2023Arts4And5_importedWasteBridge_and_fiveAggravatingFactors_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "338",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.fashi2023Arts7_8_18_unlicensedHazardousWaste_pollutionGate_and_knowingEntrustmentAccomplice_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "338",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.fashi2023Arts6And12_ecologicalRemediation_leniency_exemption_and_adminTransfer_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "341",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.art341_endangeredWildlife_threeTier_vs_amendmentXI_edibleTerrestrial_36MonthCap_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "342",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.art342_landUseChange_vs_art342_1_nationalParkReserve_venueGate_and_heavierConcurrence_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "343",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.fashi2016Art2_symbioticMineral_exemption_and_arts4_5_riverSeaSand_gate_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "343",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.art343Para1_illegalMining_2to1_zoneHalving_and_5x_escalation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "343",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.art343Para2_destructiveMining_singleTier_500k_vs_250k_and_ceilingContrast_with_art343Para1"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "343",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.fashi2016Art10_restorationExemption_bars_especiallySeriousIllegalMining_but_allows_destructiveMining"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "343",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.fashi2016Art11_hiredLaborer_safeHarbor_and_threeExceptions_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "344",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.art344_mandatoryFine_vs_art345_theft180MonthCeiling_and_abusiveLogging84MonthCap_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "345",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.art345Para4_nationalNatureReserve_loggingAggravation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "346",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.art346_sectionWide_unitDualPunishment_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "346",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.art346_fashi2023Art13_fashi2016Art9_oneToOne_sameThreshold_invariance"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "347",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.fivefold_statutory_and_judicial_drug_schedule_invariant"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "347",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.single_drug_unit_conversion_exact_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "347",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.multi_drug_portfolio_additivity_and_perm_invariance"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "347",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art347_zero_minimum_universal_liability_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "347",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art347_three_tier_and_subtier_sentencing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "347",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.fashi2016_8_art3_armed_cover_and_violent_resistance_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "347",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art347_unit_offence_and_minor_aggravation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "347",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.fashi2016_8_art14_cyber_concurrence_and_art15_temporal_supersession"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "348",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art347_vs_art348_subthreshold_criminality_gap"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "348",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art348_illegal_possession_three_band_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "348",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art347_strictly_dominates_art348_across_all_quantities"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "349",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art349_harboring_trichotomy_and_proceeds_50k_boundary"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "350",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art350_precursor_four_level_ladder_and_accomplice_routing"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "350",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art350_precursor_exact_gram_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "351",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art351_illegal_plantation_tiers_and_sixfold_ratio"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "351",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art351_para3_voluntary_pre_harvest_eradication_cutoff_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "352",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art352_uninactivated_seeds_and_seedlings_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "353",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art353_inducing_vs_forcing_and_minor_aggravation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "354",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art354_providing_venue_and_trafficking_concurrence_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "355",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art355_controlled_practitioner_vs_art347_routing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "356",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art356_narcotics_special_recidivism_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "65",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art356_vs_art65_four_quadrant_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "356",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art356_probation_and_parole_bar_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "357",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art357_purity_invariance_and_pharma_anomaly_guard"
+  }
+]
