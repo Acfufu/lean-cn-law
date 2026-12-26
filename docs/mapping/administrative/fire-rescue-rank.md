@@ -14,8 +14,39 @@
 | 初级 | 三级、四级消防士 | 总队级单位 | 支队级单位 |
 | 初级 | 预备消防士 | 总队级单位 | 未列为目标 |
 
-- `tier_partition`、`initial_partition`、`promotion_partition` 分别刻画三等八级和两张权限表的全部分支。`distinct_authorities_iff` 证明两表均列出且权限不同的恰为三级、四级消防士。`junior_boundary` 检验预备、四级、三级与二级消防士。未列目标不能套用首次授予权限，也未据此认定程序漏洞。
-- 第25条两款由 `reduction_partition` 刻画。降级或撤职处分触发相应降衔，预备消防士除外。四级指挥员属其他序列，四级消防士仍适用。其他处分只表示本款未触发。`reduction_boundary` 对照撤职时的豁免与原权限缺证，后者仍保留义务。
+| 条文 | 定理 | 核对内容 |
+|---|---|---|
+| 第9条 | `tier_partition` | 消防员八级分别归入三等。 |
+| 第17条 | `initial_partition` | 逐级核对上表首次授予的批准权限。 |
+| 第21条 | `promotion_partition` | 逐级核对晋升权限，预备消防士未列为晋升目标。 |
+| 第17、21条 | `distinct_authorities_iff` | 两表均列出且权限不同的恰为三级、四级消防士。 |
+| 第17、21条 | `junior_boundary` | 对照预备、四级、三级与二级消防士。未列目标不能套用首次授予权限，也未据此认定程序漏洞。 |
+| 第25条两款 | `reduction_partition` | 降级或撤职处分触发相应降衔，消防员序列中预备消防士除外。四级指挥员的豁免不及于四级消防士。其他处分只表示本款未触发。 |
+| 第25条 | `reduction_boundary` | 撤职时预备消防士豁免，四级消防士即使原批准权限待核仍须降衔。 |
+
 - **待法学复核**：三级、四级消防士的原衔级批准权限如何核定？以四级消防士为例，分别代入首次授予和晋升表，会得到总队级和支队级两个条件结果。模型保留外部核定值，不推定一律按某张表，也不把实际签批人等同于法定权限。这是不同程序的明文差异，尚无依据认定竞争解释或立法缺陷。
 
 不判断年限、晋升资格、降幅或具体处分合法性。法源版别键已对齐权威通过版别 `2018-10-26`（2018-10-27 施行），并已接入逐条原文—规则机器核验投影；法学复核待开展。
+
+## 退休前后各有一案，能否合起来取消保留的消防救援衔？
+
+模块 `CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle`，定理命名空间 `CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle`。
+
+本模型按同一次犯罪核对[《中华人民共和国消防救援衔条例》第23、26条](https://www.mem.gov.cn/fw/flfgbz/201810/t20181026_231786.shtml)。甲案犯罪发生在退休前，判处有期徒刑。乙案犯罪发生在退休后，刑罚低于有期徒刑且未剥夺政治权利。两案均不满足第26条第2款转介的取消条件。即使两份判决都在退休后作出，也不能拿乙案的时间配甲案的刑罚。如果把甲案的犯罪时间改为退休后，甲案单独就满足条件。
+
+| 条款与原文投影 | 核对内容 | 定理 |
+| --- | --- | --- |
+| 第23条第1款 `art23p1NormProjection` | 退休保留。判断考虑第26条第2款后是否仍保留。 | `art23_continuing_retention_iff` |
+| 第23条第2款 `art23p2NormProjection` | 按国家规定退出、调离、辞职、被辞退均不保留。仅凭辞退不能推出受开除处分。 | — |
+| 第26条第1款 `art26p1NormProjection` | 在职模型保留开除处分独立取消的路径。犯罪判项中，剥夺政治权利、有期徒刑以上任一即足，有期徒刑本身计入。 | — |
+| 第26条第2款 `art26p2NormProjection` | 要求犯罪严格晚于退休且判项对应这次犯罪。 | `art26_retired_case_iff` |
+| 第26条第2款 | 一案成立即触发转介。查全且逐案排除才可排除转介，其余待核。 | `art26_same_case_required` |
+| 第26条第2款 | 查全状态不变时，在任意位置加入退休前案件，无论判项如何，转介结果均不变。 | `art26_before_retirement_invariant` |
+
+每个 `RetirementCase` 只放一次犯罪。犯罪事实、事件顺序、依法判处的刑罚及其与该次犯罪的对应关系由外部核定。同日而先后不明填 `none`。时间字段的 `some .eq` 只表示确知同时，刑罚字段的同一值表示有期徒刑。卷宗不全时，已核实的一案仍可触发转介。
+
+若不清楚某项刑罚对应哪次犯罪，不把它分配给所有案件。受影响的剥权事实填 `undetermined`，刑罚比较填 `none`。同一次犯罪的对应关系和严格晚于退休的解释待法学复核。
+
+`continuingRetentionModel` 仅评价这一转介对第23条的影响。离队原因待核时，按退休假设核对各案。若该假设下已满足取消条件，两类离队路径都不会保留，离队原因仍待查。退休前犯罪的其他后果、此前是否已取消、程序救济和判决效力另核。
+
+用 `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_04_068 --articles 23 26` 复查四款。依赖就绪后运行 `lean CnLaw/Semantics/Administrative/FireRescueRank/FireRescueLifecycle.lean` 复验定理和对照例。[现行有效法律目录（截至2026年8月28日）](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)列为2018年通过。

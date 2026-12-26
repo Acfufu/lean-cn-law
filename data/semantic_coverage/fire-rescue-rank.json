@@ -28,5 +28,29 @@
     "article": "25",
     "module": "CnLaw.Semantics.Administrative.FireRescueRank.Approval",
     "theorem": "CnLaw.Semantics.FireRescueRank.reduction_partition"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art23_continuing_retention_iff"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art26_retired_case_iff"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art26_same_case_required"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art26_before_retirement_invariant"
   }
 ]

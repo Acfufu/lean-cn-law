@@ -52,7 +52,7 @@ open CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueGradesAnd
   LegalModel.literal
     (SourceText.inEdition ⟨"cn_04_068", "2018-10-26"⟩ (.ordinary 13) "1" "授予消防救援衔，以消防救援人员现任职务、德才表现、学历学位、任职时间和工作年限为依据。")
     "授予消防救援衔须综合核验现任职务、德才表现、学历学位、任职时间与工作年限五项依据。"
-    "五项均为并列法定评审依据，任一未决保持未决，不替代具体初授规则与审批权限。"
+    "五项均为并列法定评审依据。任一项否定时整体否定，无否定项且有待核项时整体待核。此判断不替代具体初授规则与审批权限。"
     (fun f => FactStatus.all [f.currentPost, f.moralAndAbility, f.educationAndDegree,
       f.tenureInPost, f.totalWorkYears])
     (externalFacts := ["五项法定授衔依据的核定状态。"])
@@ -681,6 +681,7 @@ theorem art24_erji_zhihuizhang_authority_disagreement :
 @[legal_model] structure Art26CancellationInput where
   isRetired : Bool
   dismissedByExpulsion : FactStatus
+  /-- 退休分支须已合并核对犯罪事实和退休后发生这一要件。 -/
   committedCrime : FactStatus
   deprivedOfPoliticalRights : FactStatus
   /-- 依法判处有期徒刑以上刑罚（含任意期限有期徒刑、无期徒刑、死刑，不设 3 年门槛）。 -/
@@ -691,7 +692,7 @@ theorem art24_erji_zhihuizhang_authority_disagreement :
 @[legal_model] def art26CancellationModel : LegalModel (Art26CancellationInput → FactStatus) :=
   LegalModel.literal
     (SourceText.inEdition ⟨"cn_04_068", "2018-10-26"⟩ (.ordinary 26) "1" "消防救援人员受到开除处分的，以及因犯罪被依法判处剥夺政治权利或者有期徒刑以上刑罚的，其消防救援衔相应取消。")
-    "在职人员因开除处分或犯罪被判剥夺政治权利/有期徒刑以上刑罚均触发取消；退休人员不再发生开除处分但退休后犯罪符合同等刑罚门槛仍取消消防救援衔。"
+    "在职人员因开除处分或犯罪被判剥夺政治权利/有期徒刑以上刑罚均触发取消；退休分支仅评价第二款转介的犯罪路径，要求退休后犯罪且符合同等刑罚门槛。"
     "注意此处为“有期徒刑以上刑罚”（任意有期徒刑即可触发），严于军官军衔条例第 28 条的“三年以上有期徒刑”。"
     (fun i =>
       let criminalTrigger := i.committedCrime.and (i.deprivedOfPoliticalRights.or i.fixedTermImprisonmentOrAbove)
@@ -700,7 +701,7 @@ theorem art24_erji_zhihuizhang_authority_disagreement :
     (methods := [.literal, .systematic])
     (supporting :=
       [.related (SourceText.inEdition ⟨"cn_04_068", "2018-10-26"⟩ (.ordinary 26) "2" "消防救援人员退休后犯罪的，适用前款规定。") "第 2 款将犯罪取消规则延伸适用于退休人员。"])
-    (externalFacts := ["在职或退休身份、开除处分及生效刑事判决判项。"])
+    (externalFacts := ["在职或退休身份、开除处分、犯罪与退休的先后、依法判处的刑罚及其与犯罪的对应关系。"])
 
 /-- 第 26 条全称三态（成立、否定与未决保真）在职/退休取消定理。 -/
 theorem art26_cancellation_active_and_retired (e c r imp : FactStatus) :
@@ -712,6 +713,136 @@ theorem art26_cancellation_active_and_retired (e c r imp : FactStatus) :
       c = .negated ∨ (r = .negated ∧ imp = .negated)) ∧
     art26CancellationModel.expected ⟨true, .negated, .established, .negated, .undetermined⟩ = .undetermined := by
   cases e <;> cases c <;> cases r <;> cases imp <;> decide
+
+/-! ### 第23、26条 离队时的保留与退休后犯罪的转介
+
+每行限同一次犯罪及其对应判项。比较的是犯罪发生与退休生效的顺序。
+只有能确定同时才填 eq，同日而先后不明填 none。判项比较由外部核定。
+判项归属未明时，相应的剥权事实填 undetermined，刑罚比较填 none。
+-/
+@[legal_model] structure RetirementCase where
+  crime : FactStatus
+  relativeToRetirement : Option Ordering
+  rightsDeprivation : FactStatus
+  relativeToFixedTerm : Option Ordering
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26RetiredCaseModel : LegalModel (RetirementCase → FactStatus) :=
+  art26CancellationModel.withExpected
+    (fun c =>
+      let afterRetirement : FactStatus := match c.relativeToRetirement with
+        | some .gt => .established
+        | some .eq | some .lt => .negated
+        | none => .undetermined
+      let imprisonment : FactStatus := match c.relativeToFixedTerm with
+        | some .gt | some .eq => .established
+        | some .lt => .negated
+        | none => .undetermined
+      art26CancellationModel.expected
+        ⟨true, .undetermined, c.crime.and afterRetirement, c.rightsDeprivation, imprisonment⟩)
+    "第26条第二款只转介退休后犯罪。对同一犯罪按第一款核对剥夺政治权利或有期徒刑以上的判项。"
+    "有期徒刑本身计入。退休前犯罪不由本转介处理，判决先后不替代犯罪先后。"
+
+theorem art26_retired_case_iff (c : RetirementCase) :
+    (art26RetiredCaseModel.expected c = .established ↔
+      c.crime = .established ∧ c.relativeToRetirement = some .gt ∧
+        (c.rightsDeprivation = .established ∨ c.relativeToFixedTerm = some .eq ∨
+          c.relativeToFixedTerm = some .gt)) ∧
+    (art26RetiredCaseModel.expected c = .negated ↔
+      c.crime = .negated ∨ c.relativeToRetirement = some .lt ∨
+        c.relativeToRetirement = some .eq ∨
+        (c.rightsDeprivation = .negated ∧ c.relativeToFixedTerm = some .lt)) := by
+  rcases c with ⟨crime, _ | (_ | _ | _), rights, _ | (_ | _ | _)⟩ <;>
+    simp [art26RetiredCaseModel, LegalModel.withExpected, art26CancellationModel,
+      LegalModel.literal, FactStatus.and_eq_established_iff, FactStatus.and_eq_negated_iff,
+      FactStatus.or_eq_established_iff, FactStatus.or_eq_negated_iff]
+
+/-- 完整性仅表示能否排除漏案。未核全时仍可凭已确认的一案确定转介。 -/
+@[legal_model] def art26RetiredFileModel : LegalModel (Bool → List RetirementCase → FactStatus) :=
+  art26RetiredCaseModel.withExpected
+    (fun complete cases =>
+      FactStatus.any ((if complete then .negated else .undetermined) ::
+        cases.map art26RetiredCaseModel.expected))
+    "第26条第二款按案适用第一款，任一案满足即触发。"
+    "未查全时保留尚有其他案件的可能性。"
+
+theorem art26_same_case_required (complete : Bool) (cs : List RetirementCase) :
+    (art26RetiredFileModel.expected complete cs = .established ↔
+      ∃ c ∈ cs, art26RetiredCaseModel.expected c = .established) ∧
+    (art26RetiredFileModel.expected complete cs = .negated ↔
+      complete = true ∧ ∀ c ∈ cs, art26RetiredCaseModel.expected c = .negated) ∧
+    (art26RetiredFileModel.expected complete cs = .undetermined ↔
+      (∀ c ∈ cs, art26RetiredCaseModel.expected c ≠ .established) ∧
+        (complete = false ∨ ∃ c ∈ cs, art26RetiredCaseModel.expected c = .undetermined)) := by
+  cases complete <;>
+    simp [art26RetiredFileModel, LegalModel.withExpected, FactStatus.any_eq_established_iff,
+      FactStatus.any_eq_negated_iff, FactStatus.any_eq_undetermined_iff, List.mem_map]
+
+/-- 在卷宗任意位置加入退休前的案件，不改变第二款转介的三态结果。
+案件是否查全保持不变，新增案件的判项任意。 -/
+theorem art26_before_retirement_invariant (complete : Bool) (xs ys : List RetirementCase)
+    (c : RetirementCase) (h : c.relativeToRetirement = some .lt) :
+    art26RetiredFileModel.expected complete (xs ++ c :: ys) =
+      art26RetiredFileModel.expected complete (xs ++ ys) := by
+  have excluded := (art26_retired_case_iff c).2.mpr (Or.inr (Or.inl h))
+  have same : FactStatus.any ((xs ++ c :: ys).map art26RetiredCaseModel.expected) =
+      FactStatus.any ((xs ++ ys).map art26RetiredCaseModel.expected) := by
+    induction xs with
+    | nil => simp [FactStatus.any, excluded, FactStatus.negated_or]
+    | cons x xs ih =>
+      simp only [List.cons_append, List.map_cons, FactStatus.any, ih]
+  exact congrArg (FactStatus.or (if complete then .negated else .undetermined)) same
+
+@[legal_model] def continuingRetentionModel :
+    LegalModel (Option SeparationReason → Bool → List RetirementCase → FactStatus) :=
+  art23RetentionModel.withRelatedSources
+    [(art26CancellationModel.reading.source, "第一款列明判项。"),
+     (SourceText.inEdition ⟨"cn_04_068", "2018-10-26"⟩ (.ordinary 26) "2"
+       "消防救援人员退休后犯罪的，适用前款规定。", "退休后犯罪转介第一款。")]
+    (fun reason complete cs =>
+      (art23RetentionModel.expected reason).and (art26RetiredFileModel.expected complete cs).not)
+    "第23条保留的衔级在第26条第二款转介取消后不再保留。"
+    "只评价该转介对离队保留的影响。离队原因待核时，案件按退休假设评价。"
+
+theorem art23_continuing_retention_iff (r : Option SeparationReason) (b : Bool)
+    (cs : List RetirementCase) :
+    (continuingRetentionModel.expected r b cs = .established ↔
+      r = some .retirement ∧ b = true ∧
+        ∀ c ∈ cs, art26RetiredCaseModel.expected c = .negated) ∧
+    (continuingRetentionModel.expected r b cs = .negated ↔
+      (∃ reason, r = some reason ∧ reason ≠ .retirement) ∨
+        ∃ c ∈ cs, art26RetiredCaseModel.expected c = .established) := by
+  change (((art23RetentionModel.expected r).and
+    (art26RetiredFileModel.expected b cs).not = .established ↔ _) ∧
+    ((art23RetentionModel.expected r).and
+    (art26RetiredFileModel.expected b cs).not = .negated ↔ _))
+  rw [FactStatus.and_eq_established_iff, FactStatus.and_eq_negated_iff,
+    FactStatus.not_eq_established_iff, FactStatus.not_eq_negated_iff,
+    (art26_same_case_required b cs).1, (art26_same_case_required b cs).2.1]
+  rcases r with _ | (_ | _ | _ | _ | _) <;>
+    simp [art23RetentionModel, LegalModel.withExpected]
+
+example :
+    let before : RetirementCase := ⟨.established, some .lt, .negated, some .eq⟩
+    let later : RetirementCase := ⟨.established, some .gt, .negated, some .lt⟩
+    let check := continuingRetentionModel.expected (some .retirement)
+    check true [before, later] = .established ∧
+    check false [before, later] = .undetermined ∧
+    check true [{ before with relativeToRetirement := none }] = .undetermined ∧
+    check true [{ before with relativeToRetirement := some .eq }] = .established ∧
+    check true [{ later with relativeToFixedTerm := none }] = .undetermined ∧
+    check true [{ later with rightsDeprivation := .undetermined }] = .undetermined ∧
+    check true [{ later with crime := .undetermined, relativeToFixedTerm := some .eq }] = .undetermined ∧
+    check false [later, { before with relativeToRetirement := some .gt }] = .negated ∧
+    check false [{ later with rightsDeprivation := .established }] = .negated ∧
+    continuingRetentionModel.expected (some .dismissal) false [] = .negated ∧
+    check false [] = .undetermined ∧
+    check true [] = .established ∧
+    check true [{ later with rightsDeprivation := .undetermined, relativeToFixedTerm := none }] =
+      .undetermined ∧
+    continuingRetentionModel.expected none false [{ later with relativeToFixedTerm := some .gt }] =
+      .negated ∧
+    continuingRetentionModel.expected none true [] = .undetermined := by decide
 
 /-! ## 第七章 附则（第27至28条） -/
 
