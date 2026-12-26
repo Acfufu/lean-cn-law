@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_04_052",
+    "article": "148",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse.art148_request_before_allocation"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "148",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse.art148_recourse_direction"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "148",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse.art148_recourse_states"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "148",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse.art148_exception_priority"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "148",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse.art148_choice_thresholds"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "147",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse.art147_shortfall"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "147",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse.art147_confirmed_price_claim"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "148",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse.art148_pending_and_excluded"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "148",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse.art148_conduct_and_exception"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "148",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse.art148_mapped_outcomes"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "148",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse.art148_resolved_agreement"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "147",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ConsumerRecourse.art147_liability_states"
+  }
+]
