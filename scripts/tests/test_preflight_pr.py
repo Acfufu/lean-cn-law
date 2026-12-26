@@ -306,6 +306,59 @@ class PreflightOrchestrationTests(unittest.TestCase):
             self.assertEqual(check.status, "WARN")
             self.assertIn("outcome", check.items[0])
 
+    def test_head_classification_in_fast_and_full_preflight(self) -> None:
+        path = "tests/semantics/ImpactAssessment.lean"
+        example = "CnLaw/Examples/Agreement.lean"
+        command = [sys.executable, "scripts/verify_coverage.py", "--check-classification", "--ref", "HEAD"]
+        for fast in (False, True):
+            for committed, dirty, rc, status in (
+                ([path], [], 1, "FAIL"),
+                ([example], [], 0, "PASS"),
+                (["deleted.lean"], [], 0, "PASS"),
+                (["old.lean", "new.txt"], [], 0, "PASS"),
+                (["old.txt", path], [path], 2, "FAIL"),
+                ([example], [path], 0, "PASS"),
+                ([], [path], 0, "SKIP"),
+                (["docs/notes.md"], [path], 0, "SKIP"),
+                (["docs/notes.md"], [], 0, "SKIP"),
+            ):
+                with self.subTest(fast=fast, committed=committed, dirty=dirty), tempfile.TemporaryDirectory() as tmp:
+                    root = Path(tmp)
+                    if path in committed and not dirty:
+                        target = root / path
+                        target.parent.mkdir(parents=True)
+                        target.write_text("example : True := trivial\n", encoding="utf-8")
+                    changes = {
+                        "committed": committed, "uncommitted": dirty,
+                        "all": sorted(set(committed + dirty)), "mapping": [],
+                    }
+
+                    def run(cmd, cwd):
+                        if "scripts/verify_coverage.py" in cmd:
+                            self.assertEqual(cwd, root)
+                            return rc, f"RuntimeError: Unclassified .lean files:\n  {path}\n" if rc else ""
+                        return 0, ""
+
+                    with (
+                        patch.object(preflight_pr, "resolve_base_sha", return_value="a" * 40),
+                        patch.object(preflight_pr, "collect_git_changes", return_value=changes),
+                        patch.object(preflight_pr, "_run_subprocess", side_effect=run) as runner,
+                    ):
+                        code, results = preflight_pr.run_preflight(root, "main", fast=fast)
+                    calls = [c.args[0] for c in runner.call_args_list]
+                    coverage = [cmd for cmd in calls if "scripts/verify_coverage.py" in cmd]
+                    self.assertEqual(coverage, [] if status == "SKIP" else [command])
+                    verify = next(cmd for cmd in calls if "scripts/verify_all.py" in cmd)
+                    self.assertEqual("--stage" in verify, fast)
+                    check = next(r for r in results if r.name == "coverage_classification")
+                    self.assertEqual(check.status, status)
+                    self.assertEqual(code, 1 if rc else 0, results)
+                    if dirty:
+                        self.assertIn("Uncommitted Lean changes are excluded", check.detail)
+                    if rc:
+                        self.assertIn(f"exit {rc}", check.detail)
+                        self.assertIn(path, "\n".join(check.items))
+
     def test_source_quote_fidelity_check_pass_fail_and_skip(self) -> None:
         base_changes = {
             "mapping": [],

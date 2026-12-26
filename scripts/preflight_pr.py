@@ -495,6 +495,27 @@ def _run_subprocess(cmd: list[str], cwd: Path) -> tuple[int, str]:
     return proc.returncode, proc.stdout
 
 
+def check_coverage_classification(root: Path, changes: dict[str, list[str]]) -> CheckResult:
+    name = "coverage_classification"
+    note = ""
+    if any(p.endswith(".lean") for p in changes["uncommitted"]):
+        note = ". Uncommitted Lean changes are excluded. Commit them and rerun preflight"
+
+    # Deleted paths and both sides of renames matter even when absent on disk.
+    if not any(p.endswith(".lean") for p in changes["committed"]):
+        return CheckResult(name, "SKIP", "No committed .lean changes" + note)
+
+    cmd = [sys.executable, "scripts/verify_coverage.py", "--check-classification", "--ref", "HEAD"]
+    rc, output = _run_subprocess(cmd, root)
+    if rc:
+        return CheckResult(
+            name, "FAIL",
+            f"HEAD classification failed (exit {rc}). Rerun {' '.join(cmd)}" + note,
+            output.splitlines()[-12:],
+        )
+    return CheckResult(name, "PASS", "HEAD verification coverage classified" + note)
+
+
 def check_mutations(root: Path, modules: list[str], max_mutants: int, jobs: int,
                     fail_on_survived: bool) -> CheckResult:
     errors, warnings = [], []
@@ -743,6 +764,7 @@ def run_preflight(
 
     results: list[CheckResult] = []
     results.append(check_hygiene(root, changes, allow_hotspots=allow_hotspots, base_sha=base_sha))
+    results.append(check_coverage_classification(root, changes))
     results.append(scan_static_pitfalls(root, all_paths))
     results.append(check_article_dedup_and_quality(root, base_sha, all_paths))
     results.append(check_anti_false_negative_guard(root, base_sha, all_paths))
