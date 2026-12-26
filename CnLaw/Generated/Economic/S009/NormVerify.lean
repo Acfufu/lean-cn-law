@@ -4,6 +4,7 @@ import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Economic.Railway.Delivery
 import CnLaw.Semantics.Economic.Railway.LossCompensation
 import CnLaw.Semantics.Economic.Railway.PassengerFares
+import CnLaw.Semantics.Economic.Railway.Pricing
 import CnLawNational.N.Economic.S009
 import CnLawNational.S.Economic.S009
 
@@ -119,6 +120,20 @@ def NormSemanticsPilot.snapshot_cn_05_009 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_05_009","2015-04-24",22,0,"3","对危险物品和规定限制运输的物品，应当移交公安机关或者有关部门处理，不得自行变卖。"],"owners":["CnLaw.Semantics.Economic.Railway.Delivery"],"spans":[[0,32],[33,39]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_009","2015-04-24",22,0,"4","对不宜长期保存的物品，可以按照国务院铁路主管部门的规定缩短处理期限。"],"owners":["CnLaw.Semantics.Economic.Railway.Delivery"],"spans":[[0,33]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_009","2015-04-24",25,0,"1","政府指导价、政府定价的定价权限和具体适用范围以中央政府和地方政府的定价目录为依据。"],"owners":["CnLaw.Semantics.Economic.Railway.Pricing"],"spans":[[0,40]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_009","2015-04-24",25,0,"1","铁路旅客、货物运输杂费的收费项目和收费标准，以及铁路包裹运价率由铁路运输企业自主制定。"],"owners":["CnLaw.Semantics.Economic.Railway.Pricing"],"spans":[[0,42]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_009","2015-04-24",25,0,"1","铁路的旅客票价率和货物、行李的运价率实行政府指导价或者政府定价，竞争性领域实行市场调节价。"],"owners":["CnLaw.Semantics.Economic.Railway.Pricing"],"spans":[[0,44]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_009","2015-04-24",25,0,"1","铁路的旅客票价率和货物、行李的运价率实行政府指导价或者政府定价，竞争性领域实行市场调节价。政府指导价、政府定价的定价权限和具体适用范围以中央政府和地方政府的定价目录为依据。铁路旅客、货物运输杂费的收费项目和收费标准，以及铁路包裹运价率由铁路运输企业自主制定。"],"owners":["CnLaw.Semantics.Economic.Railway.Pricing"],"spans":[[0,44],[45,85],[86,128]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_009","2015-04-24",26,0,"1","未公告的不得实施。"],"owners":["CnLaw.Semantics.Economic.Railway.Pricing"],"spans":[[0,8]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_009","2015-04-24",26,0,"1","铁路的旅客票价，货物、包裹、行李的运价，旅客和货物运输杂费的收费项目和收费标准，必须公告"],"owners":["CnLaw.Semantics.Economic.Railway.Pricing"],"spans":[[0,44]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_009","2015-04-24",26,0,"1","铁路的旅客票价，货物、包裹、行李的运价，旅客和货物运输杂费的收费项目和收费标准，必须公告；未公告的不得实施。"],"owners":["CnLaw.Semantics.Economic.Railway.Pricing"],"spans":[[0,44],[45,53]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_009","2015-04-24",40,0,"1","铁路与道路交叉处，应当优先考虑设置立体交叉；未设立体交叉的，可以根据国家有关规定设置平交道口或者人行过道。"],"owners":["CnLaw.Semantics.Economic.Railway.SafetyProtection"],"spans":[[42,46],[48,52]],"unmappedClauses":[{"start":0,"end":21,"text":"铁路与道路交叉处，应当优先考虑设置立体交叉","mapped":0,"total":20,"ambiguous":false}]}
 
@@ -472,4 +487,60 @@ def NormSemanticsPilot.snapshot_cn_05_009 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.Economic.Railway.PassengerFares.art69p1S1Model
     CnLaw.Semantics.Economic.Railway.PassengerFares.art69p1S1Projection
+    NormSemanticsPilot.snapshot_cn_05_009)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.Railway.Pricing","key":["cn_05_009","2015-04-24",25,0,"1","铁路的旅客票价率和货物、行李的运价率实行政府指导价或者政府定价，竞争性领域实行市场调节价。","List CnLaw.Semantics.Economic.Railway.Pricing.Charge","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Economic.Railway.Pricing.rates
+    CnLaw.Semantics.Economic.Railway.Pricing.ratesProjection
+    NormSemanticsPilot.snapshot_cn_05_009)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.Railway.Pricing","key":["cn_05_009","2015-04-24",25,0,"1","铁路旅客、货物运输杂费的收费项目和收费标准，以及铁路包裹运价率由铁路运输企业自主制定。","List CnLaw.Semantics.Economic.Railway.Pricing.Charge","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Economic.Railway.Pricing.autonomous
+    CnLaw.Semantics.Economic.Railway.Pricing.autonomousProjection
+    NormSemanticsPilot.snapshot_cn_05_009)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.Railway.Pricing","key":["cn_05_009","2015-04-24",26,0,"1","铁路的旅客票价，货物、包裹、行李的运价，旅客和货物运输杂费的收费项目和收费标准，必须公告","List CnLaw.Semantics.Economic.Railway.Pricing.Charge","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Economic.Railway.Pricing.notice
+    CnLaw.Semantics.Economic.Railway.Pricing.noticeProjection
+    NormSemanticsPilot.snapshot_cn_05_009)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.Railway.Pricing","key":["cn_05_009","2015-04-24",25,0,"1","铁路旅客、货物运输杂费的收费项目和收费标准，以及铁路包裹运价率由铁路运输企业自主制定。","List CnLaw.Semantics.Economic.Railway.Pricing.Basis","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Economic.Railway.Pricing.enterpriseBasis
+    CnLaw.Semantics.Economic.Railway.Pricing.enterpriseBasisProjection
+    NormSemanticsPilot.snapshot_cn_05_009)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.Railway.Pricing","key":["cn_05_009","2015-04-24",26,0,"1","未公告的不得实施。","List CnLaw.Organization.FactStatus","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Economic.Railway.Pricing.barred
+    CnLaw.Semantics.Economic.Railway.Pricing.barredProjection
+    NormSemanticsPilot.snapshot_cn_05_009)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.Railway.Pricing","key":["cn_05_009","2015-04-24",25,0,"1","铁路的旅客票价率和货物、行李的运价率实行政府指导价或者政府定价，竞争性领域实行市场调节价。","List CnLaw.Semantics.Economic.Railway.Pricing.Basis","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Economic.Railway.Pricing.competitiveBasis
+    CnLaw.Semantics.Economic.Railway.Pricing.competitiveBasisProjection
+    NormSemanticsPilot.snapshot_cn_05_009)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.Railway.Pricing","key":["cn_05_009","2015-04-24",25,0,"1","政府指导价、政府定价的定价权限和具体适用范围以中央政府和地方政府的定价目录为依据。","List CnLaw.Semantics.Economic.Railway.Pricing.Basis","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Economic.Railway.Pricing.catalogue
+    CnLaw.Semantics.Economic.Railway.Pricing.catalogueProjection
     NormSemanticsPilot.snapshot_cn_05_009)

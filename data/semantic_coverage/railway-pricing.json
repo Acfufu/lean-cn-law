@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_05_009",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.Railway.Pricing",
+    "theorem": "CnLaw.Semantics.Economic.Railway.Pricing.basis_by_charge"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.Railway.Pricing",
+    "theorem": "CnLaw.Semantics.Economic.Railway.Pricing.catalogue_boundary"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.Railway.Pricing",
+    "theorem": "CnLaw.Semantics.Economic.Railway.Pricing.competition_priority"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.Railway.Pricing",
+    "theorem": "CnLaw.Semantics.Economic.Railway.Pricing.notice_required"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.Railway.Pricing",
+    "theorem": "CnLaw.Semantics.Economic.Railway.Pricing.bar_status"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.Railway.Pricing",
+    "theorem": "CnLaw.Semantics.Economic.Railway.Pricing.joint_status"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.Railway.Pricing",
+    "theorem": "CnLaw.Semantics.Economic.Railway.Pricing.unpublished_blocks"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.Railway.Pricing",
+    "theorem": "CnLaw.Semantics.Economic.Railway.Pricing.parcel_and_baggage"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.Railway.Pricing",
+    "theorem": "CnLaw.Semantics.Economic.Railway.Pricing.separate_fee_notices"
+  }
+]
