@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_06_008",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.workReferral_iff"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.approvalBlocks"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.workOutcomes"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.startup_iff"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.stopAndFine"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.acceptanceUnknown"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.startupOutcomes"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.options_iff"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.recheckBoundary"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.singleChoice"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.improvementOutcomes"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.proposedOutcome"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.noticeRoutes"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.decisionDue"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.silenceWindow"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.decisionWindow"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.uncertainDecision"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.application_iff"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.expiryIndependent"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.MineSafety.Enforcement",
+    "theorem": "CnLaw.Semantics.MineSafety.Enforcement.penaltyOutcomes"
+  }
+]
