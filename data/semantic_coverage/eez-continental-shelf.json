@@ -58,5 +58,35 @@
     "article": "9",
     "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval",
     "theorem": "CnLaw.Semantics.EEZContinentalShelf.research_unsatisfied_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval",
+    "theorem": "CnLaw.Semantics.EEZContinentalShelf.fishery_file_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval",
+    "theorem": "CnLaw.Semantics.EEZContinentalShelf.resource_pair_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval",
+    "theorem": "CnLaw.Semantics.EEZContinentalShelf.drilling_failure_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval",
+    "theorem": "CnLaw.Semantics.EEZContinentalShelf.research_pending_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval",
+    "theorem": "CnLaw.Semantics.EEZContinentalShelf.scope_review_eq"
   }
 ]

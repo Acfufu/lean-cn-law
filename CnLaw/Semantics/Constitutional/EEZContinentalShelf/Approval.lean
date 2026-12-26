@@ -298,6 +298,193 @@ example :
 
 end
 
+/-! ## 同点多项作业的批准范围
+按已经核定的批准范围逐项检索。索引指向本次具体作业，不能以同类异地文书顶替。
+同一有效批准可以覆盖多个索引。未查全与已查全而无覆盖分开处理。 -/
+
+/-- 批准证据的范围栏位，记录文书所及的具体事项。 -/
+@[legal_model, legal_non_action]
+inductive ScopeKey where
+  | fisheryEntry | exploration | development | drilling | research
+  deriving DecidableEq, Repr
+
+/-- 栏位只索引批准范围，触发所需的主体、地域与活动仍由各款规则核查。 -/
+@[legal_model] def fisheryScopeModel : LegalModel (List ScopeKey) :=
+  fisheryModel.withExpected [.fisheryEntry]
+    (conclusion := "第五条第一款核对进入专属经济区从事渔业活动的批准范围。")
+
+@[legal_model] def fisheryScopeMapping : LegalModel.EnumerationMapping fisheryScopeModel :=
+  fisheryScopeModel.mapAtoms [("进入中华人民共和国的专属经济区从事渔业活动", .fisheryEntry)]
+
+@[legal_model] def resourceScopeModel : LegalModel (List ScopeKey) :=
+  resourcesModel.withExpected [.exploration, .development, .drilling]
+    (conclusion := "第七条分别核对自然资源勘查、开发及大陆架上任何目的钻探的批准范围。")
+
+@[legal_model] def resourceScopeMapping : LegalModel.EnumerationMapping resourceScopeModel :=
+  resourceScopeModel.mapAtoms [("勘查", .exploration), ("开发", .development),
+    ("在中华人民共和国的大陆架上为任何目的进行钻探", .drilling)]
+
+@[legal_model] def researchScopeModel : LegalModel (List ScopeKey) :=
+  researchModel.withExpected [.research]
+    (conclusion := "第九条核对海洋科学研究的批准范围。")
+
+@[legal_model] def researchScopeMapping : LegalModel.EnumerationMapping researchScopeModel :=
+  researchScopeModel.mapAtoms [("进行海洋科学研究", .research)]
+
+-- 原文出现性由 Conformance 核对，以下逐一固定各词项的批准范围。
+example : fisheryScopeMapping.entries =
+    [("进入中华人民共和国的专属经济区从事渔业活动", [.fisheryEntry])] := rfl
+example : resourceScopeMapping.entries =
+    [("勘查", [.exploration]), ("开发", [.development]),
+     ("在中华人民共和国的大陆架上为任何目的进行钻探", [.drilling])] := rfl
+example : researchScopeMapping.entries =
+    [("进行海洋科学研究", [.research])] := rfl
+
+/-- 每行代表一份批文对每项具体作业的覆盖认定，允许范围待定。
+exhaustive 为真仅表示已经查全相关文书，不表示每份文书的范围已查明。 -/
+@[legal_model] structure PermitFile where
+  documents : List (ScopeKey → FactStatus)
+  exhaustive : Bool
+
+@[legal_model] def PermitFile.coverage (p : PermitFile) (k : ScopeKey) : FactStatus :=
+  FactStatus.any ((if p.exhaustive then .negated else .undetermined) ::
+    p.documents.map (fun d => d k))
+
+/-- 第七条为主出处。分别审查勘查、开发和钻探时，只隔离同条其余作业，
+不改变地点、主体或所查活动的认定。第五、九条仍调用各自的触发及履行规则。 -/
+@[legal_model] def scopeReviewModel :
+    LegalModel (Facts → PermitFile → (ScopeKey → FactStatus) → FactStatus → ScopeKey → Review) :=
+  ⟨{ source := resourcesModel.reading.source
+     supporting := [⟨fisheryModel.reading.source, .relatedProvision, "第五条第一款的渔业批准与条约要求。"⟩,
+       ⟨researchModel.reading.source, .relatedProvision, "第九条的科研批准与守法要求。"⟩]
+     methods := [.literal]
+     conclusion := "批准按实际覆盖的作业核查。已触发的一项欠缺批准，不因另一项获批而满足。"
+     scopeNote := "仅分项核查明列要求，不推定批文数量、发证程序或整体合法性。第五条第二款权限独立。"
+     assumptions := ["各项限同一主体同一作业点，每份文书的效力与范围由外部核定。"]
+     externalFacts := ["具体作业、主体与区域", "主管机关批准范围和文书是否查全", "各项国内法及渔业条约协定履行"] },
+   fun f p domestic treaty k =>
+     let e : Evidence := ⟨p.coverage k, domestic k, treaty⟩
+     match k with
+     | .fisheryEntry => fishery f e
+     | .exploration => resources { f with developing := .negated, drilling := .negated } e
+     | .development => resources { f with exploring := .negated, drilling := .negated } e
+     | .drilling => resources { f with exploring := .negated, developing := .negated } e
+     | .research => research f e⟩
+
+section
+open FactStatus
+
+private theorem found_iff (p : PermitFile) (k : ScopeKey) :
+    p.coverage k = established ↔ ∃ d ∈ p.documents, d k = established := by
+  cases h : p.exhaustive <;>
+    simp [PermitFile.coverage, h, any_eq_established_iff]
+
+private theorem absent_iff (p : PermitFile) (k : ScopeKey) :
+    p.coverage k = negated ↔ p.exhaustive = true ∧ ∀ d ∈ p.documents, d k = negated := by
+  cases h : p.exhaustive <;>
+    simp [PermitFile.coverage, h, any_eq_negated_iff]
+
+variable (f : Facts) (p : PermitFile) (c : ScopeKey → FactStatus) (t : FactStatus)
+
+/-- 对任一栏位，按其自身的活动和区域判断触发，再按该项批准及守法情况判断履行。 -/
+theorem scope_review_eq (k : ScopeKey) :
+    scopeReviewModel.expected f p c t k =
+      let activity := match k with
+        | .fisheryEntry => f.entersEEZ.and f.fishing
+        | .exploration => (f.eez.or f.shelf).and f.exploring
+        | .development => (f.eez.or f.shelf).and f.developing
+        | .drilling => f.shelf.and f.drilling
+        | .research => (f.eez.or f.shelf).and f.marineScience
+      let conditions := (p.coverage k).and (c k)
+      review ((covered f.actor).and activity)
+        (if k = .fisheryEntry then conditions.and t else conditions) := by
+  cases k <;> simp [scopeReviewModel, fishery, resources, research, and_negated,
+    or_negated, negated_or]
+
+/-- 即使渔业批准范围已查明，相关条约协定仍须单独核对。 -/
+theorem fishery_file_iff :
+    scopeReviewModel.expected f p c t .fisheryEntry = .required established ↔
+      covered f.actor = established ∧ f.entersEEZ = established ∧ f.fishing = established ∧
+      (∃ d ∈ p.documents, d .fisheryEntry = established) ∧ c .fisheryEntry = established ∧
+      t = established := by
+  simp only [scopeReviewModel, fishery_satisfied_iff, found_iff]
+
+/-- 同时勘查和开发时，允许同一文书或不同文书分别覆盖两项。 -/
+theorem resource_pair_iff :
+    (scopeReviewModel.expected f p c t .exploration = .required established ∧
+     scopeReviewModel.expected f p c t .development = .required established) ↔
+      covered f.actor = established ∧ (f.eez = established ∨ f.shelf = established) ∧
+      f.exploring = established ∧ f.developing = established ∧
+      (∃ d ∈ p.documents, d .exploration = established) ∧
+      (∃ d ∈ p.documents, d .development = established) ∧
+      c .exploration = established ∧ c .development = established := by
+  simp [scopeReviewModel, resources_required_iff, and_eq_established_iff, found_iff]
+  grind
+
+/-- 大陆架钻探的欠批须查全且逐份排除。违反国内法可独立导致不满足。 -/
+theorem drilling_failure_iff :
+    scopeReviewModel.expected f p c t .drilling = .required negated ↔
+      covered f.actor = established ∧ f.shelf = established ∧ f.drilling = established ∧
+      ((p.exhaustive = true ∧ ∀ d ∈ p.documents, d .drilling = negated) ∨
+        c .drilling = negated) := by
+  simp [scopeReviewModel, resources_required_iff, and_eq_negated_iff, absent_iff, and_assoc]
+
+/-- 科研守法已确认时，没有肯定覆盖且案卷未齐或某份范围待核，才保留履行待核。 -/
+theorem research_pending_iff (hc : c .research = established) :
+    scopeReviewModel.expected f p c t .research = .required undetermined ↔
+      covered f.actor = established ∧ (f.eez = established ∨ f.shelf = established) ∧
+      f.marineScience = established ∧ (∀ d ∈ p.documents, d .research ≠ established) ∧
+      (p.exhaustive = false ∨ ∃ d ∈ p.documents, d .research = undetermined) := by
+  cases h : p.exhaustive <;>
+    simp [scopeReviewModel, research, required_iff, hc, and_established, and_eq_established_iff,
+      or_eq_established_iff, PermitFile.coverage, h, any_eq_undetermined_iff, and_assoc]
+
+/-- 同份兼批与分份批准均可。重复提交勘查批文不能填补开发缺项。 -/
+example :
+    let site : Facts := ⟨.foreignOrganization, negated, negated, negated,
+      established, established, established, negated, negated⟩
+    let onlyExplore : ScopeKey → FactStatus := fun k =>
+      if k = .exploration then established else negated
+    let onlyDevelop : ScopeKey → FactStatus := fun k =>
+      if k = .development then established else negated
+    let joint := fun k => (onlyExplore k).or (onlyDevelop k)
+    let check := fun docs => scopeReviewModel.expected site ⟨docs, true⟩
+      (fun _ => established) negated
+    check [joint] .exploration = .required established ∧
+    check [joint] .development = .required established ∧
+    check [onlyExplore, onlyDevelop] .exploration = .required established ∧
+    check [onlyExplore, onlyDevelop] .development = .required established ∧
+    check [onlyExplore, onlyExplore] .development = .required negated := by decide
+
+/-- 科研钻探中，科研批准不能代替钻探批准。触发不明与已触发而履行待核有别。 -/
+example :
+    let site : Facts := ⟨.internationalOrganization, negated, negated, negated,
+      established, negated, negated, established, established⟩
+    let science : ScopeKey → FactStatus := fun k =>
+      if k = .research then established else negated
+    let check := fun f p law => scopeReviewModel.expected f p (fun _ => law) undetermined
+    check site ⟨[fun _ => established], true⟩ established .research = .required established ∧
+    check site ⟨[fun _ => established], true⟩ established .drilling = .required established ∧
+    check site ⟨[science], false⟩ established .research = .required established ∧
+    check site ⟨[science], false⟩ established .drilling = .required undetermined ∧
+    check site ⟨[science], true⟩ established .drilling = .required negated ∧
+    check site ⟨[science], false⟩ negated .drilling = .required negated ∧
+    check site ⟨[fun _ => undetermined], true⟩ established .research = .required undetermined ∧
+    check { site with shelf := undetermined } ⟨[], true⟩ established .drilling = .unresolved ∧
+    check { site with shelf := negated, eez := established } ⟨[], true⟩ established
+      .drilling = .outside := by decide
+
+/-- 同点渔业兼科研时，条约待核只影响第五条第一款的履行结论。 -/
+example :
+    let site : Facts := ⟨.foreignIndividual, established, established, established,
+      negated, negated, negated, negated, established⟩
+    let check := scopeReviewModel.expected site ⟨[fun _ => established], true⟩
+      (fun _ => established) undetermined
+    check .fisheryEntry = .required undetermined ∧
+    check .research = .required established := by decide
+
+end
+
 /-! ## 逐条机器核验投影（第5条第1—2款、第7条、第9条） -/
 
 @[legal_model, legal_non_action] inductive ApprovalNormClause where
