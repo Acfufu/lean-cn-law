@@ -1,0 +1,152 @@
+[
+  {
+    "law_id": "cn_07_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.limit_cases"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.unresolved_line"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.known_line_status"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.local_ban_iff"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.ban_excluded"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.forest_iff"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.forest_status"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.implementation_complete"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.county_and_province_status"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.planting_iff"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.waste_range"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.measures_excluded"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.missing_reading"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.unknown_upper"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.overlap_iff"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.line_under_five"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.treatment_iff"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.treatment_status"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.exclusive"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.hardship_on_local_slope"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.performance_status"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.performance_none_iff"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.performance_iff"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.alternative_only"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation",
+    "theorem": "CnLaw.Semantics.Ecology.SoilAndWaterConservation.SlopeCultivation.treatment_at_line"
+  }
+]
