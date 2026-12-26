@@ -82,5 +82,89 @@
     "article": "22",
     "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
     "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.destination_difference"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit.itinerary_status"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit.wrong_route"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit.loading_status"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit.filing_status"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit.entry_positive"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit.entry_negative"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit.split_documents"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit.port_distinction"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit.group_positive"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit.group_negative"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit.grounds_status"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit.one_finding_blocks_group"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit.feed_options"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Transit.disposal_status"
   }
 ]
