@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_02_047",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel.termBoundary"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel.serving_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel.serving_rejected_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel.discretion_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel.discretion_excluded_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel.special_status"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "45",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel.residual_status"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel.reading_status"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel.panel_outside_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel.panel_pass_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel.panel_fail_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.TrialPanel.panel_unresolved_iff"
+  }
+]
