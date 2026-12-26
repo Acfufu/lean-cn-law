@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_06_019",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.AgencySanctions.single_gap"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.AgencySanctions.closure_iff"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.AgencySanctions.closure_excluded"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.AgencySanctions.referral_pending"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.AgencySanctions.opposite_orders"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.AgencySanctions.recovery_cases"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.AgencySanctions.practice_fine"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.AgencySanctions.correction_iff"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.AgencySanctions.correction_excluded"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.AgencySanctions.agency_recovery_cases"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.AgencySanctions.separate_sanctions"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.AgencySanctions.agency_consequences"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.AgencySanctions.alteration_alone"
+  }
+]

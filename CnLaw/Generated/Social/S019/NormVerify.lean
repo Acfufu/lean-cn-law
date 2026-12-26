@@ -4,6 +4,7 @@ import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment
 import CnLaw.Semantics.Social.EmploymentPromotion.AgencyLiability
 import CnLaw.Semantics.Social.EmploymentPromotion.Services
+import CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions
 import CnLawNational.N.Social.S019
 import CnLawNational.S.Social.S019
 
@@ -83,6 +84,10 @@ def NormSemanticsPilot.snapshot_cn_06_019 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_06_019","2015-04-24",56,0,"2","街道、社区公共就业服务机构经确认属实的，应当为该家庭中至少一人提供适当的就业岗位。"],"owners":["CnLaw.Semantics.Social.EmploymentPromotion.Services"],"spans":[[0,40]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_06_019","2015-04-24",62,0,"1","违反本法规定，实施就业歧视的，劳动者可以向人民法院提起诉讼。"],"owners":["CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment"],"spans":[[0,29]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_019","2015-04-24",64,0,"1","违反本法规定，未经许可和登记，擅自从事职业中介活动的，由劳动行政部门或者其他主管部门依法予以关闭；有违法所得的，没收违法所得，并处一万元以上五万元以下的罚款。"],"owners":["CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions"],"spans":[[0,48],[49,78]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_019","2015-04-24",65,0,"1","违反本法规定，职业中介机构提供虚假就业信息，为无合法证照的用人单位提供职业中介服务，伪造、涂改、转让职业中介许可证的，由劳动行政部门或者其他主管部门责令改正；有违法所得的，没收违法所得，并处一万元以上五万元以下的罚款；情节严重的，吊销职业中介许可证。"],"owners":["CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions"],"spans":[[0,78],[79,108],[109,124]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_06_019","2015-04-24",66,0,"1","违反本法规定，职业中介机构扣押劳动者居民身份证等证件的，由劳动行政部门责令限期退还劳动者，并依照有关法律规定给予处罚。"],"owners":["CnLaw.Semantics.Social.EmploymentPromotion.AgencyLiability"],"spans":[[0,58]],"unmappedClauses":[]}
 
@@ -344,6 +349,22 @@ def NormSemanticsPilot.snapshot_cn_06_019 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.EmploymentPromotion.Services.art52Para2DefModel
     CnLaw.Semantics.EmploymentPromotion.Services.art52Para2DefProjection
+    NormSemanticsPilot.snapshot_cn_06_019)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions","key":["cn_06_019","2015-04-24",64,0,"1","违反本法规定，未经许可和登记，擅自从事职业中介活动的，由劳动行政部门或者其他主管部门依法予以关闭；有违法所得的，没收违法所得，并处一万元以上五万元以下的罚款。","List CnLaw.Semantics.EmploymentPromotion.AgencySanctions.PenaltyClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.EmploymentPromotion.AgencySanctions.art64Clauses
+    CnLaw.Semantics.EmploymentPromotion.AgencySanctions.art64Projection
+    NormSemanticsPilot.snapshot_cn_06_019)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.EmploymentPromotion.AgencySanctions","key":["cn_06_019","2015-04-24",65,0,"1","违反本法规定，职业中介机构提供虚假就业信息，为无合法证照的用人单位提供职业中介服务，伪造、涂改、转让职业中介许可证的，由劳动行政部门或者其他主管部门责令改正；有违法所得的，没收违法所得，并处一万元以上五万元以下的罚款；情节严重的，吊销职业中介许可证。","List CnLaw.Semantics.EmploymentPromotion.AgencySanctions.PenaltyClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.EmploymentPromotion.AgencySanctions.art65Clauses
+    CnLaw.Semantics.EmploymentPromotion.AgencySanctions.art65Projection
     NormSemanticsPilot.snapshot_cn_06_019)
 
 #guard (fun results : List Bool => !results.isEmpty && results.all id)
