@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards
 import CnLaw.Semantics.Economic.PrivateEconomy.Payments
+import CnLaw.Semantics.Economic.PrivateEconomy.Personality
 import CnLawNational.N.Economic.S068
 import CnLawNational.S.Economic.S068
 
@@ -32,6 +33,24 @@ def NormSemanticsPilot.snapshot_cn_05_068 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_05_068","2025-04-30",24,0,"1","金融机构在授信、信贷管理、风控管理、服务收费等方面应当平等对待民营经济组织。"],"owners":["CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards"],"spans":[[0,38]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_068","2025-04-30",24,0,"2","金融机构违反与民营经济组织借款人的约定，单方面增加发放贷款条件、中止发放贷款或者提前收回贷款的，依法承担违约责任。"],"owners":["CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards"],"spans":[[0,57]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_068","2025-04-30",58,0,"1","任何单位和个人不得侵犯。"],"owners":["CnLaw.Semantics.Economic.PrivateEconomy.Personality"],"spans":[[0,12]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_068","2025-04-30",58,0,"1","民营经济组织及其经营者的人身权利、财产权利以及经营自主权等合法权益受法律保护，任何单位和个人不得侵犯。"],"owners":["CnLaw.Semantics.Economic.PrivateEconomy.Personality"],"spans":[[0,51]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_068","2025-04-30",59,0,"1","民营经济组织的名称权、名誉权、荣誉权和民营经济组织经营者的名誉权、荣誉权、隐私权、个人信息等人格权益受法律保护。"],"owners":["CnLaw.Semantics.Economic.PrivateEconomy.Personality"],"spans":[[0,56]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_068","2025-04-30",59,0,"2","任何单位和个人不得利用互联网等传播渠道，以侮辱、诽谤等方式恶意侵害民营经济组织及其经营者的人格权益。"],"owners":["CnLaw.Semantics.Economic.PrivateEconomy.Personality"],"spans":[[0,50]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_068","2025-04-30",59,0,"2","任何单位和个人不得利用互联网等传播渠道，以侮辱、诽谤等方式恶意侵害民营经济组织及其经营者的人格权益。网络服务提供者应当依照有关法律法规规定，加强网络信息内容管理，建立健全投诉、举报机制，及时处置恶意侵害当事人合法权益的违法信息，并向有关主管部门报告。"],"owners":["CnLaw.Semantics.Economic.PrivateEconomy.Personality"],"spans":[[0,125]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_068","2025-04-30",59,0,"2","网络服务提供者应当依照有关法律法规规定，加强网络信息内容管理，建立健全投诉、举报机制，及时处置恶意侵害当事人合法权益的违法信息，并向有关主管部门报告。"],"owners":["CnLaw.Semantics.Economic.PrivateEconomy.Personality"],"spans":[[0,75]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_068","2025-04-30",59,0,"3","人格权益受到恶意侵害的民营经济组织及其经营者有权依法向人民法院申请采取责令行为人停止有关行为的措施。"],"owners":["CnLaw.Semantics.Economic.PrivateEconomy.Personality"],"spans":[[0,50]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_068","2025-04-30",59,0,"3","人格权益受到恶意侵害的民营经济组织及其经营者有权依法向人民法院申请采取责令行为人停止有关行为的措施。民营经济组织及其经营者的人格权益受到恶意侵害致使民营经济组织生产经营、投资融资等活动遭受实际损失的，侵权人依法承担赔偿责任。"],"owners":["CnLaw.Semantics.Economic.PrivateEconomy.Personality"],"spans":[[0,112]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_068","2025-04-30",59,0,"3","民营经济组织及其经营者的人格权益受到恶意侵害致使民营经济组织生产经营、投资融资等活动遭受实际损失的，侵权人依法承担赔偿责任。"],"owners":["CnLaw.Semantics.Economic.PrivateEconomy.Personality"],"spans":[[0,62]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_068","2025-04-30",61,0,"1","征收、征用财产，应当严格依照法定权限、条件和程序进行。"],"owners":["CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards"],"spans":[[0,27]],"unmappedClauses":[]}
 
@@ -255,4 +274,60 @@ def NormSemanticsPilot.snapshot_cn_05_068 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.PrivateEconomy.art73p1Scope
     CnLaw.Semantics.PrivateEconomy.art73p1Projection
+    NormSemanticsPilot.snapshot_cn_05_068)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.PrivateEconomy.Personality","key":["cn_05_068","2025-04-30",59,0,"2","任何单位和个人不得利用互联网等传播渠道，以侮辱、诽谤等方式恶意侵害民营经济组织及其经营者的人格权益。","List CnLaw.Semantics.PrivateEconomy.Personality.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PrivateEconomy.Personality.mediaScope
+    CnLaw.Semantics.PrivateEconomy.Personality.mediaProjection
+    NormSemanticsPilot.snapshot_cn_05_068)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.PrivateEconomy.Personality","key":["cn_05_068","2025-04-30",59,0,"3","人格权益受到恶意侵害的民营经济组织及其经营者有权依法向人民法院申请采取责令行为人停止有关行为的措施。","List CnLaw.Semantics.PrivateEconomy.Personality.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PrivateEconomy.Personality.applicationScope
+    CnLaw.Semantics.PrivateEconomy.Personality.applicationProjection
+    NormSemanticsPilot.snapshot_cn_05_068)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.PrivateEconomy.Personality","key":["cn_05_068","2025-04-30",59,0,"1","民营经济组织的名称权、名誉权、荣誉权和民营经济组织经营者的名誉权、荣誉权、隐私权、个人信息等人格权益受法律保护。","List CnLaw.Semantics.PrivateEconomy.Personality.Interest","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PrivateEconomy.Personality.interestsScope
+    CnLaw.Semantics.PrivateEconomy.Personality.interestsProjection
+    NormSemanticsPilot.snapshot_cn_05_068)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.PrivateEconomy.Personality","key":["cn_05_068","2025-04-30",59,0,"3","民营经济组织及其经营者的人格权益受到恶意侵害致使民营经济组织生产经营、投资融资等活动遭受实际损失的，侵权人依法承担赔偿责任。","List CnLaw.Semantics.PrivateEconomy.Personality.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PrivateEconomy.Personality.damagesScope
+    CnLaw.Semantics.PrivateEconomy.Personality.damagesProjection
+    NormSemanticsPilot.snapshot_cn_05_068)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.PrivateEconomy.Personality","key":["cn_05_068","2025-04-30",58,0,"1","任何单位和个人不得侵犯。","List CnLaw.Semantics.PrivateEconomy.Personality.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PrivateEconomy.Personality.invasionScope
+    CnLaw.Semantics.PrivateEconomy.Personality.invasionProjection
+    NormSemanticsPilot.snapshot_cn_05_068)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.PrivateEconomy.Personality","key":["cn_05_068","2025-04-30",59,0,"2","网络服务提供者应当依照有关法律法规规定，加强网络信息内容管理，建立健全投诉、举报机制，及时处置恶意侵害当事人合法权益的违法信息，并向有关主管部门报告。","List CnLaw.Semantics.PrivateEconomy.Personality.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PrivateEconomy.Personality.providerScope
+    CnLaw.Semantics.PrivateEconomy.Personality.providerProjection
+    NormSemanticsPilot.snapshot_cn_05_068)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.PrivateEconomy.Personality","key":["cn_05_068","2025-04-30",58,0,"1","民营经济组织及其经营者的人身权利、财产权利以及经营自主权等合法权益受法律保护，任何单位和个人不得侵犯。","List CnLaw.Semantics.PrivateEconomy.Personality.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PrivateEconomy.Personality.generalScope
+    CnLaw.Semantics.PrivateEconomy.Personality.generalProjection
     NormSemanticsPilot.snapshot_cn_05_068)

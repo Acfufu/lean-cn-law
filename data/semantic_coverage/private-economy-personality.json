@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_05_068",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Personality",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Personality.general_status"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Personality",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Personality.listed_protection"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Personality",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Personality.open_protection"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Personality",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Personality.media_status"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Personality",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Personality.media_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Personality",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Personality.provider_status"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Personality",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Personality.handling_without_report"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Personality",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Personality.application_status"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Personality",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Personality.unresolved_malice"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Personality",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Personality.private_injury"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Personality",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Personality.quantified_status"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Personality",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Personality.unquantified_status"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Personality",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.Personality.compensation_iff"
+  }
+]
