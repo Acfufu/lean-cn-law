@@ -4,6 +4,7 @@ import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity
 import CnLaw.Semantics.Procedural.CivilProcedure.OrdinaryTrial
 import CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty
+import CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService
 import CnLawNational.N.Procedural.S003
 import CnLawNational.S.Procedural.S003
 
@@ -25,6 +26,14 @@ def NormSemanticsPilot.snapshot_cn_09_003 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_09_003","2023-09-01",85,0,"3","期间届满的最后一日是法定休假日的，以法定休假日后的第一日为期间届满的日期。"],"owners":["CnLaw.Semantics.Procedural.CivilProcedure.OrdinaryTrial"],"spans":[[0,36]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_09_003","2023-09-01",85,0,"4","期间不包括在途时间，诉讼文书在期满前交邮的，不算过期。"],"owners":["CnLaw.Semantics.Procedural.CivilProcedure.OrdinaryTrial"],"spans":[[0,26]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_09_003","2023-09-01",92,0,"1","受送达人是军人的，通过其所在部队团以上单位的政治机关转交。"],"owners":["CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService"],"spans":[[0,28]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_09_003","2023-09-01",93,0,"1","受送达人被监禁的，通过其所在监所转交。"],"owners":["CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService"],"spans":[[0,18]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_09_003","2023-09-01",93,0,"2","受送达人被采取强制性教育措施的，通过其所在强制性教育机构转交。"],"owners":["CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService"],"spans":[[0,30]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_09_003","2023-09-01",94,0,"1","代为转交的机关、单位收到诉讼文书后，必须立即交受送达人签收，以在送达回证上的签收日期，为送达日期。"],"owners":["CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService"],"spans":[[0,48]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_09_003","2023-09-01",103,0,"1","人民法院对于可能因当事人一方的行为或者其他原因，使判决难以执行或者造成当事人其他损害的案件，根据对方当事人的申请，可以裁定对其财产进行保全、责令其作出一定行为或者禁止其作出一定行为；"],"owners":["CnLaw.Semantics.Procedural.CivilProcedure.OrdinaryTrial"],"spans":[[0,90]],"unmappedClauses":[]}
 
@@ -426,4 +435,36 @@ def NormSemanticsPilot.snapshot_cn_09_003 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.CivilProcedure.OwnerlessProperty.cpopArt204R0Model
     CnLaw.Semantics.CivilProcedure.OwnerlessProperty.cpopArt204R0Projection
+    NormSemanticsPilot.snapshot_cn_09_003)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService","key":["cn_09_003","2023-09-01",94,0,"1","代为转交的机关、单位收到诉讼文书后，必须立即交受送达人签收，以在送达回证上的签收日期，为送达日期。","List CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.Requirement","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.handoverRule
+    CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.handoverProjection
+    NormSemanticsPilot.snapshot_cn_09_003)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService","key":["cn_09_003","2023-09-01",93,0,"1","受送达人被监禁的，通过其所在监所转交。","List CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.Requirement","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.custodyRule
+    CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.custodyProjection
+    NormSemanticsPilot.snapshot_cn_09_003)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService","key":["cn_09_003","2023-09-01",92,0,"1","受送达人是军人的，通过其所在部队团以上单位的政治机关转交。","List CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.Requirement","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.armyRule
+    CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.armyProjection
+    NormSemanticsPilot.snapshot_cn_09_003)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService","key":["cn_09_003","2023-09-01",93,0,"2","受送达人被采取强制性教育措施的，通过其所在强制性教育机构转交。","List CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.Requirement","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.educationRule
+    CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.educationProjection
     NormSemanticsPilot.snapshot_cn_09_003)

@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_09_003",
+    "article": "92",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.military_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "93",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.institutions_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "94",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.duty_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "94",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.dated_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "94",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.conflict_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "94",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.evidence_gaps"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "94",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.later_signature"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "92",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.regiment_boundary"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "93",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.facility_evidence"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "94",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.receipt_controls"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "94",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.mapped_cases"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "94",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForwardedService.dated_duty_agreement"
+  }
+]
