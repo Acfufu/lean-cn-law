@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_09_008",
+    "article": "26",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.InterimRelief",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.InterimRelief.property_risk_cases"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "41",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.InterimRelief",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.InterimRelief.evidence_risk_cases"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "26",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.InterimRelief",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.InterimRelief.property_court_cases"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "41",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.InterimRelief",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.InterimRelief.evidence_court_cases"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "41",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.InterimRelief",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.InterimRelief.shared_court_iff"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "26",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.InterimRelief",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.InterimRelief.error_loss_cases"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "42",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.InterimRelief",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.InterimRelief.interim_cases"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "42",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.InterimRelief",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.InterimRelief.enforcement_cases"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "42",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.InterimRelief",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.InterimRelief.security_cases"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "42",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.InterimRelief",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.InterimRelief.secured_application_cases"
+  }
+]
