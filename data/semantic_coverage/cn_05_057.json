@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_05_057",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.chargeable_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.excluded_gaps"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.payment_gap_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.window_clear_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.event_gap_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.vat_agent_without_local_gap"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.event_gap_excluded_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.payment_pending_or_wrong_place"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.last_day_and_next"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.payment_gap_excluded_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.unknown_source_payment"
+  }
+]
