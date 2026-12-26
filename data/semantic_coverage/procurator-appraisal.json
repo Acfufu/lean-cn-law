@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_02_027",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.ProcuratorDiscipline.Appraisal",
+    "theorem": "CnLaw.Semantics.ProcuratorDiscipline.Appraisal.committee_iff"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.ProcuratorDiscipline.Appraisal",
+    "theorem": "CnLaw.Semantics.ProcuratorDiscipline.Appraisal.committee_rejected_iff"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.ProcuratorDiscipline.Appraisal",
+    "theorem": "CnLaw.Semantics.ProcuratorDiscipline.Appraisal.chair_pending"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.ProcuratorDiscipline.Appraisal",
+    "theorem": "CnLaw.Semantics.ProcuratorDiscipline.Appraisal.unknown_size"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.ProcuratorDiscipline.Appraisal",
+    "theorem": "CnLaw.Semantics.ProcuratorDiscipline.Appraisal.process_iff"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.ProcuratorDiscipline.Appraisal",
+    "theorem": "CnLaw.Semantics.ProcuratorDiscipline.Appraisal.content_iff"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.ProcuratorDiscipline.Appraisal",
+    "theorem": "CnLaw.Semantics.ProcuratorDiscipline.Appraisal.evidence_gap"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.ProcuratorDiscipline.Appraisal",
+    "theorem": "CnLaw.Semantics.ProcuratorDiscipline.Appraisal.appraisal_iff"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.ProcuratorDiscipline.Appraisal",
+    "theorem": "CnLaw.Semantics.ProcuratorDiscipline.Appraisal.appraisal_rejected_iff"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.ProcuratorDiscipline.Appraisal",
+    "theorem": "CnLaw.Semantics.ProcuratorDiscipline.Appraisal.no_combination"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.ProcuratorDiscipline.Appraisal",
+    "theorem": "CnLaw.Semantics.ProcuratorDiscipline.Appraisal.objection_even_if_complete"
+  }
+]
