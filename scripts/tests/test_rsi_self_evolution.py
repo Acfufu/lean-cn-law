@@ -1370,6 +1370,99 @@ class PreflightParityAndWorkflowSafetyTests(unittest.TestCase):
         )
         self.assertIn("治理机器人产出**：正常", md_ok)
 
+    def test_duplicate_sampling_reports_truncated_windows_even_without_visible_bot(self) -> None:
+        comments = {"pageInfo": {"hasPreviousPage": True}, "nodes": [
+            {"author": {"login": "human"}, "body": rse.DUPLICATE_BOT_MARKER},
+        ]}
+        response = {"data": {"repository": {"pullRequests": {
+            "pageInfo": {"hasNextPage": False}, "nodes": [{"number": 10, "comments": comments}],
+        }}}}
+        with patch.object(rse, "_gh_graphql", return_value=response) as query:
+            prs = rse.fetch_open_prs("owner/repo")
+        self.assertTrue(prs[0]["commentsTruncated"])
+        health = rse.analyze_governance_bot_health(prs + prs, open_set_complete=False)
+        self.assertEqual(health["comments_sampled"], 0)
+        self.assertFalse(health["degraded"])
+        sample = health["sampling"]
+        self.assertEqual(sample["comment_window"], query.call_args.args[1]["commentWindow"])
+        self.assertIn("comments(last:$commentWindow)", query.call_args.args[0])
+        self.assertEqual(sample["open_pr_count"], 1)
+        self.assertEqual(sample["truncated_pr_count"], 1)
+        self.assertEqual(sample["truncated_without_bot_count"], 1)
+        md = rse.render_agent_queue_markdown(
+            [], generated_at=NOW.isoformat(), telemetry=rse.build_macro_telemetry(governance_bot_health=health)
+        )
+        self.assertIn("最近 20 条评论", md)
+        self.assertIn("1 个窗口被截断，其中 1 个未见撞题提示", md)
+        self.assertIn("开放列表可能不全", md)
+        self.assertNotIn("治理机器人产出**：正常", md)
+        self.assertNotIn("0/0", md)
+
+    def test_duplicate_sampling_separates_timestamp_coverage_from_frozen_decisions(self) -> None:
+        def source(num: int, *refs: int, draft: bool = False) -> dict:
+            return {
+                "number": num, "isDraft": draft, "commentsTruncated": True,
+                "lastCommitAt": "2026-12-25T22:00:00Z",
+                "comments": [{
+                    "author": "github-actions", "updatedAt": "2026-12-25T19:00:00Z",
+                    "body": rse.DUPLICATE_BOT_MARKER + "".join(f"\n- #{r}：同路径" for r in refs),
+                }],
+            }
+
+        # Reopened #3 is never closed. #21 closed after the last push, so it
+        # counts toward timestamp coverage but cannot prove a frozen warning.
+        prs = [source(1, 3, 20, 99), source(2, 21, 22), source(3, 99, draft=True)]
+        merged = [{"number": 20, "mergedAt": "2026-12-25T20:00:00Z"}]
+        closed = [{"number": 3}, {"number": 21, "closedAt": "2026-12-25T23:00:00Z"},
+                  {"number": 22, "closedAt": "invalid"}]
+        health = rse.analyze_governance_bot_health(prs, merged_prs=merged, closed_prs=closed)
+        sample = health["sampling"]
+        self.assertEqual(sample["closed_ref_count"], 5)
+        self.assertEqual(sample["dated_ref_count"], 2)
+        self.assertEqual(sample["truncated_without_bot_count"], 0)
+        self.assertEqual(health["comments_sampled"], 3)
+        self.assertEqual(health["confirmed_frozen_prs"], [1])
+        self.assertEqual(health["stale_ref_prs"], [1, 2])
+        self.assertEqual(health["stale_ref_count"], 2)
+        self.assertEqual(health["stale_ratio"], 0.667)
+        self.assertFalse(health["degraded"])
+        md = rse.render_agent_queue_markdown(
+            [], generated_at=NOW.isoformat(), telemetry=rse.build_macro_telemetry(governance_bot_health=health)
+        )
+        self.assertIn("已合入 1 个、已关闭 3 个", md)
+        self.assertIn("5 条指向已结束 PR 的引用中，2 条有关闭时间", md)
+        self.assertIn("疑似未更新的 PR 占 2/3", md)
+        self.assertIn("确认 1 个，缺少关闭时间待核 1 个", md)
+        partial = rse.analyze_governance_bot_health(
+            prs, merged_prs=merged, closed_prs=closed, open_set_complete=False,
+        )
+        self.assertEqual(partial["sampling"]["closed_ref_count"], 3)
+        self.assertEqual(partial["sampling"]["dated_ref_count"], 2)
+        self.assertEqual(partial["stale_ref_prs"], [1, 2])
+
+    def test_duplicate_sampling_keeps_undated_candidates_out_of_confirmed_count(self) -> None:
+        prs = [{
+            "number": n, "lastCommitAt": "2026-12-25T22:00:00Z",
+            "comments": [{"author": "github-actions", "updatedAt": "2026-12-25T19:00:00Z",
+                          "body": f"{rse.DUPLICATE_BOT_MARKER}\n- #99：同路径"}],
+        } for n in (1, 2, 3)]
+        health = rse.analyze_governance_bot_health(prs)
+        self.assertTrue(health["stale_frozen_degraded"])
+        self.assertEqual(health["confirmed_frozen_prs"], [])
+        self.assertEqual(health["sampling"]["dated_ref_count"], 0)
+        md = rse.render_agent_queue_markdown(
+            [], generated_at=NOW.isoformat(), telemetry={"governance_bot": health}
+        )
+        self.assertIn("确认 0 个，缺少关闭时间待核 3 个", md)
+        self.assertNotIn("冻结挂死", md)
+        # Reports built from stored pre-upgrade telemetry still render.
+        del health["sampling"]
+        old = rse.render_agent_queue_markdown(
+            [], generated_at=NOW.isoformat(), telemetry={"governance_bot": health}
+        )
+        self.assertIn("静默降级", old)
+        self.assertNotIn("撞题抽样范围", old)
+
     def test_micro_pr_burst_detection_respects_exemptions_and_batches(self) -> None:
         # 5 single-article Criminal Law PRs by one human author -> burst detected.
         # Below-threshold (4 PRs), Drafts, chapter titles, multi-article lists/ranges,

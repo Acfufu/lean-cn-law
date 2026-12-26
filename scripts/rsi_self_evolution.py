@@ -56,6 +56,7 @@ AGENDA_START = "<!-- evolution-agenda:start -->"
 AGENDA_END = "<!-- evolution-agenda:end -->"
 STALE_DRAFT_REMINDER_MARKER = "<!-- stale-draft-reminder -->"
 DUPLICATE_BOT_MARKER = "<!-- pr-governance:duplicates -->"
+OPEN_PR_COMMENT_WINDOW = 20
 DUPLICATE_BOT_LOGINS: frozenset[str] = frozenset({"github-actions", "github-actions[bot]"})
 SHARED_AGENT_APP_LOGINS: frozenset[str] = frozenset({"lean-cn-law-agent", "lean-cn-law-agent[bot]"})
 _DUP_INCOMPLETE_MARKER = "本次重叠检索未完整完成"
@@ -1235,6 +1236,11 @@ def analyze_governance_bot_health(
                 known_closed_at[num] = _parse_iso_utc(pr.get("mergedAt") or pr.get("closedAt"))
     known_closed_numbers = set(known_closed_at)
 
+    truncated_prs = {
+        pr["number"] for pr in open_prs
+        if isinstance(pr.get("number"), int) and pr.get("commentsTruncated")
+    }
+    closed_ref_count = dated_ref_count = 0
     seen_prs: set[int] = set()
     comments_sampled = 0
     incomplete_count = 0
@@ -1276,6 +1282,10 @@ def analyze_governance_bot_health(
                 if r not in open_pr_numbers and (open_set_complete or r in known_closed_numbers)
             ]
             if stale_here:
+                # Count every observed closed reference before applying the
+                # push, grace period and draft filters for frozen warnings.
+                closed_ref_count += len(stale_here)
+                dated_ref_count += sum(known_closed_at.get(r) is not None for r in stale_here)
                 # pr-governance.yml skips Draft pushes and skips PATCH when the body
                 # is unchanged. A stale ref is confirmed frozen if:
                 # (a) the comment itself reports an incomplete sweep, OR
@@ -1339,13 +1349,27 @@ def analyze_governance_bot_health(
         pct = round(incomplete_ratio * 100.0, 1)
         reasons.append(f"未完整完成 {incomplete_count}/{comments_sampled} ({pct}%)")
     if stale_frozen_degraded:
-        reasons.append(f"{len(stale_ref_prs)} 个开放 PR 冻结挂死 {stale_ref_count} 条已合/已关引用")
+        reasons.append(
+            f"{len(stale_ref_prs)}/{comments_sampled} 个开放 PR 的提示可能未更新"
+            f"（含 {stale_ref_count} 条已合入或已关闭的引用，{len(confirmed_frozen_prs)} 个 PR 已确认）"
+        )
     if noise_degraded:
         reasons.append(
             f"单条中位命中 {median_matches:g} 条（最高 {max_matches} 条，{len(noisy_prs)} 条 >= {noisy_match_cutoff} 行）"
         )
 
     return {
+        "sampling": {
+            "open_pr_count": len(open_pr_numbers),
+            "open_set_complete": open_set_complete,
+            "comment_window": OPEN_PR_COMMENT_WINDOW,
+            "truncated_pr_count": len(truncated_prs),
+            "truncated_without_bot_count": len(truncated_prs - seen_prs),
+            "merged_pr_count": len(merged_prs or ()),
+            "closed_pr_count": len(closed_prs or ()),
+            "closed_ref_count": closed_ref_count,
+            "dated_ref_count": dated_ref_count,
+        },
         "comments_sampled": comments_sampled,
         "open_pr_comments": comments_sampled,
         "incomplete_count": incomplete_count,
@@ -2243,7 +2267,23 @@ def render_agent_queue_markdown(
         else:
             pct = round(float(gov_tel.get("incomplete_ratio", 0.0)) * 100.0, 1)
             tel_bits.append(
-                f"**治理机器人产出**：正常（抽检 {gov_tel['comments_sampled']} 条撞题评论 · 未完整 {pct}% · 僵死引用 {len(gov_tel.get('stale_ref_prs') or [])} · 中位命中 {gov_tel.get('median_matches', 0):g}）"
+                f"**治理机器人产出**：正常（抽检 {gov_tel['comments_sampled']} 条撞题评论 · 未完整 {pct}% · 疑似未更新 {len(gov_tel.get('stale_ref_prs') or [])} 个 PR · 中位命中 {gov_tel.get('median_matches', 0):g}）"
+            )
+    sample = gov_tel.get("sampling")
+    if sample and sample["open_pr_count"]:
+        scope = "" if sample["open_set_complete"] else "（开放列表可能不全）"
+        tel_bits.append(
+            f"**撞题抽样范围**　{sample['open_pr_count']} 个开放 PR{scope}，各取最近 {sample['comment_window']} 条评论。"
+            f"{sample['truncated_pr_count']} 个窗口被截断，其中 {sample['truncated_without_bot_count']} 个未见撞题提示。"
+        )
+        if sample["closed_ref_count"]:
+            confirmed = len(gov_tel["confirmed_frozen_prs"])
+            candidates = len(gov_tel["stale_ref_prs"]) - confirmed
+            tel_bits.append(
+                f"**关闭时间覆盖**　按更新时间取最近的已合入 {sample['merged_pr_count']} 个、已关闭 {sample['closed_pr_count']} 个 PR。"
+                f"{sample['closed_ref_count']} 条指向已结束 PR 的引用中，{sample['dated_ref_count']} 条有关闭时间。"
+                f"提示疑似未更新的 PR 占 {confirmed + candidates}/{gov_tel['comments_sampled']}，"
+                f"其中确认 {confirmed} 个，缺少关闭时间待核 {candidates} 个。"
             )
     burst_tel = tel.get("micro_pr_bursts") or []
     if burst_tel:
@@ -2465,7 +2505,7 @@ def _gh_graphql(query: str, variables: dict[str, Any]) -> dict[str, Any]:
 
 
 _OPEN_PRS_QUERY = """
-query($owner:String!, $name:String!, $cursor:String) {
+query($owner:String!, $name:String!, $cursor:String, $commentWindow:Int!) {
   repository(owner:$owner, name:$name) {
     pullRequests(states:OPEN, first:20, after:$cursor, orderBy:{field:UPDATED_AT, direction:DESC}) {
       pageInfo { hasNextPage endCursor }
@@ -2475,7 +2515,7 @@ query($owner:String!, $name:String!, $cursor:String) {
         author { login }
         labels(first:15) { nodes { name } }
         files(first:30) { pageInfo { hasNextPage } nodes { path } }
-        comments(last:20) { pageInfo { hasPreviousPage } nodes { authorAssociation author { login } createdAt updatedAt body } }
+        comments(last:$commentWindow) { pageInfo { hasPreviousPage } nodes { authorAssociation author { login } createdAt updatedAt body } }
         latestOpinionatedReviews(first:25) {
           pageInfo { hasNextPage }
           nodes { state authorAssociation author { login __typename } commit { oid } submittedAt body }
@@ -2508,7 +2548,9 @@ def fetch_open_prs(repo: str, *, max_prs: int = 200) -> list[dict[str, Any]]:
     cursor: str | None = None
     out: list[dict[str, Any]] = []
     while len(out) < max_prs:
-        data = _gh_graphql(_OPEN_PRS_QUERY, {"owner": owner, "name": name, "cursor": cursor})
+        data = _gh_graphql(_OPEN_PRS_QUERY, {
+            "owner": owner, "name": name, "cursor": cursor, "commentWindow": OPEN_PR_COMMENT_WINDOW,
+        })
         conn = data["data"]["repository"]["pullRequests"]
         for node in conn["nodes"]:
             checks: dict[str, str] = {}
