@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_05_025",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.UnsafeUse",
+    "theorem": "CnLaw.Semantics.ElectricPower.UnsafeUse.intervention_status"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.UnsafeUse",
+    "theorem": "CnLaw.Semantics.ElectricPower.UnsafeUse.breach_status"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.UnsafeUse",
+    "theorem": "CnLaw.Semantics.ElectricPower.UnsafeUse.basic_measures"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.UnsafeUse",
+    "theorem": "CnLaw.Semantics.ElectricPower.UnsafeUse.suspension_status"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.UnsafeUse",
+    "theorem": "CnLaw.Semantics.ElectricPower.UnsafeUse.fine_status"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.UnsafeUse",
+    "theorem": "CnLaw.Semantics.ElectricPower.UnsafeUse.refusal_edges"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.UnsafeUse",
+    "theorem": "CnLaw.Semantics.ElectricPower.UnsafeUse.risk_cases"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.UnsafeUse",
+    "theorem": "CnLaw.Semantics.ElectricPower.UnsafeUse.pairing_boundary"
+  }
+]

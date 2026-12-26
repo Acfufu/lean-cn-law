@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Economic.ElectricPower.Billing
 import CnLaw.Semantics.Economic.ElectricPower.Supply
+import CnLaw.Semantics.Economic.ElectricPower.UnsafeUse
 import CnLawNational.N.Economic.S025
 import CnLawNational.S.Economic.S025
 
@@ -49,6 +50,10 @@ def NormSemanticsPilot.snapshot_cn_05_025 : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_05_025","2018-12-29",29,0,"2","用户对供电企业中断供电有异议的，可以向电力管理部门投诉"],"owners":["CnLaw.Semantics.Economic.ElectricPower.Supply"],"spans":[[0,27]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_05_025","2018-12-29",32,0,"1","用户用电不得危害供电、用电安全和扰乱供电、用电秩序。"],"owners":["CnLaw.Semantics.Economic.ElectricPower.UnsafeUse"],"spans":[[0,26]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_025","2018-12-29",32,0,"2","对危害供电、用电安全和扰乱供电、用电秩序的，供电企业有权制止。"],"owners":["CnLaw.Semantics.Economic.ElectricPower.UnsafeUse"],"spans":[[0,31]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_05_025","2018-12-29",33,0,"1","供电企业应当按照国家核准的电价和用电计量装置的记录，向用户计收电费。"],"owners":["CnLaw.Semantics.Economic.ElectricPower.Billing"],"spans":[[0,34]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_025","2018-12-29",33,0,"2","供电企业查电人员和抄表收费人员进入用户，进行用电安全检查或者抄表收费时，应当出示有关证件。"],"owners":["CnLaw.Semantics.Economic.ElectricPower.Billing"],"spans":[[0,45]],"unmappedClauses":[]}
@@ -84,6 +89,8 @@ def NormSemanticsPilot.snapshot_cn_05_025 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_05_025","2018-12-29",60,0,"2.2","（二）用户自身的过错。"],"owners":["CnLaw.Semantics.Economic.ElectricPower.Supply"],"spans":[[0,11]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_025","2018-12-29",60,0,"3","因用户或者第三人的过错给电力企业或者其他用户造成损害的，该用户或者第三人应当依法承担赔偿责任。"],"owners":["CnLaw.Semantics.Economic.ElectricPower.Supply"],"spans":[[0,47]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_025","2018-12-29",65,0,"1","违反本法第三十二条规定，危害供电、用电安全或者扰乱供电、用电秩序的，由电力管理部门责令改正，给予警告；情节严重或者拒绝改正的，可以中止供电，可以并处五万元以下的罚款。"],"owners":["CnLaw.Semantics.Economic.ElectricPower.UnsafeUse"],"spans":[[0,83]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_025","2018-12-29",66,0,"1","违反本法第三十三条、第四十三条、第四十四条规定，未按照国家核准的电价和用电计量装置的记录向用户计收电费、超越权限制定电价或者在电费中加收其他费用的，由物价行政主管部门给予警告，责令返还违法收取的费用，可以并处违法收取费用五倍以下的罚款；情节严重的，对有关主管人员和直接责任人员给予行政处分。"],"owners":["CnLaw.Semantics.Economic.ElectricPower.Billing"],"spans":[[0,145]],"unmappedClauses":[]}
 
@@ -341,4 +348,28 @@ def NormSemanticsPilot.snapshot_cn_05_025 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.ElectricPower.Supply.art26p3Scope
     CnLaw.Semantics.ElectricPower.Supply.art26p3Projection
+    NormSemanticsPilot.snapshot_cn_05_025)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.ElectricPower.UnsafeUse","key":["cn_05_025","2018-12-29",32,0,"1","用户用电不得危害供电、用电安全和扰乱供电、用电秩序。","List CnLaw.Semantics.ElectricPower.UnsafeUse.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.ElectricPower.UnsafeUse.userScope
+    CnLaw.Semantics.ElectricPower.UnsafeUse.userProjection
+    NormSemanticsPilot.snapshot_cn_05_025)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.ElectricPower.UnsafeUse","key":["cn_05_025","2018-12-29",65,0,"1","违反本法第三十二条规定，危害供电、用电安全或者扰乱供电、用电秩序的，由电力管理部门责令改正，给予警告；情节严重或者拒绝改正的，可以中止供电，可以并处五万元以下的罚款。","List CnLaw.Semantics.ElectricPower.UnsafeUse.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.ElectricPower.UnsafeUse.measuresScope
+    CnLaw.Semantics.ElectricPower.UnsafeUse.measuresProjection
+    NormSemanticsPilot.snapshot_cn_05_025)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.ElectricPower.UnsafeUse","key":["cn_05_025","2018-12-29",32,0,"2","对危害供电、用电安全和扰乱供电、用电秩序的，供电企业有权制止。","List CnLaw.Semantics.ElectricPower.UnsafeUse.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.ElectricPower.UnsafeUse.supplierScope
+    CnLaw.Semantics.ElectricPower.UnsafeUse.supplierProjection
     NormSemanticsPilot.snapshot_cn_05_025)
