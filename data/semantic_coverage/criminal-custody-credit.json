@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "41",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.CustodyCredit",
+    "theorem": "CnLaw.Semantics.CriminalCustodyCredit.art41_assessment"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "44",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.CustodyCredit",
+    "theorem": "CnLaw.Semantics.CriminalCustodyCredit.art44_assessment"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "47",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.CustodyCredit",
+    "theorem": "CnLaw.Semantics.CriminalCustodyCredit.art47_assessment"
+  }
+]
