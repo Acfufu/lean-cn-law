@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_07_015",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.recovery_iff"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.unresolved_consensus"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.prescribed_routes"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.either_excluded"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.filing_alone"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.shortage_iff"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.grid_status"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.performance_iff"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.excess_unresolved"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.full_without_service"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.remedies_iff"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.correction_excluded"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.compensation_excluded"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.one_unit_short"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.shortfall_not_decisive"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.named_sources"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.loss_separation"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.other_fuel"
+  }
+]

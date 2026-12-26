@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Ecology.CircularProducts.Marketing
 import CnLaw.Semantics.Ecology.WasteRecovery.Duties
+import CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase
 import CnLawNational.N.Ecology.S015
 import CnLawNational.S.Ecology.S015
 
@@ -41,6 +42,12 @@ def NormSemanticsPilot.snapshot_cn_07_015 : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_07_015","2018-10-26",19,0,"3","设计产品包装物应当执行产品包装标准，防止过度包装造成资源浪费和环境污染。"],"owners":["CnLaw.Semantics.Ecology.CircularProducts.Marketing"],"spans":[[0,35]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_07_015","2018-10-26",32,0,"1","企业应当采用先进或者适用的回收技术、工艺和设备，对生产过程中产生的余热、余压等进行综合利用。"],"owners":["CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase"],"spans":[[0,23],[24,45]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_07_015","2018-10-26",32,0,"2","建设利用余热、余压、煤层气以及煤矸石、煤泥、垃圾等低热值燃料的并网发电项目，应当依照法律和国务院的规定取得行政许可或者报送备案。"],"owners":["CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase"],"spans":[[0,63]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_07_015","2018-10-26",32,0,"2","电网企业应当按照国家规定，与综合利用资源发电的企业签订并网协议，提供上网服务，并全额收购并网发电项目的上网电量。"],"owners":["CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase"],"spans":[[0,12],[13,31],[32,38],[39,55]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_07_015","2018-10-26",33,0,"1","不具备综合利用条件的，应当委托具备条件的生产经营者进行综合利用或者无害化处置。"],"owners":["CnLaw.Semantics.Ecology.WasteRecovery.Duties"],"spans":[[0,38]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_07_015","2018-10-26",33,0,"1","建设单位应当对工程施工中产生的建筑废物进行综合利用；"],"owners":["CnLaw.Semantics.Ecology.WasteRecovery.Duties"],"spans":[[0,25]],"unmappedClauses":[]}
@@ -70,6 +77,8 @@ def NormSemanticsPilot.snapshot_cn_07_015 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_07_015","2018-10-26",40,0,"2","销售的再制造产品和翻新产品"],"owners":["CnLaw.Semantics.Ecology.CircularProducts.Marketing"],"spans":[[3,8],[9,13]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_07_015","2018-10-26",40,0,"2","销售的再制造产品和翻新产品的质量必须符合国家规定的标准，并在显著位置标识为再制造产品或者翻新产品。"],"owners":["CnLaw.Semantics.Ecology.CircularProducts.Marketing"],"spans":[[0,48]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_07_015","2018-10-26",55,0,"1","违反本法规定，电网企业拒不收购企业利用余热、余压、煤层气以及煤矸石、煤泥、垃圾等低热值燃料生产的电力的，由国家电力监管机构责令限期改正；造成企业损失的，依法承担赔偿责任。"],"owners":["CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase"],"spans":[[0,84]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_07_015","2018-10-26",56,0,"1","违反本法规定，有下列行为之一的，由地方人民政府市场监督管理部门责令限期改正，可以处五千元以上五万元以下的罚款；逾期不改正的，依法吊销营业执照；造成损失的，依法承担赔偿责任："],"owners":["CnLaw.Semantics.Ecology.CircularProducts.Marketing"],"spans":[[0,85]],"unmappedClauses":[]}
 
@@ -291,4 +300,36 @@ def NormSemanticsPilot.snapshot_cn_07_015 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.Ecology.WasteRecovery.Duties.art2p2Model
     CnLaw.Semantics.Ecology.WasteRecovery.Duties.art2p2Projection
+    NormSemanticsPilot.snapshot_cn_07_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase","key":["cn_07_015","2018-10-26",55,0,"1","违反本法规定，电网企业拒不收购企业利用余热、余压、煤层气以及煤矸石、煤泥、垃圾等低热值燃料生产的电力的，由国家电力监管机构责令限期改正；造成企业损失的，依法承担赔偿责任。","List CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.remedyClauses
+    CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.remedyProjection
+    NormSemanticsPilot.snapshot_cn_07_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase","key":["cn_07_015","2018-10-26",32,0,"2","建设利用余热、余压、煤层气以及煤矸石、煤泥、垃圾等低热值燃料的并网发电项目，应当依照法律和国务院的规定取得行政许可或者报送备案。","List CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.constructionClauses
+    CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.constructionProjection
+    NormSemanticsPilot.snapshot_cn_07_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase","key":["cn_07_015","2018-10-26",32,0,"2","电网企业应当按照国家规定，与综合利用资源发电的企业签订并网协议，提供上网服务，并全额收购并网发电项目的上网电量。","List CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.gridClauses
+    CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.gridProjection
+    NormSemanticsPilot.snapshot_cn_07_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase","key":["cn_07_015","2018-10-26",32,0,"1","企业应当采用先进或者适用的回收技术、工艺和设备，对生产过程中产生的余热、余压等进行综合利用。","List CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.recoveryClauses
+    CnLaw.Semantics.Ecology.WasteRecovery.GridPurchase.recoveryProjection
     NormSemanticsPilot.snapshot_cn_07_015)
