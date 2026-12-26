@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_07_026",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.BoundaryMarkers",
+    "theorem": "CnLaw.Semantics.NationalPark.BoundaryMarkers.duties_spec"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.BoundaryMarkers",
+    "theorem": "CnLaw.Semantics.NationalPark.BoundaryMarkers.breach_spec"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.BoundaryMarkers",
+    "theorem": "CnLaw.Semantics.NationalPark.BoundaryMarkers.response_spec"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.BoundaryMarkers",
+    "theorem": "CnLaw.Semantics.NationalPark.BoundaryMarkers.proposal_spec"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.BoundaryMarkers",
+    "theorem": "CnLaw.Semantics.NationalPark.BoundaryMarkers.authorization_contrast"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.BoundaryMarkers",
+    "theorem": "CnLaw.Semantics.NationalPark.BoundaryMarkers.relocation_limits"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.BoundaryMarkers",
+    "theorem": "CnLaw.Semantics.NationalPark.BoundaryMarkers.loss_contrast"
+  }
+]
