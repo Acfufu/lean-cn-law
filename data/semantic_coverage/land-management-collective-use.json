@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_07_006",
+    "article": "63",
+    "module": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse",
+    "theorem": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse.tally_pass"
+  },
+  {
+    "law_id": "cn_07_006",
+    "article": "63",
+    "module": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse",
+    "theorem": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse.tally_fail"
+  },
+  {
+    "law_id": "cn_07_006",
+    "article": "63",
+    "module": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse",
+    "theorem": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse.tally_pending"
+  },
+  {
+    "law_id": "cn_07_006",
+    "article": "63",
+    "module": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse",
+    "theorem": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse.vote_routes"
+  },
+  {
+    "law_id": "cn_07_006",
+    "article": "63",
+    "module": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse",
+    "theorem": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse.contract_complete"
+  },
+  {
+    "law_id": "cn_07_006",
+    "article": "63",
+    "module": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse",
+    "theorem": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse.contract_missing"
+  },
+  {
+    "law_id": "cn_07_006",
+    "article": "63",
+    "module": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse",
+    "theorem": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse.transaction_checks"
+  },
+  {
+    "law_id": "cn_07_006",
+    "article": "63",
+    "module": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse",
+    "theorem": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse.exceptions_control"
+  },
+  {
+    "law_id": "cn_07_006",
+    "article": "63",
+    "module": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse",
+    "theorem": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse.reference_scope"
+  },
+  {
+    "law_id": "cn_07_006",
+    "article": "63",
+    "module": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse",
+    "theorem": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse.one_vote_difference"
+  },
+  {
+    "law_id": "cn_07_006",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse",
+    "theorem": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse.breach_tests"
+  },
+  {
+    "law_id": "cn_07_006",
+    "article": "65",
+    "module": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse",
+    "theorem": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse.ban_tests"
+  },
+  {
+    "law_id": "cn_07_006",
+    "article": "65",
+    "module": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse",
+    "theorem": "CnLaw.Semantics.Ecology.LandManagement.CollectiveUse.consent_does_not_clear_extension"
+  }
+]
