@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_07_023",
+    "article": "48",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Enforcement",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.Enforcement.supervision_by_measure"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "48",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Enforcement",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.Enforcement.complaint_scope"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Enforcement",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.Enforcement.institutional_duties"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Enforcement",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.Enforcement.joint_trigger"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Enforcement",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.Enforcement.joint_excluded"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Enforcement",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.Enforcement.county_government"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Enforcement",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.Enforcement.department_rank"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Enforcement",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.Enforcement.sensitive_area_controls"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Enforcement",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.Enforcement.remedies_by_measure"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Enforcement",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.Enforcement.report_to_tort"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Enforcement",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.Enforcement.report_without_restoration"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Enforcement",
+    "theorem": "CnLaw.Semantics.QinghaiTibetPlateau.Enforcement.cross_border_pollution"
+  }
+]
