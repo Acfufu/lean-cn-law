@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_05_008",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.performance_status"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.performance_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.secrecy_status"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.secrecy_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.information_edges"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.reporting_status"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.reporting_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.receipt_gaps"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.pending_gaps"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.independent_protection"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.report_edges"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.discipline_status"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.discipline_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.confiscation_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.amount_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.assessed_status"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.pending_proceeds"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.prosecution_pending"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.prosecution_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.duty_and_liability"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.zero_and_one"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality.reported_but_unverified"
+  }
+]
