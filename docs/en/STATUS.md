@@ -24,7 +24,7 @@
 | State Council administrative regulations text & reference baseline | **584 active regulations · 22,155 articles · 534 high-signal leads (58 deterministically proved)** | [Admin regs summary](../../results/admin_regs/summary.json) |
 | State Council administrative regulations numeric solver (Z3 / `AdminRegsZ3Discoveries`) | **584 active regulations · 22,155 articles · 95 findings across 50 regulations (62 Lean 4 theorems)** | [Admin regs Z3 audit](../../reports/admin_regs_z3_audit.md) |
 | SPC/SPP judicial interpretations text & reference check (`JudicialInterpAudit`) | **727 directories / 576 active (9,016 articles · 4,310 references) · 80 findings (71 Lean-proved + 9 mechanical)** | [JI audit report](../../reports/ji_static_audit.md) |
-| Deduplicated review ledger across all sources | **776 deduplicated entries: 16 confirmed by human review · 760 machine-screened candidates awaiting review (550 Lean-4-proved, 60 newly surfaced during modeling)** | [Review ledger JSON](../../results/unified_defects_ledger.json) |
+| Deduplicated review ledger across all sources | **946 deduplicated entries: 16 confirmed by human review · 930 machine-screened candidates awaiting review (720 Lean-4-proved, 230 newly surfaced during modeling)** | [Review ledger JSON](../../results/unified_defects_ledger.json) |
 <!-- status:end -->
 
 ## 2. Recent results
