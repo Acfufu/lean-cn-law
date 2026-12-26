@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_06_026",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.aid_and_plan"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.recruitment_iff"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.aid_denied"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.resume_and_aid"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.calendar_iff"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.calendar_missing"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.separate_routes"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.admission_without_aid"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.graduate_iff"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.leap_boundary"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.anniversary_split"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.calendar_consensus"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.calendar_invalid"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.prior_paths"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.other_policies"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.calendar_outside"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.subsidy_iff"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.age_split"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.pending_iff"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.late_return_training"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.subsidy_denied"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.subsidy_missing"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.training_status"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.Education",
+    "theorem": "CnLaw.Semantics.VeteransProtection.Education.late_training_check"
+  }
+]

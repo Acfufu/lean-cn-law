@@ -1,0 +1,21 @@
+## Returning to university, education aid and free training after discharge
+
+[Law of the People’s Republic of China on the Protection of Veterans, Articles 34–36 and 85](https://www.mva.gov.cn/gongkai/zfxxgkpt/fdzdgknr/fgzc/202112/t20211224_54637.html) (`cn_06_026`), adopted 2020-11-11, effective 2021-01-01. The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=24) lists the 2020 enactment. The ministry text was compared with the pinned edition on 2026-12-26.
+
+Module `CnLaw.Semantics.Social.VeteransProtection.Education`, namespace `CnLaw.Semantics.VeteransProtection.Education`.
+
+A student enrolled at a regular university before enlistment leaves service on 1 March 2023. Both counting conventions allow resumption on 28 February 2025. Only counting from the next day admits 1 March. Both exclude 2 March. Permission alone cannot establish aid before actual study. Article 36(2) states neither the return deadline nor the subsidy age threshold. These facts alone cannot rule out free training or guarantee a place on a particular course.
+
+| Provision and projection | Decision | Theorems |
+| --- | --- | --- |
+| 34.1 `aidProjection` | Check actual participation in degree or diploma education and national rules for each benefit. Unknown policy leaves a current student’s eligibility open. Confirmed nonparticipation excludes this basis. | `aid_and_plan`, `aid_denied`, `resume_and_aid` |
+| 34.2 `recruitmentProjection` | National arrangements must cover the university’s scheme targeting veterans. Separate quotas and separate admissions are examples. Permission creates no guarantee of admission. | `recruitment_iff` |
+| 35.1 `schoolProjection` | A prior offer preserves admission eligibility during service and supports entry after discharge. Prior enrolment corresponds to retained status and resumption. Even with unknown prior status a confirmed late date excludes timely return. | `prior_paths`, `separate_routes`, `admission_without_aid` |
+| 35.1 | Count discharge day with `some true`, start next day with `some false`. Both include their respective last day. With `none` require agreement. Missing or invalid dates stay unresolved. Both conventions take 29 February 2024 to 28 February 2026. | `calendar_iff`, `calendar_outside`, `calendar_missing`, `calendar_invalid`, `calendar_consensus`, `anniversary_split`, `leap_boundary` |
+| 35.1 | Check national rules for changing majors within the same institution. Assess graduate preference scope, exam eligibility and policy separately from the return period. | `graduate_iff`, `other_policies` |
+| 36.1 `resourceProjection`, `subsidyProjection` | State training resources include technical schools and an open category. Subsidy scope requires a date strictly before the individual statutory retirement threshold and a need for employment or entrepreneurship. Refuting both needs excludes this basis even with missing dates. | `subsidy_iff`, `subsidy_denied`, `subsidy_missing`, `age_split` |
+| 36.2 `trainingProjection` | Check whether the placement government organized free training responsive to employment needs. After a pass, either missing the appropriate credential or missing the job referral leaves work outstanding. A confirmed credential with unknown referral leaves completion open. Even after both cutoffs, once responsiveness is established, compliance depends on whether training is free. Unknown cost leaves compliance unresolved. | `training_status`, `pending_iff`, `late_training_check`, `late_return_training` |
+
+Use verified veteran status for individual benefits. Resolve conflicting evidence as unknown. A negative result excludes only the queried basis. The timing field in Article 35 concerns entry or resumption. Both scenarios use two calendar years under `TimePeriod.Ymd` with month-end clamping. The model leaves counting convention, extensions, retirement age, amounts, appropriate credential and remedies to external determination.
+
+From the repository root run `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_06_026 --articles 34 35 36` for five paragraphs and six records, then `python3 -B scripts/normverify_fast.py --module CnLaw.Semantics.Social.VeteransProtection.Education`.
