@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Social.Science.BenefitRecovery
 import CnLaw.Semantics.Social.SciencePopularization.Duties
+import CnLaw.Semantics.Social.SciencePopularization.Liability
 import CnLawNational.N.Social.S017
 import CnLawNational.S.Social.S017
 
@@ -92,6 +93,16 @@ def NormSemanticsPilot.snapshot_cn_06_017 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_06_017","2024-12-25",57,0,"1","由授予表彰、奖励的部门或者单位撤销其所获荣誉，收回奖章、证书，追回其所获奖金等物质奖励"],"owners":["CnLaw.Semantics.Social.Science.BenefitRecovery"],"spans":[[0,43]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_06_017","2024-12-25",57,0,"1","骗取科普表彰、奖励的，由授予表彰、奖励的部门或者单位撤销其所获荣誉，收回奖章、证书，追回其所获奖金等物质奖励，并由其所在单位或者有关部门依法给予处分。"],"owners":["CnLaw.Semantics.Social.Science.BenefitRecovery"],"spans":[[0,10],[11,54],[55,74]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_017","2024-12-25",58,0,"1","公职人员在科普工作中滥用职权、玩忽职守、徇私舞弊的，依法给予处分。"],"owners":["CnLaw.Semantics.Social.SciencePopularization.Liability"],"spans":[[0,32]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_017","2024-12-25",59,0,"1","构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Social.SciencePopularization.Liability"],"spans":[[0,14]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_017","2024-12-25",59,0,"1","构成违反治安管理行为的，依法给予治安管理处罚"],"owners":["CnLaw.Semantics.Social.SciencePopularization.Liability"],"spans":[[0,22]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_017","2024-12-25",59,0,"1","违反本法规定，造成人身损害或者财产损失的，依法承担民事责任"],"owners":["CnLaw.Semantics.Social.SciencePopularization.Liability"],"spans":[[0,29]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_017","2024-12-25",59,0,"1","违反本法规定，造成人身损害或者财产损失的，依法承担民事责任；构成违反治安管理行为的，依法给予治安管理处罚；构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Social.SciencePopularization.Liability"],"spans":[[0,29],[30,52],[53,67]],"unmappedClauses":[]}
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.Science.BenefitRecovery","key":["cn_06_017","2024-12-25",49,0,"1","对捐赠财产用于科普事业或者投资建设科普场馆、设施的，依法给予优惠。","List CnLaw.Semantics.ScienceBenefitRecovery.Art49p1PrefPerm","enumeration"]}
 
@@ -347,4 +358,36 @@ def NormSemanticsPilot.snapshot_cn_06_017 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.SciencePopularization.art44p1Scope
     CnLaw.Semantics.SciencePopularization.art44p1Projection
+    NormSemanticsPilot.snapshot_cn_06_017)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.SciencePopularization.Liability","key":["cn_06_017","2024-12-25",59,0,"1","构成犯罪的，依法追究刑事责任。","List CnLaw.Semantics.SciencePopularization.Liability.Route","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SciencePopularization.Liability.criminal
+    CnLaw.Semantics.SciencePopularization.Liability.criminalProjection
+    NormSemanticsPilot.snapshot_cn_06_017)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.SciencePopularization.Liability","key":["cn_06_017","2024-12-25",58,0,"1","公职人员在科普工作中滥用职权、玩忽职守、徇私舞弊的，依法给予处分。","List CnLaw.Semantics.SciencePopularization.Liability.Route","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SciencePopularization.Liability.disciplinary
+    CnLaw.Semantics.SciencePopularization.Liability.disciplinaryProjection
+    NormSemanticsPilot.snapshot_cn_06_017)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.SciencePopularization.Liability","key":["cn_06_017","2024-12-25",59,0,"1","构成违反治安管理行为的，依法给予治安管理处罚","List CnLaw.Semantics.SciencePopularization.Liability.Route","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SciencePopularization.Liability.publicOrder
+    CnLaw.Semantics.SciencePopularization.Liability.publicOrderProjection
+    NormSemanticsPilot.snapshot_cn_06_017)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.SciencePopularization.Liability","key":["cn_06_017","2024-12-25",59,0,"1","违反本法规定，造成人身损害或者财产损失的，依法承担民事责任","List CnLaw.Semantics.SciencePopularization.Liability.Route","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.SciencePopularization.Liability.civil
+    CnLaw.Semantics.SciencePopularization.Liability.civilProjection
     NormSemanticsPilot.snapshot_cn_06_017)

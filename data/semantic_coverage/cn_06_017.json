@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_06_017",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.SciencePopularization.Liability",
+    "theorem": "CnLaw.Semantics.SciencePopularization.Liability.discipline_status"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.SciencePopularization.Liability",
+    "theorem": "CnLaw.Semantics.SciencePopularization.Liability.civil_status"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.SciencePopularization.Liability",
+    "theorem": "CnLaw.Semantics.SciencePopularization.Liability.public_order_status"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.SciencePopularization.Liability",
+    "theorem": "CnLaw.Semantics.SciencePopularization.Liability.criminal_status"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.SciencePopularization.Liability",
+    "theorem": "CnLaw.Semantics.SciencePopularization.Liability.common_witness"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.SciencePopularization.Liability",
+    "theorem": "CnLaw.Semantics.SciencePopularization.Liability.excluded_in_each"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.SciencePopularization.Liability",
+    "theorem": "CnLaw.Semantics.SciencePopularization.Liability.pending_witness"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.SciencePopularization.Liability",
+    "theorem": "CnLaw.Semantics.SciencePopularization.Liability.discipline_and_civil"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.SciencePopularization.Liability",
+    "theorem": "CnLaw.Semantics.SciencePopularization.Liability.no_splicing"
+  }
+]
