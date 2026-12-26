@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Administrative.InfectiousDisease.Construction
 import CnLaw.Semantics.Administrative.InfectiousDisease.Control
+import CnLaw.Semantics.Administrative.InfectiousDisease.Oversight
 import CnLawNational.N.Administrative.S015
 import CnLawNational.S.Administrative.S015
 
@@ -136,6 +137,24 @@ def NormSemanticsPilot.snapshot_cn_04_015 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_04_015","2025-04-30",67,0,"3","因采取本法第五十八条、第六十三条至第六十六条规定的措施导致劳动者不能工作的，用人单位应当保留其工作，按照规定支付其在此期间的工资、发放生活费。用人单位可以按照规定享受有关帮扶政策。"],"owners":["CnLaw.Semantics.Administrative.InfectiousDisease.Control"],"spans":[[0,70],[71,89]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_015","2025-04-30",67,0,"3","用人单位可以按照规定享受有关帮扶政策。"],"owners":["CnLaw.Semantics.Administrative.InfectiousDisease.Control"],"spans":[[0,18]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_015","2025-04-30",96,0,"1","县级以上人民政府卫生健康主管部门、疾病预防控制部门工作人员依法执行职务时，应当不少于两人，并出示执法证件，填写执法文书。"],"owners":["CnLaw.Semantics.Administrative.InfectiousDisease.Oversight"],"spans":[[0,59]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_015","2025-04-30",96,0,"2","执法文书经核对无误后，应当由执法人员和当事人签名。当事人拒绝签名的，执法人员应当注明情况。"],"owners":["CnLaw.Semantics.Administrative.InfectiousDisease.Oversight"],"spans":[[0,44]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_015","2025-04-30",97,0,"1","县级以上人民政府卫生健康主管部门、疾病预防控制部门应当依法建立健全内部监督制度，对其工作人员依据法定职权和程序履行职责的情况进行监督。"],"owners":["CnLaw.Semantics.Administrative.InfectiousDisease.Oversight"],"spans":[[0,66]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_015","2025-04-30",97,0,"2","上级人民政府卫生健康主管部门、疾病预防控制部门发现下级人民政府卫生健康主管部门、疾病预防控制部门不及时处理职责范围内的事项或者不履行职责的，应当责令纠正或者直接予以处理。"],"owners":["CnLaw.Semantics.Administrative.InfectiousDisease.Oversight"],"spans":[[0,84]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_015","2025-04-30",98,0,"1","县级以上人民政府卫生健康主管部门、疾病预防控制部门和其他有关部门应当依法履行职责，自觉接受社会监督。"],"owners":["CnLaw.Semantics.Administrative.InfectiousDisease.Oversight"],"spans":[[0,49]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_015","2025-04-30",98,0,"2","任何单位和个人对违反本法规定的行为，有权向县级以上人民政府及其卫生健康主管部门、疾病预防控制部门和有关机关举报。"],"owners":["CnLaw.Semantics.Administrative.InfectiousDisease.Oversight"],"spans":[[0,55]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_015","2025-04-30",98,0,"2","县级以上人民政府及其卫生健康主管部门、疾病预防控制部门和有关机关应当对举报人的信息予以保密，保护举报人的合法权益。"],"owners":["CnLaw.Semantics.Administrative.InfectiousDisease.Oversight"],"spans":[[0,56]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_015","2025-04-30",98,0,"2","对查证属实的举报，按照规定给予举报人奖励。"],"owners":["CnLaw.Semantics.Administrative.InfectiousDisease.Oversight"],"spans":[[0,20]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_015","2025-04-30",98,0,"2","接到举报的机关应当及时调查、处理。"],"owners":["CnLaw.Semantics.Administrative.InfectiousDisease.Oversight"],"spans":[[0,16]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_015","2025-04-30",109,0,"1","违反本法规定，在国家确认的自然疫源地兴建水利、交通、旅游、能源等大型建设项目，未经卫生调查进行施工，或者未按照疾病预防控制机构的意见采取必要的传染病预防、控制措施的，由县级以上人民政府疾病预防控制部门责令限期改正，给予警告，并处十万元以上五十万元以下罚款；逾期不改正的，处五十万元以上一百万元以下罚款，提请有关人民政府依据职责权限责令停建、拆除，对直接负责的主管人员和其他直接责任人员依法给予处分。"],"owners":["CnLaw.Semantics.Administrative.InfectiousDisease.Construction"],"spans":[[0,198]],"unmappedClauses":[]}
 
@@ -561,4 +580,76 @@ def NormSemanticsPilot.snapshot_cn_04_015 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.InfectiousDisease.Control.art58Para3Model
     CnLaw.Semantics.InfectiousDisease.Control.art58Para3Projection
+    NormSemanticsPilot.snapshot_cn_04_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.InfectiousDisease.Oversight","key":["cn_04_015","2025-04-30",97,0,"1","县级以上人民政府卫生健康主管部门、疾病预防控制部门应当依法建立健全内部监督制度，对其工作人员依据法定职权和程序履行职责的情况进行监督。","List CnLaw.Semantics.InfectiousDisease.Oversight.Requirement","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.InfectiousDisease.Oversight.internalControl
+    CnLaw.Semantics.InfectiousDisease.Oversight.internalControlProjection
+    NormSemanticsPilot.snapshot_cn_04_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.InfectiousDisease.Oversight","key":["cn_04_015","2025-04-30",96,0,"1","县级以上人民政府卫生健康主管部门、疾病预防控制部门工作人员依法执行职务时，应当不少于两人，并出示执法证件，填写执法文书。","List CnLaw.Semantics.InfectiousDisease.Oversight.Requirement","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.InfectiousDisease.Oversight.attendance
+    CnLaw.Semantics.InfectiousDisease.Oversight.attendanceProjection
+    NormSemanticsPilot.snapshot_cn_04_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.InfectiousDisease.Oversight","key":["cn_04_015","2025-04-30",98,0,"2","任何单位和个人对违反本法规定的行为，有权向县级以上人民政府及其卫生健康主管部门、疾病预防控制部门和有关机关举报。","List CnLaw.Semantics.InfectiousDisease.Oversight.Requirement","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.InfectiousDisease.Oversight.reporting
+    CnLaw.Semantics.InfectiousDisease.Oversight.reportingProjection
+    NormSemanticsPilot.snapshot_cn_04_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.InfectiousDisease.Oversight","key":["cn_04_015","2025-04-30",98,0,"1","县级以上人民政府卫生健康主管部门、疾病预防控制部门和其他有关部门应当依法履行职责，自觉接受社会监督。","List CnLaw.Semantics.InfectiousDisease.Oversight.Requirement","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.InfectiousDisease.Oversight.accountability
+    CnLaw.Semantics.InfectiousDisease.Oversight.accountabilityProjection
+    NormSemanticsPilot.snapshot_cn_04_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.InfectiousDisease.Oversight","key":["cn_04_015","2025-04-30",97,0,"2","上级人民政府卫生健康主管部门、疾病预防控制部门发现下级人民政府卫生健康主管部门、疾病预防控制部门不及时处理职责范围内的事项或者不履行职责的，应当责令纠正或者直接予以处理。","List CnLaw.Semantics.InfectiousDisease.Oversight.Requirement","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.InfectiousDisease.Oversight.intervention
+    CnLaw.Semantics.InfectiousDisease.Oversight.interventionProjection
+    NormSemanticsPilot.snapshot_cn_04_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.InfectiousDisease.Oversight","key":["cn_04_015","2025-04-30",96,0,"2","执法文书经核对无误后，应当由执法人员和当事人签名。当事人拒绝签名的，执法人员应当注明情况。","List CnLaw.Semantics.InfectiousDisease.Oversight.Requirement","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.InfectiousDisease.Oversight.signing
+    CnLaw.Semantics.InfectiousDisease.Oversight.signingProjection
+    NormSemanticsPilot.snapshot_cn_04_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.InfectiousDisease.Oversight","key":["cn_04_015","2025-04-30",98,0,"2","县级以上人民政府及其卫生健康主管部门、疾病预防控制部门和有关机关应当对举报人的信息予以保密，保护举报人的合法权益。","List CnLaw.Semantics.InfectiousDisease.Oversight.Requirement","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.InfectiousDisease.Oversight.safeguards
+    CnLaw.Semantics.InfectiousDisease.Oversight.safeguardsProjection
+    NormSemanticsPilot.snapshot_cn_04_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.InfectiousDisease.Oversight","key":["cn_04_015","2025-04-30",98,0,"2","对查证属实的举报，按照规定给予举报人奖励。","List CnLaw.Semantics.InfectiousDisease.Oversight.Requirement","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.InfectiousDisease.Oversight.reward
+    CnLaw.Semantics.InfectiousDisease.Oversight.rewardProjection
+    NormSemanticsPilot.snapshot_cn_04_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.InfectiousDisease.Oversight","key":["cn_04_015","2025-04-30",98,0,"2","接到举报的机关应当及时调查、处理。","List CnLaw.Semantics.InfectiousDisease.Oversight.Requirement","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.InfectiousDisease.Oversight.inquiry
+    CnLaw.Semantics.InfectiousDisease.Oversight.inquiryProjection
     NormSemanticsPilot.snapshot_cn_04_015)

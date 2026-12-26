@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_04_015",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Oversight",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Oversight.visit_review"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Oversight",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Oversight.visit_gaps"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Oversight",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Oversight.signature_gaps"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Oversight",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Oversight.staff_status"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Oversight",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Oversight.oversight_review"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Oversight",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Oversight.internal_gaps"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Oversight",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Oversight.intervention_gap"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Oversight",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Oversight.superior_choice"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Oversight",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Oversight.report_review"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Oversight",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Oversight.scrutiny_gaps"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Oversight",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Oversight.report_right"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Oversight",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Oversight.receipt_and_reward"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Oversight",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Oversight.safeguard_gaps"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Oversight",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Oversight.verification_locality"
+  }
+]
