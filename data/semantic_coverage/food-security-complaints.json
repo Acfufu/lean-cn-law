@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_05_065",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Complaints",
+    "theorem": "CnLaw.Semantics.Economic.FoodSecurity.Complaints.credit_omission_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Complaints",
+    "theorem": "CnLaw.Semantics.Economic.FoodSecurity.Complaints.credit_omission_negated_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Complaints",
+    "theorem": "CnLaw.Semantics.Economic.FoodSecurity.Complaints.participation_routes"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Complaints",
+    "theorem": "CnLaw.Semantics.Economic.FoodSecurity.Complaints.recipient_boundary"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Complaints",
+    "theorem": "CnLaw.Semantics.Economic.FoodSecurity.Complaints.handling_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Complaints",
+    "theorem": "CnLaw.Semantics.Economic.FoodSecurity.Complaints.handling_negated_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Complaints",
+    "theorem": "CnLaw.Semantics.Economic.FoodSecurity.Complaints.discipline_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Complaints",
+    "theorem": "CnLaw.Semantics.Economic.FoodSecurity.Complaints.discipline_negated_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Complaints",
+    "theorem": "CnLaw.Semantics.Economic.FoodSecurity.Complaints.late_report_case"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Complaints",
+    "theorem": "CnLaw.Semantics.Economic.FoodSecurity.Complaints.government_boundary"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Complaints",
+    "theorem": "CnLaw.Semantics.Economic.FoodSecurity.Complaints.responsibility_pending"
+  }
+]
