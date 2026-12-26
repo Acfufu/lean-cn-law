@@ -389,12 +389,16 @@ theorem pending_exception (c : Child)
   unfold escort
   split at below <;> simp_all [FactStatus.ofBool, FactStatus.or, FactStatus.not, FactStatus.and]
 
-/- 按发布页顺序核对各判断所引的条款，防止同名规则错引。 -/
+/- 按发布页核对九个调用入口，包含复用单人配额出处的整组和票种规则。 -/
 example :
-    [escortRule.reading.source, ageRule.reading.source, bandRule.reading.source,
-     candidateRule.reading.source, comparisonRule.reading.source, allocationRule.reading.source,
-     procedureRule.reading.source].map (fun s => (s.provision.article, s.provision.paragraph)) =
-    [(12,"1"), (12,"2"), (12,"3"), (12,"3"), (12,"4"), (12,"4"), (13,"1")] := by decide
+    let ref : ArticleId → String → LawSource.Provision := fun n path =>
+      ⟨.pending "mot-railway-passenger-2022" "铁路旅客运输规程", "2023-01-01", n, path⟩
+    [escortRule.provision, ageRule.provision, bandRule.provision, candidateRule.provision,
+     comparisonRule.provision, allocationRule.provision, partyRule.provision, ticketRule.provision,
+     procedureRule.provision] =
+    [ref 12 "1", ref 12 "2", ref 12 "3", ref 12 "3", ref 12 "4", ref 12 "4",
+     ref 12 "4", ref 12 "4", ref 13 "1"] := by
+  rfl
 
 example : (candidateRule.expected true).status = .unverified ∧
     (candidateRule.expected false).status = .unverified ∧
@@ -457,5 +461,142 @@ example : ticket true ⟨true, 5, 1200, 0⟩ .established .negated .undetermined
 
 example : comparison (some 3) 3 .undetermined .established = .undetermined ∧
     comparison (some 3) 3 .negated .established = .negated := by decide
+
+/-! ## 从各项事实核对实际调用的规则 -/
+
+/-- 按适用门槛逐案区分随行义务。达到门槛或任一例外成立时，另一例外待核也能排除义务。 -/
+theorem escort_result (c : Child) (commute supervision : FactStatus) :
+    escortRule.expected c commute supervision =
+      let below := if c.realName then decide (c.years < 14)
+        else decide (c.numerator < 1500 * (c.denominatorPred + 1))
+      if !below || commute == .established || supervision == .established then .negated
+      else if commute == .negated && supervision == .negated then .established
+      else .undetermined := by
+  change escort c commute supervision = _
+  unfold escort
+  generalize (if c.realName then decide (c.years < 14)
+    else decide (c.numerator < 1500 * (c.denominatorPred + 1))) = below
+  cases below <;> cases commute <;> cases supervision <;> decide
+
+/-- 携带人名额的上限、单独占席和超额人数，分别从这一组的两项输入计算。 -/
+theorem allocation_totals (shared separate : Nat) :
+    allocationRule.expected shared separate =
+      (if shared = 0 then 0 else 1, if shared = 0 then separate else shared + separate - 1) := by
+  change allocation shared separate = _
+  cases shared with
+  | zero => simp [allocation]
+  | succ s => simp [allocation]
+
+/-- 按实际携带人分组。可免人数为有不单独占席儿童的组数，优惠票按各组超额人数加单独占席人数求和。 -/
+theorem party_totals (rows : List (Nat × Nat)) :
+    partyRule.expected rows =
+      ((rows.filter fun row => row.1 != 0).length,
+       (rows.map fun row => row.1 - 1 + row.2).sum) := by
+  change party rows = _
+  induction rows with
+  | nil => rfl
+  | cons row rows ih =>
+    obtain ⟨shared, separate⟩ := row
+    cases shared <;> simp [party, allocation, ih, List.filter, Nat.add_comm]
+
+/-- 低档先查携带关系。已证携带时，独占席与名额已用任一成立即可确定优惠。 -/
+theorem ticket_result (i : Bool) (c : Child) (carried separate used : FactStatus) :
+    ticketRule.expected i c carried separate used =
+      match bandRule.expected i c with
+      | .full => .full
+      | .discount => .discount
+      | .unresolved => .unresolved
+      | .checkCarriage =>
+        if carried ≠ .established then .unresolved
+        else if separate = .established ∨ used = .established then .discount
+        else if separate = .negated ∧ used = .negated then .freeAllowed
+        else .unresolved := by
+  change ticket i c carried separate used = _
+  have sameBand : bandRule.expected i c = band i c := rfl
+  rw [sameBand]
+  unfold ticket
+  cases band i c <;> simp
+  cases carried <;> cases separate <;> cases used <;> decide
+
+/-- 无可比成人票时留待核实。可比时，越站、车次不同或席别不同均足以否定。 -/
+theorem comparison_result (a : Option Nat) (child : Nat) (train seat : FactStatus) :
+    comparisonRule.expected a child train seat =
+      match a with
+      | none => .undetermined
+      | some stop =>
+        if stop < child ∨ train = .negated ∨ seat = .negated then .negated
+        else if train = .established ∧ seat = .established then .established
+        else .undetermined := by
+  change comparison a child train seat = _
+  cases a with
+  | none => rfl
+  | some stop =>
+    by_cases h : child ≤ stop
+    · rw [comparison_on_route stop child h]
+      cases train <;> cases seat <;> simp [Nat.not_lt.mpr h, FactStatus.and]
+    · have h' := Nat.lt_of_not_ge h
+      rw [comparison_beyond stop child h']
+      simp [h']
+
+/-- 只有全价档能对通勤和途中监护的所有取值都排除随行义务。
+仅在本案确认随行例外，不能倒推全价。 -/
+theorem full_iff_no_escort_for_all (i : Bool) (c : Child) (a s u : FactStatus) :
+    ticketRule.expected i c a s u = .full ↔
+      ∀ commute supervision : FactStatus, escortRule.expected c commute supervision = .negated := by
+  have byBand : ticketRule.expected i c a s u = .full ↔ bandRule.expected i c = .full := by
+    rw [ticket_result]
+    cases bandRule.expected i c <;> simp
+    cases a <;> cases s <;> cases u <;> decide
+  have byLimit : bandRule.expected i c = .full ↔
+      (if c.realName then decide (c.years < 14)
+       else decide (c.numerator < 1500 * (c.denominatorPred + 1))) = false := by
+    change band i c = .full ↔ _
+    unfold band
+    split
+    · unfold ageBand
+      repeat' split
+      all_goals simp_all <;> omega
+    · unfold heightBand
+      dsimp only
+      repeat' split
+      all_goals simp_all <;> omega
+  rw [byBand, byLimit]
+  simp only [escort_result]
+  generalize (if c.realName then decide (c.years < 14)
+    else decide (c.numerator < 1500 * (c.denominatorPred + 1))) = below
+  cases below with
+  | false => simp
+  | true =>
+    constructor
+    · intro h
+      contradiction
+    · intro h
+      have impossible := h .negated .negated
+      contradiction
+
+-- 分档及手续的旧定理针对计算函数。核对登记的规则确实调用这些函数。
+example :
+    ageRule.expected = ageBand ∧ bandRule.expected = band ∧
+    candidateRule.expected = heightCandidate ∧ procedureRule.expected = duties :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+-- 三名成人依次携带两名不占席、两名单独占席、三名不占席的低档儿童。
+-- 第二人未用的免费名额不能挪给另外两人。
+example :
+    partyRule.expected [(2,0), (0,2), (3,0)] = (2,5) ∧
+    procedureRule.expected .undetermined false =
+      (.undetermined, .undetermined, .negated, .negated) ∧
+    procedureRule.expected .undetermined true =
+      (.undetermined, .undetermined, .undetermined, .undetermined) := by decide
+
+-- 两种读法同据第12条第3款，施行日期相同。适用范围和解释方法由实际候选给出。
+example (i : Bool) (c : Child) :
+    (candidateRule.expected i).provisionId = "mot-railway-passenger-2022#12.3" ∧
+    (candidateRule.expected i).basis.documentNumber = "交通运输部令2022年第37号" ∧
+    (candidateRule.expected i).basis.effectiveDate = some 20230101 ∧
+    ((candidateRule.expected i).applies c ↔ c.realName = false) ∧
+    (candidateRule.expected true).methods = [.systematic] ∧
+    (candidateRule.expected false).methods = [.literal] :=
+  ⟨rfl, rfl, rfl, Iff.rfl, rfl, rfl⟩
 
 end CnLaw.Semantics.Economic.Railway.ChildTickets
