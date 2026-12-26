@@ -1072,6 +1072,242 @@ class NormVerifyShardingTest(unittest.TestCase):
         parsers.strip_trailing_editorial_end_marker([no_punct])
         self.assertEqual(no_punct.full_text, "详见附件（完）")
 
+    def test_parse_china_law_dir_verified_bytes_fails_closed_on_snapshot_drift(self) -> None:
+        """`verified_bytes` must never silently read unpinned files or accept missing/extra keys."""
+        import corpus_checksums
+        import normverify_fast as nf
+        import os
+        import parsers
+        import statute_catalog
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            nat_dir = root / "corpus/national/cn_99_001/articles"
+            nat_dir.mkdir(parents=True)
+            readme = "# 测试单行法\n\n(the last from 2022-05-01)\n".encode("utf-8")
+            art1 = "第一条 国家保护公民合法权益。\n".encode("utf-8")
+            art2 = "第二条 本法自公布之日起施行。\n".encode("utf-8")
+            art3 = "第三条 未固定增补条文。\n".encode("utf-8")
+            (nat_dir / "README.md").write_bytes(readme)
+            (nat_dir / "第一条.md").write_bytes(art1)
+            (nat_dir / "第二条.md").write_bytes(art2)
+            pins = {
+                "README.md": hashlib.sha256(readme).hexdigest(),
+                "第一条.md": hashlib.sha256(art1).hexdigest(),
+                "第二条.md": hashlib.sha256(art2).hexdigest(),
+            }
+            body_sha = statute_catalog.instrument_body_digest(
+                [(name, pins[name]) for name in sorted(pins) if name not in ("README.md", "目录.md")]
+            )
+            dir_sha = corpus_checksums.article_directory_digest(pins)
+            row = {
+                "law_id": "cn_99_001",
+                "edition": "2022-04-01",
+                "kind": "consolidated_edition",
+                "format": "per_article_dir",
+                "file": "articles",
+                "sha256": dir_sha,
+                "files_sha256": pins,
+                "body_sha256": body_sha,
+            }
+            manifest_path = root / "corpus/national/cn_99_001/source.json"
+            manifest_path.write_text(json.dumps({"sources": [row]}, ensure_ascii=False), encoding="utf-8")
+            source_file_mode = {
+                "law": "cn_99_001",
+                "edition": "2022-04-01",
+                "effective": "2022-05-01",
+                "sha256": body_sha,
+                "complete_text": {
+                    "manifest": "corpus/national/cn_99_001/source.json",
+                    "file": "articles",
+                },
+            }
+
+            # Also wire up Mode 2 (`corpus_id` in corpus/manifest.json + national skeleton index)
+            (root / "reports").mkdir(parents=True)
+            (root / "CnLawNational/S/Constitutional").mkdir(parents=True)
+            (root / "CnLawNational/S/Constitutional/S999.lean").write_text(
+                "def a1 : Unit := ()\n", encoding="utf-8"
+            )
+            (root / "reports/national_300_skeleton_index.json").write_text(
+                json.dumps(
+                    {
+                        "statutes": [
+                            {
+                                "law_id": "cn_99_001",
+                                "module": "CnLawNational.S.Constitutional.S999",
+                                "department_en": "Constitutional",
+                                "serial": 999,
+                                "title_zh": "中华人民共和国测试单行法",
+                                "mirror_path": "法律/测试单行法",
+                                "sha256": body_sha,
+                                "effective_date": "2022-05-01",
+                                "article_count": 2,
+                                "paragraph_count": 2,
+                                "is_unnumbered_body": False,
+                            }
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            (root / "corpus/manifest.json").write_text(
+                json.dumps(
+                    {
+                        "corpora": [
+                            {
+                                "id": "demo_per_article",
+                                "title_zh": "中华人民共和国测试单行法",
+                                "norm_level": "nationalLaw",
+                                "enacted_date": "2022-04-01",
+                                "effective_date": "2022-05-01",
+                                "local_file": "corpus/national/cn_99_001/articles",
+                                "format": "per_article_dir",
+                                "sha256": dir_sha,
+                                "files_sha256": pins,
+                            }
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            source_corpus_mode = {
+                "law": "cn_99_001",
+                "edition": "2022-04-01",
+                "effective": "2022-05-01",
+                "sha256": body_sha,
+                "complete_text": {
+                    "manifest": "corpus/manifest.json",
+                    "corpus_id": "demo_per_article",
+                },
+            }
+
+            # Baseline succeeds cleanly across inline, registration, and fast loaders
+            with patch("semantic_coverage._live_articles", return_value={"1", "2"}):
+                baseline_inline = nv._complete_source_articles_inline(source_file_mode, root)
+                baseline_reg = nv._complete_source_articles(source_file_mode, root=root)
+                baseline_corpus = nv._complete_source_articles_inline(source_corpus_mode, root)
+                baseline_fast = nf.verified_complete_articles(
+                    source_file_mode, root=root, national_by_id={}, allow_manifest_autodiscover=False
+                )
+            for parsed in (baseline_inline, baseline_reg, baseline_corpus, baseline_fast):
+                self.assertEqual([a.article_no for a in parsed], [1, 2])
+                self.assertEqual(parsed[0].full_text, "国家保护公民合法权益。")
+
+            # 1) Unpinned article file added BEFORE verification -> rejected by digest check
+            injected = nat_dir / "第三条.md"
+            injected.write_bytes(art3)
+            with patch("semantic_coverage._live_articles", return_value={"1", "2"}):
+                with self.assertRaisesRegex(ValueError, "Unexpected corpus file"):
+                    nv._complete_source_articles_inline(source_file_mode, root)
+                with self.assertRaisesRegex(ValueError, "Unexpected corpus file"):
+                    nv._complete_source_articles(source_file_mode, root=root)
+                with self.assertRaisesRegex(ValueError, "Unexpected corpus file"):
+                    nv._complete_source_articles_inline(source_corpus_mode, root)
+            injected.unlink()
+
+            # 2) Unpinned article file injected AFTER digest verification and BEFORE parsing
+            #    (deterministic monkeypatch hook, zero sleep/race) -> MUST fail closed and never read_text!
+            orig_read_verified = corpus_checksums.read_verified_corpus
+            orig_read_text = Path.read_text
+
+            def read_text_guard(path_self: Path, *args, **kwargs):
+                if path_self.resolve() == injected.resolve():
+                    raise AssertionError("unpinned article file must never be read when verified_bytes is supplied")
+                return orig_read_text(path_self, *args, **kwargs)
+
+            def inject_after_verify(r: Path, entry: dict) -> dict[str, bytes]:
+                verified = orig_read_verified(r, entry)
+                injected.write_bytes(art3)
+                return verified
+
+            for label, fn in (
+                ("inline_file", lambda: nv._complete_source_articles_inline(source_file_mode, root)),
+                ("registrations_file", lambda: nv._complete_source_articles(source_file_mode, root=root)),
+                ("inline_corpus_id", lambda: nv._complete_source_articles_inline(source_corpus_mode, root)),
+                ("registrations_corpus_id", lambda: nv._complete_source_articles(source_corpus_mode, root=root)),
+                (
+                    "fast_file",
+                    lambda: nf.verified_complete_articles(
+                        source_file_mode, root=root, national_by_id={}, allow_manifest_autodiscover=False
+                    ),
+                ),
+            ):
+                with self.subTest(loader=label):
+                    if injected.exists():
+                        injected.unlink()
+                    with (
+                        patch("semantic_coverage._live_articles", return_value={"1", "2"}),
+                        patch.object(corpus_checksums, "read_verified_corpus", side_effect=inject_after_verify),
+                        patch.object(Path, "read_text", autospec=True, side_effect=read_text_guard),
+                    ):
+                        with self.assertRaisesRegex(ValueError, r"Verified article snapshot mismatch.*unverified"):
+                            fn()
+                    self.assertTrue(injected.is_file())
+                    injected.unlink()
+
+            # 3) Missing pinned file after verification, extra verified_bytes key, wrong rel_root, and symlink -> fail closed
+            verified_snapshot = orig_read_verified(
+                root,
+                {
+                    "local_file": "corpus/national/cn_99_001/articles",
+                    "format": "per_article_dir",
+                    "sha256": dir_sha,
+                    "files_sha256": pins,
+                },
+            )
+            with self.assertRaisesRegex(ValueError, r"Verified article snapshot mismatch.*missing"):
+                parsers.parse_china_law_dir(
+                    "cn_99_001",
+                    nat_dir,
+                    root,
+                    verified_bytes={**verified_snapshot, "corpus/national/cn_99_001/articles/第三条.md": art3},
+                )
+            with self.assertRaisesRegex(ValueError, "not relative to rel_root"):
+                parsers.parse_china_law_dir("cn_99_001", nat_dir, root / "reports", verified_bytes=verified_snapshot)
+
+            def delete_art2_after_verify(r: Path, entry: dict) -> dict[str, bytes]:
+                verified = orig_read_verified(r, entry)
+                (nat_dir / "第二条.md").unlink()
+                return verified
+
+            with patch.object(corpus_checksums, "read_verified_corpus", side_effect=delete_art2_after_verify):
+                with self.assertRaisesRegex(ValueError, r"Verified article snapshot mismatch.*missing"):
+                    nv._complete_source_articles_inline(source_file_mode, root)
+            (nat_dir / "第二条.md").write_bytes(art2)
+
+            try:
+                os.symlink(nat_dir / "第一条.md", injected)
+                symlink_created = True
+            except OSError:
+                symlink_created = False
+            if symlink_created:
+                try:
+                    with self.assertRaisesRegex(ValueError, "Symlinked article file"):
+                        parsers.parse_china_law_dir("cn_99_001", nat_dir, root, verified_bytes=verified_snapshot)
+                finally:
+                    injected.unlink()
+
+            # 4) Existing pinned file mutated on disk AFTER verification -> verified bytes are parsed, never disk tamper
+            def tamper_art1_after_verify(r: Path, entry: dict) -> dict[str, bytes]:
+                verified = orig_read_verified(r, entry)
+                (nat_dir / "第一条.md").write_bytes("第一条 磁盘篡改正文。\n".encode("utf-8"))
+                return verified
+
+            with patch.object(corpus_checksums, "read_verified_corpus", side_effect=tamper_art1_after_verify):
+                tamper_safe = nv._complete_source_articles_inline(source_file_mode, root)
+            self.assertEqual(tamper_safe[0].full_text, "国家保护公民合法权益。")
+            (nat_dir / "第一条.md").write_bytes(art1)
+
+            # 5) Normal verified_bytes=None call preserves original behavior (reads all articles on disk)
+            injected.write_bytes(art3)
+            unpinned_direct = parsers.parse_china_law_dir("cn_99_001", nat_dir, root)
+            self.assertEqual([a.article_no for a in unpinned_direct], [1, 2, 3])
+            self.assertEqual(unpinned_direct[2].full_text, "未固定增补条文。")
+            self.assertEqual(unpinned_direct[2].source_file, "corpus/national/cn_99_001/articles/第三条.md")
+
     def test_trailing_editorial_end_marker_stripped_consistently_across_conformance_and_coverage(self) -> None:
         """Verify trailing `（完）` on final article is stripped in parsing while keeping raw pins & lawful `完`."""
         import norm_verify_registrations as nvr

@@ -1050,10 +1050,14 @@ def _complete_source_articles_inline(source: dict, root: Path) -> list:
             }
             verified_bytes = read_verified_corpus(root, entry)
             import statute_catalog
-            files = [p for p in target.iterdir() if p.is_file()]
-            inst = statute_catalog.read_instrument(root, target, files)
+            body_pairs = [
+                (name, pins[name])
+                for name in sorted(pins)
+                if name not in ("README.md", "目录.md")
+            ]
+            body_sha = statute_catalog.instrument_body_digest(body_pairs)
             expected_body_sha = row.get("body_sha256") or source["sha256"]
-            if inst["sha256"] != expected_body_sha or inst["sha256"] != source["sha256"]:
+            if body_sha != expected_body_sha or body_sha != source["sha256"]:
                 raise ValueError(f"Complete source body digest mismatch: {target}")
             return parse_china_law_dir(source["law"], target, root, verified_bytes=verified_bytes)
         raw_bytes = target.read_bytes()
@@ -1104,9 +1108,14 @@ def _complete_source_articles_inline(source: dict, root: Path) -> list:
             if entry.get("format") == "per_article_dir":
                 if is_single:
                     import statute_catalog
-                    files = [p for p in local_path.iterdir() if p.is_file()]
-                    inst = statute_catalog.read_instrument(root, local_path, files)
-                    if inst["sha256"] != meta["sha256"] or inst["sha256"] != source["sha256"]:
+                    pins = entry["files_sha256"]
+                    body_pairs = [
+                        (name, pins[name])
+                        for name in sorted(pins)
+                        if name not in ("README.md", "目录.md")
+                    ]
+                    body_sha = statute_catalog.instrument_body_digest(body_pairs)
+                    if body_sha != meta["sha256"] or body_sha != source["sha256"]:
                         raise ValueError(f"per_article_dir body digest mismatch for {cid}")
                 parsed = parse_china_law_dir(source["law"], local_path, root, verified_bytes=verified_bytes)
             else:

@@ -1,10 +1,13 @@
 """Unit and Lean-integration tests for `scripts/normverify_fast.py` and `.penalty`/`.effect` unlock."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -16,6 +19,104 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 import normverify_fast as nf  # noqa: E402
+
+
+_LEAN_IMPORT_LINE_RE = re.compile(
+    r"^[ \t]*(?:(?:public|private|meta)\s+)*import\s+([^\n]+)",
+    re.MULTILINE,
+)
+
+
+def _collect_project_transitive_imports(root: Path, seed_modules: list[str] | set[str]) -> set[str]:
+    """Collect transitive project Lean modules under CnLaw/CnLawNational/CnLawNormVerify."""
+    from semantic_mutation_check import mask_lean_source
+
+    seen: set[str] = set()
+    pending = list(seed_modules)
+    while pending:
+        mod = pending.pop()
+        if mod in seen:
+            continue
+        seen.add(mod)
+        src_path = root.joinpath(*mod.split(".")).with_suffix(".lean")
+        if not src_path.is_file():
+            continue
+        masked = mask_lean_source(src_path.read_text(encoding="utf-8"))
+        for match in _LEAN_IMPORT_LINE_RE.finditer(masked):
+            for name in match.group(1).split():
+                if (
+                    name.startswith(("CnLaw.", "CnLawNational.", "CnLawNormVerify."))
+                    and all(part.isidentifier() for part in name.split("."))
+                    and name not in seen
+                ):
+                    pending.append(name)
+    return seen
+
+
+def _seed_isolated_lake_cache(source_root: Path, workspace: Path, modules: set[str] | list[str]) -> int:
+    """Copy only dependency build artifacts into a standalone `workspace/.lake` (never symlink/hardlink)."""
+    src_lake = source_root / ".lake"
+    src_build = src_lake / "build"
+    if src_lake.is_symlink() or src_build.is_symlink() or not src_build.is_dir():
+        return 0
+    dst_build = workspace / ".lake/build"
+    copied = 0
+    for mod in sorted(modules):
+        rel = Path(*mod.split("."))
+        for tree in ("lib/lean", "ir"):
+            src_dir = src_build / tree / rel.parent
+            if src_dir.is_symlink() or not src_dir.is_dir():
+                continue
+            for art in sorted(src_dir.glob(rel.name + ".*"), key=lambda p: p.name):
+                if art.is_symlink() or not art.is_file():
+                    continue
+                dst = dst_build / tree / rel.parent / art.name
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(art, dst)
+                copied += 1
+    return copied
+
+
+def _snapshot_lake_state(lake_dir: Path, modules: set[str] | list[str]) -> dict:
+    """Capture existence, top-level entries, and (mtime_ns, size, sha256) of dependency artifacts/traces."""
+    if not lake_dir.exists() and not lake_dir.is_symlink():
+        return {"exists": False, "top": [], "build_top": [], "artifacts": {}}
+
+    def _dir_entries(folder: Path) -> list[tuple[str, bool, bool, int, int]]:
+        if not folder.is_dir():
+            return []
+        rows = []
+        for child in sorted(folder.iterdir(), key=lambda p: p.name):
+            st = child.lstat()
+            is_dir = child.is_dir() and not child.is_symlink()
+            rows.append((child.name, is_dir, child.is_symlink(), st.st_mtime_ns, 0 if is_dir else st.st_size))
+        return rows
+
+    artifacts: dict[str, tuple[int, int, str]] = {}
+    build_dir = lake_dir / "build"
+    if build_dir.is_dir():
+        for mod in sorted(modules):
+            rel = Path(*mod.split("."))
+            for tree in ("lib/lean", "ir"):
+                art_dir = build_dir / tree / rel.parent
+                if not art_dir.is_dir():
+                    continue
+                for art in sorted(art_dir.glob(rel.name + ".*"), key=lambda p: p.name):
+                    if art.is_symlink() or not art.is_file():
+                        continue
+                    st = art.lstat()
+                    rel_key = art.relative_to(lake_dir).as_posix()
+                    artifacts[rel_key] = (
+                        st.st_mtime_ns,
+                        st.st_size,
+                        hashlib.sha256(art.read_bytes()).hexdigest(),
+                    )
+    return {
+        "exists": True,
+        "top": _dir_entries(lake_dir),
+        "build_top": _dir_entries(build_dir),
+        "artifacts": artifacts,
+    }
 
 
 class NormVerifyFastUnitTest(unittest.TestCase):
@@ -968,6 +1069,62 @@ class NormVerifyFastUnitTest(unittest.TestCase):
             )
             self.assertIn("Coverage/Leaf Evidence Diagnostics", rendered)
 
+    def test_isolated_lake_cache_never_mutates_source_lake(self):
+        """Seeding a scratch workspace `.lake` must copy standalone artifacts and never symlink or hardlink."""
+        dep_mod = "CnLaw.Kernel.LegalModel.Attributes"
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+            source_root = base / "source_root"
+            workspace = base / "workspace"
+            workspace.mkdir()
+
+            # 1) When source_root/.lake does not exist, seeding is a clean no-op and never creates source_root/.lake.
+            source_root.mkdir()
+            before_absent = _snapshot_lake_state(source_root / ".lake", [dep_mod])
+            self.assertFalse(before_absent["exists"])
+            self.assertEqual(_seed_isolated_lake_cache(source_root, workspace, [dep_mod]), 0)
+            self.assertFalse((workspace / ".lake").exists())
+            self.assertEqual(_snapshot_lake_state(source_root / ".lake", [dep_mod]), before_absent)
+
+            # 2) Populate a realistic source_root/.lake with dependency .olean/.trace/.setup.json artifacts.
+            lib_dir = source_root / ".lake/build/lib/lean/CnLaw/Kernel/LegalModel"
+            ir_dir = source_root / ".lake/build/ir/CnLaw/Kernel/LegalModel"
+            lib_dir.mkdir(parents=True)
+            ir_dir.mkdir(parents=True)
+            (lib_dir / "Attributes.olean").write_bytes(b"ORIG_OLEAN")
+            (lib_dir / "Attributes.olean.hash").write_bytes(b"0123456789abcdef")
+            (lib_dir / "Attributes.trace").write_text('{"depHash": 1}\n', encoding="utf-8")
+            (ir_dir / "Attributes.setup.json").write_text('{"name": "CnLaw.Kernel.LegalModel.Attributes"}\n', encoding="utf-8")
+            (ir_dir / "Attributes.c").write_text("// c\n", encoding="utf-8")
+
+            before_present = _snapshot_lake_state(source_root / ".lake", [dep_mod])
+            self.assertTrue(before_present["exists"])
+            self.assertEqual(len(before_present["artifacts"]), 5)
+
+            copied = _seed_isolated_lake_cache(source_root, workspace, [dep_mod])
+            self.assertEqual(copied, 5)
+            self.assertFalse((workspace / ".lake").is_symlink())
+            self.assertTrue((workspace / ".lake/build").is_dir())
+
+            # Every copied artifact must be a standalone file (no symlink, no hardlink sharing source inode).
+            ws_trace = workspace / ".lake/build/lib/lean/CnLaw/Kernel/LegalModel/Attributes.trace"
+            src_trace = lib_dir / "Attributes.trace"
+            self.assertFalse(ws_trace.is_symlink())
+            self.assertNotEqual(ws_trace.lstat().st_ino, src_trace.lstat().st_ino)
+            self.assertEqual(ws_trace.lstat().st_nlink, 1)
+
+            # Simulate `lake build` rewriting dependency .olean/.trace/.setup.json and creating lock/new traces in workspace.
+            ws_trace.write_text('{"depHash": 999, "rebuilt": true}\n', encoding="utf-8")
+            (workspace / ".lake/build/lib/lean/CnLaw/Kernel/LegalModel/Attributes.olean").write_bytes(b"REBUILT_OLEAN")
+            (workspace / ".lake/build/ir/CnLaw/Kernel/LegalModel/Attributes.setup.json").write_text('{"rebuilt": true}\n', encoding="utf-8")
+            (workspace / ".lake/lake.lock").write_text("lock\n", encoding="utf-8")
+
+            after_present = _snapshot_lake_state(source_root / ".lake", [dep_mod])
+            self.assertEqual(after_present, before_present)
+            self.assertEqual(src_trace.read_text(encoding="utf-8"), '{"depHash": 1}\n')
+            self.assertEqual((lib_dir / "Attributes.olean").read_bytes(), b"ORIG_OLEAN")
+            self.assertFalse((source_root / ".lake/lake.lock").exists())
+
 
 @unittest.skipUnless(shutil.which("lake"), "Lean/Lake toolchain not on PATH (run via WSL Ubuntu)")
 class NormVerifyFastLeanIntegrationTest(unittest.TestCase):
@@ -1128,26 +1285,43 @@ end CnLaw.Semantics.FastLoopOverlayTestFixture
             fixture_path.parent.mkdir(parents=True)
             overlay_dir.mkdir()
             for name in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
-                shutil.copyfile(ROOT / name, workspace / name)
+                shutil.copy2(ROOT / name, workspace / name)
             for name in ("CnLaw/Kernel", "CnLaw/Generated", "CnLaw/Semantics/Shared", "CnLawNational", "CnLawNormVerify",
                          "scripts", "reports"):
                 nf._link_overlay_entry(ROOT / name, workspace / name)
             # The corpus validator deliberately rejects symlinked directories.
             shutil.copytree(ROOT / "corpus", workspace / "corpus", symlinks=True)
-            # Reuse dependencies when directory links are available. Otherwise
-            # Lake builds its own cache here, never a hard-linked writable copy.
-            if (ROOT / ".lake").is_dir():
-                try:
-                    (workspace / ".lake").symlink_to(ROOT / ".lake", target_is_directory=True)
-                except OSError:
-                    pass
 
             fixture_mod = ".".join(fixture_rel.with_suffix("").parts)
+            fixture_path.write_text(render_fixture(".penalty", ".effect"), encoding="utf-8", newline="\n")
+
+            # Seed an isolated, standalone `workspace/.lake` by copying only transitive dependency
+            # artifacts from `ROOT/.lake/build` (never symlinking `workspace/.lake -> ROOT/.lake`).
+            seed_roots = [
+                "CnLaw.Kernel.LegalModel.Attributes",
+                "CnLawNational.S.CivilCommercial.S001",
+                "CnLawNational.N.CivilCommercial.S001",
+                "CnLawNormVerify.Conformance",
+                "CnLawNormVerify.Discovery",
+                "CnLawNormVerify.Adapter",
+            ]
+            dep_closure = _collect_project_transitive_imports(workspace, seed_roots)
+            before_root_lake = _snapshot_lake_state(ROOT / ".lake", dep_closure)
+            _seed_isolated_lake_cache(ROOT, workspace, dep_closure)
+            self.assertFalse((workspace / ".lake").is_symlink())
+
+            # Force a real Lake dependency write inside `workspace/.lake` when seeded from a warm
+            # `ROOT/.lake` so this test actively exercises `lake build` writes without mutating `ROOT/.lake`.
+            ws_attr_trace = workspace / ".lake/build/lib/lean/CnLaw/Kernel/LegalModel/Attributes.trace"
+            if ws_attr_trace.is_file():
+                ws_attr_trace.unlink()
+
             lake_olean = workspace / ".lake/build/lib/lean" / fixture_rel.with_suffix(".olean")
+            root_fixture_olean = ROOT / ".lake/build/lib/lean" / fixture_rel.with_suffix(".olean")
             self.assertFalse(lake_olean.exists())
+            self.assertFalse(root_fixture_olean.exists())
 
             # Pass 1: exact `.effect` (Art 144, omitting prerequisites) and `.penalty` (Art 431) -> `complete`!
-            fixture_path.write_text(render_fixture(".penalty", ".effect"), encoding="utf-8", newline="\n")
             report_ok = nf.run_fast_verification(
                 fixture_mod,
                 root=workspace,
@@ -1163,10 +1337,15 @@ end CnLaw.Semantics.FastLoopOverlayTestFixture
                  for a in report_ok["articles"]],
                 [(144, "complete", True, True), (431, "complete", True, True)],
             )
-            # Lock-free guarantee: `.lake/build/lib/lean` was NOT written; `.olean` exists ONLY in overlay_dir
+            # Lake genuinely refreshed `Attributes.trace` inside `workspace/.lake`, never `ROOT/.lake`.
+            self.assertTrue(ws_attr_trace.is_file())
+            self.assertFalse((workspace / ".lake").is_symlink())
+            # Lock-free guarantee: `.lake/build/lib/lean` was NOT written with fixture; `.olean` exists ONLY in overlay_dir
             self.assertFalse(lake_olean.exists())
+            self.assertFalse(root_fixture_olean.exists())
             overlay_olean = overlay_dir / fixture_rel.with_suffix(".olean")
             self.assertTrue(overlay_olean.is_file())
+            self.assertEqual(_snapshot_lake_state(ROOT / ".lake", dep_closure), before_root_lake)
 
             # Pass 2: swap `.penalty` and `.effect` -> recompile into SAME overlay -> MUST fail closed!
             fixture_path.write_text(render_fixture(".effect", ".penalty"), encoding="utf-8", newline="\n")
@@ -1183,7 +1362,46 @@ end CnLaw.Semantics.FastLoopOverlayTestFixture
                 self.assertFalse(failure["passed"])
                 self.assertIn("recordSelectionUnresolved", failure["diagnosis"])
             self.assertFalse(lake_olean.exists())
+            self.assertFalse(root_fixture_olean.exists())
             self.assertFalse((ROOT / fixture_rel).exists())
+            self.assertEqual(_snapshot_lake_state(ROOT / ".lake", dep_closure), before_root_lake)
+
+    def test_isolated_lake_workspace_preserves_source_root_lake_on_rebuild(self):
+        """Real Lake negative control: rebuilding a seeded dependency in scratch never mutates source_root/.lake."""
+        dep_mod = "CnLaw.Kernel.Basic"
+        with tempfile.TemporaryDirectory() as scratch:
+            base = Path(scratch).resolve()
+            source_root = base / "source_root"
+            workspace = base / "workspace"
+            for target in (source_root, workspace):
+                target.mkdir()
+                for name in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
+                    shutil.copy2(ROOT / name, target / name)
+                for name in ("CnLaw/Kernel", "CnLaw/Generated", "CnLaw/Semantics/Shared", "CnLawNational", "CnLawNormVerify"):
+                    nf._link_overlay_entry(ROOT / name, target / name)
+
+            subprocess.run(["lake", "build", dep_mod], cwd=source_root, check=True, capture_output=True)
+            before = _snapshot_lake_state(source_root / ".lake", [dep_mod])
+            self.assertTrue(before["exists"])
+            self.assertIn("build/lib/lean/CnLaw/Kernel/Basic.olean", before["artifacts"])
+            self.assertIn("build/lib/lean/CnLaw/Kernel/Basic.trace", before["artifacts"])
+
+            copied = _seed_isolated_lake_cache(source_root, workspace, [dep_mod])
+            self.assertGreater(copied, 0)
+            self.assertFalse((workspace / ".lake").is_symlink())
+
+            # Force Lake to rewrite Basic.olean and Basic.trace inside workspace/.lake.
+            ws_trace = workspace / ".lake/build/lib/lean/CnLaw/Kernel/Basic.trace"
+            ws_olean = workspace / ".lake/build/lib/lean/CnLaw/Kernel/Basic.olean"
+            ws_trace.unlink()
+            ws_olean.unlink()
+            subprocess.run(["lake", "build", dep_mod], cwd=workspace, check=True, capture_output=True)
+            self.assertTrue(ws_trace.is_file())
+            self.assertTrue(ws_olean.is_file())
+
+            # source_root/.lake MUST have identical mtime_ns, size, and SHA-256 on every artifact/trace.
+            after = _snapshot_lake_state(source_root / ".lake", [dep_mod])
+            self.assertEqual(after, before)
 
 
 if __name__ == "__main__":

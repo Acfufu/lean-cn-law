@@ -984,7 +984,9 @@ def _discover_verified_corpora(
                 verified = corpus_checksums.read_verified_corpus(root, entry)
                 fmt = entry.get("format", "single_md")
                 if fmt == "per_article_dir":
-                    parsed = parsers.parse_china_law_dir(entry["id"], root / entry["local_file"], root)
+                    parsed = parsers.parse_china_law_dir(
+                        entry["id"], root / entry["local_file"], root, verified_bytes=verified
+                    )
                     toc_path = root / entry["local_file"] / "目录.md"
                     if toc_path.is_file():
                         # Per-article directories without inline chapter headers stay statute-scoped
