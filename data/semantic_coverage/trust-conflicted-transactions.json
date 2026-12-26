@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_03_016",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions",
+    "theorem": "CnLaw.Semantics.Trust.ConflictedTransactions.art26_gain"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions",
+    "theorem": "CnLaw.Semantics.Trust.ConflictedTransactions.art27_cumulative"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions",
+    "theorem": "CnLaw.Semantics.Trust.ConflictedTransactions.art28_both"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions",
+    "theorem": "CnLaw.Semantics.Trust.ConflictedTransactions.art28_consent"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions",
+    "theorem": "CnLaw.Semantics.Trust.ConflictedTransactions.art28_noViolation"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions",
+    "theorem": "CnLaw.Semantics.Trust.ConflictedTransactions.art28_causation"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions",
+    "theorem": "CnLaw.Semantics.Trust.ConflictedTransactions.art28_opposite"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions",
+    "theorem": "CnLaw.Semantics.Trust.ConflictedTransactions.art28_direction"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions",
+    "theorem": "CnLaw.Semantics.Trust.ConflictedTransactions.art28_pricePending"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions",
+    "theorem": "CnLaw.Semantics.Trust.ConflictedTransactions.art28_independentGain"
+  }
+]

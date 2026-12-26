@@ -4,6 +4,7 @@ import CnLawNormVerify.Adapter
 import CnLaw.Semantics.CivilCommercial.Trust.AssetSeparation
 import CnLaw.Semantics.CivilCommercial.Trust.CoTrustees
 import CnLaw.Semantics.CivilCommercial.Trust.Compensation
+import CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions
 import CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies
 import CnLaw.Semantics.CivilCommercial.Trust.Termination
 import CnLaw.Semantics.CivilCommercial.Trust.TrustEnforcementNormVerify
@@ -42,6 +43,20 @@ def NormSemanticsPilot.snapshot_cn_03_016 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_03_016","2001-04-28",22,0,"2","前款规定的申请权，自委托人知道或者应当知道撤销原因之日起一年内不行使的，归于消灭。"],"owners":["CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies"],"spans":[[0,40]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_03_016","2001-04-28",23,0,"1","受托人违反信托目的处分信托财产或者管理运用、处分信托财产有重大过失的，委托人有权依照信托文件的规定解任受托人，或者申请人民法院解任受托人。"],"owners":["CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies"],"spans":[[0,68]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_016","2001-04-28",26,0,"1","受托人除依照本法规定取得报酬外，不得利用信托财产为自己谋取利益。"],"owners":["CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions"],"spans":[[0,32]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_016","2001-04-28",26,0,"2","受托人违反前款规定，利用信托财产为自己谋取利益的，所得利益归入信托财产。"],"owners":["CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions"],"spans":[[0,36]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_016","2001-04-28",27,0,"1","受托人不得将信托财产转为其固有财产。"],"owners":["CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions"],"spans":[[0,18]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_016","2001-04-28",27,0,"1","受托人将信托财产转为其固有财产的，必须恢复该信托财产的原状；"],"owners":["CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions"],"spans":[[0,30]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_016","2001-04-28",27,0,"1","造成信托财产损失的，应当承担赔偿责任。"],"owners":["CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions"],"spans":[[0,19]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_016","2001-04-28",28,0,"1","受托人不得将其固有财产与信托财产进行交易或者将不同委托人的信托财产进行相互交易，但信托文件另有规定或者经委托人或者受益人同意，并以公平的市场价格进行交易的除外。"],"owners":["CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions"],"spans":[[0,80]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_016","2001-04-28",28,0,"2","受托人违反前款规定，造成信托财产损失的，应当承担赔偿责任。"],"owners":["CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions"],"spans":[[0,29]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_03_016","2001-04-28",30,0,"1","受托人应当自己处理信托事务，但信托文件另有规定或者有不得已事由的，可以委托他人代为处理。"],"owners":["CnLaw.Semantics.CivilCommercial.Trust.CoTrustees"],"spans":[[0,43]],"unmappedClauses":[]}
 
@@ -279,6 +294,62 @@ def NormSemanticsPilot.snapshot_cn_03_016 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.Trust.Compensation.supplementRule
     CnLaw.Semantics.Trust.Compensation.supplementProjection
+    NormSemanticsPilot.snapshot_cn_03_016)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions","key":["cn_03_016","2001-04-28",27,0,"1","造成信托财产损失的，应当承担赔偿责任。","List CnLaw.Semantics.Trust.ConflictedTransactions.Rule","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Trust.ConflictedTransactions.conversionLoss
+    CnLaw.Semantics.Trust.ConflictedTransactions.conversionLossProjection
+    NormSemanticsPilot.snapshot_cn_03_016)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions","key":["cn_03_016","2001-04-28",27,0,"1","受托人将信托财产转为其固有财产的，必须恢复该信托财产的原状；","List CnLaw.Semantics.Trust.ConflictedTransactions.Rule","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Trust.ConflictedTransactions.restoration
+    CnLaw.Semantics.Trust.ConflictedTransactions.restorationProjection
+    NormSemanticsPilot.snapshot_cn_03_016)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions","key":["cn_03_016","2001-04-28",26,0,"2","受托人违反前款规定，利用信托财产为自己谋取利益的，所得利益归入信托财产。","List CnLaw.Semantics.Trust.ConflictedTransactions.Rule","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Trust.ConflictedTransactions.allocation
+    CnLaw.Semantics.Trust.ConflictedTransactions.allocationProjection
+    NormSemanticsPilot.snapshot_cn_03_016)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions","key":["cn_03_016","2001-04-28",28,0,"2","受托人违反前款规定，造成信托财产损失的，应当承担赔偿责任。","List CnLaw.Semantics.Trust.ConflictedTransactions.Rule","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Trust.ConflictedTransactions.dealLoss
+    CnLaw.Semantics.Trust.ConflictedTransactions.dealLossProjection
+    NormSemanticsPilot.snapshot_cn_03_016)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions","key":["cn_03_016","2001-04-28",27,0,"1","受托人不得将信托财产转为其固有财产。","List CnLaw.Semantics.Trust.ConflictedTransactions.Rule","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Trust.ConflictedTransactions.conversion
+    CnLaw.Semantics.Trust.ConflictedTransactions.conversionProjection
+    NormSemanticsPilot.snapshot_cn_03_016)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions","key":["cn_03_016","2001-04-28",26,0,"1","受托人除依照本法规定取得报酬外，不得利用信托财产为自己谋取利益。","List CnLaw.Semantics.Trust.ConflictedTransactions.Rule","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Trust.ConflictedTransactions.privateUse
+    CnLaw.Semantics.Trust.ConflictedTransactions.privateUseProjection
+    NormSemanticsPilot.snapshot_cn_03_016)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Trust.ConflictedTransactions","key":["cn_03_016","2001-04-28",28,0,"1","受托人不得将其固有财产与信托财产进行交易或者将不同委托人的信托财产进行相互交易，但信托文件另有规定或者经委托人或者受益人同意，并以公平的市场价格进行交易的除外。","List CnLaw.Semantics.Trust.ConflictedTransactions.Rule","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Trust.ConflictedTransactions.restrictedDeal
+    CnLaw.Semantics.Trust.ConflictedTransactions.restrictedDealProjection
     NormSemanticsPilot.snapshot_cn_03_016)
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies","key":["cn_03_016","2001-04-28",23,0,"1","受托人违反信托目的处分信托财产或者管理运用、处分信托财产有重大过失的，委托人有权依照信托文件的规定解任受托人，或者申请人民法院解任受托人。","List CnLaw.Semantics.Trust.DispositionRemedies.DispositionRemediesClause","enumeration"]}
