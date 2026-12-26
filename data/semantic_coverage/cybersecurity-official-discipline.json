@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_05_048",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.OfficialDiscipline",
+    "theorem": "CnLaw.Semantics.Cybersecurity.OfficialDiscipline.misuse_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.OfficialDiscipline",
+    "theorem": "CnLaw.Semantics.Cybersecurity.OfficialDiscipline.direct_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.OfficialDiscipline",
+    "theorem": "CnLaw.Semantics.Cybersecurity.OfficialDiscipline.staff_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.OfficialDiscipline",
+    "theorem": "CnLaw.Semantics.Cybersecurity.OfficialDiscipline.discipline_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.OfficialDiscipline",
+    "theorem": "CnLaw.Semantics.Cybersecurity.OfficialDiscipline.purpose_completions"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.OfficialDiscipline",
+    "theorem": "CnLaw.Semantics.Cybersecurity.OfficialDiscipline.mixed_direct_suffices"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.OfficialDiscipline",
+    "theorem": "CnLaw.Semantics.Cybersecurity.OfficialDiscipline.pending_crime"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.OfficialDiscipline",
+    "theorem": "CnLaw.Semantics.Cybersecurity.OfficialDiscipline.separate_bases"
+  }
+]
