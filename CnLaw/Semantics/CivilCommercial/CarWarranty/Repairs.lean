@@ -147,15 +147,56 @@ def residual (total a b c : Option Nat) : Option Nat := do
    fun f => f.ready.and ((above 30 (f.events.bind (cumulative newDays.expected))).or
      (above 4 (f.events.bind peak)))⟩
 
-@[legal_auxiliary "仅展开三值合取的肯定条件"]
-private theorem both (a b : FactStatus) :
-    a.and b = .established ↔ a = .established ∧ b = .established := by
-  cases a <;> cases b <;> decide
+@[legal_auxiliary "对可缺失的逐项计算，全部有值时才允许取出列表"]
+private theorem checked_map {α β : Type} (g : α → Option β) (xs : List α) :
+    xs.mapM g = if xs.all (fun x => (g x).isSome) then some (xs.filterMap g) else none := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    rw [List.mapM_cons, ih, List.filterMap_cons, List.all_cons]
+    cases hx : g x <;> cases xs.all (fun x => (g x).isSome) <;> rfl
 
-@[legal_auxiliary "仅展开三值析取的肯定条件"]
-private theorem either (a b : FactStatus) :
-    a.or b = .established ↔ a = .established ∨ b = .established := by
-  cases a <;> cases b <;> decide
+/-- 已核定的修理事件逐次换日后相加。只有每次都有日数，合计才有值。 -/
+theorem cumulative_some_iff (days : Repair → Option Nat) (xs : List Repair) (n : Nat) :
+    cumulative days xs = some n ↔
+      (∀ r ∈ xs, days r ≠ none) ∧ (xs.filterMap days).sum = n := by
+  rw [cumulative, checked_map]
+  split <;> rename_i h <;> simp only [List.all_eq_true, Option.isSome_iff_ne_none] at h
+  · exact ⟨fun e => ⟨h, Option.some.inj e⟩, fun e => congrArg some e.2⟩
+  · exact iff_of_false (by intro e; cases e) (fun e => h e.1)
+
+/-- 一次未能核定就不能给出合计，不能把该次按零日处理。 -/
+theorem cumulative_none_iff (days : Repair → Option Nat) (xs : List Repair) :
+    cumulative days xs = none ↔ ∃ r ∈ xs, days r = none := by
+  simp only [cumulative, checked_map, Option.map_eq_none_iff]
+  split <;> simp_all [List.all_eq_true, Option.isSome_iff_ne_none]
+
+/-- 问题分组未核定或有空组时，不能把次数未明当作零次。 -/
+theorem peak_none_iff (xs : List Repair) :
+    peak xs = none ↔ ∃ r ∈ xs, r.issues = none ∨ r.issues = some [] := by
+  let groups := fun r : Repair => r.issues.bind fun ids =>
+    if ids.isEmpty then none else some ids
+  have valid (r : Repair) :
+      (groups r).isSome = true ↔ r.issues ≠ none ∧ r.issues ≠ some [] := by
+    cases h : r.issues with
+    | none => simp [groups, h]
+    | some ids => cases ids <;> simp [groups, h]
+  unfold peak
+  rw [checked_map]
+  split
+  · rename_i all
+    change xs.all (fun r => (groups r).isSome) = true at all
+    simp only [List.all_eq_true, valid] at all
+    refine iff_of_false (by intro h; cases h) ?_
+    rintro ⟨r, hr, h | h⟩
+    · exact (all r hr).1 h
+    · exact (all r hr).2 h
+  · rename_i bad
+    change ¬ xs.all (fun r => (groups r).isSome) = true at bad
+    simp only [List.all_eq_true, valid] at bad
+    refine iff_of_true rfl ?_
+    exact Classical.byContradiction fun h =>
+      bad fun r hr => ⟨fun hn => h ⟨r, hr, .inl hn⟩, fun he => h ⟨r, hr, .inr he⟩⟩
 
 @[legal_auxiliary "可缺失自然数比较与存在见证等价"]
 private theorem above_iff (n : Nat) (x : Option Nat) :
@@ -169,7 +210,8 @@ theorem old_exchange_iff (f : File) :
         f.invoice = .established) ∧ f.certificate = .established) ∧
       ((∃ d, f.events.bind (cumulative oldDays.expected) = some d ∧ 35 < d) ∨
        (∃ n, f.events.bind peak = some n ∧ 5 < n)) := by
-  simp only [oldExchange, File.ready, both, either, above_iff]
+  simp only [oldExchange, File.ready, FactStatus.and_eq_established_iff,
+    FactStatus.or_eq_established_iff, above_iff]
 
 theorem new_choice_iff (f : File) :
     newChoice.expected f = .established ↔
@@ -177,12 +219,44 @@ theorem new_choice_iff (f : File) :
         f.invoice = .established) ∧ f.certificate = .established) ∧
       ((∃ d, f.events.bind (cumulative newDays.expected) = some d ∧ 30 < d) ∨
        (∃ n, f.events.bind peak = some n ∧ 4 < n)) := by
-  simp only [newChoice, File.ready, both, either, above_iff]
+  simp only [newChoice, File.ready, FactStatus.and_eq_established_iff,
+    FactStatus.or_eq_established_iff, above_iff]
 
 theorem old_return_iff (eligible noSame noEquivalent : FactStatus) :
     oldReturn.expected eligible noSame noEquivalent = .established ↔
       (eligible = .established ∧ noSame = .established) ∧ noEquivalent = .established := by
-  simp only [oldReturn, both]
+  simp only [oldReturn, FactStatus.and_eq_established_iff]
+
+@[legal_auxiliary "可缺失的计数只有在已核实且不超界时才明确否定"]
+private theorem above_negated_iff (n : Nat) (x : Option Nat) :
+    above n x = .negated ↔ ∃ k, x = some k ∧ k ≤ n := by
+  cases x <;> simp [above, FactStatus.ofBool_eq_negated_iff]
+
+/-- 任一资格条件被否定，或日数、次数都已核实且均未超过旧令门槛。 -/
+theorem old_exchange_negated_iff (f : File) :
+    oldExchange.expected f = .negated ↔
+      (((f.applies = .negated ∨ f.inPeriod = .negated) ∨
+        f.invoice = .negated) ∨ f.certificate = .negated) ∨
+      ((∃ d, f.events.bind (cumulative oldDays.expected) = some d ∧ d ≤ 35) ∧
+       (∃ n, f.events.bind peak = some n ∧ n ≤ 5)) := by
+  simp only [oldExchange, File.ready, FactStatus.and_eq_negated_iff,
+    FactStatus.or_eq_negated_iff, above_negated_iff]
+
+/-- 资格条件均成立时，一条路径待核且另一条未超界，不足以否定选择权。 -/
+theorem new_choice_negated_iff (f : File) :
+    newChoice.expected f = .negated ↔
+      (((f.applies = .negated ∨ f.inPeriod = .negated) ∨
+        f.invoice = .negated) ∨ f.certificate = .negated) ∨
+      ((∃ d, f.events.bind (cumulative newDays.expected) = some d ∧ d ≤ 30) ∧
+       (∃ n, f.events.bind peak = some n ∧ n ≤ 4)) := by
+  simp only [newChoice, File.ready, FactStatus.and_eq_negated_iff,
+    FactStatus.or_eq_negated_iff, above_negated_iff]
+
+/-- 不具备更换条件，或有任一类可供更换的车，均排除旧令第23条这一路径。 -/
+theorem old_return_negated_iff (eligible noSame noEquivalent : FactStatus) :
+    oldReturn.expected eligible noSame noEquivalent = .negated ↔
+      (eligible = .negated ∨ noSame = .negated) ∨ noEquivalent = .negated := by
+  simp only [oldReturn, FactStatus.and_eq_negated_iff]
 
 theorem unresolved_records (f : File) (h : f.ready = .established)
     (u : f.events = none) :
@@ -257,6 +331,30 @@ theorem fifth_visit (f : File) (h : f.ready = .established)
   cases above 30 (f.events.bind (cumulative newDays.expected)) <;> decide
 
 /-! ## 合成记录回归 -/
+
+-- 两次不同问题的修理。新令恰好30日未超界，16日与15日相加则超过门槛。
+-- 第二次时长待核且次数不足时，结果待核。若已知不在三包期内，该路径被排除。
+example :
+    let r := fun i m => Repair.mk i (some [i]) m (some 0) (some 0) (some 0)
+    let f := fun m => File.mk .established .established .established .established true
+      [r 1 (some (16 * 1440)), r 2 m]
+    let over := f (some (15 * 1440))
+    newChoice.expected (f (some (14 * 1440))) = .negated ∧
+    newChoice.expected over = .established ∧ oldExchange.expected over = .negated ∧
+    newChoice.expected (f none) = .undetermined ∧
+    newChoice.expected { f none with inPeriod := .negated } = .negated := by decide
+
+
+-- 计时与选择权援引的条款不同。除实际计算外，核对两版主条款和辅助条款的位置。
+example :
+    let pos := fun s : LawSource.SourceText => (s.provision.article, s.provision.paragraph)
+    pos oldDays.reading.source = (21, "2") ∧
+    oldDays.supporting.map pos = [(21, "2.1"), (21, "2.2"), (19, "2")] ∧
+    pos oldExchange.reading.source = (21, "1") ∧ oldExchange.supporting.map pos = [(27, "1")] ∧
+    pos oldReturn.reading.source = (23, "1") ∧
+    pos newDays.reading.source = (24, "3") ∧ newDays.supporting.map pos = [(40, "6"), (40, "7")] ∧
+    pos newChoice.reading.source = (24, "1.4") ∧ newChoice.supporting.map pos = [(24, "1")] := by
+  decide
 
 -- 同次列两项相同问题、同单重复上传都不能把四次变成五次。
 example :
@@ -455,7 +553,8 @@ theorem thresholds_by_issue (f : File) (xs : List Repair) (h : f.events = some x
     (newChoice.expected f = .established ↔
       (∃ d, cumulative newDays.expected xs = some d ∧ 30 < d) ∨
       ∃ k, 4 < xs.countP (fun r => (r.issues.getD []).contains k)) := by
-  simp only [oldExchange, newChoice, both, either, ready, true_and, above_iff, h,
+  simp only [oldExchange, newChoice, FactStatus.and_eq_established_iff, FactStatus.or_eq_established_iff,
+    ready, true_and, above_iff, h,
     Option.bind_some, peak_iff xs _ known, iff_self, and_self]
 
 example :

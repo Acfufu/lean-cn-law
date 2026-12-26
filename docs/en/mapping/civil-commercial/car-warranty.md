@@ -2,15 +2,24 @@
 
 Suppose five one-hour repairs address the same quality problem. Assume the coverage period and documents are established under each order considered separately. Neither threshold in former Article 21 is exceeded. Under current Article 24(1)(4), the consumer can choose replacement or return. Split those five visits between two problems, three and two, and neither cumulative route applies at five days.
 
-[Former AQSIQ Order 150](https://www.samr.gov.cn/fgs/zcfg/art/2023/art_9fba188e30944b618bfe670a00e9a1c5.html) was issued on 29 December 2012 and took effect on 1 October 2013. [SAMR Order 43](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6be7658b4a754005b6c6c25f137076ee.html) was issued on 22 July 2021 and took effect on 1 January 2022, repealing the former order under Article 42. The [model](../../../../CnLaw/Semantics/CivilCommercial/CarWarranty/Repairs.lean) uses separate sources in `CnLaw.Semantics.CarWarranty`. Applicability requires an independent assessment beyond the repair date.
+[Former AQSIQ Order 150](https://www.samr.gov.cn/fgs/zcfg/art/2023/art_9fba188e30944b618bfe670a00e9a1c5.html) was issued on 29 December 2012 and took effect on 1 October 2013. [SAMR Order 43](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6be7658b4a754005b6c6c25f137076ee.html) was issued on 22 July 2021 and took effect on 1 January 2022, repealing the former order under Article 42. The [model](../../../../CnLaw/Semantics/CivilCommercial/CarWarranty/Repairs.lean) uses separate sources. Applicability requires an independent assessment beyond the repair date.
+
+Module `CnLaw.Semantics.CivilCommercial.CarWarranty.Repairs`, namespace `CnLaw.Semantics.CarWarranty`.
 
 | Provisions | Scope | Theorems |
 | --- | --- | --- |
-| Former Arts. 19(2), 21 | More than 35 days across quality repairs or more than five repairs for one problem permits replacement by the seller. Exclude transport of specified custom parts and travel for off-site rescue. | `old_exchange_iff`, `old_whole_days`, `old_short_days`, `old_partial_days` |
-| Former Art. 23 | Within coverage, replacement eligibility plus lack of both a same-brand same-model vehicle and a vehicle at least as well equipped permits return. Other grounds may establish eligibility. | `old_return_iff` |
-| Current Arts. 24(1)(4), 24(3), 40 | More than 30 days or more than four repairs for one problem permits the consumer to choose replacement or return. Exclude qualifying custom-part transport, traction battery transport and rescue travel. | `new_choice_iff`, `new_net_days` |
+| Former Arts. 19(2), 21 | More than 35 days across quality repairs or more than five repairs for one problem permits replacement by the seller. Exclude transport of specified custom parts and travel for off-site rescue. | `old_exchange_iff`, `old_exchange_negated_iff`, `old_whole_days`, `old_short_days`, `old_partial_days` |
+| Former Art. 23 | Within coverage, replacement eligibility plus lack of both a same-brand same-model vehicle and a vehicle at least as well equipped permits return. Other grounds may establish eligibility. | `old_return_iff`, `old_return_negated_iff` |
+| Current Arts. 24(1)(4), 24(3), 40 | More than 30 days or more than four repairs for one problem permits the consumer to choose replacement or return. Exclude qualifying custom-part transport, traction battery transport and rescue travel. | `new_choice_iff`, `new_choice_negated_iff`, `new_net_days` |
 | Both orders | Fifth repair with at most 35 days under the former rule, conflicting records and excessive deductions. | `fifth_visit`, `unresolved_records`, `inconsistent_time` |
 | Time records under former Art. 21(2) and current Art. 24(3) | Check the sum of exclusions against elapsed time. Missing elapsed time, custom-part transport or rescue travel leaves both calculations open. Only the current rule requires the separate battery transport field. | `old_excess_time`, `new_excess_time`, `missing_common_time`, `missing_battery_time` |
+| Former Art. 21 and current Arts. 24 and 40 | Sum the days counted for each repair. Missing time affects the sum. Missing issue groups affect the count for the same problem. | `cumulative_some_iff`, `cumulative_none_iff`, `peak_none_iff` |
+
+### What changes when the second duration is longer or unknown?
+
+Assume all eligibility and document conditions hold. Two repairs concern different problems. After exclusions and conversion to days, the first repair accounts for 16 days. A second repair of 14 days brings the total to exactly 30. The current rule requires more than 30. A second repair of 15 days brings it to 31, enough for the current choice of replacement or return but insufficient for replacement under former Article 21. If the second duration is unknown, the first 16 days alone cannot rule out the claim.
+
+With all prerequisites established, either threshold suffices. Exclusion on the numbers requires both totals to be known and within their limits. A repair claim outside the coverage period fails this route even if the total duration is unknown. Under former Article 23, availability of either kind of replacement vehicle rules out that return route. Uncertainty about availability alone cannot do so.
 
 Suppose a 60-minute repair includes 10 minutes of custom-part transport and 20 minutes of rescue travel. With another 29, 30 or 31 minutes of non-overlapping traction battery transport reported, the current calculation gives one day, zero days or a record requiring review, respectively. An unknown battery duration also requires review. The former calculation gives one day in all four cases. These checks flag inconsistent or incomplete evidence. They do not determine liability.
 
