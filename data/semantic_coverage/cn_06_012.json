@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_06_012",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits.daily_gap"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits.transport_gap"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits.advocacy_alone"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits.admission_gap"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits.discount_suffices"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits.correction_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits.correction_excluded"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits.correction_pending"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits",
+    "theorem": "CnLaw.Semantics.Social.ElderFamily.TravelBenefits.rail_refusal_threshold"
+  }
+]
