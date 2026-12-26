@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_03_003",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentDefenseEffects",
+    "theorem": "CnLaw.Semantics.PatentDefenseEffects.effects_exact"
+  },
+  {
+    "law_id": "cn_03_003",
+    "article": "77",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentDefenseEffects",
+    "theorem": "CnLaw.Semantics.PatentDefenseEffects.damages_exact"
+  }
+]
