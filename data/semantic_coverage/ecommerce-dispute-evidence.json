@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_05_052",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.ECommerce.DisputeResolution",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.DisputeEvidence.assistance_yes"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.ECommerce.DisputeResolution",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.DisputeEvidence.assistance_no"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.ECommerce.DisputeResolution",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.DisputeEvidence.different_triggers"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.ECommerce.DisputeResolution",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.DisputeEvidence.production_exact"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.ECommerce.DisputeResolution",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.DisputeEvidence.incomplete_yes"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.ECommerce.DisputeResolution",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.DisputeEvidence.incomplete_no"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.ECommerce.DisputeResolution",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.DisputeEvidence.refusal_stage"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.ECommerce.DisputeResolution",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.DisputeEvidence.liability_yes"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.ECommerce.DisputeResolution",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.DisputeEvidence.liability_no"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.ECommerce.DisputeResolution",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.DisputeEvidence.missing_is_insufficient"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.ECommerce.DisputeResolution",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.DisputeEvidence.no_splicing"
+  }
+]
