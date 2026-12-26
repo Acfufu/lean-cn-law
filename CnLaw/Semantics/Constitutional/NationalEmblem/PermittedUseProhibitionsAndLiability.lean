@@ -14,8 +14,8 @@ import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Organization
 ## 已建模条款与阅读导航
 1. **第9条（主权标志物与法定货币使用）**：`art9SovereigntyAndCurrencyModel` 核对国界线界桩/界碑、领海基点标志碑、其他主权标志物及中国人民银行法定货币四类许可。
 2. **第10条（证件证照、徽章核心图案与公民庄重场合佩戴）**：`art10PermittedUseModel` 区分证件证照、机关与武装力量徽章核心图案及公民庄重场合佩戴国徽徽章三款许可。
-3. **第11条（外事与驻外机构对外使用两步授权）**：`art11ForeignUseApprovalModel` 要求外交部规定并报国务院批准后施行，缺任一步骤均不成立。
-4. **第12条（法定范围以外悬挂或使用联合授权）**：`art12ExtraScopeApprovalModel` 要求全国人大常委会办公厅或国务院办公厅“会同有关主管部门”规定。
+3. **第11条（外事与驻外机构对外使用两步授权）**：`art11ForeignUseApprovalModel` 核查范围、外交部规定和报国务院批准，`art11ImplementationModel` 另核实施行顺序。
+4. **第12条（法定范围以外悬挂或使用联合授权）**：`art12ExtraScopeApprovalModel` 核对法定办公厅会同有关主管部门规定，`art12JointRecordModel` 逐件查找程序依据。
 5. **第13条（四类禁止用途）**：`art13ProhibitedUseModel` 核对商标/专利外观设计/商业广告、日常用品与生活陈设、私人庆吊活动及国务院办公厅规定的其他禁用场合。
 6. **第15条（爱国主义教育、中小学教学与新闻媒体宣传）**：`art15EducationMediaModel` 核对中小学与新闻媒体各自的双项职责。
 7. **第17条（三维监督管理分工）**：`art17SupervisionModel` 区分国务院办公厅/地方各级政府统筹协调、市场监管部门管制作销售、县级政府确定部门管悬挂使用收回。
@@ -1058,5 +1058,175 @@ example :
   art19p1NormMap.statement .effect "本法"
     (decode := art19p1NormMap.decodeWrapped "本法" "")
     (proceduralTiming := some "1991年10月1日")
+
+/-! ## 第11、12条特别使用规定的证据核查
+
+第11条第1款的“批准后施行”按同一办法的事件顺序核查。时间用同一时间轴上的
+自然数刻度，闭区间表示可能时点。两事件均已发生且可独立取值时适用。
+只有日期时应覆盖当日全部可能刻度。
+第12条第1款按同一范围外需求逐件核查规定。记录以制定行为为单位，可综合多份材料
+证明同一行为。会同须针对该件中法定办公厅的制定行为，不能从另一件移入。 -/
+
+/-- 两事件各自的可能时点范围。缺少任一范围用外层 none 表示。 -/
+@[legal_model] structure Art11Timing where
+  approvalFirst : Nat
+  approvalLast : Nat
+  effectFirst : Nat
+  effectLast : Nat
+
+/-- 区间颠倒不产生空真结论。 -/
+@[legal_model] def approvalOrder : Option Art11Timing → FactStatus
+  | none => .undetermined
+  | some t =>
+    if t.approvalLast < t.approvalFirst ∨ t.effectLast < t.effectFirst then .undetermined
+    else if t.approvalLast < t.effectFirst then .established
+    else if t.effectLast ≤ t.approvalFirst then .negated
+    else .undetermined
+
+/-- 第11条第1款。批准事实本身不证明施行顺序。 -/
+@[legal_model] def art11ImplementationModel :
+    LegalModel (Art11ForeignRuleFacts → Option Art11Timing → FactStatus) :=
+  art11p1NormModel.withExpected
+    (fun f t => (art11ForeignUseApprovalModel.expected f).and (approvalOrder t))
+    (conclusion := "核实对外使用范围、外交部规定和报国务院批准后，还须核实施行晚于批准。")
+    (scopeNote := "核查同一办法的施行程序，不设最短等待期，不判断具体使用是否合法。")
+
+/-- 第11条第1款。所有可能组合都严格有序才肯定，全部反向或同时才否定顺序。 -/
+theorem art11_order_all_times (a b c d : Nat) (hab : a ≤ b) (hcd : c ≤ d) :
+    (approvalOrder (some ⟨a,b,c,d⟩) = .established ↔
+      ∀ x y : Nat, a ≤ x → x ≤ b → c ≤ y → y ≤ d → x < y) ∧
+    (approvalOrder (some ⟨a,b,c,d⟩) = .negated ↔
+      ∀ x y : Nat, a ≤ x → x ≤ b → c ≤ y → y ≤ d → y ≤ x) := by
+  simp only [approvalOrder, Nat.not_lt_of_le hab, Nat.not_lt_of_le hcd, or_self, ite_false]
+  have forward : (∀ x y : Nat, a ≤ x → x ≤ b → c ≤ y → y ≤ d → x < y) ↔ b < c :=
+    ⟨fun h => h b c hab (Nat.le_refl _) (Nat.le_refl _) hcd, by intros; omega⟩
+  have reverse : (∀ x y : Nat, a ≤ x → x ≤ b → c ≤ y → y ≤ d → y ≤ x) ↔ d ≤ a :=
+    ⟨fun h => h a d (Nat.le_refl _) hab hcd (Nat.le_refl _), by intros; omega⟩
+  rw [forward, reverse]
+  by_cases h : b < c <;> by_cases k : d ≤ a <;> simp [h, k] <;> omega
+
+/-- 第11条第1款。缺时、倒置或两种顺序均可能时均保留未定。 -/
+theorem art11_order_unresolved (t : Option Art11Timing) :
+    approvalOrder t = .undetermined ↔
+      t = none ∨ ∃ r, t = some r ∧
+        (r.approvalLast < r.approvalFirst ∨ r.effectLast < r.effectFirst ∨
+          (r.effectFirst ≤ r.approvalLast ∧ r.approvalFirst < r.effectLast)) := by
+  cases t with
+  | none => simp [approvalOrder]
+  | some r =>
+    simp [approvalOrder]
+    by_cases h : r.approvalLast < r.effectFirst <;>
+      by_cases k : r.effectLast ≤ r.approvalFirst <;> simp [h, k] <;> omega
+
+/-- 第11条第1款。已排除任一步时，其他步骤缺证也不能肯定程序齐备。 -/
+theorem art11_implementation_iff (f : Art11ForeignRuleFacts) (t : Option Art11Timing) :
+    (art11ImplementationModel.expected f t = .established ↔
+      (f.isForeignAffairsOrDiplomaticUse = .established ∧
+       f.prescribedByForeignMinistry = .established ∧ f.approvedByStateCouncil = .established) ∧
+       approvalOrder t = .established) ∧
+    (art11ImplementationModel.expected f t = .negated ↔
+      (f.isForeignAffairsOrDiplomaticUse = .negated ∨
+       f.prescribedByForeignMinistry = .negated ∨ f.approvedByStateCouncil = .negated) ∨
+       approvalOrder t = .negated) := by
+  simp only [art11ImplementationModel, LegalModel.withExpected, FactStatus.and_eq_established_iff,
+    and_negated_iff, (art11_two_stage_approval_iff f).1, (art11_two_stage_approval_iff f).2,
+    iff_self, and_self]
+
+/-- 第12条第1款。每条记录只描述一件候选规定，清单查全与否仅影响排除结论。 -/
+@[legal_model] def art12JointRecordModel :
+    LegalModel (List Art12ExtraScopeFacts → FactStatus → FactStatus) :=
+  art12p1NormModel.withExpected
+    (fun records exhaustive =>
+      (anyOf records art12ExtraScopeApprovalModel.expected).or
+        (if exhaustive = .established then .negated else .undetermined))
+    (conclusion := "须找到同一件针对该范围外需要且由法定办公厅会同有关主管部门作出的规定。")
+    (scopeNote := "清单不全时未找到不能排除。仅核查程序依据，不推导个案许可或排除禁用条款。")
+
+/-- 第12条第1款。存在量词约束同一件规定的全部要件。 -/
+theorem art12_same_record_iff (rs : List Art12ExtraScopeFacts) (full : FactStatus) :
+    (art12JointRecordModel.expected rs full = .established ↔
+      ∃ r ∈ rs, r.outsideStatutoryScopeNeed = .established ∧
+        (r.leadOfficeActs .npcscGeneralOffice = .established ∨
+         r.leadOfficeActs .stateCouncilGeneralOffice = .established) ∧
+        r.jointlyWithCompetentDepartment = .established) ∧
+    (art12JointRecordModel.expected rs full = .negated ↔
+      (∀ r ∈ rs, r.outsideStatutoryScopeNeed = .negated ∨
+        (r.leadOfficeActs .npcscGeneralOffice = .negated ∧
+         r.leadOfficeActs .stateCouncilGeneralOffice = .negated) ∨
+        r.jointlyWithCompetentDepartment = .negated) ∧ full = .established) := by
+  cases full <;>
+    simp [art12JointRecordModel, LegalModel.withExpected, or_established_iff,
+      FactStatus.or_eq_negated_iff, anyOf_established_iff, anyOf_negated_iff,
+      fun r => (art12_extra_scope_iff r).1, fun r => (art12_extra_scope_iff r).2]
+
+/-- 第12条第1款。按制定行为归集后，分两批检索同一需要的全部候选来源。
+两批各自的查全状态取合取。合并只能保留已有的肯定，不能拼接两个行为的要件。 -/
+theorem art12_merge_searches (xs ys : List Art12ExtraScopeFacts) (fx fy : FactStatus) :
+    art12JointRecordModel.expected (xs ++ ys) (fx.and fy) =
+      (art12JointRecordModel.expected xs fx).or (art12JointRecordModel.expected ys fy) := by
+  have ext (a b : FactStatus) :
+      a = b ↔ (a = .established ↔ b = .established) ∧ (a = .negated ↔ b = .negated) := by
+    cases a <;> cases b <;> decide
+  rw [ext, or_established_iff, FactStatus.or_eq_negated_iff]
+  simp only [art12JointRecordModel, LegalModel.withExpected, or_established_iff,
+    FactStatus.or_eq_negated_iff, anyOf_established_iff, anyOf_negated_iff,
+    List.mem_append, FactStatus.and_eq_established_iff]
+  simp [or_and_right, exists_or, or_imp, forall_and, and_assoc, and_left_comm, and_comm]
+  by_cases hx : fx = .established <;> by_cases hy : fy = .established <;> simp [hx, hy]
+
+/-- 第12条第1款。没有合格记录时，未查全或尚有未决候选都会阻断排除。 -/
+theorem art12_search_pending_iff (rs : List Art12ExtraScopeFacts) (full : FactStatus) :
+    art12JointRecordModel.expected rs full = .undetermined ↔
+      (∀ r ∈ rs, art12ExtraScopeApprovalModel.expected r ≠ .established) ∧
+      (full ≠ .established ∨ ∃ r ∈ rs, art12ExtraScopeApprovalModel.expected r = .undetermined) := by
+  have yes := anyOf_established_iff rs art12ExtraScopeApprovalModel.expected
+  have no := anyOf_negated_iff rs art12ExtraScopeApprovalModel.expected
+  have pending (s : FactStatus) : s = .undetermined ↔ s ≠ .established ∧ s ≠ .negated := by
+    cases s <;> decide
+  rw [pending]
+  simp only [ne_eq, art12JointRecordModel, LegalModel.withExpected, or_established_iff,
+    FactStatus.or_eq_negated_iff, yes, no]
+  cases full <;> simp
+  intro h
+  constructor
+  · rintro ⟨r, hr, hn⟩
+    exact ⟨r, hr, (pending _).mpr ⟨h r hr, hn⟩⟩
+  · rintro ⟨r, hr, hu⟩
+    exact ⟨r, hr, ((pending _).mp hu).2⟩
+
+/-- 第11条第1款。其余事实相同，改变施行时点或证据精度。 -/
+theorem art11_timing_examples :
+    let check := art11ImplementationModel.expected ⟨.established, .established, .established⟩
+    check (some ⟨5,5,6,6⟩) = .established ∧
+    check (some ⟨5,5,5,5⟩) = .negated ∧
+    check (some ⟨5,5,4,4⟩) = .negated ∧
+    check (some ⟨4,6,4,6⟩) = .undetermined ∧
+    check (some ⟨4,5,5,6⟩) = .undetermined ∧
+    check (some ⟨5,6,4,5⟩) = .negated ∧
+    check (some ⟨4,4,7,6⟩) = .undetermined ∧
+    check (some ⟨6,4,7,7⟩) = .undetermined ∧
+    check none = .undetermined ∧
+    art11ImplementationModel.expected ⟨.established, .established, .negated⟩ none = .negated := by
+  decide
+
+/-- 第12条第1款。清单完整也不能把甲件的办公厅与乙件的会同证据拼在一起。 -/
+theorem art12_record_examples :
+    let record := fun (lead joint : FactStatus) =>
+      Art12ExtraScopeFacts.mk .established
+        (fun o => if o = .stateCouncilGeneralOffice then lead else .negated) joint
+    let splitEvidence := [record .established .negated, record .negated .established]
+    art12JointRecordModel.expected [record .established .undetermined,
+      record .undetermined .established] .established = .undetermined ∧
+    art12JointRecordModel.expected splitEvidence .established = .negated ∧
+    art12JointRecordModel.expected splitEvidence .undetermined = .undetermined ∧
+    art12JointRecordModel.expected [record .established .undetermined] .established = .undetermined ∧
+    art12JointRecordModel.expected (record .established .established :: splitEvidence)
+      .negated = .established ∧
+    art12JointRecordModel.expected [⟨.established,
+      (fun o => if o = .npcscGeneralOffice then .established else .negated), .established⟩]
+      .undetermined = .established ∧
+    art12JointRecordModel.expected [] .negated = .undetermined ∧
+    art12JointRecordModel.expected [] .established = .negated := by
+  decide
 
 end CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability

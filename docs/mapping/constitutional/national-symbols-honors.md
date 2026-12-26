@@ -11,7 +11,7 @@
 - [`EstablishmentAndConferral.lean`](../../../CnLaw/Semantics/Constitutional/StateHonors/EstablishmentAndConferral.lean)（第 1–10 条）
 - [`RightsCustodyAndAdministration.lean`](../../../CnLaw/Semantics/Constitutional/StateHonors/RightsCustodyAndAdministration.lean)（第 11–12、14–17、19–21 条）
 
-| 条款 | 核查焦点与关键边界 | 证明 |
+| 条款 | 核查焦点与关键边界 | 证明 (`CnLaw.Semantics.Constitutional.StateHonors.*`) |
 | --- | --- | --- |
 | 1–2 | 宪法依据与四项立法目的；国家勋章和国家荣誉称号作为国家最高荣誉的设立、授予适用本法。 | `art1_purpose_iff`、`art2_scope_iff` |
 | 3–4 | 共和国勋章须兼具巨大贡献与卓越功勋；友谊勋章严格限定外国人身份（非外国人直接排除）；国家荣誉称号覆盖九类明列领域及开放兜底，冠以“人民”或其他名称均须由全国人大常委会在决定授予时确定具体名称。 | `art3_republic_medal_iff`、`art3_friendship_medal_iff`、`art3_friendship_excludes_non_foreigner`、`art4_honorary_title_iff`、`art4_people_prefix_still_requires_npcsc_determination` |
@@ -29,7 +29,7 @@
 - [`OfficialDisplayAndSeals.lean`](../../../CnLaw/Semantics/Constitutional/NationalEmblem/OfficialDisplayAndSeals.lean)（第 1–8 条；模块 `CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals`，命名空间 `CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals`）
 - [`PermittedUseProhibitionsAndLiability.lean`](../../../CnLaw/Semantics/Constitutional/NationalEmblem/PermittedUseProhibitionsAndLiability.lean)（第 9–13、15、17–19 条；模块 `CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability`，命名空间 `CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability`）
 
-| 条款 | 核查焦点与关键边界 | 证明 |
+| 条款 | 核查焦点与关键边界 | 证明 (`CnLaw.Semantics.Constitutional.NationalEmblem.*`) |
 | --- | --- | --- |
 | 1–3 | 立法目的与宪法依据；五星、天安门、谷穗、齿轮四要素及 1950 年图案与制作说明两项依据；一切组织和公民的尊重爱护义务。 | `art1_purpose_iff`、`art2_design_compliance_iff`、`art3_respect_duty_iff` |
 | 4–7 | 九类机构在机关正门上方正中悬挂国徽；五类场所（含乡镇人大会场）悬挂国徽；第 6 条印章与第 7 条网站首页使用义务覆盖全部四项法定机构（中央机关及相关机构、县级以上地方各级人大常委会/政府/监委/法院/检察院、专门法院检察院、驻外使领馆等驻外外交代表机构），在**地方政府分支内**严格限定县级以上，证出乡级人民政府须依第 4 条悬挂但不触发第 6、7 条义务的跨条分化；第 7 条首项刻画第 1 款明示显著展示义务触发，次项按第 1、2 款体系解释并入官方标准版本发布判据（不据此断定自行制作版本当然合法）。 | `art4_organ_display_iff`、`art5_venue_display_iff`、`art6_seal_duty_iff`、`art7_website_display_iff`、`art4_vs_art6_art7_township_government_differentiation` |
@@ -39,6 +39,28 @@
 | 13、15、17 | 四项禁止用途；中小学与新闻媒体各自的双项教育宣传职责；全国/地方统筹、市场监管部门管制作销售、县级政府确定部门管悬挂使用收回的四项监管分工。 | `art13_prohibited_iff`、`art15_education_media_iff`、`art17_supervision_division_iff` |
 | 18–19 | 公共场合故意侮辱国徽的刑责与公安机关 15 日以下拘留全称分流及 14/15/16 日边界；精确区分第 19 条保留的原施行日 1991-10-01 与 2020 年修正决定施行日 2021-01-01。 | `art18_route_iff`、`art18_detention_edges`、`art18_detention_limit_iff`、`art19_dual_commencement_boundaries`、`art19_commencement_iff` |
 
+#### 使用国徽图案的规定，如何核实制定和施行程序？
+
+[《中华人民共和国国徽法》第十一、十二条](https://www.hmo.gov.cn/2026/08/21/ARTIcweIaSA4Pt2D4pYwzCkW260821.shtml)各一款，2020-10-17 第二次修正，[修正决定自 2021-01-01 施行](https://www.court.gov.cn/xinshidai/xiangqing/263741.html)。
+
+第十一条的 `art11ImplementationModel` 核查同一办法，涵盖外事活动和国家驻外使馆、领馆以及其他外交代表机构对外使用国徽图案的情形。已发生的批准和施行分别用同一时间轴上的闭区间表示。模型考察两个区间内的全部时点组合。只知同日时，应保留日内先后的可能，不能把日期相同录成时点相同。
+
+第十二条的 `art12JointRecordModel` 针对同一范围外悬挂国徽或使用国徽图案的需要，按制定行为归集证据。多份材料可以共同证明同一行为。甲件规定的办公厅牵头事实与乙件规定的主管部门会同事实不能拼成一次联合制定。
+
+| 条款 | 核查条件与结果 | 证明 (`CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.*`) |
+| --- | --- | --- |
+| 11 | 所有可能时点组合均为先批准后施行，顺序才成立。没有一种组合符合则否定。两种结果都有可能、缺少区间或上下界颠倒时，顺序未定。 | `art11_order_all_times`、`art11_order_unresolved` |
+| 11 | 适用范围、外交部规定、报国务院批准和施行顺序须全部成立，任一被否定即不满足。其余事实成立时，刻度 5 批准、6 施行符合顺序，两者确定同在 5 则不符合，两者都只知在 [4, 6] 内则未定。 | `art11_implementation_iff`、`art11_timing_examples` |
+| 12 | 找到一件适用于该需要、由全国人大常委会办公厅或者国务院办公厅会同有关主管部门作出的规定即可肯定。只有查全且逐件排除，才能否定存在该程序依据。 | `art12_same_record_iff` |
+| 12 | 同一需要的候选来源分两批查找，每个制定行为的材料先归在一起。合并后有一批肯定即肯定，两批均否定才否定，其余待核。甲件只证实办公厅牵头、乙件只证实会同，其余要件缺证，即使查全仍待核。 | `art12_merge_searches` |
+| 12 | 未找到合格记录时，尚未确认查全或仍有未决候选，结论待核。甲乙两件分别被排除时，清单完整则否定，清单不全则待核。 | `art12_search_pending_iff`、`art12_record_examples` |
+
+适用范围、制定行为同一性、主管部门资格及是否查全由审查者核实。两项核查均不授予个案许可，也不排除第十三条禁用事由。下列命令检查 `art11p1Projection`、`art12p1Projection` 对应的原文记录 `i_17`、`i_18`。算例随模块编译验证。
+
+```sh
+python3 -B scripts/normverify_scaffold.py inspect --law-id cn_02_021 --articles 11 12
+```
+
 **国徽法逐条原文—规则机器核验（NormVerify）状态**：三个国徽法模块（`Display`、`OfficialDisplayAndSeals`、`PermittedUseProhibitionsAndLiability`）均已统一法源版别键为权威修正日 `2020-10-17`，并通过单法分片 `scripts/norm_verify_registrations/cn_02_021.json` 接入固定官方全文（19 条正式条文及 1950 年附件 1）。全法 19 条全部实现 100% 实质字符逐字映射，28/31 条上游忠实记录通过类型化 `@[norm_projection]` 核验（第 1–3、7、9、11–12、14–15、17–19 条共 12 条达到整条完整覆盖；第 4–5、10、13 条共 4 条全部抽取记录通过核验，因上游引句截断编号子项而诚实保持部分覆盖）。对 3 条存在上游抽取失真的记录（第 6 条 `i_8` 与第 8 条 `i_11` 主体字段在 160 字处发生句中/词中截断并遗漏后项，第 16 条第 2 款 `i_25` 将“应当”误抽为 `.permission`/“可以”），仅保留完整逐字原文映射而不伪造投影，留待上游重抽复核。
 
 ### 三、《中华人民共和国国歌法》（`cn_02_042`，2017-10-01 施行）
@@ -47,7 +69,7 @@
 
 - [`EtiquetteBroadcastAndLiability.lean`](../../../CnLaw/Semantics/Constitutional/NationalAnthem/EtiquetteBroadcastAndLiability.lean)（第 1–3、5、7–9、11–16 条）
 
-| 条款 | 核查焦点与关键边界 | 证明 |
+| 条款 | 核查焦点与关键边界 | 证明 (`CnLaw.Semantics.Constitutional.NationalAnthem.*`) |
 | --- | --- | --- |
 | 1–3、5 | 立法目的与宪法依据；《义勇军进行曲》唯一法定身份；一切公民和组织尊重与维护尊严义务；适宜场合倡导奏唱（区别于第 4 条强制义务）。 | `art1_purpose_iff`、`art2_anthem_identity_cases`、`art3_respect_duty_iff`、`art5_advocated_iff` |
 | 7–9 | 奏唱时在场人员肃立、举止庄重与不得有不尊重行为三项并发义务；直接或变相用于商标/商业广告、私人丧事等不适宜场合、公共场所背景音乐等禁区；外交部与中央军委各自专属特别规则制定权。 | `art7_etiquette_iff`、`art8_prohibited_use_iff`、`art9_special_authority_iff` |
@@ -60,7 +82,7 @@
 
 - [`SpecificationsAuthorityAndGovernance.lean`](../../../CnLaw/Semantics/Constitutional/NationalFlag/SpecificationsAuthorityAndGovernance.lean)（第 1–4、8–12、21–22、24 条）
 
-| 条款 | 核查焦点与关键边界 | 证明 |
+| 条款 | 核查焦点与关键边界 | 证明 (`CnLaw.Semantics.Constitutional.NationalFlag.*`) |
 | --- | --- | --- |
 | 1–4 | 立法目的与宪法依据；五星红旗及第 2 条第 2 款转致的 1949 年附《国旗制法说明》（一）大星 3/10、小星 1/10 旗高外接圆直径全称三态比例刻画（仓内随末条归档于存储段位 `24/4`）；第 3 条第 1 款转致的附《国旗制法说明》（三）五种法定通用公分尺度（288×192、240×160、192×128、144×96、96×64，仓内存储段位 `24/7`）与严格 `2 * 长 = 3 * 高` 等比判定（缺失或零边为未定，非标准且违背比例明确返回否定），并保留第 2 款旗杆环境适应性独立性；每个公民和组织尊重爱护义务。 | `art1_purpose_iff`、`art2_making_iff`、`art24_star_geometry_boundaries`、`art24_star_geometry_iff`、`art24_all_standard_sizes_exact_three_to_two`、`art3_raw_dimensions_spec`、`art3_flag_size_and_ratio_boundaries`、`art3_flag_size_and_proportion_iff`、`art4_respect_duty_iff` |
 | 8–9 | 五类重大/大型活动许可升挂（非强制义务）；公民与组织适宜场合倡导使用，网络使用须同时遵守网络管理规定且不得损害国旗尊严，标准版本发布于中国人大网和中国政府网。 | `art8_permitted_display_iff`、`art9_usage_iff` |

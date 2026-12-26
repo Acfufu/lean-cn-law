@@ -11,7 +11,7 @@ The existing [`state-honors.md`](state-honors.md) topic covers Articles 13 and 1
 - [`EstablishmentAndConferral.lean`](../../../../CnLaw/Semantics/Constitutional/StateHonors/EstablishmentAndConferral.lean) (Articles 1–10)
 - [`RightsCustodyAndAdministration.lean`](../../../../CnLaw/Semantics/Constitutional/StateHonors/RightsCustodyAndAdministration.lean) (Articles 11–12, 14–17, 19–21)
 
-| Articles | Modeled rules and boundaries | Theorems |
+| Articles | Modeled rules and boundaries | Theorems (`CnLaw.Semantics.Constitutional.StateHonors.*`) |
 | --- | --- | --- |
 | 1–2 | Constitutional basis and four legislative goals; statutory scope covering establishment and conferral of national medals and national honorary titles as the highest state honors. | `art1_purpose_iff`, `art2_scope_iff` |
 | 3–4 | Medal of the Republic requires both huge contribution and outstanding merit; Friendship Medal strictly requires foreign nationality (excluding non-foreigners); National Honorary Titles span nine listed fields plus open sectors, and any title name (whether prefixed with "People's" or otherwise) must be determined by the NPCSC upon deciding conferral. | `art3_republic_medal_iff`, `art3_friendship_medal_iff`, `art3_friendship_excludes_non_foreigner`, `art4_honorary_title_iff`, `art4_people_prefix_still_requires_npcsc_determination` |
@@ -29,15 +29,37 @@ The existing [`national-emblem.md`](national-emblem.md) topic covers Articles 14
 - [`OfficialDisplayAndSeals.lean`](../../../../CnLaw/Semantics/Constitutional/NationalEmblem/OfficialDisplayAndSeals.lean) (Articles 1–8; module `CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals`, namespace `CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals`)
 - [`PermittedUseProhibitionsAndLiability.lean`](../../../../CnLaw/Semantics/Constitutional/NationalEmblem/PermittedUseProhibitionsAndLiability.lean) (Articles 9–13, 15, 17–19; module `CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability`, namespace `CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability`)
 
-| Articles | Modeled rules and boundaries | Theorems |
+| Articles | Modeled rules and boundaries | Theorems (`CnLaw.Semantics.Constitutional.NationalEmblem.*`) |
 | --- | --- | --- |
 | 1–3 | Legislative purpose and constitutional basis; four design elements (five stars, Tiananmen, grain ears, gear) and both 1950 official specifications; universal respect and cherish duties. | `art1_purpose_iff`, `art2_design_compliance_iff`, `art3_respect_duty_iff` |
 | 4–7 | Mandatory entrance-center hanging for nine organ classes; mandatory hanging at five venue classes (including township people's congress halls); Articles 6 and 7 cover all four statutory organ classes (central organs and relevant institutions, county-and-above local standing committees/governments/supervision commissions/courts/procuratorates, specialized courts and procuratorates, and diplomatic/consular missions abroad), restricting mandatory obligations **within the local-government branch** to county-and-above levels and proving cross-article differentiation for township governments (`belowCounty`); Article 7 output 1 models Paragraph 1's express homepage-display trigger while output 2 systematically incorporates Paragraph 2's published standard-version criterion (without asserting self-produced versions are automatically lawful). | `art4_organ_display_iff`, `art5_venue_display_iff`, `art6_seal_duty_iff`, `art7_website_display_iff`, `art4_vs_art6_art7_township_government_differentiation` |
 | 8 | Four classes of official documents, gazettes, and statutory editions requiring the emblem, enforcing the "in official capacity" and "external use" preconditions for state leaders' stationery. | `art8_document_print_iff`, `art8_item2_requires_official_capacity` |
 | 9–10 | Sovereignty markers and PBC legal tender; three credential/license classes, state-organ/armed-forces badges using the emblem **as the core pattern** (excluding non-core decorative borders), and citizen emblem badge wearing on solemn occasions. | `art9_permitted_iff`, `art10_permitted_iff` |
-| 11–12 | Two-stage foreign-use approval (prescribed by MFA and approved by the State Council); extra-scope use requires joint prescription by the NPCSC or State Council General Office together with competent departments (unilateral action fails). | `art11_two_stage_approval_iff`, `art12_extra_scope_iff`, `art12_unilateral_office_insufficient` |
+| 11–12 | Two-stage foreign-use approval (prescribed by MFA and approved by the State Council); extra-scope use requires joint prescription by either the General Office of the NPC Standing Committee or the General Office of the State Council together with competent departments (unilateral action fails). | `art11_two_stage_approval_iff`, `art12_extra_scope_iff`, `art12_unilateral_office_insufficient` |
 | 13, 15, 17 | Four prohibited commercial/private uses; dual school and news media duties; four-way supervision division across national/local coordination, market regulation (production/sale), and county-designated departments (display/use/recovery). | `art13_prohibited_iff`, `art15_education_media_iff`, `art17_supervision_division_iff` |
 | 18–19 | Universal criminal vs. public security detention routing (up to 15 days inclusive: 14/15/16 edges) for intentional public insult; universal dual-date calendar boundary separating original commencement (1991-10-01) from the 2020 amendment effective date (2021-01-01). | `art18_route_iff`, `art18_detention_edges`, `art18_detention_limit_iff`, `art19_dual_commencement_boundaries`, `art19_commencement_iff` |
+
+#### How can a reviewer verify the procedure behind a rule on emblem use?
+
+[National Emblem Law, Articles 11 and 12](https://www.hmo.gov.cn/2026/08/21/ARTIcweIaSA4Pt2D4pYwzCkW260821.shtml), second amendment of 2020-10-17 [effective 2021-01-01](https://www.court.gov.cn/xinshidai/xiangqing/263741.html). Each article has one paragraph.
+
+For Article 11, `art11ImplementationModel` checks a single measure governing external use of the emblem design in foreign affairs or by embassies, consulates or other diplomatic missions abroad. For events that have occurred, use closed intervals on a common timeline. The model considers all pairs of times across the intervals. A shared date alone leaves the order within the day open.
+
+For Article 12, `art12JointRecordModel` checks one need to display the emblem or use its design outside the statutory scope. Group evidence by act of prescription. Multiple documents can support the same act. Action by an office in one act and cooperation in another cannot establish joint action.
+
+| Article | Evidence and outcome | Theorems (`CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.*`) |
+| --- | --- | --- |
+| 11 | Approval must precede commencement for every possible pair of times. If no pair satisfies this, the order fails. Mixed possibilities, missing intervals or reversed bounds leave it open. | `art11_order_all_times`, `art11_order_unresolved` |
+| 11 | Scope, prescription by the Ministry of Foreign Affairs, State Council approval and timing must all be established. Any refuted element defeats the test. With the other facts established, approval at 5 and commencement at 6 pass, two exact events at 5 fail, and two intervals of [4, 6] leave timing open. | `art11_implementation_iff`, `art11_timing_examples` |
+| 12 | One applicable rule made jointly by either the General Office of the NPC Standing Committee or the General Office of the State Council with the competent department suffices. Exclusion requires an exhaustive search and every candidate ruled out. | `art12_same_record_iff` |
+| 12 | Group documents by act before searching two sets of sources for the same need. Either positive result suffices. Both must be negative to exclude a basis. Otherwise the result stays open. Even an exhaustive search is inconclusive if one act shows only the office and another only cooperation, with the other elements unknown. | `art12_merge_searches` |
+| 12 | Without a qualifying record, an unconfirmed search or an unresolved candidate leaves the result open. Two separately disqualified acts fail an exhaustive search and leave an incomplete search open. | `art12_search_pending_iff`, `art12_record_examples` |
+
+Reviewers establish scope, identity of the act, competence and search completeness. Neither test grants individual permission or overrides Article 13. The command below inspects the source records for `art11p1Projection` and `art12p1Projection` (`i_17` and `i_18`). Compile the module to verify the examples.
+
+```sh
+python3 -B scripts/normverify_scaffold.py inspect --law-id cn_02_021 --articles 11 12
+```
 
 **National Emblem Law article-level NormVerify status**: All three National Emblem Law modules (`Display`, `OfficialDisplayAndSeals`, and `PermittedUseProhibitionsAndLiability`) are aligned to the authoritative amendment edition key `2020-10-17` and registered via `scripts/norm_verify_registrations/cn_02_021.json` against the pinned official full text (19 statutory articles plus the 1950 Annex). All 19 articles achieve 100% verbatim material-character mapping, and all 28/31 faithful upstream records pass typed `@[norm_projection]` verification (12 articles complete: Arts. 1–3, 7, 9, 11–12, 14–15, 17–19; 4 articles with all extracted records verified and honestly partial due to upstream quotation truncation of numbered sub-items: Arts. 4–5, 10, 13). For the 3 upstream records with extraction defects (Art. 6 `i_8` and Art. 8 `i_11` truncated mid-phrase/mid-word at 160 chars, dropping trailing items; Art. 16(2) `i_25` misclassifying mandatory “应当” as `.permission` / “可以”), complete verbatim text mappings are preserved without forging projections.
 
@@ -47,7 +69,7 @@ The existing [`national-anthem.md`](national-anthem.md) topic covers Articles 4,
 
 - [`EtiquetteBroadcastAndLiability.lean`](../../../../CnLaw/Semantics/Constitutional/NationalAnthem/EtiquetteBroadcastAndLiability.lean) (Articles 1–3, 5, 7–9, 11–16)
 
-| Articles | Modeled rules and boundaries | Theorems |
+| Articles | Modeled rules and boundaries | Theorems (`CnLaw.Semantics.Constitutional.NationalAnthem.*`) |
 | --- | --- | --- |
 | 1–3, 5 | Legislative purpose and constitutional basis; statutory identity as *March of the Volunteers*; universal duty to respect and uphold dignity; advocated performance on suitable occasions (distinguished from Article 4 mandatory duties). | `art1_purpose_iff`, `art2_anthem_identity_cases`, `art3_respect_duty_iff`, `art5_advocated_iff` |
 | 7–9 | Concurrent etiquette duties for attendees (stand at attention, solemn demeanor, no disrespectful conduct); prohibitions on direct/disguised trademark or ad use, private funerals, and public background music; exclusive diplomatic (MFA) and military (CMC) rulemaking authorities. | `art7_etiquette_iff`, `art8_prohibited_use_iff`, `art9_special_authority_iff` |
@@ -60,7 +82,7 @@ Existing topics [`national-flag.md`](national-flag.md) (Articles 6, 7, 13, 14) a
 
 - [`SpecificationsAuthorityAndGovernance.lean`](../../../../CnLaw/Semantics/Constitutional/NationalFlag/SpecificationsAuthorityAndGovernance.lean) (Articles 1–4, 8–12, 21–22, 24)
 
-| Articles | Modeled rules and boundaries | Theorems |
+| Articles | Modeled rules and boundaries | Theorems (`CnLaw.Semantics.Constitutional.NationalFlag.*`) |
 | --- | --- | --- |
 | 1–4 | Legislative purpose and constitutional basis; Five-Starred Red Flag and the 1949 Annex *Flag-Making Instructions* item (1) incorporated via Art. 2(2) (universal tri-state characterization of exact 3/10 and 1/10 star circumcircle diameter ratios, archived in corpus storage segment `24/4`); Annex item (3) incorporated via Art. 3(1) (five statutory standard centimeter sizes `288×192`, `240×160`, `192×128`, `144×96`, `96×64`, archived in corpus storage segment `24/7`) plus universal raw-dimension proofs over all `Option (Nat × Nat)` centimeter pairs proving `.undetermined` on missing/zero sides, exact `2 * length = 3 * height` scaling (negated rather than undetermined when violated), and independent flagpole/environment suitability; universal respect and cherish duties. | `art1_purpose_iff`, `art2_making_iff`, `art24_star_geometry_boundaries`, `art24_star_geometry_iff`, `art24_all_standard_sizes_exact_three_to_two`, `art3_raw_dimensions_spec`, `art3_flag_size_and_ratio_boundaries`, `art3_flag_size_and_proportion_iff`, `art4_respect_duty_iff` |
 | 8–9 | Permissive display at five major event classes; advocated offline use plus dual online compliance (network rules and no harm to dignity) and official NPC/State Council web portals. | `art8_permitted_display_iff`, `art9_usage_iff` |
