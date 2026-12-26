@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_02_051",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction.portfolio_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction.construction_exact"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction.portfolio_pending_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction.rights_exact"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction.jurisdiction_exact"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction.protection_and_supervision_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction.breach_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction.conduct_exact"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction.protection_with_breach"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction.pending_location"
+  }
+]
