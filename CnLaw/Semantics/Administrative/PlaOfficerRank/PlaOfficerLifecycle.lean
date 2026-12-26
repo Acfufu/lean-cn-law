@@ -1609,4 +1609,499 @@ theorem art35_effective_date_boundary (d? : Option Ymd) :
 @[legal_model] def nvArt35P1Mapping : LegalModel.EnumerationMapping nvArt35P1Scope :=
   nvArt35P1Scope.mapSingle "本条例自公布之日起施行。"
 
+/-! ## 逐条原文—规则类型化核验投影（第 13 至 26 条、第 29 至 35 条，共 38 条规范） -/
+
+/-- 第 15、16、17、23、24、25 条分句与分项细目核验分类。 -/
+@[legal_model, legal_non_action] inductive LifecycleSubClause where
+  | art15SecSchoolGrant
+  | art15PhdGrant
+  | art16Tier1CmcChair
+  | art16Tier2TheaterChief
+  | art16Tier3CorpsChief
+  | art17PeacetimeLt2
+  | art17PeacetimeFourYr
+  | art17PeacetimeSeniorCol
+  | art17WartimeShortening
+  | art23DefaultAppointAuthority
+  | art23Tier1CmcChair
+  | art23Tier2TheaterChief
+  | art23Tier3CorpsChief
+  | art24IncompetentAdjustment
+  | art24AdjustmentAuthority
+  | art25DisciplinaryDemotion
+  | art25DemotionAuthority
+  deriving DecidableEq, Repr
+
+@[norm_projection] def nvArt13P1Projection : LegalModel.EnumerationProjection nvArt13P1Scope :=
+  nvArt13P1Mapping.statement .procedure "军官"
+    (decode := nvArt13P1Mapping.decodeExact "按照军官职务等级编制军衔授予军衔"
+      "军官军衔按照军官职务等级编制军衔授予。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt14P1Projection : LegalModel.EnumerationProjection nvArt14P1Scope :=
+  nvArt14P1Mapping.statement .procedure "授予军官军衔的机关"
+    (decode := nvArt14P1Mapping.decodeExact "以军官所任职务、德才表现、工作实绩、对革命事业的贡献和在军队中服役的经历为依据授予军衔"
+      "授予军官军衔以军官所任职务、德才表现、工作实绩、对革命事业的贡献和在军队中服役的经历为依据。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt15P1SecScope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 15) "1" "军队中等专业学校毕业的，授予少尉军衔；")
+    "第 15 条第 1 款军队中等专业学校毕业初授少尉分句核验模型。"
+    "仅核对第 15 条第 1 款中专毕业初授正文；导语与项标由 nvArt15P1Mapping 完整逐字覆盖。"
+    [.art15SecSchoolGrant]
+
+@[legal_model] def nvArt15P1SecMapping : LegalModel.EnumerationMapping nvArt15P1SecScope :=
+  nvArt15P1SecScope.mapSingleExplicit "军队中等专业学校毕业的，授予少尉军衔；" [.art15SecSchoolGrant]
+
+@[norm_projection] def nvArt15P1SecProjection : LegalModel.EnumerationProjection nvArt15P1SecScope :=
+  nvArt15P1SecMapping.statement .procedure "初任军官职务的人员"
+    (decode := nvArt15P1SecMapping.decodeExact "军队中等专业学校毕业的，授予少尉军衔"
+      "军队中等专业学校毕业的，授予少尉军衔；")
+    (prerequisites := ["军队中等专业学校毕业"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt15P2Projection : LegalModel.EnumerationProjection nvArt15P2Scope :=
+  nvArt15P2Mapping.statement .procedure "初任军官职务的人员"
+    (decode := nvArt15P2Mapping.decodeExact "大学专科毕业的，授予少尉军衔，可以按照总政治部有关规定授予中尉军衔"
+      "大学专科毕业的，授予少尉军衔，可以按照人民解放军总政治部的有关规定授予中尉军衔；")
+    (prerequisites := ["大学专科毕业"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt15P3Projection : LegalModel.EnumerationProjection nvArt15P3Scope :=
+  nvArt15P3Mapping.statement .procedure "初任军官职务的人员"
+    (decode := nvArt15P3Mapping.decodeExact "大学本科毕业的，授予中尉军衔，可以按照总政治部有关规定授予少尉军衔"
+      "大学本科毕业的，授予中尉军衔，可以按照人民解放军总政治部的有关规定授予少尉军衔；")
+    (prerequisites := ["大学本科毕业"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt15P4Projection : LegalModel.EnumerationProjection nvArt15P4Scope :=
+  nvArt15P4Mapping.statement .procedure "初任军官职务的人员"
+    (decode := nvArt15P4Mapping.decodeExact "获得硕士学位的，授予上尉军衔，可以按照总政治部有关规定授予中尉军衔；研究生班毕业未获得硕士学位的，授予中尉军衔"
+      "获得硕士学位的，授予上尉军衔，可以按照人民解放军总政治部的有关规定授予中尉军衔；研究生班毕业，未获得硕士学位的，授予中尉军衔；")
+    (prerequisites := ["获得硕士学位", "研究生班毕业未获得硕士学位"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt15P5PhdScope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 15) "5" "获得博士学位的，授予少校军衔，可以按照人民解放军总政治部的有关规定授予上尉军衔。")
+    "第 15 条第 5 款博士学位初授少校及替代授上尉分句核验模型。"
+    "仅核对第 15 条第 5 款博士初授正文；第（二）（三）项原文由 nvArt15P5Mapping 完整逐字覆盖。"
+    [.art15PhdGrant]
+
+@[legal_model] def nvArt15P5PhdMapping : LegalModel.EnumerationMapping nvArt15P5PhdScope :=
+  nvArt15P5PhdScope.mapSingleExplicit "获得博士学位的，授予少校军衔，可以按照人民解放军总政治部的有关规定授予上尉军衔。" [.art15PhdGrant]
+
+@[norm_projection] def nvArt15P5PhdProjection : LegalModel.EnumerationProjection nvArt15P5PhdScope :=
+  nvArt15P5PhdMapping.statement .procedure "初任军官职务的人员"
+    (decode := nvArt15P5PhdMapping.decodeExact "获得博士学位的，授予少校军衔，可以按照总政治部有关规定授予上尉军衔"
+      "获得博士学位的，授予少校军衔，可以按照人民解放军总政治部的有关规定授予上尉军衔。")
+    (prerequisites := ["获得博士学位"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt16P1Tier1Scope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 16) "1" "上将、中将、少将、大校、上校，由中央军事委员会主席批准授予；")
+    "第 16 条第 1 款第（一）项中央军委主席批准初授权限核验模型。"
+    "仅核对第 16 条第 1 款第（一）项正文；导语与项标由 nvArt16P1Mapping 完整逐字覆盖。"
+    [.art16Tier1CmcChair]
+
+@[legal_model] def nvArt16P1Tier1Mapping : LegalModel.EnumerationMapping nvArt16P1Tier1Scope :=
+  nvArt16P1Tier1Scope.mapSingleExplicit "上将、中将、少将、大校、上校，由中央军事委员会主席批准授予；" [.art16Tier1CmcChair]
+
+@[norm_projection] def nvArt16P1Tier1Projection : LegalModel.EnumerationProjection nvArt16P1Tier1Scope :=
+  nvArt16P1Tier1Mapping.statement .authority "中央军事委员会主席"
+    (decode := nvArt16P1Tier1Mapping.decodeExact "批准授予上将、中将、少将、大校、上校军衔"
+      "上将、中将、少将、大校、上校，由中央军事委员会主席批准授予；")
+    (prerequisites := ["首次授予军官军衔"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt16P1Tier2Scope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 16) "1" "中校、少校，由人民解放军各总部、大军区、军兵种或者其他相当于大军区级单位的正职首长批准授予；")
+    "第 16 条第 1 款第（二）项大军区级单位正职首长批准初授权限核验模型。"
+    "仅核对第 16 条第 1 款第（二）项正文。"
+    [.art16Tier2TheaterChief]
+
+@[legal_model] def nvArt16P1Tier2Mapping : LegalModel.EnumerationMapping nvArt16P1Tier2Scope :=
+  nvArt16P1Tier2Scope.mapSingleExplicit "中校、少校，由人民解放军各总部、大军区、军兵种或者其他相当于大军区级单位的正职首长批准授予；" [.art16Tier2TheaterChief]
+
+@[norm_projection] def nvArt16P1Tier2Projection : LegalModel.EnumerationProjection nvArt16P1Tier2Scope :=
+  nvArt16P1Tier2Mapping.statement .authority "人民解放军各总部、大军区、军兵种或者其他相当于大军区级单位的正职首长"
+    (decode := nvArt16P1Tier2Mapping.decodeExact "批准授予中校、少校军衔"
+      "中校、少校，由人民解放军各总部、大军区、军兵种或者其他相当于大军区级单位的正职首长批准授予；")
+    (prerequisites := ["首次授予军官军衔"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt16P1Tier3Scope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 16) "1" "上尉、中尉、少尉，由集团军或者其他有军官职务任免权的军级单位的正职首长批准授予。")
+    "第 16 条第 1 款第（三）项军级单位正职首长批准初授权限核验模型。"
+    "仅核对第 16 条第 1 款第（三）项正文。"
+    [.art16Tier3CorpsChief]
+
+@[legal_model] def nvArt16P1Tier3Mapping : LegalModel.EnumerationMapping nvArt16P1Tier3Scope :=
+  nvArt16P1Tier3Scope.mapSingleExplicit "上尉、中尉、少尉，由集团军或者其他有军官职务任免权的军级单位的正职首长批准授予。" [.art16Tier3CorpsChief]
+
+@[norm_projection] def nvArt16P1Tier3Projection : LegalModel.EnumerationProjection nvArt16P1Tier3Scope :=
+  nvArt16P1Tier3Mapping.statement .authority "集团军或者其他有军官职务任免权的军级单位的正职首长"
+    (decode := nvArt16P1Tier3Mapping.decodeExact "批准授予上尉、中尉、少尉军衔"
+      "上尉、中尉、少尉，由集团军或者其他有军官职务任免权的军级单位的正职首长批准授予。")
+    (prerequisites := ["首次授予军官军衔"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt17P1Lt2Scope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 17) "1" "少尉晋升中尉，大学专科以上毕业的为二年，其他为三年；")
+    "第 17 条第 1 款少尉晋升中尉平时晋级期限核验模型。"
+    "仅核对第 17 条第 1 款少尉晋升中尉分句；导语与项首由 nvArt17P1Mapping 完整逐字覆盖。"
+    [.art17PeacetimeLt2]
+
+@[legal_model] def nvArt17P1Lt2Mapping : LegalModel.EnumerationMapping nvArt17P1Lt2Scope :=
+  nvArt17P1Lt2Scope.mapSingleExplicit "少尉晋升中尉，大学专科以上毕业的为二年，其他为三年；" [.art17PeacetimeLt2]
+
+@[norm_projection] def nvArt17P1Lt2Projection : LegalModel.EnumerationProjection nvArt17P1Lt2Scope :=
+  nvArt17P1Lt2Mapping.statement .procedure "军官"
+    (decode := nvArt17P1Lt2Mapping.decodeExact "少尉晋升中尉，大学专科以上毕业的为二年，其他为三年"
+      "少尉晋升中尉，大学专科以上毕业的为二年，其他为三年；")
+    (prerequisites := ["平时军官军衔晋级"])
+    (proceduralTiming := some "平时")
+    (quantityConstraint := some "大学专科以上毕业的为二年，其他为三年")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt17P1FourYrScope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 17) "1" "中尉晋升上尉、上尉晋升少校、少校晋升中校、中校晋升上校、上校晋升大校各为四年；")
+    "第 17 条第 1 款中尉至大校五年阶平时四年晋级期限核验模型。"
+    "仅核对第 17 条第 1 款中尉至大校各为四年分句。"
+    [.art17PeacetimeFourYr]
+
+@[legal_model] def nvArt17P1FourYrMapping : LegalModel.EnumerationMapping nvArt17P1FourYrScope :=
+  nvArt17P1FourYrScope.mapSingleExplicit "中尉晋升上尉、上尉晋升少校、少校晋升中校、中校晋升上校、上校晋升大校各为四年；" [.art17PeacetimeFourYr]
+
+@[norm_projection] def nvArt17P1FourYrProjection : LegalModel.EnumerationProjection nvArt17P1FourYrScope :=
+  nvArt17P1FourYrMapping.statement .procedure "军官"
+    (decode := nvArt17P1FourYrMapping.decodeExact "中尉晋升上尉、上尉晋升少校、少校晋升中校、中校晋升上校、上校晋升大校各为四年"
+      "中尉晋升上尉、上尉晋升少校、少校晋升中校、中校晋升上校、上校晋升大校各为四年；")
+    (prerequisites := ["平时军官军衔晋级"])
+    (proceduralTiming := some "平时")
+    (quantityConstraint := some "各为四年")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt17P1SeniorColScope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 17) "1" "大校以上军衔晋级为选升，以军官所任职务、德才表现和对国防建设的贡献为依据；")
+    "第 17 条第 1 款大校以上军衔选升依据核验模型。"
+    "仅核对第 17 条第 1 款大校以上选升分句。"
+    [.art17PeacetimeSeniorCol]
+
+@[legal_model] def nvArt17P1SeniorColMapping : LegalModel.EnumerationMapping nvArt17P1SeniorColScope :=
+  nvArt17P1SeniorColScope.mapSingleExplicit "大校以上军衔晋级为选升，以军官所任职务、德才表现和对国防建设的贡献为依据；" [.art17PeacetimeSeniorCol]
+
+@[norm_projection] def nvArt17P1SeniorColProjection : LegalModel.EnumerationProjection nvArt17P1SeniorColScope :=
+  nvArt17P1SeniorColMapping.statement .procedure "大校以上军官"
+    (decode := nvArt17P1SeniorColMapping.decodeExact "军衔晋级为选升，以军官所任职务、德才表现和对国防建设的贡献为依据"
+      "大校以上军衔晋级为选升，以军官所任职务、德才表现和对国防建设的贡献为依据；")
+    (prerequisites := ["平时军官军衔晋级"])
+    (proceduralTiming := some "平时")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt17P1WartimeScope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 17) "1" "战时军官军衔晋级的期限可以缩短，具体办法由中央军事委员会根据战时情况规定。")
+    "第 17 条第 1 款第（二）项战时缩短晋级期限核验模型。"
+    "仅核对第 17 条第 1 款第（二）项正文。"
+    [.art17WartimeShortening]
+
+@[legal_model] def nvArt17P1WartimeMapping : LegalModel.EnumerationMapping nvArt17P1WartimeScope :=
+  nvArt17P1WartimeScope.mapSingleExplicit "战时军官军衔晋级的期限可以缩短，具体办法由中央军事委员会根据战时情况规定。" [.art17WartimeShortening]
+
+@[norm_projection] def nvArt17P1WartimeProjection : LegalModel.EnumerationProjection nvArt17P1WartimeScope :=
+  nvArt17P1WartimeMapping.statement .procedure "中央军事委员会"
+    (decode := nvArt17P1WartimeMapping.decodeExact "规定战时军官军衔晋级缩短期限的具体办法"
+      "战时军官军衔晋级的期限可以缩短，具体办法由中央军事委员会根据战时情况规定。")
+    (prerequisites := ["战时军官军衔晋级"])
+    (proceduralTiming := some "战时")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt17P2Projection : LegalModel.EnumerationProjection nvArt17P2Scope :=
+  nvArt17P2Mapping.statement .procedure "军官"
+    (decode := nvArt17P2Mapping.decodeExact "在院校学习的时间计算在军衔晋级的期限内"
+      "军官在院校学习的时间，计算在军衔晋级的期限内。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt18P1Projection : LegalModel.EnumerationProjection nvArt18P1Scope :=
+  nvArt18P1Mapping.statement .procedure "军官"
+    (decode := nvArt18P1Mapping.decodeExact "一般应当按照规定的期限逐级晋升军衔"
+      "军官军衔一般应当按照规定的期限逐级晋升。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt19P1Projection : LegalModel.EnumerationProjection nvArt19P1Scope :=
+  nvArt19P1Mapping.statement .procedure "军官"
+    (decode := nvArt19P1Mapping.decodeExact "因违犯军纪不够晋级条件的，延期晋级或者退出现役"
+      "军官军衔晋级的期限届满，因违犯军纪，按照中央军事委员会的有关规定不够晋级条件的，延期晋级或者退出现役。")
+    (prerequisites := ["军衔晋级期限届满", "因违犯军纪按照中央军事委员会有关规定不够晋级条件"])
+    (proceduralTiming := some "期限届满")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt20P1Projection : LegalModel.EnumerationProjection nvArt20P1Scope :=
+  nvArt20P1Mapping.statement .procedure "军官"
+    (decode := nvArt20P1Mapping.decodeExact "提前晋升至新任职务等级编制军衔的最低军衔"
+      "军官由于职务提升，其军衔低于新任职务等级编制军衔的最低军衔的，提前晋升至新任职务等级编制军衔的最低军衔。")
+    (prerequisites := ["由于职务提升", "其军衔低于新任职务等级编制军衔的最低军衔"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt21P1Projection : LegalModel.EnumerationProjection nvArt21P1Scope :=
+  nvArt21P1Mapping.statement .permission "军官"
+    (decode := nvArt21P1Mapping.decodeExact "其军衔可以提前晋级"
+      "军官在作战或者工作中建立突出功绩的，其军衔可以提前晋级。")
+    (prerequisites := ["在作战或者工作中建立突出功绩"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt22P1Projection : LegalModel.EnumerationProjection nvArt22P1Scope :=
+  nvArt22P1Mapping.statement .authority "中央军事委员会主席"
+    (decode := nvArt22P1Mapping.decodeExact "授予上将军衔"
+      "被决定任命为中央军事委员会副主席、委员职务的军官晋升为上将的，由中央军事委员会主席授予上将军衔。")
+    (prerequisites := ["被决定任命为中央军事委员会副主席、委员职务的军官晋升为上将"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt23P1DefaultScope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 23) "1" "本法第二十二条规定以外的军官军衔的晋级，按照军官职务的任免权限批准。")
+    "第 23 条第 1 款一般按职务任免权限批准晋级前句核验模型。"
+    "仅核对第 23 条第 1 款一般规则前句；转折导语与项标由 nvArt23P1Mapping 完整逐字覆盖。"
+    [.art23DefaultAppointAuthority]
+
+@[legal_model] def nvArt23P1DefaultMapping : LegalModel.EnumerationMapping nvArt23P1DefaultScope :=
+  nvArt23P1DefaultScope.mapSingleExplicit "本法第二十二条规定以外的军官军衔的晋级，按照军官职务的任免权限批准。" [.art23DefaultAppointAuthority]
+
+@[norm_projection] def nvArt23P1DefaultProjection : LegalModel.EnumerationProjection nvArt23P1DefaultScope :=
+  nvArt23P1DefaultMapping.statement .procedure "军官"
+    (decode := nvArt23P1DefaultMapping.decodeExact "按照军官职务的任免权限批准军衔晋级"
+      "本法第二十二条规定以外的军官军衔的晋级，按照军官职务的任免权限批准。")
+    (prerequisites := ["本法第二十二条规定以外的军官军衔的晋级"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt23P1Tier1Scope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 23) "1" "副师职（正旅职）军官晋升为大校的，专业技术军官晋升为大校、少将、中将的，由中央军事委员会主席批准；")
+    "第 23 条第 1 款第（一）项中央军委主席批准晋级特别规则核验模型。"
+    "仅核对第 23 条第 1 款第（一）项正文。"
+    [.art23Tier1CmcChair]
+
+@[legal_model] def nvArt23P1Tier1Mapping : LegalModel.EnumerationMapping nvArt23P1Tier1Scope :=
+  nvArt23P1Tier1Scope.mapSingleExplicit "副师职（正旅职）军官晋升为大校的，专业技术军官晋升为大校、少将、中将的，由中央军事委员会主席批准；" [.art23Tier1CmcChair]
+
+@[norm_projection] def nvArt23P1Tier1Projection : LegalModel.EnumerationProjection nvArt23P1Tier1Scope :=
+  nvArt23P1Tier1Mapping.statement .authority "中央军事委员会主席"
+    (decode := nvArt23P1Tier1Mapping.decodeExact "批准副师职（正旅职）军官晋升为大校，专业技术军官晋升为大校、少将、中将"
+      "副师职（正旅职）军官晋升为大校的，专业技术军官晋升为大校、少将、中将的，由中央军事委员会主席批准；")
+    (prerequisites := ["副师职（正旅职）军官晋升为大校", "专业技术军官晋升为大校、少将、中将"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt23P1Tier2Scope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 23) "1" "专业技术军官晋升为上校的，由人民解放军各总部、大军区、军兵种或者其他相当于大军区级单位的正职首长批准；")
+    "第 23 条第 1 款第（二）项大军区级单位正职首长批准专业技术上校晋级核验模型。"
+    "仅核对第 23 条第 1 款第（二）项正文。"
+    [.art23Tier2TheaterChief]
+
+@[legal_model] def nvArt23P1Tier2Mapping : LegalModel.EnumerationMapping nvArt23P1Tier2Scope :=
+  nvArt23P1Tier2Scope.mapSingleExplicit "专业技术军官晋升为上校的，由人民解放军各总部、大军区、军兵种或者其他相当于大军区级单位的正职首长批准；" [.art23Tier2TheaterChief]
+
+@[norm_projection] def nvArt23P1Tier2Projection : LegalModel.EnumerationProjection nvArt23P1Tier2Scope :=
+  nvArt23P1Tier2Mapping.statement .authority "人民解放军各总部、大军区、军兵种或者其他相当于大军区级单位的正职首长"
+    (decode := nvArt23P1Tier2Mapping.decodeExact "批准专业技术军官晋升为上校"
+      "专业技术军官晋升为上校的，由人民解放军各总部、大军区、军兵种或者其他相当于大军区级单位的正职首长批准；")
+    (prerequisites := ["专业技术军官晋升为上校"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt23P1Tier3Scope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 23) "1" "副营职军官晋升为少校的，专业技术军官晋升为少校、中校的，由集团军或者其他有军官职务任免权的军级单位的正职首长批准。")
+    "第 23 条第 1 款第（三）项军级单位正职首长批准晋级特别规则核验模型。"
+    "仅核对第 23 条第 1 款第（三）项正文。"
+    [.art23Tier3CorpsChief]
+
+@[legal_model] def nvArt23P1Tier3Mapping : LegalModel.EnumerationMapping nvArt23P1Tier3Scope :=
+  nvArt23P1Tier3Scope.mapSingleExplicit "副营职军官晋升为少校的，专业技术军官晋升为少校、中校的，由集团军或者其他有军官职务任免权的军级单位的正职首长批准。" [.art23Tier3CorpsChief]
+
+@[norm_projection] def nvArt23P1Tier3Projection : LegalModel.EnumerationProjection nvArt23P1Tier3Scope :=
+  nvArt23P1Tier3Mapping.statement .authority "集团军或者其他有军官职务任免权的军级单位的正职首长"
+    (decode := nvArt23P1Tier3Mapping.decodeExact "批准副营职军官晋升为少校，专业技术军官晋升为少校、中校"
+      "副营职军官晋升为少校的，专业技术军官晋升为少校、中校的，由集团军或者其他有军官职务任免权的军级单位的正职首长批准。")
+    (prerequisites := ["副营职军官晋升为少校", "专业技术军官晋升为少校、中校"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt24P1AdjustScope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 24) "1" "军官因不胜任现任职务被调任下级职务，其军衔高于新任职务等级编制军衔的最高军衔的，应当调整至新任职务等级编制军衔的最高军衔。")
+    "第 24 条第 1 款不胜任调任下级职务时调整军衔前句核验模型。"
+    "仅核对第 24 条第 1 款军衔调整义务前句。"
+    [.art24IncompetentAdjustment]
+
+@[legal_model] def nvArt24P1AdjustMapping : LegalModel.EnumerationMapping nvArt24P1AdjustScope :=
+  nvArt24P1AdjustScope.mapSingleExplicit "军官因不胜任现任职务被调任下级职务，其军衔高于新任职务等级编制军衔的最高军衔的，应当调整至新任职务等级编制军衔的最高军衔。" [.art24IncompetentAdjustment]
+
+@[norm_projection] def nvArt24P1AdjustProjection : LegalModel.EnumerationProjection nvArt24P1AdjustScope :=
+  nvArt24P1AdjustMapping.statement .duty "军官"
+    (decode := nvArt24P1AdjustMapping.decodeExact "应当调整至新任职务等级编制军衔的最高军衔"
+      "军官因不胜任现任职务被调任下级职务，其军衔高于新任职务等级编制军衔的最高军衔的，应当调整至新任职务等级编制军衔的最高军衔。")
+    (prerequisites := ["因不胜任现任职务被调任下级职务", "其军衔高于新任职务等级编制军衔的最高军衔"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt24P1AuthScope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 24) "1" "调整军衔的批准权限与其原军衔的批准权限相同。")
+    "第 24 条第 1 款调整军衔批准权限后句核验模型。"
+    "仅核对第 24 条第 1 款批准权限转致后句。"
+    [.art24AdjustmentAuthority]
+
+@[legal_model] def nvArt24P1AuthMapping : LegalModel.EnumerationMapping nvArt24P1AuthScope :=
+  nvArt24P1AuthScope.mapSingleExplicit "调整军衔的批准权限与其原军衔的批准权限相同。" [.art24AdjustmentAuthority]
+
+@[norm_projection] def nvArt24P1AuthProjection : LegalModel.EnumerationProjection nvArt24P1AuthScope :=
+  nvArt24P1AuthMapping.statement .procedure "批准机关"
+    (decode := nvArt24P1AuthMapping.decodeExact "调整军衔的批准权限与其原军衔的批准权限相同"
+      "调整军衔的批准权限与其原军衔的批准权限相同。")
+    (prerequisites := ["调整军衔"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt25P1DemoteScope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 25) "1" "军官违犯军纪的，按照中央军事委员会的有关规定，可以给予军衔降级处分。")
+    "第 25 条第 1 款违犯军纪给予军衔降级处分前句核验模型。"
+    "仅核对第 25 条第 1 款降级处分前句。"
+    [.art25DisciplinaryDemotion]
+
+@[legal_model] def nvArt25P1DemoteMapping : LegalModel.EnumerationMapping nvArt25P1DemoteScope :=
+  nvArt25P1DemoteScope.mapSingleExplicit "军官违犯军纪的，按照中央军事委员会的有关规定，可以给予军衔降级处分。" [.art25DisciplinaryDemotion]
+
+@[norm_projection] def nvArt25P1DemoteProjection : LegalModel.EnumerationProjection nvArt25P1DemoteScope :=
+  nvArt25P1DemoteMapping.statement .permission "有权批准军衔降级的机关"
+    (decode := nvArt25P1DemoteMapping.decodeExact "给予军衔降级处分"
+      "军官违犯军纪的，按照中央军事委员会的有关规定，可以给予军衔降级处分。")
+    (prerequisites := ["军官违犯军纪", "按照中央军事委员会的有关规定"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt25P1AuthScope : LegalModel (List LifecycleSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 25) "1" "军衔降级的批准权限与首次批准授予该级军衔的权限相同。")
+    "第 25 条第 1 款军衔降级批准权限后句核验模型。"
+    "仅核对第 25 条第 1 款降级批准权限后句。"
+    [.art25DemotionAuthority]
+
+@[legal_model] def nvArt25P1AuthMapping : LegalModel.EnumerationMapping nvArt25P1AuthScope :=
+  nvArt25P1AuthScope.mapSingleExplicit "军衔降级的批准权限与首次批准授予该级军衔的权限相同。" [.art25DemotionAuthority]
+
+@[norm_projection] def nvArt25P1AuthProjection : LegalModel.EnumerationProjection nvArt25P1AuthScope :=
+  nvArt25P1AuthMapping.statement .procedure "军衔降级的批准机关"
+    (decode := nvArt25P1AuthMapping.decodeExact "批准权限与首次批准授予该级军衔的权限相同"
+      "军衔降级的批准权限与首次批准授予该级军衔的权限相同。")
+    (prerequisites := ["给予军衔降级处分"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt25P2Projection : LegalModel.EnumerationProjection nvArt25P2Scope :=
+  nvArt25P2Mapping.statement .exemption "少尉军官"
+    (decode := nvArt25P2Mapping.decodeExact "不适用军衔降级"
+      "军官军衔降级不适用于少尉军官。")
+    (prerequisites := ["军官军衔降级"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt26P1Projection : LegalModel.EnumerationProjection nvArt26P1Scope :=
+  nvArt26P1Mapping.statement .procedure "被军衔降级的军官"
+    (decode := nvArt26P1Mapping.decodeExact "军衔晋级期限按照降级后的军衔等级重新计算"
+      "军官军衔降级的，其军衔晋级的期限按照降级后的军衔等级重新计算。")
+    (prerequisites := ["军官军衔降级"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt26P2Projection : LegalModel.EnumerationProjection nvArt26P2Scope :=
+  nvArt26P2Mapping.statement .permission "有权批准军衔晋级的机关"
+    (decode := nvArt26P2Mapping.decodeExact "缩短军衔晋级期限"
+      "军官受军衔降级处分后，对所犯错误已经改正并在作战或者工作中有显著成绩的，其军衔晋级的期限可以缩短。")
+    (prerequisites := ["军官受军衔降级处分后", "对所犯错误已经改正", "在作战或者工作中有显著成绩"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt29P1Projection : LegalModel.EnumerationProjection nvArt29P1Scope :=
+  nvArt29P1Mapping.statement .authority "中央军事委员会"
+    (decode := nvArt29P1Mapping.decodeExact "颁布军官军衔的肩章、符号式样和佩带办法"
+      "军官军衔的肩章、符号式样和佩带办法，由中央军事委员会颁布。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt30P1Projection : LegalModel.EnumerationProjection nvArt30P1Scope :=
+  nvArt30P1Mapping.statement .duty "军官"
+    (decode := nvArt30P1Mapping.decodeExact "佩带的肩章、符号必须与其军衔相符"
+      "军官佩带的肩章、符号必须与其军衔相符。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt31P1Projection : LegalModel.EnumerationProjection nvArt31P1Scope :=
+  nvArt31P1Mapping.statement .other "预备役军官"
+    (decode := nvArt31P1Mapping.decodeExact "军衔制度另行规定"
+      "预备役军官军衔制度，另行规定。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt32P1Projection : LegalModel.EnumerationProjection nvArt32P1Scope :=
+  nvArt32P1Mapping.statement .authority "国务院和中央军事委员会"
+    (decode := nvArt32P1Mapping.decodeExact "规定士兵军衔制度"
+      "士兵军衔制度，由国务院和中央军事委员会规定。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt33P1Projection : LegalModel.EnumerationProjection nvArt33P1Scope :=
+  nvArt33P1Mapping.statement .authority "国务院和中央军事委员会"
+    (decode := nvArt33P1Mapping.decodeExact "规定中国人民武装警察部队实行警衔制度的具体办法"
+      "中国人民武装警察部队实行警衔制度，具体办法由国务院和中央军事委员会规定。")
+    (prerequisites := ["中国人民武装警察部队实行警衔制度"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt34P1Projection : LegalModel.EnumerationProjection nvArt34P1Scope :=
+  nvArt34P1Mapping.statement .procedure "人民解放军总参谋部、总政治部"
+    (decode := nvArt34P1Mapping.decodeExact "根据本条例制定实施办法，报中央军事委员会批准后施行"
+      "人民解放军总参谋部、总政治部根据本条例制定实施办法，报中央军事委员会批准后施行。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt35P1Projection : LegalModel.EnumerationProjection nvArt35P1Scope :=
+  nvArt35P1Mapping.statement .effect "本条例"
+    (decode := nvArt35P1Mapping.decodeExact "自公布之日起施行"
+      "本条例自公布之日起施行。")
+    (proceduralTiming := some "自公布之日起")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
 end CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle

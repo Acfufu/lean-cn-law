@@ -1234,4 +1234,294 @@ theorem art12_tech_band_triple_overlap_and_no_shangjiang (r : OfficerRank) :
 @[legal_model] def nvArt12P4Mapping : LegalModel.EnumerationMapping nvArt12P4Scope :=
   nvArt12P4Scope.mapSingle "初级专业技术职务：中校至少尉。"
 
+/-! ## 逐条原文—规则类型化核验投影（第 1 至 12 条，共 33 条规范） -/
+
+/-- 第 7、8 条分句与前缀细项核验分类。 -/
+@[legal_model, legal_non_action] inductive GradesSubClause where
+  | art7TierLead
+  | art8CategoryLead
+  | art8NavyAirPrefix
+  | art8TechRanksAndPrefix
+  deriving DecidableEq, Repr
+
+@[norm_projection] def nvArt1P1Projection : LegalModel.EnumerationProjection nvArt1P1Scope :=
+  nvArt1P1Mapping.statement .purpose "国家"
+    (decode := nvArt1P1Mapping.decodeExact "根据宪法和兵役法有关规定制定本条例"
+      "根据《中华人民共和国宪法》和《中华人民共和国兵役法》的有关规定，制定本条例。")
+    (territorialScope := some "中国人民解放军军官军衔")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt2P1Projection : LegalModel.EnumerationProjection nvArt2P1Scope :=
+  nvArt2P1Mapping.statement .purpose "中国人民解放军"
+    (decode := nvArt2P1Mapping.decodeExact "实行军官军衔制度以加强革命化、现代化、正规化建设，有利于指挥管理，增强军官责任心和荣誉感"
+      "为加强中国人民解放军的革命化、现代化、正规化建设，有利于军队的指挥和管理，增强军官的责任心和荣誉感，实行军官军衔制度。")
+    (territorialScope := some "中国人民解放军军官")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt3P1Projection : LegalModel.EnumerationProjection nvArt3P1Scope :=
+  nvArt3P1Mapping.statement .composition "军官军衔"
+    (decode := nvArt3P1Mapping.decodeExact "是区分军官等级、表明军官身份的称号、标志和国家给予军官的荣誉"
+      "军官军衔是区分军官等级、表明军官身份的称号、标志和国家给予军官的荣誉。")
+    (territorialScope := some "中国人民解放军军官")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt4P1Projection : LegalModel.EnumerationProjection nvArt4P1Scope :=
+  nvArt4P1Mapping.statement .composition "军官军衔"
+    (decode := nvArt4P1Mapping.decodeExact "按照军官的服役性质分为现役军官军衔和预备役军官军衔"
+      "军官军衔按照军官的服役性质分为现役军官军衔和预备役军官军衔。")
+    (territorialScope := some "中国人民解放军军官")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt5P1Projection : LegalModel.EnumerationProjection nvArt5P1Scope :=
+  nvArt5P1Mapping.statement .composition "军官"
+    (decode := nvArt5P1Mapping.decodeExact "军衔高的军官对军衔低的军官，军衔高的为上级；当军衔高的军官在职务上隶属于军衔低的军官时，职务高的为上级"
+      "军衔高的军官对军衔低的军官，军衔高的为上级。当军衔高的军官在职务上隶属于军衔低的军官时，职务高的为上级。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt6P1Projection : LegalModel.EnumerationProjection nvArt6P1Scope :=
+  nvArt6P1Mapping.statement .procedure "现役军官"
+    (decode := nvArt6P1Mapping.decodeExact "转入预备役的，在其军衔前冠以“预备役”；退役的，其军衔予以保留，在其军衔前冠以“退役”"
+      "现役军官转入预备役的，在其军衔前冠以“预备役”。现役军官退役的，其军衔予以保留，在其军衔前冠以“退役”。")
+    (prerequisites := ["现役军官转入预备役或退役"])
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt7P1LeadScope : LegalModel (List GradesSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 7) "1" "军官军衔设下列三等十级：")
+    "第 7 条第 1 款三等十级总领句核验模型。"
+    "仅核对第 7 条第 1 款总领句；第（一）至（三）项原文由 nvArt7P1Mapping 完整逐字覆盖。"
+    [.art7TierLead]
+
+@[legal_model] def nvArt7P1LeadMapping : LegalModel.EnumerationMapping nvArt7P1LeadScope :=
+  nvArt7P1LeadScope.mapSingleExplicit "军官军衔设下列三等十级：" [.art7TierLead]
+
+@[norm_projection] def nvArt7P1LeadProjection : LegalModel.EnumerationProjection nvArt7P1LeadScope :=
+  nvArt7P1LeadMapping.statement .composition "军官军衔"
+    (decode := nvArt7P1LeadMapping.decodeExact
+      "设三等十级：将官（上将、中将、少将）、校官（大校、上校、中校、少校）、尉官（上尉、中尉、少尉）"
+      "军官军衔设下列三等十级：")
+    (quantityConstraint := some "三等十级")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt8P1LeadScope : LegalModel (List GradesSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 8) "1" "军官军衔依照下列规定区分：")
+    "第 8 条第 1 款军官军衔区分总领句核验模型。"
+    "仅核对第 8 条第 1 款总领句；第（一）项原文由 nvArt8P1Mapping 完整逐字覆盖。"
+    [.art8CategoryLead]
+
+@[legal_model] def nvArt8P1LeadMapping : LegalModel.EnumerationMapping nvArt8P1LeadScope :=
+  nvArt8P1LeadScope.mapSingleExplicit "军官军衔依照下列规定区分：" [.art8CategoryLead]
+
+@[norm_projection] def nvArt8P1LeadProjection : LegalModel.EnumerationProjection nvArt8P1LeadScope :=
+  nvArt8P1LeadMapping.statement .composition "军事、政治、后勤军官"
+    (decode := nvArt8P1LeadMapping.decodeExact
+      "军衔区分为：上将、中将、少将，大校、上校、中校、少校，上尉、中尉、少尉"
+      "军官军衔依照下列规定区分：")
+    (territorialScope := some "军事、政治、后勤军官")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt8P2NavyAirScope : LegalModel (List GradesSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 8) "2" "海军、空军军官在军衔前分别冠以“海军”、“空军”。")
+    "第 8 条第 2 款海军、空军军官冠名规则核验模型。"
+    "仅核对第 8 条第 2 款海军、空军军官冠名前句。"
+    [.art8NavyAirPrefix]
+
+@[legal_model] def nvArt8P2NavyAirMapping : LegalModel.EnumerationMapping nvArt8P2NavyAirScope :=
+  nvArt8P2NavyAirScope.mapSingleExplicit "海军、空军军官在军衔前分别冠以“海军”、“空军”。" [.art8NavyAirPrefix]
+
+@[norm_projection] def nvArt8P2NavyAirProjection : LegalModel.EnumerationProjection nvArt8P2NavyAirScope :=
+  nvArt8P2NavyAirMapping.statement .composition "海军、空军军官"
+    (decode := nvArt8P2NavyAirMapping.decodeExact "在军衔前分别冠以“海军”、“空军”"
+      "海军、空军军官在军衔前分别冠以“海军”、“空军”。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[legal_model] def nvArt8P2TechScope : LegalModel (List GradesSubClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_012", "1994-05-12"⟩ (.ordinary 8) "2" "专业技术军官：中将、少将，大校、上校、中校、少校，上尉、中尉、少尉。在军衔前冠以“专业技术”。")
+    "第 8 条第 2 款专业技术军官九级范围与冠名规则核验模型。"
+    "仅核对第 8 条第 2 款专业技术军官项正文。"
+    [.art8TechRanksAndPrefix]
+
+@[legal_model] def nvArt8P2TechMapping : LegalModel.EnumerationMapping nvArt8P2TechScope :=
+  nvArt8P2TechScope.mapSingleExplicit "专业技术军官：中将、少将，大校、上校、中校、少校，上尉、中尉、少尉。在军衔前冠以“专业技术”。" [.art8TechRanksAndPrefix]
+
+@[norm_projection] def nvArt8P2TechProjection : LegalModel.EnumerationProjection nvArt8P2TechScope :=
+  nvArt8P2TechMapping.statement .composition "专业技术军官"
+    (decode := nvArt8P2TechMapping.decodeExact "军衔为中将、少将，大校、上校、中校、少校，上尉、中尉、少尉；在军衔前冠以“专业技术”"
+      "专业技术军官：中将、少将，大校、上校、中校、少校，上尉、中尉、少尉。在军衔前冠以“专业技术”。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt9P1Projection : LegalModel.EnumerationProjection nvArt9P1Scope :=
+  nvArt9P1Mapping.statement .other "人民解放军"
+    (decode := nvArt9P1Mapping.decodeExact "实行军官职务等级编制军衔"
+      "人民解放军实行军官职务等级编制军衔。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt10P1Projection : LegalModel.EnumerationProjection nvArt10P1Scope :=
+  nvArt10P1Mapping.statement .authority "中华人民共和国中央军事委员会"
+    (decode := nvArt10P1Mapping.decodeExact "领导全国武装力量；实行主席负责制；主席不授予军衔"
+      "中华人民共和国中央军事委员会领导全国武装力量。中央军事委员会实行主席负责制。中央军事委员会主席不授予军衔。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt10P2Projection : LegalModel.EnumerationProjection nvArt10P2Scope :=
+  nvArt10P2Mapping.statement .composition "中央军事委员会副主席"
+    (decode := nvArt10P2Mapping.decodeExact "职务等级编制军衔为上将"
+      "中央军事委员会副主席的职务等级编制军衔为上将。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt10P3Projection : LegalModel.EnumerationProjection nvArt10P3Scope :=
+  nvArt10P3Mapping.statement .composition "中央军事委员会委员"
+    (decode := nvArt10P3Mapping.decodeExact "职务等级编制军衔为上将"
+      "中央军事委员会委员的职务等级编制军衔为上将。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P1Projection : LegalModel.EnumerationProjection nvArt11P1Scope :=
+  nvArt11P1Mapping.statement .composition "军事、政治、后勤军官"
+    (decode := nvArt11P1Mapping.decodeExact "实行职务等级编制军衔"
+      "军事、政治、后勤军官实行下列职务等级编制军衔：")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P2Projection : LegalModel.EnumerationProjection nvArt11P2Scope :=
+  nvArt11P2Mapping.statement .composition "人民解放军总参谋长、总政治部主任"
+    (decode := nvArt11P2Mapping.decodeExact "职务等级编制军衔为上将"
+      "人民解放军总参谋长、总政治部主任：上将；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P3Projection : LegalModel.EnumerationProjection nvArt11P3Scope :=
+  nvArt11P3Mapping.statement .composition "正大军区职军官"
+    (decode := nvArt11P3Mapping.decodeExact "职务等级编制军衔为上将、中将"
+      "正大军区职：上将、中将；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P4Projection : LegalModel.EnumerationProjection nvArt11P4Scope :=
+  nvArt11P4Mapping.statement .composition "副大军区职军官"
+    (decode := nvArt11P4Mapping.decodeExact "职务等级编制军衔为中将、少将"
+      "副大军区职：中将、少将；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P5Projection : LegalModel.EnumerationProjection nvArt11P5Scope :=
+  nvArt11P5Mapping.statement .composition "正军职军官"
+    (decode := nvArt11P5Mapping.decodeExact "职务等级编制军衔为少将、中将"
+      "正军职：少将、中将；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P6Projection : LegalModel.EnumerationProjection nvArt11P6Scope :=
+  nvArt11P6Mapping.statement .composition "副军职军官"
+    (decode := nvArt11P6Mapping.decodeExact "职务等级编制军衔为少将、大校"
+      "副军职：少将、大校；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P7Projection : LegalModel.EnumerationProjection nvArt11P7Scope :=
+  nvArt11P7Mapping.statement .composition "正师职军官"
+    (decode := nvArt11P7Mapping.decodeExact "职务等级编制军衔为大校、少将"
+      "正师职：大校、少将；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P8Projection : LegalModel.EnumerationProjection nvArt11P8Scope :=
+  nvArt11P8Mapping.statement .composition "副师职（正旅职）军官"
+    (decode := nvArt11P8Mapping.decodeExact "职务等级编制军衔为上校、大校"
+      "副师职（正旅职）：上校、大校；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P9Projection : LegalModel.EnumerationProjection nvArt11P9Scope :=
+  nvArt11P9Mapping.statement .composition "正团职（副旅职）军官"
+    (decode := nvArt11P9Mapping.decodeExact "职务等级编制军衔为上校、中校"
+      "正团职（副旅职）：上校、中校；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P10Projection : LegalModel.EnumerationProjection nvArt11P10Scope :=
+  nvArt11P10Mapping.statement .composition "副团职军官"
+    (decode := nvArt11P10Mapping.decodeExact "职务等级编制军衔为中校、少校"
+      "副团职：中校、少校；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P11Projection : LegalModel.EnumerationProjection nvArt11P11Scope :=
+  nvArt11P11Mapping.statement .composition "正营职军官"
+    (decode := nvArt11P11Mapping.decodeExact "职务等级编制军衔为少校、中校"
+      "正营职：少校、中校；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P12Projection : LegalModel.EnumerationProjection nvArt11P12Scope :=
+  nvArt11P12Mapping.statement .composition "副营职军官"
+    (decode := nvArt11P12Mapping.decodeExact "职务等级编制军衔为上尉、少校"
+      "副营职：上尉、少校；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P13Projection : LegalModel.EnumerationProjection nvArt11P13Scope :=
+  nvArt11P13Mapping.statement .composition "正连职军官"
+    (decode := nvArt11P13Mapping.decodeExact "职务等级编制军衔为上尉、中尉"
+      "正连职：上尉、中尉；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P14Projection : LegalModel.EnumerationProjection nvArt11P14Scope :=
+  nvArt11P14Mapping.statement .composition "副连职军官"
+    (decode := nvArt11P14Mapping.decodeExact "职务等级编制军衔为中尉、上尉"
+      "副连职：中尉、上尉；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt11P15Projection : LegalModel.EnumerationProjection nvArt11P15Scope :=
+  nvArt11P15Mapping.statement .composition "排职军官"
+    (decode := nvArt11P15Mapping.decodeExact "职务等级编制军衔为少尉、中尉"
+      "排职：少尉、中尉。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt12P1Projection : LegalModel.EnumerationProjection nvArt12P1Scope :=
+  nvArt12P1Mapping.statement .composition "专业技术军官"
+    (decode := nvArt12P1Mapping.decodeExact "实行职务等级编制军衔"
+      "专业技术军官实行下列职务等级编制军衔：")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt12P2Projection : LegalModel.EnumerationProjection nvArt12P2Scope :=
+  nvArt12P2Mapping.statement .composition "高级专业技术职务军官"
+    (decode := nvArt12P2Mapping.decodeExact "职务等级编制军衔为中将至少校"
+      "高级专业技术职务：中将至少校；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt12P3Projection : LegalModel.EnumerationProjection nvArt12P3Scope :=
+  nvArt12P3Mapping.statement .composition "中级专业技术职务军官"
+    (decode := nvArt12P3Mapping.decodeExact "职务等级编制军衔为大校至上尉"
+      "中级专业技术职务：大校至上尉；")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
+@[norm_projection] def nvArt12P4Projection : LegalModel.EnumerationProjection nvArt12P4Scope :=
+  nvArt12P4Mapping.statement .composition "初级专业技术职务军官"
+    (decode := nvArt12P4Mapping.decodeExact "职务等级编制军衔为中校至少尉"
+      "初级专业技术职务：中校至少尉。")
+    (variants := [(fun _ => "非本款规定事项", none)])
+    (wrongActors := ["非规定主体"])
+
 end CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerGradesAndPosts
