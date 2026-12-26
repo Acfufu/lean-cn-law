@@ -21,5 +21,15 @@
   {"law_id": "cn_03_015", "article": "56", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingSanctions", "theorem": "CnLaw.Semantics.BiddingSanctions.art56Fixed_iff"},
   {"law_id": "cn_03_015", "article": "57", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingSanctions", "theorem": "CnLaw.Semantics.BiddingSanctions.art57_iff"},
   {"law_id": "cn_03_015", "article": "59", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingSanctions", "theorem": "CnLaw.Semantics.BiddingSanctions.art59_iff"},
-  {"law_id": "cn_03_015", "article": "60", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingSanctions", "theorem": "CnLaw.Semantics.BiddingSanctions.art60Ban_iff"}
+  {"law_id": "cn_03_015", "article": "60", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingSanctions", "theorem": "CnLaw.Semantics.BiddingSanctions.art60Ban_iff"},
+  {"law_id": "cn_03_015", "article": "43", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingNegotiation", "theorem": "CnLaw.Semantics.BiddingNegotiation.breach_iff"},
+  {"law_id": "cn_03_015", "article": "55", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingNegotiation", "theorem": "CnLaw.Semantics.BiddingNegotiation.discipline_iff"},
+  {"law_id": "cn_03_015", "article": "55", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingNegotiation", "theorem": "CnLaw.Semantics.BiddingNegotiation.impact_controls_invalidity"},
+  {"law_id": "cn_03_015", "article": "64", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingNegotiation", "theorem": "CnLaw.Semantics.BiddingNegotiation.recovery_iff"},
+  {"law_id": "cn_03_015", "article": "64", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingNegotiation", "theorem": "CnLaw.Semantics.BiddingNegotiation.fulfillment_iff"},
+  {"law_id": "cn_03_015", "article": "64", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingNegotiation", "theorem": "CnLaw.Semantics.BiddingNegotiation.unresolved_recovery"},
+  {"law_id": "cn_03_015", "article": "43", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingNegotiation", "theorem": "CnLaw.Semantics.BiddingNegotiation.breach_negated_iff"},
+  {"law_id": "cn_03_015", "article": "55", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingNegotiation", "theorem": "CnLaw.Semantics.BiddingNegotiation.consequences_eq"},
+  {"law_id": "cn_03_015", "article": "64", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingNegotiation", "theorem": "CnLaw.Semantics.BiddingNegotiation.recovery_eq"},
+  {"law_id": "cn_03_015", "article": "64", "module": "CnLaw.Semantics.Economic.MarketDuties.BiddingNegotiation", "theorem": "CnLaw.Semantics.BiddingNegotiation.fulfillment_negated_iff"}
 ]

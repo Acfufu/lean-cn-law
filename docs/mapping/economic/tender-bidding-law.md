@@ -2,7 +2,7 @@
 
 模块 `CnLaw.Semantics.Economic.MarketDuties.BiddingPeriods`、`CnLaw.Semantics.Economic.MarketDuties.BiddingSanctions`，命名空间 `CnLaw.Semantics.BiddingPeriods`、`CnLaw.Semantics.BiddingSanctions`。
 
-《中华人民共和国招标投标法》（2017 年 12 月 27 日修正，2017 年 12 月 28 日施行）的第 17、23、24、28、34、45、46、47、49、50、51、53、54、56、57、59、60 条，见 `CnLaw/Semantics/Economic/MarketDuties/BiddingPeriods.lean` 与 `BiddingSanctions.lean`。法条原文核对[北京市审计局转载的官方全文](https://sjj.beijing.gov.cn/zwxx/zcwj/xflfg/202611/t20261103_4930572.html)与固定镜像。语料 `corpus/tender_bidding_law.md` 全文收录 68 条；本专题只对下列两个模块所列条文作规则核验，其余条文未作形式化登记。
+《中华人民共和国招标投标法》（2017 年 12 月 27 日修正，2017 年 12 月 28 日施行）的第 17、23、24、28、34、45、46、47、49、50、51、53、54、56、57、59、60 条，见 `CnLaw/Semantics/Economic/MarketDuties/BiddingPeriods.lean` 与 `BiddingSanctions.lean`。法条原文核对[北京市审计局转载的官方全文](https://sjj.beijing.gov.cn/zwxx/zcwj/xflfg/202611/t20261103_4930572.html)与固定镜像。语料 `corpus/tender_bidding_law.md` 全文收录 68 条；前两个模块的范围如下，另见文末第 43、55、64 条。
 
 **覆盖范围。** `BiddingPeriods` 覆盖第 17、23、24、28、34、45、46、47 条的期间、三家门槛的阶段计数、时序与同日检查；`BiddingSanctions` 覆盖第 49、50、51、53、54、56、57、59、60 条的罚款区间、比例与资格限制，金额以整数“分”计，比例以交叉相乘精确比较。第 52 条由既有罚款模块覆盖，第 48、58 条已有审计缺陷定理，本专题不重复建模。“情节严重”等不确定概念由外部事实认定。全文 68 条不表示全部条文均已登记；无关条文、招标投标程序的其他阶段以及个案裁量不在本专题内。
 
@@ -42,4 +42,29 @@
 
 第 49 条（规避招标）、第 50 条（招标代理机构泄露应当保密的情况和资料或与招标人、投标人串通）、第 51 条（限制排斥潜在投标人）、第 53 条（串通投标或行贿谋取中标）、第 54 条（弄虚作假骗取中标）、第 56 条（评标委员会成员及参加评标的有关工作人员违法）、第 57 条（招标人在推荐候选人之外定标或全部投标被否决后自行定标）、第 59 条（招标人与中标人不按招投标文件订立合同或订立背离实质性内容协议）、第 60 条（中标人不履行或不按合同履行义务，情节严重取消二年至五年投标资格，不可抗力除外）的定额罚款区间（第 50、51、56 条）、按项目合同金额或中标项目金额计算的千分之五至千分之十比例罚款（第 49、53、54、57、59 条）、资格限制年限（第 50、53、54、60 条）与责任人员罚款比例（第 50、53、54 条），均由 `art49_iff`、`art50Fixed_iff`、`art51Fixed_iff`、`art53_iff`、`art54_iff`、`art56Fixed_iff`、`art57_iff`、`art59_iff`、`art60Ban_iff` 等定理刻画。端点、零基数、区间外与资格年限边界另有对应 `*_edges` 定理；不确定法律概念与处罚裁量由外部认定。
 
-**边界。** 本专题只判法定期间、门槛、次序、金额与比例条件，不判断个案节假日、送达在途、招标人内部审批、评标实体内容或证据真实性；外部事实以布尔或数值输入核定。
+**边界。** 前两个模块只判法定期间、门槛、次序、金额与比例条件，不判断个案节假日、送达在途、招标人内部审批、评标实体内容或证据真实性；外部事实以布尔或数值输入核定。
+
+### 定标前谈判何时导致中标无效？
+
+模块 `CnLaw.Semantics.Economic.MarketDuties.BiddingNegotiation`，命名空间 `CnLaw.Semantics.BiddingNegotiation`。
+
+据[法律全文](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_1f79dd79321441a0831f3aed697b4535.html)第 68 条，本法自 2000 年 1 月 1 日起施行。[2017 年 12 月 27 日修正决定](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=63557)自次日起施行。设同一项目适用下列规定，招标人在确定中标人前与投标人谈判价格。
+
+| 条款 | 判断与边界 | Lean 定理 |
+| --- | --- | --- |
+| 第 43 条 | 禁令也涵盖投标方案或其他实质性事项。自愿招标仍受禁令约束。确实同时不属“前”，记录精度不足则先后待核。 | `CnLaw.Semantics.BiddingNegotiation.breach_iff` |
+| 第 43 条 | 谈判发生在定标同时或之后、招标人与投标人未谈判、谈判未涉及实质事项，任一情形属实即排除违反禁令。其余未能确认违反的情形待核。 | `CnLaw.Semantics.BiddingNegotiation.breach_negated_iff` |
+| 第 55 条第 1 款 | 依法必须招标时，这一违法行为触发警告。对单位直接负责的主管人员和其他直接责任人员依法给予处分，处分种类另定。抽取条件只列谈判事项，模型依第 43 条另判违法。 | `CnLaw.Semantics.BiddingNegotiation.discipline_iff` |
+| 第 55 条第 2 款 | 满足前款项目和行为条件后，只有影响中标结果才由本款导致中标无效。确认没有影响仍须警告。 | `CnLaw.Semantics.BiddingNegotiation.impact_controls_invalidity` |
+| 第 55 条 | 警告、处分和无效共用必须招标及违法谈判要件。处分另查个人责任，无效另查影响。待核事项不自动作否。 | `CnLaw.Semantics.BiddingNegotiation.consequences_eq` |
+| 第 64 条 | 两种根据触发本条义务都以依法必须招标为前提。已确定为自愿招标时，即使影响待核，也排除本条义务。 | `CnLaw.Semantics.BiddingNegotiation.recovery_eq` |
+| 第 64 条 | 必须招标项目依第 55 条中标无效，或另因违反本法导致中标无效，均触发处理义务。 | `CnLaw.Semantics.BiddingNegotiation.recovery_iff` |
+| 第 64 条 | 必须招标项目已确认违反谈判禁令，已排除其他无效根据但结果影响待核时，处理义务待核。 | `CnLaw.Semantics.BiddingNegotiation.unresolved_recovery` |
+| 第 64 条 | 触发后可从其余投标人中依法另选符合中标条件者，或依法重招。原中标人即使符合条件，也不属其余投标人。另选者确属其余投标人但中标条件待核时，履行情况待核。 | `CnLaw.Semantics.BiddingNegotiation.fulfillment_iff` |
+| 第 64 条 | 另选来源或中标条件任一不符、重招不依法或两路均未采取，均不满足。另选两项均待核、重招合法性待核或处理方式不明时保留待核。 | `CnLaw.Semantics.BiddingNegotiation.fulfillment_negated_iff` |
+
+另选时须核查第 40 至 42 条、第 57 条的推荐和中标条件。依法必须招标的项目如所有投标均被否决，应当重新招标。仅凭排名不能认定可以递补。
+
+项目范围、第 67 条资金方规定及社会公共利益例外须另核。第 39 条评标委员会要求澄清本身不足以认定招标人谈判。[《招标投标法实施条例》（2019 年修订）](https://xzfg.moj.gov.cn/front/law/detail?LawID=339)第 81 条的实质性影响和能否补救另核。模型不决定排名、路径优先顺序或中标整体效力。
+
+用 `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_03_015 --articles 43 55 64` 检查四款记录，用 `lake env lean CnLaw/Semantics/Economic/MarketDuties/BiddingNegotiation.lean` 复现算例。
