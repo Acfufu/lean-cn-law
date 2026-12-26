@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_07_020",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.prohibition_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.prohibition_excluded"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.open_exception"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.siting_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.siting_failure"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.unavoidable_limits"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.consultation_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.consultation_failure"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.mixed_project"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.disaster_project"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.liability_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.orders_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.orders_failure"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.fine_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.fine_excluded"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.missing_area_status"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.missing_area"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.endpoints"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.application_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.stopped_construction"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.zero_area"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation",
+    "theorem": "CnLaw.Semantics.Ecology.WetlandRestoration.Occupation.below_one_fen"
+  }
+]
