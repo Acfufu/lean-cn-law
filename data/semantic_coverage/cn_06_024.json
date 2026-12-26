@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_06_024",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid.selection_status"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid.amount_status"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid.assessment_status"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid.settlement_status"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid.settlement_rights"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid.over_limit"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid.shortfall"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.BeneficiaryAid.notice_review_status"
+  }
+]
