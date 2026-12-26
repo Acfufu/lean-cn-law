@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_04_037",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Instruments",
+    "theorem": "CnLaw.Semantics.Meteorology.Instruments.compliance_status"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Instruments",
+    "theorem": "CnLaw.Semantics.Meteorology.Instruments.review_status"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Instruments",
+    "theorem": "CnLaw.Semantics.Meteorology.Instruments.useBar_yes"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Instruments",
+    "theorem": "CnLaw.Semantics.Meteorology.Instruments.useBar_no"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Instruments",
+    "theorem": "CnLaw.Semantics.Meteorology.Instruments.verification_status"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Instruments",
+    "theorem": "CnLaw.Semantics.Meteorology.Instruments.meter_status"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Instruments",
+    "theorem": "CnLaw.Semantics.Meteorology.Instruments.authority_status"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Instruments",
+    "theorem": "CnLaw.Semantics.Meteorology.Instruments.assessment_status"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Instruments",
+    "theorem": "CnLaw.Semantics.Meteorology.Instruments.expiry_dominates"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Instruments",
+    "theorem": "CnLaw.Semantics.Meteorology.Instruments.no_window"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Instruments",
+    "theorem": "CnLaw.Semantics.Meteorology.Instruments.usable_window"
+  }
+]
