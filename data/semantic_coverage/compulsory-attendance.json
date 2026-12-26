@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_008",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.Attendance",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.Attendance.duties_by_role"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.Attendance",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.Attendance.urging_scope"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.Attendance",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.Attendance.village_limit"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.Attendance",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.Attendance.required_iff"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.Attendance",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.Attendance.excluded_iff"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.Attendance",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.Attendance.proposal_scope"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.Attendance",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.Attendance.reason_pending"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.Attendance",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.Attendance.sent_blocks"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.Attendance",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.Attendance.justification_blocks"
+  }
+]
