@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_04_035",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.FoundingConditions",
+    "theorem": "CnLaw.Semantics.HigherEducation.FoundingConditions.public_interest_required"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.FoundingConditions",
+    "theorem": "CnLaw.Semantics.HigherEducation.FoundingConditions.inclusive_minimum"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.FoundingConditions",
+    "theorem": "CnLaw.Semantics.HigherEducation.FoundingConditions.standard_routes"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.FoundingConditions",
+    "theorem": "CnLaw.Semantics.HigherEducation.FoundingConditions.university_vs_college"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.FoundingConditions",
+    "theorem": "CnLaw.Semantics.HigherEducation.FoundingConditions.school_requirements"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.FoundingConditions",
+    "theorem": "CnLaw.Semantics.HigherEducation.FoundingConditions.too_few"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.FoundingConditions",
+    "theorem": "CnLaw.Semantics.HigherEducation.FoundingConditions.unknown_count"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.FoundingConditions",
+    "theorem": "CnLaw.Semantics.HigherEducation.FoundingConditions.classification_matters"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.FoundingConditions",
+    "theorem": "CnLaw.Semantics.HigherEducation.FoundingConditions.two_three_four"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.FoundingConditions",
+    "theorem": "CnLaw.Semantics.HigherEducation.FoundingConditions.missing_research_strength"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.HigherEducation.FoundingConditions",
+    "theorem": "CnLaw.Semantics.HigherEducation.FoundingConditions.naming_at_threshold"
+  }
+]
