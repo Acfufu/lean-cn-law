@@ -1,4 +1,6 @@
 """Offline regression tests for PR governance: merge-gate, duplicate warning, workflow."""
+from contextlib import redirect_stderr
+import io
 import json
 import itertools
 import os
@@ -1946,6 +1948,504 @@ class DuplicatePrecisionAndPaginationTests(unittest.TestCase):
         self.assertEqual(old_paths, {"old100.md"})
 
 
+class DuplicatesBackfillTests(unittest.TestCase):
+    @staticmethod
+    def rest_pr(
+        number,
+        *,
+        title="docs: update",
+        draft=False,
+        state="open",
+        login="alice",
+        head_ref="topic",
+        head_sha=SHA,
+        base_sha=SHA2,
+        changed_files=1,
+    ):
+        return {
+            "number": number,
+            "state": state,
+            "draft": draft,
+            "title": title,
+            "user": {"login": login},
+            "head": {"sha": head_sha, "ref": head_ref},
+            "base": {"sha": base_sha, "ref": "main"},
+            "changed_files": changed_files,
+        }
+
+    def test_dry_run_makes_zero_writes_and_reports_planned_actions(self):
+        nodes = [
+            DuplicatePrecisionAndPaginationTests.rich_node(
+                101, ["docs/isolated.md"], title="docs: isolated", login="alice"
+            ),
+            DuplicatePrecisionAndPaginationTests.rich_node(
+                102, ["scripts/shared.py"], title="feat: shared a", login="bob"
+            ),
+            DuplicatePrecisionAndPaginationTests.rich_node(
+                103, ["scripts/shared.py"], title="feat: shared b", login="carol"
+            ),
+            DuplicatePrecisionAndPaginationTests.rich_node(
+                104, ["docs/clean.md"], title="docs: clean", login="dave"
+            ),
+            DuplicatePrecisionAndPaginationTests.rich_node(
+                2242, ["docs/draft.md"], title="wip: draft", is_draft=True, login="eve"
+            ),
+        ]
+        live_prs = {
+            101: self.rest_pr(101, title="docs: isolated", login="alice"),
+            102: self.rest_pr(102, title="feat: shared a", login="bob"),
+            103: self.rest_pr(103, title="feat: shared b", login="carol"),
+            104: self.rest_pr(104, title="docs: clean", login="dave"),
+        }
+        stale_101 = DuplicateCommentTests.bot_comment(
+            pg.render_duplicate_comment({3709: {"statutes": ["海商法"], "files": []}}, complete=False),
+            comment_id=501,
+        )
+        stale_102 = DuplicateCommentTests.bot_comment(
+            pg.render_duplicate_comment(
+                {
+                    3709: {"statutes": [], "files": ["old.md"]},
+                    103: {"statutes": [], "files": ["scripts/shared.py"]},
+                },
+                complete=False,
+            ),
+            comment_id=502,
+        )
+        comments_by_pr = {101: [stale_101], 102: [stale_102], 103: [], 104: []}
+        writes = []
+
+        def fake_request(method, url, token, payload=None):
+            if url.endswith("/graphql"):
+                return DuplicateDetectionTests.sweep_page(nodes)
+            if method == "GET" and "/pulls/" in url:
+                return live_prs[int(url.rsplit("/", 1)[1])], {}
+            writes.append((method, url, payload))
+            return {}, {}
+
+        def fake_paginate(url, token, **kwargs):
+            number = int(url.split("/issues/", 1)[1].split("/", 1)[0])
+            return list(comments_by_pr[number])
+
+        with (
+            patch.object(pg, "_gh_request", side_effect=fake_request),
+            patch.object(pg, "_gh_paginate", side_effect=fake_paginate),
+        ):
+            counts = pg.run_duplicates_backfill("o/r", "token", dry_run=True)
+
+        self.assertEqual(writes, [])
+        self.assertEqual(
+            counts,
+            {"scanned": 4, "created": 0, "updated": 0, "unchanged": 1, "dry-run": 3, "skipped": 0},
+        )
+
+    def test_apply_updates_stale_clears_obsolete_creates_missing_and_skips_clean_and_drafts(self):
+        # Paginate across 2 GraphQL pages and include an already-fresh comment plus a Draft peer.
+        page1 = DuplicateDetectionTests.sweep_page(
+            [
+                DuplicatePrecisionAndPaginationTests.rich_node(
+                    101, ["docs/isolated.md"], title="docs: isolated", login="alice"
+                ),
+                DuplicatePrecisionAndPaginationTests.rich_node(
+                    102, ["scripts/shared.py"], title="feat: shared a", login="bob"
+                ),
+                DuplicatePrecisionAndPaginationTests.rich_node(
+                    2242, ["scripts/draft_shared.py"], title="wip: draft", is_draft=True, login="eve"
+                ),
+            ],
+            has_next=True,
+            cursor="p1",
+        )
+        page2 = DuplicateDetectionTests.sweep_page(
+            [
+                DuplicatePrecisionAndPaginationTests.rich_node(
+                    103, ["scripts/shared.py"], title="feat: shared b", login="carol"
+                ),
+                DuplicatePrecisionAndPaginationTests.rich_node(
+                    104, ["docs/clean.md"], title="docs: clean", login="dave"
+                ),
+                DuplicatePrecisionAndPaginationTests.rich_node(
+                    106, ["scripts/draft_shared.py"], title="feat: touches draft file", login="frank"
+                ),
+            ],
+            has_next=False,
+        )
+        pages = iter([page1, page2])
+        live_prs = {
+            101: self.rest_pr(101, title="docs: isolated", login="alice"),
+            102: self.rest_pr(102, title="feat: shared a", login="bob"),
+            103: self.rest_pr(103, title="feat: shared b", login="carol"),
+            104: self.rest_pr(104, title="docs: clean", login="dave"),
+            106: self.rest_pr(106, title="feat: touches draft file", login="frank"),
+        }
+        already_fresh_106 = pg.render_duplicate_comment(
+            {
+                2242: {
+                    "tier": "conflict",
+                    "is_draft": True,
+                    "same_author": False,
+                    "shared_articles": {},
+                    "statutes": [],
+                    "broad_statute": False,
+                    "content_files": [],
+                    "shared_files": ["scripts/draft_shared.py"],
+                }
+            }
+        )
+        comments_by_pr = {
+            101: [
+                DuplicateCommentTests.bot_comment(
+                    pg.render_duplicate_comment(
+                        {3709: {"statutes": ["海商法"], "files": []}}, complete=False
+                    ),
+                    comment_id=501,
+                )
+            ],
+            102: [
+                DuplicateCommentTests.bot_comment(
+                    pg.render_duplicate_comment(
+                        {
+                            3709: {"statutes": [], "files": ["old.md"]},
+                            3813: {"statutes": [], "files": ["old2.md"]},
+                        },
+                        complete=False,
+                    ),
+                    comment_id=502,
+                )
+            ],
+            103: [],
+            104: [],
+            106: [DuplicateCommentTests.bot_comment(already_fresh_106, comment_id=506)],
+        }
+        writes = []
+        pr_gets = []
+        comment_gets = []
+
+        def fake_request(method, url, token, payload=None):
+            if url.endswith("/graphql"):
+                return next(pages)
+            if method == "GET" and "/pulls/" in url:
+                num = int(url.rsplit("/", 1)[1])
+                pr_gets.append(num)
+                return live_prs[num], {}
+            writes.append((method, url, payload["body"]))
+            return {}, {}
+
+        def fake_paginate(url, token, **kwargs):
+            num = int(url.split("/issues/", 1)[1].split("/", 1)[0])
+            comment_gets.append(num)
+            return list(comments_by_pr[num])
+
+        with (
+            patch.object(pg, "_gh_request", side_effect=fake_request),
+            patch.object(pg, "_gh_paginate", side_effect=fake_paginate),
+        ):
+            counts = pg.run_duplicates_backfill("o/r", "token", dry_run=False)
+
+        self.assertEqual(
+            counts,
+            {"scanned": 5, "created": 1, "updated": 2, "unchanged": 2, "dry-run": 0, "skipped": 0},
+        )
+        self.assertNotIn(2242, comment_gets)
+        self.assertNotIn(2242, pr_gets)
+        # Clean PR #104 and already-fresh PR #106 need only 1 live GET (no write recheck).
+        self.assertEqual(pr_gets.count(104), 1)
+        self.assertEqual(pr_gets.count(106), 1)
+        self.assertEqual(len(writes), 3)
+        by_target = {url.rsplit("/", 1)[1]: (method, body) for method, url, body in writes}
+        # #101 (comment 501): cleared cleanly without closed ref or incomplete marker.
+        self.assertEqual(by_target["501"][0], "PATCH")
+        self.assertIn("当前没有检测到", by_target["501"][1])
+        self.assertNotIn("#3709", by_target["501"][1])
+        self.assertNotIn("本次重叠检索未完整完成", by_target["501"][1])
+        # #102 (comment 502): updated to #103 without closed refs or incomplete marker.
+        self.assertEqual(by_target["502"][0], "PATCH")
+        self.assertIn("- #103：", by_target["502"][1])
+        self.assertNotIn("#3709", by_target["502"][1])
+        self.assertNotIn("#3813", by_target["502"][1])
+        self.assertNotIn("本次重叠检索未完整完成", by_target["502"][1])
+        # #103: newly created warning pointing to #102.
+        created_calls = [item for item in writes if item[0] == "POST"]
+        self.assertEqual(len(created_calls), 1)
+        self.assertTrue(created_calls[0][1].endswith("/issues/103/comments"))
+        self.assertIn("- #102：", created_calls[0][2])
+
+    def test_pagination_and_truncation_fail_closed_with_zero_writes(self):
+        n1 = DuplicatePrecisionAndPaginationTests.rich_node(101, ["a.md"])
+        n2 = DuplicatePrecisionAndPaginationTests.rich_node(102, ["b.md"])
+        budget_pages = [
+            DuplicateDetectionTests.sweep_page(
+                [DuplicatePrecisionAndPaginationTests.rich_node(200 + i, [f"f{i}.md"])],
+                has_next=True,
+                cursor=f"c{i}",
+            )
+            for i in range(pg.MAX_DUPLICATE_SWEEP_PAGES)
+        ]
+        cases = (
+            ("missing_cursor", [DuplicateDetectionTests.sweep_page([n1], has_next=True, cursor=None)]),
+            (
+                "repeated_cursor",
+                [
+                    DuplicateDetectionTests.sweep_page([n1], has_next=True, cursor="dup"),
+                    DuplicateDetectionTests.sweep_page([n2], has_next=True, cursor="dup"),
+                ],
+            ),
+            (
+                "repeated_pr",
+                [
+                    DuplicateDetectionTests.sweep_page([n1], has_next=True, cursor="c1"),
+                    DuplicateDetectionTests.sweep_page([n1], has_next=False),
+                ],
+            ),
+            ("page_budget_exhausted", budget_pages),
+            ("graphql_error", [({"errors": [{"message": "boom"}]}, {})]),
+            ("api_error", [RuntimeError("rate limited")]),
+        )
+        for name, side_effect in cases:
+            with self.subTest(case=name):
+                with (
+                    patch.object(pg, "_gh_request", side_effect=side_effect),
+                    patch.object(pg, "_gh_paginate") as paginate,
+                    patch.object(pg, "report_duplicate_work") as report,
+                ):
+                    with self.assertRaisesRegex(RuntimeError, "incomplete or truncated"):
+                        pg.run_duplicates_backfill("o/r", "token", dry_run=False)
+                paginate.assert_not_called()
+                report.assert_not_called()
+
+    def test_single_truncated_monster_pr_clears_unrelated_comments_and_preserves_affected(self):
+        # Outer sweep completes, while monster PR #9999 (>3000 files) cannot expand fully.
+        nodes = [
+            DuplicatePrecisionAndPaginationTests.rich_node(
+                101, ["docs/a.md"], title="docs: a", login="alice"
+            ),
+            DuplicatePrecisionAndPaginationTests.rich_node(
+                102, ["docs/b.md"], title="docs: b", login="bob"
+            ),
+            DuplicatePrecisionAndPaginationTests.rich_node(
+                9999,
+                ["docs/big.md"],
+                title="chore: huge",
+                login="carol",
+                total=3500,
+                has_next=True,
+                end_cursor="m1",
+                changed=3500,
+            ),
+        ]
+        live_prs = {
+            101: self.rest_pr(101, title="docs: a", login="alice", changed_files=1),
+            102: self.rest_pr(102, title="docs: b", login="bob", changed_files=1),
+            9999: self.rest_pr(9999, title="chore: huge", login="carol", changed_files=3500),
+        }
+        comments_by_pr = {
+            101: [
+                DuplicateCommentTests.bot_comment(
+                    pg.render_duplicate_comment({3709: {"statutes": [], "files": ["x.md"]}}),
+                    comment_id=601,
+                )
+            ],
+            102: [
+                DuplicateCommentTests.bot_comment(
+                    pg.render_duplicate_comment({9999: {"statutes": [], "files": ["docs/b.md"]}}),
+                    comment_id=602,
+                )
+            ],
+            9999: [
+                DuplicateCommentTests.bot_comment(
+                    pg.render_duplicate_comment({3709: {"statutes": [], "files": ["x.md"]}}),
+                    comment_id=699,
+                )
+            ],
+        }
+        writes = []
+
+        def fake_request(method, url, token, payload=None):
+            if url.endswith("/graphql"):
+                return DuplicateDetectionTests.sweep_page(nodes)
+            if method == "GET" and "/pulls/" in url:
+                return live_prs[int(url.rsplit("/", 1)[1])], {}
+            writes.append((method, url, payload["body"]))
+            return {}, {}
+
+        def fake_paginate(url, token, **kwargs):
+            num = int(url.split("/issues/", 1)[1].split("/", 1)[0])
+            return list(comments_by_pr[num])
+
+        with (
+            patch.object(pg, "_gh_request", side_effect=fake_request),
+            patch.object(pg, "_gh_paginate", side_effect=fake_paginate),
+        ):
+            counts = pg.run_duplicates_backfill("o/r", "token", dry_run=False)
+
+        self.assertEqual(
+            counts,
+            {"scanned": 3, "created": 0, "updated": 1, "unchanged": 2, "dry-run": 0, "skipped": 0},
+        )
+        # Only #101 (referencing closed #3709) was cleared; #102 (referencing #9999) and
+        # #9999 itself (incomplete own file list) were preserved fail-closed.
+        self.assertEqual(len(writes), 1)
+        self.assertTrue(writes[0][1].endswith("/issues/comments/601"))
+        self.assertIn("当前没有检测到需要关注的重叠开放 PR", writes[0][2])
+        self.assertIn("#9999", writes[0][2])
+
+    def test_skips_pr_closed_drafted_or_changed_since_sweep(self):
+        nodes = [
+            DuplicatePrecisionAndPaginationTests.rich_node(101, ["a.md"], title="t1"),
+            DuplicatePrecisionAndPaginationTests.rich_node(102, ["b.md"], title="t2"),
+            DuplicatePrecisionAndPaginationTests.rich_node(103, ["c.md"], title="t3"),
+            DuplicatePrecisionAndPaginationTests.rich_node(104, ["d.md"], title="t4"),
+        ]
+        live_prs = {
+            101: self.rest_pr(101, title="t1", state="closed"),
+            102: self.rest_pr(102, title="t2", draft=True),
+            103: self.rest_pr(103, title="t3 renamed"),
+            104: self.rest_pr(104, title="t4", head_sha=SHA2),
+        }
+
+        def fake_request(method, url, token, payload=None):
+            if url.endswith("/graphql"):
+                return DuplicateDetectionTests.sweep_page(nodes)
+            return live_prs[int(url.rsplit("/", 1)[1])], {}
+
+        with (
+            patch.object(pg, "_gh_request", side_effect=fake_request),
+            patch.object(pg, "report_duplicate_work") as report,
+        ):
+            counts = pg.run_duplicates_backfill("o/r", "token", dry_run=False)
+
+        self.assertEqual(
+            counts,
+            {"scanned": 0, "created": 0, "updated": 0, "unchanged": 0, "dry-run": 0, "skipped": 4},
+        )
+        report.assert_not_called()
+
+    def test_coverage_blobs_are_cached_across_backfill_prs(self):
+        h1, h2, h3, base = "1" * 40, "2" * 40, "3" * 40, "4" * 40
+        nodes = [
+            DuplicatePrecisionAndPaginationTests.rich_node(
+                2766,
+                ["data/semantic_coverage/criminal-bridges.json"],
+                title="feat(criminal): 核验刑法分则人身信息、拒执醉驾及跨法衔接",
+                login="KoshiBebop",
+                head_sha=h1,
+                base_sha=base,
+                change_type="ADDED",
+            ),
+            DuplicatePrecisionAndPaginationTests.rich_node(
+                3918,
+                ["data/semantic_coverage/criminal-133_1.json"],
+                title="feat(criminal): 核验刑法第133条之一危险驾驶罪",
+                login="HammudLee",
+                head_sha=h2,
+                base_sha=base,
+                change_type="ADDED",
+            ),
+            DuplicatePrecisionAndPaginationTests.rich_node(
+                3929,
+                ["data/semantic_coverage/criminal-280.json"],
+                title="feat(criminal): 核验刑法第280条之一、之二冒名顶替罪",
+                login="OtherUser",
+                head_sha=h3,
+                base_sha=base,
+                change_type="ADDED",
+            ),
+        ]
+        live_prs = {
+            2766: self.rest_pr(
+                2766,
+                title="feat(criminal): 核验刑法分则人身信息、拒执醉驾及跨法衔接",
+                login="KoshiBebop",
+                head_sha=h1,
+                base_sha=base,
+            ),
+            3918: self.rest_pr(
+                3918,
+                title="feat(criminal): 核验刑法第133条之一危险驾驶罪",
+                login="HammudLee",
+                head_sha=h2,
+                base_sha=base,
+            ),
+            3929: self.rest_pr(
+                3929,
+                title="feat(criminal): 核验刑法第280条之一、之二冒名顶替罪",
+                login="OtherUser",
+                head_sha=h3,
+                base_sha=base,
+            ),
+        }
+        blob_table = {
+            f"{h1}:data/semantic_coverage/criminal-bridges.json": json.dumps(
+                [{"law_id": "cn_08_001", "article": "133_1", "module": "M1", "theorem": "t1"}]
+            ),
+            f"{h2}:data/semantic_coverage/criminal-133_1.json": json.dumps(
+                [{"law_id": "cn_08_001", "article": "133_1", "module": "M2", "theorem": "t2"}]
+            ),
+            f"{h3}:data/semantic_coverage/criminal-280.json": json.dumps(
+                [{"law_id": "cn_08_001", "article": "280_1", "module": "M3", "theorem": "t3"}]
+            ),
+        }
+        fetched_exprs = []
+        writes = []
+
+        def fake_blobs(repo, expressions, token):
+            fetched_exprs.extend(expressions)
+            return {expr: blob_table.get(expr) for expr in expressions}
+
+        def fake_request(method, url, token, payload=None):
+            if url.endswith("/graphql"):
+                return DuplicateDetectionTests.sweep_page(nodes)
+            if method == "GET" and "/pulls/" in url:
+                return live_prs[int(url.rsplit("/", 1)[1])], {}
+            writes.append((method, url, payload["body"]))
+            return {}, {}
+
+        with (
+            patch.object(pg, "_gh_request", side_effect=fake_request),
+            patch.object(pg, "_gh_paginate", return_value=[]),
+            patch.object(pg, "_fetch_git_blobs", side_effect=fake_blobs),
+        ):
+            counts = pg.run_duplicates_backfill("o/r", "token", dry_run=False)
+
+        # Each blob expression is fetched at most once across all 3 PRs.
+        self.assertEqual(len(fetched_exprs), len(set(fetched_exprs)))
+        self.assertEqual(
+            counts,
+            {"scanned": 3, "created": 2, "updated": 0, "unchanged": 1, "dry-run": 0, "skipped": 0},
+        )
+        posted_urls = {url for method, url, _ in writes if method == "POST"}
+        self.assertEqual(
+            posted_urls,
+            {
+                f"{pg.API_BASE}/repos/o/r/issues/2766/comments",
+                f"{pg.API_BASE}/repos/o/r/issues/3918/comments",
+            },
+        )
+        for _, _, body in writes:
+            self.assertIn("同一条文 《刑法》第133条之一", body)
+
+    def test_cli_duplicates_backfill_dispatch_and_mutual_exclusion(self):
+        with (
+            patch.object(pg, "_resolve_github_token", return_value="tok"),
+            patch.object(pg, "run_duplicates_backfill", return_value={"scanned": 0}) as backfill,
+        ):
+            self.assertEqual(pg.main(["--repo", "o/r", "--duplicates-backfill", "--dry-run"]), 0)
+            backfill.assert_called_once_with("o/r", "tok", dry_run=True)
+            backfill.reset_mock()
+            self.assertEqual(pg.main(["--repo", "o/r", "--duplicates-backfill"]), 0)
+            backfill.assert_called_once_with("o/r", "tok", dry_run=False)
+
+        for bad_argv in (
+            ["--duplicates-backfill", "--merge-gate-backfill"],
+            ["--duplicates-backfill", "--governance-item", "7"],
+            ["--duplicates-backfill", "--triage-item", "7"],
+            ["--duplicates-backfill", "--baseline", "prev.json"],
+        ):
+            with self.subTest(argv=bad_argv), redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as ctx:
+                    pg.main(bad_argv)
+                self.assertEqual(ctx.exception.code, 2)
+
+
 class PrGovernanceWorkflowSecurityTests(unittest.TestCase):
     def setUp(self):
         self.path = ROOT / ".github" / "workflows" / "pr-governance.yml"
@@ -2063,6 +2563,159 @@ class PrGovernanceWorkflowSecurityTests(unittest.TestCase):
         script = step.split("        run: |\n", 1)[1]
         self.assertIn('--governance-event "$GITHUB_EVENT_PATH"', script)
         self.assertIn("--merge-gate-backfill", script)
+        self.assertIn("--duplicates-backfill", script)
         self.assertIn('"${args[@]}"', script)
         self.assertNotIn("${{", script)
         self.assertNotIn("github.event", script)
+
+    def test_schedule_and_backfill_duplicates_dispatch_and_concurrency_isolation(self):
+        header, jobs = self.text.split("\njobs:\n", 1)
+        resolve, govern = jobs.split("\n  govern:\n", 1)
+        # Schedule trigger and workflow_dispatch input contract.
+        self.assertIn("\n  schedule:\n", header)
+        self.assertIn('- cron: "17 */6 * * *"', header)
+        self.assertIn("\n      backfill_duplicates:\n", header)
+        dispatch_block = header.split("\n      backfill_duplicates:\n", 1)[1].split(
+            "\n      dry_run:\n", 1
+        )[0]
+        self.assertIn(
+            'description: "Refresh duplicate-work warning comments for all open non-draft PRs (ignores pr_number)"',
+            dispatch_block,
+        )
+        self.assertIn("default: false", dispatch_block)
+        self.assertIn("type: boolean", dispatch_block)
+        # Resolve skips on either backfill flag (and on non-dispatch events).
+        self.assertIn("github.event.inputs.backfill_merge_gate != 'true'", resolve)
+        self.assertIn("github.event.inputs.backfill_duplicates != 'true'", resolve)
+        # Schedule runs only on the upstream repository.
+        condition = govern.split("    if: >-", 1)[1].split("    concurrency:", 1)[0]
+        self.assertIn("github.event_name != 'schedule' ||", condition)
+        self.assertIn("github.repository == 'lean-cn-law/lean-cn-law'", condition)
+        # Dedicated concurrency group serializes scheduled & manual duplicates backfills.
+        group = govern.split("\n    concurrency:\n", 1)[1].split("\n    runs-on:", 1)[0]
+        self.assertIn(
+            "((github.event_name == 'schedule' || github.event.inputs.backfill_duplicates == 'true') && 'duplicates-backfill') ||",
+            group,
+        )
+        self.assertNotRegex(group, r"(?m)^[ \t]*queue:")
+        self.assertRegex(group, r"(?m)^      cancel-in-progress: false[ \t]*$")
+
+    def test_govern_run_script_dispatches_all_events_and_flags(self):
+        step = self.text.split(
+            "      - name: Label PR, warn on duplicate work and refresh merge-gate\n", 1
+        )[1]
+        raw_script = step.split("        run: |\n", 1)[1]
+        code = "\n".join(line[10:] for line in raw_script.splitlines())
+        cases = (
+            (
+                "schedule_write_enabled",
+                {"GITHUB_EVENT_NAME": "schedule"},
+                [["scripts/repo_rsi_digest.py", "--repo", "o/r", "--duplicates-backfill"]],
+            ),
+            (
+                "dispatch_duplicates_dry_run_ignores_pr_number",
+                {
+                    "GITHUB_EVENT_NAME": "workflow_dispatch",
+                    "INPUT_PR_NUMBER": "42",
+                    "INPUT_BACKFILL": "false",
+                    "INPUT_BACKFILL_DUPLICATES": "true",
+                    "INPUT_DRY_RUN": "true",
+                },
+                [["scripts/repo_rsi_digest.py", "--repo", "o/r", "--duplicates-backfill", "--dry-run"]],
+            ),
+            (
+                "dispatch_duplicates_apply",
+                {
+                    "GITHUB_EVENT_NAME": "workflow_dispatch",
+                    "INPUT_BACKFILL": "false",
+                    "INPUT_BACKFILL_DUPLICATES": "true",
+                    "INPUT_DRY_RUN": "false",
+                },
+                [["scripts/repo_rsi_digest.py", "--repo", "o/r", "--duplicates-backfill"]],
+            ),
+            (
+                "dispatch_merge_gate_apply",
+                {
+                    "GITHUB_EVENT_NAME": "workflow_dispatch",
+                    "INPUT_BACKFILL": "true",
+                    "INPUT_BACKFILL_DUPLICATES": "false",
+                    "INPUT_DRY_RUN": "false",
+                },
+                [["scripts/repo_rsi_digest.py", "--repo", "o/r", "--merge-gate-backfill"]],
+            ),
+            (
+                "dispatch_both_backfills_dry_run",
+                {
+                    "GITHUB_EVENT_NAME": "workflow_dispatch",
+                    "INPUT_BACKFILL": "true",
+                    "INPUT_BACKFILL_DUPLICATES": "true",
+                    "INPUT_DRY_RUN": "true",
+                },
+                [
+                    ["scripts/repo_rsi_digest.py", "--repo", "o/r", "--merge-gate-backfill", "--dry-run"],
+                    ["scripts/repo_rsi_digest.py", "--repo", "o/r", "--duplicates-backfill", "--dry-run"],
+                ],
+            ),
+            (
+                "dispatch_single_pr_dry_run",
+                {
+                    "GITHUB_EVENT_NAME": "workflow_dispatch",
+                    "INPUT_PR_NUMBER": "42",
+                    "INPUT_BACKFILL": "false",
+                    "INPUT_BACKFILL_DUPLICATES": "false",
+                    "INPUT_DRY_RUN": "true",
+                },
+                [["scripts/repo_rsi_digest.py", "--repo", "o/r", "--governance-item", "42", "--dry-run"]],
+            ),
+            (
+                "dispatch_noop",
+                {
+                    "GITHUB_EVENT_NAME": "workflow_dispatch",
+                    "INPUT_PR_NUMBER": "",
+                    "INPUT_BACKFILL": "false",
+                    "INPUT_BACKFILL_DUPLICATES": "false",
+                    "INPUT_DRY_RUN": "true",
+                },
+                [],
+            ),
+            (
+                "pull_request_target_event",
+                {
+                    "GITHUB_EVENT_NAME": "pull_request_target",
+                    "GITHUB_EVENT_PATH": "/tmp/event.json",
+                },
+                [["scripts/repo_rsi_digest.py", "--repo", "o/r", "--governance-event", "/tmp/event.json"]],
+            ),
+        )
+        for name, extra_env, expected in cases:
+            with self.subTest(case=name), tempfile.TemporaryDirectory() as folder:
+                bin_dir = Path(folder) / "bin"
+                bin_dir.mkdir()
+                log_path = Path(folder) / "calls.jsonl"
+                shim = bin_dir / "python3"
+                shim.write_text(
+                    f"#!{sys.executable}\n"
+                    "import json, os, sys\n"
+                    "with open(os.environ['CALL_LOG'], 'a', encoding='utf-8') as f:\n"
+                    "    f.write(json.dumps(sys.argv[1:]) + '\\n')\n",
+                    encoding="utf-8",
+                )
+                shim.chmod(0o755)
+                env = {
+                    "PATH": f"{bin_dir}:{os.environ['PATH']}",
+                    "CALL_LOG": str(log_path),
+                    "GITHUB_REPOSITORY": "o/r",
+                    "GITHUB_EVENT_PATH": "",
+                    "INPUT_PR_NUMBER": "",
+                    "INPUT_BACKFILL": "",
+                    "INPUT_BACKFILL_DUPLICATES": "",
+                    "INPUT_DRY_RUN": "",
+                    **extra_env,
+                }
+                subprocess.run(["bash", "-euo", "pipefail", "-c", code], check=True, env=env, timeout=30)
+                recorded = (
+                    [json.loads(line) for line in log_path.read_text(encoding="utf-8").splitlines()]
+                    if log_path.exists()
+                    else []
+                )
+                self.assertEqual(recorded, expected)

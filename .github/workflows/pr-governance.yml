@@ -4,7 +4,9 @@ name: PR Governance
 # subscription that used to live in triage-and-label.yml. On each non-draft PR
 # event it applies missing dept:/kind:/high-impact/escalation labels, refreshes the
 # `merge-gate` commit status and maintains one warning comment about other open
-# PRs covering the same statute or overlapping files.
+# PRs covering the same statute or overlapping files. A scheduled pass and
+# manual dispatch can also backfill duplicate-work comments on open non-draft PRs
+# so comments do not stay frozen after peer PRs merge or close.
 #
 # Fork-safety contract (locked by scripts/tests/test_pr_governance.py):
 # - Uses pull_request_target only because fork pull_request tokens are
@@ -19,6 +21,10 @@ name: PR Governance
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review, edited, labeled, unlabeled]
+  schedule:
+    # Periodically refresh duplicate-work comments on open non-draft PRs so
+    # closed/merged peer references clear without waiting for a new push.
+    - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       pr_number:
@@ -27,6 +33,11 @@ on:
         type: string
       backfill_merge_gate:
         description: "Refresh merge-gate for all open non-draft PRs (ignores pr_number)"
+        required: false
+        default: false
+        type: boolean
+      backfill_duplicates:
+        description: "Refresh duplicate-work warning comments for all open non-draft PRs (ignores pr_number)"
         required: false
         default: false
         type: boolean
@@ -48,7 +59,8 @@ jobs:
     # concurrency group of pull_request_target runs for the same PR.
     if: >-
       github.event_name == 'workflow_dispatch' &&
-      github.event.inputs.backfill_merge_gate != 'true'
+      github.event.inputs.backfill_merge_gate != 'true' &&
+      github.event.inputs.backfill_duplicates != 'true'
     runs-on: ubuntu-latest
     permissions: {}
     outputs:
@@ -75,24 +87,29 @@ jobs:
 
   govern:
     needs: resolve
-    # PR events and backfill skip resolve. Override the implicit success()
-    # guard, while still rejecting cancellation and normalization failures.
+    # PR events, schedules and backfills skip resolve. Override the implicit
+    # success() guard, while still rejecting cancellation and normalization
+    # failures, and restrict scheduled writes to the upstream repository.
     if: >-
       !cancelled() &&
       (github.event_name != 'pull_request_target' ||
        (github.event.pull_request.state == 'open' &&
         github.event.pull_request.draft == false)) &&
+      (github.event_name != 'schedule' ||
+       github.repository == 'lean-cn-law/lean-cn-law') &&
       (needs.resolve.result == 'success' || needs.resolve.result == 'skipped')
     concurrency:
       # Serialize per-PR governance writes without cancelling an in-progress
       # run. Single-item manual runs share the normalized PR number group with
-      # event runs; backfill and other dispatches use their own group.
+      # event runs; scheduled and manual duplicates backfills share a dedicated
+      # serialization group; other dispatches stay isolated by run_id.
       # Note: GitHub Actions concurrency only accepts `group` and
       # `cancel-in-progress`; never add unsupported keys such as `queue:`.
       group: >-
         pr-governance-${{
           github.event.pull_request.number ||
           needs.resolve.outputs.scope ||
+          ((github.event_name == 'schedule' || github.event.inputs.backfill_duplicates == 'true') && 'duplicates-backfill') ||
           format('dispatch-{0}', github.run_id) }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
@@ -118,21 +135,42 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INPUT_PR_NUMBER: ${{ github.event.inputs.pr_number }}
           INPUT_BACKFILL: ${{ github.event.inputs.backfill_merge_gate }}
+          INPUT_BACKFILL_DUPLICATES: ${{ github.event.inputs.backfill_duplicates }}
           INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            args=("--repo" "$GITHUB_REPOSITORY" "--duplicates-backfill")
+            python3 scripts/repo_rsi_digest.py "${args[@]}"
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            ran=0
             if [ "$INPUT_BACKFILL" = "true" ]; then
               args=("--repo" "$GITHUB_REPOSITORY" "--merge-gate-backfill")
-            elif [ -n "$INPUT_PR_NUMBER" ]; then
-              args=("--repo" "$GITHUB_REPOSITORY" "--governance-item" "$INPUT_PR_NUMBER")
-            else
-              echo "No pr_number or backfill requested; nothing to do."
-              exit 0
+              if [ "$INPUT_DRY_RUN" != "false" ]; then
+                args+=("--dry-run")
+              fi
+              python3 scripts/repo_rsi_digest.py "${args[@]}"
+              ran=1
             fi
-            if [ "$INPUT_DRY_RUN" != "false" ]; then
-              args+=("--dry-run")
+            if [ "$INPUT_BACKFILL_DUPLICATES" = "true" ]; then
+              args=("--repo" "$GITHUB_REPOSITORY" "--duplicates-backfill")
+              if [ "$INPUT_DRY_RUN" != "false" ]; then
+                args+=("--dry-run")
+              fi
+              python3 scripts/repo_rsi_digest.py "${args[@]}"
+              ran=1
             fi
-            python3 scripts/repo_rsi_digest.py "${args[@]}"
+            if [ "$ran" = "0" ]; then
+              if [ -n "$INPUT_PR_NUMBER" ]; then
+                args=("--repo" "$GITHUB_REPOSITORY" "--governance-item" "$INPUT_PR_NUMBER")
+                if [ "$INPUT_DRY_RUN" != "false" ]; then
+                  args+=("--dry-run")
+                fi
+                python3 scripts/repo_rsi_digest.py "${args[@]}"
+              else
+                echo "No pr_number or backfill requested; nothing to do."
+                exit 0
+              fi
+            fi
           else
             python3 scripts/repo_rsi_digest.py \
               --repo "$GITHUB_REPOSITORY" \
