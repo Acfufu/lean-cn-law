@@ -1,0 +1,18 @@
+## Can a driver who followed the reported route still face a fine for damaging grassland?
+
+Module `CnLaw.Semantics.Ecology.Grassland.OffRoad`, namespace `CnLaw.Semantics.Ecology.Grassland.OffRoad`.
+
+The revised [Grassland Law of the People’s Republic of China, Articles 55, 70 and 75](https://www.forestry.gov.cn/c/www/gkbmgz/300097.jhtml) (cn_07_003) took effect on 2003-03-01. The model uses the [amendment effective on 2021-04-29](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/ggjgs/art/2023/art_655fd17913dd49aab919b09fbca2c795.html). [Part VIII of the 2026-11-06 decision](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) changed only Article 17(2).
+
+An ordinary motorist voluntarily reports both the area and route in advance, follows both off road and still damages vegetation. Article 55’s prohibition applies. Under `common`, the reporting or travel defect in Article 70 qualifies both branches, because the defect follows the two alternatives. This case then falls outside Article 70. Under `activityOnly`, the second part of Article 55 suggests that the defect qualifies only the field activity branch. The vehicle branch then supports a discretionary fine. Both readings await legal review.
+
+Following the route alone leaves the area and advance report to be checked. For the same motorist, if only route compliance is unresolved, the common reading leaves the fine unresolved while the vehicle branch under the other reading still supports it. If the area was definitely omitted from the report, both readings support a possible fine even with travel comparisons unresolved. `modifierTerms` ties the two interpretations to the same passage. They are hypotheses about its scope, not statutory options.
+
+| Source | Check | Theorems |
+| --- | --- | --- |
+| Art. 55(1), both clauses | Emergency rescue or herder relocation defeats the vehicle prohibition. Geological exploration, scientific investigation and similar activities requiring off-road travel trigger advance reporting of area and route to the local county government’s grassland authority and a duty to follow both, even before damage. | `prevention`, `ban_test` |
+| Art. 70(1), trigger | Both branches require vegetation damage. Check reporting and compliance separately for area and route. Article 70 does not repeat the necessity test. Branches may overlap. The common reading implies the other for established fine authority. The example disproves the converse. | `field_test`, `common_sufficient`, `modifier_scope`, `scope_boundary` |
+| Art. 70(1), all consequences | The county government’s grassland authority orders cessation and restoration by a deadline and may add a fine. Compensation here requires loss caused to the grassland owner or user by the same violation, independently of actual imposition of a fine. | `consequences` |
+| Art. 70(1), fine | For total output value S in fen over the three years before damage, three to nine times the average gives [S, 3S]. For S = 100, omitting the fine is possible, 100 and 300 qualify, and 99 and 301 fail. | `exact_range`, `discretion` |
+
+Run `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_07_003 --articles 55 70`, compare both i_94 records and i_112, then check the examples near the end of the module. Verify vehicle use, activity, necessity, report delivery and content, travel, damage, causation of loss and valuation externally. Leave missing or conflicting facts unresolved, including comparisons with absent reports. A missing total uses `none`, while `none` for the proposed choice means no additional fine. The zero base tests arithmetic only. Validity of a zero fine, damages quantum, other liabilities and review proceedings remain outside scope.

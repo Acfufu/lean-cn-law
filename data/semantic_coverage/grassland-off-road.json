@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_07_003",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.Grassland.OffRoad",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.OffRoad.prevention"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.Grassland.OffRoad",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.OffRoad.ban_test"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.Grassland.OffRoad",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.OffRoad.consequences"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.Grassland.OffRoad",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.OffRoad.exact_range"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.Grassland.OffRoad",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.OffRoad.discretion"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.Grassland.OffRoad",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.OffRoad.common_sufficient"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.Grassland.OffRoad",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.OffRoad.field_test"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.Grassland.OffRoad",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.OffRoad.modifier_scope"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.Grassland.OffRoad",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.OffRoad.scope_boundary"
+  }
+]
