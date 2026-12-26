@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_05_035",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.ReportingEnforcement",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.ReportingEnforcement.audit_contrast"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.ReportingEnforcement",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.ReportingEnforcement.fine_bounds"
+  }
+]
