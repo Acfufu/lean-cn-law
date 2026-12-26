@@ -61,6 +61,12 @@
   },
   {
     "law_id": "cn_05_050",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.taxBaseTotal_eq_sum"
+  },
+  {
+    "law_id": "cn_05_050",
     "article": "4",
     "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
     "theorem": "CnLaw.Semantics.TobaccoLeafTax.rateMatchesStatutory_zero_den"
@@ -100,6 +106,30 @@
     "article": "5",
     "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
     "theorem": "CnLaw.Semantics.TobaccoLeafTax.taxDue_additive"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.taxAmountMatch_established_iff"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.taxAmountMatch_negated_iff"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.taxAmountMatch_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.taxAmountMatch_endpoints"
   },
   {
     "law_id": "cn_05_050",

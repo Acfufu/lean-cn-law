@@ -764,4 +764,111 @@ example : monthlyFilingTimely.expected ⟨2024, 2, 29⟩ ⟨2024, 3, 15⟩ ⟨20
 example : monthlyFilingTimely.expected ⟨2024, 2, 29⟩ ⟨2024, 3, 15⟩ ⟨2024, 3, 16⟩
     = some false := by decide
 
+/-! ## 第3至5条：部分价款待核时，给定的精确税额能否成立 -/
+
+@[legal_auxiliary "按位置保留或略去列表元素，等值元素仍可分别选择"]
+private def selections : List Nat → List (List Nat)
+  | [] => [[]]
+  | x :: xs =>
+    let rest := selections xs
+    rest ++ rest.map (x :: ·)
+
+@[legal_auxiliary "枚举恰好覆盖全部子列表"]
+private theorem selections_spec (xs ys : List Nat) :
+    ys ∈ selections xs ↔ List.Sublist ys xs := by
+  induction xs generalizing ys with
+  | nil => simp [selections]
+  | cons x xs ih =>
+    simp only [selections, List.mem_append, List.mem_map, ih]
+    constructor
+    · rintro (h | ⟨zs, h, rfl⟩)
+      · exact h.cons x
+      · exact h.cons_cons x
+    · intro h
+      cases h with
+      | cons _ h => exact .inl h
+      | cons_cons _ h => exact .inr ⟨_, h, rfl⟩
+
+theorem taxBaseTotal_eq_sum (xs : List Nat) :
+    taxBaseTotal.expected xs = xs.sum := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => rw [taxBaseTotal_cons, ih, List.sum_cons]
+
+/-- 已确认计入的价款固定。每笔待核明细可独立整笔取舍，已排除的明细不输入。
+仅核对候选税额是否吻合，不据此认定某笔明细应否计入。 -/
+@[legal_model] def taxAmountMatch : LegalModel (List Nat → List Nat → Nat → FactStatus) :=
+  ⟨{ source := art5p1
+     supporting :=
+       [⟨art3p1, .relatedProvision, "每种事实组合均按实际支付价款总额计税。"⟩,
+        ⟨art4p1, .relatedProvision, "所有组合适用同一百分之二十税率。"⟩]
+     methods := [.literal]
+     conclusion := "所有组合税额均吻合时确认，全部不符时否定，只有部分吻合时待核。"
+     scopeNote := "同一纳税人同一计税范围，待核项限可独立取舍的整笔金额，价款构成及补贴另核。未作申报舍入。"
+     externalFacts := ["确认计入的价款明细（分）", "待核明细（分）", "候选税额（百分之一分）"] },
+   fun fixed pending amount =>
+     let base := taxBaseTotal.expected fixed
+     let matchesAmount := fun ys =>
+       decide (taxDueNumerator.expected (base + taxBaseTotal.expected ys) = amount)
+     let choices := selections pending
+     if choices.all matchesAmount then .established
+     else if choices.any matchesAmount then .undetermined
+     else .negated⟩
+
+theorem taxAmountMatch_established_iff (fixed pending : List Nat) (amount : Nat) :
+    taxAmountMatch.expected fixed pending amount = .established ↔
+      ∀ ys, List.Sublist ys pending → (fixed.sum + ys.sum) * 20 = amount := by
+  unfold taxAmountMatch
+  dsimp only
+  split <;> rename_i h
+  all_goals simp only [List.all_eq_true, decide_eq_true_eq, selections_spec, taxBaseTotal_eq_sum,
+    taxDueNumerator] at h
+  · exact iff_of_true rfl h
+  · split <;> exact iff_of_false (by decide) h
+
+theorem taxAmountMatch_negated_iff (fixed pending : List Nat) (amount : Nat) :
+    taxAmountMatch.expected fixed pending amount = .negated ↔
+      ∀ ys, List.Sublist ys pending → (fixed.sum + ys.sum) * 20 ≠ amount := by
+  unfold taxAmountMatch
+  dsimp only
+  split <;> rename_i h
+  · simp only [List.all_eq_true, decide_eq_true_eq, selections_spec, taxBaseTotal_eq_sum,
+      taxDueNumerator] at h
+    exact iff_of_false (by decide) (fun hn => hn [] (List.nil_sublist _) (h [] (List.nil_sublist _)))
+  · split <;> rename_i ha
+    all_goals simp only [List.any_eq_true, decide_eq_true_eq, selections_spec, taxBaseTotal_eq_sum,
+      taxDueNumerator] at ha
+    · obtain ⟨ys, hy, he⟩ := ha
+      exact iff_of_false (by decide) (fun hn => hn ys hy he)
+    · exact iff_of_true rfl (fun ys hy he => ha ⟨ys, hy, he⟩)
+
+theorem taxAmountMatch_undetermined_iff (fixed pending : List Nat) (amount : Nat) :
+    taxAmountMatch.expected fixed pending amount = .undetermined ↔
+      (∃ ys, List.Sublist ys pending ∧ (fixed.sum + ys.sum) * 20 = amount) ∧
+      (∃ zs, List.Sublist zs pending ∧ (fixed.sum + zs.sum) * 20 ≠ amount) := by
+  have a := taxAmountMatch_established_iff fixed pending amount
+  have n := taxAmountMatch_negated_iff fixed pending amount
+  have mixed : ∀ s : FactStatus, s = .undetermined ↔ s ≠ .negated ∧ s ≠ .established := by
+    intro s
+    cases s <;> decide
+  rw [mixed, Ne, Ne, n, a]
+  simp
+
+/-- 任一正额待核明细使全不计与全计的结果严格分离。 -/
+theorem taxAmountMatch_endpoints (fixed pending : List Nat) (hp : 0 < pending.sum) :
+    taxAmountMatch.expected fixed pending (fixed.sum * 20) = .undetermined ∧
+    taxAmountMatch.expected fixed pending ((fixed.sum + pending.sum) * 20) = .undetermined := by
+  rw [taxAmountMatch_undetermined_iff, taxAmountMatch_undetermined_iff]
+  have empty := List.nil_sublist pending
+  have full := List.Sublist.refl pending
+  have gap : (fixed.sum + pending.sum) * 20 ≠ fixed.sum * 20 := by omega
+  exact ⟨⟨⟨[], empty, by simp⟩, ⟨pending, full, gap⟩⟩,
+    ⟨⟨pending, full, rfl⟩, ⟨[], empty, by simpa using Ne.symm gap⟩⟩⟩
+
+example : taxAmountMatch.expected [1001] [0] 20020 = .established := by decide
+example : taxAmountMatch.expected [1001] [2, 5] 20060 = .undetermined := by decide
+example : taxAmountMatch.expected [1001] [2, 5] 20080 = .negated := by decide
+example : taxAmountMatch.expected [1001] [2, 2] 20100 = .undetermined := by decide
+example : taxAmountMatch.expected [1001] [] 20000 = .negated := by decide
+
 end CnLaw.Semantics.TobaccoLeafTax
