@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_02_041",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.ConferralRoutes",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.ConferralEvidence.decision_match_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.ConferralRoutes",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.ConferralEvidence.regular_completion_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.ConferralRoutes",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.ConferralEvidence.direct_permission_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.ConferralRoutes",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.ConferralEvidence.contribution_pending"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.ConferralRoutes",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.ConferralEvidence.separate_routes"
+  }
+]
