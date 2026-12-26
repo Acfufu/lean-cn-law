@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_06_011",
+    "article": "32",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice.institution_status"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "33",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice.practitioner_status"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "33",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice.access_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "33",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice.access_pending"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "32",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice.forbidden_status"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice.discipline_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice.discipline_negated_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice.discipline_pending_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice.cancellation_status"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice.need_controls"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Practice.independent_proof"
+  }
+]

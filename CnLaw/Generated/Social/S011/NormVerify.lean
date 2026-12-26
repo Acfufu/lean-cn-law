@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal
 import CnLaw.Semantics.Social.MaternalInfantHealth.MedicalAdvice
+import CnLaw.Semantics.Social.MaternalInfantHealth.Practice
 import CnLawNational.N.Social.S011
 import CnLawNational.S.Social.S011
 
@@ -62,6 +63,16 @@ def NormSemanticsPilot.snapshot_cn_06_011 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_06_011","2017-11-04",27,0,"1","医学技术鉴定实行回避制度。"],"owners":["CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal"],"spans":[[0,12]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_06_011","2017-11-04",27,0,"1","医学技术鉴定实行回避制度。凡与当事人有利害关系，可能影响公正鉴定的人员，应当回避。"],"owners":["CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal"],"spans":[[0,12],[13,40]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_011","2017-11-04",32,0,"1","医疗保健机构依照本法规定开展婚前医学检查、遗传病诊断、产前诊断以及施行结扎手术和终止妊娠手术的，必须符合国务院卫生行政部门规定的条件和技术标准，并经县级以上地方人民政府卫生行政部门许可。"],"owners":["CnLaw.Semantics.Social.MaternalInfantHealth.Practice"],"spans":[[0,92]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_011","2017-11-04",32,0,"2","严禁采用技术手段对胎儿进行性别鉴定，但医学上确有需要的除外。"],"owners":["CnLaw.Semantics.Social.MaternalInfantHealth.Practice"],"spans":[[0,29]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_011","2017-11-04",33,0,"1","从事本法规定的遗传病诊断、产前诊断的人员，必须经过省、自治区、直辖市人民政府卫生行政部门的考核，并取得相应的合格证书。"],"owners":["CnLaw.Semantics.Social.MaternalInfantHealth.Practice"],"spans":[[0,58]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_011","2017-11-04",33,0,"2","从事本法规定的婚前医学检查、施行结扎手术和终止妊娠手术的人员，必须经过县级以上地方人民政府卫生行政部门的考核，并取得相应的合格证书。"],"owners":["CnLaw.Semantics.Social.MaternalInfantHealth.Practice"],"spans":[[0,65]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_011","2017-11-04",37,0,"1","从事母婴保健工作的人员违反本法规定，出具有关虚假医学证明或者进行胎儿性别鉴定的，由医疗保健机构或者卫生行政部门根据情节给予行政处分；情节严重的，依法取消执业资格。"],"owners":["CnLaw.Semantics.Social.MaternalInfantHealth.Practice"],"spans":[[0,80]],"unmappedClauses":[]}
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal","key":["cn_06_011","2017-11-04",27,0,"1","凡与当事人有利害关系，可能影响公正鉴定的人员，应当回避。","List CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal.AppraisalNormClause","enumeration"]}
 
@@ -197,4 +208,44 @@ def NormSemanticsPilot.snapshot_cn_06_011 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.Social.MaternalInfantHealth.MedicalAdvice.nvart9p1r0Model
     CnLaw.Semantics.Social.MaternalInfantHealth.MedicalAdvice.nvart9p1r0Projection
+    NormSemanticsPilot.snapshot_cn_06_011)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.MaternalInfantHealth.Practice","key":["cn_06_011","2017-11-04",32,0,"1","医疗保健机构依照本法规定开展婚前医学检查、遗传病诊断、产前诊断以及施行结扎手术和终止妊娠手术的，必须符合国务院卫生行政部门规定的条件和技术标准，并经县级以上地方人民政府卫生行政部门许可。","List CnLaw.Semantics.Social.MaternalInfantHealth.Practice.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.MaternalInfantHealth.Practice.facilityModel
+    CnLaw.Semantics.Social.MaternalInfantHealth.Practice.facilityProjection
+    NormSemanticsPilot.snapshot_cn_06_011)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.MaternalInfantHealth.Practice","key":["cn_06_011","2017-11-04",33,0,"1","从事本法规定的遗传病诊断、产前诊断的人员，必须经过省、自治区、直辖市人民政府卫生行政部门的考核，并取得相应的合格证书。","List CnLaw.Semantics.Social.MaternalInfantHealth.Practice.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.MaternalInfantHealth.Practice.diagnosticModel
+    CnLaw.Semantics.Social.MaternalInfantHealth.Practice.diagnosticProjection
+    NormSemanticsPilot.snapshot_cn_06_011)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.MaternalInfantHealth.Practice","key":["cn_06_011","2017-11-04",33,0,"2","从事本法规定的婚前医学检查、施行结扎手术和终止妊娠手术的人员，必须经过县级以上地方人民政府卫生行政部门的考核，并取得相应的合格证书。","List CnLaw.Semantics.Social.MaternalInfantHealth.Practice.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.MaternalInfantHealth.Practice.localModel
+    CnLaw.Semantics.Social.MaternalInfantHealth.Practice.localProjection
+    NormSemanticsPilot.snapshot_cn_06_011)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.MaternalInfantHealth.Practice","key":["cn_06_011","2017-11-04",37,0,"1","从事母婴保健工作的人员违反本法规定，出具有关虚假医学证明或者进行胎儿性别鉴定的，由医疗保健机构或者卫生行政部门根据情节给予行政处分；情节严重的，依法取消执业资格。","List CnLaw.Semantics.Social.MaternalInfantHealth.Practice.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.MaternalInfantHealth.Practice.disciplineModel
+    CnLaw.Semantics.Social.MaternalInfantHealth.Practice.disciplineProjection
+    NormSemanticsPilot.snapshot_cn_06_011)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.MaternalInfantHealth.Practice","key":["cn_06_011","2017-11-04",32,0,"2","严禁采用技术手段对胎儿进行性别鉴定，但医学上确有需要的除外。","List CnLaw.Semantics.Social.MaternalInfantHealth.Practice.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.MaternalInfantHealth.Practice.banModel
+    CnLaw.Semantics.Social.MaternalInfantHealth.Practice.banProjection
     NormSemanticsPilot.snapshot_cn_06_011)
