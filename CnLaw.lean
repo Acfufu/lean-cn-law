@@ -1907,6 +1907,7 @@ import CnLaw.Semantics.Economic.Metrology.ProductionControl
 import CnLaw.Semantics.Economic.Metrology.UnitsStandardsAndPenalties
 import CnLaw.Semantics.Economic.Metrology.VerificationEvidence
 import CnLaw.Semantics.Economic.NetworkData.CoreDataRule
+import CnLaw.Semantics.Economic.NetworkData.CriticalServiceDataUse
 import CnLaw.Semantics.Economic.NetworkData.CriticalServiceObligations
 import CnLaw.Semantics.Economic.NetworkData.CrossBorderRiskTools
 import CnLaw.Semantics.Economic.NetworkData.ExportAssessment
@@ -1919,10 +1920,12 @@ import CnLaw.Semantics.Economic.NetworkData.IndividualRights
 import CnLaw.Semantics.Economic.NetworkData.InspectionCoordination
 import CnLaw.Semantics.Economic.NetworkData.InspectionFairness
 import CnLaw.Semantics.Economic.NetworkData.LegalLiabilityChain
+import CnLaw.Semantics.Economic.NetworkData.MinorsPrivacyRules
 import CnLaw.Semantics.Economic.NetworkData.NationalSecurityReview
 import CnLaw.Semantics.Economic.NetworkData.PenaltyMitigation
 import CnLaw.Semantics.Economic.NetworkData.PlatformGovernance
 import CnLaw.Semantics.Economic.NetworkData.PlatformObligations
+import CnLaw.Semantics.Economic.NetworkData.PrivacyRulesDisclosure
 import CnLaw.Semantics.Economic.NetworkData.ProcessingAgreementSupervision
 import CnLaw.Semantics.Economic.NetworkData.RiskInfoResponse
 import CnLaw.Semantics.Economic.NetworkData.SectorSupervision

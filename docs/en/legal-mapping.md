@@ -43288,6 +43288,18 @@ Absence of this Article 9 bar does not imply permission. Article 22 of the imple
 
 ---
 
+Module `CnLaw.Semantics.Economic.NetworkData.CriticalServiceDataUse`; namespace `CnLaw.Semantics.NetworkData.CriticalServiceDataUse`.
+
+This topic verifies Article 16(2) of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): a covered handler may not, without the commissioning party's consent, access, acquire, retain, use, disclose or provide network data to others, and may not conduct association analysis on network data.
+
+| Check | Compliance rule | Main theorems |
+| --- | --- | --- |
+| Unauthorized data activities and association-analysis prohibitions | Not applicable absent covered subject; compliance requires neither prohibition violated; any explicit violation is non-compliance; undetermined facts remain undetermined | `art16p2_exact`, `art16p2_established_iff`, `art16p2_negated_iff` |
+
+Subject, consent, acts and association analysis are tracked with `FactStatus`. In this model, `conductsAssociationAnalysis` is modeled as an independent prohibition not waived by `commissioningPartyConsent` (matching `art16p2_established_iff` and `art16p2_edges`). Specific acts, validity of consent and data scope are external facts.
+
+---
+
 Module `CnLaw.Semantics.Economic.NetworkData.CoreDataRule`; namespace `CnLaw.Semantics.NetworkData.CoreDataRule`.
 
 This topic verifies Article 63(1) of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): core-data network processing activities must follow relevant national rules. Paragraph 2 (personal/household exception) and paragraph 3 (state secrets and work secrets) are outside this model.
@@ -43467,6 +43479,19 @@ Articles 55–58 of the [Regulations on Network Data Security Management](https:
 
 ---
 
+Module `CnLaw.Semantics.Economic.NetworkData.MinorsPrivacyRules`; namespace `CnLaw.Semantics.NetworkData.MinorsPrivacyRules`.
+
+This topic verifies Article 21(2) (both sentences) of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): listing collection and third-party provision information in checklist form, and special rules for personal information of minors under 14.
+
+| Check | Compliance rule | Main theorems |
+| --- | --- | --- |
+| Listing purpose/method/types and recipient information in checklist form when informing | Not triggered if not informing; when triggered, listing in checklist form is compliance and explicit failure is non-compliance; undetermined facts remain undetermined | `art21p2_exact`, `art21p2_established_iff`, `art21p2_negated_iff` |
+| Processing minors under 14 personal information requires special processing rules | Not triggered absent such processing; when triggered, special rules are compliance and explicit failure is non-compliance; undetermined facts remain undetermined | `art21p3_exact`, `art21p3_established_iff`, `art21p3_negated_iff` |
+
+Requirements are tracked with `FactStatus`. Truth/adequacy of notice, checklist style and guardian consent are external or checked under other provisions.
+
+---
+
 Module `CnLaw.Semantics.Economic.NetworkData.NationalSecurityReview`; namespace `CnLaw.Semantics.NetworkData.NationalSecurityReview`.
 
 This topic verifies Article 13 of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): network data processing activities that affect or may affect national security require national security review under relevant national rules.
@@ -43529,6 +43554,18 @@ Article 42 applies when a network platform service provider uses automated decis
 For each conditional duty, a confirmed trigger requires all listed safeguards. One missing safeguard then defeats compliance. If the trigger is ruled out, the conditional check passes without asserting that any safeguard exists. If the trigger remains unknown, the check passes only if all safeguards are confirmed and otherwise remains undetermined. With all three controls missing and non-personalized content, a confirmed, excluded or unknown Article 42 trigger therefore yields `.negated`, `.established` or `.undetermined`, respectively.
 
 Findings, the adequacy of measures, the mode of delivery and usability are external facts. Penalties and civil liability are outside this model.
+
+---
+
+Module `CnLaw.Semantics.Economic.NetworkData.PrivacyRulesDisclosure`; namespace `CnLaw.Semantics.NetworkData.PrivacyRulesDisclosure`.
+
+This topic verifies Article 21(1) of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): where personal information is notified through processing rules, the rules must be centrally displayed, easily accessible and prominent, clear and specific, and include four required content categories.
+
+| Check | Compliance rule | Main theorems |
+| --- | --- | --- |
+| Central display, accessibility/prominence, clarity and four required content categories | Not triggered when notification is not made through processing rules; when triggered, display, clarity and all four contents must be established; any explicit negation is non-compliance; undetermined facts remain undetermined | `art21p1_exact`, `art21p1_established_iff`, `art21p1_negated_iff` |
+
+Requirements are tracked with `FactStatus`. Paragraph 2 listing and minors' special rules are checked separately; truth and adequacy of content are external facts.
 
 ---
 

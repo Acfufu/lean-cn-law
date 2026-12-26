@@ -35134,6 +35134,12 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NetworkData.CoreDataRule.art63_established_iff
 #print axioms CnLaw.Semantics.NetworkData.CoreDataRule.art63_exact
 #print axioms CnLaw.Semantics.NetworkData.CoreDataRule.art63_negated_iff
+-- CnLaw.Semantics.Economic.NetworkData.CriticalServiceDataUse
+#print axioms CnLaw.Semantics.NetworkData.CriticalServiceDataUse.art16p2Violation_exact
+#print axioms CnLaw.Semantics.NetworkData.CriticalServiceDataUse.art16p2_edges
+#print axioms CnLaw.Semantics.NetworkData.CriticalServiceDataUse.art16p2_established_iff
+#print axioms CnLaw.Semantics.NetworkData.CriticalServiceDataUse.art16p2_exact
+#print axioms CnLaw.Semantics.NetworkData.CriticalServiceDataUse.art16p2_negated_iff
 -- CnLaw.Semantics.Economic.NetworkData.CriticalServiceObligations
 #print axioms CnLaw.Semantics.NetworkData.CriticalServiceObligations.art16Trigger_exact
 #print axioms CnLaw.Semantics.NetworkData.CriticalServiceObligations.art16_edges
@@ -35250,6 +35256,15 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NetworkData.LegalLiabilityChain.art61_edges
 #print axioms CnLaw.Semantics.NetworkData.LegalLiabilityChain.art61_exact
 #print axioms CnLaw.Semantics.NetworkData.LegalLiabilityChain.art61_trigger_iff
+-- CnLaw.Semantics.Economic.NetworkData.MinorsPrivacyRules
+#print axioms CnLaw.Semantics.NetworkData.MinorsPrivacyRules.art21p2_edges
+#print axioms CnLaw.Semantics.NetworkData.MinorsPrivacyRules.art21p2_established_iff
+#print axioms CnLaw.Semantics.NetworkData.MinorsPrivacyRules.art21p2_exact
+#print axioms CnLaw.Semantics.NetworkData.MinorsPrivacyRules.art21p2_negated_iff
+#print axioms CnLaw.Semantics.NetworkData.MinorsPrivacyRules.art21p3_edges
+#print axioms CnLaw.Semantics.NetworkData.MinorsPrivacyRules.art21p3_established_iff
+#print axioms CnLaw.Semantics.NetworkData.MinorsPrivacyRules.art21p3_exact
+#print axioms CnLaw.Semantics.NetworkData.MinorsPrivacyRules.art21p3_negated_iff
 -- CnLaw.Semantics.Economic.NetworkData.NationalSecurityReview
 #print axioms CnLaw.Semantics.NetworkData.NationalSecurityReview.art13_edges
 #print axioms CnLaw.Semantics.NetworkData.NationalSecurityReview.art13_established_iff
@@ -35279,6 +35294,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NetworkData.PlatformObligations.art42_negated_iff
 #print axioms CnLaw.Semantics.NetworkData.PlatformObligations.art42_nonpersonalized_trigger
 #print axioms CnLaw.Semantics.NetworkData.PlatformObligations.platform_projection_boundaries
+-- CnLaw.Semantics.Economic.NetworkData.PrivacyRulesDisclosure
+#print axioms CnLaw.Semantics.NetworkData.PrivacyRulesDisclosure.art21p1_edges
+#print axioms CnLaw.Semantics.NetworkData.PrivacyRulesDisclosure.art21p1_established_iff
+#print axioms CnLaw.Semantics.NetworkData.PrivacyRulesDisclosure.art21p1_exact
+#print axioms CnLaw.Semantics.NetworkData.PrivacyRulesDisclosure.art21p1_negated_iff
 -- CnLaw.Semantics.Economic.NetworkData.ProcessingAgreementSupervision
 #print axioms CnLaw.Semantics.NetworkData.ProcessingAgreementSupervision.art12p1_edges
 #print axioms CnLaw.Semantics.NetworkData.ProcessingAgreementSupervision.art12p1_established_iff

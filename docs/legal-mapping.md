@@ -41184,6 +41184,18 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+模块 `CnLaw.Semantics.Economic.NetworkData.CriticalServiceDataUse`，命名空间 `CnLaw.Semantics.NetworkData.CriticalServiceDataUse`。
+
+本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第十六条第二款，核验前款所涉处理者未经委托方同意不得访问、获取、留存、使用、泄露或向他人提供网络数据，以及不得对网络数据进行关联分析的禁止。
+
+| 核验项 | 合规判断 | 主要定理 |
+| --- | --- | --- |
+| 未经同意实施数据活动与关联分析两类禁止 | 主体未触发时不适用；主体适用且两项禁止均未违反才合规；任一明确违禁即不合规；事实待核保持未定 | `art16p2_exact`、`art16p2_established_iff`、`art16p2_negated_iff` |
+
+模型以 `FactStatus` 记录主体、同意、行为与关联分析；其中关联分析禁止（`conductsAssociationAnalysis`）按独立禁止建模，不因取得委托方同意（`commissioningPartyConsent`）而豁免（与 `art16p2_established_iff` 及 `art16p2_edges` 一致）；具体行为、同意真实有效性及数据范围由外部事实核定。
+
+---
+
 模块 `CnLaw.Semantics.Economic.NetworkData.CoreDataRule`，命名空间 `CnLaw.Semantics.NetworkData.CoreDataRule`。
 
 本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第六十三条第一款，核验开展核心数据的网络数据处理活动按国家有关规定执行的义务（第二款个人或家庭事务例外与第三款国家秘密、工作秘密适用保密法等规定不在本模型范围内）。
@@ -41363,6 +41375,19 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+模块 `CnLaw.Semantics.Economic.NetworkData.MinorsPrivacyRules`，命名空间 `CnLaw.Semantics.NetworkData.MinorsPrivacyRules`。
+
+本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第二十一条第二款（第一句与第二句），核验个人信息收集对外提供信息的清单列明义务与不满十四周岁未成年人专门处理规则义务。
+
+| 核验项 | 合规判断 | 主要定理 |
+| --- | --- | --- |
+| 告知收集和对外提供个人信息目的方式种类及接收方信息时，以清单等形式列明 | 未告知时不触发；触发时以清单等形式列明为合规；明确未列明即不合规；待核保持未定 | `art21p2_exact`、`art21p2_established_iff`、`art21p2_negated_iff` |
+| 处理不满十四周岁未成年人个人信息的，制定专门个人信息处理规则 | 未处理时不触发；处理时制定专门规则为合规；明确未制定即不合规；待核保持未定 | `art21p3_exact`、`art21p3_established_iff`、`art21p3_negated_iff` |
+
+模型以 `FactStatus` 记录要件；告知内容真实充分性、清单样式及监护人同意等义务由外部事实或其他条款核验。
+
+---
+
 模块 `CnLaw.Semantics.Economic.NetworkData.NationalSecurityReview`，命名空间 `CnLaw.Semantics.NetworkData.NationalSecurityReview`。
 
 本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第十三条，核验网络数据处理活动影响或可能影响国家安全时按国家有关规定进行国家安全审查的义务。
@@ -41425,6 +41450,18 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 两条中的条件义务均按 `FactStatus` 核验。触发条件成立时，所需措施或功能全部具备才通过，任一明确缺失即不通过。触发条件明确不成立时，该项核验通过，不能据此推断措施或功能已经具备。触发条件待核时，全部具备则通过，其他情况保持待定。例如非个性化消息的三项功能均缺失，按第42条的触发条件成立、否定、待核，结果依次为 `.negated`、`.established`、`.undetermined`。
 
 是否发现不合规应用、措施是否适当、推送方式及选项是否便于操作均由外部事实核定。行政处罚与民事责任不在本专题范围。
+
+---
+
+模块 `CnLaw.Semantics.Economic.NetworkData.PrivacyRulesDisclosure`，命名空间 `CnLaw.Semantics.NetworkData.PrivacyRulesDisclosure`。
+
+本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第二十一条第一款，核验通过制定个人信息处理规则方式告知时，规则的公开展示、易访问醒目、内容清晰及四项必备内容。
+
+| 核验项 | 合规判断 | 主要定理 |
+| --- | --- | --- |
+| 处理规则集中公开展示、易访问醒目、内容明确具体清晰易懂并载明四项法定内容 | 未通过规则方式告知时不触发；触发时展示、清晰与四项内容均成立才合规；任一明确否定即不合规；待核保持未定 | `art21p1_exact`、`art21p1_established_iff`、`art21p1_negated_iff` |
+
+模型以 `FactStatus` 记录要件；第二款清单列明与未成年人专门规则另行核验；具体内容真实性与充分性由外部事实核定。
 
 ---
 
