@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_04_047",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview.location_alignment"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview.open_exception"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview.route_characterization"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview.will_route"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview.supplement_boundary"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview.applicant_characterization"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview.notice_stages"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview.acceptance_recovery"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview.accepted_alignment"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview",
+    "theorem": "CnLaw.Semantics.Administrative.Notarization.ApplicationReview.accepted_omission"
+  }
+]
