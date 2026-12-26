@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_03_019",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.ServiceFines",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.ServiceFines.service_scope"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.ServiceFines",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.ServiceFines.proceeds"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.ServiceFines",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.ServiceFines.unpriced"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.ServiceFines",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.ServiceFines.service_band"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.ServiceFines",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.ServiceFines.no_band_no_confirmation"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.ServiceFines",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.ServiceFines.closed_band"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.ServiceFines",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.ServiceFines.common_fine"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.ServiceFines",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.ServiceFines.supervisor_result"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.ServiceFines",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.ServiceFines.endpoint_split"
+  }
+]

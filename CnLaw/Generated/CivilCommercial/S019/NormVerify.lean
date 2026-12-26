@@ -4,6 +4,7 @@ import CnLawNormVerify.Adapter
 import CnLaw.Semantics.CivilCommercial.ElectronicSignature.Certification
 import CnLaw.Semantics.CivilCommercial.ElectronicSignature.MessageEvidence
 import CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability
+import CnLaw.Semantics.CivilCommercial.ElectronicSignature.ServiceFines
 import CnLawNational.N.CivilCommercial.S019
 import CnLawNational.S.CivilCommercial.S019
 
@@ -81,6 +82,10 @@ def NormSemanticsPilot.snapshot_cn_03_019 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_03_019","2019-04-23",27,0,"1","电子签名人知悉电子签名制作数据已经失密或者可能已经失密未及时告知有关各方、并终止使用电子签名制作数据，未向电子认证服务提供者提供真实、完整和准确的信息，或者有其他过错，给电子签名依赖方、电子认证服务提供者造成损失的，承担赔偿责任。"],"owners":["CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability"],"spans":[[0,114]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_03_019","2019-04-23",28,0,"1","电子签名人或者电子签名依赖方因依据电子认证服务提供者提供的电子签名认证服务从事民事活动遭受损失，电子认证服务提供者不能证明自己无过错的，承担赔偿责任。"],"owners":["CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability"],"spans":[[0,74]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_019","2019-04-23",29,0,"1","未经许可提供电子认证服务的，由国务院信息产业主管部门责令停止违法行为；有违法所得的，没收违法所得；违法所得三十万元以上的，处违法所得一倍以上三倍以下的罚款；没有违法所得或者违法所得不足三十万元的，处十万元以上三十万元以下的罚款。"],"owners":["CnLaw.Semantics.CivilCommercial.ElectronicSignature.ServiceFines"],"spans":[[0,113]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_019","2019-04-23",30,0,"1","电子认证服务提供者暂停或者终止电子认证服务，未在暂停或者终止服务六十日前向国务院信息产业主管部门报告的，由国务院信息产业主管部门对其直接负责的主管人员处一万元以上五万元以下的罚款。"],"owners":["CnLaw.Semantics.CivilCommercial.ElectronicSignature.ServiceFines"],"spans":[[0,89]],"unmappedClauses":[]}
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.ElectronicSignature.Certification","key":["cn_03_019","2019-04-23",18,0,"1","予以许可的，颁发电子认证许可证书；不予许可的，应当书面通知申请人并告知理由。","List CnLaw.Semantics.ElectronicSignature.Certification.CertificationNormClause","enumeration"]}
 
@@ -312,4 +317,20 @@ def NormSemanticsPilot.snapshot_cn_03_019 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.ElectronicSignature.Reliability.art20p2Clause
     CnLaw.Semantics.ElectronicSignature.Reliability.art20p2Projection
+    NormSemanticsPilot.snapshot_cn_03_019)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.ElectronicSignature.ServiceFines","key":["cn_03_019","2019-04-23",29,0,"1","未经许可提供电子认证服务的，由国务院信息产业主管部门责令停止违法行为；有违法所得的，没收违法所得；违法所得三十万元以上的，处违法所得一倍以上三倍以下的罚款；没有违法所得或者违法所得不足三十万元的，处十万元以上三十万元以下的罚款。","List CnLaw.Semantics.ElectronicSignature.ServiceFines.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.ElectronicSignature.ServiceFines.serviceClauses
+    CnLaw.Semantics.ElectronicSignature.ServiceFines.serviceProjection
+    NormSemanticsPilot.snapshot_cn_03_019)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.ElectronicSignature.ServiceFines","key":["cn_03_019","2019-04-23",30,0,"1","电子认证服务提供者暂停或者终止电子认证服务，未在暂停或者终止服务六十日前向国务院信息产业主管部门报告的，由国务院信息产业主管部门对其直接负责的主管人员处一万元以上五万元以下的罚款。","List CnLaw.Semantics.ElectronicSignature.ServiceFines.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.ElectronicSignature.ServiceFines.supervisorClauses
+    CnLaw.Semantics.ElectronicSignature.ServiceFines.supervisorProjection
     NormSemanticsPilot.snapshot_cn_03_019)
