@@ -94,5 +94,47 @@
     "article": "12",
     "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
     "theorem": "CnLaw.Semantics.AntiForeignSanctions.claim_negated_of_not_infringed"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.PublicationAndCoordination",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.PublicationAndCoordination.qualifies_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.PublicationAndCoordination",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.PublicationAndCoordination.publication_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.PublicationAndCoordination",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.PublicationAndCoordination.publication_pending_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.PublicationAndCoordination",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.PublicationAndCoordination.split_records"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.PublicationAndCoordination",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.PublicationAndCoordination.mechanism_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.PublicationAndCoordination",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.PublicationAndCoordination.departments_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.PublicationAndCoordination",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.PublicationAndCoordination.publication_and_division_independent"
   }
 ]
