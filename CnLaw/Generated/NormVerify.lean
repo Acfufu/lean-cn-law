@@ -32,6 +32,7 @@ import CnLaw.Generated.Constitutional.S036.NormVerify
 import CnLaw.Generated.Constitutional.S037.NormVerify
 import CnLaw.Generated.Constitutional.S038.NormVerify
 import CnLaw.Generated.Constitutional.S039.NormVerify
+import CnLaw.Generated.Constitutional.S040.NormVerify
 import CnLaw.Generated.Constitutional.S041.NormVerify
 import CnLaw.Generated.Constitutional.S042.NormVerify
 import CnLaw.Generated.Constitutional.S044.NormVerify
@@ -99,10 +100,13 @@ import CnLaw.Generated.Administrative.S047.NormVerify
 import CnLaw.Generated.Administrative.S048.NormVerify
 import CnLaw.Generated.Administrative.S049.NormVerify
 import CnLaw.Generated.Administrative.S050.NormVerify
+import CnLaw.Generated.Administrative.S051.NormVerify
+import CnLaw.Generated.Administrative.S052.NormVerify
 import CnLaw.Generated.Administrative.S053.NormVerify
 import CnLaw.Generated.Administrative.S054.NormVerify
 import CnLaw.Generated.Administrative.S055.NormVerify
 import CnLaw.Generated.Administrative.S056.NormVerify
+import CnLaw.Generated.Administrative.S058.NormVerify
 import CnLaw.Generated.Administrative.S059.NormVerify
 import CnLaw.Generated.Administrative.S060.NormVerify
 import CnLaw.Generated.Administrative.S061.NormVerify
