@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_05_046",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Waterways.SandMining",
+    "theorem": "CnLaw.Semantics.Waterways.SandMining.river_iff"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Waterways.SandMining",
+    "theorem": "CnLaw.Semantics.Waterways.SandMining.navigation_status"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Waterways.SandMining",
+    "theorem": "CnLaw.Semantics.Waterways.SandMining.review_status"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Waterways.SandMining",
+    "theorem": "CnLaw.Semantics.Waterways.SandMining.independent_routes"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Waterways.SandMining",
+    "theorem": "CnLaw.Semantics.Waterways.SandMining.no_harm"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Waterways.SandMining",
+    "theorem": "CnLaw.Semantics.Waterways.SandMining.plan_iff"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Waterways.SandMining",
+    "theorem": "CnLaw.Semantics.Waterways.SandMining.plan_pending_iff"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Waterways.SandMining",
+    "theorem": "CnLaw.Semantics.Waterways.SandMining.fine_edges"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Waterways.SandMining",
+    "theorem": "CnLaw.Semantics.Waterways.SandMining.compensation_iff"
+  }
+]

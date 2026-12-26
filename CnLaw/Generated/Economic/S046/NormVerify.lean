@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Economic.Waterways.Assessment
 import CnLaw.Semantics.Economic.Waterways.Protection
+import CnLaw.Semantics.Economic.Waterways.SandMining
 import CnLawNational.N.Economic.S046
 import CnLawNational.S.Economic.S046
 
@@ -79,6 +80,14 @@ def NormSemanticsPilot.snapshot_cn_05_046 : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_05_046","2016-07-02",33,0,"2","与航道有关的工程建设活动损坏航道的，建设单位应当予以修复或者依法赔偿。"],"owners":["CnLaw.Semantics.Economic.Waterways.Protection"],"spans":[[0,34]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_05_046","2016-07-02",36,0,"1","在河道内采砂，应当依照有关法律、行政法规的规定进行。"],"owners":["CnLaw.Semantics.Economic.Waterways.SandMining"],"spans":[[0,25]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_046","2016-07-02",36,0,"1","在河道内采砂，应当依照有关法律、行政法规的规定进行。禁止在河道内依法划定的砂石禁采区采砂、无证采砂、未按批准的范围和作业方式采砂等非法采砂行为。"],"owners":["CnLaw.Semantics.Economic.Waterways.SandMining"],"spans":[[0,25],[26,71]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_046","2016-07-02",36,0,"1","禁止在河道内依法划定的砂石禁采区采砂、无证采砂、未按批准的范围和作业方式采砂等非法采砂行为。"],"owners":["CnLaw.Semantics.Economic.Waterways.SandMining"],"spans":[[0,45]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_046","2016-07-02",36,0,"2","在航道和航道保护范围内采砂，不得损害航道通航条件。"],"owners":["CnLaw.Semantics.Economic.Waterways.SandMining"],"spans":[[0,24]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_05_046","2016-07-02",39,0,"1","建设单位未依法报送航道通航条件影响评价材料而开工建设的，"],"owners":["CnLaw.Semantics.Economic.Waterways.Assessment"],"spans":[[0,27]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_046","2016-07-02",39,0,"1","建设单位未依法报送航道通航条件影响评价材料而开工建设的，由有审核权的交通运输主管部门或者航道管理机构责令停止建设，限期补办手续，处三万元以下的罚款；逾期不补办手续继续建设的，由有审核权的交通运输主管部门或者航道管理机构责令恢复原状，处二十万元以上五十万元以下的罚款。"],"owners":["CnLaw.Semantics.Economic.Waterways.Assessment"],"spans":[[0,27],[28,132]],"unmappedClauses":[]}
@@ -88,6 +97,10 @@ def NormSemanticsPilot.snapshot_cn_05_046 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_05_046","2016-07-02",39,0,"2","报送的航道通航条件影响评价材料未通过审核，建设单位开工建设的，由有审核权的交通运输主管部门或者航道管理机构责令停止建设、恢复原状，处二十万元以上五十万元以下的罚款。"],"owners":["CnLaw.Semantics.Economic.Waterways.Assessment"],"spans":[[0,81]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_046","2016-07-02",39,0,"3","违反航道通航条件影响评价的规定建成的项目导致航道通航条件严重下降的，由前两款规定的交通运输主管部门或者航道管理机构责令限期采取补救措施或者拆除；逾期未采取补救措施或者拆除的，由交通运输主管部门或者航道管理机构代为采取补救措施或者依法组织拆除，所需费用由建设单位承担。"],"owners":["CnLaw.Semantics.Economic.Waterways.Assessment"],"spans":[[0,132]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_046","2016-07-02",43,0,"1","在河道内依法划定的砂石禁采区采砂、无证采砂、未按批准的范围和作业方式采砂等非法采砂的，依照有关法律、行政法规的规定处罚。"],"owners":["CnLaw.Semantics.Economic.Waterways.SandMining"],"spans":[[0,59]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_046","2016-07-02",43,0,"2","违反本法规定，在航道和航道保护范围内采砂，损害航道通航条件的，由负责航道管理的部门责令停止违法行为，没收违法所得，可以扣押或者没收非法采砂船舶，并处五万元以上三十万元以下罚款；造成损失的，依法承担赔偿责任。"],"owners":["CnLaw.Semantics.Economic.Waterways.SandMining"],"spans":[[0,102]],"unmappedClauses":[]}
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.Waterways.Assessment","key":["cn_05_046","2016-07-02",28,0,"3","政府投资项目未进行航道通航条件影响评价或者经审核部门审核认为建设项目不符合本法规定的，负责建设项目审批的部门不予批准。","List CnLaw.Semantics.Waterways.Assessment.AssessmentNormClause","enumeration"]}
 
@@ -303,4 +316,44 @@ def NormSemanticsPilot.snapshot_cn_05_046 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.Waterways.Protection.nvArt25P1R2Model
     CnLaw.Semantics.Waterways.Protection.nvArt25P1R2Projection
+    NormSemanticsPilot.snapshot_cn_05_046)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.Waterways.SandMining","key":["cn_05_046","2016-07-02",36,0,"1","禁止在河道内依法划定的砂石禁采区采砂、无证采砂、未按批准的范围和作业方式采砂等非法采砂行为。","List CnLaw.Semantics.Waterways.SandMining.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Waterways.SandMining.riverBanModel
+    CnLaw.Semantics.Waterways.SandMining.riverBanProjection
+    NormSemanticsPilot.snapshot_cn_05_046)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.Waterways.SandMining","key":["cn_05_046","2016-07-02",43,0,"1","在河道内依法划定的砂石禁采区采砂、无证采砂、未按批准的范围和作业方式采砂等非法采砂的，依照有关法律、行政法规的规定处罚。","List CnLaw.Semantics.Waterways.SandMining.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Waterways.SandMining.referralModel
+    CnLaw.Semantics.Waterways.SandMining.referralProjection
+    NormSemanticsPilot.snapshot_cn_05_046)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.Waterways.SandMining","key":["cn_05_046","2016-07-02",43,0,"2","违反本法规定，在航道和航道保护范围内采砂，损害航道通航条件的，由负责航道管理的部门责令停止违法行为，没收违法所得，可以扣押或者没收非法采砂船舶，并处五万元以上三十万元以下罚款；造成损失的，依法承担赔偿责任。","List CnLaw.Semantics.Waterways.SandMining.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Waterways.SandMining.sanctionsModel
+    CnLaw.Semantics.Waterways.SandMining.sanctionsProjection
+    NormSemanticsPilot.snapshot_cn_05_046)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.Waterways.SandMining","key":["cn_05_046","2016-07-02",36,0,"2","在航道和航道保护范围内采砂，不得损害航道通航条件。","List CnLaw.Semantics.Waterways.SandMining.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Waterways.SandMining.navigationBanModel
+    CnLaw.Semantics.Waterways.SandMining.navigationBanProjection
+    NormSemanticsPilot.snapshot_cn_05_046)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.Waterways.SandMining","key":["cn_05_046","2016-07-02",36,0,"1","在河道内采砂，应当依照有关法律、行政法规的规定进行。","List CnLaw.Semantics.Waterways.SandMining.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Waterways.SandMining.riverDutyModel
+    CnLaw.Semantics.Waterways.SandMining.riverDutyProjection
     NormSemanticsPilot.snapshot_cn_05_046)
