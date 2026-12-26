@@ -52,5 +52,65 @@
   "article": "10",
   "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
   "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.standard_score_does_not_excuse_manner"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "4",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.absence_tracks_duty"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "6",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.performed_shortfall_iff"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "6",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.performed_clear_iff"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "10",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.review_iff"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "4",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.omission_or_performance"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "6",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.absence_or_wrong_lyrics"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "4",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.flag_no_common_breach"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "10",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.alternative_versions"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "10",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.unresolved_recording"
+ },
+ {
+  "law_id": "cn_02_042",
+  "article": "10",
+  "module": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence",
+  "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.pending_account"
  }
 ]
