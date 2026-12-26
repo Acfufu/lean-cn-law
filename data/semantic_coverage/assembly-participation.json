@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_02_015",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.away_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.options_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.no_options_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.pending_options_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.options_imply_ban"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.participant_boundary"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.staff_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.approval_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.missing_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.foreign_scope_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.foreign_ban_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.away_negated_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.staff_negated_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.approval_negated_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.missing_negated_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.foreign_scope_negated_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.foreign_ban_negated_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.approved_staff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Participation",
+    "theorem": "CnLaw.Semantics.Assembly.Participation.distinct_approvals"
+  }
+]
