@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_02_031",
+    "article": "64",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Resettlement",
+    "theorem": "CnLaw.Semantics.NationalDefense.Resettlement.safeguards_by_item"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "64",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Resettlement",
+    "theorem": "CnLaw.Semantics.NationalDefense.Resettlement.veteran_placement"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Resettlement",
+    "theorem": "CnLaw.Semantics.NationalDefense.Resettlement.local_iff"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Resettlement",
+    "theorem": "CnLaw.Semantics.NationalDefense.Resettlement.excluded_iff"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Resettlement",
+    "theorem": "CnLaw.Semantics.NationalDefense.Resettlement.both_met_iff"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Resettlement",
+    "theorem": "CnLaw.Semantics.NationalDefense.Resettlement.floor_boundary"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Resettlement",
+    "theorem": "CnLaw.Semantics.NationalDefense.Resettlement.missing_comparison"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Resettlement",
+    "theorem": "CnLaw.Semantics.NationalDefense.Resettlement.scope_first"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Resettlement",
+    "theorem": "CnLaw.Semantics.NationalDefense.Resettlement.other_cause"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Resettlement",
+    "theorem": "CnLaw.Semantics.NationalDefense.Resettlement.illness_pending"
+  }
+]
