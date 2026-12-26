@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_04_034",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.ApplianceOrders",
+    "theorem": "CnLaw.Semantics.FireProtection.ApplianceOrders.product_breach"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.ApplianceOrders",
+    "theorem": "CnLaw.Semantics.FireProtection.ApplianceOrders.operation_breach"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.ApplianceOrders",
+    "theorem": "CnLaw.Semantics.FireProtection.ApplianceOrders.order_and_fine"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.ApplianceOrders",
+    "theorem": "CnLaw.Semantics.FireProtection.ApplianceOrders.stop_iff"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.ApplianceOrders",
+    "theorem": "CnLaw.Semantics.FireProtection.ApplianceOrders.direct_decision"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.ApplianceOrders",
+    "theorem": "CnLaw.Semantics.FireProtection.ApplianceOrders.restore_conditions"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.ApplianceOrders",
+    "theorem": "CnLaw.Semantics.FireProtection.ApplianceOrders.enforcement_conditions"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.ApplianceOrders",
+    "theorem": "CnLaw.Semantics.FireProtection.ApplianceOrders.referral_only_business"
+  }
+]
