@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_078",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.personal_routes"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.report_readings"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.move_reports"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.local_causes"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.missing_triggers_both"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.routing"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.exchange_conditions"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.update_conditions"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.move_boundary"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.notice_routes"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.assistance_conditions"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.training_routes"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.approval_status"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.approval_threshold"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.approval_scope"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.approval_anywhere"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.arrival_status"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.arrival_compliant_iff"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.management_status"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Reservists.CallUp",
+    "theorem": "CnLaw.Semantics.Reservists.CallUp.management_iff"
+  }
+]
