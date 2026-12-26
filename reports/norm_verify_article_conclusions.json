@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": "bd51d5cdf94eac9566b9e59e9e286d45000f752b",
-  "inputFingerprint": "f165a57b47cc0ea84857632ca91cedd102f15e22d0594e06e4abc65acc63253b",
+  "revision": "1b00ef3d8e71b2af37fc4b9da79ac70614b4220f",
+  "inputFingerprint": "4b64d760d1275f9476944d39870486238ad9e546e9f0730851cb1ce46c2aa62c",
   "selection": "discovered",
   "articles": [
     {
@@ -44758,6 +44758,250 @@
       "uncheckedRecords": []
     },
     {
+      "law": "cn_02_052",
+      "edition": "2023-09-01",
+      "article": 10,
+      "suffix": 0,
+      "snapshotSha256": "2dde8effb0dfc07a1ca4abebcb54016cf8bc47eecf83fb10030eaa557de816cb",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter"
+      ],
+      "status": "complete",
+      "material": 140,
+      "mapped": 140,
+      "extracted": 140,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_052",
+      "edition": "2023-09-01",
+      "article": 11,
+      "suffix": 0,
+      "snapshotSha256": "2dde8effb0dfc07a1ca4abebcb54016cf8bc47eecf83fb10030eaa557de816cb",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter"
+      ],
+      "status": "complete",
+      "material": 106,
+      "mapped": 106,
+      "extracted": 106,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_052",
+      "edition": "2023-09-01",
+      "article": 12,
+      "suffix": 0,
+      "snapshotSha256": "2dde8effb0dfc07a1ca4abebcb54016cf8bc47eecf83fb10030eaa557de816cb",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter"
+      ],
+      "status": "partial",
+      "material": 199,
+      "mapped": 199,
+      "extracted": 147,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [
+        {
+          "start": 156,
+          "end": 163,
+          "text": "仲裁协议的效力"
+        },
+        {
+          "start": 168,
+          "end": 178,
+          "text": "仲裁裁决的承认和执行"
+        },
+        {
+          "start": 183,
+          "end": 190,
+          "text": "仲裁裁决的撤销"
+        },
+        {
+          "start": 195,
+          "end": 223,
+          "text": "法律规定的其他由中华人民共和国的法院对仲裁进行审查的事项"
+        }
+      ],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_052",
+      "edition": "2023-09-01",
+      "article": 7,
+      "suffix": 0,
+      "snapshotSha256": "2dde8effb0dfc07a1ca4abebcb54016cf8bc47eecf83fb10030eaa557de816cb",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter"
+      ],
+      "status": "partial",
+      "material": 204,
+      "mapped": 204,
+      "extracted": 163,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [
+        {
+          "start": 172,
+          "end": 198,
+          "text": "中华人民共和国的法院在认定一项行为是否属于商业活动时"
+        },
+        {
+          "start": 199,
+          "end": 214,
+          "text": "应当综合考虑该行为的性质和目的"
+        }
+      ],
+      "normExtractionReview": [
+        {
+          "path": "2",
+          "sourceTerm": "中华人民共和国的法院在认定一项行为是否属于商业活动时，应当综合考虑该行为的性质和目的。",
+          "start": 172,
+          "end": 214,
+          "quote": "本法所称商业活动是指非行使主权权力的关于货物或者服务的交易、投资、借贷以及其他商业性质的行为。中华人民共和国的法院在认定一项行为是否属于商业活动时，应当综合考虑该行为的性质和目的。",
+          "structuredFields": {
+            "amt": "",
+            "cond": [],
+            "exc": [],
+            "kind": "CnLaw.NKind.definition",
+            "refs": [],
+            "scope": "",
+            "what": "是指非行使主权权力的关于货物或者服务的交易、投资、借贷以及其他商业性质的行为",
+            "when": "",
+            "who": "商业活动"
+          },
+          "category": "normExtractionOmissionCandidate",
+          "status": "requiresIndependentReview"
+        }
+      ],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_052",
+      "edition": "2023-09-01",
+      "article": 8,
+      "suffix": 0,
+      "snapshotSha256": "2dde8effb0dfc07a1ca4abebcb54016cf8bc47eecf83fb10030eaa557de816cb",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter"
+      ],
+      "status": "partial",
+      "material": 238,
+      "mapped": 238,
+      "extracted": 0,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [
+        {
+          "start": 0,
+          "end": 44,
+          "text": "外国国家为获得个人提供的劳动或者劳务而签订的合同全部或者部分在中华人民共和国领域内履行的"
+        },
+        {
+          "start": 45,
+          "end": 56,
+          "text": "对于因该合同引起的诉讼"
+        },
+        {
+          "start": 57,
+          "end": 80,
+          "text": "该外国国家在中华人民共和国的法院不享有管辖豁免"
+        },
+        {
+          "start": 81,
+          "end": 92,
+          "text": "但有下列情形之一的除外"
+        },
+        {
+          "start": 97,
+          "end": 131,
+          "text": "获得个人提供的劳动或者劳务是为了履行该外国国家行使主权权力的特定职能"
+        },
+        {
+          "start": 136,
+          "end": 152,
+          "text": "提供劳动或者劳务的个人是外交代表"
+        },
+        {
+          "start": 153,
+          "end": 157,
+          "text": "领事官员"
+        },
+        {
+          "start": 158,
+          "end": 190,
+          "text": "享有豁免的国际组织驻华代表机构工作人员或者其他享有相关豁免的人员"
+        },
+        {
+          "start": 195,
+          "end": 222,
+          "text": "提供劳动或者劳务的个人在提起诉讼时具有该外国国家的国籍"
+        },
+        {
+          "start": 223,
+          "end": 242,
+          "text": "并且在中华人民共和国领域内没有经常居所"
+        },
+        {
+          "start": 247,
+          "end": 264,
+          "text": "该外国国家与中华人民共和国另有协议"
+        }
+      ],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": [
+        {
+          "path": "1",
+          "quote": "外国国家为获得个人提供的劳动或者劳务而签订的合同全部或者部分在中华人民共和国领域内履行的，对于因该合同引起的诉讼，该外国国家在中华人民共和国的法院不享有管辖豁免，但有下列情形之一的除外：（一）获得个人提供的劳动或者劳务是为了履行该外国国家行使主权权力的特定职能；（二）提供劳动或者劳务的个人是外交代表、领事官员、享有豁免的国际组织驻华代表机构工作人员或者其他享有相关豁免的人员；（三）提供劳动或者劳务的个人在提起诉讼时具有该外国国家的国籍，"
+        }
+      ]
+    },
+    {
       "law": "cn_02_053",
       "edition": "2023-10-24",
       "article": 1,
@@ -84402,6 +84646,432 @@
     {
       "law": "cn_04_021",
       "edition": "2019-08-26",
+      "article": 10,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 32,
+      "mapped": 32,
+      "extracted": 32,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 11,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 80,
+      "mapped": 80,
+      "extracted": 80,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 12,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 142,
+      "mapped": 142,
+      "extracted": 142,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 13,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 112,
+      "mapped": 112,
+      "extracted": 112,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 14,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 17,
+      "mapped": 17,
+      "extracted": 17,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 15,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 47,
+      "mapped": 47,
+      "extracted": 47,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 16,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 66,
+      "mapped": 66,
+      "extracted": 66,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 17,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 112,
+      "mapped": 112,
+      "extracted": 112,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 18,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 95,
+      "mapped": 95,
+      "extracted": 95,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 19,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 59,
+      "mapped": 59,
+      "extracted": 59,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 20,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 99,
+      "mapped": 99,
+      "extracted": 99,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 21,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 13,
+      "mapped": 13,
+      "extracted": 13,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 22,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 166,
+      "mapped": 166,
+      "extracted": 166,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 23,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 110,
+      "mapped": 110,
+      "extracted": 110,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 24,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "partial",
+      "material": 91,
+      "mapped": 91,
+      "extracted": 34,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [
+        {
+          "start": 41,
+          "end": 52,
+          "text": "国家机关用地和军事用地"
+        },
+        {
+          "start": 57,
+          "end": 72,
+          "text": "城市基础设施用地和公益事业用地"
+        },
+        {
+          "start": 77,
+          "end": 86,
+          "text": "国家重点扶持的能源"
+        },
+        {
+          "start": 87,
+          "end": 89,
+          "text": "交通"
+        },
+        {
+          "start": 90,
+          "end": 97,
+          "text": "水利等项目用地"
+        },
+        {
+          "start": 102,
+          "end": 104,
+          "text": "法律"
+        },
+        {
+          "start": 105,
+          "end": 116,
+          "text": "行政法规规定的其他用地"
+        }
+      ],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
       "article": 26,
       "suffix": 0,
       "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
@@ -84823,6 +85493,58 @@
       "material": 56,
       "mapped": 56,
       "extracted": 56,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 8,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 64,
+      "mapped": 64,
+      "extracted": 64,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_04_021",
+      "edition": "2019-08-26",
+      "article": 9,
+      "suffix": 0,
+      "snapshotSha256": "5464dc19a91593e549c48a8f76ae35461076003421e76c1e484b1f936dd3d798",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation"
+      ],
+      "status": "complete",
+      "material": 52,
+      "mapped": 52,
+      "extracted": 52,
       "readableRecords": true,
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
@@ -151137,6 +151859,58 @@
       "uncheckedRecords": []
     },
     {
+      "law": "cn_05_064",
+      "edition": "2021-08-20",
+      "article": 55,
+      "suffix": 0,
+      "snapshotSha256": "6b36e418ed6347b9c3183ce0b730bf49de42ae1667ab38a8151c2facf5a57d8b",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Economic.PersonalInformation.ImpactAssessment"
+      ],
+      "status": "complete",
+      "material": 122,
+      "mapped": 122,
+      "extracted": 122,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_05_064",
+      "edition": "2021-08-20",
+      "article": 56,
+      "suffix": 0,
+      "snapshotSha256": "6b36e418ed6347b9c3183ce0b730bf49de42ae1667ab38a8151c2facf5a57d8b",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Economic.PersonalInformation.ImpactAssessment"
+      ],
+      "status": "complete",
+      "material": 103,
+      "mapped": 103,
+      "extracted": 103,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
       "law": "cn_05_065",
       "edition": "2023-12-29",
       "article": 13,
@@ -158867,6 +159641,73 @@
       "unresolvedMappingRanges": [],
       "definiteOmissions": [],
       "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_06_015",
+      "edition": "2018-12-29",
+      "article": 49,
+      "suffix": 0,
+      "snapshotSha256": "2b99bebeb00bb7552cd80bee59683eddc14dea5e32ab8b2cf2d3510b0512a27e",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods"
+      ],
+      "status": "partial",
+      "material": 290,
+      "mapped": 290,
+      "extracted": 210,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [
+        {
+          "start": 0,
+          "end": 5,
+          "text": "职业病诊断"
+        },
+        {
+          "start": 6,
+          "end": 11,
+          "text": "鉴定过程中"
+        },
+        {
+          "start": 12,
+          "end": 21,
+          "text": "在确认劳动者职业史"
+        },
+        {
+          "start": 22,
+          "end": 31,
+          "text": "职业病危害接触史时"
+        },
+        {
+          "start": 32,
+          "end": 40,
+          "text": "当事人对劳动关系"
+        },
+        {
+          "start": 41,
+          "end": 43,
+          "text": "工种"
+        },
+        {
+          "start": 44,
+          "end": 58,
+          "text": "工作岗位或者在岗时间有争议的"
+        },
+        {
+          "start": 140,
+          "end": 168,
+          "text": "劳动者无法提供由用人单位掌握管理的与仲裁主张有关的证据的"
+        }
+      ],
       "normExtractionReview": [],
       "mappedTermsPresentButUnchecked": 0,
       "uncheckedRecords": []
@@ -169846,6 +170687,217 @@
     {
       "law": "cn_07_003",
       "edition": "2021-04-29",
+      "article": 10,
+      "suffix": 0,
+      "snapshotSha256": "1eab8455793bd5d46272cf5f9c913d2ae3a3ef26ac44f84aa00f0f6fda2d0b8a",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Ecology.Grassland.Tenure"
+      ],
+      "status": "complete",
+      "material": 55,
+      "mapped": 55,
+      "extracted": 55,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_07_003",
+      "edition": "2021-04-29",
+      "article": 11,
+      "suffix": 0,
+      "snapshotSha256": "1eab8455793bd5d46272cf5f9c913d2ae3a3ef26ac44f84aa00f0f6fda2d0b8a",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Ecology.Grassland.Tenure"
+      ],
+      "status": "complete",
+      "material": 139,
+      "mapped": 139,
+      "extracted": 139,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_07_003",
+      "edition": "2021-04-29",
+      "article": 12,
+      "suffix": 0,
+      "snapshotSha256": "1eab8455793bd5d46272cf5f9c913d2ae3a3ef26ac44f84aa00f0f6fda2d0b8a",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Ecology.Grassland.Tenure"
+      ],
+      "status": "partial",
+      "material": 31,
+      "mapped": 31,
+      "extracted": 19,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [
+        {
+          "start": 20,
+          "end": 32,
+          "text": "任何单位或者个人不得侵犯"
+        }
+      ],
+      "normExtractionReview": [
+        {
+          "path": "1",
+          "sourceTerm": "任何单位或者个人不得侵犯",
+          "start": 20,
+          "end": 32,
+          "quote": "依法登记的草原所有权和使用权受法律保护，任何单位或者个人不得侵犯。",
+          "structuredFields": {
+            "amt": "",
+            "cond": [
+              "依法登记"
+            ],
+            "exc": [],
+            "kind": "CnLaw.NKind.right",
+            "refs": [],
+            "scope": "",
+            "what": "草原所有权和使用权受法律保护",
+            "when": "",
+            "who": "依法登记的草原所有权人和使用权人"
+          },
+          "category": "normExtractionOmissionCandidate",
+          "status": "requiresIndependentReview"
+        }
+      ],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_07_003",
+      "edition": "2021-04-29",
+      "article": 13,
+      "suffix": 0,
+      "snapshotSha256": "1eab8455793bd5d46272cf5f9c913d2ae3a3ef26ac44f84aa00f0f6fda2d0b8a",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment"
+      ],
+      "status": "complete",
+      "material": 258,
+      "mapped": 258,
+      "extracted": 258,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_07_003",
+      "edition": "2021-04-29",
+      "article": 14,
+      "suffix": 0,
+      "snapshotSha256": "1eab8455793bd5d46272cf5f9c913d2ae3a3ef26ac44f84aa00f0f6fda2d0b8a",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment"
+      ],
+      "status": "complete",
+      "material": 140,
+      "mapped": 140,
+      "extracted": 140,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_07_003",
+      "edition": "2021-04-29",
+      "article": 15,
+      "suffix": 0,
+      "snapshotSha256": "1eab8455793bd5d46272cf5f9c913d2ae3a3ef26ac44f84aa00f0f6fda2d0b8a",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment"
+      ],
+      "status": "complete",
+      "material": 135,
+      "mapped": 135,
+      "extracted": 135,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_07_003",
+      "edition": "2021-04-29",
+      "article": 16,
+      "suffix": 0,
+      "snapshotSha256": "1eab8455793bd5d46272cf5f9c913d2ae3a3ef26ac44f84aa00f0f6fda2d0b8a",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Ecology.Grassland.Tenure"
+      ],
+      "status": "complete",
+      "material": 150,
+      "mapped": 150,
+      "extracted": 150,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_07_003",
+      "edition": "2021-04-29",
       "article": 55,
       "suffix": 0,
       "snapshotSha256": "1eab8455793bd5d46272cf5f9c913d2ae3a3ef26ac44f84aa00f0f6fda2d0b8a",
@@ -169883,6 +170935,32 @@
       "material": 173,
       "mapped": 173,
       "extracted": 173,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_07_003",
+      "edition": "2021-04-29",
+      "article": 9,
+      "suffix": 0,
+      "snapshotSha256": "1eab8455793bd5d46272cf5f9c913d2ae3a3ef26ac44f84aa00f0f6fda2d0b8a",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Ecology.Grassland.Tenure"
+      ],
+      "status": "complete",
+      "material": 69,
+      "mapped": 69,
+      "extracted": 69,
       "readableRecords": true,
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
@@ -180147,6 +181225,399 @@
       "uncheckedRecords": []
     },
     {
+      "law": "cn_08_001",
+      "edition": "2023-12-29",
+      "article": 234,
+      "suffix": 0,
+      "snapshotSha256": "55d93b2d7a616768f29ec34e115c8164de4ea86157fca31a665dc066b6d568f4",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Criminal.ForcedBloodInjury"
+      ],
+      "status": "partial",
+      "material": 98,
+      "mapped": 24,
+      "extracted": 24,
+      "readableRecords": true,
+      "unmappedSourceSpans": [
+        {
+          "start": 28,
+          "end": 32,
+          "text": "犯前款罪"
+        },
+        {
+          "start": 33,
+          "end": 38,
+          "text": "致人重伤的"
+        },
+        {
+          "start": 39,
+          "end": 52,
+          "text": "处三年以上十年以下有期徒刑"
+        },
+        {
+          "start": 53,
+          "end": 77,
+          "text": "致人死亡或者以特别残忍手段致人重伤造成严重残疾的"
+        },
+        {
+          "start": 78,
+          "end": 87,
+          "text": "处十年以上有期徒刑"
+        },
+        {
+          "start": 88,
+          "end": 96,
+          "text": "无期徒刑或者死刑"
+        },
+        {
+          "start": 97,
+          "end": 104,
+          "text": "本法另有规定的"
+        },
+        {
+          "start": 105,
+          "end": 109,
+          "text": "依照规定"
+        }
+      ],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [
+        {
+          "path": "2",
+          "quote": "犯前款罪，致人重伤的，处三年以上十年以下有期徒刑；致人死亡或者以特别残忍手段致人重伤造成严重残疾的，处十年以上有期徒刑、无期徒刑或者死刑。本法另有规定的，依照规定。",
+          "reason": "whole actual record lacks mapped material"
+        }
+      ],
+      "unverifiedSourceSpans": [
+        {
+          "start": 28,
+          "end": 32,
+          "text": "犯前款罪"
+        },
+        {
+          "start": 33,
+          "end": 38,
+          "text": "致人重伤的"
+        },
+        {
+          "start": 39,
+          "end": 52,
+          "text": "处三年以上十年以下有期徒刑"
+        },
+        {
+          "start": 53,
+          "end": 77,
+          "text": "致人死亡或者以特别残忍手段致人重伤造成严重残疾的"
+        },
+        {
+          "start": 78,
+          "end": 87,
+          "text": "处十年以上有期徒刑"
+        },
+        {
+          "start": 88,
+          "end": 96,
+          "text": "无期徒刑或者死刑"
+        },
+        {
+          "start": 97,
+          "end": 104,
+          "text": "本法另有规定的"
+        },
+        {
+          "start": 105,
+          "end": 109,
+          "text": "依照规定"
+        }
+      ],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": [
+        {
+          "path": "2",
+          "quote": "犯前款罪，致人重伤的，处三年以上十年以下有期徒刑；致人死亡或者以特别残忍手段致人重伤造成严重残疾的，处十年以上有期徒刑、无期徒刑或者死刑。本法另有规定的，依照规定。"
+        }
+      ]
+    },
+    {
+      "law": "cn_08_001",
+      "edition": "2023-12-29",
+      "article": 333,
+      "suffix": 0,
+      "snapshotSha256": "55d93b2d7a616768f29ec34e115c8164de4ea86157fca31a665dc066b6d568f4",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Criminal.ForcedBloodInjury"
+      ],
+      "status": "partial",
+      "material": 88,
+      "mapped": 57,
+      "extracted": 57,
+      "readableRecords": true,
+      "unmappedSourceSpans": [
+        {
+          "start": 65,
+          "end": 70,
+          "text": "有前款行为"
+        },
+        {
+          "start": 71,
+          "end": 79,
+          "text": "对他人造成伤害的"
+        },
+        {
+          "start": 80,
+          "end": 98,
+          "text": "依照本法第二百三十四条的规定定罪处罚"
+        }
+      ],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [
+        {
+          "path": "2",
+          "quote": "有前款行为，对他人造成伤害的，依照本法第二百三十四条的规定定罪处罚。",
+          "reason": "whole actual record lacks mapped material"
+        }
+      ],
+      "unverifiedSourceSpans": [
+        {
+          "start": 65,
+          "end": 70,
+          "text": "有前款行为"
+        },
+        {
+          "start": 71,
+          "end": 79,
+          "text": "对他人造成伤害的"
+        },
+        {
+          "start": 80,
+          "end": 98,
+          "text": "依照本法第二百三十四条的规定定罪处罚"
+        }
+      ],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": [
+        {
+          "path": "2",
+          "quote": "有前款行为，对他人造成伤害的，依照本法第二百三十四条的规定定罪处罚。"
+        }
+      ]
+    },
+    {
+      "law": "cn_08_001",
+      "edition": "2023-12-29",
+      "article": 37,
+      "suffix": 1,
+      "snapshotSha256": "55d93b2d7a616768f29ec34e115c8164de4ea86157fca31a665dc066b6d568f4",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan"
+      ],
+      "status": "partial",
+      "material": 184,
+      "mapped": 89,
+      "extracted": 89,
+      "readableRecords": true,
+      "unmappedSourceSpans": [
+        {
+          "start": 95,
+          "end": 124,
+          "text": "被禁止从事相关职业的人违反人民法院依照前款规定作出的决定的"
+        },
+        {
+          "start": 125,
+          "end": 136,
+          "text": "由公安机关依法给予处罚"
+        },
+        {
+          "start": 137,
+          "end": 142,
+          "text": "情节严重的"
+        },
+        {
+          "start": 143,
+          "end": 161,
+          "text": "依照本法第三百一十三条的规定定罪处罚"
+        },
+        {
+          "start": 163,
+          "end": 167,
+          "text": "其他法律"
+        },
+        {
+          "start": 168,
+          "end": 192,
+          "text": "行政法规对其从事相关职业另有禁止或者限制性规定的"
+        },
+        {
+          "start": 193,
+          "end": 197,
+          "text": "从其规定"
+        }
+      ],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [
+        {
+          "path": "2",
+          "quote": "被禁止从事相关职业的人违反人民法院依照前款规定作出的决定的，由公安机关依法给予处罚",
+          "reason": "whole actual record lacks mapped material"
+        },
+        {
+          "path": "2",
+          "quote": "情节严重的，依照本法第三百一十三条的规定定罪处罚。",
+          "reason": "whole actual record lacks mapped material"
+        },
+        {
+          "path": "3",
+          "quote": "其他法律、行政法规对其从事相关职业另有禁止或者限制性规定的，从其规定。",
+          "reason": "whole actual record lacks mapped material"
+        }
+      ],
+      "unverifiedSourceSpans": [
+        {
+          "start": 95,
+          "end": 124,
+          "text": "被禁止从事相关职业的人违反人民法院依照前款规定作出的决定的"
+        },
+        {
+          "start": 125,
+          "end": 136,
+          "text": "由公安机关依法给予处罚"
+        },
+        {
+          "start": 137,
+          "end": 142,
+          "text": "情节严重的"
+        },
+        {
+          "start": 143,
+          "end": 161,
+          "text": "依照本法第三百一十三条的规定定罪处罚"
+        },
+        {
+          "start": 163,
+          "end": 167,
+          "text": "其他法律"
+        },
+        {
+          "start": 168,
+          "end": 192,
+          "text": "行政法规对其从事相关职业另有禁止或者限制性规定的"
+        },
+        {
+          "start": 193,
+          "end": 197,
+          "text": "从其规定"
+        }
+      ],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": [
+        {
+          "path": "2",
+          "quote": "被禁止从事相关职业的人违反人民法院依照前款规定作出的决定的，由公安机关依法给予处罚"
+        },
+        {
+          "path": "2",
+          "quote": "情节严重的，依照本法第三百一十三条的规定定罪处罚。"
+        },
+        {
+          "path": "3",
+          "quote": "其他法律、行政法规对其从事相关职业另有禁止或者限制性规定的，从其规定。"
+        }
+      ]
+    },
+    {
+      "law": "cn_08_001",
+      "edition": "2023-12-29",
+      "article": 41,
+      "suffix": 0,
+      "snapshotSha256": "55d93b2d7a616768f29ec34e115c8164de4ea86157fca31a665dc066b6d568f4",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Criminal.Sentencing.CustodyCredit"
+      ],
+      "status": "complete",
+      "material": 36,
+      "mapped": 36,
+      "extracted": 36,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_08_001",
+      "edition": "2023-12-29",
+      "article": 44,
+      "suffix": 0,
+      "snapshotSha256": "55d93b2d7a616768f29ec34e115c8164de4ea86157fca31a665dc066b6d568f4",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Criminal.Sentencing.CustodyCredit"
+      ],
+      "status": "complete",
+      "material": 36,
+      "mapped": 36,
+      "extracted": 36,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_08_001",
+      "edition": "2023-12-29",
+      "article": 47,
+      "suffix": 0,
+      "snapshotSha256": "55d93b2d7a616768f29ec34e115c8164de4ea86157fca31a665dc066b6d568f4",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Criminal.Sentencing.CustodyCredit"
+      ],
+      "status": "complete",
+      "material": 38,
+      "mapped": 38,
+      "extracted": 38,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
       "law": "cn_08_004",
       "edition": "2022-09-02",
       "article": 15,
@@ -189428,6 +190899,32 @@
     {
       "law": "cn_09_002",
       "edition": "2017-06-27",
+      "article": 81,
+      "suffix": 0,
+      "snapshotSha256": "c8a20f30933534b818bf1737d1958f84607dae0d682b3f06aef2e431ee46703b",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines"
+      ],
+      "status": "complete",
+      "material": 69,
+      "mapped": 69,
+      "extracted": 69,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_09_002",
+      "edition": "2017-06-27",
       "article": 82,
       "suffix": 0,
       "snapshotSha256": "c8a20f30933534b818bf1737d1958f84607dae0d682b3f06aef2e431ee46703b",
@@ -189475,7 +190972,8 @@
       "snapshotSha256": "c8a20f30933534b818bf1737d1958f84607dae0d682b3f06aef2e431ee46703b",
       "currentSnapshot": true,
       "owners": [
-        "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack"
+        "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack",
+        "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines"
       ],
       "status": "complete",
       "material": 39,
@@ -189510,6 +191008,43 @@
       "readableRecords": true,
       "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_09_002",
+      "edition": "2017-06-27",
+      "article": 88,
+      "suffix": 0,
+      "snapshotSha256": "c8a20f30933534b818bf1737d1958f84607dae0d682b3f06aef2e431ee46703b",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines"
+      ],
+      "status": "complete",
+      "material": 76,
+      "mapped": 76,
+      "extracted": 76,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [
+        {
+          "start": 6,
+          "end": 10,
+          "text": "上诉案件"
+        },
+        {
+          "start": 62,
+          "end": 66,
+          "text": "上诉案件"
+        }
+      ],
       "unresolvedMappingLocation": false,
       "unresolvedMappingPaths": [],
       "unresolvedMappingRanges": [],
@@ -201683,9 +203218,9 @@
     }
   ],
   "summary": {
-    "covered": 2575,
+    "covered": 2607,
     "total": 23249,
-    "observedConclusions": 3874
+    "observedConclusions": 3915
   },
   "lawFingerprints": {
     "cn_01_001@2018-03-11": "5acb18b05251e4dcf1dcc24605a313c24b52f35854d9935307a77aefc1e9489c",
@@ -201732,6 +203267,7 @@
     "cn_02_049@2021-08-20": "86152172a12dd4afefddc32d5bf2131530e8f16f1fc445f48740a160ded9988c",
     "cn_02_050@2021-10-23": "a6f94ac19eeec5505b79407a2900a275f4e63dd56a42c38a02e09ea1f8dbb8d4",
     "cn_02_051@2023-06-28": "994787301e67508fb4912b6b84bd7767d00d9879c71616ec2c51216281838d8e",
+    "cn_02_052@2023-09-01": "574bd3a4ddc70cb5a5778c0953b973e59448ef80406f51ff1f6a452eaa2009c5",
     "cn_02_053@2023-10-24": "7f9c5f23b868e1691fed9f1321889c86c0da458679ad1226182032edfc3f2f1c",
     "cn_02_054@2025-09-12": "cf8276a6e44f71b4159f56b25308954507b3057c9429d6e6916ba9e17917a8c2",
     "cn_02_055@2026-03-12": "cdb01028048066b24bc68f3174860a1fc3f63f9cce4c3b2620ce7e5f2348072b",
@@ -201740,7 +203276,7 @@
     "cn_03_003@2020-10-17": "2ae83af123809f6a880a9cf84af8a49199b4709a98662ea0b607f69f3320ca31",
     "cn_03_004@2020-11-11": "d96f60f0abf8840b329f265a3e71032efd425e23ef24f9e69fc61d513dd000ee",
     "cn_03_006@2013-10-25": "e01807a0da2367ac14dc5133d94f6baa31ef0b5351d424bba70ab830b9643e5b",
-    "cn_03_007@2023-12-29": "fdda3ac4cbb604a59e90298fe363fcd7b0bff1aa516f524bc0196a4cd01e6a1b",
+    "cn_03_007@2023-12-29": "9857463cc271de901953d10475d13e9d29b9ff40eda554e375f6e4c633511347",
     "cn_03_009@2004-08-28": "64a0317ec6f574c521055e15c899f85dc83a6543d10796572857a44f7530911b",
     "cn_03_010@2015-04-24": "1ffba5cfc1c06b7436a8c773595dbd16dabac807817102dd5f6ef6cd1914c4e8",
     "cn_03_011@2015-04-24": "5f741f79ecf93bfb500d9a8dd7d27d29994284375446bb61fbddade624d9beec",
@@ -201767,7 +203303,7 @@
     "cn_04_018@2017-04-27": "176097b05800b4898b09ebd12fc6fc6b97ea13096f181df5054b7de83c479ecd",
     "cn_04_019@2021-12-24": "6e967cf8558a23d5c8656c3b2ea543c81337b78d6e391dd421e12447d0cca36c",
     "cn_04_020@2009-08-27": "a4400769a24e32d05046da882470cfdb6d73f800296da1410fe1bbb429a46acf",
-    "cn_04_021@2019-08-26": "9d8c75e2b399c59927c31dafa3236b5dc674435251641a62dcee233fafd97ecc",
+    "cn_04_021@2019-08-26": "ccdb85224507c2da8e1e7e2052329fdbe3bce5fe240c7feaf8fc4303b158b487",
     "cn_04_022@2026-04-30": "46388570512b37e3f1be92239ebdf3b97abfbab29cdedf5339183ff2927dea23",
     "cn_04_025@2022-06-24": "5c4dd1fc30555062628c3eb3cb412cc3b3e0e79be7ca188706af4bdeedb39540",
     "cn_04_027@2026-08-28": "217bc007e07b6223073e861957618796c95d4c0c4c711414cd3b5b9fbe19b931",
@@ -201871,7 +203407,7 @@
     "cn_05_061@2021-06-10": "8798d4828d9d7385fe15600790aa074ddca1d89797b52fe608739b29aea14ee7",
     "cn_05_062@2021-06-10": "691d0d0ad43050fd13a7da643ef941de64c36c6de78b5a552577c1dec81360b6",
     "cn_05_063@2021-06-10": "af4c11155b4555e4ee75059de8954b1d83f47104476993d7f3720632ee2404e9",
-    "cn_05_064@2021-08-20": "ee4298d2dcc876a2fb23fd8c06e2b7a4ac4a58c0d9a6623bf806bcdafeab43c5",
+    "cn_05_064@2021-08-20": "a10c4dd82a6c8fccae9e1dc97e0aff547c6bec2ea7a19a37ac5180a81e288f1a",
     "cn_05_065@2023-12-29": "9331c14b0274140bc3d8e7f3dca6ab73f69351f30a31e9a3fbdac4ee4b5d44ce",
     "cn_05_068@2025-04-30": "674f3950e6b0cdf51a07f285f72d9fb03afed3b7a25ffdfc64c1e759ada24f3e",
     "cn_06_003@2009-08-27": "b31462b6db7f54a84f8347ab201785e1b6a1a219645271ca84b17d9256f2cb45",
@@ -201884,12 +203420,12 @@
     "cn_06_012@2018-12-29": "16a2f0e4b891a536caada4addcd5b6dd91ae25fc4e55d26285d8420116d9916b",
     "cn_06_013@2020-12-26": "3dd30bcd2620673c853a498788e966241c1eadc06d8d1c9f57d37de2722038c0",
     "cn_06_014@1999-06-28": "b820d4a5ab047a48ad795a50d6fb4646611dda54d2c0f0fcec5c3b39b46a1ede",
-    "cn_06_015@2018-12-29": "38fc5d7ddcf901499bb94354a4ffc5d923e4a70e72714442286fff8a93c9468b",
+    "cn_06_015@2018-12-29": "723f97f5b30a081446490ad1fc6a6893bf397527cdd6f67ee994be7bc7fedbfc",
     "cn_06_016@2021-06-10": "3d438c88c9ab7f7ee3bbff344e93f1cb71e73ad83d0c81b1d735470499cfe4bc",
     "cn_06_017@2024-12-25": "e0078a3bc78f8b2fe01176d15d6b8afdefe2750072e644770da7330e6e6e0079",
     "cn_06_018@2012-12-28": "1585d9024cd2b55fb45f174338ccaecafc52f6708a1964fa627be12be8114e19",
     "cn_06_019@2015-04-24": "ebaed1ffeb3e2e14b21e84048fbc0a70bd6b8e5f209f31e3c65f7947ceab64ea",
-    "cn_06_020@2018-12-29": "1d065cbe47b76463ac94e33f62ed1ffa39f8d251268a54894be5da98beead7b2",
+    "cn_06_020@2018-12-29": "c4e934a467ee5e3d7fe0af26140bda80e6a9436b89aab63b05487bfc11259a6e",
     "cn_06_021@2012-04-27": "d4c60a839071c02fd36a1bb13e5283cfc4e9198228e309e6205376781d4c3e5c",
     "cn_06_022@2013-06-29": "87fa69070100ed714c1c69db382cb4ac9ba0d2ea9815faaf8ffc9221429cbc21",
     "cn_06_023@2015-12-27": "277436e2d63028a780a88da3a24d9c7caabed88edc736a22d70103171dec029b",
@@ -201900,7 +203436,7 @@
     "cn_06_029@2023-06-28": "7e0916dc928d721f6e9858c351b7aa0fe7ff3b5e22032550450140d72797fd27",
     "cn_06_030@2025-12-27": "8a77be2922ce1c1cb9bbeb5c41220fb70a4f1648087aa4fa7919024b4f33a6c4",
     "cn_07_002@2019-12-28": "3368cf966a8304b330f228c238c3877bd42031f1794eacbd7b26138e3aa39453",
-    "cn_07_003@2021-04-29": "e2e408924cbf11ca4e0dd6c100492e85e48964047a8a5ef0458eb305203d8a9b",
+    "cn_07_003@2021-04-29": "b7c776cdbee9ef09534ae3a3a5644727d9128784565d0edd94a8c8c5bf5c3d22",
     "cn_07_004@2025-12-27": "81b9f5a46b45f2bc9ac87e9646b53597e9a1ff608265e9c9eb69be93d176a595",
     "cn_07_005@2024-11-08": "a07eb5743e261f826ff11c2236766ddfb254a24ba8e65e1302940136319585fd",
     "cn_07_006@2019-08-26": "88bf969eec11ede55349e8ac4735ac1ac78e723adf1dd99acdd786f2c0e0561b",
@@ -201921,9 +203457,10 @@
     "cn_07_022@2022-10-30": "e01b7f83656e8361c4f51fc035f23afa0e6f9df6e39c4a4feb6853f39c795555",
     "cn_07_023@2023-04-26": "5b192fa8d09da47af5932dcea3e60fd2514f4715c0a61e11f1e309a819e5505a",
     "cn_07_026@2025-09-12": "326d845904a4763520e5ba0bb06803f207b015682a196ac8bcc1a3bce9efefae",
+    "cn_08_001@2023-12-29": "6b8ef0b9eb42af8111e154d1fee9cbf1176278d1df3cfcb695f69e58bb9a0077",
     "cn_08_004@2022-09-02": "a3bbd2a139224d9b6e1f837bc11e63fc616aeb637284992851530aae6ead7df0",
     "cn_09_001@2018-10-26": "1d2c2dc73166c6ead25e213b087d7b63cdbd6c0b54811208feb4613d86de51dc",
-    "cn_09_002@2017-06-27": "b9378602b3ebea432e696ddc8b494f28c7a71ef47c5002d5f09dc3c4f4758a7a",
+    "cn_09_002@2017-06-27": "1882275ce5628553767d8564b915ff4677991b7f32635112b0981e363c4f7939",
     "cn_09_003@2023-09-01": "878812a9ee97f0e20ac8171fb99fd0822b32a9064529fbf817afbc5172dc321c",
     "cn_09_004@2025-09-12": "325477e558d752d4ca98f95e29ce8745c31b7fc918adc3688c0398df8da70dc0",
     "cn_09_005@1999-12-25": "1fefde50754f0e55b30d67c672afa02d3ed73032bbedd8d689ece4318d691d39",
