@@ -11,35 +11,35 @@
     }
   },
   "summary": {
-    "total_deduplicated": 946,
+    "total_deduplicated": 953,
     "confirmed_total": 16,
     "confirmed_by_taxonomy": {
       "legislativeDefect": 4,
       "interpretiveGap": 7,
       "constructiveLeave": 5
     },
-    "candidate_to_review_total": 930,
-    "candidate_with_lean_proof": 720,
+    "candidate_to_review_total": 937,
+    "candidate_with_lean_proof": 727,
     "candidate_doctrinal_only": 210,
-    "total_with_lean_proof": 736,
-    "review_progress_pct": 1.69,
+    "total_with_lean_proof": 743,
+    "review_progress_pct": 1.68,
     "raw_channel_counts": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 36,
       "national_static_300": 137,
-      "deep_semantics_exposed": 267,
+      "deep_semantics_exposed": 274,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
-    "raw_total_before_dedup": 1030,
+    "raw_total_before_dedup": 1037,
     "deduplicated_merged_count": 84,
     "channel_dedup_presence": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 32,
       "national_static_300": 134,
-      "deep_semantics_exposed": 261,
+      "deep_semantics_exposed": 268,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
@@ -49,8 +49,8 @@
     "admin_regs_z3_proved_raw": 95,
     "ji_static_proved_raw": 71,
     "ji_static_mechanical_raw": 9,
-    "deep_semantics_exposed_scanned": 267,
-    "deep_semantics_exposed_new_unique": 230
+    "deep_semantics_exposed_scanned": 274,
+    "deep_semantics_exposed_new_unique": 237
   },
   "by_department": [
     {
@@ -95,10 +95,10 @@
       "slug": "administrative",
       "issue_number": 444,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
-      "total": 201,
+      "total": 205,
       "confirmed": 0,
-      "candidate_to_review": 201,
-      "candidate_with_lean_proof": 155,
+      "candidate_to_review": 205,
+      "candidate_with_lean_proof": 159,
       "candidate_doctrinal_only": 46
     },
     {
@@ -107,10 +107,10 @@
       "slug": "economic",
       "issue_number": 445,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
-      "total": 195,
+      "total": 196,
       "confirmed": 2,
-      "candidate_to_review": 193,
-      "candidate_with_lean_proof": 148,
+      "candidate_to_review": 194,
+      "candidate_with_lean_proof": 149,
       "candidate_doctrinal_only": 45
     },
     {
@@ -119,10 +119,10 @@
       "slug": "social",
       "issue_number": 446,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
-      "total": 56,
+      "total": 57,
       "confirmed": 3,
-      "candidate_to_review": 53,
-      "candidate_with_lean_proof": 44,
+      "candidate_to_review": 54,
+      "candidate_with_lean_proof": 45,
       "candidate_doctrinal_only": 9
     },
     {
@@ -131,10 +131,10 @@
       "slug": "ecological-environment",
       "issue_number": 447,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
-      "total": 91,
+      "total": 92,
       "confirmed": 0,
-      "candidate_to_review": 91,
-      "candidate_with_lean_proof": 66,
+      "candidate_to_review": 92,
+      "candidate_with_lean_proof": 67,
       "candidate_doctrinal_only": 25
     },
     {
@@ -10623,6 +10623,49 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Securities/TradingControls.lean"
     },
     {
+      "id": "deep_semantics_exposed:2cb5df1c5e5b",
+      "primary_id": "2cb5df1c5e5b",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "ResearchRelief",
+      "articles": [],
+      "citation_zh": "《ResearchRelief》",
+      "department": "行政法",
+      "department_en": "Administrative Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "固定非财政性资金设立的企业，其他条件满足时，两种读法对决策免责给出相反结论",
+      "summary_zh": "固定非财政性资金设立的企业，其他条件满足时，两种读法对决策免责给出相反结论。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Administrative/SciTechProgress/ResearchRelief.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Administrative/SciTechProgress/ResearchRelief.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.SciTechProgress.ResearchRelief.formation_disagreement"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "2cb5df1c5e5b"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8AResearchRelief%E3%80%8B%20%282cb5df1c5e5b%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/SciTechProgress/ResearchRelief.lean"
+    },
+    {
       "id": "deep_semantics_exposed:c2882f24feb5",
       "primary_id": "c2882f24feb5",
       "review_bucket": "candidate_to_review",
@@ -12903,6 +12946,94 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/ExitEntryAndPassport/PassportAdministration.lean"
     },
     {
+      "id": "deep_semantics_exposed:9ea7a78d46ac",
+      "primary_id": "9ea7a78d46ac",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "教师法",
+      "articles": [
+        36
+      ],
+      "citation_zh": "《教师法》第36条",
+      "department": "行政法",
+      "department_en": "Administrative Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "三种依法提出行为均已排除时，两种读法对刑责转引给出相反结论",
+      "summary_zh": "三种依法提出行为均已排除时，两种读法对刑责转引给出相反结论。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Administrative/Teachers/Protection.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Administrative/Teachers/Protection.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Teachers.Protection.referral_disagreement"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "9ea7a78d46ac"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%95%99%E5%B8%88%E6%B3%95%E3%80%8B%E7%AC%AC36%E6%9D%A1%20%289ea7a78d46ac%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/Teachers/Protection.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:6742266c8cc0",
+      "primary_id": "6742266c8cc0",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "教师法",
+      "articles": [],
+      "citation_zh": "《教师法》",
+      "department": "行政法",
+      "department_en": "Administrative Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "《教师法》存在形式化证成的规则冲突或数值边界问题",
+      "summary_zh": "《教师法》存在形式化证成的规则冲突或数值边界问题。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Administrative/Teachers/Protection.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Administrative/Teachers/Protection.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Teachers.Protection.readings_diverge"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "6742266c8cc0"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%95%99%E5%B8%88%E6%B3%95%E3%80%8B%20%286742266c8cc0%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/Teachers/Protection.lean"
+    },
+    {
       "id": "national_semantic_300:61ef340a68b7",
       "primary_id": "61ef340a68b7",
       "review_bucket": "candidate_to_review",
@@ -13852,6 +13983,49 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B0%91%E7%94%A8%E8%88%AA%E7%A9%BA%E5%99%A8%E9%80%82%E8%88%AA%E7%AE%A1%E7%90%86%E6%9D%A1%E4%BE%8B%E3%80%8B%EF%BC%881987-06-01%EF%BC%89%E7%AC%AC26%E6%9D%A1%E7%AC%AC1%E6%AC%BE%20%C3%97%20%E3%80%8A%E8%A1%8C%E6%94%BF%E8%AF%89%E8%AE%BC%E6%B3%95%E3%80%8B%EF%BC%882017%E4%BF%AE%E6%AD%A3%EF%BC%89%E7%AC%AC46%E6%9D%A1%20%287c970fd04eb0%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/AdminRegsZ3Discoveries.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:a7c9e71e109e",
+      "primary_id": "a7c9e71e109e",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "气象法",
+      "articles": [],
+      "citation_zh": "《气象法》",
+      "department": "行政法",
+      "department_en": "Administrative Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "若考核结论不早于有效期终点，任何拟使用时刻至少有一项障碍",
+      "summary_zh": "若考核结论不早于有效期终点，任何拟使用时刻至少有一项障碍。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Administrative/Meteorology/Instruments.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Administrative/Meteorology/Instruments.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Meteorology.Instruments.no_window"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "a7c9e71e109e"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B0%94%E8%B1%A1%E6%B3%95%E3%80%8B%20%28a7c9e71e109e%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/Meteorology/Instruments.lean"
     },
     {
       "id": "national_semantic_300:244d3d66716a",
@@ -18544,6 +18718,51 @@
       "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%86%9C%E4%B8%9A%E6%9C%BA%E6%A2%B0%E5%8C%96%E4%BF%83%E8%BF%9B%E6%B3%95%E3%80%8B%E7%AC%AC12%E6%9D%A1%20%284945b2e2c45f%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Economic/AgriculturalMechanization/StandardsAndServices.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:6d8f72d7f61f",
+      "primary_id": "6d8f72d7f61f",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "农业机械化促进法",
+      "articles": [
+        24
+      ],
+      "citation_zh": "《农业机械化促进法》第24条",
+      "department": "经济法",
+      "department_en": "Economic Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "《农业机械化促进法》第24条存在经多解释内核（DisagreeOn）证成的不同法定读法分歧",
+      "summary_zh": "《农业机械化促进法》第24条存在经多解释内核（DisagreeOn）证成的不同法定读法分歧。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Economic/AgriculturalMechanization/StandardsAndServices.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Economic/AgriculturalMechanization/StandardsAndServices.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_readings_disagree"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "6d8f72d7f61f"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%86%9C%E4%B8%9A%E6%9C%BA%E6%A2%B0%E5%8C%96%E4%BF%83%E8%BF%9B%E6%B3%95%E3%80%8B%E7%AC%AC24%E6%9D%A1%20%286d8f72d7f61f%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Economic/AgriculturalMechanization/StandardsAndServices.lean"
     },
     {
@@ -23634,6 +23853,52 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Economic.lean"
     },
     {
+      "id": "deep_semantics_exposed:14b7149d9179",
+      "primary_id": "14b7149d9179",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "AgencySanctions",
+      "articles": [
+        64,
+        65
+      ],
+      "citation_zh": "《AgencySanctions》第64条、第65条",
+      "department": "社会法",
+      "department_en": "Social Law",
+      "topic_class": "threshold_or_boundary_gap",
+      "topic_label_zh": "临界点真空或边界重叠",
+      "topic_label_en": "Threshold Gap or Overlap",
+      "priority": "high",
+      "title_zh": "《AgencySanctions》第64条、第65条存在经多解释内核（DisagreeOn）证成的不同法定读法分歧",
+      "summary_zh": "《AgencySanctions》第64条、第65条存在经多解释内核（DisagreeOn）证成的不同法定读法分歧。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Social/EmploymentPromotion/AgencySanctions.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Social/EmploymentPromotion/AgencySanctions.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.EmploymentPromotion.AgencySanctions.single_gap"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "14b7149d9179"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8AAgencySanctions%E3%80%8B%E7%AC%AC64%E6%9D%A1%E3%80%81%E7%AC%AC65%E6%9D%A1%20%2814b7149d9179%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/EmploymentPromotion/AgencySanctions.lean"
+    },
+    {
       "id": "deep_semantics_exposed:d3f019f711ad",
       "primary_id": "d3f019f711ad",
       "review_bucket": "candidate_to_review",
@@ -26802,6 +27067,51 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B9%BF%E5%9C%B0%E4%BF%9D%E6%8A%A4%E6%B3%95%E3%80%8B%E7%AC%AC2%E6%9D%A1%E7%AC%AC3%E6%AC%BE%20%28bf2d1254fb34%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Generated/NationalAudit310.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:7db7a6fa027e",
+      "primary_id": "7db7a6fa027e",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "煤炭法",
+      "articles": [
+        2
+      ],
+      "citation_zh": "《煤炭法》第2条",
+      "department": "生态环境法",
+      "department_en": "Ecological & Environmental Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "仅有违章指挥而已排除生命危险时，两种读法影响后续检举权",
+      "summary_zh": "仅有违章指挥而已排除生命危险时，两种读法影响后续检举权。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Ecology/CoalLaw/EmergencyResponse.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Ecology/CoalLaw/EmergencyResponse.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.CoalLaw.EmergencyResponse.scope_disagreement"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "7db7a6fa027e"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E7%85%A4%E7%82%AD%E6%B3%95%E3%80%8B%E7%AC%AC2%E6%9D%A1%20%287db7a6fa027e%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Ecology/CoalLaw/EmergencyResponse.lean"
     },
     {
       "id": "deep_semantics_exposed:ca953027fced",
