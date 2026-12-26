@@ -45759,15 +45759,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment.art30_full_calendar_spec
 -- CnLaw.Semantics.Social.ReturnedOverseasChinese.Safeguards
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.association_property_iff
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.deadline_boundary
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.delay_iff
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.family_iff
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.fee_iff
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.filePriority_iff
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.filePriority_negated_iff
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.inconsistent_housing
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.investment_status
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.ordinary_industry
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.outside_scope
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.ownership_status
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.priority_and_visit_benefits
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.priority_iff
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.priority_negated_iff
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.processedLate_iff
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.processedLate_negated_iff
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.property_boundary
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.property_comparison_status
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.quota_scope
@@ -45775,8 +45782,10 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.restitution_status
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.return_and_loss
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.returned_iff
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.separate_evidence
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.support_boundary
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.visit_benefits_iff
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.visit_status
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.wage_stop_iff
 -- CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.any_fact_status
