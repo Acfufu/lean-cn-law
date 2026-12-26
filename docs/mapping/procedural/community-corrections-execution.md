@@ -21,4 +21,23 @@
 - 在同一连续计日轴上，存在羁押已超限而当日裁定仍及时的日期，当且仅当实际逮捕早于法院收到建议书（`custody_first_iff`）。倒序只是算术条件。收件早于逮捕时，在逮捕后第30日裁定已逾期（`ruling_first`）。同时提出两项请求不能直接证明实际收件与执行时间。
 - [刑事诉讼法第105条](https://www.samr.gov.cn/jjz/djfg/gjflfg/art/2023/art_929f3de7d593441bbe63fe0eecd05e10.html)区分节假日末日顺延与在押期间。假定先收件或同日收件，且仅裁定末日依法顺延，至该末日已经逮捕，则羁押超限恰在顺延日数大于两起点间隔时发生（`shifted_deadline`）。例如同日收件和逮捕，若裁定顺延1日，届时羁押已达31日。顺延是否适用于该案须复核，不能据此延长羁押。
 
-[实施办法第37、46–48条](https://sfj.pds.gov.cn/contents/14247/11441.html)另涉设备和告知、一般向原审法院建议及跨省情形、提请逮捕的具体风险和证据。[刑诉法解释第544、545条](https://www.court.gov.cn/zixun/xiangqing/286491.html)与[两高两部2026-02-21修订的衔接意见第16、17点](https://sf.sz.gov.cn/szjy/xxgk/zywj/content/mpost_13040895.html)用于核对程序。适用该意见时，48小时起于法院收到提请逮捕文书及有关证据材料后。模型不裁断个案管辖、完整材料、听取意见或刑期折抵。所核规定未见统一延期次数上限，逐段合限不授权无限使用。以上均未认定立法缺陷。
+[实施办法第37、46–48条](https://sfj.pds.gov.cn/contents/14247/11441.html)另涉设备和告知、一般向原审法院建议及跨省情形、提请逮捕的具体风险和证据。[刑诉法解释第544、545条](https://www.court.gov.cn/zixun/xiangqing/286491.html)与[两高两部2026-02-21修订的衔接意见第16、17点](https://sf.sz.gov.cn/szjy/xxgk/zywj/content/mpost_13040895.html)用于核对程序。适用该意见时，48小时起于法院收到提请逮捕文书及有关证据材料后。原模块不裁断个案管辖和材料完整性。听取意见及折抵见下节。所核规定未见统一延期次数上限，逐段合限不授权无限使用。以上均未认定立法缺陷。
+
+### 羁押超过三十日，折抵也只算三十日吗？
+
+2026-12-26 核对[主席令第四十号和《中华人民共和国社区矫正法》第46至48条、第63条](https://jyj.beijing.gov.cn/flfg/flfg/202103/t20210304_2299052.html)。固定语料采用2019-12-28通过并公布的文本，自2020-07-01起施行。
+
+模块 `CnLaw.Semantics.Procedural.CommunityCorrections.RevocationReview`，命名空间 `CnLaw.Semantics.CommunityCorrections.RevocationReview`。导入同目录的 `Execution`。按同一事由、同一案件逐项查询 `reviewSteps.expected`。
+
+| 条款与抽取记录 | 核对内容 | 定理 |
+| --- | --- | --- |
+| 46(1)–(3) i_69–71 | 刑法撤销事由由外部核定。考验期新罪或发现宣判前漏罪由审案法院撤销，书面通知原审法院和执行地机构。只通知一方即有遗漏。其他事由依原分流判断建议义务，实际提出时另查抄送、理由和证据。 | `noticeGap_iff`、`noticeClear_iff` |
+| 47(1)–(2) i_72–73 | 与撤销建议同时且有逃跑或社会危险可能，机构可提请逮捕。法院决定逮捕后公安机关应执行。已决定但尚未逮捕不启动羁押计时。 | `orderBeforeArrest` |
+| 48(1)–(2) i_74–75 | 收建议书后的裁定与送达沿用 `ruling`。拟撤销时应听取本人申辩及所委托律师的意见。已听本人、未听律师而委托关系待定时，是否遗漏仍待定。最终裁定不倒推此前意向。 | `hearingGap_iff`、`hearingClear_iff` |
+| 48(3)–(4) i_76–77 | 撤销后公安机关须及时送交监狱或看守所。执行前被逮捕，羁押逐日折抵。裁定不撤销且已逮捕须立即释放，此分支不输出折抵日数。 | `transferGap_iff`、`transferClear_iff`、`creditDays_iff`、`creditStatus`、`creditDays_none_iff`、`excessiveCustodyCredit`、`releaseExcludesTransfer` |
+
+假设法院收齐文书及证据后第48小时决定逮捕，公安机关执行，法院拟撤销并最终裁定撤销。若同一笔经核定的执行前羁押为31日，第47条第2款的上限检查失败，第48条第3款仍按输入给出31日。这里采用两款分开计算的文义读法。模型不认定争议羁押是否计入，不决定超期救济、剩余刑期或具体送交场所。第47条第2款末句、第48条第3款末句的公安机关字段沿用抽取记录，不据此指定折抵核算机关。
+
+复现时运行 `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_04_072 --articles 46 47 48` 并编译上述叶模块。对 `rulingResult := some true`、`arrested := .established` 比较 `creditDays.expected` 的 `some 31`、`some 0` 与 `none`。日数缺失、无适用依据或依据待定均不报数，另查 `triggered r .credit` 区分。仅明确不撤销才传 `some false`，方向未知传 `none`。
+
+已裁定撤销时，折抵依据取决于执行前实际逮捕的状态。即使日数已知，逮捕待核时依据仍待核。明确不予撤销时排除本款折抵。裁定方向未知时，只有确定未被逮捕才排除这一依据。通知、听取、送交也分别区分确认遗漏、确认无遗漏和待核。

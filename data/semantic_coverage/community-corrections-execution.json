@@ -70,5 +70,77 @@
     "article": "48",
     "module": "CnLaw.Semantics.Procedural.CommunityCorrections.Execution",
     "theorem": "CnLaw.Semantics.CommunityCorrections.Execution.release_status"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "46",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.RevocationReview",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.RevocationReview.noticeGap_iff"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "46",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.RevocationReview",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.RevocationReview.noticeClear_iff"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "47",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.RevocationReview",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.RevocationReview.orderBeforeArrest"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.RevocationReview",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.RevocationReview.hearingGap_iff"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.RevocationReview",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.RevocationReview.hearingClear_iff"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.RevocationReview",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.RevocationReview.transferGap_iff"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.RevocationReview",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.RevocationReview.transferClear_iff"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.RevocationReview",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.RevocationReview.creditDays_iff"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.RevocationReview",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.RevocationReview.creditStatus"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.RevocationReview",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.RevocationReview.creditDays_none_iff"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.RevocationReview",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.RevocationReview.excessiveCustodyCredit"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.RevocationReview",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.RevocationReview.releaseExcludesTransfer"
   }
 ]
