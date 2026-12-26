@@ -235,6 +235,96 @@
   },
   {
     "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_attribution_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_foreign_loss"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_actual_free_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_rework_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_pending_original"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_original_and_fee"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_injury_and_no_loss"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_rework_independent"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_damage_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_payment_history"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_concurrent_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_after_rework"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_work_boundaries"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_loss_boundaries"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_readings_disagree"
+  },
+  {
+    "law_id": "cn_05_036",
     "article": "25",
     "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
     "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art25_assoc_iff"

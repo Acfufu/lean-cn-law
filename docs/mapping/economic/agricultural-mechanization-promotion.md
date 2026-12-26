@@ -1,6 +1,6 @@
 ## 农业机械化促进法总则、科研标准、社会化服务、法律责任与附则
 
-[《中华人民共和国农业机械化促进法》](http://www.npc.gov.cn/npc/c2/c12435/201905/t20190521_276623.html)（`cn_05_036`）自 2004-11-01 起施行，本专题严格采用 2018-10-26 修正并施行的现行有效文本（逐字核对固定镜像 `lexifina/china-law@8cfb75cf/法律/农业机械化促进法`）。本专题与既有[选购、推广、作业与质量责任模型](agricultural-mechanization-quality-and-use.md)（第 4、14—16、18、20—21、32 条）及[购机燃油补贴与资金责任模型](agricultural-mechanization-subsidies.md)（第 27—28、34 条）协同，补齐其余全部 24 条（第 1—3、5—13、17、19、22—26、29—31、33、35 条），实现全法 35 条实质规则覆盖。
+[《中华人民共和国农业机械化促进法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_9871703936d2418bb4a931fd52d463b6.html)（`cn_05_036`）自 2004-11-01 起施行，本专题严格采用 2018-10-26 修正并施行的现行有效文本（逐字核对固定镜像 `lexifina/china-law@8cfb75cf/法律/农业机械化促进法`）。本专题与既有[选购、推广、作业与质量责任模型](agricultural-mechanization-quality-and-use.md)（第 4、14—16、18、20—21、32 条）及[购机燃油补贴与资金责任模型](agricultural-mechanization-subsidies.md)（第 27—28、34 条）协同，补齐其余全部 24 条（第 1—3、5—13、17、19、22—26、29—31、33、35 条），实现全法 35 条实质规则覆盖。
 
 全部规则以强 Kleene 三值事实状态（`FactStatus`：确立 / 否定 / 未定）建模，并就全部 24 条规则均证成确立与否定的全称双向充要刻画（从而在任意输入与全部输出分量上唯一锁定未定状态，防止 `.undetermined` 折叠为 `.negated`）；免费/无偿金额以精确整数“分”（`Option Nat`）核验；第 35 条施行日期以公历日期 `Ymd` 证成任意合法日期全称刻画及非法日期失败关闭。
 
@@ -33,10 +33,17 @@
 | 19.1–2 | 第 1 款鼓励农民合作使用农机；第 2 款分立核验两句前提：第一句保护坚持家庭承包经营基础上的自愿区域化/标准化种植（仅违背自愿只否定保护，不自动推定侵权），第二句禁令仅在借口区域化/标准化种植且实际侵犯农民土地承包经营权同时成立时触发。 | `art19_iff`, `art19_coerced_standardization_triggers_prohibition`, `art19_nonvoluntary_pretext_infringement_tristate` |
 | 22.1 | 第 1 句覆盖各级人民政府（含乡级）扶持服务组织与信息网络建设；第 2 句核验服务组织按需提供示范推广、培训、维修、信息、中介等社会化服务。 | `art22_iff` |
 | 23.1 | 国家设立的基层农机技术推广机构须依托试验示范基地，面向农民或农业生产经营组织零收费（`0` 分）提供公益性推广培训等服务；向其收取 `1` 分即违背“无偿”，未知费用保持未定。 | `art23_free_service_iff`, `art23_zero_vs_one_fen_boundary` |
-| 24.1 | 并行核验维修仪器设备与技能人员资质、维修不合格触发免费重修（收 `1` 分重修费即违规），以及维修不合格致人身伤害或财产损失依法承担赔偿责任。 | `art24_repair_iff`, `art24_unqualified_no_harm_and_one_fen_violation` |
+| 24.1 | 核验相适应的仪器设备、技能人员及质量保证。维修不合格触发免费重修义务，此时收取1分重修费即违反免费要求。承接读法下，原维修不合格且该次维修造成人身伤害或财产损失时触发赔偿。 | `art24_repair_iff`, `art24_unqualified_no_harm_and_one_fen_violation` |
+| 24.1 | 同项重修已完工且收费为零，免费重修事实即成立。即使返修合格，原质量待查时，法定义务及其履行仍待核。已完工但收费不明时，是否免费待核。明确未完工时，即使收费不明也可排除已免费完工。 | `art24_actual_free_iff`, `art24_pending_original` |
+| 24.1 | 逐笔核对同一维修事项、损害发生及因果，再分别汇总人伤和财损。排查未完且无确证时仍待定。异项损害与后续赔付不改变原致损事实。 | `art24_attribution_iff`, `art24_foreign_loss`, `art24_payment_history`, `art24_loss_boundaries` |
+| 24.1 | 核对原义务、同项实际完工和零收费，再结合首句另核返修质量。原维修不合格且返修已完工并合格时，收费0分、任意正分、未知分别对应免费履行成立、否定、待定。保留原四项输出。 | `art24_rework_iff`, `art24_original_and_fee`, `art24_work_boundaries` |
+| 24.1 | 原维修不合格，已免费重修合格，两种读法结论一致。例如，原维修是否致人受伤待查且已排除财损时，赔偿触发仍待查。若已确认原维修造成财损，即使人伤待查也可触发赔偿。 | `art24_after_rework` |
+| 24.1 | 同一不合格维修致任一类损害时，随后免费修好仍可触发原赔偿。仅确认触发，不核算欠款。分号后是否承接质量前提保留两种待复核读法。 | `art24_injury_and_no_loss`, `art24_rework_independent`, `art24_damage_iff`, `art24_concurrent_iff`, `art24_readings_disagree` |
 | 25.1 | 生产者、经营者、维修者依法自愿成立行业协会，履行行业自律、会员服务、维权三项职能；非自愿设立不满足要件。 | `art25_assoc_iff`, `art25_involuntary_formation_rejected` |
 | 26.1–2 | 第 1 款区分生产者三类新研投入鼓励与农机科研开发/制造税收优惠范围；第 2 款覆盖中央与地方财政预算科技开发资金支持农机工业技术创新。 | `art26_iff` |
 | 29.1–2 | 第 1 款覆盖地方各级人民政府（含乡级）加强农村机耕道路等基建与维护；第 2 款限定县级以上地方农机主管部门建立搜集/整理/发布制度，面向农民或农业生产经营组织零收费（`0` 分）提供信息服务（向其收费 `1` 分即违规）。 | `art29_iff`, `art29_tier_asymmetry_and_free_boundary` |
+
+[第24条（2018年修正）](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_9871703936d2418bb4a931fd52d463b6.html)以 `nvArt24P1Mapping` 保留整款和分号。三项义务按 `i_35` 的独立节录核对，首项主体沿用抽取概称，末项只投影明示致损条件。维修者、农机及原事项关联由外部核实。缺少收据不能证明免费。组合条件不成立也不能直接据此认定违约。
 
 ### 三、法律责任与附则施行（模块及命名空间 `CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement`）
 

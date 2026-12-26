@@ -1111,7 +1111,7 @@ theorem art23_zero_vs_one_fen_boundary :
   deriving DecidableEq, Repr
 
 /-- 第二十四条：统一核验农机维修资质、免费重修触发与收费违约以及损害赔偿责任。
-参数：`reRepairFeeFen` 为重修收费额（单位：分）；`harms` 为该不合格维修造成人身伤害或财产损失的事实状态。 -/
+参数：`reRepairFeeFen` 为重修收费额（单位：分）；`harms` 为该次维修造成人身伤害或财产损失的事实状态，原质量另核。 -/
 @[legal_model] def art24RepairRules :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus →
       Option Nat → (RepairHarmKind → FactStatus) → RepairAssessment) :=
@@ -1123,7 +1123,7 @@ theorem art23_zero_vs_one_fen_boundary :
       let compDuty := unqualified.and (anyFact (art24HarmKinds.expected.map harms))
       ⟨qualOk, unqualified, feeViolated, compDuty⟩)
     "从事农机维修须具备相适应仪器设备、职业技能技术人员并保证质量；维修质量不合格即触发免费重修（收取哪怕1分重修费即违背免费义务），致人身伤害或财产损失另触发依法赔偿责任。"
-    "将“造成人身伤害或者财产损失”承接同句前段“维修质量不合格的”前提；若维修质量本身合格但作业过程另生侵权，依民法典一般侵权处理而不属本条该分句范围。"
+    "将“造成人身伤害或者财产损失”承接同句前段“维修质量不合格的”前提；独立读法另见 art24Readings。两种解释均待复核，不判断其他请求权。"
 
 theorem art24_repair_iff (eq tk gq rq : FactStatus) (fee : Option Nat)
     (h : RepairHarmKind → FactStatus) :
@@ -1156,7 +1156,7 @@ theorem art24_repair_iff (eq tk gq rq : FactStatus) (fee : Option Nat)
     factStatus_not_eq_established_iff, factStatus_not_eq_negated_iff,
     anyFact, factStatus_or_eq_established_iff, FactStatus.or_eq_negated_iff, hpos, hposNeg]
 
-/-- 第24条边界：维修不合格但无致损时仍须免费重修（收1分即违规）；维修质量未定时免费重修与赔偿均保持未定（无致损时赔偿为否定）。 -/
+/-- 第24条边界：维修不合格但无致损时仍须免费重修（收1分即违规）；原质量待查时重修义务待查，承接读法下已确认致损仍待核赔偿，排除致损则否定赔偿触发。 -/
 theorem art24_unqualified_no_harm_and_one_fen_violation :
     let r1 := art24RepairRules.expected .established .established .established .negated (some 1) (fun _ => .negated)
     let r2 := art24RepairRules.expected .established .established .established .negated (some 0)
@@ -1167,6 +1167,360 @@ theorem art24_unqualified_no_harm_and_one_fen_violation :
     r2 = ⟨.established, .established, .negated, .established⟩ ∧
     r3 = ⟨.established, .undetermined, .undetermined, .undetermined⟩ := by
   decide
+
+/-! ### 第二十四条第1款：实际重修与逐笔致损
+
+固定维修者、农机和原维修事项。返修证据仅填该事项，归属未明时相关事实待核。
+每笔损害的发生、事项关联和因果分别取证，不跨笔拼接。结算不回写历史损害。
+-/
+
+@[legal_model] structure RepairLoss where
+  sameRepair : FactStatus
+  occurred : FactStatus
+  causedByWork : FactStatus
+  fullyPaid : FactStatus
+  deriving DecidableEq, Repr
+
+/-- 分损害种类归集。仅在排查完毕时才允许由空清单排除该类损害。 -/
+@[legal_model] structure LossFile where
+  entries : List RepairLoss
+  exhaustive : Bool
+  deriving DecidableEq, Repr
+
+@[legal_model] def art24Attribution : LegalModel (LossFile → FactStatus) :=
+  art24HarmKinds.withExpected
+    (fun f =>
+      (anyFact (f.entries.map fun x =>
+        x.sameRepair.and (x.occurred.and x.causedByWork))).or
+          (if f.exhaustive then .negated else .undetermined))
+    "同一事项至少有一笔实际损害由维修造成。"
+    "不从工单号推定归属。未排查完的清单只能确认已有的阳性证据。"
+
+theorem art24_attribution_iff (f : LossFile) :
+    (art24Attribution.expected f = .established ↔
+      ∃ x ∈ f.entries, x.sameRepair = .established ∧ x.occurred = .established ∧
+        x.causedByWork = .established) ∧
+    (art24Attribution.expected f = .negated ↔
+      (∀ x ∈ f.entries, x.sameRepair = .negated ∨ x.occurred = .negated ∨
+        x.causedByWork = .negated) ∧ f.exhaustive = true) := by
+  cases f with
+  | mk xs done =>
+    cases done <;> simp [art24Attribution, LegalModel.withExpected,
+      factStatus_or_eq_established_iff, FactStatus.or_eq_negated_iff,
+      anyFact_map_eq_established_iff, anyFact_eq_negated_iff,
+      FactStatus.and_eq_established_iff, factStatus_and_eq_negated_iff]
+
+theorem art24_foreign_loss (f : LossFile) (loss cause paid : FactStatus) :
+    art24Attribution.expected { f with entries := ⟨.negated, loss, cause, paid⟩ :: f.entries } =
+      art24Attribution.expected f := by
+  have idOr (s : FactStatus) : FactStatus.negated.or s = s := by cases s <;> rfl
+  change (FactStatus.negated.or _).or _ = _
+  rw [idOr]
+  rfl
+
+@[legal_model] structure RepairEvidence where
+  equipment : FactStatus
+  technicians : FactStatus
+  assurance : FactStatus
+  originalQualityOk : FactStatus
+  losses : RepairHarmKind → LossFile
+
+/-- 同次返修。无收据不等于零费用，承诺返工不等于完工。 -/
+@[legal_model] structure Rework where
+  completed : FactStatus
+  qualityOk : FactStatus
+  feeFen : Option Nat
+  deriving DecidableEq, Repr
+
+/-- 已实际免费重修的事实，独立于原质量认定及返修质量评价。 -/
+@[legal_model] def art24ActualFreeWork : LegalModel (Rework → FactStatus) :=
+  art24RepairRules.withExpected
+    (fun w => w.completed.and (feeIsZero w.feeFen))
+    "同一事项已经重新修理且收费为零。"
+    "仅核行为与收费，不由自愿免费重修反推原维修不合格。"
+
+theorem art24_actual_free_iff (w : Rework) :
+    let actual := art24ActualFreeWork.expected w
+    (actual = .established ↔ w.completed = .established ∧ w.feeFen = some 0) ∧
+    (actual = .negated ↔ w.completed = .negated ∨ ∃ n, w.feeFen = some (n+1)) ∧
+    (actual = .undetermined ↔
+      (w.completed = .undetermined ∧ w.feeFen = some 0) ∨
+      (w.completed ≠ .negated ∧ w.feeFen = none)) := by
+  cases w with
+  | mk done quality fee =>
+    cases fee with
+    | none => cases done <;> simp [art24ActualFreeWork, LegalModel.withExpected, feeIsZero, FactStatus.and]
+    | some n => cases n <;> cases done <;>
+        simp [art24ActualFreeWork, LegalModel.withExpected, feeIsZero, FactStatus.and]
+
+@[legal_model] structure RepairReview where
+  original : RepairAssessment
+  freeWork : FactStatus
+  satisfactoryFreeWork : FactStatus
+  independentCompensation : FactStatus
+  deriving DecidableEq, Repr
+
+@[legal_model] def art24Review : LegalModel (RepairEvidence → Rework → RepairReview) :=
+  art24RepairRules.withExpected
+    (fun c w =>
+      let caused := fun k => art24Attribution.expected (c.losses k)
+      let a := art24RepairRules.expected c.equipment c.technicians c.assurance
+        c.originalQualityOk w.feeFen caused
+      let free := a.freeReRepairDuty.and (art24ActualFreeWork.expected w)
+      ⟨a, free, free.and w.qualityOk, anyFact (art24HarmKinds.expected.map caused)⟩)
+    "分别核对应免费且已免费重修、返修还达到质量要求、两种读法下的原维修赔偿触发。"
+    "合格是结合首句保证质量的核验口径。组合否定不直接认定违约。未裁断期限、清偿、份额或金额。"
+
+theorem art24_rework_iff (c : RepairEvidence) (w : Rework) :
+    let a := art24Review.expected c w
+    (a.freeWork = .established ↔
+      c.originalQualityOk = .negated ∧ w.completed = .established ∧ w.feeFen = some 0) ∧
+    (a.freeWork = .negated ↔
+      c.originalQualityOk = .established ∨ w.completed = .negated ∨ ∃ n, w.feeFen = some (n+1)) ∧
+    (a.satisfactoryFreeWork = .established ↔
+      a.freeWork = .established ∧ w.qualityOk = .established) ∧
+    (a.satisfactoryFreeWork = .negated ↔
+      a.freeWork = .negated ∨ w.qualityOk = .negated) := by
+  obtain ⟨yes, no, _⟩ := art24_actual_free_iff w
+  simp [art24Review, art24RepairRules, LegalModel.withExpected, yes, no,
+    FactStatus.and_eq_established_iff, factStatus_and_eq_negated_iff,
+    factStatus_not_eq_established_iff, factStatus_not_eq_negated_iff]
+
+/-- 免费返修已经完工且合格，原质量仍待核时，不能反推义务及其履行。 -/
+theorem art24_pending_original (c : RepairEvidence) (h : c.originalQualityOk = .undetermined) :
+    let w : Rework := ⟨.established, .established, some 0⟩
+    let a := art24Review.expected c w
+    art24ActualFreeWork.expected w = .established ∧
+    a.original.freeReRepairDuty = .undetermined ∧ a.freeWork = .undetermined ∧
+    a.satisfactoryFreeWork = .undetermined := by
+  simp only [art24Review, art24RepairRules, LegalModel.withExpected, h]
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- 对照原四项。已完成且合格的重修仍须单核费用，金额未知时两项均待定。 -/
+theorem art24_original_and_fee (c : RepairEvidence) (w : Rework) :
+    let a := art24Review.expected c w
+    a.original = art24RepairRules.expected c.equipment c.technicians c.assurance
+      c.originalQualityOk w.feeFen (fun k => art24Attribution.expected (c.losses k)) ∧
+    (c.originalQualityOk = .negated → w.completed = .established → w.qualityOk = .established →
+      (a.satisfactoryFreeWork, a.original.freeReRepairFeeViolated) =
+        match w.feeFen with
+        | none => (.undetermined, .undetermined)
+        | some 0 => (.established, .negated)
+        | some (_ + 1) => (.negated, .established)) := by
+  refine ⟨rfl, ?_⟩
+  intro hq hw hok
+  change ((c.originalQualityOk.not.and (w.completed.and (feeIsZero w.feeFen))).and w.qualityOk,
+    c.originalQualityOk.not.and (feeIsPositive w.feeFen)) = _
+  rw [hq, hw, hok]
+  cases w.feeFen with
+  | none => rfl
+  | some n => cases n <;> rfl
+
+/-- 只有人伤时，原质量待查仍保留分歧。不发生损害不免除免费重修。 -/
+theorem art24_injury_and_no_loss :
+    let run := fun (q : FactStatus) (injuries : List RepairLoss) =>
+      art24Review.expected ⟨.negated, .established, .established, q,
+        fun | .personalInjury => ⟨injuries, true⟩ | .propertyLoss => ⟨[], true⟩⟩
+        ⟨.undetermined, .undetermined, none⟩
+    let injury : RepairLoss := ⟨.established, .established, .established, .undetermined⟩
+    (run .negated [injury]).original.compensationDuty = .established ∧
+    (run .undetermined [injury]).original.compensationDuty = .undetermined ∧
+    (run .undetermined [injury]).independentCompensation = .established ∧
+    (run .negated []).original = ⟨.negated, .established, .undetermined, .negated⟩ := by
+  decide
+
+theorem art24_rework_independent (c : RepairEvidence) (w v : Rework) :
+    (art24Review.expected c w).original.compensationDuty =
+      (art24Review.expected c v).original.compensationDuty ∧
+    (art24Review.expected c w).independentCompensation =
+      (art24Review.expected c v).independentCompensation ∧
+    (art24Review.expected c w).original.freeReRepairDuty = c.originalQualityOk.not := by
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem art24_damage_iff (c : RepairEvidence) (w : Rework) :
+    let a := art24Review.expected c w
+    (a.independentCompensation = .established ↔
+      ∃ k, ∃ x ∈ (c.losses k).entries, x.sameRepair = .established ∧
+        x.occurred = .established ∧ x.causedByWork = .established) ∧
+    (a.independentCompensation = .negated ↔
+      ∀ k, art24Attribution.expected (c.losses k) = .negated) ∧
+    a.original.compensationDuty = c.originalQualityOk.not.and a.independentCompensation := by
+  have mem (k : RepairHarmKind) : k ∈ art24HarmKinds.expected := by cases k <;> decide
+  refine ⟨?_, ?_, rfl⟩
+  · change anyFact (art24HarmKinds.expected.map fun k =>
+      art24Attribution.expected (c.losses k)) = _ ↔ _
+    simp only [anyFact_map_eq_established_iff, mem, true_and, (art24_attribution_iff _).1]
+  · change anyFact (art24HarmKinds.expected.map fun k =>
+      art24Attribution.expected (c.losses k)) = _ ↔ _
+    simp [anyFact_eq_negated_iff, mem]
+
+/-- 逐笔赔付情况不能消除原致损事实。 -/
+theorem art24_payment_history (x : RepairLoss) (f : LossFile) (paid : FactStatus) :
+    art24Attribution.expected { f with entries := { x with fullyPaid := paid } :: f.entries } =
+      art24Attribution.expected { f with entries := x :: f.entries } := by
+  rfl
+
+theorem art24_concurrent_iff (c : RepairEvidence) (w : Rework) :
+    let a := art24Review.expected c w
+    (a.satisfactoryFreeWork = .established ∧ a.original.compensationDuty = .established) ↔
+      c.originalQualityOk = .negated ∧ w.completed = .established ∧ w.feeFen = some 0 ∧
+      w.qualityOk = .established ∧
+      ∃ k, ∃ x ∈ (c.losses k).entries, x.sameRepair = .established ∧
+        x.occurred = .established ∧ x.causedByWork = .established := by
+  obtain ⟨work, _, quality, _⟩ := art24_rework_iff c w
+  obtain ⟨damage, _, comp⟩ := art24_damage_iff c w
+  dsimp only
+  rw [quality, work, comp, FactStatus.and_eq_established_iff,
+    factStatus_not_eq_established_iff, damage]
+  exact ⟨fun ⟨⟨⟨q, r, z⟩, ok⟩, _, d⟩ => ⟨q, r, z, ok, d⟩,
+    fun ⟨q, r, z, ok, d⟩ => ⟨⟨⟨q, r, z⟩, ok⟩, q, d⟩⟩
+
+/-- 应免费且实际免费修好时，两种读法对历史致损给出相同的三值结果。
+没有已确认的致损且至少一类待查时，赔偿触发仍待查。 -/
+theorem art24_after_rework (c : RepairEvidence) (w : Rework)
+    (done : (art24Review.expected c w).satisfactoryFreeWork = .established) :
+    let a := art24Review.expected c w
+    let loss := fun k => art24Attribution.expected (c.losses k)
+    a.original.compensationDuty = a.independentCompensation ∧
+    (a.original.compensationDuty = .undetermined ↔
+      (loss .personalInjury = .undetermined ∧ loss .propertyLoss ≠ .established) ∨
+      (loss .propertyLoss = .undetermined ∧ loss .personalInjury ≠ .established)) := by
+  obtain ⟨work, _, quality, _⟩ := art24_rework_iff c w
+  have bad := (work.mp (quality.mp done).1).1
+  have agree := (art24_damage_iff c w).2.2
+  rw [bad] at agree
+  dsimp only
+  refine ⟨?_, ?_⟩
+  · rw [agree]
+    cases (art24Review.expected c w).independentCompensation <;> rfl
+  rw [agree]
+  simp only [art24Review, LegalModel.withExpected, art24HarmKinds, SourceText.literalModel,
+    LegalModel.literal, List.map, anyFact]
+  cases art24Attribution.expected (c.losses .personalInjury) <;>
+    cases art24Attribution.expected (c.losses .propertyLoss) <;> decide
+
+/-- 原维修损坏另件，损失尚未填补。原四项完全相同也可能未修、修而不合格或合格。 -/
+theorem art24_work_boundaries :
+    let c : RepairEvidence := ⟨.established, .established, .established, .negated,
+      fun | .personalInjury => ⟨[], true⟩
+          | .propertyLoss => ⟨[⟨.established, .established, .established, .negated⟩], true⟩⟩
+    let run := art24Review.expected c
+    let done := run ⟨.established, .established, some 0⟩
+    let idle := run ⟨.negated, .undetermined, some 0⟩
+    let failed := run ⟨.established, .negated, some 0⟩
+    done.original = ⟨.established, .established, .negated, .established⟩ ∧
+    done.satisfactoryFreeWork = .established ∧
+    idle.original = done.original ∧ idle.freeWork = .negated ∧
+    failed.original = done.original ∧ failed.freeWork = .established ∧
+    failed.satisfactoryFreeWork = .negated ∧
+    (run ⟨.undetermined, .undetermined, some 0⟩).satisfactoryFreeWork = .undetermined ∧
+    (run ⟨.established, .undetermined, some 0⟩).satisfactoryFreeWork = .undetermined ∧
+    (run ⟨.established, .established, some 1⟩).satisfactoryFreeWork = .negated ∧
+    (run ⟨.established, .established, none⟩).satisfactoryFreeWork = .undetermined := by
+  decide
+
+/-- 同类财损的两笔证据不能拼接。未查全、关联待查和明确排除互相区分。 -/
+theorem art24_loss_boundaries :
+    let run := fun (f : LossFile) =>
+      (art24Review.expected ⟨.established, .established, .established, .negated,
+        fun | .personalInjury => ⟨[], true⟩ | .propertyLoss => f⟩
+        ⟨.established, .established, some 0⟩).original.compensationDuty
+    let foreign : RepairLoss := ⟨.negated, .established, .established, .undetermined⟩
+    let localLoss : RepairLoss := ⟨.established, .established, .negated, .undetermined⟩
+    run ⟨[foreign, localLoss], true⟩ = .negated ∧
+    run ⟨[foreign, localLoss], false⟩ = .undetermined ∧
+    run ⟨[{ foreign with sameRepair := .undetermined }], true⟩ = .undetermined ∧
+    run ⟨[{ localLoss with causedByWork := .undetermined }], true⟩ = .undetermined ∧
+    run ⟨[{ localLoss with causedByWork := .established }], false⟩ = .established := by
+  decide
+
+@[legal_model] def art24Readings : LegalModel (Candidate RepairEvidence × Candidate RepairEvidence) :=
+  art24Review.withExpected
+    ({ id := "cn_05_036_art24_continuation"
+       provisionId := "cn_05_036#art24.1"
+       methods := [.literal]
+       basis := { kind := .statutoryText
+                  sourceTitle := "中华人民共和国农业机械化促进法（2018修正）第二十四条"
+                  effectiveDate := some 20181026
+                  scopeNote := "同句后段承接原维修不合格条件。" }
+       status := .unverified
+       applies := fun _ => True
+       holds := fun c => (art24Review.expected c ⟨.undetermined, .undetermined, none⟩).original.compensationDuty = .established },
+     { id := "cn_05_036_art24_independent"
+       provisionId := "cn_05_036#art24.1"
+       methods := [.literal]
+       basis := { kind := .statutoryText
+                  sourceTitle := "中华人民共和国农业机械化促进法（2018修正）第二十四条"
+                  effectiveDate := some 20181026
+                  scopeNote := "分号后另列致损条件，独立核验维修作业致损。" }
+       status := .unverified
+       applies := fun _ => True
+       holds := fun c => (art24Review.expected c ⟨.undetermined, .undetermined, none⟩).independentCompensation = .established })
+    "并列登记维修致损赔偿分句的两种候选读法。" "均待法学复核，不认定存在法律漏洞。"
+
+theorem art24_readings_disagree :
+    DisagreeOn (fun c => c.originalQualityOk = .established)
+      art24Readings.expected.1.holds art24Readings.expected.2.holds := by
+  refine ⟨⟨.established, .established, .established, .established,
+    (fun | .personalInjury => ⟨[⟨.established, .established, .established, .undetermined⟩], true⟩
+         | .propertyLoss => ⟨[], true⟩)⟩, rfl, Or.inr ⟨rfl, ?_⟩⟩
+  intro h
+  change FactStatus.negated = .established at h
+  cases h
+
+/-! 第二十四条三项义务逐项投影。首项主体沿用抽取的概括，赔偿项只投影明示前提。 -/
+
+@[legal_model, legal_non_action] inductive RepairClause where
+  | capacity | repeatFree | compensate
+  deriving DecidableEq, Repr
+
+@[legal_model] def art24CapacityClause : LegalModel (List RepairClause) :=
+  art24RepairRules.atSource
+    (SourceText.inEdition ⟨"cn_05_036", "2018-10-26"⟩ (.ordinary 24) "1"
+      "从事农业机械维修，应当具备与维修业务相适应的仪器、设备和具有农业机械维修职业技能的技术人员，保证维修质量。")
+    [.capacity]
+    (conclusion := "从事农业机械维修，应当具备与维修业务相适应的仪器、设备和具有农业机械维修职业技能的技术人员，保证维修质量。")
+    (scopeNote := "从业要求见 art24RepairRules 的第一项。")
+
+@[legal_model] def art24CapacityMapping : EnumerationMapping art24CapacityClause :=
+  art24CapacityClause.mapSingleExplicit "从事农业机械维修，应当具备与维修业务相适应的仪器、设备和具有农业机械维修职业技能的技术人员，保证维修质量" [.capacity]
+
+@[norm_projection] def art24CapacityProjection : EnumerationProjection art24CapacityClause :=
+  art24CapacityMapping.statement .duty "从事农业机械维修的单位或个人"
+    (decode := art24CapacityMapping.decodeWrapped "从事农业机械维修，")
+    (prerequisites := ["从事农业机械维修"])
+
+@[legal_model] def art24RepeatFreeClause : LegalModel (List RepairClause) :=
+  art24RepairRules.atSource
+    (SourceText.inEdition ⟨"cn_05_036", "2018-10-26"⟩ (.ordinary 24) "1"
+      "维修质量不合格的，维修者应当免费重新修理")
+    [.repeatFree]
+    (conclusion := "维修质量不合格的，维修者应当免费重新修理。")
+    (scopeNote := "义务触发见 art24RepairRules，行为及收费见 art24Review。")
+
+@[legal_model] def art24RepeatFreeMapping : EnumerationMapping art24RepeatFreeClause :=
+  art24RepeatFreeClause.mapSingleExplicit "维修质量不合格的，维修者应当免费重新修理" [.repeatFree]
+
+@[norm_projection] def art24RepeatFreeProjection : EnumerationProjection art24RepeatFreeClause :=
+  art24RepeatFreeMapping.statement .duty "维修者"
+    (decode := art24RepeatFreeMapping.decodeWrapped "维修质量不合格的，维修者")
+    (prerequisites := ["维修质量不合格"])
+
+@[legal_model] def art24CompensateClause : LegalModel (List RepairClause) :=
+  art24RepairRules.atSource
+    (SourceText.inEdition ⟨"cn_05_036", "2018-10-26"⟩ (.ordinary 24) "1"
+      "造成人身伤害或者财产损失的，维修者应当依法承担赔偿责任。")
+    [.compensate]
+    (conclusion := "造成人身伤害或者财产损失的，维修者应当依法承担赔偿责任。")
+    (scopeNote := "仅列明示条件。承接前段的解释见 art24Readings，两种读法均待复核。")
+
+@[legal_model] def art24CompensateMapping : EnumerationMapping art24CompensateClause :=
+  art24CompensateClause.mapSingleExplicit "造成人身伤害或者财产损失的，维修者应当依法承担赔偿责任" [.compensate]
+
+@[norm_projection] def art24CompensateProjection : EnumerationProjection art24CompensateClause :=
+  art24CompensateMapping.statement .duty "维修者"
+    (decode := art24CompensateMapping.decodeWrapped "造成人身伤害或者财产损失的，维修者")
+    (prerequisites := ["造成人身伤害或者财产损失"])
 
 /-! ## 第二十五条：农机行业协会自愿设立与法定职能 -/
 

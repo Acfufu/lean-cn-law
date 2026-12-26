@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement
 import CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse
+import CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices
 import CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies
 import CnLawNational.N.Economic.S036
 import CnLawNational.S.Economic.S036
@@ -40,6 +41,16 @@ def NormSemanticsPilot.snapshot_cn_05_036 : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",10,0,"1","国家支持引进、利用先进的农业机械、关键零配件和技术，鼓励引进外资从事农业机械的研究、开发、生产和经营。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch"],"spans":[[0,51]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",11,0,"1","国家加强农业机械化标准体系建设，制定和完善农业机械产品质量、维修质量和作业质量等标准。对农业机械产品涉及人身安全、农产品质量安全和环境保护的技术要求，应当按照有关法律、行政法规的规定制定强制执行的技术规范。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,103]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",12,0,"1","市场监督管理部门应当依法组织对农业机械产品质量的监督抽查，加强对农业机械产品市场的监督管理工作。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,48]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",12,0,"2","国务院农业行政主管部门和省级人民政府主管农业机械化工作的部门根据农业机械使用者的投诉情况和农业生产的实际需要，可以组织对在用的特定种类农业机械产品的适用性、安全性、可靠性和售后服务状况进行调查，并公布调查结果。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,105]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",13,0,"1","农业机械生产者、销售者应当对其生产、销售的农业机械产品质量负责，并按照国家有关规定承担零配件供应和培训等售后服务责任。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,59]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",13,0,"2","农业机械生产者应当按照国家标准、行业标准和保障人身安全的要求，在其生产的农业机械产品上设置必要的安全防护装置、警示标志和中文警示说明。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,67]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",14,0,"1","农业机械产品不符合质量要求的，农业机械生产者、销售者应当负责修理、更换、退货；给农业机械使用者造成农业生产损失或者其他损失的，应当依法赔偿损失。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse"],"spans":[[0,71]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",14,0,"1","农业机械产品不符合质量要求的，农业机械生产者、销售者应当负责修理、更换、退货；给农业机械使用者造成农业生产损失或者其他损失的，应当依法赔偿损失。农业机械使用者有权要求农业机械销售者先予赔偿。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse"],"spans":[[0,71],[72,94]],"unmappedClauses":[]}
@@ -64,6 +75,8 @@ def NormSemanticsPilot.snapshot_cn_05_036 : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",16,0,"2","农业机械试验鉴定机构应当公布具有适用性、安全性和可靠性的农业机械产品的检测结果，为农民和农业生产经营组织选购先进适用的农业机械提供信息。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse"],"spans":[[0,67]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",17,0,"1","县级以上人民政府可以根据实际情况，在不同的农业区域建立农业机械化示范基地，并鼓励农业机械生产者、经营者等建立农业机械示范点，引导农民和农业生产经营组织使用先进适用的农业机械。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,87]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",18,0,"1","国务院农业行政主管部门会同国务院财政部门、经济综合宏观调控部门，根据促进农业结构调整、保护自然资源与生态环境、推广农业新技术与加快农机具更新的原则，确定、公布国家支持推广的先进适用的农业机械产品目录，并定期调整。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse"],"spans":[[0,105]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",18,0,"1","国务院农业行政主管部门会同国务院财政部门、经济综合宏观调控部门，根据促进农业结构调整、保护自然资源与生态环境、推广农业新技术与加快农机具更新的原则，确定、公布国家支持推广的先进适用的农业机械产品目录，并定期调整。省级人民政府主管农业机械化工作的部门会同同级财政部门、经济综合宏观调控部门根据上述原则，确定、公布省级人民政府支持推广的先进适用的农业机械产品目录，并定期调整。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse"],"spans":[[0,105],[106,185]],"unmappedClauses":[]}
@@ -73,6 +86,10 @@ def NormSemanticsPilot.snapshot_cn_05_036 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",18,0,"2","列入前款目录的产品，应当由农业机械生产者自愿提出申请，并通过农业机械试验鉴定机构进行的先进性、适用性、安全性和可靠性鉴定。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse"],"spans":[[0,60]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",18,0,"2","并通过农业机械试验鉴定机构进行的先进性、适用性、安全性和可靠性鉴定。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse"],"spans":[[16,19],[20,23],[24,27],[28,31]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",19,0,"1","国家鼓励和支持农民合作使用农业机械，提高农业机械利用率和作业效率，降低作业成本。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,40]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",19,0,"2","国家支持和保护农民在坚持家庭承包经营的基础上，自愿组织区域化、标准化种植，提高农业机械的作业水平。任何单位和个人不得以区域化、标准化种植为借口，侵犯农民的土地承包经营权。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,85]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",20,0,"1","国务院农业行政主管部门和县级以上地方人民政府主管农业机械化工作的部门，应当按照安全生产、预防为主的方针，加强对农业机械安全使用的宣传、教育和管理。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse"],"spans":[[0,72]],"unmappedClauses":[]}
 
@@ -87,6 +104,24 @@ def NormSemanticsPilot.snapshot_cn_05_036 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",21,0,"2","各级人民政府及其有关部门应当支持农业机械跨行政区域作业，维护作业秩序，提供便利和服务，并依法实施安全监督管理。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse"],"spans":[[0,54]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",21,0,"2","国家鼓励跨行政区域开展农业机械作业服务。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse"],"spans":[[0,19]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",22,0,"1","各级人民政府应当采取措施，鼓励和扶持发展多种形式的农业机械服务组织，推进农业机械化信息网络建设，完善农业机械化服务体系。农业机械服务组织应当根据农民、农业生产经营组织的需求，提供农业机械示范推广、实用技术培训、维修、信息、中介等社会化服务。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,120]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",23,0,"1","国家设立的基层农业机械技术推广机构应当以试验示范基地为依托，为农民和农业生产经营组织无偿提供公益性农业机械技术的推广、培训等服务。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,65]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",24,0,"1","从事农业机械维修，应当具备与维修业务相适应的仪器、设备和具有农业机械维修职业技能的技术人员，保证维修质量。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,52]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",24,0,"1","从事农业机械维修，应当具备与维修业务相适应的仪器、设备和具有农业机械维修职业技能的技术人员，保证维修质量。维修质量不合格的，维修者应当免费重新修理；造成人身伤害或者财产损失的，维修者应当依法承担赔偿责任。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,102]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",24,0,"1","维修质量不合格的，维修者应当免费重新修理"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,20]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",24,0,"1","造成人身伤害或者财产损失的，维修者应当依法承担赔偿责任。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,27]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",25,0,"1","农业机械生产者、经营者、维修者可以依照法律、行政法规的规定，自愿成立行业协会，实行行业自律，为会员提供服务，维护会员的合法权益。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,64]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",26,0,"1","国家采取措施，鼓励和支持农业机械生产者增加新产品、新技术、新工艺的研究开发投入，并对农业机械的科研开发和制造实施税收优惠政策。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,63]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",26,0,"2","中央和地方财政预算安排的科技开发资金应当对农业机械工业的技术创新给予支持。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,37]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",27,0,"1","中央财政、省级财政应当分别安排专项资金，对农民和农业生产经营组织购买国家支持推广的先进适用的农业机械给予补贴。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies"],"spans":[[0,54]],"unmappedClauses":[]}
 
@@ -105,6 +140,10 @@ def NormSemanticsPilot.snapshot_cn_05_036 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",28,0,"2","国家根据农业和农村经济发展的需要，对农业机械的农业生产作业用燃油安排财政补贴。燃油补贴应当向直接从事农业机械作业的农民和农业生产经营组织发放。具体办法由国务院规定。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies"],"spans":[[0,38],[39,70],[71,81]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",28,0,"2","燃油补贴应当向直接从事农业机械作业的农民和农业生产经营组织发放。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies"],"spans":[[0,31]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",29,0,"1","地方各级人民政府应当采取措施加强农村机耕道路等农业机械化基础设施的建设和维护，为农业机械化创造条件。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,50]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",29,0,"2","县级以上地方人民政府主管农业机械化工作的部门应当建立农业机械化信息搜集、整理、发布制度，为农民和农业生产经营组织免费提供信息服务。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices"],"spans":[[0,65]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",30,0,"1","违反本法第十五条规定的，依照产品质量法的有关规定予以处罚；构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement"],"spans":[[0,44]],"unmappedClauses":[]}
 
@@ -348,6 +387,30 @@ def NormSemanticsPilot.snapshot_cn_05_036 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse.art14p2Clause
     CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse.art14p2Projection
+    NormSemanticsPilot.snapshot_cn_05_036)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices","key":["cn_05_036","2018-10-26",24,0,"1","从事农业机械维修，应当具备与维修业务相适应的仪器、设备和具有农业机械维修职业技能的技术人员，保证维修质量。","List CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.RepairClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24CapacityClause
+    CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24CapacityProjection
+    NormSemanticsPilot.snapshot_cn_05_036)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices","key":["cn_05_036","2018-10-26",24,0,"1","维修质量不合格的，维修者应当免费重新修理","List CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.RepairClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24RepeatFreeClause
+    CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24RepeatFreeProjection
+    NormSemanticsPilot.snapshot_cn_05_036)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices","key":["cn_05_036","2018-10-26",24,0,"1","造成人身伤害或者财产损失的，维修者应当依法承担赔偿责任。","List CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.RepairClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24CompensateClause
+    CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24CompensateProjection
     NormSemanticsPilot.snapshot_cn_05_036)
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies","key":["cn_05_036","2018-10-26",34,0,"1","违反本法第二十七条、第二十八条规定，截留、挪用有关补贴资金的，由上级主管机关责令限期归还被截留、挪用的资金，没收非法所得，并由上级主管机关、监察机关或者所在单位对直接负责的主管人员和其他直接责任人员给予行政处分；构成犯罪的，依法追究刑事责任。","List CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies.SubsidyNormClause","enumeration"]}
