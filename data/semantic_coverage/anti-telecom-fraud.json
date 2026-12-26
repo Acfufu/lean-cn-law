@@ -1,6 +1,90 @@
 [
   {
     "law_id": "cn_08_004",
+    "article": "15",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AccountOpening",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.AccountOpening.art15_gap_iff"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "15",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AccountOpening",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.AccountOpening.art15_no_gap_iff"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "16",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AccountOpening",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.AccountOpening.art16_bar_iff"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "16",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AccountOpening",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.AccountOpening.art16_assessment"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "16",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AccountOpening",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.AccountOpening.art16_first_excess"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "16",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AccountOpening",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.AccountOpening.art16_choices_iff"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "16",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AccountOpening",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.AccountOpening.art16_mixed_use"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "16",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AccountOpening",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.AccountOpening.art16_misuse_iff"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "16",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AccountOpening",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.AccountOpening.art16_use_status"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "16",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AccountOpening",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.AccountOpening.art16_lookup_iff"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "17",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AccountOpening",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.AccountOpening.art17_priority_iff"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "17",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AccountOpening",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.AccountOpening.art17_duty_status"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "17",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AccountOpening",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.AccountOpening.art17_sharing_iff"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "17",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AccountOpening",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.AccountOpening.art17_controls_before_identification"
+  },
+  {
+    "law_id": "cn_08_004",
     "article": "36",
     "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
     "theorem": "CnLaw.Semantics.AntiTelecomFraud.art36p1_eligible_iff"
