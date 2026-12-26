@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_05_005",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.supervision_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.supervision_excluded"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.inspection_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.resistance_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.local_resistance_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.import_locality"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.import_without_sale"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.county_boundary"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.residual_activity"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.inspection_excluded"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.resistance_excluded"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.local_resistance_excluded"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.import_and_sale"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.staffing_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.staffing_excluded"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.responsibility_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.unresolved_misconduct"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.responsibility_remainder"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.decision_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.discipline_excluded"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.decision_boundary"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.Metrology.Supervision",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.Supervision.decision_excluded"
+  }
+]
