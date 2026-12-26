@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_04_079",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Degree.Supervision",
+    "theorem": "CnLaw.Semantics.Administrative.Degree.Supervision.quality_iff"
+  },
+  {
+    "law_id": "cn_04_079",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Degree.Supervision",
+    "theorem": "CnLaw.Semantics.Administrative.Degree.Supervision.appointment_iff"
+  },
+  {
+    "law_id": "cn_04_079",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Degree.Supervision",
+    "theorem": "CnLaw.Semantics.Administrative.Degree.Supervision.practitioner_route"
+  },
+  {
+    "law_id": "cn_04_079",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Degree.Supervision",
+    "theorem": "CnLaw.Semantics.Administrative.Degree.Supervision.unresolved_role"
+  },
+  {
+    "law_id": "cn_04_079",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Degree.Supervision",
+    "theorem": "CnLaw.Semantics.Administrative.Degree.Supervision.mentoring_iff"
+  },
+  {
+    "law_id": "cn_04_079",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Degree.Supervision",
+    "theorem": "CnLaw.Semantics.Administrative.Degree.Supervision.doctoralUnit_iff"
+  },
+  {
+    "law_id": "cn_04_079",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Degree.Supervision",
+    "theorem": "CnLaw.Semantics.Administrative.Degree.Supervision.unit_pending"
+  },
+  {
+    "law_id": "cn_04_079",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Degree.Supervision",
+    "theorem": "CnLaw.Semantics.Administrative.Degree.Supervision.missing_support"
+  },
+  {
+    "law_id": "cn_04_079",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Degree.Supervision",
+    "theorem": "CnLaw.Semantics.Administrative.Degree.Supervision.doctoralMentor_iff"
+  },
+  {
+    "law_id": "cn_04_079",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Degree.Supervision",
+    "theorem": "CnLaw.Semantics.Administrative.Degree.Supervision.supervision_cases"
+  },
+  {
+    "law_id": "cn_04_079",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Degree.Supervision",
+    "theorem": "CnLaw.Semantics.Administrative.Degree.Supervision.missed_checkpoint"
+  },
+  {
+    "law_id": "cn_04_079",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Degree.Supervision",
+    "theorem": "CnLaw.Semantics.Administrative.Degree.Supervision.doctoralStudent_iff"
+  },
+  {
+    "law_id": "cn_04_079",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Degree.Supervision",
+    "theorem": "CnLaw.Semantics.Administrative.Degree.Supervision.split_work"
+  },
+  {
+    "law_id": "cn_04_079",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Degree.Supervision",
+    "theorem": "CnLaw.Semantics.Administrative.Degree.Supervision.practical_work"
+  }
+]

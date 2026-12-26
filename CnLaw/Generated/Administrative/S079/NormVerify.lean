@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Administrative.Degree.GrantingProcedure
 import CnLaw.Semantics.Administrative.Degree.ReviewRoutes
+import CnLaw.Semantics.Administrative.Degree.Supervision
 import CnLawNational.N.Administrative.S079
 import CnLawNational.S.Administrative.S079
 
@@ -72,6 +73,18 @@ def NormSemanticsPilot.snapshot_cn_04_079 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_04_079","2024-04-26",27,0,"2","博士学位答辩委员会认为学位申请人虽未达到博士学位的水平，但已达到硕士学位的水平，且学位申请人尚未获得过本单位该学科、专业硕士学位的，经学位申请人同意，可以作出建议授予硕士学位的决议，报送学位评定委员会审定。"],"owners":["CnLaw.Semantics.Administrative.Degree.GrantingProcedure"],"spans":[[0,102]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_079","2024-04-26",28,0,"1","学位评定委员会应当根据答辩委员会的决议，在对学位申请进行审核的基础上，作出是否授予硕士、博士学位的决议。"],"owners":["CnLaw.Semantics.Administrative.Degree.GrantingProcedure"],"spans":[[0,51]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_079","2024-04-26",31,0,"1","学位授予单位应当建立本单位学位质量保障制度，加强招生、培养、学位授予等全过程质量管理，及时公开相关信息，接受社会监督，保证授予学位的质量。"],"owners":["CnLaw.Semantics.Administrative.Degree.Supervision"],"spans":[[0,69]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_079","2024-04-26",32,0,"1","学位授予单位应当为研究生配备品行良好、具有较高学术水平或者较强实践能力的教师、科研人员或者专业人员担任指导教师，建立遴选、考核、监督和动态调整机制。"],"owners":["CnLaw.Semantics.Administrative.Degree.Supervision"],"spans":[[0,74]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_079","2024-04-26",32,0,"2","研究生指导教师应当为人师表，履行立德树人职责，关心爱护学生，指导学生开展相关学术研究和专业实践、遵守学术道德和学术规范、提高学术水平或者专业水平。"],"owners":["CnLaw.Semantics.Administrative.Degree.Supervision"],"spans":[[0,73]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_079","2024-04-26",33,0,"1","博士学位授予单位应当立足培养高层次创新人才，加强博士学位授予点建设，加大对博士研究生的培养、管理和支持力度，提高授予博士学位的质量。"],"owners":["CnLaw.Semantics.Administrative.Degree.Supervision"],"spans":[[0,66]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_079","2024-04-26",33,0,"2","博士研究生指导教师应当认真履行博士研究生培养职责，在培养关键环节严格把关，全过程加强指导，提高培养质量。"],"owners":["CnLaw.Semantics.Administrative.Degree.Supervision"],"spans":[[0,52]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_079","2024-04-26",33,0,"3","博士研究生应当努力钻研和实践，认真准备学位论文或者实践成果，确保符合学术规范和创新要求。"],"owners":["CnLaw.Semantics.Administrative.Degree.Supervision"],"spans":[[0,44]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_079","2024-04-26",37,0,"1","学位授予单位不授予学位或者撤销学位"],"owners":["CnLaw.Semantics.Administrative.Degree.ReviewRoutes"],"spans":[[0,17]],"unmappedClauses":[]}
 
@@ -343,4 +356,52 @@ def NormSemanticsPilot.snapshot_cn_04_079 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.Administrative.Degree.ReviewRoutes.art40DutyClause
     CnLaw.Semantics.Administrative.Degree.ReviewRoutes.art40DutyProjection
+    NormSemanticsPilot.snapshot_cn_04_079)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Degree.Supervision","key":["cn_04_079","2024-04-26",32,0,"2","研究生指导教师应当为人师表，履行立德树人职责，关心爱护学生，指导学生开展相关学术研究和专业实践、遵守学术道德和学术规范、提高学术水平或者专业水平。","List CnLaw.Semantics.Administrative.Degree.Supervision.DutySlot","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.Degree.Supervision.mentoringClause
+    CnLaw.Semantics.Administrative.Degree.Supervision.mentoringProjection
+    NormSemanticsPilot.snapshot_cn_04_079)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Degree.Supervision","key":["cn_04_079","2024-04-26",33,0,"2","博士研究生指导教师应当认真履行博士研究生培养职责，在培养关键环节严格把关，全过程加强指导，提高培养质量。","List CnLaw.Semantics.Administrative.Degree.Supervision.DutySlot","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.Degree.Supervision.doctoralMentorClause
+    CnLaw.Semantics.Administrative.Degree.Supervision.doctoralMentorProjection
+    NormSemanticsPilot.snapshot_cn_04_079)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Degree.Supervision","key":["cn_04_079","2024-04-26",33,0,"1","博士学位授予单位应当立足培养高层次创新人才，加强博士学位授予点建设，加大对博士研究生的培养、管理和支持力度，提高授予博士学位的质量。","List CnLaw.Semantics.Administrative.Degree.Supervision.DutySlot","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.Degree.Supervision.doctoralUnitClause
+    CnLaw.Semantics.Administrative.Degree.Supervision.doctoralUnitProjection
+    NormSemanticsPilot.snapshot_cn_04_079)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Degree.Supervision","key":["cn_04_079","2024-04-26",33,0,"3","博士研究生应当努力钻研和实践，认真准备学位论文或者实践成果，确保符合学术规范和创新要求。","List CnLaw.Semantics.Administrative.Degree.Supervision.DutySlot","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.Degree.Supervision.doctoralStudentClause
+    CnLaw.Semantics.Administrative.Degree.Supervision.doctoralStudentProjection
+    NormSemanticsPilot.snapshot_cn_04_079)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Degree.Supervision","key":["cn_04_079","2024-04-26",31,0,"1","学位授予单位应当建立本单位学位质量保障制度，加强招生、培养、学位授予等全过程质量管理，及时公开相关信息，接受社会监督，保证授予学位的质量。","List CnLaw.Semantics.Administrative.Degree.Supervision.DutySlot","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.Degree.Supervision.qualityClause
+    CnLaw.Semantics.Administrative.Degree.Supervision.qualityProjection
+    NormSemanticsPilot.snapshot_cn_04_079)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Degree.Supervision","key":["cn_04_079","2024-04-26",32,0,"1","学位授予单位应当为研究生配备品行良好、具有较高学术水平或者较强实践能力的教师、科研人员或者专业人员担任指导教师，建立遴选、考核、监督和动态调整机制。","List CnLaw.Semantics.Administrative.Degree.Supervision.DutySlot","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.Degree.Supervision.appointmentClause
+    CnLaw.Semantics.Administrative.Degree.Supervision.appointmentProjection
     NormSemanticsPilot.snapshot_cn_04_079)
