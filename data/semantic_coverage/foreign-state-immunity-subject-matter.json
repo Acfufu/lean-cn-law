@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_02_052",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.commercial_iff"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.considerations_iff"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.transaction_iff"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.worker_iff"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.nationality_iff"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.exclusions_iff"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.work_iff"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.separate_agreement_blocks"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.property_iff"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.legacy_suffices"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.intellectual_routes_exact"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.intellectual_iff"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.different_intellectual_routes"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.arbitration_routes_exact"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.review_iff"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.arbitration_iff"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter",
+    "theorem": "CnLaw.Semantics.Constitutional.Immunity.SubjectMatter.separate_arbitration_routes"
+  }
+]
