@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_080",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.Preschool.EqualAccess",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.EqualAccess.review_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Preschool.EqualAccess",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.EqualAccess.implementation_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Preschool.EqualAccess",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.EqualAccess.equality_insufficient"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.Preschool.EqualAccess",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.EqualAccess.local_link_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.Preschool.EqualAccess",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.EqualAccess.screening_result"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.Preschool.EqualAccess",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.EqualAccess.independent_duties"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.Preschool.EqualAccess",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.EqualAccess.notice_gap"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.Preschool.EqualAccess",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.EqualAccess.care_gap"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.Preschool.EqualAccess",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.EqualAccess.equal_treatment_with_care_gap"
+  }
+]
