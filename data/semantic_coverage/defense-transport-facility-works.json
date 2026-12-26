@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_04_061",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.basic_checks_decided_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.other_gap_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.pending_kind_gap"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.pending_kind_split"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.planned_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.acceptance_boundary"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.missed_review"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.no_works_gap_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.ordinary_project_boundary"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.participation_gap_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.standards_gap_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.synchrony_gap_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.synchrony_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.synchrony_limits"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.works_gap_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.access_gap_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.needs_boundary"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.no_access_gap_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.access_no_waiver"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.no_prohibited_use_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.FacilityWorks.safety_iff"
+  }
+]
