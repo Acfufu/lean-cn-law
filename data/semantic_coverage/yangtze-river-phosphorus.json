@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_07_019",
+    "article": "46",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Phosphorus",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Phosphorus.provincial_review"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "46",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Phosphorus",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Phosphorus.enterprise_review"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "46",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Phosphorus",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Phosphorus.missing_duty_iff"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "89",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Phosphorus",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Phosphorus.excess_status"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "89",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Phosphorus",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Phosphorus.violation_status"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "89",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Phosphorus",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Phosphorus.review_all"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "89",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Phosphorus",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Phosphorus.total_alone"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "89",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Phosphorus",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Phosphorus.publication_without_excess"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "89",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Phosphorus",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Phosphorus.order_choices"
+  }
+]

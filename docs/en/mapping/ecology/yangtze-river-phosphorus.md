@@ -1,0 +1,19 @@
+## Does one phosphorus exceedance trigger penalties and allow immediate closure?
+
+Module `CnLaw.Semantics.Ecology.YangtzeRiver.Phosphorus`, namespace `CnLaw.Semantics.YangtzeRiver.Phosphorus`
+
+[Yangtze River Protection Law, Articles 46, 89 and 96](https://www.mee.gov.cn/ywgz/fgbz/fl/202012/t20201227_814985.shtml) (cn_07_019, adopted 2020-12-26, effective 2021-03-01). The [2026-08-28 directory](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) lists the 2020 enactment.
+
+A covered basin enterprise discharges phosphorus-containing water pollutants. The discharge standard remains unknown but the total exceeds its quota by one unit. That alone triggers Article 89. Assume serious circumstances, an individual cleared of direct responsibility and uncertain approval for closure. The ecology and environment department of a government at county level or above must order the violation stopped. A proposed CNY 200,000 company fine fits. A CNY 100,000 fine does not apply to this individual. Suspension for rectification is available. Closure still requires verification of approval by the competent government. If only the standard is exceeded in a serious case and approval is denied, suspension for rectification remains available and closure fails the test.
+
+| Provision | Test | Theorem |
+| --- | --- | --- |
+| 46(1), both sentences | Basin provincial governments must formulate and organize implementation of local plans. For main stem or tributary reaches with concentrated phosphate mining or phosphate fertilizer production, relevant provinces must also set stricter controls and effectively control total emissions. Uncertain concentration leaves general duties intact. | `provincial_review` |
+| 46(2) | Enterprises including phosphate mining and processing, phosphate fertilizer and phosphorus pesticide manufacturers must take effective measures to control concentration and total under permit requirements, monitor the outlet and surroundings, and disclose monitoring information as required by law. Any established omission among these five suffices for a covered enterprise. | `enterprise_review`, `missing_duty_iff` |
+| 89(1) | Each measurement and limit uses a common exact nonnegative integer scale. Either strict exceedance suffices. Missing numbers remain unresolved. Excluding the enterprise or discharge defeats applicability. Failure to disclose alone with both values at their limits does not trigger this penalty. | `excess_status`, `violation_status`, `publication_without_excess` |
+| 89(1) | Total above quota, standard unresolved, individual responsibility excluded and approval pending. | `total_alone` |
+| 89(1) | Outputs in order cover cessation, proposed company fine of CNY 200,000–2,000,000, proposed fine of CNY 50,000–100,000 for each directly responsible supervisor or other directly responsible person, suspension for rectification and closure. Both ranges include endpoints in fen. The model reads the two additional measures as mutually exclusive alternatives in serious cases. Only closure requires approval. | `review_all`, `order_choices` |
+
+Compliance gaps and sanctions are assessed separately. The industry list remains open. Scope, production concentration, limits, measurements, direct responsibility, seriousness and approval require external evidence. Uncertainty remains distinct from exclusion. These two articles alone do not decide the exact fine, general mitigation or exemptions, remedies or other liability.
+
+From the repository root run `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_07_019 --articles 46 89` for the four records. Replace `inspect` with `diagnose` and append `--file CnLaw/Semantics/Ecology/YangtzeRiver/Phosphorus.lean` to check mappings. Run `lake env lean CnLaw/Semantics/Ecology/YangtzeRiver/Phosphorus.lean` to replay the proofs.
