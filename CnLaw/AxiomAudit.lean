@@ -35314,6 +35314,15 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NetworkData.ProductDefectRemedy.art10_established_iff
 #print axioms CnLaw.Semantics.NetworkData.ProductDefectRemedy.art10_exact
 #print axioms CnLaw.Semantics.NetworkData.ProductDefectRemedy.art10_negated_iff
+-- CnLaw.Semantics.Economic.NetworkData.RecipientJointProcessing
+#print axioms CnLaw.Semantics.NetworkData.RecipientJointProcessing.art12p2_edges
+#print axioms CnLaw.Semantics.NetworkData.RecipientJointProcessing.art12p2_established_iff
+#print axioms CnLaw.Semantics.NetworkData.RecipientJointProcessing.art12p2_exact
+#print axioms CnLaw.Semantics.NetworkData.RecipientJointProcessing.art12p2_negated_iff
+#print axioms CnLaw.Semantics.NetworkData.RecipientJointProcessing.art12p3_edges
+#print axioms CnLaw.Semantics.NetworkData.RecipientJointProcessing.art12p3_established_iff
+#print axioms CnLaw.Semantics.NetworkData.RecipientJointProcessing.art12p3_exact
+#print axioms CnLaw.Semantics.NetworkData.RecipientJointProcessing.art12p3_negated_iff
 -- CnLaw.Semantics.Economic.NetworkData.RiskInfoResponse
 #print axioms CnLaw.Semantics.NetworkData.RiskInfoResponse.art49_edges
 #print axioms CnLaw.Semantics.NetworkData.RiskInfoResponse.art49_established_iff
