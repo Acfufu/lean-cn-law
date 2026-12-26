@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Social.FamilyEducation.Duties
 import CnLaw.Semantics.Social.FamilyEducation.Interventions
+import CnLaw.Semantics.Social.FamilyEducation.PublicCoordination
 import CnLawNational.N.Social.S028
 import CnLawNational.S.Social.S028
 
@@ -12,6 +13,16 @@ def NormSemanticsPilot.snapshot_cn_06_028 : CnLawNormVerify.Snapshot :=
   { law := "cn_06_028", edition := "2021-10-23", items := CnLawNational.N.Social.S028.items }
 #guard CnLawNormVerify.snapshotMatchesSource NormSemanticsPilot.snapshot_cn_06_028 CnLawNational.S.Social.S028.statute "2022-01-01"
 #guard CnLawNational.S.Social.S028.sha256 == "d7caa53a3451c7a7ab06babe4d5b36c98f3f93d61f80ba0fc0fb5a1584fd0edd"
+
+-- @norm-verify-text-mapping {"key":["cn_06_028","2021-10-23",6,0,"1","各级人民政府指导家庭教育工作，建立健全家庭学校社会协同育人机制。县级以上人民政府负责妇女儿童工作的机构，组织、协调、指导、督促有关部门做好家庭教育工作。"],"owners":["CnLaw.Semantics.Social.FamilyEducation.PublicCoordination"],"spans":[[0,31],[32,51],[52,75]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_028","2021-10-23",6,0,"2","教育行政部门、妇女联合会统筹协调社会资源，协同推进覆盖城乡的家庭教育指导服务体系建设，并按照职责分工承担家庭教育工作的日常事务。"],"owners":["CnLaw.Semantics.Social.FamilyEducation.PublicCoordination"],"spans":[[0,6],[7,63]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_028","2021-10-23",6,0,"3","县级以上精神文明建设部门和县级以上人民政府公安、民政、司法行政、人力资源和社会保障、文化和旅游、卫生健康、市场监督管理、广播电视、体育、新闻出版、网信等有关部门在各自的职责范围内做好家庭教育工作。"],"owners":["CnLaw.Semantics.Social.FamilyEducation.PublicCoordination"],"spans":[[0,97]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_028","2021-10-23",7,0,"1","县级以上人民政府应当制定家庭教育工作专项规划，将家庭教育指导服务纳入城乡公共服务体系和政府购买服务目录，将相关经费列入财政预算，鼓励和支持以政府购买服务的方式提供家庭教育指导。"],"owners":["CnLaw.Semantics.Social.FamilyEducation.PublicCoordination"],"spans":[[0,87]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_028","2021-10-23",8,0,"1","人民法院、人民检察院发挥职能作用，配合同级人民政府及其有关部门建立家庭教育工作联动机制，共同做好家庭教育工作。"],"owners":["CnLaw.Semantics.Social.FamilyEducation.PublicCoordination"],"spans":[[0,4],[5,54]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_06_028","2021-10-23",19,0,"1","中小学校、幼儿园、婴幼儿照护服务机构、社区"],"owners":["CnLaw.Semantics.Social.FamilyEducation.Duties"],"spans":[[0,4],[5,8],[9,18],[19,21]],"unmappedClauses":[]}
 
@@ -217,4 +228,108 @@ def NormSemanticsPilot.snapshot_cn_06_028 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.Social.FamilyEducation.Interventions.art51GuidanceClause
     CnLaw.Semantics.Social.FamilyEducation.Interventions.art51GuidanceProjection
+    NormSemanticsPilot.snapshot_cn_06_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.FamilyEducation.PublicCoordination","key":["cn_06_028","2021-10-23",7,0,"1","县级以上人民政府应当制定家庭教育工作专项规划，将家庭教育指导服务纳入城乡公共服务体系和政府购买服务目录，将相关经费列入财政预算，鼓励和支持以政府购买服务的方式提供家庭教育指导。","List CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.Task","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.planning
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.planningProjection
+    NormSemanticsPilot.snapshot_cn_06_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.FamilyEducation.PublicCoordination","key":["cn_06_028","2021-10-23",6,0,"3","县级以上精神文明建设部门和县级以上人民政府公安、民政、司法行政、人力资源和社会保障、文化和旅游、卫生健康、市场监督管理、广播电视、体育、新闻出版、网信等有关部门在各自的职责范围内做好家庭教育工作。","List CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.Task","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.department
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.departmentProjection
+    NormSemanticsPilot.snapshot_cn_06_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.FamilyEducation.PublicCoordination","key":["cn_06_028","2021-10-23",6,0,"2","教育行政部门、妇女联合会统筹协调社会资源，协同推进覆盖城乡的家庭教育指导服务体系建设，并按照职责分工承担家庭教育工作的日常事务。","List CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.Task","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.service
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.serviceProjection
+    NormSemanticsPilot.snapshot_cn_06_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.FamilyEducation.PublicCoordination","key":["cn_06_028","2021-10-23",7,0,"1","县级以上人民政府应当制定家庭教育工作专项规划，将家庭教育指导服务纳入城乡公共服务体系和政府购买服务目录，将相关经费列入财政预算，鼓励和支持以政府购买服务的方式提供家庭教育指导。","List CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.Capacity","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.planningActors
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.planningActorsProjection
+    NormSemanticsPilot.snapshot_cn_06_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.FamilyEducation.PublicCoordination","key":["cn_06_028","2021-10-23",6,0,"1","各级人民政府指导家庭教育工作，建立健全家庭学校社会协同育人机制。县级以上人民政府负责妇女儿童工作的机构，组织、协调、指导、督促有关部门做好家庭教育工作。","List CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.Task","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.office
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.officeProjection
+    NormSemanticsPilot.snapshot_cn_06_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.FamilyEducation.PublicCoordination","key":["cn_06_028","2021-10-23",6,0,"1","各级人民政府指导家庭教育工作，建立健全家庭学校社会协同育人机制。县级以上人民政府负责妇女儿童工作的机构，组织、协调、指导、督促有关部门做好家庭教育工作。","List CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.Capacity","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.governmentActors
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.governmentActorsProjection
+    NormSemanticsPilot.snapshot_cn_06_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.FamilyEducation.PublicCoordination","key":["cn_06_028","2021-10-23",6,0,"3","县级以上精神文明建设部门和县级以上人民政府公安、民政、司法行政、人力资源和社会保障、文化和旅游、卫生健康、市场监督管理、广播电视、体育、新闻出版、网信等有关部门在各自的职责范围内做好家庭教育工作。","List CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.Capacity","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.departmentActors
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.departmentActorsProjection
+    NormSemanticsPilot.snapshot_cn_06_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.FamilyEducation.PublicCoordination","key":["cn_06_028","2021-10-23",8,0,"1","人民法院、人民检察院发挥职能作用，配合同级人民政府及其有关部门建立家庭教育工作联动机制，共同做好家庭教育工作。","List CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.Capacity","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.judicialActors
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.judicialActorsProjection
+    NormSemanticsPilot.snapshot_cn_06_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.FamilyEducation.PublicCoordination","key":["cn_06_028","2021-10-23",6,0,"1","各级人民政府指导家庭教育工作，建立健全家庭学校社会协同育人机制。县级以上人民政府负责妇女儿童工作的机构，组织、协调、指导、督促有关部门做好家庭教育工作。","List CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.Capacity","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.officeActors
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.officeActorsProjection
+    NormSemanticsPilot.snapshot_cn_06_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.FamilyEducation.PublicCoordination","key":["cn_06_028","2021-10-23",6,0,"3","县级以上精神文明建设部门和县级以上人民政府公安、民政、司法行政、人力资源和社会保障、文化和旅游、卫生健康、市场监督管理、广播电视、体育、新闻出版、网信等有关部门在各自的职责范围内做好家庭教育工作。","List CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.Sector","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.sectors
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.sectorProjection
+    NormSemanticsPilot.snapshot_cn_06_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.FamilyEducation.PublicCoordination","key":["cn_06_028","2021-10-23",8,0,"1","人民法院、人民检察院发挥职能作用，配合同级人民政府及其有关部门建立家庭教育工作联动机制，共同做好家庭教育工作。","List CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.Task","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.judicial
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.judicialProjection
+    NormSemanticsPilot.snapshot_cn_06_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.FamilyEducation.PublicCoordination","key":["cn_06_028","2021-10-23",6,0,"2","教育行政部门、妇女联合会统筹协调社会资源，协同推进覆盖城乡的家庭教育指导服务体系建设，并按照职责分工承担家庭教育工作的日常事务。","List CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.Capacity","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.serviceActors
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.serviceActorsProjection
+    NormSemanticsPilot.snapshot_cn_06_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.FamilyEducation.PublicCoordination","key":["cn_06_028","2021-10-23",6,0,"1","各级人民政府指导家庭教育工作，建立健全家庭学校社会协同育人机制。县级以上人民政府负责妇女儿童工作的机构，组织、协调、指导、督促有关部门做好家庭教育工作。","List CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.Task","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.government
+    CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.governmentProjection
     NormSemanticsPilot.snapshot_cn_06_028)

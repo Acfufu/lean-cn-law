@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_06_028",
+    "article": "6",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.government_and_office"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "6",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.service_assignment"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "6",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.separate_departments"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "6",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.open_department"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "6",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.level_boundary"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.planning_items"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.catalogue_update"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.inclusive_planning"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.planning_complete"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.planning_excluded"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.catalogue_and_budget"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.catalogue_decides"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.judicial_items"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.linkage_independent"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.same_government"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.exhausted_search"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.unresolved_search"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.complete_partner"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.same_department"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.departments_excluded"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.PublicCoordination.government_membership"
+  }
+]
