@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_02_046",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionPromotion",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionPromotion.office_boundary"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionPromotion",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionPromotion.wage_step_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionPromotion",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionPromotion.civil_execution"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionPromotion",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionPromotion.removal_only"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionPromotion",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionPromotion.unknown_months_pay"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionPromotion",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionPromotion.promotion_status"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionPromotion",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionPromotion.institution_execution"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionPromotion",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionPromotion.uncertain_term"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionPromotion",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionPromotion.enterprise_execution"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionPromotion",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionPromotion.enterprise_shortfall"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionPromotion",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionPromotion.shortfall_status"
+  }
+]
