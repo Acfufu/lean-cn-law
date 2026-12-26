@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_06_009",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.representation_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.representation_excluded"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.local_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.local_excluded"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.staffing_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.staffing_excluded"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.county_boundary"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.industry_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.industry_excluded"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.direction_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.direction_excluded"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "9",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.creation_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "9",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.creation_excluded"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "9",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.appointment_rule"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "10",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.status_paths"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "10",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.status_without_representation"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "10",
+    "module": "CnLaw.Semantics.Social.RedCrossSociety.Formation",
+    "theorem": "CnLaw.Semantics.Social.RedCrossSociety.Formation.status_and_appointment"
+  }
+]
