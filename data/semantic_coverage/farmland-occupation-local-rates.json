@@ -103,6 +103,54 @@
   },
   {
     "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.housing_full_iff"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.housing_pending_iff"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.housing_consensus_iff"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.housing_without_special"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.housing_charge_unavailable"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.housing_charge_zero"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.housing_charge_exact"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.housing_relocation_saving"
+  },
+  {
+    "law_id": "cn_05_053",
     "article": "8",
     "module": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates",
     "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.supplemental_iff"
@@ -112,6 +160,30 @@
     "article": "8",
     "module": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates",
     "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.changed_use_pending"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.housing_back_tax_iff"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.housing_back_tax_excluded_iff"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.housing_prior_basis_after_loss"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.housing_amount_open_but_no_trigger"
   },
   {
     "law_id": "cn_05_053",

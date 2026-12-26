@@ -8,7 +8,7 @@ import CnLaw.Kernel.Organization
 https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193037/content.html
 
 本模块覆盖第3条计税依据、第4条分档幅度与省级适用税额确定程序及平均税额底线、第5条人均耕地低于
-半亩地区的上调上限、第7条第3款农村居民减半与搬迁免征面积拆分、第8条改变用途补缴，以及第12条
+半亩地区的上调上限、第7条第3、4款农村住宅减免与精确计税、第8条改变用途补缴，以及第12条
 其他农用地征税范围、降低幅度上限与直接为农业生产服务的生产设施不缴税，并提供逐条类型化
 `@[norm_projection]` 原文对照（第4、5条存在上游 `CnLawNational.N` 引文截断，已如实保留完整
 原文字符映射且不伪造未抽取句段的投影）。
@@ -220,7 +220,7 @@ example : relocation.expected 101 100 = (100, 1) := rfl
         "依照本法第七条第一款、第二款规定免征或者减征耕地占用税后，纳税人改变原占地用途，不再属于免征或者减征耕地占用税情形的，应当按照当地适用税额补缴耕地占用税。"⟩
      methods := [.literal]
      conclusion := "原按第七条前两款获得优惠，改变用途且优惠条件消失，才触发本条补缴。"
-     scopeNote := "只判定第八条触发条件，不外推至第三款安置情形，不核差额。"
+     scopeNote := "只判定第八条触发条件，不外推至仅享第三、四款的住宅情形，不核差额。"
      externalFacts := ["原按第七条第一款或第二款享受免减、原用途改变、改变后仍属免减情形。"] },
    fun prior changed retained => prior.and (changed.and retained.not)⟩
 
@@ -232,6 +232,166 @@ theorem supplemental_iff (p c r : FactStatus) :
 theorem changed_use_pending :
     supplemental.expected .established .established .undetermined = .undetermined ∧
     supplemental.expected .established .established .established = .negated := by decide
+
+/-- 第7条第3、4款。对同一农村居民新建自用住宅，计算仍按半额计税的面积。
+全免资格、搬迁批准待核时，只有各可能结果相同才给出确定面积。 -/
+@[legal_model] def housingHalfArea :
+    LegalModel (Nat → Nat → FactStatus → FactStatus → Option Nat) :=
+  ⟨{ source := relocation.reading.source
+     supporting :=
+       [⟨⟨⟨.registered "cn_05_053", "2018-12-29", .ordinary 7, "4"⟩,
+          "农村烈士遗属、因公牺牲军人遗属、残疾军人以及符合农村最低生活保障条件的农村居民，在规定用地标准以内新建自用住宅，免征耕地占用税。"⟩,
+         .relatedProvision, "第4款成立时免征全部，不对搬迁差额重复计税。"⟩]
+     methods := [.literal]
+     conclusion := "扣除搬迁免征部分后按半额计税，第4款全免优先。"
+     scopeNote := "限第3款规定标准内的新建自用住宅。面积为同一单位，零面积作算术边界。"
+     externalFacts := ["实际占用耕地面积、原宅基地面积、是否经批准搬迁、第4款特定身份是否成立。"] },
+   fun a f approved special =>
+     let least := if special = .negated then
+       (if approved = .negated then a else (relocation.expected a f).2) else 0
+     let most := if special = .established then 0 else
+       (if approved = .established then (relocation.expected a f).2 else a)
+     if least = most then some least else none⟩
+
+theorem housing_full_iff (a f : Nat) (m e : FactStatus) :
+    housingHalfArea.expected a f m e = some 0 ↔
+      a = 0 ∨ e = .established ∨ (m = .established ∧ a ≤ f) := by
+  cases m <;> cases e <;> simp [housingHalfArea, relocation] <;> omega
+
+theorem housing_pending_iff (a f : Nat) (m e : FactStatus) :
+    housingHalfArea.expected a f m e = none ↔
+      (m = .undetermined ∧ e ≠ .established ∧ 0 < a ∧ 0 < f) ∨
+      (e = .undetermined ∧ 0 < a ∧ (m ≠ .established ∨ f < a)) := by
+  cases m <;> cases e <;> simp [housingHalfArea, relocation] <;> omega
+
+/-- 所有与现有证据相容的批准、身份组合必须得出同一半税面积。
+用两个布尔量穷尽尚未认定的事实，不把未认定视为否定。 -/
+theorem housing_consensus_iff (a f u : Nat) (m e : FactStatus) :
+    housingHalfArea.expected a f m e = some u ↔
+      ∀ (approved special : Bool),
+        (m = .undetermined ∨ m = (if approved then .established else .negated)) →
+        (e = .undetermined ∨ e = (if special then .established else .negated)) →
+        (if special then 0 else if approved then a - f else a) = u := by
+  cases m <;> cases e <;>
+    simp [Bool.forall_bool, housingHalfArea, relocation] <;> omega
+
+theorem housing_without_special (a f : Nat) :
+    housingHalfArea.expected a f .established .negated = some (a - f) ∧
+    housingHalfArea.expected a f .negated .negated = some a := by
+  simp [housingHalfArea, relocation]
+
+/-- 第7条第3、4款。用同一分母表示占用面积、原宅基地面积及规定标准。
+已知全免不依赖当地税额。非零应税面积需要正税额，分的零头不截断。 -/
+@[legal_model] def housingCharge :
+    LegalModel (Nat → Nat → Nat → Nat → Nat → FactStatus → FactStatus → Option (Nat × Nat)) :=
+  ⟨{ source := relocation.reading.source
+     supporting := housingHalfArea.reading.supporting ++
+       [⟨ordinaryCharge.reading.source, .relatedProvision, "按实际平方米面积乘适用税额。"⟩]
+     methods := [.literal]
+     conclusion := "标准内的半税面积乘当地适用税额再除以二，返回分的分子与分母。"
+     scopeNote := "限已确认的农村居民占用耕地新建自用住宅，无其他优惠或加征。超标整宗不作推算。"
+     externalFacts := ["同单位面积、标准、每平方米所含面积单位数、当地每平方米税额（分）、搬迁批准和第4款身份。"] },
+   fun a f limit scale rate approved special =>
+     if scale = 0 ∨ limit < a then none else
+     match housingHalfArea.expected a f approved special with
+     | none => none
+     | some u => if u = 0 then some (0, 1) else ordinaryCharge.expected u (2 * scale) rate⟩
+
+theorem housing_charge_unavailable (a f l s r : Nat) (m e : FactStatus) :
+    housingCharge.expected a f l s r m e = none ↔
+      s = 0 ∨ l < a ∨ housingHalfArea.expected a f m e = none ∨
+        (r = 0 ∧ housingHalfArea.expected a f m e ≠ some 0) := by
+  simp only [housingCharge]
+  cases h : housingHalfArea.expected a f m e with
+  | none => simp
+  | some u =>
+    by_cases hz : u = 0
+    · simp [hz] <;> omega
+    · simp [hz, charge_unavailable] <;> grind
+
+theorem housing_charge_zero (a f l s r : Nat) (m e : FactStatus) (hl : a ≤ l) (hs : 0 < s) :
+    housingCharge.expected a f l s r m e = some (0, 1) ↔
+      a = 0 ∨ e = .established ∨ (m = .established ∧ a ≤ f) := by
+  rw [← housing_full_iff]
+  simp only [housingCharge, Nat.ne_of_gt hs, Nat.not_lt.mpr hl, or_self, ite_false]
+  cases housingHalfArea.expected a f m e <;> simp [ordinaryCharge] <;> omega
+
+theorem housing_charge_exact (a f l s r u : Nat) (m e : FactStatus)
+    (hl : a ≤ l) (hs : 0 < s) (hr : 0 < r) (hu : 0 < u)
+    (h : housingHalfArea.expected a f m e = some u) :
+    housingCharge.expected a f l s r m e = some (u * r, 2 * s) := by
+  simp [housingCharge, Nat.ne_of_gt hs, Nat.not_lt.mpr hl, h, Nat.ne_of_gt hu,
+    exact_charge _ _ _ (by omega : 0 < 2 * s) hr]
+
+/-- 第7条第3款。经批准搬迁且无第4款全免时，与同面积普通计税比较。
+通分到 2*s 后，实缴分子与减免分子之和恰为普通税额分子的两倍。 -/
+theorem housing_relocation_saving (a f l s r : Nat)
+    (hl : a ≤ l) (hs : 0 < s) (hr : 0 < r) :
+    ordinaryCharge.expected a s r = some (a * r, s) ∧
+    housingCharge.expected a f l s r .established .negated =
+      some (if a ≤ f then (0, 1) else ((a - f) * r, 2 * s)) ∧
+    (a - f) * r + (a + min a f) * r = 2 * (a * r) := by
+  refine ⟨exact_charge _ _ _ hs hr, ?_, ?_⟩
+  · split
+    · exact (housing_charge_zero _ _ _ _ _ _ _ hl hs).mpr (by simp_all)
+    · exact housing_charge_exact _ _ _ _ _ _ _ _ hl hs hr (by omega : 0 < a - f)
+        (housing_without_special a f).1
+  · rw [← Nat.add_mul, ← Nat.mul_assoc, show a - f + (a + min a f) = 2 * a by omega]
+
+example : housingCharge.expected 201 200 201 2 1001 .negated .negated = some (201201, 4) := by decide
+example : housingCharge.expected 201 201 201 2 1001 .established .undetermined = some (0, 1) := by decide
+example : housingCharge.expected 201 200 201 2 1001 .established .negated = some (1001, 4) := by decide
+example : housingCharge.expected 201 200 200 2 1001 .established .established = none := by decide
+example : housingCharge.expected 201 200 201 2 1001 .undetermined .established = some (0, 1) := by decide
+example : housingCharge.expected 201 200 201 2 1001 .established .undetermined = none := by decide
+
+/-- 第8条。改变后仍有任何一项优惠即阻断本条触发，金额待定并不等于资格待定。 -/
+@[legal_model] def housingAfterChange :
+    LegalModel (Nat → Nat → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := supplemental.reading.source
+     supporting := [⟨relocation.reading.source, .relatedProvision, "标准内新建自用住宅至少有减半优惠。"⟩]
+     methods := [.literal]
+     conclusion := "原享第7条第1、2款之一者改变用途后，仍符合住宅或其他减免的，不触发本条补缴。"
+     scopeNote := "对同一计税部分，面积超标时整宗住宅的优惠范围留待核实。既往仅享第3、4款不在第8条明列范围。"
+     externalFacts := ["占用面积、规定标准（同单位）、此前实际享受第1或2款、用途改变、改变后符合第3款除面积外的要件、其余优惠。"] },
+   fun a limit prior changed home other =>
+     let within := if a ≤ limit then FactStatus.established else FactStatus.undetermined
+     supplemental.expected prior changed ((home.and within).or other)⟩
+
+theorem housing_back_tax_iff (a l : Nat) (p c h o : FactStatus) :
+    housingAfterChange.expected a l p c h o = .established ↔
+      p = .established ∧ c = .established ∧ h = .negated ∧ o = .negated := by
+  by_cases b : a ≤ l <;>
+    simp [housingAfterChange, b, supplemental_iff, FactStatus.or_eq_negated_iff,
+      FactStatus.and_eq_negated_iff]
+
+theorem housing_back_tax_excluded_iff (a l : Nat) (p c h o : FactStatus) :
+    housingAfterChange.expected a l p c h o = .negated ↔
+      p = .negated ∨ c = .negated ∨ (h = .established ∧ a ≤ l) ∨ o = .established := by
+  have hn (x : FactStatus) : x.not = .negated ↔ x = .established := by cases x <;> decide
+  by_cases b : a ≤ l <;>
+    simp [housingAfterChange, b, supplemental, FactStatus.and_eq_negated_iff, hn,
+      FactStatus.or_eq_established_iff, FactStatus.and_eq_established_iff]
+
+/-- 第8条明列的是此前实际享受第7条第1款或第2款优惠。
+改变用途且现有优惠全部排除时，原依据待核仍待核，仅享住宅优惠则不触发。 -/
+theorem housing_prior_basis_after_loss (a l : Nat) (prior : FactStatus) :
+    housingAfterChange.expected a l prior .established .negated .negated = prior := by
+  cases prior <;> rfl
+
+theorem housing_amount_open_but_no_trigger (a f s r : Nat) (hf : f < a) (hs : 0 < s) (hr : 0 < r) :
+    housingCharge.expected a f a s r .established .undetermined = none ∧
+    housingCharge.expected a f a s r .established .negated = some ((a - f) * r, 2 * s) ∧
+    housingAfterChange.expected a a .established .established .established .undetermined = .negated := by
+  refine ⟨?_, housing_charge_exact _ _ _ _ _ _ _ _ (Nat.le_refl a) hs hr
+    (Nat.sub_pos_of_lt hf) (housing_without_special a f).1, ?_⟩
+  · simp [housing_charge_unavailable, housing_pending_iff, hf, show 0 < a by omega]
+  · simp [housing_back_tax_excluded_iff]
+
+example : housingAfterChange.expected 201 200 .established .established .established .negated =
+    .undetermined := by decide
+example : housingAfterChange.expected 201 200 .established .established .negated .negated =
+    .established := by decide
 
 /-- 第12条第1款明列的其他农用地类别（含开放兜底“其他农用地”）。 -/
 @[legal_model, legal_non_action] inductive OtherAgLandCategory where
