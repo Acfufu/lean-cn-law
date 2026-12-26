@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Administrative.StateSecrets.Terms
 import CnLaw.Semantics.Administrative.StateSecrets.Control
+import CnLaw.Semantics.Administrative.StateSecrets.Correction
 import CnLawNational.N.Administrative.S013
 import CnLawNational.S.Administrative.S013
 
@@ -108,6 +109,10 @@ def NormSemanticsPilot.snapshot_cn_04_013 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_04_013","2024-02-27",46,0,"1","涉密人员离岗离职应当遵守国家保密规定。机关、单位应当开展保密教育提醒，清退国家秘密载体，实行脱密期管理。涉密人员在脱密期内，不得违反规定就业和出境，不得以任何方式泄露国家秘密；脱密期结束后，应当遵守国家保密规定，对知悉的国家秘密继续履行保密义务。涉密人员严重违反离岗离职及脱密期国家保密规定的，机关、单位应当及时报告同级保密行政管理部门，由保密行政管理部门会同有关部门依法采取处置措施。"],"owners":["CnLaw.Semantics.Administrative.StateSecrets.Control"],"spans":[[0,18],[19,51],[52,87],[88,122],[123,192]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_013","2024-02-27",46,0,"1","脱密期结束后，应当遵守国家保密规定，对知悉的国家秘密继续履行保密义务。"],"owners":["CnLaw.Semantics.Administrative.StateSecrets.Control"],"spans":[[0,34]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_013","2024-02-27",50,0,"1","保密行政管理部门发现国家秘密确定、变更或者解除不当的，应当及时通知有关机关、单位予以纠正。"],"owners":["CnLaw.Semantics.Administrative.StateSecrets.Correction"],"spans":[[0,44]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_013","2024-02-27",54,0,"1","机关、单位对违反国家保密规定的人员不依法给予处分的，保密行政管理部门应当建议纠正；对拒不纠正的，提请其上一级机关或者监察机关对该机关、单位负有责任的领导人员和直接责任人员依法予以处理。"],"owners":["CnLaw.Semantics.Administrative.StateSecrets.Correction"],"spans":[[0,91]],"unmappedClauses":[]}
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.StateSecrets.Terms","key":["cn_04_013","2024-02-27",23,0,"2","国家秘密的密级、保密期限和知悉范围变更的，应当及时书面通知知悉范围内的机关、单位或者人员。","List CnLaw.Semantics.StateSecrets.Terms.TermsClause","enumeration"]}
 
@@ -419,4 +424,20 @@ def NormSemanticsPilot.snapshot_cn_04_013 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.StateSecrets.Control.art46Para1Rec5Model
     CnLaw.Semantics.StateSecrets.Control.art46Para1Rec5Projection
+    NormSemanticsPilot.snapshot_cn_04_013)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.StateSecrets.Correction","key":["cn_04_013","2024-02-27",50,0,"1","保密行政管理部门发现国家秘密确定、变更或者解除不当的，应当及时通知有关机关、单位予以纠正。","List CnLaw.Semantics.StateSecrets.Correction.Decision","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.StateSecrets.Correction.decisions
+    CnLaw.Semantics.StateSecrets.Correction.noticeProjection
+    NormSemanticsPilot.snapshot_cn_04_013)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.StateSecrets.Correction","key":["cn_04_013","2024-02-27",54,0,"1","机关、单位对违反国家保密规定的人员不依法给予处分的，保密行政管理部门应当建议纠正；对拒不纠正的，提请其上一级机关或者监察机关对该机关、单位负有责任的领导人员和直接责任人员依法予以处理。","List CnLaw.Semantics.StateSecrets.Correction.Recipient","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.StateSecrets.Correction.recipients
+    CnLaw.Semantics.StateSecrets.Correction.disciplineProjection
     NormSemanticsPilot.snapshot_cn_04_013)
