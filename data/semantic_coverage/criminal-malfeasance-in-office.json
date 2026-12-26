@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "99",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art1_economic_loss_fivefold_ladder"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "99",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art397_contiguous_boundary_stitching"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "397",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.collective_decision_accountability_split"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "397",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art1_para1_casualty_linear_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "397",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art1_para1_casualty_frontier_and_subthreshold"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "397",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art1_para2_threefold_casualty_inclusion_and_gap"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "397",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art1_para2_concealment_escalates_midband_loss"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "397",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art8_post_filing_recovery_invariance"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "397",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art8_filing_cutoff_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "397",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art8_itemized_vs_inclusive_equivalence_and_universal_tiers"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "397",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art6_limitation_starts_at_last_harm_result"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "397",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art397_venal_asymmetric_escalation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "397",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.lex_specialis_priority_over_art397"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "397",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art4_accomplice_conspiracy_trichotomy"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "398",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art398_fault_symmetry_and_non_organ_extension"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "399",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art399_internal_three_paragraph_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "399",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.bribery_malfeasance_duality_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "399",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.bribery_malfeasance_ceiling_strict_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "400",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art400_intentional_vs_negligent_escape_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "402",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art2_para2_fallback_prevents_impunity_gap"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "402",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art408_1_vs_art402_nontransfer_overlap_routing"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "408",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art408_vs_art408_1_regulatory_malfeasance_elevation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "408_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.art397_vs_art402_vs_art408_1_venality_role_trichotomy"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "408_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.fashi2012_18_art9_and_art10_governance_iff"
+  }
+]

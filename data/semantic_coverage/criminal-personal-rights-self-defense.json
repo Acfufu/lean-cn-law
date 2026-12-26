@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "20",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.art20DefensePrerequisite_iff_and_timing_target_bar"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "20",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.art20Para2_excessiveDefense_strictly_conjunctive_singleProng_remains_exempt"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "20",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.art20Para2_bothConjunctiveProngs_mandatoryMitigationOrExemption_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "20",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.art20Para3_specialDefense_overrides_excessiveDefense_even_on_death"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "99",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.personalRightsMonthsWithinTier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "232",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.crossChapter_personalRights_aggravation_and_conversion_synthesis"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "233",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.personalRightsCustodialBounds_and_art99_inclusive_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "235",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.homicideAndInjurySpectrum_intentional_vs_negligent_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "236",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.victimAgeFiveBandClassification_iff_and_exact_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "236",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.art236RapeAndChildRape_consentIrrelevance_under10_and_fashi2023_3_escalation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "236_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.art236_1CareDutySexualAssault_age14To15_and_art236_heavierCompetition_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "237",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.art237IndecencyAndChildMolestation_aggravation_and_remoteOnline_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "237",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.fashi2023_3_arts11To14_adultDefendantRestrictions_and_psychRehabDamages_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "238",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.art238FalseImprisonment_ladder_violentConversion_and_officialAbuse_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "238",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.debtCollectionDetention_art238_vs_ransomKidnapping_art239_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "239",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.art239Kidnapping_hostageDeathOrIntentionalSeriousInjury_mandatoryLifeOrDeath_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "239",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.kidnappingConcurrentRobbery_sameVictim_singleHeavier_vs_otherVictim_cumulative_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "240",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.fashi2016_28_art9_childInfantToddler_ageBoundaries_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "240",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.art240Trafficking_threeTierLadder_count3_and_fashi2016_28_deemedInfantStealing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "240",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.fashi2016_28_arts2And3_medicalWelfareSale_vs_marriageFraudCollusion_routing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "241",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.art241BuyerLiability_amendmentIX_neverExempt_childLighter_vs_womanMitigated_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "241",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.art241Buyer_resaleConversion_vs_concurrentCrimes_cumulativePunishment_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "242",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.art242RescueObstruction_ringleader_vs_violentParticipant_vs_nonViolentParticipant_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "247",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense.art247JudicialTorture_basic_vs_disabilityDeath_conversion_iff"
+  }
+]

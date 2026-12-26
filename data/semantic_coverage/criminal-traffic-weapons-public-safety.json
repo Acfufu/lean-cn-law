@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "99",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art99InclusiveBounds_and_custodial_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "99",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.publicSafetyMonthsWithinTier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "114",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art114ConcreteEndangerment_iff_and_negligence_nonCrime"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "114",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art114And115_contrast_with_art133TrafficAccident"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "115",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art115Para1IntentionalEscalation_iff_and_minorIrrelevance"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "115",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art115Para2NegligentLadder_iff_and_intentional_custodial_gap"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "133",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art133Tier1Basic_matrix_iff_and_fen_count_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "133",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art133AntiDoubleCounting_flight_entry_cannot_self_escalate"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "133",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art133Tier2Escalation_oneToThree_ratio_and_2x_fen_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "133",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art133LocalLossThresholds_bounds_and_monotonicity"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "133",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art133Tier3DeathByFlight_causalRescue_vs_instantDeathFlight"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "133",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art133Accomplice_art5Para2_vs_art7_passenger_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "133",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art133PublicTrafficScope_gate_and_outside_routing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "232",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art6HidingVictim_converts_to_art232Homicide_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "133_2",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art133_2PassengerAndDriverModes_iff_and_movingVehicle_gate"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "133_2",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art133_2Para3HeavierOffenceCompetition_escalates_to_art114_or_115"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "125",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art7GunPartsConversion_iff_and_30_part_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "125",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art125WeightedAggregation_5xEscalation_and_grenade3_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "125",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art125UnitDualPunishment_brokerAccomplice_and_art9ExplosiveLeniency_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "125",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.fashi2018_8_lowEnergyCompressedGas_and_leadPellet_calibrated_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "127",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art127TheftSnatching_vs_para2RobberyStateOrgan_and_singleMilitaryGun_progression"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "128",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art128PossessionVsStorage_art8Distinction_and_2xAmmo_2To5Gun_ladder_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "128",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.art125_vs_art128_threshold_and_custodial_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "128",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety.fashi2018_8_vs_mechanicalCount_disagree_and_undetermined_preservation"
+  }
+]

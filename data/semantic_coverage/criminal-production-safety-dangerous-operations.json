@@ -1,0 +1,152 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "99",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.art99_and_art45_productionCustodialBounds_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "134",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.productionMonthsWithinTier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "134",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.subjectEligibility_directWorker_vs_supervisors_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "134",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.fashi2022Art1_forcedRiskyOperation_vs_recklessOrganization_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "134",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.art134Para2_modality_separation_ordinaryHazard_noCoercion_excluded"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "134",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.art134Para2_vs_art134Para1_strict_custodial_floor_and_ceiling_jump"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "134",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.fashi2015Art10_rescueObstruction_victimAbandonment_homicide_injury_conversion_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "134",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.fashi2015Art16_probationRestrainingOrder_vs_art37_1_occupationalBan_36To60Months_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "134_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.art134_1_dangerousOperations_conviction_iff_zeroCasualty_and_realisticDanger_gate"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "134_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.art134_1_prong2_strict_administrativeOrder_gate_and_bribery_cumulative"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "134_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.fashi2022Art5_actualMajorCasualty_shifts_art134_1_to_heavierOffence"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "134_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.fashi2022Arts10And11_hazardElimination_leniency_exemption_and_adminTransfer_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "135",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.art135_and_art139_1_specializedRole_partition"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "135",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.aggravated_implies_basic_and_ladder_monotonic"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "135_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.fashi2015Art6_basicThreshold_standard_iff_and_fen_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "136",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.fashi2015Art7_aggravatedThreshold_standard_iff_and_primaryResponsibility_gate"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "136",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.fashi2015Arts12To14_heavier_lenient_and_briberyGraft_cumulative_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "137",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.offenceFineRegime_art137_unique_mandatoryFine_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "137",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.probationBar_art134Para2_and_art137_aggravated_unconditional_and_art72_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "138",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.art138_casualtyGate_excludes_pureEconomicLoss_and_art7Para4_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "139",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.art135_to_139_predicates_and_art139_fireNotice_gate_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "139_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.art139_1_fashi2015Art8_serious_and_especiallySerious_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "139_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.art139_1_fashi2015Art9_nonDutyColluder_accomplice_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "139_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.postAccident_concealment_escalation_and_cumulativePunishment_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "229",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations.fashi2022Arts6To9_safetyEvalIntermediary_500k_vs_1m_loss_asymmetry_iff"
+  }
+]
