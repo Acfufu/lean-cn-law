@@ -72,6 +72,8 @@ def edition_labor_dispute_interp2_2025_07_31 : CnLaw.Edition.Reference := ⟨"la
 
 def edition_litigation_fee_measures_2006_12_19 : CnLaw.Edition.Reference := ⟨"litigation_fee_measures", "2006-12-19"⟩
 
+def edition_medical_insurance_law_2026_08_28 : CnLaw.Edition.Reference := ⟨"medical_insurance_law", "2026-08-28"⟩
+
 def edition_medical_security_fund_regulation_2021_01_15 : CnLaw.Edition.Reference := ⟨"medical_security_fund_regulation", "2021-01-15"⟩
 
 def edition_migrant_worker_wage_payment_regulation_2019_12_30 : CnLaw.Edition.Reference := ⟨"migrant_worker_wage_payment_regulation", "2019-12-30"⟩
@@ -121,6 +123,7 @@ def knownEditions : List CnLaw.Edition.Reference := [
   edition_labor_dispute_interp1_2020_12_29,
   edition_labor_dispute_interp2_2025_07_31,
   edition_litigation_fee_measures_2006_12_19,
+  edition_medical_insurance_law_2026_08_28,
   edition_medical_security_fund_regulation_2021_01_15,
   edition_migrant_worker_wage_payment_regulation_2019_12_30,
   edition_network_data_security_regulation_2024_09_24,
@@ -219,6 +222,9 @@ def review_labor_dispute_interp2_2025_07_31_21_1 : ReviewedValidity :=
 def review_litigation_fee_measures_2006_12_19_56_1 : ReviewedValidity :=
   ⟨(SourceText.inEdition edition_litigation_fee_measures_2006_12_19 ⟨56, 0⟩ "1" "本办法自2007年4月1日起施行。"), ⟨[⟨.corpus "litigation_fee_measures", 20070401, .commencement⟩]⟩, true⟩
 
+def review_medical_insurance_law_2026_08_28_56_1 : ReviewedValidity :=
+  ⟨(SourceText.inEdition edition_medical_insurance_law_2026_08_28 ⟨56, 0⟩ "1" "本法自2027年1月1日起施行。"), ⟨[⟨.corpus "medical_insurance_law", 20270101, .commencement⟩]⟩, true⟩
+
 def review_medical_security_fund_regulation_2021_01_15_50_1 : ReviewedValidity :=
   ⟨(SourceText.inEdition edition_medical_security_fund_regulation_2021_01_15 ⟨50, 0⟩ "1" "本条例自2021年5月1日起施行。"), ⟨[⟨.corpus "medical_security_fund_regulation", 20210501, .commencement⟩]⟩, true⟩
 
@@ -278,6 +284,7 @@ def reviewed : List ReviewedValidity := [
   review_labor_dispute_interp1_2020_12_29_54_1,
   review_labor_dispute_interp2_2025_07_31_21_1,
   review_litigation_fee_measures_2006_12_19_56_1,
+  review_medical_insurance_law_2026_08_28_56_1,
   review_medical_security_fund_regulation_2021_01_15_50_1,
   review_migrant_worker_wage_payment_regulation_2019_12_30_64_1,
   review_network_data_security_regulation_2024_09_24_64_1,
@@ -292,6 +299,7 @@ def reviewed : List ReviewedValidity := [
 
 -- Fixed original text with unresolved commencement metadata; advisory only.
 def unresolved : List (SourceText × String) := [
+  (SourceText.inEdition ⟨"auction_law", "2015-04-24"⟩ ⟨68, 0⟩ "1" "本法自1997年1月1日起施行。", "exact clause and version commencement metadata disagree"),
   (SourceText.inEdition ⟨"condominium_ownership_interp", "2020-12-23"⟩ ⟨19, 0⟩ "1" "本解释自2009年10月1日起施行。", "exact clause and version commencement metadata disagree"),
   (SourceText.inEdition ⟨"consumer_protection_law", "2013-10-25"⟩ ⟨63, 0⟩ "1" "本法自1994年1月1日起施行。", "exact clause and version commencement metadata disagree"),
   (SourceText.inEdition ⟨"ecological_punitive_interp", "2026-07-27"⟩ ⟨13, 0⟩ "1" "本规定自2022年1月20日起施行。", "exact clause and version commencement metadata disagree"),
@@ -308,6 +316,7 @@ def unresolved : List (SourceText × String) := [
   (SourceText.inEdition ⟨"shenzhen_wage_payment", "2025-10-30"⟩ ⟨60, 0⟩ "1" "本条例自2004年12月1日起施行。", "exact clause and version commencement metadata disagree"),
   (SourceText.inEdition ⟨"social_insurance_fund_advance_measures", "2018-12-14"⟩ ⟨18, 0⟩ "1" "本办法自2011年7月1日起施行。", "exact clause and version commencement metadata disagree"),
   (SourceText.inEdition ⟨"social_insurance_law", "2018-12-29"⟩ ⟨98, 0⟩ "1" "本法自2011年7月1日起施行。", "exact clause and version commencement metadata disagree"),
+  (SourceText.inEdition ⟨"tender_bidding_law", "2017-12-27"⟩ ⟨68, 0⟩ "1" "本法自2000年1月1日起施行。", "exact clause and version commencement metadata disagree"),
 ]
 
 end CnLaw.Generated.ValidityEvents

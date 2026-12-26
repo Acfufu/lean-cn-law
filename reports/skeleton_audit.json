@@ -2103,6 +2103,23 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "auction_law",
+      "title_zh": "中华人民共和国拍卖法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/拍卖法",
+      "articles": 68,
+      "paragraphs": 85,
+      "items": 23,
+      "open_texture_articles": 14,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 1,
+        "discretionaryMay": 13,
+        "reasonableScope": 2,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "investor_suitability_measures",
       "title_zh": "证券期货投资者适当性管理办法",
       "norm_level": "departmentalRule",
@@ -2115,6 +2132,22 @@
         "reasonableScope": 23,
         "discretionaryMay": 7,
         "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "medical_insurance_law",
+      "title_zh": "中华人民共和国医疗保障法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/医疗保障法",
+      "articles": 56,
+      "paragraphs": 94,
+      "items": 11,
+      "open_texture_articles": 15,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 3,
+        "reasonableScope": 9,
+        "discretionaryMay": 6
       },
       "parenthesis_issues": 0
     },
@@ -2188,18 +2221,36 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "tender_bidding_law",
+      "title_zh": "中华人民共和国招标投标法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "",
+      "articles": 68,
+      "paragraphs": 115,
+      "items": 7,
+      "open_texture_articles": 33,
+      "open_texture_breakdown": {
+        "publicOrderGoodMorals": 6,
+        "fairnessOrGoodFaith": 4,
+        "discretionaryMay": 21,
+        "reasonableScope": 4,
+        "severityThreshold": 5
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 141,
-    "articles": 5454,
+    "corpora_count": 144,
+    "articles": 5646,
     "unnumbered_sections": 10,
-    "paragraphs": 8245,
-    "items": 3008,
-    "open_texture_articles": 1894,
+    "paragraphs": 8539,
+    "items": 3049,
+    "open_texture_articles": 1956,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1404,
-    "in_scope_resolved_refs": 1404,
+    "resolved_refs": 1428,
+    "in_scope_resolved_refs": 1428,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

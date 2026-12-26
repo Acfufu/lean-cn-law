@@ -11,35 +11,35 @@
     }
   },
   "summary": {
-    "total_deduplicated": 772,
+    "total_deduplicated": 776,
     "confirmed_total": 16,
     "confirmed_by_taxonomy": {
       "legislativeDefect": 4,
       "interpretiveGap": 7,
       "constructiveLeave": 5
     },
-    "candidate_to_review_total": 756,
-    "candidate_with_lean_proof": 546,
+    "candidate_to_review_total": 760,
+    "candidate_with_lean_proof": 550,
     "candidate_doctrinal_only": 210,
-    "total_with_lean_proof": 562,
-    "review_progress_pct": 2.07,
+    "total_with_lean_proof": 566,
+    "review_progress_pct": 2.06,
     "raw_channel_counts": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 36,
       "national_static_300": 137,
-      "deep_semantics_exposed": 89,
+      "deep_semantics_exposed": 93,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
-    "raw_total_before_dedup": 852,
+    "raw_total_before_dedup": 856,
     "deduplicated_merged_count": 80,
     "channel_dedup_presence": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 32,
       "national_static_300": 134,
-      "deep_semantics_exposed": 84,
+      "deep_semantics_exposed": 88,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
@@ -49,8 +49,8 @@
     "admin_regs_z3_proved_raw": 95,
     "ji_static_proved_raw": 71,
     "ji_static_mechanical_raw": 9,
-    "deep_semantics_exposed_scanned": 89,
-    "deep_semantics_exposed_new_unique": 56
+    "deep_semantics_exposed_scanned": 93,
+    "deep_semantics_exposed_new_unique": 60
   },
   "by_department": [
     {
@@ -71,10 +71,10 @@
       "slug": "constitutional-related",
       "issue_number": 442,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
-      "total": 50,
+      "total": 52,
       "confirmed": 0,
-      "candidate_to_review": 50,
-      "candidate_with_lean_proof": 45,
+      "candidate_to_review": 52,
+      "candidate_with_lean_proof": 47,
       "candidate_doctrinal_only": 5
     },
     {
@@ -95,10 +95,10 @@
       "slug": "administrative",
       "issue_number": 444,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
-      "total": 166,
+      "total": 168,
       "confirmed": 0,
-      "candidate_to_review": 166,
-      "candidate_with_lean_proof": 120,
+      "candidate_to_review": 168,
+      "candidate_with_lean_proof": 122,
       "candidate_doctrinal_only": 46
     },
     {
@@ -853,9 +853,9 @@
       "topic_label_zh": "权利义务、解释口径或救济空白",
       "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
       "priority": "high",
-      "title_zh": "当纳税人平时工资低于6万元基本减除费用与专项附加扣除之和时，若申报未自动对比“合并/单独”而盲目选用“年终奖单独计税”，会导致未用足的扣除额白白浪费、实缴税额反而严格高于…",
-      "summary_zh": "当纳税人平时工资低于6万元基本减除费用与专项附加扣除之和时，若申报未自动对比“合并/单独”而盲目选用“年终奖单独计税”，会导致未用足的扣除额白白浪费、实缴税额反而严格高于合并计税，亟待征管细则与汇算申报系统明确默认自动择优。",
-      "summary_en": "When regular comprehensive income is below personal and special deductions, selecting separate bonus taxation without automated filing comparison wastes unused deductions and strictly increases total tax compared to combined filing.",
+      "title_zh": "仅凭工资低于全年扣除总额，无法判断全年一次性奖金单独计税是否更贵",
+      "summary_zh": "仅凭工资低于全年扣除总额，无法判断全年一次性奖金单独计税是否更贵。假设居民个人符合两种计税方式的适用条件，全年仅有工资5万元和奖金3万元，扣除合计8.4万元。模型算得全年应纳税额为单独计税900元、并入综合所得计税0元。若另有劳务报酬，两种方式的税额可能相同，单独计税也可能更低。建议汇算申报时自动比较两种税额，默认选择税额较低的方式。",
+      "summary_en": "Salary below annual deductions alone does not tell us whether taxing a year-end bonus separately costs more. Suppose a resident individual qualifies for both methods and has only 50,000 yuan in salary and a 30,000 yuan annual lump-sum bonus, with annual deductions of 84,000 yuan. The model gives total annual tax of 900 yuan if the bonus is taxed separately and zero if included in comprehensive income. With additional income from personal services, the two totals may be equal or separate taxation may cost less. We recommend that the annual filing system compare both amounts automatically and default to the lower tax.",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
       "quote": "居民个人的综合所得，以每一纳税年度的收入额减除费用六万元以及专项扣除、专项附加扣除和依法确定的其他扣除后的余额，为应纳税所得额。",
@@ -1147,6 +1147,96 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Constitutional.lean"
     },
     {
+      "id": "deep_semantics_exposed:1fbe5f0d9e06",
+      "primary_id": "1fbe5f0d9e06",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "专属经济区和大陆架法",
+      "articles": [
+        5
+      ],
+      "citation_zh": "《专属经济区和大陆架法》第5条",
+      "department": "宪法相关法",
+      "department_en": "Constitutional-Related Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "第五条第一款已触发后履行否定的完整充要条件：批准、遵守国内法律法规或遵守有关条约协定任一否定即违反",
+      "summary_zh": "第五条第一款已触发后履行否定的完整充要条件：批准、遵守国内法律法规或遵守有关条约协定任一否定即违反。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Constitutional/EEZContinentalShelf/Approval.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Constitutional/EEZContinentalShelf/Approval.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.EEZContinentalShelf.fishery_unsatisfied_iff"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "1fbe5f0d9e06"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E4%B8%93%E5%B1%9E%E7%BB%8F%E6%B5%8E%E5%8C%BA%E5%92%8C%E5%A4%A7%E9%99%86%E6%9E%B6%E6%B3%95%E3%80%8B%E7%AC%AC5%E6%9D%A1%20%281fbe5f0d9e06%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Constitutional/EEZContinentalShelf/Approval.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:fe15e2fd0176",
+      "primary_id": "fe15e2fd0176",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "专属经济区和大陆架法",
+      "articles": [
+        9
+      ],
+      "citation_zh": "《专属经济区和大陆架法》第9条",
+      "department": "宪法相关法",
+      "department_en": "Constitutional-Related Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "第九条已触发后履行否定的完整充要条件：欠缺主管机关批准或违反中国法律法规任一即不满足",
+      "summary_zh": "第九条已触发后履行否定的完整充要条件：欠缺主管机关批准或违反中国法律法规任一即不满足。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Constitutional/EEZContinentalShelf/Approval.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Constitutional/EEZContinentalShelf/Approval.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.EEZContinentalShelf.research_unsatisfied_iff"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "fe15e2fd0176"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E4%B8%93%E5%B1%9E%E7%BB%8F%E6%B5%8E%E5%8C%BA%E5%92%8C%E5%A4%A7%E9%99%86%E6%9E%B6%E6%B3%95%E3%80%8B%E7%AC%AC9%E6%9D%A1%20%28fe15e2fd0176%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Constitutional/EEZContinentalShelf/Approval.lean"
+    },
+    {
       "id": "national_semantic_300:cc9dac4fe981",
       "primary_id": "cc9dac4fe981",
       "review_bucket": "candidate_to_review",
@@ -1270,7 +1360,7 @@
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "选举日的十五日以前 / 七日以前",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/Constitutional/PlaElection/NominationAndVoting.lean",
@@ -1315,7 +1405,7 @@
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "从本届第一次会议开始到下届第一次会议为止",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/Constitutional/Deputies/DeputiesFoundations.lean",
@@ -1360,7 +1450,7 @@
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "委员长会议/主任会议通过 + 通报 + 公布",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/Constitutional/Deputies/DeputiesGuaranteesSupervision.lean",
@@ -3498,12 +3588,12 @@
       "topic_label_zh": "权利义务、解释口径或救济空白",
       "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
       "priority": "high",
-      "title_zh": "核心缺陷定理 2A（第 250 条分支间上限低于下限充要条件，legislativeDefect）： 在取得公司登记且适用实缴登记制前提下，对任意正整“分”虚报注册资本金…",
-      "summary_zh": "核心缺陷定理 2A（第 250 条分支间上限低于下限充要条件，legislativeDefect）： 在取得公司登记且适用实缴登记制前提下，对任意正整“分”虚报注册资本金额 uFen > 0： 当且仅当 3 * uFen < 100,000,000（即虚报金额不足 33.33... 万元）时，虚报分支允许的全部合法罚款（含精确上限 15%） 均严格低于同条“提交虚假材料”分支的最低罚款 5 万元。 核心缺陷定理 2B（第 250 条 2023 修法新增“公司最高罚低于主管人员最低罚”主从倒挂充要条件，legislativeDefect）： 对任意正整“分”虚报注册资本金额 uFen > 0，当且仅当 uFen < 20,000,000（即不足 20 万元）时， 虚报注册资本公司本身可被处以的最高罚款严格低于其直接负责的主管人员的法定最低罚款 3 万元。",
+      "title_zh": "核心缺陷定理 2A（第 250 条分支间上限低于下限充要条件）： 在取得公司登记且适用实缴登记制前提下，对任意正整“分”虚报注册资本金额 uFen > 0： 当且仅当 3…",
+      "summary_zh": "核心缺陷定理 2A（第 250 条分支间上限低于下限充要条件）： 在取得公司登记且适用实缴登记制前提下，对任意正整“分”虚报注册资本金额 uFen > 0： 当且仅当 3 * uFen < 100,000,000（即虚报金额不足 33.33... 万元）时，虚报分支允许的全部合法罚款（含精确上限 15%） 均严格低于同条“提交虚假材料”分支的最低罚款 5 万元。 核心缺陷定理 2B（第 250 条 2023 修法新增“公司最高罚低于主管人员最低罚”主从倒挂充要条件）： 对任意正整“分”虚报注册资本金额 uFen > 0，当且仅当 uFen < 20,000,000（即不足 20 万元）时， 虚报注册资本公司本身可被处以的最高罚款严格低于其直接负责的主管人员的法定最低罚款 3 万元。",
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "对资产负债表或者财产清单作虚假记载",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/CivilCommercial/Company/LegalLiabilityPenalties.lean",
@@ -3545,12 +3635,12 @@
       "topic_label_zh": "罚则/税费/量刑数值倒挂或断崖",
       "topic_label_en": "Arithmetic / Penalty Inversion or Cliff",
       "priority": "high",
-      "title_zh": "核心缺陷定理 3A（第 253 条抽逃出资 vs 第 252 条一般未按期出资跨条轻重倒挂，legislativeDefect）： 对任意正整“分”抽逃出资金额 wFen…",
-      "summary_zh": "核心缺陷定理 3A（第 253 条抽逃出资 vs 第 252 条一般未按期出资跨条轻重倒挂，legislativeDefect）： 对任意正整“分”抽逃出资金额 wFen > 0，当且仅当 3 * wFen < 100,000,000（不足 33.33... 万元）时， 抽逃股东的法定最高罚款严格低于第 252 条一般情形决定处以罚款时的法定最低罚款 5 万元。 核心缺陷定理 3B（第 253 条抽逃出资“主犯股东最高罚低于协助高管最低罚”主从倒挂，legislativeDefect）： 对任意正整“分”抽逃出资金额 wFen > 0，当且仅当 wFen < 20,000,000（不足 20 万元）时， 抽逃出资股东本人的法定最高罚款严格低于同条直接责任人员的法定最低罚款 3 万元。",
+      "title_zh": "核心缺陷定理 3A（第 253 条抽逃出资 vs 第 252 条一般未按期出资跨条轻重倒挂）： 对任意正整“分”抽逃出资金额 wFen > 0，当且仅当 3 * wFen…",
+      "summary_zh": "核心缺陷定理 3A（第 253 条抽逃出资 vs 第 252 条一般未按期出资跨条轻重倒挂）： 对任意正整“分”抽逃出资金额 wFen > 0，当且仅当 3 * wFen < 100,000,000（不足 33.33... 万元）时， 抽逃股东的法定最高罚款严格低于第 252 条一般情形决定处以罚款时的法定最低罚款 5 万元。 核心缺陷定理 3B（第 253 条抽逃出资“主犯股东最高罚低于协助高管最低罚”主从倒挂）： 对任意正整“分”抽逃出资金额 wFen > 0，当且仅当 wFen < 20,000,000（不足 20 万元）时， 抽逃出资股东本人的法定最高罚款严格低于同条直接责任人员的法定最低罚款 3 万元。",
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "对资产负债表或者财产清单作虚假记载",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/CivilCommercial/Company/LegalLiabilityPenalties.lean",
@@ -3648,7 +3738,7 @@
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "无关联董事从 3 人减至 2 人",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/CivilCommercial/Company/BoardRecusal.lean",
@@ -3883,7 +3973,7 @@
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "组织未行使第 40 条任意性量化权（份额和为零）时，第 42 条字面分配分母为零而无法执行",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CollectivePropertyAndDistribution.lean",
@@ -3981,7 +4071,7 @@
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "10% 与 51 人取大值之严格参考口径",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeMembersAndGovernance.lean",
@@ -4026,7 +4116,7 @@
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "10% 与 51 人取大值之严格参考口径",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeMembersAndGovernance.lean",
@@ -4276,7 +4366,7 @@
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "有违法所得的，可以处违法所得三倍最高不超过三万元的罚款；没有违法所得的，可以处一万元以下的罚款",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/CivilCommercial/TrademarkLaw/ProtectionAndLiability.lean",
@@ -8889,7 +8979,7 @@
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "弄虚作假骗取护照且情节严重",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/Administrative/ExitEntryAndPassport/PassportAdministration.lean",
@@ -10274,6 +10364,96 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B5%B7%E5%85%B3%E6%B3%95%E3%80%8B%E7%AC%AC82%E6%9D%A1%E3%80%81%E7%AC%AC84%E6%9D%A1%20%28af44ad9b52a4%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/CustomsLaw/SupervisionAndLiability.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:7a830ba70234",
+      "primary_id": "7a830ba70234",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "海南省反走私暂行条例",
+      "articles": [
+        17
+      ],
+      "citation_zh": "《海南省反走私暂行条例》第17条",
+      "department": "行政法",
+      "department_en": "Administrative Law",
+      "topic_class": "procedure_or_limitation_clash",
+      "topic_label_zh": "程序期限或救济衔接冲突",
+      "topic_label_en": "Procedural / Limitation Clash",
+      "priority": "high",
+      "title_zh": "《海南省反走私暂行条例》第17条存在形式化证成的规则冲突或数值边界问题",
+      "summary_zh": "《海南省反走私暂行条例》第17条存在形式化证成的规则冲突或数值边界问题。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Administrative/HainanFtp/AntiSmuggling.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Administrative/HainanFtp/AntiSmuggling.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Administrative.HainanFtp.AntiSmuggling.art17_deadline_readings_diverge_on_normal_workweek"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "7a830ba70234"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B5%B7%E5%8D%97%E7%9C%81%E5%8F%8D%E8%B5%B0%E7%A7%81%E6%9A%82%E8%A1%8C%E6%9D%A1%E4%BE%8B%E3%80%8B%E7%AC%AC17%E6%9D%A1%20%287a830ba70234%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/HainanFtp/AntiSmuggling.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:7707bce3e5f1",
+      "primary_id": "7707bce3e5f1",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "海南自由贸易港“三无”船舶综合治理规定",
+      "articles": [
+        11
+      ],
+      "citation_zh": "《海南自由贸易港“三无”船舶综合治理规定》第11条",
+      "department": "行政法",
+      "department_en": "Administrative Law",
+      "topic_class": "threshold_or_boundary_gap",
+      "topic_label_zh": "临界点真空或边界重叠",
+      "topic_label_en": "Threshold Gap or Overlap",
+      "priority": "high",
+      "title_zh": "第 11 条零元边界解释分歧归类为，且上限为 10,000,000 分",
+      "summary_zh": "第 11 条零元边界解释分歧归类为，且上限为 10,000,000 分。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Administrative/HainanFtp/SanwuVessels.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Administrative/HainanFtp/SanwuVessels.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Administrative.HainanFtp.SanwuVessels.art11_zero_boundary_is_interpretive_gap"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "7707bce3e5f1"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B5%B7%E5%8D%97%E8%87%AA%E7%94%B1%E8%B4%B8%E6%98%93%E6%B8%AF%E2%80%9C%E4%B8%89%E6%97%A0%E2%80%9D%E8%88%B9%E8%88%B6%E7%BB%BC%E5%90%88%E6%B2%BB%E7%90%86%E8%A7%84%E5%AE%9A%E3%80%8B%E7%AC%AC11%E6%9D%A1%20%287707bce3e5f1%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/HainanFtp/SanwuVessels.lean"
     },
     {
       "id": "national_semantic_300:69c52abac8a7",
@@ -13398,7 +13578,7 @@
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "特例是否豁免县级以上考核",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/Economic/AgriculturalTechExtension/StaffingAndLiability.lean",
@@ -17480,7 +17660,7 @@
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "可能引发系统性风险、严重影响社会稳定",
+      "quote": "可能引发系统性银行业风险",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/Economic/CentralBankAndBankingSupervision/BankingSupervisionDuties.lean",
@@ -19750,7 +19930,7 @@
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "拒绝监督检查、弄虚作假、不提供资料",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/Ecology/IslandProtection/IslandSpecialProtectionAndLiability.lean",
@@ -19977,7 +20157,7 @@
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "条内直接写明总量确定主体（三态，特殊种类为 `.undetermined` 待核配套规定）",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/Ecology/Fisheries/FisheriesQuotaAndCapture.lean",
@@ -20022,7 +20202,7 @@
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
-      "quote": "水产苗种生产者 + 从事水产养殖的单位",
+      "quote": "",
       "official_url": "",
       "has_lean_proof": true,
       "lean_file": "CnLaw/Semantics/Ecology/Fisheries/FisheriesGovernanceAndAquaculture.lean",
@@ -22482,8 +22662,8 @@
       "topic_label_zh": "临界点真空或边界重叠",
       "topic_label_en": "Threshold Gap or Overlap",
       "priority": "high",
-      "title_zh": "跨条结构张力见证（待法学复核，interpretiveGap 线索，非立法技术漏洞夸大）： 单就本法第47、48、49、51条文本而言，终局裁决自作出之日起即发生法律效力…",
-      "summary_zh": "跨条结构张力见证（待法学复核，interpretiveGap 线索，非立法技术漏洞夸大）： 单就本法第47、48、49、51条文本而言，终局裁决自作出之日起即发生法律效力（第47条），若履行期满未履行即具备 第51条申请强制执行前提；与此同时，在收到裁决书后第10日，第48条仍赋予劳动者15日内起诉权、第49条仍赋予用人单位 30日内向中院申请撤裁权，本法正文未明文规定三线并行时的中止执行或审理顺位（实务中由《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》第21、25条填补）。",
+      "title_zh": "跨条结构张力见证（待法学复核，非立法技术漏洞夸大）： 单就本法第47、48、49、51条文本而言，终局裁决自作出之日起即发生法律效力（第47条），若履行期满未履行即具备 …",
+      "summary_zh": "跨条结构张力见证（待法学复核，非立法技术漏洞夸大）： 单就本法第47、48、49、51条文本而言，终局裁决自作出之日起即发生法律效力（第47条），若履行期满未履行即具备 第51条申请强制执行前提；与此同时，在收到裁决书后第10日，第48条仍赋予劳动者15日内起诉权、第49条仍赋予用人单位 30日内向中院申请撤裁权，本法正文未明文规定三线并行时的中止执行或审理顺位（实务中由《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》第21、25条填补）。",
       "summary_en": "",
       "counterexample_zh": "",
       "skeptic_reason_zh": "",
