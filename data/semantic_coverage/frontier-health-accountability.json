@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_04_009",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Accountability.cooperation_test"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Accountability.protection_test"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Accountability.refusal_and_privacy"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Accountability.misconduct_test"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Accountability.correction_authority"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Accountability.discipline_target"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Accountability.leadership_alone_insufficient"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Accountability.direct_responsibility_independent"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Accountability.privacy_and_discipline"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Accountability.separate_grounds"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Accountability.customs_grounds"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Accountability.failure_to_assist"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Accountability.privacy_without_misconduct"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.Accountability.abuse_and_pending_crime"
+  }
+]

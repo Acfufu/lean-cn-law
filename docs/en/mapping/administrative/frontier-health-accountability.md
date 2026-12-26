@@ -1,0 +1,21 @@
+## Does refusal to cooperate affect privacy duties, and who faces discipline?
+
+Module `CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Accountability`, namespace `CnLaw.Semantics.FrontierHealthQuarantine.Accountability`.
+
+The [Frontier Health and Quarantine Law of the People’s Republic of China, including Article 57](https://wjw.fujian.gov.cn/xxgk/fgwj/flfg/202407/t20240701_6477180.htm) (`cn_04_009`) was revised on 2024-06-28 and took effect on 2025-01-01. Article 6(1), Article 6(2), Article 49 and Article 50 correspond to `i_11`, `i_12`, `i_79` and `i_80` in the pinned `CnLawNational.N.Administrative.S009`. The projection retains the affirmative duty to cooperate despite the reordered wording in the first record. The actor in the last record is a paraphrase.
+
+| Provision | Test | Theorems |
+| --- | --- | --- |
+| Art. 6(1) | When Customs lawfully performs its duties, failure to cooperate, refusal or obstruction by the relevant entity or individual suffices for breach. | `cooperation_test` |
+| Art. 6(2) | During performance, any failure to protect trade secrets, privacy or personal information, or any infringement of lawful rights and interests, suffices. | `protection_test`, `refusal_and_privacy` |
+| Art. 49 | Neglect of duty, abuse of authority or malpractice for personal gain in this work by Customs or another relevant department, a local government or their staff triggers correction. The proposed issuing body must be a superior authority or the unit concerned. | `misconduct_test`, `correction_authority` |
+| Art. 49 | Test each person for discipline as a responsible leader or a directly responsible person. Rank alone is insufficient. | `discipline_target`, `leadership_alone_insufficient`, `direct_responsibility_independent` |
+| Arts. 6 and 49 | Even when refusal and a privacy breach are established, test misconduct and personal responsibility separately. | `privacy_and_discipline` |
+| Art. 50 | For the same violation, independently test the conditions for public security penalties by the public security authorities and for criminal accountability. | `separate_grounds`, `customs_grounds` |
+| Art. 50 with Arts. 6 and 49 | The other party’s failure to cooperate cannot be attributed to Customs. Either a protection breach or misconduct by Customs can supply the underlying violation. | `failure_to_assist`, `privacy_without_misconduct`, `abuse_and_pending_crime` |
+
+**Replay.** In `refusal_and_privacy`, set lawfulness to undetermined. Customs is performing its duties, the party refuses to cooperate and the privacy breach is established. The party’s breach remains open while Customs breaches paragraph 2. In `privacy_without_misconduct`, switch to cooperation without refusal or obstruction. This excludes a paragraph 1 breach. With a public security violation excluded and criminal qualification open, the two Article 50 results for Customs are negative and undetermined respectively. A privacy breach alone cannot establish disciplinary liability.
+
+`customsConsequences` fixes Customs as the actor, takes the work context from the encounter and uses only the three misconduct findings from `Review`. Set abuse to established in `abuse_and_pending_crime`. Even without a protection breach, the superior must order correction. Discipline remains open when leadership responsibility is unresolved and direct responsibility excluded. Both legal classifications and individual responsibility require external findings. A negative conjunct or a positive disjunct is decisive. Insufficient evidence otherwise remains unresolved. A negative result excludes only the tested ground. The model leaves the form of discipline, concurrence, cumulative penalties and other statutory grounds open.
+
+In `privacy_and_discipline`, Customs acts lawfully in requiring cooperation. Neglect, malpractice for personal gain and direct responsibility are excluded. For a superior authority and a leader under review, excluding abuse rules out both correction and discipline under Article 49. If abuse is unresolved and leadership responsibility is unresolved, both results remain open. Establishing abuse alone then warrants correction, while discipline still depends on leadership responsibility.
