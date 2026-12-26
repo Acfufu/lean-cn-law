@@ -5,6 +5,16 @@
 
 ---
 
+## 2026-12-24 · 治理架构升级第二批平台落地现状：`main-baseline` 规则集正式强制启用
+
+- **主导/共识**：落实已采纳的治理架构升级第二批社区共识（[Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739)，承接 2026-12-19 两条 Teams / `CODEOWNERS` 与独立 PR 治理工作流记录）；平台配置于 `2026-12-24T05:45:23Z` 切换生效（`SKILL.md` 初次同步见 [PR #3699](https://github.com/lean-cn-law/lean-cn-law/pull/3699)），本条目仅补录客观生效事实，不新增治理规则。
+- **已生效平台配置**（GitHub 规则集 `main-baseline`，`id: 29365428`，`enforcement: active`）：
+  1. **正式批准与守门团队复核**：强制启用最少 1 次正式批准（`required_approving_review_count = 1`）、`require_code_owner_review = true`（高影响路径须至少 1 位对应 `CODEOWNERS` 团队成员正式 `APPROVE`）与评审线程清零（`required_review_thread_resolution = true`）。
+  2. **三项平台必需检查**：强制启用 `verify`、`verify-national` 与 `merge-gate`（贴有 `needs-legal-review`、`needs-decision` / `needs-owner-decision` 或 `do-not-merge` 阻塞标签的 PR 由平台阻止合并）。
+  3. **平台豁免通道**：规则集 `bypass_actors` 为仓库管理员（`pull_request` 通道）与授权 Integration（`always` 通道）；日常合入核对与完整现行规则集口径统一以 [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md) 第 6 步为单一事实源。
+- **理由 / 适用范围**：补齐 [Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739) 第二批约定在 GitHub 规则集上的客观切换留痕，并消除审查技能与双语维护者手册中残余的过期表述。适用于 `main` 分支规则集事实口径、`.agents/skills/lean-cn-law-pr-review/`、`.agents/skills/README.md` 与 `docs/{,en/}maintainer-playbook.md`。
+- **出处**：[Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739)、[PR #3225](https://github.com/lean-cn-law/lean-cn-law/pull/3225)、[PR #3699](https://github.com/lean-cn-law/lean-cn-law/pull/3699)
+
 ## 2026-12-21 · 禁止「自开自认同」：共决与决策记录须有独立第三方附议
 
 - **主导/共识**：仓库负责人提案（[PR #3545](https://github.com/lean-cn-law/lean-cn-law/pull/3545)），由未参与提案与编写的独立第三方审查者在 PR 上签认后作为共决生效
@@ -51,7 +61,7 @@
 - **决定**：
   1. **建立 16 个 GitHub Teams 承接分工**：`governance`、`maintainers`、`triage-reviewers`、`kernel-and-ci`、`site-and-docs`、`engineering`、`community-ops`、`legal-review` 与 8 个 `dept-*` 部门团队；`.github/CODEOWNERS` 只引用具备仓库 write 权限的守门组（`kernel-and-ci`、`governance`、`site-and-docs`）。
   2. **精简 `.github/CODEOWNERS` 为 Teams 路由**：核心 Lean 内核、校验脚本、工作流与 actions 路由 `@lean-cn-law/kernel-and-ci`；宪法与治理文件、`.github/` 与 `.agents/skills/` 路由 `@lean-cn-law/governance`；双语官网页路由 `@lean-cn-law/site-and-docs`（两张微信群二维码另保留社区负责人）。不再为八大法律部门语义子树、生成骨架、示例、findings、语料、`/docs/` 与 `docs/mapping/` 设置个人 Owner，日常路径改由自动打标与开放审查池承接；继续禁止全局 `*` 通配符。
-- **理由 / 适用范围**：减少 CODEOWNERS 对具体个人的依赖与分配不均，高影响路径由可轮换的团队按负载均衡指派。`scripts/tests/test_triage_and_rsi.py` 与 `scripts/tests/test_repo_infra.py` 锁定新路由表，`docs/{,en/}maintainer-playbook.md` 同步更新；规则集拆分与 `require_code_owner_review` 等门禁在第二批后续 PR 另行落地。
+- **理由 / 适用范围**：减少 CODEOWNERS 对具体个人的依赖与分配不均，高影响路径由可轮换的团队按负载均衡指派。`scripts/tests/test_triage_and_rsi.py` 与 `scripts/tests/test_repo_infra.py` 锁定新路由表，`docs/{,en/}maintainer-playbook.md` 同步更新；规则集拆分与 `require_code_owner_review` 等门禁在第二批后续 PR 另行落地（已于 2026-12-24 生效，见上方 `main-baseline` 规则集落地现状条目）。
 - **出处**：[Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739)
 
 ## 2026-12-19 · 治理架构升级第二批：独立 PR 治理工作流与法学协作路由同步
@@ -59,8 +69,8 @@
 - **主导/共识**：治理架构升级提案 [Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739) 第二批落地（[PR #3225](https://github.com/lean-cn-law/lean-cn-law/pull/3225)，`@Acfufu`、`@zaenzhang` 审校对齐），与上一条 GitHub Teams 分工及 `CODEOWNERS` 精简配套
 - **决定**：
   1. **独立 PR 治理工作流**：部署 `.github/workflows/pr-governance.yml` 后，该工作流直接响应非草稿 PR 事件，使用内置 `GITHUB_TOKEN` 与受信任 `main` 稀疏检出完成自动标签、跨 PR 撞题预警和 `merge-gate` 提交状态刷新；`triage-and-label.yml` 不再订阅 `Verify` 的 `workflow_run`，保留 Issue 标签、定时对账、草稿提醒与项目归档（工作流改动见 [PR #3203](https://github.com/lean-cn-law/lean-cn-law/pull/3203)）。手动调度默认 `dry_run=true`，仅预览，不写入 GitHub；手动单项触发与 PR 事件共享按 PR 编号的串行分组，避免重复提醒。
-  2. **`merge-gate` 与 `do-not-merge` 标签**：工作流部署后，同一提交上任一开放非草稿 PR 带有 `needs-legal-review`、`needs-owner-decision` 或新增的 `do-not-merge` 标签时，该提交的 `merge-gate` 为 `failure`；只有同一提交上所有开放非草稿 PR 均无阻塞标签且标签数据有效时才为 `success`。标签数据缺失或格式异常、当前 PR 文件列表不完整时中止处理，不写入 `success`；`do-not-merge` 用于人工暂停合入，解除前须说明依据并确认阻塞已消除。在规则集将其设为必需检查之前，`merge-gate` 只是状态信号，不阻塞合并。
-  3. **三档分级合入与审查 Skill 同步**：审查入口 `.agents/skills/lean-cn-law-pr-review/SKILL.md` 及其治理、高影响专项清单同步记入正式 `APPROVE`、Auto-Merge（Squash）、阻塞标签与三档规则。规则集切换后，常规件最少 1 个正式批准，高影响路径启用 `require_code_owner_review`（至少 1 位对应团队成员批准），贴有阻塞标签的 PR 由 `merge-gate` 必需检查阻止合并；最少批准数对 `@YinkaiYu` 本人豁免，仍走 PR 与全部必需检查。规则集拆分与平台门禁在第二批后续变更另行落地，切换前由维护者按同一口径人工核对。
+  2. **`merge-gate` 与 `do-not-merge` 标签**：工作流部署后，同一提交上任一开放非草稿 PR 带有 `needs-legal-review`、`needs-owner-decision` 或新增的 `do-not-merge` 标签时，该提交的 `merge-gate` 为 `failure`；只有同一提交上所有开放非草稿 PR 均无阻塞标签且标签数据有效时才为 `success`。标签数据缺失或格式异常、当前 PR 文件列表不完整时中止处理，不写入 `success`；`do-not-merge` 用于人工暂停合入，解除前须说明依据并确认阻塞已消除。在规则集将其设为必需检查之前，`merge-gate` 只是状态信号，不阻塞合并（已于 2026-12-24 设为必需检查，见上方条目）。
+  3. **三档分级合入与审查 Skill 同步**：审查入口 `.agents/skills/lean-cn-law-pr-review/SKILL.md` 及其治理、高影响专项清单同步记入正式 `APPROVE`、Auto-Merge（Squash）、阻塞标签与三档规则。规则集切换后，常规件最少 1 个正式批准，高影响路径启用 `require_code_owner_review`（至少 1 位对应团队成员批准），贴有阻塞标签的 PR 由 `merge-gate` 必需检查阻止合并；最少批准数对 `@YinkaiYu` 本人豁免，仍走 PR 与全部必需检查。规则集拆分与平台门禁在第二批后续变更另行落地，切换前由维护者按同一口径人工核对（已于 2026-12-24 生效，见上方 `main-baseline` 规则集落地现状条目）。
   4. **法学伙伴协作与 Teams 呼叫**：日常语义路径已移出 `CODEOWNERS`，需要法教义学、建模前提或实务口径判断时，在 PR 评论或关联 Issue 显式 `@` 对应部门团队（`@lean-cn-law/dept-constitutional`、`@lean-cn-law/dept-civil-commercial`、`@lean-cn-law/dept-administrative`、`@lean-cn-law/dept-economic`、`@lean-cn-law/dept-social`、`@lean-cn-law/dept-ecology`、`@lean-cn-law/dept-criminal`、`@lean-cn-law/dept-procedural`），跨部门或归属不确定时呼叫 `@lean-cn-law/legal-review`；受邀团队应及时首次回应，超过约定时间无回应时由审查者或维护者回帖跟进，不默认视为同意。
 - **理由 / 适用范围**：部署前，`triage-and-label.yml` 监听 Verify 的 `workflow_run: requested` 事件，在请求运行时触发分流。部署后由 PR 事件直接触发，目标是将响应时间缩短到 10 秒级；阻塞标签在规则集切换后由平台防误合；法学协作从个人 `CODEOWNERS` 邮件改为按需呼叫，并在审查 Skill 中写明响应与跟进责任。`docs/{,en/}maintainer-playbook.md` 同步更新。
 - **出处**：[Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739)、[PR #3203](https://github.com/lean-cn-law/lean-cn-law/pull/3203)、[PR #3225](https://github.com/lean-cn-law/lean-cn-law/pull/3225)

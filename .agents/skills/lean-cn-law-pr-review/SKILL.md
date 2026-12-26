@@ -72,7 +72,7 @@ description: "独立审查或复审 lean-cn-law 的 PR，核对高影响变更�
 
 - **格式化输出**：落笔前打开 [`protocol.md`](protocol.md)，按 ``### 独立 PR 审查（`<40位小写十六进制HEAD SHA>`）`` 格式使用规范中文标签输出，确保人类读者、维护者与仓库统计脚本均可直接识别。
 - **超出单次审查范围的分歧、三轮熔断与阻塞标签**：实质法学口径争议建议贴 `needs-legal-review`；需要跨组维护者与负责人共同拍板的方向/定性取舍建议贴 `needs-decision`（面向全体维护者与负责人共享决策队列）；需要暂停合入时由维护者贴 `do-not-merge` 并写明恢复条件，不越权代裁。同一 PR 连续 3 轮 `CHANGES_REQUESTED` 未收敛时，按 [`protocol.md`](protocol.md) 触发「三轮退修熔断」执行直修收敛、拆分收窄或挂签/关闭。
-- **暂停与复核**。若已启用 Auto-Merge，先用 `gh pr merge <pr> --disable-auto` 停用。用 `gh pr view <pr> --json state,headRefOid,autoMergeRequest` 确认 PR 仍开放、提交未变且 `autoMergeRequest` 为空，再贴阻塞标签。若无法确认，立即通知维护者核查，不能假定已暂停。工作流未部署时人工检查标签。部署后核对当前提交的 `merge-gate`：同一提交上任一开放非草稿 PR 带阻塞标签时，该提交的 `merge-gate` 应为 `failure`；同一提交上全部阻塞标签移除后，才应为 `success`。标签缺失或读取异常、当前 PR 文件列表不完整时工作流不会写入 `success`，应人工核对。只有目标分支规则集要求该检查时，平台才强制执行。解除全部阻塞后，复核最新提交、标签和检查结果，再决定是否恢复合入。
+- **暂停与复核**。若已启用 Auto-Merge，先用 `gh pr merge <pr> --disable-auto` 停用。用 `gh pr view <pr> --json state,headRefOid,autoMergeRequest` 确认 PR 仍开放、提交未变且 `autoMergeRequest` 为空，再贴阻塞标签。若无法确认，立即通知维护者核查，不能假定已暂停。贴标或摘标后核对当前提交的 `merge-gate` 必需检查（已由 `main-baseline` 规则集强制执行，见第 6 步）：同一提交上任一开放非草稿 PR 带阻塞标签时，`merge-gate` 应为 `failure`；同一提交上全部阻塞标签移除后，才应为 `success`。标签缺失或读取异常、当前 PR 文件列表不完整时，`pr-governance.yml` 不会写入 `success`，此时须人工核对标签。解除全部阻塞后，复核最新提交、标签和检查结果，再决定是否恢复合入。
 - **法学伙伴协作与 Teams 呼叫**：遇到法条版本与适用前提、但书例外、实务口径分歧、缺陷归类或公开定性争议等需要法学判断的争点时，在 PR 评论（或关联 Issue / 部门复核议题）显式 `@` 对应部门团队，并写清争点、涉及条文与期望首次反馈时间：`@lean-cn-law/dept-constitutional`（宪法及宪法相关法）、`@lean-cn-law/dept-civil-commercial`（民法商法）、`@lean-cn-law/dept-administrative`（行政法）、`@lean-cn-law/dept-economic`（经济法）、`@lean-cn-law/dept-social`（社会法）、`@lean-cn-law/dept-ecology`（生态环境法）、`@lean-cn-law/dept-criminal`（刑法）、`@lean-cn-law/dept-procedural`（诉讼与非诉讼程序法）；跨部门或归属不确定时呼叫 `@lean-cn-law/legal-review`。八大部门团队不挂 `CODEOWNERS`，只按需呼叫；受邀团队请及时首次回应（确认承接人与预计反馈时间），超过约定时间无回应时由审查者或维护者回帖跟进或协调搭档，不默认视为同意。
 - **面向对话中审查者本人的收尾提示**（绝不写入公开 PR Review 正文）：完成审查后按需读取 [`../lean-cn-law-start/contributor-feedback-loop.md`](../lean-cn-law-start/contributor-feedback-loop.md) 阶段三。
 
@@ -80,14 +80,14 @@ description: "独立审查或复审 lean-cn-law 的 PR，核对高影响变更�
 
 具备合并权限的维护者逐项核对最新 40 位 `HEAD`。满足以下条件时，默认由审查者及时合入。优先处理能解除多份 PR 阻塞的基建修复、数据纠偏和法学复核工具。优先级不豁免以下条件。暂缓时说明原因和下一步。
 
-**三档分级与当前状态**：[Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739) 第二批约定——常规件在独立审查收敛后由维护者提交正式 `APPROVE` 并开启 Auto-Merge（Squash）；触及高影响基建、内核或治理路径的 PR 须至少 1 位对应 `CODEOWNERS` 团队（`@lean-cn-law/kernel-and-ci`、`@lean-cn-law/governance`、`@lean-cn-law/site-and-docs`）成员正式批准；最少批准数对仓库管理员保留 PR 豁免通道（仍走 PR 与全部必需检查，明示豁免以规则集实际配置为准）；贴有阻塞标签的 PR 一律不得合入。**目前 `main-baseline` 规则集已全面强制启用最少 1 次正式批准、`require_code_owner_review`、`verify`、`verify-national` 与 `merge-gate` 必需检查。**
+**三档分级与当前状态**：[Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739) 第二批约定——常规件在独立审查收敛后由维护者提交正式 `APPROVE` 并开启 Auto-Merge（Squash）；触及高影响基建、内核或治理路径的 PR 须至少 1 位对应 `CODEOWNERS` 团队（`@lean-cn-law/kernel-and-ci`、`@lean-cn-law/governance`、`@lean-cn-law/site-and-docs`）成员正式批准；贴有阻塞标签的 PR 一律不得合入。**目前 `main-baseline` 规则集（`id: 29365428`）已全面强制启用最少 1 次正式批准（`required_approving_review_count = 1`）、`require_code_owner_review`、评审线程清零，以及 `verify`、`verify-national`、`merge-gate` 三项必需检查**（平台豁免角色为仓库管理员 `pull_request` 通道与授权 Integration `always` 通道，明示豁免以规则集实际配置为准）。
 
 1. **独立审查已收敛**：非作者独立审查已给出 `VERDICT: CONVERGED`（触及高影响路径时已完成「高影响基建」核查）；PR 为非 `Draft` 状态，且无尚未裁断的 `needs-legal-review` / `needs-decision` / `do-not-merge` 阻塞标签；
-2. **必需检查全绿且无掩盖报错**：最新 `HEAD` 的 `verify` 与 `verify-national` 均已绿色通过，且已核验无被 `continue-on-error` 掩盖的生成物过期告警（如改动 `CnLaw/Generated/*/NormVerify.lean` 时核对 `verify-advisory` 校验日志）；
+2. **必需检查全绿且无掩盖报错**：最新 `HEAD` 的 `verify`、`verify-national` 与 `merge-gate` 均已绿色通过，且已核验无被 `continue-on-error` 掩盖的生成物过期告警（如改动 `CnLaw/Generated/*/NormVerify.lean` 时核对 `verify-advisory` 校验日志）；
 3. **零未解决线程与零主干漂移**：GitHub 未解决评审线程数为 `0`，与上游最新 `main` 无合并冲突，且核对自上次 CI 通过后 `main` 新增提交未引入破坏性漂移；
 4. **旧提交阻塞已逐条核实解决**：若存在早期提交遗留的 `CHANGES_REQUESTED`，须逐条对照当前代码与最新 `HEAD` 核实原阻塞项确已彻底解决，方可解除该过时阻塞（若仍有实质未解异议，严禁解除）；
 5. **堆叠 PR 安全已核实**：确认不存在以本分支为 `base` 的开放子 PR（若存在，先将子 PR 的 `base` 改回 `main`，且合并时**严禁**传 `--delete-branch`）。
 
-- **执行合并与防审批滞留**：按授权提交正式 GitHub `APPROVE`，仅在逐项确认后解除过时的 `CHANGES_REQUESTED` 并注明依据和提交哈希。再次核对目标提交、阻塞标签与已部署的 `merge-gate` 后，满足全绿条件立即执行 `gh pr merge <pr> --squash --match-head-commit <40-char-sha>`；若 CI 仍在运行或暂待合并队列，**批准后当场开启 Auto-Merge**（`gh pr merge <pr> --auto --squash --match-head-commit <40-char-sha>`），杜绝只点 `APPROVE` 不开自动合并导致已批 PR 长期滞留。提交变化时停止并复核新差异。
+- **执行合并与防审批滞留**：按授权提交正式 GitHub `APPROVE`，仅在逐项确认后解除过时的 `CHANGES_REQUESTED` 并注明依据和提交哈希。再次核对目标提交、阻塞标签与 `merge-gate` 必需检查后，满足全绿条件立即执行 `gh pr merge <pr> --squash --match-head-commit <40-char-sha>`；若 CI 仍在运行或暂待合并队列，**批准后当场开启 Auto-Merge**（`gh pr merge <pr> --auto --squash --match-head-commit <40-char-sha>`），杜绝只点 `APPROVE` 不开自动合并导致已批 PR 长期滞留。提交变化时停止并复核新差异。
 - **合并后回链与 Issue 闭环**：合入后核对关联 Issue：若本 PR 已完整满足原 Issue 全部验收条件但正文漏写 `Closes #...`，顺手回原 Issue 留评同步合入链接并关闭；若仅属阶段性进展或关联长期汇总帖，则在原 Issue 留一句进展同步、避免误关。
 - **交接**：没有合并权限或本次未获合并授权时，分别列出审查结论、必需检查、未解决线程、待决标签和下一步。尚未核实的项目标为未核实。

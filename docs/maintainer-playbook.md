@@ -178,7 +178,7 @@ python scripts/preview_merge.py branch-a branch-b
      - **`high-impact`**：非阻塞高优先级信号，由自动化根据高影响基建路径（内核、CI、核心门禁与官方 Skill）自动标记，提醒维护者优先安排非作者独立审查并及时合入；
      - **`good-first-review`**：新手入口，标记边界清晰、适合新加入法学或社区贡献者首次上手的复核任务。
 
-   **暂停与恢复合入**：已启用 Auto-Merge 的 PR，在贴阻塞标签前须先停用并确认提交未变；具体命令、工作流部署前后的 `merge-gate` 核对与恢复合入条件见[审查 Skill](../.agents/skills/lean-cn-law-pr-review/SKILL.md)第 5 步。
+   **暂停与恢复合入**：已启用 Auto-Merge 的 PR，在贴阻塞标签前须先停用并确认提交未变；具体命令、`merge-gate` 必需检查核对与恢复合入条件见[审查 Skill](../.agents/skills/lean-cn-law-pr-review/SKILL.md)第 5 步。
 
 3. **维护者与负责人常态治理与递归自我改进（RSI）闭环**
    - 仓库治理与自进化是**全体进仓 Agent 与共同维护者的细胞级日常反射**，绝不依赖单一维护者人工盯守。维护者与负责人的 Agent 每次处理仓库任务时，都应按[随任务自进化清单](../.agents/skills/lean-cn-law-governance-rsi/on-task.md)顺手运行 `python scripts/rsi_self_evolution.py --agent-queue` 查清当前 P0/P1 任务池，在授权内顺手落地至少一项高杠杆修复（独立小 PR、清理过期白名单、修复故障工作流或合并绿灯 PR），同时覆盖 **PR 审合一体清淤、路线图防跑偏、Project #1 对账归档、Open Issues 零晾晒、Open Discussions 收拢、组织兄弟仓库与自动化体检、成员推荐与权限核对** 七项常态职责。
@@ -198,12 +198,11 @@ python scripts/preview_merge.py branch-a branch-b
 
 `python scripts/repo_rsi_digest.py --hours 168` 的审查队列区分旧版本批准、合并冲突与状态未知。合入前核实最新提交、审查对话及 CI。
 
-**独立治理工作流部署前**，`triage-and-label.yml` 在 Verify 工作流收到运行请求时触发分流。用 `python scripts/repo_rsi_digest.py --triage-item 编号 --dry-run` 预览指定 Issue 或 PR 的标签。
+`pr-governance.yml` 已在主干运行，非草稿 PR 事件直接触发治理，`triage-and-label.yml` 负责新 Issue 自动打标并由定时任务补查缺少赛道标签的 PR：
 
-**部署 `pr-governance.yml` 后**，非草稿 PR 事件直接触发治理，定时任务继续补查缺少赛道标签的 PR。
-
+- 用 `python scripts/repo_rsi_digest.py --triage-item 编号 --dry-run` 预览单个 Issue 或 PR 的分流标签。
 - 用 `python scripts/repo_rsi_digest.py --governance-item 编号 --dry-run` 预览单个 PR 的处理结果。
 - 用 `python scripts/repo_rsi_digest.py --merge-gate-backfill --dry-run` 预览所有开放非草稿 PR 的状态回填。
 - 手动调度时选中 `backfill_merge_gate` 并保留默认的 `dry_run=true` 也可预览同一批状态。
 
-以上预览均不写入 GitHub。规则集将 `merge-gate` 设为必需检查前，维护者仍须人工核对 `do-not-merge` 等阻塞标签。
+以上预览均不写入 GitHub。`main-baseline` 规则集已将 `merge-gate` 设为必需检查（完整规则集现行项见[审查 Skill](../.agents/skills/lean-cn-law-pr-review/SKILL.md)第 6 步）；若因标签缺失或文件列表不完整导致工作流未写入 `success`，仍须人工核对 `do-not-merge` 等阻塞标签。

@@ -178,7 +178,7 @@ This section gives a concise human overview; **the single source of truth for ex
      - **`high-impact`**: Non-blocking priority flag applied automatically when a PR touches high-impact infrastructure paths (kernel, CI, core gates, or official Skills), signaling priority independent review and merge.
      - **`good-first-review`**: Entry label highlighting self-contained review items suited for newcomers.
 
-   **Pausing and resuming a merge**: Before applying a blocking label to a PR with Auto-Merge enabled, disable Auto-Merge and confirm the head has not changed; the exact commands, pre/post-deployment `merge-gate` checks and resume conditions live in Step 5 of the [review Skill](../../.agents/skills/lean-cn-law-pr-review/SKILL.md).
+   **Pausing and resuming a merge**: Before applying a blocking label to a PR with Auto-Merge enabled, disable Auto-Merge and confirm the head has not changed; the exact commands, `merge-gate` required-check verification, and resume conditions live in Step 5 of the [review Skill](../../.agents/skills/lean-cn-law-pr-review/SKILL.md).
 
 3. **Everyday Maintainer Governance & RSI Cycle**
    - Repository governance and self-evolution operate as a **cellular reflex shared by every Maintainer, Lead, and authorized AI Agent**—never waiting for one person to spot problems manually. On every repository task, maintainer and lead agents check `python scripts/rsi_self_evolution.py --agent-queue` per the [on-task self-evolution checklist](../../.agents/skills/lean-cn-law-governance-rsi/on-task.md) and land at least one concrete P0/P1 improvement within authorization (via a separate small PR, retired whitelist, workflow fix, or clean merge), alongside the seven routine areas: **PR review-to-merge backlog clearing, roadmap focus checks, Project #1 reconciliation/archiving, Open Issues follow-through, Open Discussions synthesis, sister-repo & Actions health checks, and membership recommendations and access checks**.
@@ -198,12 +198,11 @@ Use the [ledger](../../reports/national_300_semantic_audit/review-ledger.md) to 
 
 The review queue in `python scripts/repo_rsi_digest.py --hours 168` distinguishes stale approvals, conflicts and unknown states. Check the latest commit, threads and CI.
 
-**Before the dedicated workflow is deployed**, `triage-and-label.yml` starts triage when a Verify run is requested. Use `python scripts/repo_rsi_digest.py --triage-item NUMBER --dry-run` to preview labels for one item.
+`pr-governance.yml` is live on `main` and triggers directly on non-draft PR events, while `triage-and-label.yml` handles new-Issue labeling and runs a scheduled job to backfill PRs missing track labels:
 
-**Once `pr-governance.yml` is deployed**, non-draft PR events trigger governance directly. A scheduled job still checks for missing track labels.
-
+- Use `python scripts/repo_rsi_digest.py --triage-item NUMBER --dry-run` to preview triage labels for one Issue or PR.
 - Use `python scripts/repo_rsi_digest.py --governance-item NUMBER --dry-run` to preview actions for one PR.
 - Use `python scripts/repo_rsi_digest.py --merge-gate-backfill --dry-run` to preview status updates for all open non-draft PRs.
 - For the same preview in a manual run, select `backfill_merge_gate` and keep the default `dry_run=true`.
 
-These previews leave GitHub unchanged. Until the ruleset requires `merge-gate`, maintainers must still check blocking labels such as `do-not-merge` manually.
+These previews leave GitHub unchanged. The `main-baseline` ruleset already enforces `merge-gate` as a required check (see Step 6 of the [review Skill](../../.agents/skills/lean-cn-law-pr-review/SKILL.md) for the complete active ruleset); if missing labels or an incomplete PR file list prevent the workflow from writing `success`, maintainers still check blocking labels such as `do-not-merge` manually.
