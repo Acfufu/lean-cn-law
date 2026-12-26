@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_04_071",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.procurement_separate"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.price_boundary"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.breach_iff"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.excluded_iff"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.cost_pending"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.response_status"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.authority_iff"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.authority_rejected"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.losing_divergence"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.winner_agreement"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.covered_status"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.unit_bounds"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.personal_bounds"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.joint_iff"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.missing_project"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.personal_envelope"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.unit_choice_matters"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.exclusion_status"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.DrugBidding",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.DrugBidding.joint_rejected"
+  }
+]
