@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_05_031",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Afforestation",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Afforestation.duty_scope"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Afforestation",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Afforestation.order_conditions"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Afforestation",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Afforestation.elapsed_cases"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Afforestation",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Afforestation.penalty_conditions"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Afforestation",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Afforestation.range_exact"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Afforestation",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Afforestation.amount_test"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Afforestation",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Afforestation.recorded_fine_iff"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Afforestation",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Afforestation.late_correction"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Afforestation",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Afforestation.deadline_transition"
+  }
+]
