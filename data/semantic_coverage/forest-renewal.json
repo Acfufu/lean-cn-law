@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_07_002",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.Renewal",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.Renewal.fulfillment_test"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.Renewal",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.Renewal.exact_area"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.Renewal",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.Renewal.missing_measure"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.Renewal",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.Renewal.order_test"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.Renewal",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.Renewal.fine_test"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.Renewal",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.Renewal.ceiling_test"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.Renewal",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.Renewal.missing_cost"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.Renewal",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.Renewal.discipline_test"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.Renewal",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.Renewal.discipline_difference"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.Renewal",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.Renewal.readings_diverge"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.Renewal",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.Renewal.cured"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.ForestLaw.Renewal",
+    "theorem": "CnLaw.Semantics.Ecology.ForestLaw.Renewal.quality_at_deadline"
+  }
+]
