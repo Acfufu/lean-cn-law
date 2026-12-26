@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_05_064",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.ImpactAssessment",
+    "theorem": "CnLaw.Semantics.PersonalInformation.ImpactAssessment.required_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.ImpactAssessment",
+    "theorem": "CnLaw.Semantics.PersonalInformation.ImpactAssessment.excluded_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.ImpactAssessment",
+    "theorem": "CnLaw.Semantics.PersonalInformation.ImpactAssessment.disclosure_gap"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.ImpactAssessment",
+    "theorem": "CnLaw.Semantics.PersonalInformation.ImpactAssessment.audit_cases"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.ImpactAssessment",
+    "theorem": "CnLaw.Semantics.PersonalInformation.ImpactAssessment.retention_term"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.ImpactAssessment",
+    "theorem": "CnLaw.Semantics.PersonalInformation.ImpactAssessment.anniversary"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.ImpactAssessment",
+    "theorem": "CnLaw.Semantics.PersonalInformation.ImpactAssessment.complete_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.ImpactAssessment",
+    "theorem": "CnLaw.Semantics.PersonalInformation.ImpactAssessment.missing_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.ImpactAssessment",
+    "theorem": "CnLaw.Semantics.PersonalInformation.ImpactAssessment.pooled_three"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.ImpactAssessment",
+    "theorem": "CnLaw.Semantics.PersonalInformation.ImpactAssessment.early_loss"
+  }
+]
