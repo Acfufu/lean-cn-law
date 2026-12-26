@@ -47333,6 +47333,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.OccupationalDisease.worker_may_diagnose_at_household_registration
 #print axioms CnLaw.Semantics.OccupationalDisease.worker_objection_triggers_health_dept_investigation
 #print axioms CnLaw.Semantics.OccupationalDisease.zero_illegal_gain_uses_fixed_band
+-- CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.award_cap_boundaries
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.award_day_in_divergence_band
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.award_day_in_extended_divergence_band
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.both_caps_jointly_satisfiable
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.both_caps_jointly_satisfiable_with_extension
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.employer_window_closed_at_service
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.employer_window_closed_iff
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.employer_window_open_iff
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.employer_window_shifts
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.outlet_readings_disagree
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.outlet_requires_no_award
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.window_spacing_witness
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.windows_disjoint_at_service
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.worker_window_closed_iff
+#print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.worker_window_open_iff
 -- CnLaw.Semantics.Social.Pension.AccountAbroad
 #print axioms CnLaw.Semantics.PensionAccountAbroad.application_only_retains_80000_yuan
 #print axioms CnLaw.Semantics.PensionAccountAbroad.needs_review_iff
