@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_05_015",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Agriculture.ForcedTrade",
+    "theorem": "CnLaw.Semantics.Economic.Agriculture.ForcedTrade.art72_all_branches"
+  },
+  {
+    "law_id": "cn_05_015",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Agriculture.ForcedTrade",
+    "theorem": "CnLaw.Semantics.Economic.Agriculture.ForcedTrade.art72_channel_independence"
+  },
+  {
+    "law_id": "cn_05_015",
+    "article": "90",
+    "module": "CnLaw.Semantics.Economic.Agriculture.ForcedTrade",
+    "theorem": "CnLaw.Semantics.Economic.Agriculture.ForcedTrade.art90_general_routes"
+  },
+  {
+    "law_id": "cn_05_015",
+    "article": "90",
+    "module": "CnLaw.Semantics.Economic.Agriculture.ForcedTrade",
+    "theorem": "CnLaw.Semantics.Economic.Agriculture.ForcedTrade.art90_worker_routes"
+  },
+  {
+    "law_id": "cn_05_015",
+    "article": "90",
+    "module": "CnLaw.Semantics.Economic.Agriculture.ForcedTrade",
+    "theorem": "CnLaw.Semantics.Economic.Agriculture.ForcedTrade.art90_land_suffices"
+  },
+  {
+    "law_id": "cn_05_015",
+    "article": "90",
+    "module": "CnLaw.Semantics.Economic.Agriculture.ForcedTrade",
+    "theorem": "CnLaw.Semantics.Economic.Agriculture.ForcedTrade.art90_channel_relief"
+  }
+]
