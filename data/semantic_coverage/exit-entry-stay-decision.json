@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_058",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.special_priority"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.authority_agreement"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.warning_authority"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.custody_authority"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.warning_status"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.foreigner_single_penalty"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.fine_status"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.fine_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.custody_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.no_combination"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.pending_days"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.guardian_status"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.guardian_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.causation"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.daily_powers"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayDecision.combined_scope"
+  }
+]
