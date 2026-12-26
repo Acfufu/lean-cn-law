@@ -24,3 +24,8 @@
 | [第22条](../../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L167) | 接受、使用、管理三方面均须向社会公开。 | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.disclosure_iff` |
 | [第22条](../../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L172) | 竣工通报和年度报告齐备，公开使用与管理情况后仍须查是否公开受赠情况。 | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.separate_audiences` |
 | [第22条](../../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L178) | 三项全公开仍可能缺年度使用报告及向捐赠人的资金通报。 | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.publication_alone` |
+| [第20条](../../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L516) | 每个应报年度均须报告使用和管理情况，另核三项公开与两类监督。 | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.supervision_check_iff` |
+| [第22条](../../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L527) | 任一年度有确定缺项、公开不全或拒绝任一渠道监督，其他渠道履行不能补足。 | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.supervision_gap_iff` |
+| [第20条](../../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L538) | 仅查首年可通过，纳入漏报管理情况的年度即不通过，后一年度齐备也不能补足。 | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.reporting_window_boundary` |
+
+第20条第1款与第22条合查时，`supervisionCheck` 输入外部核定的首个应报年度和连续追加年度数，首尾均计入，追加零年只查首年。报告按所涉年度核对。模型不判断事后补报的效力。向政府报告、向社会公开后，还须分别核实接受政府监督和社会监督的情况。没有确定缺项但仍有事实待核时，结论待定。年度范围不为社会公开设定期限。审计裁量和第20条第2、3款的监管职权仍单独判断。

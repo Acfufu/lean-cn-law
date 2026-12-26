@@ -94,5 +94,23 @@
     "article": "22",
     "module": "CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure",
     "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.publication_alone"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.supervision_check_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.supervision_gap_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.reporting_window_boundary"
   }
 ]

@@ -277,10 +277,12 @@ theorem overseas_affairs_county_boundary :
   | art13p3CompletionNotice
   | art19p1InternalSystems
   | art20p1AnnualReport
+  | art20p1AcceptSupervision
   | art20p1AuditPower
   | art20p2CustomsSupervision
   | art20p3OverseasAffairsSupervision
   | art22p1PublicDisclosure
+  | art22p1AcceptPublicSupervision
   deriving DecidableEq, Repr
 
 @[legal_model] def art13p1Model : LegalModel (List ProjectDisclosureNormClause) :=
@@ -380,19 +382,24 @@ theorem overseas_affairs_county_boundary :
     "受赠人每年度应当向政府有关部门报告受赠财产的使用、管理情况，接受监督。").literalModel
     "受赠人每年度应当向政府有关部门报告受赠财产的使用、管理情况并接受监督。"
     "仅核对第20条第1款前句。"
-    [.art20p1AnnualReport]
+    [.art20p1AnnualReport, .art20p1AcceptSupervision]
 
 @[legal_model] def art20p1ReportMapping : EnumerationMapping art20p1ReportModel :=
-  art20p1ReportModel.mapSingleExplicit
-    "受赠人每年度应当向政府有关部门报告受赠财产的使用、管理情况，接受监督"
-    [.art20p1AnnualReport]
+  art20p1ReportModel.mapAtoms
+    [("受赠人每年度应当向政府有关部门报告受赠财产的使用、管理情况", .art20p1AnnualReport),
+     ("，接受监督", .art20p1AcceptSupervision)]
 
 @[norm_projection] def art20p1ReportProjection : EnumerationProjection art20p1ReportModel :=
   art20p1ReportMapping.statement .duty "受赠人"
-    (decode := art20p1ReportMapping.decodeExact
-      "每年度向政府有关部门报告受赠财产的使用、管理情况，接受监督"
-      "受赠人每年度应当向政府有关部门报告受赠财产的使用、管理情况，接受监督")
+    (decode := fun text => do
+      let body ← text.dropPrefix? "每年度"
+      -- 保留原文逗号。只有报告时仍能解码，由完整性检查识别缺项。
+      art20p1ReportMapping.decodeWrapped "受赠人每年度应当" "" body.toString <|>
+        art20p1ReportMapping.decodeParts "，" ["受赠人每年度应当", "，"] body.toString)
     (proceduralTiming := some "每年度")
+    (variants := [(fun s => s.replace "每年度" "", none),
+      (fun s => s.replace "，" "", none),
+      (fun s => s.replace "，接受监督" "", some false)])
 
 @[legal_model] def art20p1AuditModel : LegalModel (List ProjectDisclosureNormClause) :=
   (oversight.reading.source.atPosition (.ordinary 20) "1"
@@ -451,17 +458,107 @@ theorem overseas_affairs_county_boundary :
   disclosure.reading.source.literalModel
     "受赠人应当公开接受捐赠的情况和受赠财产的使用、管理情况，接受社会监督。"
     "仅核对第22条第1款。"
-    [.art22p1PublicDisclosure]
+    [.art22p1PublicDisclosure, .art22p1AcceptPublicSupervision]
 
 @[legal_model] def art22p1Mapping : EnumerationMapping art22p1Model :=
-  art22p1Model.mapSingleExplicit
-    "受赠人应当公开接受捐赠的情况和受赠财产的使用、管理情况，接受社会监督"
-    [.art22p1PublicDisclosure]
+  art22p1Model.mapAtoms
+    [("受赠人应当公开接受捐赠的情况和受赠财产的使用、管理情况", .art22p1PublicDisclosure),
+     ("，接受社会监督", .art22p1AcceptPublicSupervision)]
 
 @[norm_projection] def art22p1Projection : EnumerationProjection art22p1Model :=
   art22p1Mapping.statement .duty "受赠人"
-    (decode := art22p1Mapping.decodeExact
-      "公开接受捐赠的情况和受赠财产的使用、管理情况，接受社会监督"
-      "受赠人应当公开接受捐赠的情况和受赠财产的使用、管理情况，接受社会监督")
+    (decode := art22p1Mapping.decodeParts "，" ["受赠人应当", "，"])
+    (variants := [(fun s => s.replace "接受社会监督" "接受监督", none),
+      (fun s => s.replace "，" "", none),
+      (fun s => s.replace "接受捐赠的情况和" "", none)])
+
+/-! ## 同一受赠人的连续应报年度与社会监督 -/
+
+/-- 按报告所涉年度索引，缺证时填未定。公开和接受监督分别按核查范围取证。 -/
+@[legal_model] structure SupervisionEvidence where
+  useReported : Nat → FactStatus
+  managementReported : Nat → FactStatus
+  acceptedGovernmentSupervision : FactStatus
+  receiptPublic : FactStatus
+  usePublic : FactStatus
+  managementPublic : FactStatus
+  acceptedPublicSupervision : FactStatus
+
+/-- 首年加后续年度数，零表示仅查首年。两个“接受监督”均须独立核实。 -/
+@[legal_model] def supervisionCheck :
+    LegalModel (Nat → Nat → SupervisionEvidence → FactStatus) :=
+  ⟨{ source := art20p1ReportModel.reading.source
+     methods := [.literal, .systematic]
+     supporting := [⟨disclosure.reading.source, .relatedProvision,
+       "向社会公开三方面情况并接受社会监督。"⟩]
+     conclusion := "逐年向政府有关部门报告使用和管理情况，另核社会公开范围与两个渠道接受监督的情况。"
+     scopeNote := "仅核第20条第1款前句和第22条。连续应报年度由外部确定，不给社会公开追加年度期限。审计必要性及是否行使权限不参与履行判断。"
+     externalFacts := ["已届应报年度和向政府有关部门报告各年度内容的证据。",
+       "面向社会的公开内容及受赠人分别接受政府监督和社会监督的事实。"] },
+   fun first further e =>
+     let reports := (List.range' first (further + 1)).map fun year =>
+       (oversight.expected (e.useReported year) (e.managementReported year) .undetermined).annualReport
+     (FactStatus.all reports).and (e.acceptedGovernmentSupervision.and
+       ((disclosure.expected e.receiptPublic e.usePublic e.managementPublic).and
+         e.acceptedPublicSupervision))⟩
+
+@[legal_auxiliary "将连续自然数索引转换为含首不含尾区间"]
+private theorem in_window (first further y : Nat) :
+    y ∈ List.range' first (further + 1) ↔ first ≤ y ∧ y < first + (further + 1) := by
+  rw [List.mem_range']
+  simp only [Nat.one_mul]
+  constructor
+  · rintro ⟨i, hi, he⟩
+    omega
+  · intro h
+    exact ⟨y - first, by omega, by omega⟩
+
+theorem supervision_check_iff (first further : Nat) (e : SupervisionEvidence) :
+    supervisionCheck.expected first further e = .established ↔
+      (∀ y, first ≤ y ∧ y < first + (further + 1) →
+        e.useReported y = .established ∧ e.managementReported y = .established) ∧
+      e.acceptedGovernmentSupervision = .established ∧
+      (e.receiptPublic = .established ∧ e.usePublic = .established ∧
+        e.managementPublic = .established) ∧ e.acceptedPublicSupervision = .established := by
+  simp only [supervisionCheck, FactStatus.and_eq_established_iff,
+    FactStatus.all_eq_established_iff, List.forall_mem_map, in_window,
+    annual_report_iff, disclosure_iff]
+
+theorem supervision_gap_iff (first further : Nat) (e : SupervisionEvidence) :
+    supervisionCheck.expected first further e = .negated ↔
+      (∃ y, (first ≤ y ∧ y < first + (further + 1)) ∧
+        (e.useReported y = .negated ∨ e.managementReported y = .negated)) ∨
+      e.acceptedGovernmentSupervision = .negated ∨
+      (e.receiptPublic = .negated ∨ e.usePublic = .negated ∨
+        e.managementPublic = .negated) ∨ e.acceptedPublicSupervision = .negated := by
+  simp only [supervisionCheck, FactStatus.and_eq_negated_iff, FactStatus.all_eq_negated_iff,
+    exists_eq_right, List.mem_map, in_window, oversight, disclosure]
+
+/-- 已知缺项不能由另一年度、另一渠道补足。只有缺证时保留未定。 -/
+theorem reporting_window_boundary (first : Nat) :
+    let e : SupervisionEvidence :=
+      ⟨fun _ => .established,
+       fun y => if y = first + 1 then .negated else .established,
+       .established, .established, .established, .established, .established⟩
+    supervisionCheck.expected first 0 e = .established ∧
+    supervisionCheck.expected first 1 e = .negated ∧
+    supervisionCheck.expected first 2 e = .negated ∧
+    supervisionCheck.expected first 0 {e with acceptedPublicSupervision := .undetermined} =
+      .undetermined ∧
+    supervisionCheck.expected first 1 {e with acceptedPublicSupervision := .undetermined} =
+      .negated ∧
+    supervisionCheck.expected first 0 {e with acceptedGovernmentSupervision := .negated} =
+      .negated := by
+  simp [supervisionCheck, List.range', oversight, disclosure, FactStatus.all, FactStatus.and]
+
+example :
+    let e : SupervisionEvidence :=
+      ⟨fun y => if y = 2023 then .undetermined else .established,
+       fun _ => .established, .established, .established, .established, .established, .established⟩
+    supervisionCheck.expected 2023 1 e = .undetermined ∧
+    supervisionCheck.expected 2024 0 e = .established ∧
+    supervisionCheck.expected 2024 0 {e with receiptPublic := .negated} = .negated ∧
+    supervisionCheck.expected 2024 0 {e with acceptedPublicSupervision := .negated} = .negated := by
+  decide
 
 end CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure
