@@ -301,6 +301,7 @@ import CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestiga
 import CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract
 import CnLaw.Semantics.Administrative.Film.ScreeningReview
 import CnLaw.Semantics.Administrative.FilmIndustry.Penalties
+import CnLaw.Semantics.Administrative.FireProtection.ApplianceOrders
 import CnLaw.Semantics.Administrative.FireProtection.MixedPremises
 import CnLaw.Semantics.Administrative.FireProtection.Obstructions
 import CnLaw.Semantics.Administrative.FireProtection.Regime

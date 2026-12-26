@@ -3064,6 +3064,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.FilmIndustry.flatAllows_of_floor_zero_of_optional
 #print axioms CnLaw.Semantics.FilmIndustry.overlap_at_threshold
 #print axioms CnLaw.Semantics.FilmIndustry.overlap_unique
+-- CnLaw.Semantics.Administrative.FireProtection.ApplianceOrders
+#print axioms CnLaw.Semantics.FireProtection.ApplianceOrders.direct_decision
+#print axioms CnLaw.Semantics.FireProtection.ApplianceOrders.enforcement_conditions
+#print axioms CnLaw.Semantics.FireProtection.ApplianceOrders.operation_breach
+#print axioms CnLaw.Semantics.FireProtection.ApplianceOrders.order_and_fine
+#print axioms CnLaw.Semantics.FireProtection.ApplianceOrders.overdue
+#print axioms CnLaw.Semantics.FireProtection.ApplianceOrders.product_breach
+#print axioms CnLaw.Semantics.FireProtection.ApplianceOrders.referral_only_business
+#print axioms CnLaw.Semantics.FireProtection.ApplianceOrders.restore_conditions
+#print axioms CnLaw.Semantics.FireProtection.ApplianceOrders.stop_iff
+#print axioms CnLaw.Semantics.FireProtection.ApplianceOrders.use_decision
 -- CnLaw.Semantics.Administrative.FireProtection.MixedPremises
 #print axioms CnLaw.Semantics.FireProtection.MixedPremises.hazard_trigger
 #print axioms CnLaw.Semantics.FireProtection.MixedPremises.hazardous_proposal
