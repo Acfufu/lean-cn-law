@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_04_019",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchRelief",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchRelief.failure_negative"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchRelief",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchRelief.failure_pending"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchRelief",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchRelief.decision_iff"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchRelief",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchRelief.decision_negative"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchRelief",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchRelief.decision_pending"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchRelief",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchRelief.formation_boundary"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchRelief",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchRelief.unresolved_unit"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchRelief",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchRelief.separate_relief"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchRelief",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchRelief.enterprise_split"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchRelief",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchRelief.formation_disagreement"
+  }
+]
