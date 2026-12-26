@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze
 import CnLaw.Semantics.Administrative.Counterterrorism.Measures
+import CnLaw.Semantics.Administrative.Counterterrorism.Relief
 import CnLawNational.N.Administrative.S060
 import CnLawNational.S.Administrative.S060
 
@@ -100,6 +101,12 @@ def NormSemanticsPilot.snapshot_cn_04_060 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_04_060","2018-04-27",61,0,"2","采取前款第三项至第五项规定的应对处置措施，由省级以上反恐怖主义工作领导机构决定或者批准；采取前款第六项规定的应对处置措施，由设区的市级以上反恐怖主义工作领导机构决定。"],"owners":["CnLaw.Semantics.Administrative.Counterterrorism.Measures"],"spans":[[0,43],[44,82]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_060","2018-04-27",61,0,"2","采取前款第六项规定的应对处置措施，由设区的市级以上反恐怖主义工作领导机构决定。"],"owners":["CnLaw.Semantics.Administrative.Counterterrorism.Measures"],"spans":[[0,38]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_060","2018-04-27",75,0,"1","对因履行反恐怖主义工作职责或者协助、配合有关部门开展反恐怖主义工作导致伤残或者死亡的人员，按照国家有关规定给予相应的待遇。"],"owners":["CnLaw.Semantics.Administrative.Counterterrorism.Relief"],"spans":[[0,61]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_060","2018-04-27",78,0,"1","公安机关、国家安全机关、中国人民解放军、中国人民武装警察部队因履行反恐怖主义职责的紧急需要，根据国家有关规定，可以征用单位和个人的财产。任务完成后应当及时归还或者恢复原状，并依照规定支付相应费用；造成损失的，应当补偿。"],"owners":["CnLaw.Semantics.Administrative.Counterterrorism.Relief"],"spans":[[0,109]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_060","2018-04-27",78,0,"2","因开展反恐怖主义工作对有关单位和个人的合法权益造成损害的，应当依法给予赔偿、补偿。有关单位和个人有权依法请求赔偿、补偿。"],"owners":["CnLaw.Semantics.Administrative.Counterterrorism.Relief"],"spans":[[0,60]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_060","2018-04-27",83,0,"1","金融机构和特定非金融机构对国家反恐怖主义工作领导机构的办事机构公告的恐怖活动组织及恐怖活动人员的资金或者其他资产，未立即予以冻结的，由公安机关处二十万元以上五十万元以下罚款，并对直接负责的董事、高级管理人员和其他直接责任人员处十万元以下罚款；情节严重的，处五十万元以上罚款，并对直接负责的董事、高级管理人员和其他直接责任人员，处十万元以上五十万元以下罚款，可以并处五日以上十五日以下拘留。"],"owners":["CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze"],"spans":[[0,193]],"unmappedClauses":[]}
 
@@ -423,4 +430,28 @@ def NormSemanticsPilot.snapshot_cn_04_060 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.Counterterrorism.Measures.nvart53p1i3r3Model
     CnLaw.Semantics.Counterterrorism.Measures.nvart53p1i3r3Projection
+    NormSemanticsPilot.snapshot_cn_04_060)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Counterterrorism.Relief","key":["cn_04_060","2018-04-27",78,0,"1","公安机关、国家安全机关、中国人民解放军、中国人民武装警察部队因履行反恐怖主义职责的紧急需要，根据国家有关规定，可以征用单位和个人的财产。任务完成后应当及时归还或者恢复原状，并依照规定支付相应费用；造成损失的，应当补偿。","List CnLaw.Semantics.Counterterrorism.Relief.Interest","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Counterterrorism.Relief.effects
+    CnLaw.Semantics.Counterterrorism.Relief.effectsProjection
+    NormSemanticsPilot.snapshot_cn_04_060)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Counterterrorism.Relief","key":["cn_04_060","2018-04-27",75,0,"1","对因履行反恐怖主义工作职责或者协助、配合有关部门开展反恐怖主义工作导致伤残或者死亡的人员，按照国家有关规定给予相应的待遇。","List CnLaw.Semantics.Counterterrorism.Relief.Interest","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Counterterrorism.Relief.benefits
+    CnLaw.Semantics.Counterterrorism.Relief.benefitsProjection
+    NormSemanticsPilot.snapshot_cn_04_060)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.Counterterrorism.Relief","key":["cn_04_060","2018-04-27",78,0,"2","因开展反恐怖主义工作对有关单位和个人的合法权益造成损害的，应当依法给予赔偿、补偿。有关单位和个人有权依法请求赔偿、补偿。","List CnLaw.Semantics.Counterterrorism.Relief.Interest","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Counterterrorism.Relief.claims
+    CnLaw.Semantics.Counterterrorism.Relief.claimsProjection
     NormSemanticsPilot.snapshot_cn_04_060)

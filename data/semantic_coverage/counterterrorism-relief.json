@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_04_060",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.treatment_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.treatment_excluded_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.assistance_pending_cause"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.benefit_query"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.authority_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.authority_excluded_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.settlement_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.indemnity_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.distinct_triggers"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.breach_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.breach_excluded_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.restoration_suffices"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.redress_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.redress_excluded_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.lookup_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.property_queries"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.claim_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.concurrent_grounds"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Relief",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Relief.no_taking"
+  }
+]
