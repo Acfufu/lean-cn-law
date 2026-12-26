@@ -33,7 +33,8 @@ Two primary modes:
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 import errno
@@ -175,7 +176,24 @@ REPO_LABEL_SPECS: tuple[dict[str, str], ...] = (
 MERGE_GATE_CONTEXT = "merge-gate"
 DUPLICATE_COMMENT_MARKER = "<!-- pr-governance:duplicates -->"
 MAX_DUPLICATE_SWEEP_PAGES = 20
+MAX_EXTRA_PR_FILE_PAGES = 30
+MAX_EXTRA_PAGES_PER_PR = 15
+MAX_GITHUB_PR_FILES_CAP = 3000
+MAX_COVERAGE_BLOB_FETCHES = 60
+MAX_COVERAGE_BLOB_BATCH = 25
+MAX_COVERAGE_BLOB_BYTES = 512_000
+LARGE_STATUTE_ARTICLE_THRESHOLD = 50
+MAX_BROAD_STATUTE_REFS = 5
 GOVERNANCE_GATE_ONLY_ACTIONS: frozenset[str] = frozenset({"labeled", "unlabeled"})
+
+# Shared multi-contributor app accounts submit real human-delegated PRs, so
+# they stay in duplicate checks and are never collapsed as a single human author.
+SHARED_CONTRIBUTOR_BOT_LOGINS: frozenset[str] = frozenset(
+    {
+        "lean-cn-law-agent",
+        "lean-cn-law-agent[bot]",
+    }
+)
 
 # Automation accounts excluded from human review, author and WIP statistics.
 # GraphQL can report bot logins without the REST `[bot]` suffix.
@@ -2326,6 +2344,7 @@ class PrFileChanges:
     destinations: tuple[str, ...]
     renamed_from: dict[str, str]
     count: int
+    added: frozenset[str] = field(default_factory=frozenset)
 
     @property
     def paths(self) -> list[str]:
@@ -2338,12 +2357,14 @@ class PrFileChanges:
 def _pr_file_changes(entries: list[Any]) -> PrFileChanges:
     destinations: list[str] = []
     renamed_from: dict[str, str] = {}
+    added: set[str] = set()
     for entry in entries:
         if not isinstance(entry, dict):
             continue
         name = entry.get("filename")
         path = _normalize_repo_path(name) if isinstance(name, str) else ""
-        if entry.get("status") == "renamed":
+        status = entry.get("status")
+        if status == "renamed":
             old = entry.get("previous_filename")
             previous = _normalize_repo_path(old) if isinstance(old, str) else ""
             if not previous or not path or previous == path:
@@ -2351,7 +2372,9 @@ def _pr_file_changes(entries: list[Any]) -> PrFileChanges:
             renamed_from[path] = previous
         if path:
             destinations.append(path)
-    return PrFileChanges(tuple(destinations), renamed_from, len(entries))
+            if status == "added":
+                added.add(path)
+    return PrFileChanges(tuple(destinations), renamed_from, len(entries), frozenset(added))
 
 
 def fetch_pr_files(repo: str, number: int, token: str) -> list[Any]:
@@ -2487,6 +2510,296 @@ def _statute_index() -> tuple[re.Pattern[str], dict[str, tuple[str, str]]]:
     # (e.g. 修订药品管理法 / 药品管理法全部), so only ASCII word chars block a
     # match. 宪法相关法 names a department, not 宪法.
     return re.compile(rf"(?<![A-Za-z0-9_])(?:{names})"), aliases
+
+
+@cache
+def _statute_article_counts() -> dict[str, int]:
+    """Map indexed law_id to its official article_count from the skeleton index."""
+    index = Path(__file__).resolve().parents[1] / "reports/national_300_skeleton_index.json"
+    counts: dict[str, int] = {}
+    for law in json.loads(index.read_text(encoding="utf-8"))["statutes"]:
+        law_id = str(law.get("law_id") or "")
+        art_count = law.get("article_count")
+        if law_id and type(art_count) is int and art_count >= 0:
+            counts[law_id] = art_count
+    return counts
+
+
+@cache
+def _statute_short_titles() -> dict[str, str]:
+    """Map indexed law_id to its canonical short_title."""
+    index = Path(__file__).resolve().parents[1] / "reports/national_300_skeleton_index.json"
+    return {
+        str(law["law_id"]): str(law["short_title"])
+        for law in json.loads(index.read_text(encoding="utf-8"))["statutes"]
+        if law.get("law_id") and law.get("short_title")
+    }
+
+
+_CN_DIGIT_MAP: dict[str, int] = {
+    "零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4,
+    "五": 5, "六": 6, "七": 7, "八": 8, "九": 9,
+}
+_CN_UNIT_MAP: dict[str, int] = {"十": 10, "百": 100, "千": 1000}
+_SUB_ART_CN = ("", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十")
+_TITLE_ARTICLE_CLAUSE_RE = re.compile(
+    r"第\s*([0-9一二两三四五六七八九十百千零〇、,，/与和及—–\-~～至到\s]+?)\s*条"
+    r"(?:\s*(之\s*[0-9一二两三四五六七八九十]+(?:\s*[、,，/与和及]\s*之\s*[0-9一二两三四五六七八九十]+)*))?"
+)
+_CROSS_CLAUSE_ARTICLE_RANGE_RE = re.compile(
+    r"第\s*([0-9一二两三四五六七八九十百千零〇]+)\s*条\s*(?:—{1,2}|–{1,2}|-{1,2}|~{1,2}|～{1,2}|至|到)\s*第?\s*([0-9一二两三四五六七八九十百千零〇]+)\s*条"
+)
+_BARE_STATUTE_ARTICLES_RE = re.compile(
+    r"^\s*([0-9]+(?:\s*(?:—{1,2}|–{1,2}|-{1,2}|~{1,2}|～{1,2}|至|到|[/、,，])\s*[0-9]+)*)"
+)
+_BARE_NON_ARTICLE_UNIT_RE = re.compile(r"^\s*(?:年|月|日|版|次|届|部|项|个|篇|章|节|编|编章|款)")
+_BARE_TIAO_UNIT_RE = re.compile(r"^\s*条")
+_PURE_STATUTE_CONJUNCTION_RE = re.compile(r"^[》」』）)\s]*(?:与|和|及|、)\s*[《「『（(]?$")
+_VALID_COVERAGE_LAW_ID_RE = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
+_VALID_COVERAGE_ARTICLE_RE = re.compile(r"^(?:body|[1-9][0-9]{0,4}(?:_[1-9][0-9]{0,2})?)$")
+_GENERATED_AGGREGATE_PATHS: frozenset[str] = frozenset(
+    {
+        "CnLaw.lean",
+        "CnLaw/AxiomAudit.lean",
+        "CnLaw/Generated/NormVerify.lean",
+        "docs/STATUS.md",
+        "docs/en/STATUS.md",
+        "docs/legal-mapping.md",
+        "docs/en/legal-mapping.md",
+        "reports/norm_verify_article_conclusions.json",
+        "results/unified_defects_ledger.json",
+        "site/assets/defects_ledger.json",
+        "site/assets/contributors.json",
+    }
+)
+_DEPT_AGGREGATE_NORMVERIFY_RE = re.compile(r"^CnLaw/Generated/[^/]+/NormVerify\.lean$")
+_CONTENT_OVERLAP_PREFIXES: tuple[str, ...] = (
+    "CnLaw/Semantics/",
+    "CnLaw/Findings/",
+    "CnLaw/Kernel/",
+    "data/semantic_coverage/",
+    "scripts/norm_verify_registrations/",
+    "corpus/",
+)
+_SHARD_NORMVERIFY_RE = re.compile(r"^CnLaw/Generated/[^/]+/[^/]+/NormVerify\.lean$")
+
+
+def _is_duplicate_ignored_actor(head_ref: str, login: str) -> bool:
+    if head_ref.startswith("bot/"):
+        return True
+    cleaned = login.strip()
+    lowered = cleaned.casefold()
+    if not lowered or lowered in SHARED_CONTRIBUTOR_BOT_LOGINS:
+        return False
+    return (
+        _is_ignored_bot_login(cleaned)
+        or lowered in _BOT_COMMENT_LOGINS
+        or lowered.endswith("[bot]")
+    )
+
+
+def _same_human_author(author_a: str, author_b: str) -> bool:
+    a = author_a.strip().casefold()
+    b = author_b.strip().casefold()
+    return bool(a and b and a == b and a not in SHARED_CONTRIBUTOR_BOT_LOGINS)
+
+
+def _classify_overlap_path(path: str) -> str:
+    norm = _normalize_repo_path(path)
+    if norm in _GENERATED_AGGREGATE_PATHS or _DEPT_AGGREGATE_NORMVERIFY_RE.fullmatch(norm):
+        return "generated_aggregate"
+    if norm.startswith(_CONTENT_OVERLAP_PREFIXES) or _SHARD_NORMVERIFY_RE.fullmatch(norm):
+        return "content"
+    return "shared_file"
+
+
+def _is_ascii_digits(token: str) -> bool:
+    return bool(token) and token.isascii() and token.isdigit()
+
+
+def _parse_article_int(token: str) -> int | None:
+    cleaned = token.strip()
+    if not cleaned:
+        return None
+    if _is_ascii_digits(cleaned):
+        value = int(cleaned)
+        return value if value > 0 else None
+    total = 0
+    current = 0
+    saw_any = False
+    for ch in cleaned:
+        if ch in _CN_DIGIT_MAP:
+            current = _CN_DIGIT_MAP[ch]
+            saw_any = True
+        elif ch in _CN_UNIT_MAP:
+            unit = _CN_UNIT_MAP[ch]
+            total += (current or 1) * unit
+            current = 0
+            saw_any = True
+        else:
+            return None
+    if not saw_any:
+        return None
+    total += current
+    return total if total > 0 else None
+
+
+def _expand_article_spec(spec: str, *, max_range_span: int = 200) -> list[str]:
+    results: list[str] = []
+    # Normalize spaced and double-dash range connectors before splitting on whitespace,
+    # so "116 至 119", "1 - 21", and "1——21" expand all interior articles.
+    normalized = re.sub(
+        r"\s*(?:—{1,2}|–{1,2}|-{1,2}|~{1,2}|～{1,2}|至|到)\s*",
+        "—",
+        spec.strip(),
+    )
+    for part in re.split(r"[、,，/与和及\s]+", normalized):
+        if not part:
+            continue
+        range_match = re.fullmatch(
+            r"([0-9一二两三四五六七八九十百千零〇]+)—([0-9一二两三四五六七八九十百千零〇]+)",
+            part,
+        )
+        if range_match:
+            start = _parse_article_int(range_match.group(1))
+            end = _parse_article_int(range_match.group(2))
+            if start is not None and end is not None and start <= end and (end - start) <= max_range_span:
+                results.extend(str(num) for num in range(start, end + 1))
+            continue
+        single = _parse_article_int(part)
+        if single is not None:
+            results.append(str(single))
+    return results
+
+
+def extract_article_refs(text: str) -> set[str]:
+    """Extract normalized article keys (e.g. '253', '133_1') from explicit '第...条' clauses."""
+    if not text:
+        return set()
+    found: set[str] = set()
+    # Expand cross-clause ranges like "第116条至第119条" / "第289条—第296条".
+    for rmatch in _CROSS_CLAUSE_ARTICLE_RANGE_RE.finditer(text):
+        start = _parse_article_int(rmatch.group(1))
+        end = _parse_article_int(rmatch.group(2))
+        if start is not None and end is not None and start <= end and (end - start) <= 200:
+            found.update(str(num) for num in range(start, end + 1))
+    for match in _TITLE_ARTICLE_CLAUSE_RE.finditer(text):
+        bases = _expand_article_spec(match.group(1))
+        if not bases:
+            continue
+        sub_clause = match.group(2)
+        if sub_clause:
+            subs: list[int] = []
+            for sub_raw in re.findall(r"之\s*([0-9一二两三四五六七八九十]+)", sub_clause):
+                sub_num = _parse_article_int(sub_raw)
+                if sub_num is not None:
+                    subs.append(sub_num)
+            if subs and len(bases) == 1:
+                for sub_num in subs:
+                    found.add(f"{bases[0]}_{sub_num}")
+                continue
+        found.update(bases)
+    return found
+
+
+def extract_title_articles(title: str, statute_ids: dict[str, str] | None = None) -> dict[str, set[str]]:
+    """Map law_id -> explicit normalized article keys referenced in a PR title.
+
+    Returns an empty set for statutes mentioned without explicit article numbers
+    (for example whole-law or chapter-level PR titles).
+    """
+    if not title:
+        return {}
+    statutes = find_statute_ids(title) if statute_ids is None else statute_ids
+    if not statutes:
+        return {}
+    per_law: dict[str, set[str]] = {law_id: set() for law_id in statutes}
+    pattern, aliases = _statute_index()
+    masked = title.replace("宪法相关法", " ")
+    matches = [m for m in pattern.finditer(masked) if aliases[m.group()][0] in per_law]
+    if not matches:
+        return per_law
+
+    # Group adjacent statutes joined purely by a conjunction (e.g. "《保险法》与《企业破产法》")
+    # so a shared trailing clause binds to the coupled group without leaking across
+    # separate clauses like "《民法典》第1219条与《医师法》衔接".
+    groups: list[list[re.Match[str]]] = [[matches[0]]]
+    for idx in range(1, len(matches)):
+        prev = matches[idx - 1]
+        cur = matches[idx]
+        between = masked[prev.end():cur.start()]
+        if _PURE_STATUTE_CONJUNCTION_RE.fullmatch(between):
+            groups[-1].append(cur)
+        else:
+            groups.append([cur])
+
+    for g_idx, group in enumerate(groups):
+        tail_start = group[-1].end()
+        tail_end = groups[g_idx + 1][0].start() if g_idx + 1 < len(groups) else len(masked)
+        segment = masked[tail_start:tail_end]
+        group_refs: set[str] = set()
+
+        # Check maximal bare numeric spec right after the statute name without regex backtracking.
+        after_punct = re.sub(r"^[》」』）)\s]+", "", segment)
+        bare = _BARE_STATUTE_ARTICLES_RE.match(after_punct)
+        if bare:
+            raw_spec = bare.group(1)
+            following = after_punct[bare.end():]
+            is_non_article_unit = bool(_BARE_NON_ARTICLE_UNIT_RE.match(following))
+            is_tiao_unit = bool(_BARE_TIAO_UNIT_RE.match(following))
+            has_multi_sep = bool(re.search(r"(?:—|–|-|~|～|至|到|[/、,，])", raw_spec))
+            # Reject "1-3章" / "2014 年" / single-number count "65 条"; accept
+            # explicit bare lists/ranges like "公司法224/225" or "公司法224-225条".
+            if not is_non_article_unit and (not is_tiao_unit or has_multi_sep):
+                group_refs.update(
+                    art for art in _expand_article_spec(raw_spec)
+                    if not (_is_ascii_digits(art) and int(art) >= 1900)
+                )
+
+        group_refs.update(extract_article_refs(segment))
+        if group_refs:
+            for m in group:
+                per_law[aliases[m.group()][0]].update(group_refs)
+
+    # Single-statute titles may place "第...条" before the statute name; bind cleanly.
+    if len(per_law) == 1:
+        only_law = next(iter(per_law))
+        per_law[only_law].update(extract_article_refs(title))
+    return per_law
+
+
+def _format_article_label(article: str) -> str:
+    cleaned = article.strip()
+    if cleaned == "body":
+        return "正文"
+    if "_" in cleaned:
+        base, _, sub = cleaned.partition("_")
+        if _is_ascii_digits(base) and _is_ascii_digits(sub):
+            sub_int = int(sub)
+            sub_zh = _SUB_ART_CN[sub_int] if 1 <= sub_int < len(_SUB_ART_CN) else sub
+            return f"第{base}条之{sub_zh}"
+    if _is_ascii_digits(cleaned):
+        return f"第{cleaned}条"
+    return _sanitize_inline(cleaned, limit=32)
+
+
+def _article_sort_key(article: str) -> tuple[int, int, str]:
+    cleaned = article.strip()
+    if "_" in cleaned:
+        base, _, sub = cleaned.partition("_")
+        if _is_ascii_digits(base) and _is_ascii_digits(sub):
+            return (int(base), int(sub), cleaned)
+    if _is_ascii_digits(cleaned):
+        return (int(cleaned), 0, cleaned)
+    return (10**9, 0, cleaned)
+
+
+def _format_statute_articles(statute_name: str, articles: list[str], *, limit: int = 4) -> str:
+    ordered = sorted(dict.fromkeys(articles), key=_article_sort_key)
+    shown = "、".join(_format_article_label(art) for art in ordered[:limit])
+    if len(ordered) > limit:
+        return f"《{statute_name}》{shown} 等 {len(ordered)} 条"
+    return f"《{statute_name}》{shown}"
 
 
 def find_statute_ids(text: str) -> dict[str, str]:
@@ -2775,12 +3088,16 @@ query($owner:String!, $name:String!, $cursor:String) {
       pageInfo { hasNextPage endCursor }
       nodes {
         number
+        title
+        isDraft
         headRefName
+        headRefOid
+        baseRefOid
         author { login }
         changedFiles
         files(first:100) {
           totalCount
-          pageInfo { hasNextPage }
+          pageInfo { hasNextPage endCursor }
           nodes { path changeType }
         }
       }
@@ -2788,6 +3105,37 @@ query($owner:String!, $name:String!, $cursor:String) {
   }
 }
 """
+
+_PR_FILES_PAGE_QUERY = """
+query($owner:String!, $name:String!, $number:Int!, $cursor:String) {
+  repository(owner:$owner, name:$name) {
+    pullRequest(number:$number) {
+      headRefOid
+      changedFiles
+      files(first:100, after:$cursor) {
+        totalCount
+        pageInfo { hasNextPage endCursor }
+        nodes { path changeType }
+      }
+    }
+  }
+}
+"""
+
+
+@dataclass
+class OpenPrFileSweep:
+    """Result of sweeping all open PRs (including drafts) for overlap checks."""
+
+    overlaps: dict[int, list[str]]
+    pr_meta: dict[int, dict[str, Any]]
+    coverage_files_by_pr: dict[int, list[tuple[str, str]]]
+    sweep_complete: bool
+    truncated_prs: list[int]
+
+    @property
+    def complete(self) -> bool:
+        return self.sweep_complete and not self.truncated_prs
 
 
 def _sweep_node_files(files_conn: Any, changed_files: Any) -> tuple[list[str], bool]:
@@ -2808,9 +3156,103 @@ def _sweep_node_files(files_conn: Any, changed_files: Any) -> tuple[list[str], b
     return paths, complete
 
 
+def _paginate_remaining_pr_files(
+    owner: str,
+    name: str,
+    number: int,
+    initial_conn: dict[str, Any],
+    expected_changed_files: Any,
+    token: str,
+    budget: int,
+    *,
+    expected_head_sha: str = "",
+) -> tuple[list[dict[str, Any]], bool, int]:
+    """Fetch remaining GraphQL file pages for a >100-file PR within a page budget."""
+    nodes: list[dict[str, Any]] = [
+        entry for entry in (initial_conn.get("nodes") or []) if isinstance(entry, dict)
+    ]
+    page_info = initial_conn.get("pageInfo") or {}
+    if page_info.get("hasNextPage") is False:
+        paths = [e["path"] for e in nodes if isinstance(e.get("path"), str) and e["path"]]
+        total = initial_conn.get("totalCount")
+        complete = (
+            type(total) is int and type(expected_changed_files) is int
+            and total == expected_changed_files == len(nodes) == len(set(paths))
+        )
+        return nodes, complete, budget
+    # GitHub caps PR file listings at 3,000 files; never burn shared page budget
+    # attempting to complete a PR that cannot possibly complete.
+    if type(expected_changed_files) is int and expected_changed_files > MAX_GITHUB_PR_FILES_CAP:
+        return nodes, False, budget
+    cursor = page_info.get("endCursor")
+    if page_info.get("hasNextPage") is not True or not isinstance(cursor, str) or not cursor:
+        return nodes, False, budget
+    seen_cursors: set[str] = {cursor}
+    latest_total = initial_conn.get("totalCount")
+    latest_changed = expected_changed_files
+    per_pr_pages = min(budget, MAX_EXTRA_PAGES_PER_PR)
+    while per_pr_pages > 0:
+        per_pr_pages -= 1
+        budget -= 1
+        try:
+            data, _ = _gh_request(
+                "POST",
+                f"{API_BASE}/graphql",
+                token,
+                {
+                    "query": _PR_FILES_PAGE_QUERY,
+                    "variables": {
+                        "owner": owner,
+                        "name": name,
+                        "number": number,
+                        "cursor": cursor,
+                    },
+                },
+            )
+        except RuntimeError as error:
+            print(f"Extra file-page lookup unavailable on #{number}: {error}", file=sys.stderr)
+            return nodes, False, budget
+        if not isinstance(data, dict) or data.get("errors"):
+            return nodes, False, budget
+        pr_obj = ((data.get("data") or {}).get("repository") or {}).get("pullRequest")
+        conn = pr_obj.get("files") if isinstance(pr_obj, dict) else None
+        if not isinstance(conn, dict) or not isinstance(conn.get("nodes"), list):
+            return nodes, False, budget
+        if pr_obj.get("changedFiles") != expected_changed_files:
+            return nodes, False, budget
+        page_head_sha = str(pr_obj.get("headRefOid") or "")
+        if expected_head_sha and page_head_sha and page_head_sha != expected_head_sha:
+            return nodes, False, budget
+        latest_changed = pr_obj.get("changedFiles")
+        latest_total = conn.get("totalCount")
+        nodes.extend(entry for entry in conn["nodes"] if isinstance(entry, dict))
+        page_info = conn.get("pageInfo") or {}
+        if page_info.get("hasNextPage") is False:
+            paths = [e["path"] for e in nodes if isinstance(e.get("path"), str) and e["path"]]
+            complete = (
+                type(latest_total) is int and type(latest_changed) is int
+                and latest_total == latest_changed == len(nodes) == len(set(paths))
+            )
+            return nodes, complete, budget
+        next_cursor = page_info.get("endCursor")
+        if (
+            page_info.get("hasNextPage") is not True
+            or not isinstance(next_cursor, str)
+            or not next_cursor
+            or next_cursor in seen_cursors
+        ):
+            return nodes, False, budget
+        seen_cursors.add(next_cursor)
+        cursor = next_cursor
+    return nodes, False, budget
+
+
 def _renamed_sources(repo: str, number: int, paths: set[str], renamed: set[str], token: str) -> set[str]:
     """GraphQL omits the prior name. Require matching REST records before clearing a warning."""
-    data, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}/files?per_page=100", token)
+    if len(paths) > 100:
+        data: Any = fetch_pr_files(repo, number, token)
+    else:
+        data, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}/files?per_page=100", token)
     if not isinstance(data, list):
         raise ValueError("Invalid PR file list")
     files = _pr_file_changes(data)
@@ -2820,33 +3262,28 @@ def _renamed_sources(repo: str, number: int, paths: set[str], renamed: set[str],
     return set(files.renamed_from.values())
 
 
-def find_path_overlaps(
+def _sweep_open_pr_files(
     repo: str,
     current_number: int,
     current_files: set[str],
     excluded: set[int],
     token: str,
-) -> tuple[dict[int, list[str]], bool]:
-    """Find open PRs sharing real changed files and whether the sweep was complete.
-
-    GitHub issue search indexes title/body/comments only, never changed files,
-    so overlaps are checked against every open PR's real changed files (GraphQL
-    ``files`` connection).  ``complete`` is False when the sweep raised, hit its
-    page budget, or met a PR whose changed-file list was truncated (GitHub
-    returns at most 100 files per page); only the listed files of a truncated
-    PR are used as partial evidence.  Callers must keep an existing warning
-    instead of clearing it from an incomplete sweep.
-    """
+) -> OpenPrFileSweep:
+    """Sweep all open PRs (including drafts), paginating >100-file PRs within budget."""
     owner, _, name = repo.partition("/")
     if not owner or not name:
         raise ValueError(f"invalid repository: {repo!r}")
     current = {_normalize_repo_path(path) for path in current_files if path}
     overlaps: dict[int, list[str]] = {}
+    pr_meta: dict[int, dict[str, Any]] = {}
+    coverage_files_by_pr: dict[int, list[tuple[str, str]]] = {}
+    truncated_prs: list[int] = []
     seen_numbers: set[int] = set()
-    complete = True
+    sweep_complete = True
     cursor: str | None = None
-    # Bound extra REST calls separately. No per-PR requests for ordinary changes.
     rename_budget = MAX_DUPLICATE_SWEEP_PAGES
+    extra_file_budget = MAX_EXTRA_PR_FILE_PAGES
+
     for _ in range(MAX_DUPLICATE_SWEEP_PAGES):
         variables: dict[str, Any] = {"owner": owner, "name": name}
         if cursor:
@@ -2860,40 +3297,62 @@ def find_path_overlaps(
             )
         except RuntimeError as error:
             print(f"Path-overlap sweep unavailable: {error}", file=sys.stderr)
-            complete = False
+            sweep_complete = False
             break
         if not isinstance(data, dict) or data.get("errors"):
             print("Path-overlap sweep returned an error response.", file=sys.stderr)
-            complete = False
+            sweep_complete = False
             break
         connection = ((data.get("data") or {}).get("repository") or {}).get("pullRequests")
         if not isinstance(connection, dict) or not isinstance(connection.get("nodes"), list):
             print("Path-overlap sweep returned an unexpected GraphQL response.", file=sys.stderr)
-            complete = False
+            sweep_complete = False
             break
         for node in connection["nodes"]:
             if not isinstance(node, dict) or type(node.get("number")) is not int:
-                complete = False
+                sweep_complete = False
                 continue
             number = node["number"]
             if number in seen_numbers:
-                complete = False
+                sweep_complete = False
             seen_numbers.add(number)
             if number == current_number or number in excluded:
                 continue
-            author = node.get("author") if isinstance(node.get("author"), dict) else {}
-            if str(node.get("headRefName") or "").startswith("bot/") or str(
-                author.get("login") or ""
-            ).endswith("[bot]"):
+            author_obj = node.get("author") if isinstance(node.get("author"), dict) else {}
+            author_login = str(author_obj.get("login") or "")
+            head_ref = str(node.get("headRefName") or "")
+            if _is_duplicate_ignored_actor(head_ref, author_login):
                 continue
-            paths, files_complete = _sweep_node_files(node.get("files"), node.get("changedFiles"))
-            if not files_complete:
-                complete = False
+            files_conn = node.get("files")
+            paths, files_complete = _sweep_node_files(files_conn, node.get("changedFiles"))
+            file_nodes: list[dict[str, Any]] = []
+            if isinstance(files_conn, dict) and isinstance(files_conn.get("nodes"), list):
+                file_nodes = [e for e in files_conn["nodes"] if isinstance(e, dict)]
+                if (
+                    not files_complete
+                    and (files_conn.get("pageInfo") or {}).get("hasNextPage") is True
+                    and isinstance((files_conn.get("pageInfo") or {}).get("endCursor"), str)
+                    and (files_conn.get("pageInfo") or {}).get("endCursor")
+                ):
+                    file_nodes, files_complete, extra_file_budget = _paginate_remaining_pr_files(
+                        owner,
+                        name,
+                        number,
+                        files_conn,
+                        node.get("changedFiles"),
+                        token,
+                        extra_file_budget,
+                        expected_head_sha=str(node.get("headRefOid") or ""),
+                    )
+                    paths = [
+                        e["path"] for e in file_nodes
+                        if isinstance(e.get("path"), str) and e["path"]
+                    ]
             touched = {_normalize_repo_path(path) for path in paths}
             if files_complete:
                 renamed = {
-                    _normalize_repo_path(entry["path"]) for entry in node["files"]["nodes"]
-                    if entry.get("changeType") == "RENAMED"
+                    _normalize_repo_path(entry["path"]) for entry in file_nodes
+                    if isinstance(entry.get("path"), str) and entry.get("changeType") == "RENAMED"
                 }
                 if renamed and rename_budget:
                     rename_budget -= 1
@@ -2901,24 +3360,228 @@ def find_path_overlaps(
                         touched.update(_renamed_sources(repo, number, touched, renamed, token))
                     except (RuntimeError, ValueError) as error:
                         print(f"Rename lookup incomplete on #{number}: {error}", file=sys.stderr)
-                        complete = False
+                        files_complete = False
                 elif renamed:
-                    complete = False
-            shared = current & touched
-            if shared:
-                overlaps[number] = sorted(shared.union(overlaps.get(number, ())))
+                    files_complete = False
+            if not files_complete and number not in truncated_prs:
+                truncated_prs.append(number)
+            pr_meta[number] = {
+                "number": number,
+                "title": str(node.get("title") or ""),
+                "draft": bool(node.get("isDraft")),
+                "head_ref": head_ref,
+                "head_sha": str(node.get("headRefOid") or ""),
+                "base_sha": str(node.get("baseRefOid") or ""),
+                "author": author_login,
+                "files_complete": files_complete,
+            }
+            cov_entries: list[tuple[str, str]] = []
+            for entry in file_nodes:
+                raw_path = entry.get("path")
+                if not isinstance(raw_path, str):
+                    continue
+                norm_path = _normalize_repo_path(raw_path)
+                if norm_path.startswith("data/semantic_coverage/") and norm_path.endswith(".json"):
+                    change_type = str(entry.get("changeType") or "MODIFIED").upper()
+                    if change_type != "DELETED":
+                        cov_entries.append((norm_path, change_type))
+            if cov_entries:
+                coverage_files_by_pr[number] = cov_entries
+            if current:
+                shared = current & touched
+                if shared:
+                    overlaps[number] = sorted(shared.union(overlaps.get(number, ())))
         page_info = connection.get("pageInfo") or {}
         if page_info.get("hasNextPage") is False:
             break
         next_cursor = page_info.get("endCursor")
         if page_info.get("hasNextPage") is not True or not isinstance(next_cursor, str) or not next_cursor:
-            complete = False
+            sweep_complete = False
             break
         cursor = next_cursor
     else:
         print("Path-overlap sweep exceeded its page budget.", file=sys.stderr)
-        complete = False
-    return overlaps, complete
+        sweep_complete = False
+
+    return OpenPrFileSweep(
+        overlaps=overlaps,
+        pr_meta=pr_meta,
+        coverage_files_by_pr=coverage_files_by_pr,
+        sweep_complete=sweep_complete,
+        truncated_prs=sorted(truncated_prs),
+    )
+
+
+def find_path_overlaps(
+    repo: str,
+    current_number: int,
+    current_files: set[str],
+    excluded: set[int],
+    token: str,
+) -> tuple[dict[int, list[str]], bool]:
+    """Find open PRs sharing real changed files and whether the sweep was complete."""
+    sweep = _sweep_open_pr_files(repo, current_number, current_files, excluded, token)
+    return sweep.overlaps, sweep.complete
+
+
+_DEFAULT_FIND_PATH_OVERLAPS = find_path_overlaps
+
+
+def _parse_coverage_blob(text: str) -> dict[tuple[str, str], frozenset[tuple[str, str]]]:
+    """Parse data/semantic_coverage/*.json into {(law_id, article): {(module, theorem)}}.
+
+    Strictly validates untrusted fork/PR `law_id` and `article` keys so arbitrary
+    text from a fork blob can never reach rendered bot comments.
+    """
+    try:
+        rows = json.loads(text)
+    except ValueError:
+        return {}
+    if not isinstance(rows, list):
+        return {}
+    grouped: dict[tuple[str, str], set[tuple[str, str]]] = defaultdict(set)
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        law_id = str(row.get("law_id") or "").strip()
+        article = str(row.get("article") or "").strip()
+        if not _VALID_COVERAGE_LAW_ID_RE.fullmatch(law_id):
+            continue
+        if not _VALID_COVERAGE_ARTICLE_RE.fullmatch(article):
+            continue
+        module = str(row.get("module") or "").strip()
+        theorem = str(row.get("theorem") or "").strip()
+        grouped[(law_id, article)].add((module, theorem))
+    return {key: frozenset(vals) for key, vals in grouped.items()}
+
+
+def _fetch_git_blobs(
+    repo: str,
+    expressions: list[str],
+    token: str,
+) -> dict[str, str | None]:
+    """Batch-read text blobs via GraphQL repository.object(expression: ...).
+
+    Reads untrusted fork/PR JSON data strictly as text without checking out or
+    executing PR code. Oversized or missing blobs map to None.
+    """
+    owner, _, name = repo.partition("/")
+    if not owner or not name or not expressions:
+        return {}
+    unique = list(dict.fromkeys(expressions))[:MAX_COVERAGE_BLOB_FETCHES]
+    results: dict[str, str | None] = {}
+    for start in range(0, len(unique), MAX_COVERAGE_BLOB_BATCH):
+        chunk = unique[start:start + MAX_COVERAGE_BLOB_BATCH]
+        var_defs = ["$owner:String!", "$name:String!"]
+        fields: list[str] = []
+        variables: dict[str, Any] = {"owner": owner, "name": name}
+        for idx, expr in enumerate(chunk):
+            var_name = f"e{idx}"
+            var_defs.append(f"${var_name}:String!")
+            fields.append(f"f{idx}: object(expression:${var_name}) {{ ... on Blob {{ byteSize text }} }}")
+            variables[var_name] = expr
+        query = f"query({', '.join(var_defs)}) {{ repository(owner:$owner, name:$name) {{ {' '.join(fields)} }} }}"
+        try:
+            data, _ = _gh_request("POST", f"{API_BASE}/graphql", token, {"query": query, "variables": variables})
+        except RuntimeError as error:
+            print(f"Coverage blob batch lookup unavailable: {error}", file=sys.stderr)
+            return results
+        if not isinstance(data, dict) or data.get("errors"):
+            return results
+        repo_obj = (data.get("data") or {}).get("repository")
+        if not isinstance(repo_obj, dict):
+            return results
+        for idx, expr in enumerate(chunk):
+            blob = repo_obj.get(f"f{idx}")
+            if (
+                isinstance(blob, dict)
+                and isinstance(blob.get("text"), str)
+                and (type(blob.get("byteSize")) is not int or blob["byteSize"] <= MAX_COVERAGE_BLOB_BYTES)
+            ):
+                results[expr] = blob["text"]
+            else:
+                results[expr] = None
+    return results
+
+
+def _collect_coverage_articles_by_pr(
+    repo: str,
+    pr_requests: dict[int, tuple[str, str, list[tuple[str, str]]]],
+    token: str,
+) -> dict[int, dict[str, set[str]]]:
+    """Resolve touched {law_id: {article, ...}} per PR from its coverage shards.
+
+    pr_requests maps pr_number -> (head_sha, base_sha, [(path, change_type), ...]).
+    For ADDED shards every (law_id, article) is counted; for MODIFIED shards
+    only (law_id, article) keys whose rows were added or changed relative to
+    base_sha are counted.
+    """
+    expressions: list[str] = []
+    seen_exprs: set[str] = set()
+    # Emit each shard's (head, base) pair atomically within MAX_COVERAGE_BLOB_FETCHES
+    # so a MODIFIED shard is never split across the budget cutoff.
+    for _, (head_sha, base_sha, entries) in pr_requests.items():
+        if not re.fullmatch(r"[0-9a-f]{40}", head_sha):
+            continue
+        has_base = bool(re.fullmatch(r"[0-9a-f]{40}", base_sha))
+        for path, change_type in entries:
+            needed = [f"{head_sha}:{path}"]
+            if change_type != "ADDED" and has_base:
+                needed.append(f"{base_sha}:{path}")
+            unseen = [expr for expr in needed if expr not in seen_exprs]
+            if len(expressions) + len(unseen) > MAX_COVERAGE_BLOB_FETCHES:
+                break
+            for expr in unseen:
+                seen_exprs.add(expr)
+                expressions.append(expr)
+    if not expressions:
+        return {}
+    blobs = _fetch_git_blobs(repo, expressions, token)
+    per_pr: dict[int, dict[str, set[str]]] = {}
+    for pr_num, (head_sha, base_sha, entries) in pr_requests.items():
+        if not re.fullmatch(r"[0-9a-f]{40}", head_sha):
+            continue
+        has_base = bool(re.fullmatch(r"[0-9a-f]{40}", base_sha))
+        resolved_all = True
+        law_articles: dict[str, set[str]] = defaultdict(set)
+        for path, change_type in entries:
+            head_expr = f"{head_sha}:{path}"
+            if head_expr not in blobs:
+                resolved_all = False
+                continue
+            head_text = blobs[head_expr]
+            if head_text is None:
+                # A MODIFIED/REMOVED file missing on head but present on base was deleted;
+                # skip it without invalidating the PR's other coverage shards.
+                base_expr = f"{base_sha}:{path}" if has_base else ""
+                if change_type != "ADDED" and base_expr and blobs.get(base_expr) is not None:
+                    continue
+                resolved_all = False
+                continue
+            head_map = _parse_coverage_blob(head_text)
+            if change_type != "ADDED" and has_base:
+                base_expr = f"{base_sha}:{path}"
+                # Never conflate an unfetched/failed base lookup with a newly added file:
+                # absent key means budget cutoff or GraphQL batch failure.
+                if base_expr not in blobs:
+                    resolved_all = False
+                    continue
+                base_text = blobs[base_expr]
+                if base_text is not None:
+                    base_map = _parse_coverage_blob(base_text)
+                    changed_keys = [
+                        key for key, rows in head_map.items()
+                        if base_map.get(key) != rows
+                    ]
+                else:
+                    changed_keys = list(head_map)
+            else:
+                changed_keys = list(head_map)
+            for law_id, article in changed_keys:
+                law_articles[law_id].add(article)
+        if resolved_all and law_articles:
+            per_pr[pr_num] = dict(law_articles)
+    return per_pr
 
 
 def _sanitize_inline(text: str, limit: int = 80) -> str:
@@ -2928,38 +3591,119 @@ def _sanitize_inline(text: str, limit: int = 80) -> str:
     return cleaned[: limit - 3] + "..."
 
 
+def _render_match_line(other: int, entry: dict[str, Any]) -> str:
+    reasons: list[str] = []
+    shared_articles = entry.get("shared_articles") or {}
+    if shared_articles:
+        parts = [
+            _format_statute_articles(statute_name, articles)
+            for statute_name, articles in sorted(shared_articles.items())
+            if articles
+        ]
+        if parts:
+            reasons.append("同一条文 " + "、".join(parts))
+    statutes = entry.get("statutes") or []
+    if statutes:
+        broad_note = "（未完整标注具体条号，建议核对是否重叠）" if entry.get("broad_statute") else ""
+        reasons.append("同一部法律 " + "、".join(f"《{name}》" for name in statutes) + broad_note)
+    content_files = entry.get("content_files") or []
+    if content_files:
+        shown = "、".join(f"`{_sanitize_inline(path)}`" for path in content_files[:3])
+        suffix = " 等" if len(content_files) > 3 else ""
+        reasons.append(f"同路径修改 {len(content_files)} 个核心文件（{shown}{suffix}）")
+    shared_files = entry.get("shared_files") or entry.get("files") or []
+    if shared_files:
+        shown = "、".join(f"`{_sanitize_inline(path)}`" for path in shared_files[:3])
+        suffix = " 等" if len(shared_files) > 3 else ""
+        reasons.append(f"同路径修改 {len(shared_files)} 个文件（{shown}{suffix}）")
+    tags: list[str] = []
+    if entry.get("is_draft"):
+        tags.append("[草稿]")
+    if entry.get("same_author"):
+        tags.append("（同作者）")
+    tag_text = (" " + "".join(tags)) if tags else ""
+    return f"- #{other}{tag_text}：" + "；".join(reasons)
+
+
 def render_duplicate_comment(
     matches: dict[int, dict[str, Any]],
     *,
     complete: bool = True,
+    sweep_complete: bool | None = None,
+    truncated_prs: Sequence[int] = (),
 ) -> str:
+    is_sweep_complete = complete if sweep_complete is None else sweep_complete
+    trunc_list = sorted(set(int(n) for n in truncated_prs if type(n) is int and n > 0))
     lines = [DUPLICATE_COMMENT_MARKER, "### 跨 PR 撞题检查", ""]
     if not matches:
-        if complete:
+        if is_sweep_complete and not trunc_list:
             lines.append("当前没有检测到同一部法律或同路径重叠的其他开放 PR；此提示会随本 PR 更新自动刷新。")
+        elif is_sweep_complete and trunc_list:
+            listed = "、".join(f"#{n}" for n in trunc_list[:5])
+            suffix = " 等" if len(trunc_list) > 5 else ""
+            lines.append(
+                f"当前没有检测到需要关注的重叠开放 PR；另有 {len(trunc_list)} 个开放 PR（{listed}{suffix}）"
+                "的文件列表未能完整展开。"
+            )
         else:
             lines.append("本次重叠检索未完整完成，暂未能确认是否存在同一部法律或同路径重叠；后续刷新会重新核对。")
         return "\n".join(lines) + "\n"
+
+    # Support both tiered entries (high / conflict / reference) and simple legacy
+    # caller dicts ({statutes, files}) cleanly.
+    has_tiered = any("tier" in entry for entry in matches.values())
     lines.extend(
         [
             "此 PR 打开或更新时检测到以下可能重叠的开放 PR（仅作协作提示，不阻塞合并）：",
             "",
         ]
     )
-    for other in sorted(matches):
-        entry = matches[other]
-        reasons: list[str] = []
-        statutes = entry.get("statutes") or []
-        if statutes:
-            reasons.append("同一部法律 " + "、".join(f"《{name}》" for name in statutes))
-        shared_files = entry.get("files") or []
-        if shared_files:
-            shown = "、".join(f"`{_sanitize_inline(path)}`" for path in shared_files[:3])
-            suffix = " 等" if len(shared_files) > 3 else ""
-            reasons.append(f"同路径修改 {len(shared_files)} 个文件（{shown}{suffix}）")
-        lines.append(f"- #{other}：" + "；".join(reasons))
-    if not complete:
+    if not has_tiered:
+        for other in sorted(matches):
+            lines.append(_render_match_line(other, matches[other]))
+    else:
+        high = [(n, matches[n]) for n in sorted(matches) if matches[n].get("tier") == "high"]
+        conflict = [(n, matches[n]) for n in sorted(matches) if matches[n].get("tier") == "conflict"]
+        reference = [(n, matches[n]) for n in sorted(matches) if matches[n].get("tier") == "reference"]
+        if high:
+            lines.extend(["#### 高置信撞题（同条文或同核心建模文件）", ""])
+            for other, entry in high:
+                lines.append(_render_match_line(other, entry))
+            lines.append("")
+        if conflict:
+            lines.extend(["#### 同路径并行修改（可能产生合并冲突，未必是选题重复）", ""])
+            for other, entry in conflict:
+                lines.append(_render_match_line(other, entry))
+            lines.append("")
+        if reference:
+            shown_refs = reference[:MAX_BROAD_STATUTE_REFS]
+            omitted = len(reference) - len(shown_refs)
+            lines.extend(
+                [
+                    "<details>",
+                    f"<summary>参考提示（同大法未标条号批次或同作者并行修改：{len(reference)} 条）</summary>",
+                    "",
+                ]
+            )
+            for other, entry in shown_refs:
+                lines.append(_render_match_line(other, entry))
+            if omitted > 0:
+                lines.append(f"- 其余 {omitted} 条同类参考提示已省略。")
+            lines.extend(["", "</details>", ""])
+        if lines and lines[-1] == "":
+            lines.pop()
+
+    if not is_sweep_complete:
         lines.extend(["", "注意：本次重叠检索未完整完成，以上为已发现的部分结果，其余将在后续刷新中核对。"])
+    elif trunc_list:
+        listed = "、".join(f"#{n}" for n in trunc_list[:5])
+        suffix = " 等" if len(trunc_list) > 5 else ""
+        lines.extend(
+            [
+                "",
+                f"注：另有 {len(trunc_list)} 个开放 PR（{listed}{suffix}）的文件列表未能完整展开。",
+            ]
+        )
     lines.extend(["", "如属重复工作，请先与相关 PR 作者对齐；如各自独立，可忽略本提示。"])
     return "\n".join(lines) + "\n"
 
@@ -2971,6 +3715,18 @@ def _overlap_snapshot(pr: dict[str, Any]) -> tuple[Any, ...]:
             base.get("sha"), base.get("ref"), pr.get("changed_files"))
 
 
+def _comment_referenced_prs(body: str) -> set[int]:
+    return {int(m) for m in re.findall(r"(?m)^- #(\d+)\b", body or "")}
+
+
+def _is_cleared_duplicate_comment(body: str) -> bool:
+    if not body or not body.startswith(DUPLICATE_COMMENT_MARKER):
+        return False
+    if _comment_referenced_prs(body):
+        return False
+    return "当前没有检测到" in body or "暂未能确认" in body
+
+
 def sync_duplicate_comment(
     repo: str,
     number: int,
@@ -2978,10 +3734,14 @@ def sync_duplicate_comment(
     token: str,
     *,
     complete: bool = True,
+    sweep_complete: bool | None = None,
+    truncated_prs: Sequence[int] = (),
     dry_run: bool = False,
     source_pr: dict[str, Any] | None = None,
 ) -> str:
-    """Preserve positive evidence on incomplete sweeps and reject stale writes."""
+    """Preserve positive evidence on API failures without freezing on single large PRs."""
+    is_sweep_complete = complete if sweep_complete is None else sweep_complete
+    trunc_set = {int(n) for n in truncated_prs if type(n) is int and n > 0}
     url = f"{API_BASE}/repos/{repo}/issues/{number}/comments?per_page=100"
     comments = _gh_paginate(url, token)
     existing: dict[str, Any] | None = None
@@ -2995,12 +3755,29 @@ def sync_duplicate_comment(
             break
     if not matches and existing is None:
         return "unchanged"
-    if not complete and existing is not None:
-        # A previously cleared comment contains no positive evidence to preserve.
-        if not matches or existing.get("body") != render_duplicate_comment({}):
+    body = render_duplicate_comment(
+        matches,
+        complete=complete,
+        sweep_complete=is_sweep_complete,
+        truncated_prs=sorted(trunc_set),
+    )
+    if not is_sweep_complete and existing is not None:
+        # Outer sweep itself failed (e.g. API error or page budget): preserve existing
+        # non-cleared warning fail-closed, while still letting a new partial hit
+        # replace any previously cleared comment (with or without truncated-PR notes).
+        if not matches or not _is_cleared_duplicate_comment(str(existing.get("body") or "")):
             print(f"Incomplete overlap sweep on #{number}; keeping the existing warning comment.")
             return "unchanged"
-    body = render_duplicate_comment(matches, complete=complete)
+    elif is_sweep_complete and trunc_set and existing is not None:
+        # Outer sweep succeeded so all closed PRs and all non-truncated open PRs
+        # are verified. Only preserve the existing comment if it already flagged
+        # a still-open truncated PR whose full file list wasn't checked and that
+        # does not survive into the newly rendered comment (accounting for ref caps).
+        prev_refs = _comment_referenced_prs(str(existing.get("body") or ""))
+        new_rendered_refs = _comment_referenced_prs(body)
+        if (prev_refs & trunc_set) - new_rendered_refs:
+            print(f"Truncated overlap sweep on #{number} affects prior match; keeping existing warning.")
+            return "unchanged"
     if source_pr is not None and not dry_run:
         # Manual and event jobs can overlap. Recheck after both the sweep and
         # comment pagination, before creating or replacing any reminder.
@@ -3042,37 +3819,211 @@ def report_duplicate_work(
     source_pr: dict[str, Any] | None = None,
 ) -> str:
     own_statutes = find_statute_ids(title)
-    matches: dict[int, dict[str, Any]] = {}
+    own_title_articles = extract_title_articles(title, own_statutes)
+    current_author = str(((source_pr or {}).get("user") or {}).get("login") or "")
+    current_head_sha = str(((source_pr or {}).get("head") or {}).get("sha") or "")
+    current_base_sha = str(((source_pr or {}).get("base") or {}).get("sha") or "")
+    current_files = set(files.paths)
     excluded: set[int] = {number}
-    if own_statutes:
+
+    # Single sweep covers open PR metadata (incl. drafts), real changed files
+    # (paginated beyond 100 files), and coverage shard paths.
+    sweep: OpenPrFileSweep | None = None
+    open_pr_meta: dict[int, dict[str, Any]] = {}
+    overlaps: dict[int, list[str]] = {}
+    sweep_complete = True
+    truncated_prs: list[int] = []
+
+    if current_files:
+        if find_path_overlaps is _DEFAULT_FIND_PATH_OVERLAPS:
+            sweep = _sweep_open_pr_files(repo, number, current_files, excluded, token)
+            overlaps = sweep.overlaps
+            open_pr_meta = sweep.pr_meta
+            sweep_complete = sweep.sweep_complete
+            truncated_prs = sweep.truncated_prs
+        else:
+            if own_statutes:
+                for pr in fetch_open_pr_metadata(repo, token):
+                    other = pr["number"]
+                    if other == number:
+                        continue
+                    if _is_duplicate_ignored_actor(pr["head_ref"], str(pr.get("author") or "")):
+                        excluded.add(other)
+                        continue
+                    open_pr_meta[other] = pr
+            overlaps, sweep_complete = find_path_overlaps(
+                repo, number, current_files, excluded, token
+            )
+    elif own_statutes:
         for pr in fetch_open_pr_metadata(repo, token):
             other = pr["number"]
-            if other == number:
+            if other == number or _is_duplicate_ignored_actor(pr["head_ref"], str(pr.get("author") or "")):
                 continue
-            if pr["head_ref"].startswith("bot/") or str(pr.get("author") or "").endswith("[bot]"):
-                excluded.add(other)
+            open_pr_meta[other] = pr
+
+    # Collect exact (law_id, article) coverage shards for current PR and candidate
+    # open PRs when coverage shards are involved.
+    own_cov_entries: list[tuple[str, str]] = [
+        (p, "ADDED" if p in files.added else "MODIFIED")
+        for p in sorted(dict.fromkeys(files.destinations))
+        if p.startswith("data/semantic_coverage/") and p.endswith(".json")
+    ]
+    short_titles = _statute_short_titles()
+    own_all_statutes: dict[str, str] = dict(own_statutes)
+    coverage_by_pr: dict[int, dict[str, set[str]]] = {}
+    if sweep is not None and (own_cov_entries or own_statutes):
+        # When the PR title uses an unindexed abbreviation (e.g. "刑诉法") or omits the
+        # statute name, resolve the current PR's own coverage shards first so we know its
+        # law_ids for prioritizing candidate open PRs.
+        own_resolved_early = False
+        if own_cov_entries and not own_statutes and re.fullmatch(r"[0-9a-f]{40}", current_head_sha):
+            own_only = _collect_coverage_articles_by_pr(
+                repo, {number: (current_head_sha, current_base_sha, own_cov_entries)}, token
+            )
+            coverage_by_pr.update(own_only)
+            own_resolved_early = True
+            for law_id in own_only.get(number, {}):
+                if law_id in short_titles:
+                    own_all_statutes.setdefault(law_id, short_titles[law_id])
+
+        cov_requests: dict[int, tuple[str, str, list[tuple[str, str]]]] = {}
+        if not own_resolved_early and own_cov_entries and re.fullmatch(r"[0-9a-f]{40}", current_head_sha):
+            cov_requests[number] = (current_head_sha, current_base_sha, own_cov_entries)
+        # Prioritize open PRs sharing a statute title, then any open PR with a
+        # coverage shard in the same filename prefix family (to catch retitled PRs).
+        own_cov_prefixes = {
+            Path(p).name.split("-", 1)[0]
+            for p, _ in own_cov_entries
+            if "-" in Path(p).name
+        }
+        prioritized: list[tuple[int, int]] = []
+        for other, entries in sweep.coverage_files_by_pr.items():
+            meta = open_pr_meta.get(other) or {}
+            other_statutes = find_statute_ids(str(meta.get("title") or ""))
+            shares_statute = bool(set(own_all_statutes) & set(other_statutes))
+            other_prefixes = {
+                Path(p).name.split("-", 1)[0]
+                for p, _ in entries
+                if "-" in Path(p).name
+            }
+            shares_prefix = bool(own_cov_prefixes & other_prefixes)
+            if shares_statute:
+                prioritized.append((0, other))
+            elif shares_prefix or (own_cov_entries and len(sweep.coverage_files_by_pr) <= 25):
+                prioritized.append((1, other))
+        for _, other in sorted(prioritized):
+            meta = open_pr_meta[other]
+            cov_requests[other] = (
+                str(meta.get("head_sha") or ""),
+                str(meta.get("base_sha") or ""),
+                sweep.coverage_files_by_pr[other],
+            )
+        if cov_requests:
+            coverage_by_pr.update(_collect_coverage_articles_by_pr(repo, cov_requests, token))
+
+    own_cov_articles = coverage_by_pr.get(number, {})
+    for law_id in own_cov_articles:
+        if law_id not in own_all_statutes and law_id in short_titles:
+            own_all_statutes[law_id] = short_titles[law_id]
+    article_counts = _statute_article_counts()
+
+    matches: dict[int, dict[str, Any]] = {}
+    candidate_numbers = sorted(set(open_pr_meta) | set(overlaps))
+    for other in candidate_numbers:
+        meta = open_pr_meta.get(other) or {}
+        other_author = str(meta.get("author") or "")
+        is_same_author = _same_human_author(current_author, other_author)
+        is_draft = bool(meta.get("draft"))
+        other_title = str(meta.get("title") or "")
+        other_statutes = find_statute_ids(other_title)
+        other_title_articles = extract_title_articles(other_title, other_statutes)
+        other_cov_articles = coverage_by_pr.get(other, {})
+
+        # 1. File overlaps split into core content vs shared scripts/docs,
+        # ignoring auto-generated department/global aggregate files.
+        raw_shared_files = overlaps.get(other, [])
+        content_files = [p for p in raw_shared_files if _classify_overlap_path(p) == "content"]
+        shared_files = [p for p in raw_shared_files if _classify_overlap_path(p) == "shared_file"]
+
+        # 2. Statute & article-level comparison across both coverage shards and titles.
+        shared_articles: dict[str, list[str]] = {}
+        broad_small_statutes: list[str] = []
+        broad_large_statutes: list[str] = []
+
+        other_all_law_ids = set(other_statutes) | set(other_cov_articles)
+        for law_id in sorted(set(own_all_statutes) & other_all_law_ids):
+            law_name = own_all_statutes[law_id]
+            own_known = set(own_title_articles.get(law_id, ())) | set(own_cov_articles.get(law_id, ()))
+            other_known = set(other_title_articles.get(law_id, ())) | set(other_cov_articles.get(law_id, ()))
+            if own_known and other_known:
+                common = sorted(own_known & other_known, key=_article_sort_key)
+                if common:
+                    shared_articles[law_name] = common
+                # Both sides have explicit disjoint articles: zero false alarm!
                 continue
-            shared = set(own_statutes) & set(find_statute_ids(pr["title"]))
-            if shared:
-                matches[other] = {
-                    "statutes": sorted(own_statutes[law_id] for law_id in shared),
-                    "files": [],
-                }
-    current_files = set(files.paths)
-    complete = True
-    if current_files:
-        overlaps, complete = find_path_overlaps(
-            repo, number, current_files, excluded, token
-        )
-        for other, shared_files in overlaps.items():
-            entry = matches.setdefault(other, {"statutes": [], "files": []})
-            entry["files"] = shared_files
-    if source_pr is not None:
-        # The current PR is excluded from the GraphQL sweep. Its own REST
-        # listing can also be truncated or repeat paths across pages.
-        complete = complete and files.complete_for(source_pr.get("changed_files"))
+            # At least one side did not enumerate specific articles.
+            # Skip same-author broad-statute matches (normal chapter-batching).
+            if is_same_author:
+                continue
+            art_count = article_counts.get(law_id, 0)
+            if art_count >= LARGE_STATUTE_ARTICLE_THRESHOLD:
+                broad_large_statutes.append(law_name)
+            else:
+                broad_small_statutes.append(law_name)
+
+        # Suppress same-author pure statute matches (even if articles overlap slightly
+        # in split series, only surface real same-file edits as reference).
+        if is_same_author:
+            shared_articles = {}
+            broad_small_statutes = []
+            broad_large_statutes = []
+
+        if not (shared_articles or content_files or shared_files or broad_small_statutes or broad_large_statutes):
+            continue
+
+        if shared_articles or content_files:
+            tier = "reference" if is_same_author else "high"
+        elif shared_files:
+            tier = "reference" if is_same_author else "conflict"
+        elif broad_small_statutes:
+            tier = "high"
+        else:
+            tier = "reference"
+
+        statutes_list = sorted(dict.fromkeys([*broad_small_statutes, *broad_large_statutes]))
+        matches[other] = {
+            "tier": tier,
+            "is_draft": is_draft,
+            "same_author": is_same_author,
+            "shared_articles": shared_articles,
+            "statutes": statutes_list,
+            "broad_statute": bool(broad_large_statutes and not broad_small_statutes),
+            "content_files": content_files,
+            "shared_files": shared_files,
+        }
+
+    # Pure same-author overlaps alone never warrant a new warning comment.
+    if matches and all(entry.get("same_author") for entry in matches.values()):
+        matches = {}
+
+    own_files_complete = (
+        files.complete_for(source_pr.get("changed_files"))
+        if source_pr is not None
+        else True
+    )
+    overall_sweep_complete = sweep_complete and own_files_complete
+    overall_complete = overall_sweep_complete and not truncated_prs
+
     return sync_duplicate_comment(
-        repo, number, matches, token, complete=complete, dry_run=dry_run, source_pr=source_pr
+        repo,
+        number,
+        matches,
+        token,
+        complete=overall_complete,
+        sweep_complete=overall_sweep_complete,
+        truncated_prs=truncated_prs,
+        dry_run=dry_run,
+        source_pr=source_pr,
     )
 
 
