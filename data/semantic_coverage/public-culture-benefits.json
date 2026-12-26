@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_04_064",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.Benefits.subsidy_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.Benefits.subsidy_excluded_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.Benefits.subsidy_pending_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.Benefits.tax_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.Benefits.tax_excluded_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.Benefits.tax_pending_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.Benefits.department_threshold"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.Benefits.society_independent"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.Benefits.fund_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.Benefits.fund_excluded_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.Benefits.fund_pending_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.Benefits.dedicated_fund_cannot_replace_channel"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.PublicCulture.Benefits.independent_benefits"
+  }
+]
