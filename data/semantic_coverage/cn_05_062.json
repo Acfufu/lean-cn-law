@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_05_062",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.Rulemaking",
+    "theorem": "CnLaw.Semantics.HainanFreeTradePort.Rulemaking.commencement_boundary"
+  },
+  {
+    "law_id": "cn_05_062",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.Rulemaking",
+    "theorem": "CnLaw.Semantics.HainanFreeTradePort.Rulemaking.regulation_conditions"
+  },
+  {
+    "law_id": "cn_05_062",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.Rulemaking",
+    "theorem": "CnLaw.Semantics.HainanFreeTradePort.Rulemaking.filing_conditions"
+  },
+  {
+    "law_id": "cn_05_062",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.Rulemaking",
+    "theorem": "CnLaw.Semantics.HainanFreeTradePort.Rulemaking.approval_conditions"
+  },
+  {
+    "law_id": "cn_05_062",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.Rulemaking",
+    "theorem": "CnLaw.Semantics.HainanFreeTradePort.Rulemaking.filing_cannot_replace_approval"
+  },
+  {
+    "law_id": "cn_05_062",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.Rulemaking",
+    "theorem": "CnLaw.Semantics.HainanFreeTradePort.Rulemaking.filing_one_missing"
+  },
+  {
+    "law_id": "cn_05_062",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.Rulemaking",
+    "theorem": "CnLaw.Semantics.HainanFreeTradePort.Rulemaking.transition_conditions"
+  },
+  {
+    "law_id": "cn_05_062",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.Rulemaking",
+    "theorem": "CnLaw.Semantics.HainanFreeTradePort.Rulemaking.transition_missing_date"
+  },
+  {
+    "law_id": "cn_05_062",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.Rulemaking",
+    "theorem": "CnLaw.Semantics.HainanFreeTradePort.Rulemaking.closure_separates_powers"
+  }
+]
