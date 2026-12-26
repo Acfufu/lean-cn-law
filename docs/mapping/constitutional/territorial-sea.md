@@ -20,3 +20,21 @@
 **第十四条第二、三款补登记。** [全国审计 PR #1716](https://github.com/lean-cn-law/lean-cn-law/pull/1716)（`6a27ed37a8e2`），模块及命名空间 `CnLaw.Findings.NationalAudit.Constitutional`。
 `territorialSea_art14_boat_only_bypasses_art13_restriction` 仅展示小艇在毗连区、母船不在时的字面触发差异，未证明完整紧追权成立。
 `territorialSea_art14_patched_closes_boat_gap` 是候选补丁证明，不能作为现行法结论。第三款限制是否及于该情形仍待复核。
+
+## 测点距基线十二或二十四海里时，落在哪条界线上？
+
+[《中华人民共和国领海及毗连区法》全文](https://www.mee.gov.cn/ywgz/fgbz/fl/202303/t20230314_1019569.shtml)（1992-02-25 [公布施行](https://www.hmo.gov.cn/2026/08/21/ARTInS5t2KUbIfLIDKtC42TK260821.shtml)）。模块 `CnLaw.Semantics.Constitutional.TerritorialSea.Limits`，定理前缀 `CnLaw.Semantics.TerritorialSea.Limits`。
+
+| 条款 | 如何判断 | 定理 |
+| --- | --- | --- |
+| 第十五条 | 先核对中华人民共和国政府公布的适用基线。来源否定仅排除本次输入，公布未核则待核，已确认公布但测距不全也待核。 | `measured_iff`、`evidence_gap` |
+| 第三条第二款 | 保留全部点列及其顺序，只连接同列相邻基点。 | `segments_cons_chain` |
+| 第三条第二、三款 | 逐段取到整段的最短距离，再取全局最小值。已确认公布但无段可测时待核。 | `adjacent_min`、`nearest_iff`、`pending_iff_no_segments` |
+| 第三条第一、三款，第四条第二款 | 从同一基线量起，零为基线，十二海里为领海外界，二十四海里为毗连区外界。 | `limits_iff` |
+| 第四条第一、二款 | 领海外再接十二海里。已核公布且测距齐全时，所有段均远于十二海里、至少一段近于二十四海里，才在毗连区内部。 | `belt_extent`、`contiguous_iff` |
+
+**复现。** 编译 `Limits.lean` 末尾的四个 `example`。先比较两组公布已核、测距完整的合成输入。比例尺参数为 0 时，单列（1、2）距测点 24 海里，测点落在毗连区外界。另一组还有第二列（3、4），距测点 12 海里，取较近段，测点落在领海外界。
+
+比例尺参数 9 表示每海里十格。固定首段距离为 24 海里，次段分别为 12、23.9、24.1 海里时，结果依次是领海外界、毗连区内部、毗连区外界。对同一向海测点，若点列为 1、2、3，两段距离为 24.1 和 12.1 海里，取后者，落在毗连区内部。若误连 1、3，假设该段距离为 9 海里，就会误判为领海内部。另将分子依次取 119、120、121 和 239、240、241，检查两条界线及各自两侧。
+
+**范围。** 外核适用点列、闭合边、测点在基线上或向海一侧及各段测距。距离以共同正分母精确表示。模型不从坐标解算距离，不判断陆侧水域、压线时管辖、第十三条管制或第十四条紧追。

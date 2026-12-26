@@ -52,5 +52,59 @@
     "article": "14",
     "module": "CnLaw.Findings.NationalAudit.Constitutional",
     "theorem": "CnLaw.Findings.NationalAudit.Constitutional.territorialSea_art14_patched_closes_boat_gap"
+  },
+  {
+    "law_id": "cn_02_022",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.TerritorialSea.Limits",
+    "theorem": "CnLaw.Semantics.TerritorialSea.Limits.segments_cons_chain"
+  },
+  {
+    "law_id": "cn_02_022",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.TerritorialSea.Limits",
+    "theorem": "CnLaw.Semantics.TerritorialSea.Limits.nearest_iff"
+  },
+  {
+    "law_id": "cn_02_022",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.TerritorialSea.Limits",
+    "theorem": "CnLaw.Semantics.TerritorialSea.Limits.limits_iff"
+  },
+  {
+    "law_id": "cn_02_022",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.TerritorialSea.Limits",
+    "theorem": "CnLaw.Semantics.TerritorialSea.Limits.adjacent_min"
+  },
+  {
+    "law_id": "cn_02_022",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.TerritorialSea.Limits",
+    "theorem": "CnLaw.Semantics.TerritorialSea.Limits.pending_iff_no_segments"
+  },
+  {
+    "law_id": "cn_02_022",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.TerritorialSea.Limits",
+    "theorem": "CnLaw.Semantics.TerritorialSea.Limits.belt_extent"
+  },
+  {
+    "law_id": "cn_02_022",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.TerritorialSea.Limits",
+    "theorem": "CnLaw.Semantics.TerritorialSea.Limits.contiguous_iff"
+  },
+  {
+    "law_id": "cn_02_022",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.TerritorialSea.Limits",
+    "theorem": "CnLaw.Semantics.TerritorialSea.Limits.measured_iff"
+  },
+  {
+    "law_id": "cn_02_022",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.TerritorialSea.Limits",
+    "theorem": "CnLaw.Semantics.TerritorialSea.Limits.evidence_gap"
   }
 ]
