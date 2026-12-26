@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_02_014",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches.protection_scope"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches.protected_despite_departure"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches.departure_status"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches.departure_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches.plenary_status"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches.plenary_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches.temporary_second"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches.request_status"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches.pending_request_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches.other_topic"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches.no_third_turn"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches.presidium_status"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches.presidium_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.FloorSpeeches.pending_extension"
+  }
+]
