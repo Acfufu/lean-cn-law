@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_04_032",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.EmergencyUse",
+    "theorem": "CnLaw.Semantics.BloodDonation.EmergencyUse.preparation_iff"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.EmergencyUse",
+    "theorem": "CnLaw.Semantics.BloodDonation.EmergencyUse.preparation_pending"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.EmergencyUse",
+    "theorem": "CnLaw.Semantics.BloodDonation.EmergencyUse.basis_iff"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.EmergencyUse",
+    "theorem": "CnLaw.Semantics.BloodDonation.EmergencyUse.basis_pending"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.EmergencyUse",
+    "theorem": "CnLaw.Semantics.BloodDonation.EmergencyUse.safety_iff"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.EmergencyUse",
+    "theorem": "CnLaw.Semantics.BloodDonation.EmergencyUse.pending_safety"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.EmergencyUse",
+    "theorem": "CnLaw.Semantics.BloodDonation.EmergencyUse.purpose_no_waiver"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.EmergencyUse",
+    "theorem": "CnLaw.Semantics.BloodDonation.EmergencyUse.findings_iff"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.EmergencyUse",
+    "theorem": "CnLaw.Semantics.BloodDonation.EmergencyUse.either_prohibited"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.EmergencyUse",
+    "theorem": "CnLaw.Semantics.BloodDonation.EmergencyUse.clinical_iff"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.EmergencyUse",
+    "theorem": "CnLaw.Semantics.BloodDonation.EmergencyUse.clinical_status"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.EmergencyUse",
+    "theorem": "CnLaw.Semantics.BloodDonation.EmergencyUse.policy_separate"
+  }
+]
