@@ -70,5 +70,41 @@
     "article": "15",
     "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
     "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.missing_dates"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.internal_contract_iff"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.written_contract_iff"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.contractor_care_iff"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.transferee_care_exact"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.transfer_components"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.transfer_principles_iff"
   }
 ]

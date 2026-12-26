@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_07_003",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.Grassland.Tenure",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.Tenure.state_title_iff"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.Grassland.Tenure",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.Tenure.disposition_iff"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "10",
+    "module": "CnLaw.Semantics.Ecology.Grassland.Tenure",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.Tenure.designation_iff"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "10",
+    "module": "CnLaw.Semantics.Ecology.Grassland.Tenure",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.Tenure.care_iff"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.Grassland.Tenure",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.Tenure.registration_exact"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.Grassland.Tenure",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.Tenure.registration_exclusive"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.Grassland.Tenure",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.Tenure.missing_change_iff"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.Grassland.Tenure",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.Tenure.registered_protection_iff"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.Grassland.Tenure",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.Tenure.registered_rights_iff"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.Grassland.Tenure",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.Tenure.forum_exact"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.Grassland.Tenure",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.Tenure.suit_route_iff"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.Grassland.Tenure",
+    "theorem": "CnLaw.Semantics.Ecology.Grassland.Tenure.standstill_iff"
+  }
+]
