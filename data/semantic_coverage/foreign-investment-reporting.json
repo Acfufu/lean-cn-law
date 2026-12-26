@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_05_055",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Reporting",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Reporting.duty_iff"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Reporting",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Reporting.correction_iff"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Reporting",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Reporting.exposure_iff"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Reporting",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Reporting.fine_iff"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Reporting",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Reporting.pending_iff"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Reporting",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Reporting.shared_excludes_fine"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Reporting",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Reporting.credit_before_fine"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Reporting",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Reporting.excluded_iff"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Reporting",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Reporting.mapped_bounds"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Reporting",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Reporting.unresolved_iff"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Reporting",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Reporting.credit_iff"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Reporting",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Reporting.credit_excluded_iff"
+  }
+]
