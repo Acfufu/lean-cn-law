@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_07_008",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.research_breach_iff"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.provision_iff"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.research_negated_iff"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.provision_negated_iff"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.assessment_result"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.penalty_split"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.missing_plan_without_supply"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.approval_no_exception"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.band_result"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.band_iff"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.distinct_bases"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.fine_established_iff"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.fine_union_iff"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.fine_negated_iff"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.separated_bands"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.pending_base"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.GeneticResources",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.GeneticResources.pending_supply"
+  }
+]
