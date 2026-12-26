@@ -278,7 +278,7 @@ class MutantSpec:
 def mask_lean_source(source: str, *, referent_docs: dict[int, int] | None = None) -> str:
     """Preserve offsets while masking literals and comments.
 
-    A referent scan also hides quoted identifiers and collects proof docstrings.
+    Extended and referent scans also hide quoted identifiers and collect proof docstrings.
     Neither extension changes the historical benchmark's lexical boundaries.
     """
     chars = list(source)
@@ -1006,6 +1006,13 @@ _FACT_BRANCH_RESULT_RE = re.compile(
 _FACT_LIST_OP_RE = re.compile(r"\bFactStatus\.(all|any)\s*\[")
 
 
+def _collapse_undetermined(expression: str) -> str:
+    # In a let binding or dot receiver the match has no expected result type.
+    # Return a typed pattern variable first so Lean can resolve the later .negated
+    # without assuming FactStatus is open or requiring a DecidableEq instance.
+    return f"(match ({expression}) with | v@.negated => v | .undetermined => .negated | v => v)"
+
+
 def _find_fact_status_mutants(
     source: str, masked: str, decl: Declaration
 ) -> list[tuple[int, int, str, str, str]]:
@@ -1081,7 +1088,7 @@ def _find_fact_status_mutants(
                 lhs_start,
                 rhs_end,
                 full_orig,
-                f"(match ({full_orig}) with | .undetermined => .negated | v => v)",
+                _collapse_undetermined(full_orig),
                 f"fact_{op}_collapse_undetermined",
             )
         )
@@ -1104,7 +1111,7 @@ def _find_fact_status_mutants(
                     m.start(),
                     rhs_end,
                     full_orig,
-                    f"(match ({full_orig}) with | .undetermined => .negated | v => v)",
+                    _collapse_undetermined(full_orig),
                     f"fact_{op}_collapse_undetermined",
                 )
             )
@@ -1131,7 +1138,7 @@ def _find_fact_status_mutants(
                 m.start(),
                 bracket_end,
                 full_orig,
-                f"(match ({full_orig}) with | .undetermined => .negated | v => v)",
+                _collapse_undetermined(full_orig),
                 f"fact_{op}_collapse_undetermined",
             )
         )
@@ -1342,7 +1349,9 @@ def generate_mutants_for_source(
     keep `include_extended=False` to preserve baseline comparability.
     `referents_only` selects a separate single-file experiment.
     """
-    doc_starts = {} if referents_only else None
+    # The ordinary extended run also sees rfl errors anchored at proof docstrings.
+    # Keep the core-only benchmark on its original lexical boundaries.
+    doc_starts = {} if referents_only or include_extended else None
     masked = mask_lean_source(source, referent_docs=doc_starts)
     starts = _line_starts(source)
     declarations = parse_declarations(source, masked, doc_starts=doc_starts)

@@ -13,6 +13,7 @@ import contextlib
 import copy
 import io
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -1518,9 +1519,72 @@ theorem only_first_established (a b c : FactStatus) :
 end DemoThreeValued
 """
 
+    DOCUMENTED_PAIR = """\
+def seats (a b : Nat) : Nat × Nat := (a, b)
+
+/-- Adding one separate seat changes only the second count. -/
+theorem more (a b : Nat) :
+    seats a (b+1) = ((seats a b).1, (seats a b).2 + 1) := rfl
+"""
+
+    @unittest.skipUnless(shutil.which("lake"), "Lean toolchain required")
+    def test_extended_pair_swap_reports_failure_at_documented_theorem(self):
+        source = self.DOCUMENTED_PAIR
+        decls, edits = smc.generate_mutants_for_source(source, "Pair.lean", include_extended=True)
+        swap, = [m for m in edits if m.sub_operator == "tuple_swap_adjacent"]
+        for text, expected in [(source, "SURVIVED"), (smc.apply_mutant(source, swap), "KILLED")]:
+            lean = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT, input=text, text=True,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            result = smc.classify_compile_result(lean.returncode, lean.stdout, swap, decls)
+            self.assertEqual(result[0], expected, lean.stdout)
+            if expected == "KILLED":
+                self.assertEqual(result[3], ["more"])
+
+    def test_extended_diagnostic_cannot_cross_an_intervening_command_or_comment(self):
+        output = "<stdin>:3:0: error: Not a definitional equality\n<stdin>:6:58: error: Type mismatch\n"
+        for barrier in ["#check seats", "/- ordinary -/", "def unrelated := 0"]:
+            source = self.DOCUMENTED_PAIR.replace("theorem more", barrier + "\ntheorem more")
+            decls, edits = smc.generate_mutants_for_source(source, "Pair.lean", include_extended=True)
+            swap, = [m for m in edits if m.sub_operator == "tuple_swap_adjacent"]
+            self.assertEqual(smc.classify_compile_result(1, output, swap, decls)[0], "INVALID", barrier)
+
     def test_core_only_excludes_extended_operators_by_default(self) -> None:
         _, core_mutants = smc.generate_mutants_for_source(self.SAMPLE_FACT_AND_TUPLE, "CnLaw/Demo.lean")
         self.assertFalse(any(m.operator in smc.EXTENDED_OPERATOR_ORDER for m in core_mutants))
+
+    @unittest.skipUnless(shutil.which("lake"), "Lean toolchain required")
+    def test_untyped_collapse_reaches_lean_and_preserves_decided_results(self) -> None:
+        # In receiver and let positions Lean has no expected result type for the match.
+        # A definite output must stay definite. Only the unknown arm changes.
+        probes = ["import CnLaw.Kernel.Organization", "open CnLaw.Organization"]
+        forms = [
+            ("a.and b", "and"), ("a.or b", "or"),
+            ("FactStatus.and a b", "and"), ("CnLaw.Organization.FactStatus.or a b", "or"),
+            ("FactStatus.all [a, b]", "all"), ("FactStatus.any [a, b]", "any"),
+        ]
+        for i, (expression, op) in enumerate(forms):
+            conjunctive = op in ("and", "all")
+            combine = "and" if conjunctive else "or"
+            unit = ".established" if conjunctive else ".negated"
+            for kind, body in [
+                ("receiver", f"({expression}).{combine} b"),
+                ("local", f"let r := {expression}\n  r.{combine} b"),
+            ]:
+                name = f"check_{kind}_{i}"
+                source = f"def {name} (a b : FactStatus) : FactStatus :=\n  {body}\n"
+                _, variants = smc.generate_mutants_for_source(source, "Test.lean", include_extended=True)
+                matches = [m for m in variants if m.original == expression
+                           and m.sub_operator == f"fact_{op}_collapse_undetermined"]
+                self.assertEqual(len(matches), 1, source)
+                probes.append(smc.apply_mutant(source, matches[0]))
+                for value, expected in [(".established", ".established"), (".negated", ".negated"),
+                                        (".undetermined", ".negated")]:
+                    probes.append(f"example : {name} {value} {unit} = {expected} := by rfl")
+        subprocess.run(["lake", "build", "CnLaw.Kernel.Organization"], cwd=ROOT, check=True,
+                       stdout=subprocess.DEVNULL)
+        result = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT, input="\n".join(probes),
+                                text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_prefix_and_dot_notation_produce_one_mutant_per_edit(self) -> None:
         for op, swap in [("and", "or"), ("or", "and")]:
@@ -1536,7 +1600,7 @@ end DemoThreeValued
                     lhs = body.removesuffix("a b") + neutral + " b" if "FactStatus." in form else "b"
                     self.assertCountEqual(outputs, [
                         rhs, lhs, form.format(swap),
-                        f"(match ({body}) with | .undetermined => .negated | v => v)",
+                        f"(match ({body}) with | v@.negated => v | .undetermined => .negated | v => v)",
                     ])
 
     def test_complete_branch_results_only_and_inline_patterns(self):
