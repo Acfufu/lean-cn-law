@@ -1,3 +1,4 @@
+import CnLaw.Kernel.Interpretation
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
@@ -8,13 +9,13 @@ import CnLaw.Semantics.Administrative.FixedFines.Ecology
 
 - **官方正式法名**：《中华人民共和国深海海底区域资源勘探开发法》（全国目录 `cn_07_017`）
 - **版本与施行日**：2016年2月26日第十二届全国人民代表大会常务委员会第十九次会议通过（权威版别键 `2016-02-26`），自2016年5月1日起施行（现行唯一版本，未修正）。
-- **官方来源**：全国人大网 `http://www.npc.gov.cn/npc/c2/c10134/201905/t20190521_290521.html`（已与仓库固定镜像 `lexifina/china-law@8cfb75cf` 逐字核对一致）。
+- **官方来源**：生态环境部 `https://www.mee.gov.cn/ywgz/fgbz/fl/202303/t20230314_1019565.shtml`（第24条引句末冒号按固定语料使用全角）。
 - **本模块建模条款**：
   1. 第8条第1–4款：许可审查实质条件与60个工作日许可期限、许可+国际海底管理局合同双重前置条件、合同签订后30日备案期限及主管部门信息通报义务；
   2. 第10条第1–3款：合同转让/重大变更的事前同意、转让/变更/终止的30日备案不对称边界及主管部门及时通报义务；
   3. 第23条第1–2款：撤销许可并撤回相关文件的三项法定情形，以及仅限第（二）项的赔偿责任；
   4. 第24条：五项程序性/备案/汇交/报告/配合检查违法的2万元至10万元必处罚款区间；
-  5. 第25条：未经许可或者未签订勘探、开发合同从事勘探、开发活动的责令停止、10万元至50万元罚款及并处没收违法所得（并与 `FixedFine.SeabedContract` 建立精确桥接证明）；
+  5. 第25条：未经许可或者未签订勘探、开发合同从事勘探、开发活动的责令停止、10万元至50万元罚款，有违法所得时并处没收违法所得（并与 `FixedFine.SeabedContract` 建立精确桥接证明）；
   6. 第26条：违反第9条第3款、第11条、第12条并造成特定损害时的50万元至100万元必处罚款区间及三档罚则的严格顺位。
 
 ## 共用口径与建模边界
@@ -247,7 +248,7 @@ example :
   ⟨{ source := sourceArt10p2
      methods := [.literal]
      conclusion := "合同转让、变更（含重大与非重大变更）或终止均须自发生之日起三十日内报备案。"
-     scopeNote := "仅判定第10条第2款备案时限；未备案或超期转入第24条第（二）项罚则。"
+     scopeNote := "仅核是否已按期备案。期限内尚未备案不等于逾期，第24条第（二）项须另核。"
      assumptions := ["“三十日内”包含第30日当日，第31日起超期。"]
      externalFacts := ["合同变动生效或终止日期与实际备案日期的间隔日数"] },
    contractChangeFilingTimely⟩
@@ -838,7 +839,7 @@ theorem art24_le_art25_le_art26
 
 @[legal_model] def art25p1NormModel : LegalModel (List PermitLiabilityNormClause) :=
   sourceArt25.literalModel
-    "未经许可或者未签订合同从事勘探、开发活动的，责令停止并处十万元以上五十万元以下罚款及没收违法所得。"
+    "未经许可或者未签订合同从事勘探、开发活动的，责令停止并处十万元以上五十万元以下罚款；有违法所得的，并处没收违法所得。"
     "仅核对第25条第1款。"
     [.art25p1UnauthorizedFine]
 
@@ -873,5 +874,207 @@ theorem art24_le_art25_le_art26
       "违反本法第九条第三款、第十一条、第十二条规定，造成海洋环境污染损害或者作业区域内文物、铺设物等损害的，由国务院海洋主管部门责令停止违法行为，处五十万元以上一百万元以下的罚款；构成犯罪的，依法追究刑事责任。")
     (prerequisites := ["违反本法第九条第三款、第十一条、第十二条规定", "造成海洋环境污染损害或者作业区域内文物、铺设物等损害"])
     (quantityConstraint := some "五十万元以上一百万元以下")
+
+/-! ## 八、合同终止后的备案与继续作业（第8、10、24、25条）
+
+固定同一作业曾签合同且该合同已经终止。另有合同是否覆盖本次作业、许可是否仍在，
+均须另核。未备案仍在期限内只说明截至观察时尚未逾期。 -/
+
+/-- 已报取首次符合要求的备案日，未报取观察日。日数从终止起依法核计。 -/
+@[legal_model, legal_non_action] inductive TerminationFiling where
+  | filed (day : Nat)
+  | outstanding (day : Nat)
+  | unknown
+
+-- 第10条第2款明列的事件由 filingEventsMapping 绑定。以下仅标记日数的证据来源。
+attribute [legal_auxiliary "首次合规备案日的计时输入，不表示已按期履行"] TerminationFiling.filed
+attribute [legal_auxiliary "截至观察日尚未备案的计时输入，不表示已逾期"] TerminationFiling.outstanding
+attribute [legal_auxiliary "缺少可核实的备案或观察记录，不能推定未报"] TerminationFiling.unknown
+
+/-- 第10条第2款，仅判断是否已发生逾期，逾期补报不改写首次备案日。 -/
+@[legal_model] def terminationOverdue : LegalModel (TerminationFiling → FactStatus) :=
+  ⟨{ source := sourceArt10p2
+     methods := [.literal]
+     conclusion := "合同终止后第三十日仍可备案，超过第三十日才报或逾期仍未报，构成逾期。"
+     scopeNote := "限已核实终止的合同，备案日或尚未备案的观察日不能核实时保留待定。"
+     externalFacts := ["终止事实", "按规定报备案的日期或未备案的观察日期"] },
+   fun evidence => match evidence with
+   | .filed d => .ofBool (!contractChangeFilingTimely .termination true d)
+   | .outstanding d => .ofBool (decide (30 < d))
+   | .unknown => .undetermined⟩
+
+theorem terminationOverdue_status (d : Nat) :
+    let result : FactStatus := if 30 < d then .established else .negated
+    terminationOverdue.expected (.filed d) = result ∧
+    terminationOverdue.expected (.outstanding d) = result ∧
+    terminationOverdue.expected .unknown = .undetermined := by
+  have timely := changeFiling_iff .termination true d
+  by_cases h : 30 < d
+  · have late := Bool.eq_false_iff.mpr (fun ht => (Nat.not_le.mpr h) (timely.mp ht).2)
+    simp [terminationOverdue, FactStatus.ofBool, h, late]
+  · simp [terminationOverdue, FactStatus.ofBool, h, timely.mpr ⟨rfl, Nat.le_of_not_gt h⟩]
+
+/-- 第24条第（二）项终止备案分支。输出责令改正并处罚款的事由、拟罚金额符合性。 -/
+@[legal_model] def terminationSanction :
+    LegalModel (TerminationFiling → Nat → FactStatus × FactStatus) :=
+  ⟨{ source := sourceArt24
+     methods := [.literal, .systematic]
+     supporting := [⟨sourceArt10p2, .relatedProvision, "终止备案期限。"⟩]
+     conclusion := "第（二）项终止备案逾期触发责令改正并处二万元至十万元罚款。"
+     scopeNote := "只核本项逾期原因，不判补报后尚须改正的内容、一般减免与并罚。"
+     externalFacts := ["终止备案信息", "拟罚金额（分）"] },
+   fun evidence amount =>
+     let late := terminationOverdue.expected evidence
+     (late, late.and (.ofBool (art24FineAdmissible (some .unfiledContractChangeOrTermination) amount)))⟩
+
+theorem terminationSanction_status (e : TerminationFiling) (n : Nat) :
+    terminationSanction.expected e n =
+      (terminationOverdue.expected e, if 2000000 ≤ n ∧ n ≤ 10000000 then
+        terminationOverdue.expected e else .negated) := by
+  have h := art24Fine_iff (some .unfiledContractChangeOrTermination) n
+  simp only [Option.isSome_some, true_and] at h
+  unfold terminationSanction
+  by_cases b : 2000000 ≤ n ∧ n ≤ 10000000
+  · simp only [ite_eq_left b, h.mpr b]
+    cases terminationOverdue.expected e <;> rfl
+  · have hn := Bool.eq_false_iff.mpr (mt h.mp b)
+    simp only [ite_eq_right b, hn]
+    cases terminationOverdue.expected e <;> rfl
+
+/-- 原合同已终止。另一份签订并生效的国际海底管理局合同须覆盖同一作业。 -/
+@[legal_model] structure AfterTermination where
+  operating : FactStatus
+  permit : FactStatus
+  replacement : FactStatus
+
+/-- 第8条第2款持续资格读法，独立于第25条罚则解释。 -/
+@[legal_model] def continuingAuthority : LegalModel (AfterTermination → FactStatus) :=
+  ⟨{ source := sourceArt8p2
+     methods := [.systematic]
+     supporting := [⟨sourceArt10p2, .relatedProvision, "原合同可以终止。"⟩]
+     conclusion := "若要求作业时仍具备承包者资格，原合同终止后须核许可和另有的有效合同。"
+     assumptions := ["承包者资格须持续至作业时。"]
+     scopeNote := "不推定合同终止撤销许可或备案恢复资格。"
+     externalFacts := ["许可状态", "其他覆盖本次作业的有效合同"] },
+   fun c => mayEngageExplorationOrDevelopment c.permit c.replacement⟩
+
+theorem continuingAuthority_status (c : AfterTermination) :
+    continuingAuthority.expected c =
+      if c.permit = .negated ∨ c.replacement = .negated then .negated
+      else if c.permit = .established ∧ c.replacement = .established then .established
+      else .undetermined :=
+  authorization_status _ _
+
+/-- true 检验作业时有效合同，false 只检验是否曾经签订。 -/
+@[legal_model] def continuedLiability :
+    LegalModel (Bool → AfterTermination → FactStatus → Nat → FactStatus × FactStatus × FactStatus) :=
+  ⟨{ source := sourceArt25
+     methods := [.literal, .systematic]
+     supporting := [⟨sourceArt8p2, .relatedProvision, "签订合同成为承包者后方可作业。"⟩,
+       ⟨sourceArt10p2, .relatedProvision, "合同终止后另有备案义务。"⟩]
+     conclusion := "比较曾经签订与仍有有效合同两种读法下的停止并处罚款、金额符合性和没收。"
+     scopeNote := "同一作业的原合同已签后终止。两读法均待复核，不从备案推定处罚。"
+     externalFacts := ["是否继续作业", "许可", "替代合同", "违法所得有无", "拟罚金额（分）"] },
+   fun current c gains n => art25Liability c.operating c.permit
+     (if current then c.replacement else .established) gains n⟩
+
+@[legal_model] def terminationReading : LegalModel (Bool → Interpretation.Candidate AfterTermination) :=
+  ⟨{ source := sourceArt25
+     methods := [.literal, .systematic]
+     conclusion := "第25条未签订是否涵盖曾签后终止，并列两种待核读法。"
+     scopeNote := "只比较停止并处罚款的触发，不以金额或所得替代触发条件。" },
+   fun current => {
+     id := if current then "seabed.current" else "seabed.signed"
+     provisionId := "cn_07_017@2016-02-26#25.1"
+     methods := if current then [.systematic] else [.literal]
+     basis := { kind := .statutoryText
+                sourceTitle := "中华人民共和国深海海底区域资源勘探开发法"
+                effectiveDate := some 20160501
+                scopeNote := if current then "结合第8条第2款核作业时合同。" else "按签订历史核验。" }
+     status := .unverified
+     applies := fun c => c.operating = .established
+     holds := fun c => c.operating = .established ∧
+       (c.permit = .negated ∨ (current = true ∧ c.replacement = .negated)) }⟩
+
+/-- 只比较明确相反的结论，待定与肯定不算明确相反。 -/
+theorem terminationSplit_iff (c : AfterTermination) (g : FactStatus) (n : Nat) :
+    ((continuedLiability.expected false c g n).1 = .negated ∧
+     (continuedLiability.expected true c g n).1 = .established) ↔
+      c.operating = .established ∧ c.permit = .established ∧ c.replacement = .negated := by
+  obtain ⟨a,p,r⟩ := c
+  simp only [continuedLiability, art25Liability]
+  cases a <;> cases p <;> cases r <;> decide
+
+theorem termination_disagreement :
+    Interpretation.DisagreeOn
+      (fun c => (terminationReading.expected false).applies c ∧
+        (terminationReading.expected true).applies c ∧ continuingAuthority.expected c = .negated)
+      (terminationReading.expected false).holds (terminationReading.expected true).holds := by
+  exact ⟨⟨.established, .established, .negated⟩, ⟨rfl, rfl, rfl⟩, Or.inr ⟨⟨rfl, Or.inr ⟨rfl, rfl⟩⟩, by
+    simp [terminationReading]⟩⟩
+
+/-- 所得待核、拟罚金额越界均不改变停止事由。合同存续读法对应持续资格的否定。 -/
+theorem continuedLiability_status (current : Bool) (c : AfterTermination) (g : FactStatus) (n : Nat) :
+    let qualified := if current then continuingAuthority.expected c else c.permit
+    let trigger := c.operating.and qualified.not
+    continuedLiability.expected current c g n =
+      (trigger, if 10000000 ≤ n ∧ n ≤ 50000000 then trigger else .negated, trigger.and g) := by
+  have h : (c.permit.not.or (if current then c.replacement else FactStatus.established).not) =
+      (if current then continuingAuthority.expected c else c.permit).not := by
+    obtain ⟨a,p,r⟩ := c
+    cases current <;> cases p <;> cases r <;> rfl
+  simp only [continuedLiability, art25Liability, h]
+  by_cases b : 10000000 ≤ n ∧ n ≤ 50000000 <;> simp only [b, decide_false,
+    ite_false] <;>
+    cases c.operating.and (if current then continuingAuthority.expected c else c.permit).not <;> rfl
+
+/-- 曾签后终止、许可仍在且没有替代合同时，备案迟早只改变程序责任。
+同一拟罚数额同时在两条幅度内的唯一交点为十万元，不能据此推导并罚。 -/
+theorem terminationFineIntersection (d n : Nat) (g : FactStatus) :
+    let c : AfterTermination := ⟨.established, .established, .negated⟩
+    ((terminationSanction.expected (.filed d) n).2 = .established ∧
+      (continuedLiability.expected true c g n).2.1 = .established) ↔
+      30 < d ∧ n = 10000000 := by
+  dsimp only
+  rw [terminationSanction_status, (terminationOverdue_status d).1, continuedLiability_status]
+  change ((if 2000000 ≤ n ∧ n ≤ 10000000 then
+      (if 30 < d then FactStatus.established else .negated) else .negated) = .established ∧
+    (if 10000000 ≤ n ∧ n ≤ 50000000 then FactStatus.established else .negated) = .established) ↔ _
+  by_cases a : 2000000 ≤ n ∧ n ≤ 10000000 <;>
+    by_cases b : 10000000 ≤ n ∧ n ≤ 50000000 <;>
+    by_cases h : 30 < d <;> simp [a, b, h] <;> omega
+
+example :
+    terminationSanction.expected (.filed 30) 10000000 = (.negated, .negated) ∧
+    terminationSanction.expected (.outstanding 30) 10000000 = (.negated, .negated) ∧
+    contractChangeFilingTimely .termination false 30 = false ∧
+    terminationSanction.expected (.filed 31) 10000000 = (.established, .established) ∧
+    terminationSanction.expected (.outstanding 31) 10000000 = (.established, .established) ∧
+    terminationSanction.expected .unknown 1999999 = (.undetermined, .negated) ∧
+    terminationSanction.expected .unknown 2000000 = (.undetermined, .undetermined) := by decide
+
+example :
+    let c : AfterTermination := ⟨.established, .established, .negated⟩
+    terminationSanction.expected (.filed 30) 2000000 = (.negated, .negated) ∧
+    continuedLiability.expected true c .negated 10000000 = (.established, .established, .negated) ∧
+    continuedLiability.expected false c .established 10000000 = (.negated, .negated, .negated) ∧
+    continuedLiability.expected true c .undetermined 50000000 = (.established, .established, .undetermined) ∧
+    continuedLiability.expected true c .established 50000001 = (.established, .negated, .established) ∧
+    continuedLiability.expected true {c with replacement := .undetermined} .negated 10000000 =
+      (.undetermined, .undetermined, .negated) ∧
+    continuedLiability.expected true {c with replacement := .established} .established 10000000 =
+      (.negated, .negated, .negated) ∧
+    continuedLiability.expected false {c with permit := .negated} .negated 10000000 =
+      (.established, .established, .negated) := by decide
+
+/-- 两种解释与任意金额、所得输入下的执行结果一致，均未获采纳。 -/
+theorem terminationReading_iff (current : Bool) (c : AfterTermination) (g : FactStatus) (n : Nat) :
+    (terminationReading.expected current).status = .unverified ∧
+    ((terminationReading.expected current).holds c ↔
+      (continuedLiability.expected current c g n).1 = .established) := by
+  constructor
+  · rfl
+  · simp only [continuedLiability, terminationReading, (art25Liability_iff _ _ _ _ _).1]
+    cases current <;> simp
 
 end CnLaw.Semantics.DeepSeabed

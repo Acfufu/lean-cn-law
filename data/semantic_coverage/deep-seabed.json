@@ -124,5 +124,53 @@
     "article": "26",
     "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
     "theorem": "CnLaw.Semantics.DeepSeabed.art24_le_art25_le_art26"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "8",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.continuingAuthority_status"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "10",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.terminationOverdue_status"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.terminationSanction_status"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.terminationFineIntersection"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.terminationSplit_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.termination_disagreement"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.continuedLiability_status"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.terminationReading_iff"
   }
 ]
