@@ -26,3 +26,29 @@ Module and namespace: `CnLaw.Semantics.Economic.AgriculturalTechExtension.Staffi
 2. **Scope of the Art. 14(2) special-area exception**: Whether provincial approval waives only the degree requirement (Reading B) or also the county-or-above technical exam (Reading A) is surfaced in parallel as an `interpretiveGap`.
 3. **Art. 21 local-trial requirement vs. Art. 36 phrasing**: Whether technology trialed only outside the extension region automatically triggers Art. 36 via "违反本法规定" is explicitly exposed through `localTrial`.
 4. **Art. 28(4) / Art. 38 private-actor remedy gap (lead `932d8f44bba4`)**: Unlike Art. 34 of the Agricultural Mechanization Promotion Law, Art. 38 provides neither return orders nor confiscation of unlawful gains or administrative fines. Whether non-criminal private diversion is covered externally by the Regulations on Penalties and Sanctions for Fiscal Violations, the Budget Law, or contractual/civil recovery is flagged as an `interpretiveGap` pending legal review rather than declared a legislative defect.
+
+### Is hearing the township government and service users enough for a promotion?
+
+Module and namespace `CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview`.
+
+[PersonnelReview](../../../../CnLaw/Semantics/Economic/AgriculturalTechExtension/PersonnelReview.lean) uses the [NPC Standing Committee Gazette text](https://wb.flk.npc.gov.cn/flfg/PDF/2f1f34b6043243eb9ebb4e97771b0a6e.pdf). [Presidential Order No. 24](https://www.mod.gov.cn/gfbw/qwfb/yw_214049/16304014.html) promulgated the second amendment, effective 2024-04-26. The pinned manifest is `corpus/national/cn_05_014/source.json`.
+
+Suppose a promotion took place for a staff member of a township state agricultural extension institution. The government of the township served and service users were fully heard, but the local county extension department was omitted. County-led management satisfies this hearing requirement on those facts. Township leadership with county technical guidance leaves a missing consultation. If either regime is possible, the outcome remains open. Both regimes show an omission if service users were insufficiently consulted or if neither public body was sufficiently consulted.
+
+| Provision and record | Scope | Public theorems |
+| --- | --- | --- |
+| Art. 12(1)–(2), i_14–15 | Assess county, township or regional placement against both principles and local conditions. Provincial-level government determines the regime. Township leadership includes county guidance. | `siting_iff`, `guidance_boundary` |
+| Art. 32(1)–(2), i_54–55 | Extension departments at or above county level and township governments supervise and evaluate public duties at institutions they manage. Departments at every level and state institutions must establish both responsibility and appraisal systems for technical personnel. | `oversight_failure_iff`, `guidance_without_management` |
+| Art. 32(3)–(4), i_56–57 | Check professional assessment, appointment and promotion separately. Under a known regime, insufficient consultation of either required party establishes an omission. With the regime unresolved, rule out an omission only if both alternatives show full consultation. Confirm one only if both show an omission. Otherwise leave it open. | `complete_hearing_iff`, `known_omission_iff`, `unresolved_omission_iff`, `unresolved_no_omission_iff`, `users_indispensable`, `hearing_switch` |
+| Art. 34, i_59 | If a relevant government department or its staff fail to perform statutory duties, the supervisor directly responsible and other persons directly responsible are subject to discipline under law. The same rule applies under Article 35. | `discipline_iff` |
+| Art. 35, i_60 | For default by a state agricultural extension institution or its staff, the competent authority orders correction within a time limit and circulates criticism even if individual responsibility is unresolved. With the regime open, correction for this omission requires covered staff, occurrence of the matter, omission under both alternatives and attribution to the institution or its staff. | `corrective_measures`, `correction_for_unresolved_case` |
+
+`PersonnelFile.mode = none` leaves two possible regimes. Comparing them handles incomplete evidence without adding a statutory duty. Record eligibility separately in `townshipStaffInListedRegime`. Regional institutions receive no automatic classification. Check provincial designation separately from actual management. The projections match the reworded statements and actors in i_56–57 exactly. The source and type retain the county guidance qualification. Determine adequate consultation, management, attribution and direct responsibility externally. Agreement is unnecessary for this test. When passing `omission.expected` to `response.expected`, establish attribution for the same event separately. Township government does not automatically count as a department. No invalidity, disciplinary grade or number of days follows here.
+
+Run from the repository root after applying the files. Formal NormVerify generation and checks remain separate.
+
+```sh
+python3 -B scripts/normverify_scaffold.py inspect --law-id cn_05_014 --articles 12 32 34 35
+python3 -B scripts/normverify_scaffold.py diagnose --law-id cn_05_014 --articles 12 32 34 35 --file CnLaw/Semantics/Economic/AgriculturalTechExtension/PersonnelReview.lean
+lake env lean CnLaw/Semantics/Economic/AgriculturalTechExtension/PersonnelReview.lean
+```

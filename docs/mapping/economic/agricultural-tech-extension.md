@@ -26,3 +26,29 @@
 2. **第14条第2款特殊地区例外是否豁免县级以上专业技术水平考核**：模型按反隐藏冲突铁律并列保留读法 A 与读法 B，待实务与学理确认（初步归类为 待补解释空白）。
 3. **第21条“在推广地区经过试验”与第36条文字省略的衔接**：外地试验通过但未在推广地区试验的技术致损是否当然适用第36条，模型通过 `localTrial` 显式暴露供复核。
 4. **第28条第4款与第38条的非公职人员责任衔接（线索 `932d8f44bba4`）**：第38条未设行政罚款、责令限期归还或没收违法所得（对照《农业机械化促进法》第34条），对民营企业等私主体非犯罪截留挪用是否由《财政违法行为处罚处分条例》《预算法》或民法/合同追缴填补，暂定性为待法学复核的 待补解释空白，不径行宣告为立法缺陷。
+
+### 乡镇农技推广机构人员晋升时，听了乡镇政府和服务对象的意见就够了吗？
+
+模块及命名空间为 `CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview`。
+
+[PersonnelReview](../../../CnLaw/Semantics/Economic/AgriculturalTechExtension/PersonnelReview.lean)采用[全国人大常委会公报所载第二次修正本](https://wb.flk.npc.gov.cn/flfg/PDF/2f1f34b6043243eb9ebb4e97771b0a6e.pdf)。[主席令第二十四号](https://www.mod.gov.cn/gfbw/qwfb/yw_214049/16304014.html)公布修改决定，2024-04-26 当日施行。固定文本见 `corpus/national/cn_05_014/source.json`。
+
+假定确属乡镇国家农业技术推广机构人员晋升，已充分听取所服务区域乡镇政府和服务对象意见，确定没听所在地县级推广部门意见。县管为主时已满足本项要求。乡管为主、县级部门业务指导时漏听一方。已知属于两制之一但不知是哪一种时，保留未定。若确定漏听服务对象，或两类政府机关的意见都确定未充分听取，两制均有遗漏。
+
+| 条款及抽取记录 | 判断与边界 | 公开定理 |
+| --- | --- | --- |
+| 第12条第1、2款 i_14、15 | 县、乡镇、区域的设置须考虑两项原则及当地情况。管理体制由省、自治区、直辖市政府具体确定。乡管路径含县级业务指导。 | `siting_iff`、`guidance_boundary` |
+| 第32条第1、2款 i_54、55 | 县级以上（含本级）推广部门或乡镇政府对所管理的机构监督、考评公益职责履行情况。各级推广部门和国家推广机构均须建立专业技术人员工作责任与考评制度。 | `oversight_failure_iff`、`guidance_without_management` |
+| 第32条第3、4款 i_56、57 | 业务考核、岗位聘用、晋升按事项分开。体制明确时，任一应听方未获充分听取即有遗漏。两制待分时，只有两路都听全才能排除遗漏，只有两路都有遗漏才能认定遗漏，其余待核。 | `complete_hearing_iff`、`known_omission_iff`、`unresolved_omission_iff`、`unresolved_no_omission_iff`、`users_indispensable`、`hearing_switch` |
+| 第34条 i_59 | 各级人民政府有关部门及其工作人员未履行本法职责时，对直接负责的主管人员和其他直接责任人员依法给予处分。第35条对机构及其工作人员失职规定了相同的处分对象。 | `discipline_iff` |
+| 第35条 i_60 | 国家农业技术推广机构及其工作人员失职，由主管机关责令限期改正并通报批评。个人责任未定不阻断两项措施。两制待分时，本事项限期改正须同时确认人员在范围内、事项已发生、两路均漏听及失职归属机构或其工作人员。 | `corrective_measures`、`correction_for_unresolved_case` |
+
+`PersonnelFile.mode = none` 只表示两制待分。比较两条路径是处理证据不全的方法，不增加法定听取对象。是否在明列范围内由 `townshipStaffInListedRegime` 另记。区域机构不自动归类。省级确定程序与实际管理关系分查。i_56、57 的主体和改写事项按抽取逐字比对，第4款的业务指导限定保留在原文与类型中。充分听取的程度、管理关系、义务归属和直接责任均需外查。意见赞成与否不代替听取。将同一事项的 `omission.expected` 交给 `response.expected` 时，须单独核定归责，不径将乡镇政府当作有关部门。未推断晋升无效、处分种类或改正天数。
+
+在合入候选文件后的仓库根目录复现预检与叶模块编译。正式逐条核验另需生成和检查 NormVerify。
+
+```sh
+python3 -B scripts/normverify_scaffold.py inspect --law-id cn_05_014 --articles 12 32 34 35
+python3 -B scripts/normverify_scaffold.py diagnose --law-id cn_05_014 --articles 12 32 34 35 --file CnLaw/Semantics/Economic/AgriculturalTechExtension/PersonnelReview.lean
+lake env lean CnLaw/Semantics/Economic/AgriculturalTechExtension/PersonnelReview.lean
+```

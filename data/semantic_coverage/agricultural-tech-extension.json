@@ -118,5 +118,83 @@
     "article": "38",
     "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability",
     "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.private_non_criminal_misuse_remedy_gap"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview.guidance_boundary"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview.siting_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview.oversight_failure_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview.guidance_without_management"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview.complete_hearing_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview.known_omission_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview.unresolved_omission_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview.unresolved_no_omission_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview.users_indispensable"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview.hearing_switch"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview.discipline_iff"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview.corrective_measures"
+  },
+  {
+    "law_id": "cn_05_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalTechExtension.PersonnelReview.correction_for_unresolved_case"
   }
 ]
