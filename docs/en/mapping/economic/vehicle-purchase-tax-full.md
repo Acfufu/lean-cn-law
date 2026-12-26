@@ -28,3 +28,23 @@ All 19 articles (21 paragraphs, 26 extracted norm records) are wired under the a
 
 - **Full verbatim text mapping and record projection**: 100% of material characters across all 19 articles are mapped; 25 of 26 structured norm records pass independent typed `@[norm_projection]` checks, while 1 upstream record with a modality defect is intentionally left unprojected.
 - **Complete status vs. upstream fidelity ceilings**: 15 articles (Arts. 1–5, 7–8, 11, 13–19) reach `complete` status; 4 articles (Arts. 6, 9, 10, 12) remain honestly `partial` at exact upstream `CnLawNational.N.Economic.S054` ceilings—Art. 6 omits the introductory lead-in and item numbers from `S054` quotes, Art. 9(1) truncates printed items `(一)`–`(五)` after the colon, Art. 12 omits Sentence 1 (tax-point timing), and Art. 10 (`i_10[0]`) assigns permissive `.power` modality to mandatory collection duty text (`负责征收`) without a permissive cue, so Art. 10 keeps a 100% verbatim lexical mapping without forging a projection.
+
+### How prior payments affect recapture and refunds
+
+[Vehicle Purchase Tax Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193038/content.html), Arts. 4, 5, 14 and 15, and [MOF and STA Announcement No. 71 of 2019](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5194873/content.html), items 7–9, took effect on 1 July 2019. The announcement supplies the credit for prior payments, both zero floors and the recapture dates. The six existing projections verify the statute alone.
+
+| Provision | [Proofs](../../../../CnLaw/Semantics/Economic/Taxation/VehiclePurchaseTaxRateReliefAndAdmin.lean#L1138) | Result |
+| --- | --- | --- |
+| Arts. 4 and 5 | `recapture_gross_scale`, `recapture_net_exact` | Applying 10% to the adjusted base in tenths of a fen gives hundredths of a fen. Subtract 100 times the payment in fen and floor at zero. |
+| Art. 14, both sentences | `recapture_positive_iff`, `unknown_credit_consensus` | After relief ends, count full years y from the initial declaration. For initial base B and payment P in fen, recapture is positive exactly when B × (10 − min(10,y)) exceeds 100P. An unknown payment yields an amount only if every possible payment gives the same result. |
+| Art. 15, both sentences | `paid_tax_opposite_effects`, `refund_zero_vs_unverified` | Returning a taxed vehicle to its manufacturer or seller permits an application to the competent tax authority. Each additional fen paid adds (10 − min(10,y)) tenths of a fen to the refund, counting full years from payment to application. After ten years an eligible claim yields zero. An unverified recipient leaves eligibility open. |
+| Art. 15, second sentence | `refund_unknown_amount_iff` | All positive whole-fen payments give the same definite refund exactly when taxation and return to the manufacturer or seller are confirmed and the valid interval from payment to application spans at least ten full years. That refund is zero. |
+
+For a base of 10001 fen declared on 1 March 2021 and relief ending on 1 March 2022, a prior payment of 900 fen leaves 9 hundredths of a fen due. Ending relief one day earlier leaves 10010 hundredths. At the anniversary a payment of 901 fen clears the balance. In a separate return case, payment of 901 fen yields 8109 tenths of a fen after one full year. The cases are independent.
+
+Verify completed relief procedures, the transferee on transfer or the owner otherwise, and the date of transfer or other disqualifying event externally. Payment must precede transfer or change registration. Simultaneous payment fails that test and unknown order remains open. Timing does not cancel the balance. Invalid or reversed dates yield no amount. The existing calendar anniversary convention applies. Collection rounding, approval and dispute remedies remain outside scope. Run from the repository root to inspect the text and compile both boundary tests.
+
+```sh
+python3 -B scripts/normverify_scaffold.py inspect --law-id cn_05_054 --articles 4 5 14 15
+lake env lean CnLaw/Semantics/Economic/Taxation/VehiclePurchaseTaxRateReliefAndAdmin.lean
+```

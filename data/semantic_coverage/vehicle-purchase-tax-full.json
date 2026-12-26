@@ -100,5 +100,47 @@
     "article": "19",
     "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
     "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art19_effective_day_boundaries"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.recapture_gross_scale"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.recapture_net_exact"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.recapture_positive_iff"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.unknown_credit_consensus"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.paid_tax_opposite_effects"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.refund_zero_vs_unverified"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.refund_unknown_amount_iff"
   }
 ]

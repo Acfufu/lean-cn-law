@@ -1134,4 +1134,187 @@ example :
     (proceduralTiming := some "2019年7月1日")
     (wrongActors := ["国务院"])
 
+/-! ## 减免退出的净补税额与退车的退税额
+
+财政部 税务总局公告2019年第71号第七（三）、八项（2019-07-01 起）：
+https://fgk.chinatax.gov.cn/zcfgk/c102416/c5194873/content.html
+第14条给出调整后计税价格。抵扣已纳税额及非负下限采用公告口径。
+第15条另以已缴税款为基准。这里比较独立事件，不认定二者可并用。
+-/
+
+/-- 计税价格输入为十分之一分，按第4、5条乘税率后单位为百分之一分。 -/
+@[legal_model] def recaptureGross : LegalModel (Nat → Nat) :=
+  art5TaxCalcModel.reading.source.literalModel
+    "将第14条的调整后计税价格按第4条税率计算抵扣前税额。"
+    "沿用第5条同一比例运算，输入、输出单位同步缩小十倍，不作分位舍入。"
+    art5TaxDueTenthsOfFen
+    (supporting := [.related art4RateModel.reading.source "适用百分之十税率。",
+      .related art14Model.reading.source "调整后计税价格以十分之一分输入。"])
+
+theorem recapture_gross_scale (b : Nat) :
+    recaptureGross.expected b * 100 = b * art4RateModel.expected * 10 := by
+  change art5TaxDueTenthsOfFen b * 100 = b * 10 * 10
+  rw [(art4_and_art5_exact_ten_percent b).2]
+  omega
+
+/-- 已纳税额以分输入。仅在抵扣前税额已为零时，已纳税额待核也可确定净额。 -/
+@[legal_model] def recaptureNet : LegalModel (Art14RecaptureFacts → Option Nat → Option Nat) :=
+  art14Model.reading.source.literalModel
+    "已办减免手续且退出减免范围时，按调整后价格计税再减已纳税额，净额最低为零。"
+    "结果以百分之一分表示。登记先后另核，不能以逾期免除税款。"
+    (fun f paid => do
+      let base ← (art14Model.expected f).adjustedBaseTenthsOfFen
+      let gross := recaptureGross.expected base
+      match paid with
+      | some p => some (gross - 100 * p)
+      | none => if gross = 0 then some 0 else none)
+    (supporting := [.related art4RateModel.reading.source "税率为百分之十。",
+      .related art5TaxCalcModel.reading.source "先乘税率，再扣已纳税额。"])
+    (assumptions := ["财政部 税务总局公告2019年第71号第七项（三）规定抵减已纳税额及零下限。"])
+    (externalFacts := ["已办减免手续及退出事实、初次申报计税价格和日期、退出日期、该车已纳税额。"])
+
+theorem recapture_net_exact (f : Art14RecaptureFacts) (p : Nat) :
+    recaptureNet.expected f (some p) =
+      (art14Evaluate f).adjustedBaseTenthsOfFen.map (fun b => b - 100 * p) := by
+  change ((art14Evaluate f).adjustedBaseTenthsOfFen.bind
+    (fun b => some (art5TaxDueTenthsOfFen b - 100 * p))) = _
+  cases (art14Evaluate f).adjustedBaseTenthsOfFen with
+  | none => rfl
+  | some b => simp [(art4_and_art5_exact_ten_percent b).2]
+
+theorem recapture_positive_iff (f : Art14RecaptureFacts) (p : Nat) :
+    (∃ n, recaptureNet.expected f (some p) = some n ∧ 0 < n) ↔
+      f.wasExemptOrReduced = .established ∧ f.ceasedExemptOrReducedScope = .established ∧
+      ∃ y, fullYearsElapsed? f.initialDeclarationDate f.recaptureDate = some y ∧
+        100 * p < f.initialDeclaredBaseFen * (10 - Nat.min 10 y) := by
+  rw [recapture_net_exact]
+  by_cases h : f.wasExemptOrReduced.and f.ceasedExemptOrReducedScope = .established
+  · obtain ⟨ha, hb⟩ := (FactStatus.and_eq_established_iff _ _).mp h
+    cases hy : fullYearsElapsed? f.initialDeclarationDate f.recaptureDate <;>
+      simp [art14Evaluate, hy, ha, hb, applyAnnualTenPercentReductionTenths,
+        remainingTenthsAfterAnnualReduction, FactStatus.established_and]
+    omega
+  · simp only [art14Evaluate, ite_eq_right h, Option.map_none, reduceCtorEq, false_and,
+      exists_false, false_iff]
+    exact fun ⟨a, b, _⟩ => h ((FactStatus.and_eq_established_iff _ _).mpr ⟨a, b⟩)
+
+/-- 已纳金额缺证时给出确定数额，当且仅当每个可能的已纳金额都导出该数额。 -/
+theorem unknown_credit_consensus (f : Art14RecaptureFacts) (n : Nat) :
+    recaptureNet.expected f none = some n ↔
+      ∀ p, recaptureNet.expected f (some p) = some n := by
+  simp only [recapture_net_exact]
+  change ((art14Evaluate f).adjustedBaseTenthsOfFen.bind
+    (fun b => if art5TaxDueTenthsOfFen b = 0 then some 0 else none)) = some n ↔ _
+  cases (art14Evaluate f).adjustedBaseTenthsOfFen with
+  | none => simp
+  | some b =>
+    simp only [Option.bind_some, Option.map_some, (art4_and_art5_exact_ten_percent b).2]
+    constructor
+    · split
+      · intro h p
+        rw [← h, show b = 0 by assumption, Nat.zero_sub]
+      · simp
+    · intro h
+      have h0 := Option.some.inj (h 0)
+      have hb := Option.some.inj (h b)
+      have hz : b = 0 := by omega
+      simp [hz, show n = 0 by omega]
+
+/-- 同样增加一笔已缴金额，在独立的退出、退车两案中作用相反。 -/
+theorem paid_tax_opposite_effects (f : Art14RecaptureFacts) (r : Art15RefundFacts)
+    (p extra b y : Nat)
+    (hb : (art14Evaluate f).adjustedBaseTenthsOfFen = some b)
+    (ht : r.taxPreviouslyPaid = .established)
+    (hr : r.returnedToProducerOrSeller = .established)
+    (hy : fullYearsElapsed? r.taxPaymentDate r.refundApplicationDate = some y) :
+    recaptureNet.expected f (some (p + extra)) =
+      (recaptureNet.expected f (some p)).map (fun n => n - 100 * extra) ∧
+    (art15Evaluate { r with paidTaxFen := p + extra }).refundAmountTenthsOfFen =
+      (art15Evaluate { r with paidTaxFen := p }).refundAmountTenthsOfFen.map
+        (fun n => n + extra * (10 - Nat.min 10 y)) := by
+  constructor
+  · rw [recapture_net_exact, recapture_net_exact, hb]
+    simp [Nat.mul_add, Nat.sub_sub]
+  · simp [art15Evaluate, ht, hr, hy, FactStatus.established_and,
+      applyAnnualTenPercentReductionTenths, remainingTenthsAfterAnnualReduction, Nat.add_mul]
+
+/-- 退还给第三人、去向未核与满十年可申请但余额为零，分别保留。 -/
+theorem refund_zero_vs_unverified (r : Art15RefundFacts) (y : Nat)
+    (ht : r.taxPreviouslyPaid = .established)
+    (hy : fullYearsElapsed? r.taxPaymentDate r.refundApplicationDate = some y)
+    (ten : 10 ≤ y) :
+    (art15Evaluate r).refundApplicationPermitted = r.returnedToProducerOrSeller ∧
+    ((art15Evaluate r).refundAmountTenthsOfFen = some 0 ↔
+      r.returnedToProducerOrSeller = .established) := by
+  simp [art15Evaluate, ht, hy, FactStatus.established_and,
+    applyAnnualTenPercentReductionTenths, remainingTenthsAfterAnnualReduction, Nat.min_eq_left ten]
+
+/-- 只知已缴而金额未核时，所有正分值给出同一确定退税额的充要条件。
+    以一分、两分检验必要性，无须将未知金额填为零。 -/
+theorem refund_unknown_amount_iff (r : Art15RefundFacts) (n : Nat) :
+    (∀ p : Nat, 0 < p →
+      (art15Evaluate { r with paidTaxFen := p }).refundAmountTenthsOfFen = some n) ↔
+      r.taxPreviouslyPaid = .established ∧ r.returnedToProducerOrSeller = .established ∧
+      ∃ y, fullYearsElapsed? r.taxPaymentDate r.refundApplicationDate = some y ∧
+        10 ≤ y ∧ n = 0 := by
+  by_cases h : r.taxPreviouslyPaid.and r.returnedToProducerOrSeller = .established
+  · obtain ⟨ht, hr⟩ := (FactStatus.and_eq_established_iff _ _).mp h
+    cases hy : fullYearsElapsed? r.taxPaymentDate r.refundApplicationDate with
+    | none =>
+      simp [art15Evaluate, ht, hr, hy, FactStatus.established_and]
+      exact ⟨1, by decide⟩
+    | some y =>
+      simp [art15Evaluate, ht, hr, hy, FactStatus.established_and,
+        applyAnnualTenPercentReductionTenths, remainingTenthsAfterAnnualReduction]
+      constructor
+      · intro hall
+        have h₁ := hall 1 (by decide)
+        have h₂ := hall 2 (by decide)
+        rcases Nat.le_total 10 y with ten | early
+        · simp [Nat.min_eq_left ten] at h₁
+          exact ⟨ten, h₁.symm⟩
+        simp only [Nat.min_eq_right early] at h₁ h₂
+        omega
+      · rintro ⟨ten, rfl⟩ p _
+        simp [Nat.min_eq_left ten]
+  · constructor
+    · intro hall
+      have h₁ := hall 1 (by decide)
+      simp [art15Evaluate, h] at h₁
+    · exact fun ⟨ht, hr, _⟩ => (h ((FactStatus.and_eq_established_iff _ _).mpr ⟨ht, hr⟩)).elim
+
+-- 合成金额均以分输入。初次计税价格 10001 分，满一年与差一天，已纳 900 分。
+example :
+    let f : Art14RecaptureFacts :=
+      ⟨.established, .established, some .eq, 10001, ⟨2021, 3, 1⟩, ⟨2022, 3, 1⟩⟩
+    recaptureNet.expected f (some 900) = some 9 ∧
+    recaptureNet.expected f (some 901) = some 0 ∧
+    recaptureNet.expected f none = none ∧
+    recaptureNet.expected { f with initialDeclaredBaseFen := 10000 } (some 900) = some 0 ∧
+    (art14Evaluate { f with paymentOrderBeforeTransferOrChange := none }).paidBeforeTransferOrChange =
+      .undetermined ∧
+    recaptureNet.expected { f with recaptureDate := ⟨2022, 2, 28⟩ } (some 900) = some 10010 ∧
+    (art14Evaluate f).paidBeforeTransferOrChange = .negated ∧
+    recaptureNet.expected { f with ceasedExemptOrReducedScope := .undetermined } (some 900) = none ∧
+    recaptureNet.expected { f with recaptureDate := ⟨2020, 3, 1⟩ } (some 900) = none ∧
+    recaptureNet.expected { f with recaptureDate := ⟨2031, 3, 1⟩ } none = some 0 := by
+  decide
+
+example :
+    let r : Art15RefundFacts :=
+      ⟨.established, .established, 901, ⟨2021, 3, 1⟩, ⟨2022, 3, 1⟩⟩
+    (art15Evaluate r).refundAmountTenthsOfFen = some 8109 ∧
+    (art15Evaluate { r with refundApplicationDate := ⟨2022, 2, 28⟩ }).refundAmountTenthsOfFen =
+      some 9010 ∧
+    (art15Evaluate { r with taxPreviouslyPaid := .undetermined }).refundApplicationPermitted =
+      .undetermined ∧
+    (art15Evaluate { r with taxPreviouslyPaid := .undetermined }).refundAmountTenthsOfFen = none ∧
+    (art15Evaluate { r with refundApplicationDate := ⟨2021, 2, 29⟩ }).refundAmountTenthsOfFen =
+      none ∧
+    (art15Evaluate { r with refundApplicationDate := ⟨2031, 3, 1⟩ }).refundAmountTenthsOfFen =
+      some 0 ∧
+    (art15Evaluate { r with returnedToProducerOrSeller := .negated }).refundAmountTenthsOfFen =
+      none := by
+  decide
+
 end CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin
