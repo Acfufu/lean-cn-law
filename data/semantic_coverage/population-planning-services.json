@@ -124,5 +124,59 @@
     "article": "46",
     "module": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilySupport",
     "theorem": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilySupport.applicant_unknown"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures.reward_status"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures.listed_support"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures.residual_limits"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures.actor_limits"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures.relief_without_rural_status"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures.area_limits"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures.maker_limits"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures.authority_status"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures.county_support_without_rulemaking"
   }
 ]
