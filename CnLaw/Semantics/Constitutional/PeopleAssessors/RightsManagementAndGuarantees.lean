@@ -15,14 +15,13 @@ import CnLaw.Kernel.TimePeriod
 ## 核心规则与诚实边界
 1. **第 17 条当事人申请主体不对称**：一审中仅刑事案件**被告人**、民事案件**原告或被告**、行政案件**原告**可申请人民陪审员参加合议庭审判；行政案件被告与刑事非被告人不享有本条申请资格，且法院保留“可以决定”的裁量权。
 2. **第 20 条审判长指引义务与不得妨碍独立判断禁令并行**：审判长履行指引、提示和评议解释义务的同时，不得妨碍人民陪审员对案件的独立判断。
-3. **第 24 条年度参审案件数量上限边界**：精确刻画已参审件数与法院公告年度上限之间的 `count ≤ cap` 边界，未公告上限或零上限分别保持未决或禁越。
+3. **第 24 条年度参审案件数量上限边界**：精确刻画已参审件数与法院公告年度上限之间的 `count ≤ cap` 边界，上限未定时保持未决。上限已定时，确认未公告或件数超限均予否定。上限为零时多一件即超限。
 4. **第 32 条施行日与废止同步边界**：采用 `CnLaw.TimePeriod.Ymd` 精确刻画 2018 年 4 月 27 日公布施行日及 2004 年 8 月 28 日全国人大常委会决定的同步废止边界，日期缺失或非法公历日期均保持 fail-closed 未决。
 5. **上游抽取边界与 N-fidelity 缺陷诚实保留**：
    - 第 25 条第 1 款 `i_35[0]` 将“由基层人民法院会同司法行政机关负责”标为权限（`.power`）而非义务；
    - 第 26 条 `i_37[0]` 将“对于……的人民陪审员”受表彰对象置入主体字段 `who`；
-   - 第 28 条第 2 款 `i_41[0]` 将“对报复陷害……的”被动追责对象置入主体字段 `who`；
    - 第 31 条第 1 款 `i_46[0]` 省略“列入人民法院和司法行政机关业务经费”，第 32 条 `i_47[1]` 省略“2004年8月28日第十届全国人民代表大会常务委员会第十一次会议通过的”。
-   上述五处均按诚实核验原则保留完整原文字符映射，不构造误导性投影或掩盖上游省略。
+   上述四处均按诚实核验原则保留完整原文字符映射，不构造误导性投影或掩盖上游省略。
 -/
 
 namespace CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees
@@ -233,8 +232,8 @@ theorem art17_party_application_asymmetry (fi app : FactStatus) (k : FirstInstan
 @[legal_model] def art18RecusalModel : LegalModel (FactStatus → FactStatus → FactStatus) :=
   (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 18) "1"
     "人民陪审员的回避，适用审判人员回避的法律规定。").literalModel
-    "处于参审身份的人民陪审员出现审判人员法定回避事由时，适用回避规则。"
-    "具体回避事由与决定程序转引三大诉讼法中审判人员回避规定。"
+    "本条转引审判人员回避规定。个案输出核对本案参审身份与法定回避事由是否同时成立。"
+    "事由由外部核定，待核不影响规范转引本身，不输出回避决定。"
     (fun isAssessorInCase judicialRecusalGround => isAssessorInCase.and judicialRecusalGround)
     (externalFacts := ["是否属本案参审人民陪审员及是否具备审判人员法定回避事由。"])
 
@@ -283,7 +282,7 @@ theorem art20_presiding_guidance_iff (i : Art20GuidanceInput) :
     LegalModel (Option Nat → Nat → FactStatus → FactStatus) :=
   (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 24) "1"
     "人民法院应当结合本辖区实际情况，合理确定每名人民陪审员年度参加审判案件的数量上限，并向社会公告。").literalModel
-    "上限已核定且已向社会公告时，按 `annualCaseCount ≤ cap` 判定未超限；上限未定或未公告时保持未决或否定。"
+    "上限已核定且已向社会公告时，按 `annualCaseCount ≤ cap` 判定未超限；上限未定时未决。已定时未公告或超限均否定，公告待核且未超限时未决。"
     "具体上限数值由各地法院结合辖区实际合理确定，本模型仅核边界关系与公告义务。"
     (fun cap? annualCaseCount publiclyAnnounced =>
       match cap? with
@@ -343,6 +342,48 @@ theorem art26_commendation_iff (a n o : FactStatus) :
   cases a <;> cases n <;> cases o <;> decide
 
 /-- 第 28 条：人身和住所安全保护、禁止对陪审员及其近亲属打击报复以及三类侵害行为的法律责任。 -/
+@[legal_model] structure Art28ConductInput where
+  targetsAssessorOrCloseRelative : FactStatus
+  retaliates : FactStatus
+  retaliatoryFraming : FactStatus
+  insultsOrDefames : FactStatus
+  violentlyInfringes : FactStatus
+  deriving DecidableEq, Repr
+
+@[legal_model] def art28ConductModel :
+    LegalModel (Art28ConductInput → FactStatus × FactStatus) :=
+  (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 28) "1"
+    "人民陪审员的人身和住所安全受法律保护。任何单位和个人不得对人民陪审员及其近亲属打击报复。").literalModel
+    "第一项判断打击报复禁令触发；第二项判断报复陷害、侮辱诽谤或暴力侵害人民陪审员及其近亲属任一行为触发依法追究法律责任。"
+    "首句安全保障指向本人。禁令及追责保护本人和近亲属，打击报复和报复陷害分别核定。"
+    (fun i =>
+      let act := FactStatus.any [i.retaliatoryFraming, i.insultsOrDefames, i.violentlyInfringes]
+      (i.targetsAssessorOrCloseRelative.and i.retaliates,
+       i.targetsAssessorOrCloseRelative.and act))
+    (methods := [.literal, .systematic])
+    (supporting :=
+      [.related (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 28) "2"
+        "对报复陷害、侮辱诽谤、暴力侵害人民陪审员及其近亲属的，依法追究法律责任。") "第28条第2款规定三类侵害行为的法律责任。"])
+    (externalFacts := ["侵害对象是否为陪审员或其近亲属，是否打击报复及是否实施报复陷害、侮辱诽谤或暴力侵害。"])
+
+theorem art28_conduct_iff (i : Art28ConductInput) :
+    ((art28ConductModel.expected i).1 = .established ↔
+      i.targetsAssessorOrCloseRelative = .established ∧ i.retaliates = .established) ∧
+    ((art28ConductModel.expected i).1 = .negated ↔
+      i.targetsAssessorOrCloseRelative = .negated ∨ i.retaliates = .negated) ∧
+    ((art28ConductModel.expected i).2 = .established ↔
+      i.targetsAssessorOrCloseRelative = .established ∧
+      (i.retaliatoryFraming = .established ∨ i.insultsOrDefames = .established ∨
+       i.violentlyInfringes = .established)) ∧
+    ((art28ConductModel.expected i).2 = .negated ↔
+      i.targetsAssessorOrCloseRelative = .negated ∨
+      (i.retaliatoryFraming = .negated ∧ i.insultsOrDefames = .negated ∧
+       i.violentlyInfringes = .negated)) := by
+  simp [art28ConductModel, SourceText.literalModel, LegalModel.literal,
+    FactStatus.any, FactStatus.and_eq_established_iff, FactStatus.and_eq_negated_iff,
+    FactStatus.or_eq_established_iff, FactStatus.or_eq_negated_iff]
+
+/-- 兼容原四字段接口。共用字段只表示两项事实分别核实后相同的状态。 -/
 @[legal_model] structure Art28RetaliationInput where
   targetsAssessorOrCloseRelative : FactStatus
   retaliatesOrFrames : FactStatus
@@ -354,17 +395,16 @@ theorem art26_commendation_iff (a n o : FactStatus) :
     LegalModel (Art28RetaliationInput → FactStatus × FactStatus) :=
   (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 28) "1"
     "人民陪审员的人身和住所安全受法律保护。任何单位和个人不得对人民陪审员及其近亲属打击报复。").literalModel
-    "第一项判断打击报复禁令触发；第二项判断报复陷害、侮辱诽谤或暴力侵害人民陪审员及其近亲属任一行为触发依法追究法律责任。"
-    "保护对象明确涵盖人民陪审员及其近亲属。"
-    (fun i =>
-      let act := FactStatus.any [i.retaliatesOrFrames, i.insultsOrDefames, i.violentlyInfringes]
-      (i.targetsAssessorOrCloseRelative.and i.retaliatesOrFrames,
-       i.targetsAssessorOrCloseRelative.and act))
+    "沿用旧接口，仅表示打击报复与报复陷害经分别核定后状态相同的情形。"
+    "两者状态不同时使用 art28ConductModel，不得由一项推断另一项。"
+    (fun i => art28ConductModel.expected
+      ⟨i.targetsAssessorOrCloseRelative, i.retaliatesOrFrames, i.retaliatesOrFrames,
+       i.insultsOrDefames, i.violentlyInfringes⟩)
     (methods := [.literal, .systematic])
     (supporting :=
       [.related (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 28) "2"
         "对报复陷害、侮辱诽谤、暴力侵害人民陪审员及其近亲属的，依法追究法律责任。") "第28条第2款规定三类侵害行为的法律责任。"])
-    (externalFacts := ["侵害对象是否为陪审员或其近亲属，及是否实施报复陷害、侮辱诽谤或暴力侵害。"])
+    (externalFacts := ["侵害对象是否为陪审员或其近亲属，打击报复与报复陷害的共同核定状态及是否实施侮辱诽谤或暴力侵害。"])
 
 theorem art28_security_and_liability_iff (i : Art28RetaliationInput) :
     ((art28SecurityAndLiabilityModel.expected i).1 = .established ↔
@@ -377,8 +417,10 @@ theorem art28_security_and_liability_iff (i : Art28RetaliationInput) :
       i.targetsAssessorOrCloseRelative = .negated ∨
       (i.retaliatesOrFrames = .negated ∧ i.insultsOrDefames = .negated ∧
        i.violentlyInfringes = .negated)) := by
-  cases i with
-  | mk t r ins v => cases t <;> cases r <;> cases ins <;> cases v <;> decide
+  have h := art28_conduct_iff
+    ⟨i.targetsAssessorOrCloseRelative, i.retaliatesOrFrames, i.retaliatesOrFrames,
+     i.insultsOrDefames, i.violentlyInfringes⟩
+  exact ⟨h.1, h.2.2⟩
 
 /-- 第 29 条：参审期间所在单位不得克扣或变相克扣工资、奖金及其他福利待遇，违法时基层法院应当及时提出纠正意见。 -/
 @[legal_model] def art29EmployerProtectionModel :
@@ -405,33 +447,193 @@ theorem art29_employer_protection_iff (d dir dis : FactStatus) :
       (art29EmployerProtectionModel.expected d dir dis).1 := by
   cases d <;> cases dir <;> cases dis <;> decide
 
+/-- 对同一单位的同次克扣，逐一核查基层法院是否已及时向相应对象提出纠正意见。 -/
+@[legal_model] def art29CorrectionOmissionModel :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 29) "2"
+    "人民陪审员所在单位违反前款规定的，基层人民法院应当及时向人民陪审员所在单位或者所在单位的主管部门、上级部门提出纠正意见。").literalModel
+    "仅在纠正义务成立且三个方向均未及时提出意见时，认定未及时履行。"
+    "将主管部门、上级部门读作并列可选对象。及时性另核，不推断待遇已恢复。"
+    (fun during direct disguised employer competent superior =>
+      (art29EmployerProtectionModel.expected during direct disguised).2.and
+        (employer.or (competent.or superior)).not)
+    (methods := [.literal, .systematic])
+    (supporting := [.related (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 29) "1"
+      "人民陪审员参加审判活动期间，所在单位不得克扣或者变相克扣其工资、奖金及其他福利待遇。")
+      "前款违禁触发纠正义务。"])
+    (externalFacts := ["参审期间、所在单位直接或变相克扣所列待遇及各方向及时提出意见的事实。"])
+
+theorem art29_correction_omission_iff (d x y e c s : FactStatus) :
+    (art29CorrectionOmissionModel.expected d x y e c s = .established ↔
+      (d = .established ∧ (x = .established ∨ y = .established)) ∧
+      e = .negated ∧ c = .negated ∧ s = .negated) ∧
+    (art29CorrectionOmissionModel.expected d x y e c s = .negated ↔
+      (d = .negated ∨ (x = .negated ∧ y = .negated)) ∨
+      e = .established ∨ c = .established ∨ s = .established) := by
+  simp [art29CorrectionOmissionModel, art29EmployerProtectionModel, SourceText.literalModel,
+    LegalModel.literal, FactStatus.and_eq_established_iff, FactStatus.and_eq_negated_iff,
+    FactStatus.not_eq_established_iff, FactStatus.not_eq_negated_iff,
+    FactStatus.or_eq_established_iff, FactStatus.or_eq_negated_iff]
+
+/-- 同一次待遇变动。后三项分别核定基层法院是否已就此事及时向对应对象提出纠正意见。 -/
+@[legal_model] structure Art29Case where
+  duringParticipation : FactStatus
+  byEmployer : FactStatus
+  wagesBonusOrOtherBenefits : FactStatus
+  directDeduction : FactStatus
+  disguisedDeduction : FactStatus
+  toEmployer : FactStatus
+  toCompetentDepartment : FactStatus
+  toSuperiorDepartment : FactStatus
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29CaseModel : LegalModel (Art29Case → FactStatus × FactStatus) :=
+  (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 29) "2"
+    "人民陪审员所在单位违反前款规定的，基层人民法院应当及时向人民陪审员所在单位或者所在单位的主管部门、上级部门提出纠正意见。").literalModel
+    "第一项核查纠正义务是否产生，第二项核查是否未及时履行。"
+    "逐笔核查参审期间、所在单位和所列待遇。三个收件对象按择一理解。"
+    (fun i =>
+      let covered := i.byEmployer.and i.wagesBonusOrOtherBenefits
+      let direct := covered.and i.directDeduction
+      let disguised := covered.and i.disguisedDeduction
+      ((art29EmployerProtectionModel.expected i.duringParticipation direct disguised).2,
+       art29CorrectionOmissionModel.expected i.duringParticipation direct disguised
+         i.toEmployer i.toCompetentDepartment i.toSuperiorDepartment))
+    (methods := [.literal, .systematic])
+    (supporting := [.related (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 29) "1"
+      "人民陪审员参加审判活动期间，所在单位不得克扣或者变相克扣其工资、奖金及其他福利待遇。")
+      "前款限定克扣行为的主体、期间和待遇范围。"])
+    (externalFacts := ["奖金减少的原因、行为主体、待遇性质、参审期间及法院提出意见的对象和及时性均须另核。"])
+
+theorem art29_case_iff (i : Art29Case) :
+    let breach := (i.duringParticipation = .established ∧ i.byEmployer = .established ∧
+      i.wagesBonusOrOtherBenefits = .established) ∧
+      (i.directDeduction = .established ∨ i.disguisedDeduction = .established)
+    let excluded := (i.duringParticipation = .negated ∨ i.byEmployer = .negated ∨
+      i.wagesBonusOrOtherBenefits = .negated) ∨
+      (i.directDeduction = .negated ∧ i.disguisedDeduction = .negated)
+    ((art29CaseModel.expected i).1 = .established ↔ breach) ∧
+    ((art29CaseModel.expected i).1 = .negated ↔ excluded) ∧
+    ((art29CaseModel.expected i).2 = .established ↔ breach ∧
+      i.toEmployer = .negated ∧ i.toCompetentDepartment = .negated ∧
+      i.toSuperiorDepartment = .negated) ∧
+    ((art29CaseModel.expected i).2 = .negated ↔ excluded ∨
+      i.toEmployer = .established ∨ i.toCompetentDepartment = .established ∨
+      i.toSuperiorDepartment = .established) := by
+  simp [art29CaseModel, SourceText.literalModel, LegalModel.literal,
+    (art29_employer_protection_iff _ _ _).2.2, (art29_employer_protection_iff _ _ _).1,
+    (art29_employer_protection_iff _ _ _).2.1, (art29_correction_omission_iff _ _ _ _ _ _).1,
+    (art29_correction_omission_iff _ _ _ _ _ _).2,
+    FactStatus.and_eq_established_iff, FactStatus.and_eq_negated_iff, ← and_or_left, ← or_and_left, and_assoc, or_assoc]
+
+/-- 固定参审期间与奖金类型，分别改变克扣性质、行为主体和法院履行事实。 -/
+example :
+    let bonus : Art29Case := ⟨.established, .established, .established, .negated,
+      .established, .negated, .negated, .negated⟩
+    art29CaseModel.expected bonus = (.established, .established) ∧
+    art29CaseModel.expected { bonus with disguisedDeduction := .undetermined } =
+      (.undetermined, .undetermined) ∧
+    art29CaseModel.expected { bonus with byEmployer := .undetermined } =
+      (.undetermined, .undetermined) ∧
+    art29CaseModel.expected { bonus with byEmployer := .negated } = (.negated, .negated) ∧
+    art29CaseModel.expected { bonus with wagesBonusOrOtherBenefits := .negated } =
+      (.negated, .negated) ∧
+    art29CaseModel.expected { bonus with toSuperiorDepartment := .established } =
+      (.established, .negated) := by
+  decide
+
+/-- 变相扣奖无需先认定打击报复。仅知打击报复也不能补足第二款侵害事实。 -/
+theorem assessor_pay_and_retaliation_edges :
+    art28ConductModel.expected
+      ⟨.established, .negated, .negated, .negated, .negated⟩ = (.negated, .negated) ∧
+    (art29EmployerProtectionModel.expected .established .negated .established).2 = .established ∧
+    art29CorrectionOmissionModel.expected .undetermined .negated .established
+      .negated .negated .negated = .undetermined ∧
+    art29CorrectionOmissionModel.expected .established .negated .established
+      .negated .negated .negated = .established ∧
+    art29CorrectionOmissionModel.expected .established .negated .established
+      .negated .undetermined .negated = .undetermined ∧
+    art29CorrectionOmissionModel.expected .established .negated .established
+      .negated .established .negated = .negated ∧
+    art28ConductModel.expected
+      ⟨.established, .established, .undetermined, .negated, .negated⟩ =
+        (.established, .undetermined) ∧
+    art28ConductModel.expected
+      ⟨.established, .negated, .negated, .established, .negated⟩ =
+        (.negated, .established) := by
+  decide
+
+/-- 第29条第2款两种文义读法并列。仅比较未及时履行，不改变违禁和义务的触发。 -/
+@[legal_model] def art29RecipientReadingsModel : LegalModel (Art29Case → FactStatus × FactStatus) :=
+  (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 29) "2"
+    "人民陪审员所在单位违反前款规定的，基层人民法院应当及时向人民陪审员所在单位或者所在单位的主管部门、上级部门提出纠正意见。").literalModel
+    "两项分别按三者择一、向单位或分别向两个部门提出的读法核查遗漏。"
+    "比较顿号所列两部门各自足够或须一并通知的差异，均待法学复核。"
+    (fun i =>
+      let result := art29CaseModel.expected i
+      let both := i.toCompetentDepartment.and i.toSuperiorDepartment
+      (result.2, result.1.and (i.toEmployer.or both).not))
+    (supporting := art29CaseModel.reading.supporting)
+    (externalFacts := art29CaseModel.reading.externalFacts)
+
+theorem art29_recipient_readings (i : Art29Case) :
+    let duty := FactStatus.all [i.duringParticipation, i.byEmployer,
+      i.wagesBonusOrOtherBenefits, i.directDeduction.or i.disguisedDeduction]
+    art29RecipientReadingsModel.expected i =
+      (duty.and (i.toEmployer.or (i.toCompetentDepartment.or i.toSuperiorDepartment)).not,
+       duty.and (i.toEmployer.or (i.toCompetentDepartment.and i.toSuperiorDepartment)).not) := by
+  have h : (art29CaseModel.expected i).1 = FactStatus.all [i.duringParticipation,
+      i.byEmployer, i.wagesBonusOrOtherBenefits, i.directDeduction.or i.disguisedDeduction] := by
+    rcases i with ⟨d, b, w, x, y, e, c, s⟩
+    cases d <;> cases b <;> cases w <;> cases x <;> cases y <;> rfl
+  dsimp only
+  rw [← h]
+  rfl
+
+theorem art29_recipient_difference :
+    Interpretation.DisagreeOn (fun i : Art29Case => i.byEmployer = .established)
+      (fun i => (art29RecipientReadingsModel.expected i).1 = .established)
+      (fun i => (art29RecipientReadingsModel.expected i).2 = .established) := by
+  exact ⟨⟨.established, .established, .established, .negated, .established,
+    .negated, .established, .negated⟩, rfl, Or.inr ⟨rfl, by decide⟩⟩
+
 /-- 第 30 条：人民法院按实际工作日给予补助（第 1 款）及对参审支出的交通、就餐等费用给予补助（第 2 款）。 -/
 @[legal_model] def art30AllowanceAndExpenseModel :
     LegalModel (FactStatus → Nat → FactStatus → FactStatus × FactStatus) :=
   (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 30) "1"
     "人民陪审员参加审判活动期间，由人民法院依照有关规定按实际工作日给予补助。").literalModel
     "第一项判断参审期间且实际工作日大于 0 时触发按实际工作日补助；第二项判断因参审支出交通、就餐等费用时触发费用补助。"
-    "两类补助标准均依第31条具体办法另核。"
+    "第二款单独核对因参审支出的费用，不另限支出时点或工作日数。两类补助标准另核。"
     (fun duringTrial actualWorkDays incurredTravelOrMeal =>
       let hasWorkDays := FactStatus.ofBool (decide (0 < actualWorkDays))
-      (duringTrial.and hasWorkDays, duringTrial.and incurredTravelOrMeal))
+      (duringTrial.and hasWorkDays, incurredTravelOrMeal))
     (methods := [.literal, .systematic])
     (supporting :=
       [.related (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 30) "2"
         "人民陪审员因参加审判活动而支出的交通、就餐等费用，由人民法院依照有关规定给予补助。") "第30条第2款规定交通、就餐等费用补助。"])
     (externalFacts := ["是否参审期间、实际参审工作日数及是否因参审支出交通就餐等费用。"])
 
+/-- 两款分开核验。零工作日只排除按日补助，费用事实的三态原样保留。 -/
+theorem art30_subsidy_status (d : FactStatus) (days : Nat) (exp : FactStatus) :
+    art30AllowanceAndExpenseModel.expected d days exp =
+      (if days = 0 then .negated else d, exp) := by
+  cases days <;> cases d <;> rfl
+
 theorem art30_allowance_and_expense_iff (d : FactStatus) (days : Nat) (exp : FactStatus) :
     ((art30AllowanceAndExpenseModel.expected d days exp).1 = .established ↔
       d = .established ∧ 0 < days) ∧
     ((art30AllowanceAndExpenseModel.expected d days exp).2 = .established ↔
-      d = .established ∧ exp = .established) ∧
+      exp = .established) ∧
     (art30AllowanceAndExpenseModel.expected d 0 exp).1 = .negated := by
-  by_cases h : 0 < days
-  · cases d <;> cases exp <;> simp [art30AllowanceAndExpenseModel, SourceText.literalModel,
-      LegalModel.literal, h, FactStatus.ofBool, FactStatus.and]
-  · cases d <;> cases exp <;> simp [art30AllowanceAndExpenseModel, SourceText.literalModel,
-      LegalModel.literal, h, FactStatus.ofBool, FactStatus.and]
+  rw [art30_subsidy_status, art30_subsidy_status]
+  cases days <;> simp
+
+example :
+    art30AllowanceAndExpenseModel.expected .negated 0 .established = (.negated, .established) ∧
+    art30AllowanceAndExpenseModel.expected .undetermined 1 .established = (.undetermined, .established) ∧
+    art30AllowanceAndExpenseModel.expected .established 1 .undetermined = (.established, .undetermined) ∧
+    art30AllowanceAndExpenseModel.expected .established 1 .negated = (.established, .negated) := by
+  decide
 
 /-- 第 31 条：补助与必需开支列入业务经费由相应政府财政保障，及最高法、司法部会同财政部制定具体办法。 -/
 @[legal_model] def art31FundingAndRulesModel :
@@ -511,6 +713,7 @@ theorem art32_in_force_iff (d : Ymd) (hv : d.valid = true) :
   | art26p1CommendGap
   | art28p1Security
   | art28p1NoRetaliate
+  -- 保留原构造子名，第二款现由 nvArt28p2Projection 核验。
   | art28p2LiabilityGap
   | art29p1NoDeduct
   | art29p2Correction
@@ -832,12 +1035,12 @@ theorem art32_in_force_iff (d : Ymd) (hv : d.valid = true) :
     "对于在审判工作中有显著成绩或者有其他突出事迹的人民陪审员，依照有关规定给予表彰和奖励"
     [.art26p1CommendGap]
 
--- 第28条（第1款两句正常核验；第2款 `i_41[0]` 将被动追责对象置入 `who`，诚实保留无投影原文映射）
+-- 第28条第2款的处罚关系以被追责的侵害人为主体。
 @[legal_model] def nvArt28p1aModel : LegalModel (List RightsGuaranteeNormClause) :=
   (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 28) "1"
     "人民陪审员的人身和住所安全受法律保护。").literalModel
     "人民陪审员的人身和住所安全受法律保护。"
-    "仅核对第28条第1款第一句，规则见 `art28SecurityAndLiabilityModel`。"
+    "仅核对本人安全保护。打击报复禁令及追责条件另见 `art28ConductModel`。"
     [.art28p1Security]
 
 @[legal_model] def nvArt28p1aMapping : EnumerationMapping nvArt28p1aModel :=
@@ -851,7 +1054,7 @@ theorem art32_in_force_iff (d : Ymd) (hv : d.valid = true) :
   (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 28) "1"
     "任何单位和个人不得对人民陪审员及其近亲属打击报复。").literalModel
     "任何单位和个人不得对人民陪审员及其近亲属打击报复。"
-    "仅核对第28条第1款第二句，规则见 `art28SecurityAndLiabilityModel`。"
+    "仅核对第28条第1款第二句，规则见 `art28ConductModel`。"
     [.art28p1NoRetaliate]
 
 @[legal_model] def nvArt28p1bMapping : EnumerationMapping nvArt28p1bModel :=
@@ -865,13 +1068,20 @@ theorem art32_in_force_iff (d : Ymd) (hv : d.valid = true) :
   (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 28) "2"
     "对报复陷害、侮辱诽谤、暴力侵害人民陪审员及其近亲属的，依法追究法律责任。").literalModel
     "对三类侵害人民陪审员及其近亲属的行为依法追究法律责任。"
-    "上游抽取记录 `i_41[0]` 将“对……”被动追责对象置入 `who`，此处保留原文字符映射而不构造误导性投影；规则见 `art28SecurityAndLiabilityModel`。"
+    "处罚关系中的主体是被追责的侵害人，未指定追责机关。三类行为的析取见 art28ConductModel。"
     [.art28p2LiabilityGap]
 
 @[legal_model] def nvArt28p2Mapping : EnumerationMapping nvArt28p2Model :=
   nvArt28p2Model.mapSingleExplicit
     "对报复陷害、侮辱诽谤、暴力侵害人民陪审员及其近亲属的，依法追究法律责任"
     [.art28p2LiabilityGap]
+
+@[norm_projection] def nvArt28p2Projection : EnumerationProjection nvArt28p2Model :=
+  nvArt28p2Mapping.subject .penalty "依法追究法律责任"
+    (decode := nvArt28p2Mapping.decodeExact
+      "报复陷害、侮辱诽谤、暴力侵害人民陪审员及其近亲属的"
+      "对报复陷害、侮辱诽谤、暴力侵害人民陪审员及其近亲属的，依法追究法律责任")
+    (prerequisites := ["对人民陪审员及其近亲属实施报复陷害、侮辱诽谤、暴力侵害"])
 
 -- 第29条
 @[legal_model] def nvArt29p1Model : LegalModel (List RightsGuaranteeNormClause) :=
@@ -898,7 +1108,7 @@ theorem art32_in_force_iff (d : Ymd) (hv : d.valid = true) :
   (SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 29) "2"
     "人民陪审员所在单位违反前款规定的，基层人民法院应当及时向人民陪审员所在单位或者所在单位的主管部门、上级部门提出纠正意见。").literalModel
     "所在单位违反前款规定时基层法院应当及时提出纠正意见。"
-    "仅核对第29条第2款，规则见 `art29EmployerProtectionModel`。"
+    "逐笔核对义务触发及未及时履行见 `art29CaseModel`。"
     [.art29p2Correction]
 
 @[legal_model] def nvArt29p2Mapping : EnumerationMapping nvArt29p2Model :=

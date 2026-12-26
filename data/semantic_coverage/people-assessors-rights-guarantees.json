@@ -69,6 +69,12 @@
     "law_id": "cn_02_044",
     "article": "28",
     "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees.art28_conduct_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees",
     "theorem": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees.art28_security_and_liability_iff"
   },
   {
@@ -79,9 +85,45 @@
   },
   {
     "law_id": "cn_02_044",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees.art29_correction_omission_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees.art29_case_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees.assessor_pay_and_retaliation_edges"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees.art29_recipient_readings"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees.art29_recipient_difference"
+  },
+  {
+    "law_id": "cn_02_044",
     "article": "30",
     "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees",
     "theorem": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees.art30_allowance_and_expense_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees.art30_subsidy_status"
   },
   {
     "law_id": "cn_02_044",

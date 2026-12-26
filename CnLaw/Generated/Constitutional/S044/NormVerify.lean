@@ -410,6 +410,14 @@ def NormSemanticsPilot.snapshot_cn_02_044 : CnLawNormVerify.Snapshot :=
     CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees.nvArt18p1Projection
     NormSemanticsPilot.snapshot_cn_02_044)
 
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees","key":["cn_02_044","2018-04-27",28,0,"2","对报复陷害、侮辱诽谤、暴力侵害人民陪审员及其近亲属的，依法追究法律责任。","List CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees.RightsGuaranteeNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees.nvArt28p2Model
+    CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees.nvArt28p2Projection
+    NormSemanticsPilot.snapshot_cn_02_044)
+
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees","key":["cn_02_044","2018-04-27",31,0,"1","具体办法由最高人民法院、国务院司法行政部门会同国务院财政部门制定。","List CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees.RightsGuaranteeNormClause","enumeration"]}
 
 #guard (fun results : List Bool => !results.isEmpty && results.all id)
