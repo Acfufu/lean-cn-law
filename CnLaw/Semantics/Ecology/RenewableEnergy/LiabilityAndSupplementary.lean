@@ -1,3 +1,4 @@
+import CnLaw.Findings.NationalAudit.Ecological
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
@@ -92,7 +93,7 @@ theorem art28_official_liability_iff (c : OfficialLiabilityCase) :
   fineWithinOneTimesCap : FactStatus
   deriving DecidableEq, Repr
 
-/-- 忠实按第 29 至 31 条文义计算：赔偿责任与限期改正以违法并造成经济损失（且损失额大于零或已核定造成损失）为前提；
+/-- 忠实按第 29 至 31 条文义计算：赔偿责任与限期改正以违法并造成经济损失（损失事实与数额分列）为前提；
 拒不改正时处经济损失额一倍以下罚款（`proposedFineFen ≤ economicLossFen`）。当 `economicLossFen = 0` 时，任何正数罚款均超法定上限。 -/
 @[legal_model] def evaluateEconomicLossPenalty
     (c : EconomicLossPenaltyCase) : EconomicLossPenaltyOutcome :=
@@ -184,7 +185,11 @@ theorem art31_petroleum_penalty_iff (c : EconomicLossPenaltyCase) :
 theorem art29_to_31_zero_loss_rejects_positive_fine (c : EconomicLossPenaltyCase)
     (hZero : c.economicLossFen = 0) (hPos : 0 < c.proposedFineFen) :
     (evaluateEconomicLossPenalty c).fineWithinOneTimesCap = .negated := by
-  have hNotLe : ¬(c.proposedFineFen ≤ c.economicLossFen) := by omega
+  -- 仅复用审计中的数额上限，不由金额倒推损失事实。
+  have hNotLe : ¬(c.proposedFineFen ≤ c.economicLossFen) := by
+    rw [hZero]
+    exact (CnLaw.Findings.NationalAudit.Ecological.renewableEnergy_art29_to_31_zero_loss_collapse
+      c.proposedFineFen hPos).2
   simp [evaluateEconomicLossPenalty, hNotLe, FactStatus.ofBool, FactStatus.and_negated]
 
 /-! ## 第八章：附则（第 32 至 33 条） -/
@@ -335,6 +340,17 @@ example :
 @[legal_model, legal_non_action] inductive LiabilitySupplementaryClause where
   | art28p1SubjectLead
   | art28p1SanctionStem
+  | gridPurchaseBreach
+  | networkAccessBreach
+  | petroleumInclusionBreach
+  | generatorLoss
+  | networkProducerLoss
+  | fuelProducerLoss
+  | compensation
+  | powerRegulatorOrder
+  | provincialEnergyOrder
+  | nationalOrProvincialEnergyOrder
+  | refusal
   | art29p1GridPenalty
   | art30p1GasHeatPenalty
   | art31p1PetroleumPenalty
@@ -379,23 +395,38 @@ example :
     (prerequisites := ["在可再生能源开发利用监督管理工作中违反本法规定", "有列举行为之一"])
     (territorialScope := some "行政处分或刑事责任")
 
+/-- 三条抽取记录共用简写格式。保留输入中的赔偿、机关和拒改文字，
+由本款词表补回省略部分。复原后须与引文逐字相同，再按六段解码。 -/
+@[legal_auxiliary "仅供第 29 至 31 条投影复用的简写还原与逐字校验，不作法律判断"]
+private def decodeLossPenalty {α : Type} {model : LegalModel (List α)}
+    (mapping : LegalModel.EnumerationMapping model) (text : String) : Option (List α) := do
+  let [breach, loss, compensation, order, refusal, fine] := mapping.entries.map Prod.fst
+    | none
+  let stem ← text.dropSuffix? "处以罚款"
+  let restored := breach ++ loss ++ "应当" ++ stem.toString ++ fine
+  guard (restored == model.reading.source.quotation)
+  mapping.decodeChain [breach, loss, compensation, order, refusal] restored
+
 @[legal_model] def art29p1Model : LegalModel (List LiabilitySupplementaryClause) :=
   (LawSource.SourceText.inEdition ⟨"cn_07_014", "2009-12-26"⟩ (.ordinary 29) "1"
     "违反本法第十四条规定，电网企业未按照规定完成收购可再生能源电量，造成可再生能源发电企业经济损失的，应当承担赔偿责任，并由国家电力监管机构责令限期改正；拒不改正的，处以可再生能源发电企业经济损失额一倍以下的罚款。").literalModel
     "第 29 条规定电网企业未按规定完成收购造成经济损失的赔偿、限期改正与拒不改正一倍以下罚款。"
     "仅核对第 29 条第 1 款规范。"
-    [.art29p1GridPenalty]
+    [.gridPurchaseBreach, .generatorLoss, .compensation,
+     .powerRegulatorOrder, .refusal, .art29p1GridPenalty]
 
 @[legal_model] def art29p1Mapping : LegalModel.EnumerationMapping art29p1Model :=
-  art29p1Model.mapSingleExplicit
-    "违反本法第十四条规定，电网企业未按照规定完成收购可再生能源电量，造成可再生能源发电企业经济损失的，应当承担赔偿责任，并由国家电力监管机构责令限期改正；拒不改正的，处以可再生能源发电企业经济损失额一倍以下的罚款。"
-    [.art29p1GridPenalty]
+  art29p1Model.mapAtoms [
+    ("违反本法第十四条规定，电网企业未按照规定完成收购可再生能源电量，", .gridPurchaseBreach),
+    ("造成可再生能源发电企业经济损失的，", .generatorLoss),
+    ("应当承担赔偿责任，", .compensation),
+    ("并由国家电力监管机构责令限期改正；", .powerRegulatorOrder),
+    ("拒不改正的，", .refusal),
+    ("处以可再生能源发电企业经济损失额一倍以下的罚款。", .art29p1GridPenalty)]
 
 @[norm_projection] def art29p1Projection : LegalModel.EnumerationProjection art29p1Model :=
   art29p1Mapping.statement .penalty "电网企业"
-    (decode := art29p1Mapping.decodeExact
-      "承担赔偿责任，并由国家电力监管机构责令限期改正；拒不改正的，处以罚款"
-      "违反本法第十四条规定，电网企业未按照规定完成收购可再生能源电量，造成可再生能源发电企业经济损失的，应当承担赔偿责任，并由国家电力监管机构责令限期改正；拒不改正的，处以可再生能源发电企业经济损失额一倍以下的罚款。")
+    (decode := decodeLossPenalty art29p1Mapping)
     (prerequisites := ["违反本法第十四条规定", "未按照规定完成收购可再生能源电量", "造成可再生能源发电企业经济损失"])
     (territorialScope := some "赔偿责任及罚款")
     (proceduralTiming := some "拒不改正时处以罚款")
@@ -406,18 +437,21 @@ example :
     "违反本法第十六条第二款规定，经营燃气管网、热力管网的企业不准许符合入网技术标准的燃气、热力入网，造成燃气、热力生产企业经济损失的，应当承担赔偿责任，并由省级人民政府管理能源工作的部门责令限期改正；拒不改正的，处以燃气、热力生产企业经济损失额一倍以下的罚款。").literalModel
     "第 30 条规定燃气管网、热力管网经营企业拒收达标燃气热力造成经济损失的赔偿、限期改正与拒不改正一倍以下罚款。"
     "仅核对第 30 条第 1 款规范。"
-    [.art30p1GasHeatPenalty]
+    [.networkAccessBreach, .networkProducerLoss, .compensation,
+     .provincialEnergyOrder, .refusal, .art30p1GasHeatPenalty]
 
 @[legal_model] def art30p1Mapping : LegalModel.EnumerationMapping art30p1Model :=
-  art30p1Model.mapSingleExplicit
-    "违反本法第十六条第二款规定，经营燃气管网、热力管网的企业不准许符合入网技术标准的燃气、热力入网，造成燃气、热力生产企业经济损失的，应当承担赔偿责任，并由省级人民政府管理能源工作的部门责令限期改正；拒不改正的，处以燃气、热力生产企业经济损失额一倍以下的罚款。"
-    [.art30p1GasHeatPenalty]
+  art30p1Model.mapAtoms [
+    ("违反本法第十六条第二款规定，经营燃气管网、热力管网的企业不准许符合入网技术标准的燃气、热力入网，", .networkAccessBreach),
+    ("造成燃气、热力生产企业经济损失的，", .networkProducerLoss),
+    ("应当承担赔偿责任，", .compensation),
+    ("并由省级人民政府管理能源工作的部门责令限期改正；", .provincialEnergyOrder),
+    ("拒不改正的，", .refusal),
+    ("处以燃气、热力生产企业经济损失额一倍以下的罚款。", .art30p1GasHeatPenalty)]
 
 @[norm_projection] def art30p1Projection : LegalModel.EnumerationProjection art30p1Model :=
   art30p1Mapping.statement .penalty "经营燃气管网、热力管网的企业"
-    (decode := art30p1Mapping.decodeExact
-      "承担赔偿责任，并由省级人民政府管理能源工作的部门责令限期改正；拒不改正的，处以罚款"
-      "违反本法第十六条第二款规定，经营燃气管网、热力管网的企业不准许符合入网技术标准的燃气、热力入网，造成燃气、热力生产企业经济损失的，应当承担赔偿责任，并由省级人民政府管理能源工作的部门责令限期改正；拒不改正的，处以燃气、热力生产企业经济损失额一倍以下的罚款。")
+    (decode := decodeLossPenalty art30p1Mapping)
     (prerequisites := ["违反本法第十六条第二款规定", "不准许符合入网技术标准的燃气、热力入网", "造成燃气、热力生产企业经济损失"])
     (territorialScope := some "赔偿责任及罚款")
     (proceduralTiming := some "拒不改正时处以罚款")
@@ -428,18 +462,21 @@ example :
     "违反本法第十六条第三款规定，石油销售企业未按照规定将符合国家标准的生物液体燃料纳入其燃料销售体系，造成生物液体燃料生产企业经济损失的，应当承担赔偿责任，并由国务院能源主管部门或者省级人民政府管理能源工作的部门责令限期改正；拒不改正的，处以生物液体燃料生产企业经济损失额一倍以下的罚款。").literalModel
     "第 31 条规定石油销售企业未纳入达标生物液体燃料造成经济损失的赔偿、限期改正与拒不改正一倍以下罚款。"
     "仅核对第 31 条第 1 款规范。"
-    [.art31p1PetroleumPenalty]
+    [.petroleumInclusionBreach, .fuelProducerLoss, .compensation,
+     .nationalOrProvincialEnergyOrder, .refusal, .art31p1PetroleumPenalty]
 
 @[legal_model] def art31p1Mapping : LegalModel.EnumerationMapping art31p1Model :=
-  art31p1Model.mapSingleExplicit
-    "违反本法第十六条第三款规定，石油销售企业未按照规定将符合国家标准的生物液体燃料纳入其燃料销售体系，造成生物液体燃料生产企业经济损失的，应当承担赔偿责任，并由国务院能源主管部门或者省级人民政府管理能源工作的部门责令限期改正；拒不改正的，处以生物液体燃料生产企业经济损失额一倍以下的罚款。"
-    [.art31p1PetroleumPenalty]
+  art31p1Model.mapAtoms [
+    ("违反本法第十六条第三款规定，石油销售企业未按照规定将符合国家标准的生物液体燃料纳入其燃料销售体系，", .petroleumInclusionBreach),
+    ("造成生物液体燃料生产企业经济损失的，", .fuelProducerLoss),
+    ("应当承担赔偿责任，", .compensation),
+    ("并由国务院能源主管部门或者省级人民政府管理能源工作的部门责令限期改正；", .nationalOrProvincialEnergyOrder),
+    ("拒不改正的，", .refusal),
+    ("处以生物液体燃料生产企业经济损失额一倍以下的罚款。", .art31p1PetroleumPenalty)]
 
 @[norm_projection] def art31p1Projection : LegalModel.EnumerationProjection art31p1Model :=
   art31p1Mapping.statement .penalty "石油销售企业"
-    (decode := art31p1Mapping.decodeExact
-      "承担赔偿责任，并由国务院能源主管部门或者省级人民政府管理能源工作的部门责令限期改正；拒不改正的，处以罚款"
-      "违反本法第十六条第三款规定，石油销售企业未按照规定将符合国家标准的生物液体燃料纳入其燃料销售体系，造成生物液体燃料生产企业经济损失的，应当承担赔偿责任，并由国务院能源主管部门或者省级人民政府管理能源工作的部门责令限期改正；拒不改正的，处以生物液体燃料生产企业经济损失额一倍以下的罚款。")
+    (decode := decodeLossPenalty art31p1Mapping)
     (prerequisites := ["违反本法第十六条第三款规定", "未按照规定将符合国家标准的生物液体燃料纳入其燃料销售体系", "造成生物液体燃料生产企业经济损失"])
     (territorialScope := some "赔偿责任及罚款")
     (proceduralTiming := some "拒不改正时处以罚款")
@@ -549,5 +586,152 @@ example :
       "自2006年1月1日起施行"
       "本法自2006年1月1日起施行。")
     (proceduralTiming := some "2006年1月1日")
+
+/-! ## 第 29 至 31 条：对指定机关审查责令限期改正的依据
+
+只问本条是否列明该机关并已触发改正义务。拒改事实针对依法作出的命令另核，
+不能因正在查询另一机关就否定赔偿或罚款。机关名称按修正文本，机构承继另核。
+-/
+
+@[legal_model] structure OrderIssuerFacts where
+  nationalPowerRegulator : FactStatus
+  stateCouncilEnergyDepartment : FactStatus
+  provincialEnergyDepartment : FactStatus
+
+/-- 由已映射的改正分句选择机关。第 31 条两种资格择一即足。 -/
+@[legal_model] def listedIssuer (clauses : List LiabilitySupplementaryClause)
+    (issuer : OrderIssuerFacts) : FactStatus :=
+  if .powerRegulatorOrder ∈ clauses then issuer.nationalPowerRegulator
+  else if .provincialEnergyOrder ∈ clauses then issuer.provincialEnergyDepartment
+  else if .nationalOrProvincialEnergyOrder ∈ clauses then
+    issuer.stateCouncilEnergyDepartment.or issuer.provincialEnergyDepartment
+  else .negated
+
+@[legal_model] def art29OrderRule :
+    LegalModel (EconomicLossPenaltyCase → OrderIssuerFacts → FactStatus) :=
+  LegalModel.literal art29GridPenaltyRule.reading.source
+    "第 29 条责令限期改正须满足本条赔偿与改正的共同要件，且所查机关在本条列明范围内。"
+    "仅判断本条列名及触发条件，不推定已经发令或确定罚款机关。"
+    (fun c i => (art29GridPenaltyRule.expected c).compensationAndRectificationOrder.and
+      (listedIssuer art29p1Model.expected i))
+    (externalFacts := ["企业身份、对应违法行为与相应生产企业经济损失的因果事实、所查机关的法定身份。"])
+
+theorem art29_order_status (c : EconomicLossPenaltyCase) (i : OrderIssuerFacts) :
+    art29OrderRule.expected c i =
+      (c.isObligatedEnterprise.and (c.breachedStatutoryDuty.and c.causedEconomicLoss)).and
+        i.nationalPowerRegulator := by
+  rfl
+
+@[legal_model] def art30OrderRule :
+    LegalModel (EconomicLossPenaltyCase → OrderIssuerFacts → FactStatus) :=
+  LegalModel.literal art30NetworkPenaltyRule.reading.source
+    "第 30 条责令限期改正须满足本条赔偿与改正的共同要件，且所查机关在本条列明范围内。"
+    "仅判断本条列名及触发条件，不推定已经发令或确定罚款机关。"
+    (fun c i => (art30NetworkPenaltyRule.expected c).compensationAndRectificationOrder.and
+      (listedIssuer art30p1Model.expected i))
+    (externalFacts := ["企业身份、对应违法行为与相应生产企业经济损失的因果事实、所查机关的法定身份。"])
+
+theorem art30_order_status (c : EconomicLossPenaltyCase) (i : OrderIssuerFacts) :
+    art30OrderRule.expected c i =
+      (c.isObligatedEnterprise.and (c.breachedStatutoryDuty.and c.causedEconomicLoss)).and
+        i.provincialEnergyDepartment := by
+  rfl
+
+@[legal_model] def art31OrderRule :
+    LegalModel (EconomicLossPenaltyCase → OrderIssuerFacts → FactStatus) :=
+  LegalModel.literal art31PetroleumPenaltyRule.reading.source
+    "第 31 条责令限期改正须满足本条赔偿与改正的共同要件，且所查机关在本条列明范围内。"
+    "仅判断本条列名及触发条件，不推定已经发令或确定罚款机关。"
+    (fun c i => (art31PetroleumPenaltyRule.expected c).compensationAndRectificationOrder.and
+      (listedIssuer art31p1Model.expected i))
+    (externalFacts := ["企业身份、对应违法行为与相应生产企业经济损失的因果事实、所查机关的法定身份。"])
+
+theorem art31_order_status (c : EconomicLossPenaltyCase) (i : OrderIssuerFacts) :
+    art31OrderRule.expected c i =
+      (c.isObligatedEnterprise.and (c.breachedStatutoryDuty.and c.causedEconomicLoss)).and
+        (i.stateCouncilEnergyDepartment.or i.provincialEnergyDepartment) := by
+  rfl
+
+/-- 同一候选机关在两条下的差别，即使省级身份待核，中央资格也足以满足第 31 条。 -/
+theorem art30_art31_order_separation (c : EconomicLossPenaltyCase)
+    (h₁ : c.isObligatedEnterprise = .established)
+    (h₂ : c.breachedStatutoryDuty = .established)
+    (h₃ : c.causedEconomicLoss = .established)
+    (power province : FactStatus) :
+    art30OrderRule.expected c ⟨power, .established, province⟩ = province ∧
+    art31OrderRule.expected c ⟨power, .established, province⟩ = .established := by
+  rw [art30_order_status, art31_order_status, h₁, h₂, h₃]
+  cases province <;> constructor <;> rfl
+
+/-- 拒改及限额结论逐一刻画否定分支，与肯定判据合用保留待核。 -/
+theorem art29_to_31_fine_negative_iff (c : EconomicLossPenaltyCase) :
+    ((evaluateEconomicLossPenalty c).fineTriggered = .negated ↔
+      c.isObligatedEnterprise = .negated ∨ c.breachedStatutoryDuty = .negated ∨
+      c.causedEconomicLoss = .negated ∨ c.refusedToRectify = .negated) ∧
+    ((evaluateEconomicLossPenalty c).fineWithinOneTimesCap = .negated ↔
+      c.isObligatedEnterprise = .negated ∨ c.breachedStatutoryDuty = .negated ∨
+      c.causedEconomicLoss = .negated ∨ c.refusedToRectify = .negated ∨
+      c.economicLossFen < c.proposedFineFen) := by
+  by_cases h : c.proposedFineFen ≤ c.economicLossFen
+  · simp [evaluateEconomicLossPenalty, FactStatus.and_eq_negated_iff, FactStatus.ofBool,
+      h, Nat.not_lt_of_ge h, or_assoc]
+  · simp [evaluateEconomicLossPenalty, FactStatus.and_eq_negated_iff, FactStatus.ofBool,
+      h, Nat.lt_of_not_ge h, or_assoc]
+
+/-- 即使拒改待核，超出一分仍排除。等额时完整保留拒改状态。 -/
+theorem art29_to_31_one_fen_boundary (c : EconomicLossPenaltyCase)
+    (enterprise : c.isObligatedEnterprise = .established)
+    (breach : c.breachedStatutoryDuty = .established)
+    (loss : c.causedEconomicLoss = .established) :
+    (evaluateEconomicLossPenalty { c with proposedFineFen := c.economicLossFen }).fineWithinOneTimesCap =
+      c.refusedToRectify ∧
+    (evaluateEconomicLossPenalty { c with proposedFineFen := c.economicLossFen + 1 }).fineWithinOneTimesCap =
+      .negated := by
+  have over : ¬ (c.economicLossFen + 1 ≤ c.economicLossFen) :=
+    Nat.not_le_of_lt (Nat.lt_succ_self _)
+  simp [evaluateEconomicLossPenalty, enterprise, breach, loss, over, FactStatus.ofBool,
+    FactStatus.established_and, FactStatus.and_established, FactStatus.and_negated]
+
+/-- 存在不超限的正额方案恰需共同要件、拒改及正损失额。不指定实际罚额。 -/
+theorem art29_to_31_positive_fine_exists (c : EconomicLossPenaltyCase) :
+    (∃ amountFen : Nat, 0 < amountFen ∧
+      (evaluateEconomicLossPenalty { c with proposedFineFen := amountFen }).fineWithinOneTimesCap =
+        .established) ↔
+      c.isObligatedEnterprise = .established ∧ c.breachedStatutoryDuty = .established ∧
+      c.causedEconomicLoss = .established ∧ c.refusedToRectify = .established ∧
+      0 < c.economicLossFen := by
+  constructor
+  · rintro ⟨a, ha, cap⟩
+    obtain ⟨fine, le⟩ := (art29_to_31_penalty_iff { c with proposedFineFen := a }).2.2.2.mp cap
+    simp only [evaluateEconomicLossPenalty, FactStatus.and_eq_established_iff] at fine
+    exact ⟨fine.1.1, fine.1.2.1, fine.1.2.2, fine.2, Nat.lt_of_lt_of_le ha le⟩
+  · rintro ⟨enterprise, breach, loss, refusal, pos⟩
+    exact ⟨c.economicLossFen, pos,
+      (art29_to_31_one_fen_boundary c enterprise breach loss).1.trans refusal⟩
+
+example :
+    let c : EconomicLossPenaltyCase :=
+      ⟨.established, .established, .established, 1, .undetermined, 1⟩
+    let i : OrderIssuerFacts := ⟨.negated, .established, .undetermined⟩
+    art29OrderRule.expected c i = .negated ∧
+    art30OrderRule.expected c i = .undetermined ∧
+    art31OrderRule.expected c i = .established ∧
+    (evaluateEconomicLossPenalty c).fineWithinOneTimesCap = .undetermined ∧
+    (evaluateEconomicLossPenalty { c with proposedFineFen := 2 }).fineWithinOneTimesCap =
+      .negated := by decide
+
+example :
+    let c : EconomicLossPenaltyCase :=
+      ⟨.established, .established, .negated, 0, .established, 0⟩
+    art30OrderRule.expected c ⟨.negated, .negated, .established⟩ = .negated ∧
+    (evaluateEconomicLossPenalty c).fineTriggered = .negated := by decide
+
+-- 零额上限排除正数方案，不能据此把损失事实待核改成否定。
+example :
+    let c : EconomicLossPenaltyCase :=
+      ⟨.established, .established, .undetermined, 0, .established, 1⟩
+    art30OrderRule.expected c ⟨.negated, .negated, .established⟩ = .undetermined ∧
+    (evaluateEconomicLossPenalty c).fineTriggered = .undetermined ∧
+    (evaluateEconomicLossPenalty c).fineWithinOneTimesCap = .negated := by decide
 
 end CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary

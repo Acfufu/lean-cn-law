@@ -2,13 +2,38 @@
 
 ## 可再生能源法 · 法律责任与附则（第 28 至 33 条）
 
-[《中华人民共和国可再生能源法》](https://www.nea.gov.cn/2011-11/21/c_131260380.htm)（`cn_07_014`）2009-12-26 修正，[修改决定](https://www.hlj.gov.cn/hlj/c108203/201101/c00_30643542.shtml)自 2010-04-01 施行。模块 [`CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary`](../../../CnLaw/Semantics/Ecology/RenewableEnergy/LiabilityAndSupplementary.lean)，命名空间 `CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary`。
+[《中华人民共和国可再生能源法》](https://www.nea.gov.cn/2011-11/21/c_131260380.htm)（`cn_07_014`）2009-12-26 修正，[修改决定](https://jjjcz.mee.gov.cn/djfg/gjflfg/fl/200912/t20091201_444406.html)自 2010-04-01 施行。模块 [`CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary`](../../../CnLaw/Semantics/Ecology/RenewableEnergy/LiabilityAndSupplementary.lean)，命名空间 `CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary`。
 
 | 条款 | 判断及公开定理 | 改变事实后的结果 |
 | --- | --- | --- |
 | 第 28 条 | `evaluateOfficialLiability` · `art28_official_liability_iff` | 能源管理部门及其他有关部门在监督管理工作中违反本法，存在不依法作出行政许可决定、发现违法行为不予查处或其他不依法履职行为之一，即触发责令改正与对责任人员给予行政处分；另须构成犯罪方触发刑事责任。 |
-| 第 29 至 31 条 | `evaluateEconomicLossPenalty` · `art29_to_31_penalty_iff`、`art29_grid_penalty_iff`、`art31_petroleum_penalty_iff`、`art29_to_31_zero_loss_rejects_positive_fine` | 电网企业（第 29 条）、燃气/热力管网经营企业（第 30 条）或石油销售企业（第 31 条）违反对应强制接收或纳入义务并造成经济损失的，承担赔偿责任并由对应监管机关责令限期改正；拒不改正的处经济损失额一倍以下罚款（1000 分损失下 1000 分合规、1001 分超限；损失额为 0 分时任何正数罚款均超限）。 |
+| 第 29 至 31 条 | `evaluateEconomicLossPenalty` · `art29_to_31_penalty_iff`、`art29_grid_penalty_iff`、`art31_petroleum_penalty_iff`、`art29_to_31_zero_loss_rejects_positive_fine` | 电网企业（第 29 条）、燃气/热力管网经营企业（第 30 条）或石油销售企业（第 31 条）违反对应强制接收或纳入义务并造成经济损失的，承担赔偿责任并由对应监管机关责令限期改正；拒不改正的处经济损失额一倍以下罚款（1000 分损失下 1000 分未超上限、1001 分超限；损失额为 0 分时任何正数罚款均超限）。 |
 | 第 32 条 | `art32DefinitionsRule` · `art32_definitions_iff` | 分别刻画生物质能、可再生能源独立电力系统、能源作物与生物液体燃料四项法定用语的构成要件。 |
 | 第 33 条 | `art33CalendarPhases` · `art33_calendar_partition_iff` | 校验公历日期合法性并互斥划分 2006 年 1 月 1 日前的未施行期、2006 年 1 月 1 日至 2010 年 3 月 31 日的原版施行期及 2010 年 4 月 1 日起的 2009 修正版施行期（非法日期如 2006 年 2 月 29 日一律拒绝）。 |
 
-本模块全部 6 条已完成逐条原文—规则机器核验（NormVerify）投影。上游抽取注记：第 28 条上游记录遗漏句首 53 字及第（一）至（三）项全部正文（共 94/171 实质字符未入引文），本模块对全条与三项列举建立完整逐字映射并仅对上游主干引文声明投影；第 28 至 31 条上游记录在范围字段填入责任类别标签；第 32 条五条记录均挂于父款路径而未拆分子项路径。
+本模块对六条中可对照的记录声明投影。上游抽取注记：第 28 条上游记录遗漏句首 53 字及第（一）至（三）项全部正文（共 94/171 实质字符未入引文），本模块对全条与三项列举建立完整逐字映射并仅对上游主干引文声明投影；第 28 至 31 条上游记录在范围字段填入责任类别标签；第 32 条五条记录均挂于父款路径而未拆分子项路径。
+
+### 谁能责令限期改正？
+
+三条各第 1 款均分为违反义务、特定生产企业受损、赔偿、限期改正、拒改和罚款六段。企业违反对应义务并造成指定生产企业经济损失后，再按修正文本核对所查机关。
+
+| 条号 | 公开定理 | 违法行为与受损主体 | 责令限期改正机关 |
+| --- | --- | --- | --- |
+| 第 29 条 | `art29_order_status` | 电网企业违反第 14 条未按规定完成可再生能源电量收购，致可再生能源发电企业受损 | 国家电力监管机构 |
+| 第 30 条 | `art30_order_status` | 管网经营企业违反第 16 条第 2 款拒绝利用生物质资源生产且符合城市管网入网技术标准的燃气、热力入网，致其生产企业受损 | 省级人民政府管理能源工作的部门 |
+| 第 31 条 | `art31_order_status` | 石油销售企业违反第 16 条第 3 款未按规定将符合国家标准的生物液体燃料纳入销售体系，致其生产企业受损 | 国务院能源主管部门或者省级人民政府管理能源工作的部门 |
+
+`art30_art31_order_separation` 证明，国务院能源主管部门身份已确认时，即使省级身份待核，第 31 条的机关条件也已满足，第 30 条仍须核实省级身份。是否实际发令、机构承继和罚款机关另核。
+
+`art29_to_31_fine_negative_iff` 与 `art29_to_31_positive_fine_exists` 区分拒改和数额审查。共同要件和拒改均已确认时，等额未超上限。共同要件成立而拒改待核时，拟罚额等于损失额仍待核，多一分即排除。存在不超限的正额方案，当且仅当责任要件和拒改均已确认且损失额为正。上限不决定实际罚额，也不能据此认定零元罚款合法。
+
+| 定理 | 检验边界 |
+| --- | --- |
+| `art30_art31_order_separation` | 中央能源主管部门身份已确认，省级身份待核 |
+| `art29_to_31_fine_negative_iff` | 任一必要条件被否定或拟罚额超限 |
+| `art29_to_31_one_fen_boundary` | 等额保留拒改状态，多一分即超限 |
+| `art29_to_31_positive_fine_exists` | 是否存在满足条件的正额方案 |
+
+金额按已知的非负整数分输入。损失额未知时不能以零代填，仍可单独核对赔偿和限期改正的要件。
+
+本模型复用全国审计的零额上限证明。损失事实待核时，金额为零仍保留待核。第 16 条第 3 款所指规定由国务院能源主管部门或者省级人民政府制定，第 31 条列明的省级发令机关是省级人民政府管理能源工作的部门。

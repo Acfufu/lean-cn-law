@@ -267,6 +267,12 @@
     "law_id": "cn_07_014",
     "article": "29",
     "module": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary.art29_order_status"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary",
     "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary.art29_grid_penalty_iff"
   },
   {
@@ -278,8 +284,20 @@
   {
     "law_id": "cn_07_014",
     "article": "30",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary.art30_order_status"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "30",
     "module": "CnLaw.Findings.NationalAudit.Ecological",
     "theorem": "CnLaw.Findings.NationalAudit.Ecological.renewableEnergy_art29_to_31_zero_loss_collapse"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "31",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary.art31_order_status"
   },
   {
     "law_id": "cn_07_014",
