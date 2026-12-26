@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_05_033",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight",
+    "theorem": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight.central_complete_iff"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight",
+    "theorem": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight.central_incomplete_iff"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight",
+    "theorem": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight.local_choice_boundary"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight",
+    "theorem": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight.fund_complete_iff"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight",
+    "theorem": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight.missing_component"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight",
+    "theorem": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight.both_complete_iff"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight",
+    "theorem": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight.both_incomplete_iff"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight",
+    "theorem": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight.review_complete_iff"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight",
+    "theorem": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight.review_incomplete_iff"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight",
+    "theorem": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight.investigate_iff"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight",
+    "theorem": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight.discipline_iff"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight",
+    "theorem": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight.unresolved_direct"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight",
+    "theorem": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight.criminal_boundary"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight",
+    "theorem": "CnLaw.Semantics.Economic.SMESupport.AssessmentOversight.consequences_negated_iff"
+  }
+]
