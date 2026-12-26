@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_06_029",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.duty_scope"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.duty_excluded"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.breach_iff"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.breach_excluded"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.order_iff"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.order_excluded"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.fine_iff"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.fine_excluded"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.admissible_iff"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.amount_pending"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.cent_edges"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.human_alternative"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.independent_ground"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.deadline_cases"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService",
+    "theorem": "CnLaw.Semantics.Social.AccessibilityOversight.TelecomService.both_measures"
+  }
+]
