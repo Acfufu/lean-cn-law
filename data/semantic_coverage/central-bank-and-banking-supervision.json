@@ -248,6 +248,18 @@
   {
     "law_id": "cn_05_023",
     "article": "42",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.CounterfeitReview",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.CounterfeitReview.art42_proposal_iff"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.CounterfeitReview",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.CounterfeitReview.art43_proposal_iff"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "42",
     "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
     "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art42_unwitting_transport_no_liability"
   },

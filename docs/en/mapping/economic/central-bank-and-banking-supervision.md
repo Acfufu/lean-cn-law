@@ -9,7 +9,7 @@ This topic completes formal coverage of all 86 previously uncovered articles acr
 
 ### Modules and Coverage Map
 
-#### 1. `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance` (`cn_05_023` Chapters 1, 2, and 8)
+#### 1. Module `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance` (`cn_05_023` Chapters 1, 2, and 8)
 
 | Articles | Modeled Rules and Key Boundaries | Public Proofs |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ This topic completes formal coverage of all 86 previously uncovered articles acr
 | 14–15 | Integrity duties and concurrent-office ban explicitly covering financial institutions, enterprises, and foundations; dual secrecy duties for state secrets and client/institution secrets. | `art14_foundation_moonlighting_prohibited`, `art14_concurrent_breach_iff`, `art15_secrecy_requires_both` |
 | 52–53 | Domestic banking and quasi-banking scope; temporal divergence between the unamended Art. 53 promulgation-date clause (1995-03-18) and the 2003 amendment effective date (2004-02-01). | `art52_domestic_required`, `art53_amendment_window_divergence` |
 
-#### 2. `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy` (`cn_05_023` Chapters 3–6)
+#### 2. Module `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy` (`cn_05_023` Chapters 3–6)
 
 | Articles | Modeled Rules and Key Boundaries | Public Proofs |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ This topic completes formal coverage of all 86 previously uncovered articles acr
 | 35–37 | Necessary financial/statistical report demands and inter-agency information sharing; unified national financial statistics; internal audit system. | `art35_reporting_and_sharing_bounds`, `art36_statistics_iff`, `art37_internal_audit_iff` |
 | 38–41 | Independent budget under MOF review and execution supervision; exact integer-fen surplus reserve/remittance conservation and central-fiscal loss coverage; dual audit and fiscal oversight; calendar-month engine (`TimePeriod`) proof that Art. 41's 3-month annual-report deadline is always March 31 of `y + 1` and that a 90-day approximation misclassifies leap-year March 31 filings as late. | `art38_budget_requires_mof_review_and_supervision`, `art39_surplus_conservation`, `art39_deficit_covered`, `art39_invalid_ratio_fails_closed`, `art40_oversight_requires_both_organs`, `art41_deadline_always_march31`, `art41_leap_year_day_approx_mismatch` |
 
-#### 3. `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability` (`cn_05_023` Chapter 7)
+#### 3. Module `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability` (`cn_05_023` Chapter 7)
 
 | Articles | Modeled Rules and Key Boundaries | Public Proofs |
 | --- | --- | --- |
@@ -39,7 +39,19 @@ This topic completes formal coverage of all 86 previously uncovered articles acr
 | 46–47 | Lex specialis priority and residual dual-track fines for all nine Art. 32(1) categories; preserves the 500,000-yuan adjacent-point cliff and universally locks both residual tiers across arbitrary conduct, gain, and crime flag (entity min/max, responsible-person 50k–500k range, confiscation flag, and criminal liability, explicitly verifying 600,000 yuan -> 600k–3.0M entity fine and ruling out capping the high tier at 2.5M); clarifies Art. 32 supervision does not conflict with Art. 30 lending bans; administrative litigation right. | `art46_lex_specialis_preempts_residual`, `art46_upper_bound_500k_cliff`, `art46_sub_500k_fivefold_exceeds_cap`, `art46SupervisoryPenalty_full_tiers`, `art46_600k_and_high_tier_uncapped_check`, `art32_art46_supervision_consistent_with_art30_ban`, `art47_litigation_right_iff` |
 | 48–51 | Insider and external-coercion liability (compensation triggered only by actual loss); proves Chapter 4's Art. 29 fiscal-overdraft/underwriting ban is omitted from the enumerated triggers of Arts. 48 and 49; criminal/disciplinary split for secrecy leaks and corruption/dereliction. | `art48_compensation_requires_loss`, `art49_coercion_requires_art30_breach`, `art50_criminal_and_discipline_split`, `art51_misconduct_split`, `ch4_art29_not_in_art48_or_art49_special_triggers` |
 
-#### 4. `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg` (`cn_05_035` Chapters 1, 2, and 6)
+#### 3.1 Module `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.CounterfeitReview` (`cn_05_023` Articles 42–43)
+
+The [amending decision and republished PBOC Law](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201710/t20171014_780674.html) give the amendment date of 2003-12-27 and effective date of 2004-02-01. Each article has one paragraph. The review uses the criminal and administrative routes in `PBOCLiability` and groups only conduct under one article with a common criminal assessment in each scenario. One reading requires knowledge only for possession and use. The other also requires knowledge at purchase. Each reading is evaluated separately.
+
+| Provision | Review of a proposed sanction | Theorems |
+|---|---|---|
+| 42(1) | Counterfeiting, alteration, sale or knowing transport each satisfies the conduct requirement. Once sale is established, knowledge during transport is immaterial. Unresolved criminal status can leave an otherwise in-range proposal open. | `art42_proposal_iff`, `art42_criminal_iff`, `art42_sale_crime_open`, `art42_transport_limits` |
+| 43(1) | Knowledge is assessed separately at purchase, possession and use. Later knowing possession suffices under both readings. If only purchase occurred and knowledge is uncertain, one reading can pass while the other remains open. | `art43_proposal_iff`, `art43_criminal_iff`, `art43_later_knowledge`, `art43_purchase_open` |
+| 42–43 | The police route requires noncriminal conduct. Both limits are inclusive. Exceeding either 15 days or 1,000,000 fen rules out the proposal. | `assess_consensus_iff`, `either_excess_excludes`, `penalty_decoding` |
+
+Supply a nonempty, exhaustive set of possible scenarios. Unanimous results determine acceptance or rejection under this screen. Mixed results remain open. Passing the two numerical checks at zero does not establish permission to waive either or both sanctions. Findings of fact, criminal classification, discretion and combined penalties remain outside the screen.
+
+#### 4. Module `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg` (`cn_05_035` Chapters 1, 2, and 6)
 
 | Articles | Modeled Rules and Key Boundaries | Public Proofs |
 | --- | --- | --- |
@@ -47,7 +59,7 @@ This topic completes formal coverage of all 86 previously uncovered articles acr
 | 8–14 | Dispatched office authorization limits; dual staff qualification (knowledge and experience); integrity and enterprise concurrent-office ban; dual secrecy and mandatory cross-border confidentiality arrangements; procedural transparency and accountability; local-government cooperation; audit/supervision oversight. | `art8_dispatched_office_cannot_exceed_authorization`, `art9_qualification_requires_both`, `art10_integrity_and_moonlighting_bounds`, `art11_cross_border_requires_secrecy_arrangement`, `art12_all_three_required`, `art13_cooperation_iff`, `art14_oversight_iff` |
 | 50–52 | Lex specialis deference for domestic policy banks/AMCs and three categories of foreign-funded banking entities; temporal divergence between unamended Art. 52 (2004-02-01) and the 2006 amendment effective date (2007-01-01). | `art50_lex_specialis_bounds`, `art51_foreign_lex_specialis_bounds`, `art52_2006_amendment_window_divergence` |
 
-#### 5. `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties` (`cn_05_035` Chapters 3–4 Uncovered Articles)
+#### 5. Module `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties` (`cn_05_035` Chapters 3–4 Uncovered Articles)
 
 | Articles | Modeled Rules and Key Boundaries | Public Proofs |
 | --- | --- | --- |
@@ -56,7 +68,7 @@ This topic completes formal coverage of all 86 previously uncovered articles acr
 | 28–32 | Two-tier emergency reporting escalation (plus cumulative vs alternative divergence on paired systemic-risk/social-stability triggers); multi-agency contingency planning; national banking statistics; self-regulatory organization oversight and charter filing; international exchanges. | `art28_emergency_trigger_dunhao_divergence`, `art28_tier2_requires_head_determination`, `art29_disposal_plan_requires_all_four`, `art30_statistics_iff`, `art31_sro_charter_filing_required`, `art32_international_exchange_iff` |
 | 33, 35–36 | Submission of financial reports, management materials, and CPA audit reports; supervisory interviews limited to directors and executives; four-category public disclosure mandate. | `art33_reporting_power_iff`, `art35_interview_requires_director_or_exec`, `art36_disclosure_requires_truthful_and_all_categories` |
 
-#### 6. `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability` (`cn_05_035` Chapter 5 and Cross-Law Proofs)
+#### 6. Module `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability` (`cn_05_035` Chapter 5 and Cross-Law Proofs)
 
 | Articles | Modeled Rules and Key Boundaries | Public Proofs |
 | --- | --- | --- |

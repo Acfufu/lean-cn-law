@@ -1,0 +1,11 @@
+{
+  "law": "cn_05_023",
+  "edition": "2003-12-27",
+  "models": [
+    "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.CounterfeitReview"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_05_023/source.json",
+    "file": "articles"
+  }
+}

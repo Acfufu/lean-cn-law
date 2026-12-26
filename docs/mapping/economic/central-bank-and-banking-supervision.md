@@ -9,7 +9,7 @@
 
 ### 模块索引与条款覆盖
 
-#### 1. `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance`（`cn_05_023` 第一、二、八章）
+#### 1. 模块 `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance`（`cn_05_023` 第一、二、八章）
 
 | 条款 | 建模核心与关键边界 | 公开证明 |
 | --- | --- | --- |
@@ -20,7 +20,7 @@
 | 14–15 | 勤勉廉洁及禁止在金融机构、企业、基金会兼职（明列基金会）；国家秘密与金融机构及当事人秘密双轨保密。 | `art14_foundation_moonlighting_prohibited`, `art14_concurrent_breach_iff`, `art15_secrecy_requires_both` |
 | 52–53 | 境内银行业金融机构及准用机构外延；第 53 条文本留存原法公布施行日（1995-03-18）与 2003 年修正施行日（2004-02-01）的生效窗口分歧。 | `art52_domestic_required`, `art53_amendment_window_divergence` |
 
-#### 2. `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy`（`cn_05_023` 第三至六章）
+#### 2. 模块 `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy`（`cn_05_023` 第三至六章）
 
 | 条款 | 建模核心与关键边界 | 公开证明 |
 | --- | --- | --- |
@@ -30,7 +30,7 @@
 | 35–37 | 要求报送必要财务会计统计资料及跨金融监管机构信息共享机制；全国金融统计统一编制公布；内部稽核检查制度。 | `art35_reporting_and_sharing_bounds`, `art36_statistics_iff`, `art37_internal_audit_iff` |
 | 38–41 | 独立预算经财政部审核纳入中央预算并受监督；年度盈余按核定有理比例提总准备金后净利润全部上缴、亏损由中央财政拨款弥补的精确整数分守恒；审计与财政双重监督；基于公历日历引擎（`TimePeriod`）证明会计年度结束后三个月恒为次年 3 月 31 日，并证出闰年 90 天近似将误判 3 月 31 日逾期。 | `art38_budget_requires_mof_review_and_supervision`, `art39_surplus_conservation`, `art39_deficit_covered`, `art39_invalid_ratio_fails_closed`, `art40_oversight_requires_both_organs`, `art41_deadline_always_march31`, `art41_leap_year_day_approx_mismatch` |
 
-#### 3. `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability`（`cn_05_023` 第七章）
+#### 3. 模块 `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability`（`cn_05_023` 第七章）
 
 | 条款 | 建模核心与关键边界 | 公开证明 |
 | --- | --- | --- |
@@ -39,7 +39,19 @@
 | 46–47 | 对应第 32 条九项检查行为的特别法优先与兜底双罚制；除 50 万元分界相邻点外，对任意行为类别、违法所得及犯罪标志全称锁定两档完整输出（单位上下限、责任人员 5 万–50 万区间、没收标记与刑责，显性复验 60 万元得单位 60 万–300 万元并排除高档上限封死于 250 万元的错误变体）；澄清第 32 条检查权与第 30 条贷款禁令无规范冲突；行政诉讼救济权。 | `art46_lex_specialis_preempts_residual`, `art46_upper_bound_500k_cliff`, `art46_sub_500k_fivefold_exceeds_cap`, `art46SupervisoryPenalty_full_tiers`, `art46_600k_and_high_tier_uncapped_check`, `art32_art46_supervision_consistent_with_art30_ban`, `art47_litigation_right_iff` |
 | 48–51 | 央行内部违法与外部强令违法追责（致损方触发赔偿）；证出第 29 条财政透支/包销国债禁令未列入第 48–49 条专项追责清单；工作人员泄密与贪污渎职的刑行互斥分流。 | `art48_compensation_requires_loss`, `art49_coercion_requires_art30_breach`, `art50_criminal_and_discipline_split`, `art51_misconduct_split`, `ch4_art29_not_in_art48_or_art49_special_triggers` |
 
-#### 4. `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg`（`cn_05_035` 第一、二、六章）
+#### 3.1 模块 `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.CounterfeitReview`（`cn_05_023` 第 42、43 条）
+
+[《中华人民共和国中国人民银行法》重公布全文与修改决定](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201710/t20171014_780674.html)（2003-12-27 修正，2004-02-01 施行）。每条各一款，沿用 `PBOCLiability` 的刑行分流。每个情形限同一条下共用一项犯罪认定的行为。购买有两种候选读法，一种仅对持有、使用要求明知，另一种对购买也要求明知。两种读法分别计算。
+
+| 条款 | 拟处罚如何筛查 | 定理 |
+|---|---|---|
+| 42 第 1 款 | 伪造、变造、出售或明知运输均可独立满足行为条件，出售已成立时无需查明运输时的认识。若是否构成犯罪待定，界内方案可能仍待定。 | `art42_proposal_iff`, `art42_criminal_iff`, `art42_sale_crime_open`, `art42_transport_limits` |
+| 43 第 1 款 | 分开判断购买、持有和使用时的明知。不知情购买后明知持有，两种购买读法均可由持有触发。仅购买且认识未定时，两读法可分别得出成立与未定。 | `art43_proposal_iff`, `art43_criminal_iff`, `art43_later_knowledge`, `art43_purchase_open` |
+| 42–43 | 公安分支须尚不构成犯罪。拘留 15 日、罚款 1,000,000 分均含本数，任一超限即排除。 | `assess_consensus_iff`, `either_excess_excludes`, `penalty_decoding` |
+
+外部须提供非空且穷尽可能的情形。全部通过才记成立，全部不通过才记否定，意见不一保留未定。筛查只判断本条公安分支及两项上限，零值通过数值比较不证明可免处或单处。具体裁量、并罚、罪名及事实认定留待个案审查。
+
+#### 4. 模块 `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg`（`cn_05_035` 第一、二、六章）
 
 | 条款 | 建模核心与关键边界 | 公开证明 |
 | --- | --- | --- |
@@ -47,7 +59,7 @@
 | 8–14 | 派出机构统一领导与授权边界；人员专业知识与工作经验双要件；廉洁与“金融机构等企业”兼职禁令；双轨保密与跨境信息保密安排；程序公开、责任与内监制度；地方政府与部门配合协助；审计监察监督。 | `art8_dispatched_office_cannot_exceed_authorization`, `art9_qualification_requires_both`, `art10_integrity_and_moonlighting_bounds`, `art11_cross_border_requires_secrecy_arrangement`, `art12_all_three_required`, `art13_cooperation_iff`, `art14_oversight_iff` |
 | 50–52 | 政策性银行/金融资产管理公司与三类境内涉外银行业金融机构的特别法优先条款；第 52 条原法施行日（2004-02-01）与 2006 年修正决定施行日（2007-01-01）的生效窗口分歧。 | `art50_lex_specialis_bounds`, `art51_foreign_lex_specialis_bounds`, `art52_2006_amendment_window_divergence` |
 
-#### 5. `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties`（`cn_05_035` 第三、四章未覆盖条文）
+#### 5. 模块 `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties`（`cn_05_035` 第三、四章未覆盖条文）
 
 | 条款 | 建模核心与关键边界 | 公开证明 |
 | --- | --- | --- |
@@ -56,7 +68,7 @@
 | 28–32 | 突发事件双层级报告与通报链（及“可能引发系统性银行业风险、严重影响社会稳定”顿号并列的累积与择一读法分歧）；多部门处置预案；全国银行业统计；自律组织指导监督及章程备案；国际交流合作。 | `art28_emergency_trigger_dunhao_divergence`, `art28_tier2_requires_head_determination`, `art29_disposal_plan_requires_all_four`, `art30_statistics_iff`, `art31_sro_charter_filing_required`, `art32_international_exchange_iff` |
 | 33, 35–36 | 要求报送财务报表、经营管理资料与注册会计师审计报告；董事高管监管谈话权；四类社会公众信息如实披露责令义务。 | `art33_reporting_power_iff`, `art35_interview_requires_director_or_exec`, `art36_disclosure_requires_truthful_and_all_categories` |
 
-#### 6. `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability`（`cn_05_035` 第五章与两法跨法对照）
+#### 6. 模块 `CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability`（`cn_05_035` 第五章与两法跨法对照）
 
 | 条款 | 建模核心与关键边界 | 公开证明 |
 | --- | --- | --- |
