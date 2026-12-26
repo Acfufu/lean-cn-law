@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_05_027",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.application_outcomes"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.review_routes"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.printed_complete"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.change_alternatives"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.update_not_loss"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.safeguard_gap"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.order_gate"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.permit_fine_gate_status"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.approval_is_not_receipt"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.known_gain"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.fine_exact"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.one_fen_switch"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.unknown_gain"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.gain_alternatives"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.hygiene_fine_gate"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.hygiene_bands"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.spread_unknown"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.revocation_gate"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.ClinicalPermit.separate_consequences"
+  }
+]
