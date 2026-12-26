@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_04_059",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.ContactAndRecords",
+    "theorem": "CnLaw.Semantics.MentalHealth.ContactAndRecords.respect_cases"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.ContactAndRecords",
+    "theorem": "CnLaw.Semantics.MentalHealth.ContactAndRecords.ban_cases"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.ContactAndRecords",
+    "theorem": "CnLaw.Semantics.MentalHealth.ContactAndRecords.documentation_cases"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.ContactAndRecords",
+    "theorem": "CnLaw.Semantics.MentalHealth.ContactAndRecords.access_cases"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.ContactAndRecords",
+    "theorem": "CnLaw.Semantics.MentalHealth.ContactAndRecords.retention_cases"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.ContactAndRecords",
+    "theorem": "CnLaw.Semantics.MentalHealth.ContactAndRecords.suit_cases"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.ContactAndRecords",
+    "theorem": "CnLaw.Semantics.MentalHealth.ContactAndRecords.temporary_limit_preserves_rights"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.ContactAndRecords",
+    "theorem": "CnLaw.Semantics.MentalHealth.ContactAndRecords.relative_can_sue_without_access"
+  }
+]
