@@ -1,17 +1,17 @@
 ## Full-Statute Modeling of the Servicemember Status and Rights Protection Law and the National Defense Education Law
 
-This topic completes full-statute substantive semantic modeling for two national administrative laws governing servicemembers' status/rights and national defense education, adding 87 newly modeled articles and 98 registered public theorems (zero `sorry`, zero custom axioms) strictly additively alongside existing modules on `main`, bringing both statutes to 100% coverage (113/113 articles total):
+This topic completes full-statute substantive semantic modeling for two national administrative laws governing servicemembers' status/rights and national defense education, adding 87 newly modeled articles and 106 registered public theorems (zero `sorry`, zero custom axioms) strictly additively alongside existing modules on `main`, bringing both statutes to 100% coverage (113/113 articles total):
 
 1. **[PRC Law on the Protection of the Status and Rights and Interests of Military Personnel](http://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311890.html) (`cn_04_075`)**: Adopted on 10 June 2021 by the 29th Session of the 13th NPC Standing Committee and effective 1 August 2021. Three new modules cover all 53 remaining articles (Arts. 1, 3–31, 33, 35–37, 39–41, 43, 45–47, 49, 51, 54–56, 58–59, 63–65, 70–71), joining 18 already-covered articles on `main` for 71/71 coverage.
 2. **[PRC National Defense Education Law](http://www.npc.gov.cn/npc/c2/kgfb/202409/t20240913_439623.html) (`cn_04_038`)**: Revised on 13 September 2024 by the 11th Session of the 14th NPC Standing Committee and effective 21 September 2024. Two new modules cover all 34 remaining articles (Arts. 1–11, 13–26, 28–30, 32–35, 40, 42), joining 8 already-covered articles on `main` for 42/42 coverage.
 
-Evidence shard: [`data/semantic_coverage/servicemember-status-and-defense-education-full.json`](../../../../data/semantic_coverage/servicemember-status-and-defense-education-full.json) (98 registered public theorems across 87 newly modeled articles; all 153 statutory quotations verified verbatim against the official NPC Standing Committee Gazette and the pinned mirror `lexifina/china-law@8cfb75cf`).
+Evidence shard: [`data/semantic_coverage/servicemember-status-and-defense-education-full.json`](../../../../data/semantic_coverage/servicemember-status-and-defense-education-full.json) (106 registered public theorems across 87 newly modeled articles; the original 153 statutory quotations verified verbatim against the official NPC Standing Committee Gazette and the pinned mirror `lexifina/china-law@8cfb75cf`).
 
 ### I. Servicemember Status and Rights Protection Law (`cn_04_075`, 53 New Articles)
 
 #### 1. General Provisions and Servicemember Status (Arts. 1, 3–20)
 
-Module: [`CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties`](../../../../CnLaw/Semantics/Administrative/ServicememberStatusFull/GeneralAndStatusDuties.lean)
+Module `CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties`, namespace `CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties` ([source](../../../../CnLaw/Semantics/Administrative/ServicememberStatusFull/GeneralAndStatusDuties.lean)).
 
 | Provision | Executable Rules and Key Boundaries | Public Theorems |
 |---|---|---|
@@ -24,14 +24,14 @@ Module: [`CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatu
 | Art. 8 | Central organs, county-and-above local governments/departments, and military organs at all levels must include protection performance in ratings and personnel appraisals; township-level bodies are excluded from this direct duty. | `art8_evaluation_duty_iff` |
 | Art. 9 | Lawful social support (donations, volunteering, etc.) is encouraged; tax preferences additionally require satisfying prescribed conditions. | `art9_social_support_iff` |
 | Art. 10 | August 1 each year is PLA Day, triggering celebration duties for governments at all levels and military units; invalid Gregorian dates yield `.undetermined`. | `art10_army_day_iff`, `art10_celebration_duty_iff` |
-| Art. 11 | Commendation and reward for units and individuals making outstanding contributions in accordance with state provisions. | `art11_commendation_iff` |
+| Art. 11 | Commendation and reward for units and individuals making outstanding contributions in accordance with state provisions. | `CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art11_commendation_iff` |
 | Arts. 12–15 | Political loyalty and obedience (Art. 12); standing public protection plus emergency rescue triggered by severe threats (Art. 13); combat readiness standards (Art. 14); modernization participation and lawful emergency rescue dispatch (Art. 15). | `art12_political_loyalty_iff`, `art13_people_protection_iff`, `art14_combat_readiness_iff`, `art15_modernization_and_rescue_iff` |
 | Arts. 16–18 | Four political rights unless lawfully deprived (Art. 16); officer-soldier equality and four military democratic rights (Art. 17); dual duty to observe national laws/citizen obligations and military regulations/discipline (Art. 18). | `art16_political_right_iff`, `art17_equality_and_democracy_iff`, `art18_compliance_iff` |
 | Arts. 19–20 | Separates legal protection and social assistance for lawful duty performance (Art. 19(1), (3)) from state compensation/indemnity for damage caused to lawful rights while executing tasks (Art. 19(2)); statutory-basis requirement for special duty rights and obligations (Art. 20). | `art19_duty_protection_iff`, `art20_statutory_basis_iff` |
 
 #### 2. Honor Maintenance and Treatment Guarantees (Arts. 21–31, 33, 35–37, 39–41, 43)
 
-Module: [`CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment`](../../../../CnLaw/Semantics/Administrative/ServicememberStatusFull/HonorAndTreatment.lean)
+Module `CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment`, namespace `CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment` ([source](../../../../CnLaw/Semantics/Administrative/ServicememberStatusFull/HonorAndTreatment.lean)).
 
 | Provision | Executable Rules and Key Boundaries | Public Theorems |
 |---|---|---|
@@ -44,7 +44,7 @@ Module: [`CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatme
 
 #### 3. Preferential Care, Legal Liability, and Supplementary Provisions (Arts. 45–47, 49, 51, 54–56, 58–59, 63–65, 70–71)
 
-Module: [`CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability`](../../../../CnLaw/Semantics/Administrative/ServicememberStatusFull/PreferentialCareAndLiability.lean)
+Module `CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability`, namespace `CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability` ([source](../../../../CnLaw/Semantics/Administrative/ServicememberStatusFull/PreferentialCareAndLiability.lean)).
 
 | Provision | Executable Rules and Key Boundaries | Public Theorems |
 |---|---|---|
@@ -53,21 +53,36 @@ Module: [`CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCar
 | Arts. 58–59 | Mandatory relief and condolence for families in severe living hardship from disasters/accidents/major illness (Art. 58); Art. 59 separates paragraph-1 assistance (child schooling/nursery, elderly care, and external other-difficulty input under "etc.") from paragraph-2 non-mandatory social aid encouragement gated on independent hardship-family determination. | `art58_relief_duty_iff`, `art59_assistance_iff`, `art59_hardship_boundary_counterexamples` |
 | Arts. 63–65, 70–71 | Official misconduct rectification and sanction (Art. 63); non-state organization preferential-duty default rectification and disciplinary-sanction boundary (Art. 64); seven-department enforcement against honor/reputation/insignia infringement plus independent mental-distress damages claim (Art. 65); provincial-level rulemaking authorization excluding sub-provincial units (Art. 70); exact tri-state Gregorian commencement on 2021-08-01 (Art. 71). | `art63_liability_iff`, `art64_liability_iff`, `art65_infringement_iff`, `art70_local_measures_iff`, `art71_in_force_tri_state_iff` |
 
+#### 4. When relief, condolence and necessary assistance overlap (Arts. 58–59)
+
+Module `CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship`, namespace `CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship` ([source](../../../../CnLaw/Semantics/Administrative/ServicememberStatusFull/FamilyHardship.lean)).
+
+The [law reproduced by the Hunan provincial veterans affairs department](https://tyjrswt.hunan.gov.cn/tyjrswt/c100258/c100263/c102426/202106/t20210611_19482885.html) was adopted on 10 June 2021 and took effect on 1 August 2021 under Art. 71.
+
+| Provision | Test | Theorems |
+|---|---|---|
+| Art. 58 | A qualifying event must have caused severe hardship in meeting basic living needs. Evidence from unrelated incidents cannot be combined. An unresolved causal link remains open if no other ground applies. | `emergency_iff`, `causation_boundary`, `separate_incidents` |
+| Art. 59 para. 1 | Match each minor child to schooling or childcare admission difficulties and each elderly person to care difficulties. Other qualifying difficulties remain possible. Severity under Art. 58 is not required. | `help_iff`, `separate_people` |
+| Art. 59 para. 2 | For aid proposed by a listed organization or individual, check military family status and hardship separately. State encouragement and support apply when both are established. The provision does not require the provider to offer aid. | `encouragement_iff` |
+| Arts. 58–59 | Check relief, condolence and necessary assistance separately for the local government and military units collectively. Providing relief alone leaves condolence outstanding. The policy entry reports encouragement only. | `review_exact`, `concurrent_gaps` |
+
+The detailed checks refine the earlier aggregate tests for one family at one point in time. When all three duties apply, relief has been provided, condolence is confirmed absent and assistance is unresolved, the respective gaps are no, yes and unresolved. Unlisted grounds require separate evidence. The model leaves attribution of performance, allocation between authorities, forms and amounts of aid, and liability for delay to case review.
+
 ### II. National Defense Education Law (`cn_04_038`, 34 New Articles)
 
 #### 1. General Provisions and School Defense Education (Arts. 1–11, 13–19)
 
-Module: [`CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation`](../../../../CnLaw/Semantics/Administrative/NationalDefenseEducationFull/GeneralAndSchoolEducation.lean)
+Module `CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation`, namespace `CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation` ([source](../../../../CnLaw/Semantics/Administrative/NationalDefenseEducationFull/GeneralAndSchoolEducation.lean)).
 
 | Provision | Executable Rules and Key Boundaries | Public Theorems |
 |---|---|---|
 | Arts. 1–4 | Constitutional, National Defense Law, and Education Law statutory bases (Art. 1); patriotism core, defense-obligation purpose, and six content dimensions (Art. 2); four guiding ideology requirements (Art. 3); Party leadership and unified/divided/civil-military governance structure (Art. 4). | `art1_measure_aligned_iff`, `art2_program_qualifies_iff`, `art3_guidance_iff`, `art4_leadership_system_iff` |
-| Arts. 5–11 | Central and county-and-above coordination versus departmental and military coordination, excluding below-county levels (Art. 5); policy, three combinations, and tailored classification (Art. 6); dual right/duty of PRC citizens and organizing duties of seven organization categories (Art. 7); seven specialized departments versus mass organizations (Art. 8); PLA/PAP governed by CMC regulations (Art. 9); encouragement of beneficial social activities (Art. 10); commendation for outstanding contributions (Art. 11). | `art5_competence_iff`, `art6_implementation_iff`, `art7_rights_and_duties_iff`, `art8_duty_iff`, `art9_cmc_regulations_iff`, `art10_social_activity_iff`, `art11_commendation_iff` |
+| Arts. 5–11 | Central and county-and-above coordination versus departmental and military coordination, excluding below-county levels (Art. 5); policy, three combinations, and tailored classification (Art. 6); dual right/duty of PRC citizens and organizing duties of seven organization categories (Art. 7); seven specialized departments versus mass organizations (Art. 8); PLA/PAP governed by CMC regulations (Art. 9); encouragement of beneficial social activities (Art. 10); commendation for outstanding contributions (Art. 11). | `art5_competence_iff`, `art6_implementation_iff`, `art7_rights_and_duties_iff`, `art8_duty_iff`, `art9_cmc_regulations_iff`, `art10_social_activity_iff`, `CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art11_commendation_iff` |
 | Arts. 13–19 | Education department periodic assessment and school planning (Art. 13); primary/junior-high mandatory curriculum integration versus permissive youth military schools and external counselors (Art. 14); high-school dedicated content/training versus college standalone courses/disciplines (Art. 15); integration with conscription publicity (Art. 16); mandatory student military training strictly limited to colleges and high schools (excluding primary/junior-high, Art. 17); national three-party and county-and-above local training governance (Art. 18); joint formulation of the student military training syllabus by the State Council education department and CMC organ departments (Art. 19). | `art13_duties_iff`, `art14_primary_junior_iff`, `art15_stage_duty_iff`, `art16_conscription_publicity_iff`, `art17_military_training_iff`, `art18_authority_iff`, `art19_syllabus_iff` |
 
 #### 2. Social Defense Education, Guarantees, Liability, and Commencement (Arts. 20–26, 28–30, 32–35, 40, 42)
 
-Module: [`CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability`](../../../../CnLaw/Semantics/Administrative/NationalDefenseEducationFull/SocialGuaranteesAndLiability.lean)
+Module `CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability`, namespace `CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability` ([source](../../../../CnLaw/Semantics/Administrative/NationalDefenseEducationFull/SocialGuaranteesAndLiability.lean)).
 
 | Provision | Executable Rules and Key Boundaries | Public Theorems |
 |---|---|---|

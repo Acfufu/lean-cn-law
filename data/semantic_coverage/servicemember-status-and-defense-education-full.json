@@ -337,6 +337,54 @@
   },
   {
     "law_id": "cn_04_075",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship.emergency_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship.causation_boundary"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship.separate_incidents"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship.review_exact"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship.help_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship.separate_people"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship.encouragement_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.FamilyHardship.concurrent_gaps"
+  },
+  {
+    "law_id": "cn_04_075",
     "article": "63",
     "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
     "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art63_liability_iff"
