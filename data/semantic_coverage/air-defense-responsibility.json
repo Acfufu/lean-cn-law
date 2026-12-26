@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_031",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.AirDefensePlanning.Responsibility",
+    "theorem": "CnLaw.Semantics.AirDefensePlanning.Responsibility.facility_scope_iff"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.AirDefensePlanning.Responsibility",
+    "theorem": "CnLaw.Semantics.AirDefensePlanning.Responsibility.dangerous_excluded_iff"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.AirDefensePlanning.Responsibility",
+    "theorem": "CnLaw.Semantics.AirDefensePlanning.Responsibility.storage_residual"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.AirDefensePlanning.Responsibility",
+    "theorem": "CnLaw.Semantics.AirDefensePlanning.Responsibility.facility_choices"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.AirDefensePlanning.Responsibility",
+    "theorem": "CnLaw.Semantics.AirDefensePlanning.Responsibility.facility_exclusion_iff"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.AirDefensePlanning.Responsibility",
+    "theorem": "CnLaw.Semantics.AirDefensePlanning.Responsibility.staff_scope_iff"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.AirDefensePlanning.Responsibility",
+    "theorem": "CnLaw.Semantics.AirDefensePlanning.Responsibility.staff_choices"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.AirDefensePlanning.Responsibility",
+    "theorem": "CnLaw.Semantics.AirDefensePlanning.Responsibility.staff_exclusion_iff"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.AirDefensePlanning.Responsibility",
+    "theorem": "CnLaw.Semantics.AirDefensePlanning.Responsibility.coincident_routes_iff"
+  }
+]
