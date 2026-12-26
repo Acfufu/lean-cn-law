@@ -7066,6 +7066,53 @@ python scripts/semantic_coverage.py --law-id cn_02_038
 
 ---
 
+## 外国国家签了仲裁协议，中国法院审查协议效力时就能排除管辖豁免吗？
+
+模块 `CnLaw.Semantics.Constitutional.Immunity.SubjectMatter`，命名空间 `CnLaw.Semantics.Constitutional.Immunity.SubjectMatter`。
+
+[《中华人民共和国外国国家豁免法》](https://www.mfa.gov.cn/web/wjb_673085/zfxxgk_674865/zcfg/fl/202309/t20230901_11137076.shtml)于 2023 年 9 月 1 日通过，2024 年 1 月 1 日施行。[本模块](../CnLaw/Semantics/Constitutional/Immunity/SubjectMatter.lean)逐条判断第 7、8、10 至 12 条排除管辖豁免的条件是否具备。接受管辖和境内侵权赔偿另见[第 3 至 6 条和第 9 条的模型](mapping/constitutional/foreign-state-immunity-jurisdiction-consent.md)。
+
+### 同样拿出书面材料，差在哪里？
+
+以下三案均以中国法院需要审查仲裁协议效力为前提。相对方均为包括中国在内的其他国家的组织或者个人。
+
+| 同一请求中的事实 | 第 12 条的商事路径 | 投资路径 | 本条能否排除管辖豁免 |
+| --- | --- | --- | --- |
+| 有商事仲裁书面协议，尚未依约提交争议。不涉及投资争端 | 否定 | 否定 | 否定 |
+| 其余事实相同，是否依约提交还查不清 | 待核 | 否定 | 待核 |
+| 商事路径没有依约提交，但确属该外国国家已书面同意提交仲裁的投资争端 | 否定 | 成立 | 成立 |
+
+商事路径沿用第 7 条第二款的商业活动定义。约定仲裁不会让行使主权权力的行为成为商业活动。投资路径中，国际投资条约只是书面同意的一种形式。
+
+| 第 12 条的核对事项 | 判断依据 | 证明 |
+| --- | --- | --- |
+| 第 12 条的两条仲裁路径 | 商事争议须由该商业活动引起并已依书面协议提交仲裁。投资路径须核实该外国国家是否已书面同意将本项投资争端提交仲裁。两条路径分别核对相对方。 | `arbitration_routes_exact` |
+| 第 12 条第一至四项 | 先核实是否需要法院审查。审查事项限于仲裁协议效力、裁决的承认和执行、裁决的撤销，或法律规定的其他中国法院仲裁审查事项。仅有当事人约定不足以满足第四项。 | `review_iff` |
+| 第 12 条排除管辖豁免的条件 | 至少一条仲裁路径成立，且法院需要审查法定事项。两条路径均被否定，或审查条件被否定，均可排除本条的适用。 | `arbitration_iff` |
+| 第 12 条两条路径的不同结果 | 以裁决的承认和执行为例，商事路径和投资路径都可单独成立。商事争议尚未依约提交，不妨碍投资路径成立。 | `separate_arbitration_routes` |
+
+第 12 条只处理管辖豁免。即使该条成立，裁决本身能否得到承认和执行仍要另审。对特定财产采取强制措施另查第 13 至 15 条及[财产豁免模型](../CnLaw/Semantics/Constitutional/Immunity/StateProperty.lean)。
+
+### 哪一个事实会改变其他例外的结论？
+
+| 条文 | 核对事实与边界 | 证明 |
+| --- | --- | --- |
+| 第 7 条第二款 | 先核对行使主权权力与否，再核对货物或服务交易、投资、借贷或其他商业性质行为。法院应综合考虑性质和目的。模型不预设二者权重，考虑过两者也不代表行为具有商业性。 | `commercial_iff`、`considerations_iff` |
+| 第 7 条第一款 | 对方须为其他国家的组织或个人，诉请由同一商业活动引起。境内发生即满足地域条件。仅在境外发生时，还要在中国境内产生直接影响。地域条件不移入第 12 条。 | `transaction_iff` |
+| 第 8 条 | 个人劳动或劳务合同全部或部分在中国境内履行，诉讼由该合同引起。另查特定主权职能、受保护身份、国籍和经常居所的组合、国家间另有协议。任一除外已成立，其他除外资料不足也能排除本条路径。 | `worker_iff`、`nationality_iff`、`exclusions_iff`、`work_iff`、`separate_agreement_blocks` |
+| 第 10 条 | 诉讼须涉及外国国家相应的权益或者义务。境内不动产是第一项。动产、不动产的赠与、遗赠、继承或无人继承，以及管理信托、破产财产或清算中的事项，分别按第二、三项核对。 | `property_iff`、`legacy_suffices` |
+| 第 11 条 | 确权和侵权两项都要求权利受中国法保护。第一项核定该外国国家权利归属及相关权益。第二项要求该外国国家在中国境内实施侵害。两项可以一真一假。 | `intellectual_routes_exact`、`intellectual_iff`、`different_intellectual_routes` |
+
+第 8 条第二项分别查外交代表、领事官员、享有豁免的国际组织驻华代表机构工作人员和其他享有相关豁免的人员。第三项要求起诉时具有该外国国家国籍并且在中国境内没有经常居所。若当事人在中国有经常居所，第三项即被排除，仍须查其余三项。第四项的协议主体是该外国国家和中国。
+
+### 证据范围
+
+每次仅核同一外国国家和同一诉请。外国国家身份、案件事实、外部定性与法律另有规定等须另核。否定只排除被检验的路径。全部成立才通过合取，任一项被否定即可排除。多条可替代的路径中，只要一条成立即可通过。证据不足且已知事实不足以确定结果时保留待核。
+
+[第 8 条原文](../corpus/national/cn_02_052/articles/第008条.md)列出四项除外。[抽取数据](../CnLawNational/N/Constitutional/S052.lean)的记录 `i_9` 在第三项中途截断，本模块只据完整原文核对，未将该记录计作投影。第 7 条第二款的综合考量要求、第 12 条的四个分项另有原文映射，现有结构化字段未分别写出。原文映射与规范抽取覆盖分开报告。
+
+---
+
 ## 宪法相关法：解放军选举人大代表办法、香港与澳门驻军法及反分裂国家法全法补齐
 
 本专题补齐四部宪法相关法剩余全部 86 条未建模条款，与仓库既有司法管辖、核心措施与差额反例模块衔接，完成四部法律合计 **110/110 条号登记**。全专题 6 个模块共含 156 处 `SourceText.mk` 引文（146 组去重条-款锚点，修正前版 155 手计口径），已经程序逐一核对仓内 `CnLawNational/N/Constitutional/S029.lean`、`S030.lean`、`S034.lean`、`S037.lean` 与固定镜像索引 `corpus/catalog/mirror_8cfb75c.json`（提交 `8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f`）：其中 149/156 处在仓内直接闭合（124 处逐字一致 + 25 处分句/换行归一，0 处误引），余 7/156 处仓内已核引导句或核心句、分项/同款余文锚定至固定镜像（全量逐条对读台账见文末；公报与数据库在线网页逐字节核对不在离线仓内核验范围内）。下列映射逐法写明各条的实际证明范围与局部边界，不将条号登记等同于替代个案事实认定或未明文配套细则。条文级登记见 [constitutional-garrison-pla-election.json](../data/semantic_coverage/constitutional-garrison-pla-election.json)。
@@ -11405,15 +11452,24 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396642
 
 同一质量问题修了五次，每次一小时。假定三包期、购车发票和三包凭证条件均已核实，分别按两部规章测算。旧令第21条的两道门槛都未超过。新令第24条第1款第4项的次数门槛已超过，消费者可以选择换车或退车。若五次分属两个问题，各修三次、两次，只累计五日，两版的累计修理路径都未触发。
 
-[原质检总局令第150号《家用汽车产品修理、更换、退货责任规定》](https://www.samr.gov.cn/fgs/zcfg/art/2023/art_9fba188e30944b618bfe670a00e9a1c5.html)于2012年12月29日公布，2013年10月1日起施行。[市场监管总局令第43号《家用汽车产品修理更换退货责任规定》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6be7658b4a754005b6c6c25f137076ee.html)于2021年7月22日公布，2022年1月1日起施行，第42条同时废止旧令。[模型](../CnLaw/Semantics/CivilCommercial/CarWarranty/Repairs.lean)分别绑定两令，命名空间为 `CnLaw.Semantics.CarWarranty`。个案适用另查，不能仅按维修日期选令。
+[原质检总局令第150号《家用汽车产品修理、更换、退货责任规定》](https://www.samr.gov.cn/fgs/zcfg/art/2023/art_9fba188e30944b618bfe670a00e9a1c5.html)于2012年12月29日公布，2013年10月1日起施行。[市场监管总局令第43号《家用汽车产品修理更换退货责任规定》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6be7658b4a754005b6c6c25f137076ee.html)于2021年7月22日公布，2022年1月1日起施行，第42条同时废止旧令。[模型](../CnLaw/Semantics/CivilCommercial/CarWarranty/Repairs.lean)分别绑定两令。个案适用另查，不能仅按维修日期选令。
+
+模块 `CnLaw.Semantics.CivilCommercial.CarWarranty.Repairs`，命名空间 `CnLaw.Semantics.CarWarranty`。
 
 | 条文 | 核验内容 | 定理 |
 | --- | --- | --- |
-| 旧第19条第2款、第21条 | 全部质量修理超过35日，或同一问题超过5次，消费者可要求销售者更换。扣除按规定明示的定制特殊件运输和外出救援路途。 | `old_exchange_iff`、`old_whole_days`、`old_short_days`、`old_partial_days` |
-| 旧第23条 | 在三包有效期内符合更换条件，既无同品牌同型号车，也无不低于原配置的车，消费者可选择退货。更换条件可以来自其他条文。 | `old_return_iff` |
-| 新第24条第1款第4项、第3款及第40条 | 全部质量修理超过30日或同一问题超过4次，由消费者选择更换或退货。按新令核定定制特殊件，另扣动力蓄电池运输及救援路途。 | `new_choice_iff`、`new_net_days` |
+| 旧第19条第2款、第21条 | 全部质量修理超过35日，或同一问题超过5次，消费者可要求销售者更换。扣除按规定明示的定制特殊件运输和外出救援路途。 | `old_exchange_iff`、`old_exchange_negated_iff`、`old_whole_days`、`old_short_days`、`old_partial_days` |
+| 旧第23条 | 在三包有效期内符合更换条件，既无同品牌同型号车，也无不低于原配置的车，消费者可选择退货。更换条件可以来自其他条文。 | `old_return_iff`、`old_return_negated_iff` |
+| 新第24条第1款第4项、第3款及第40条 | 全部质量修理超过30日或同一问题超过4次，由消费者选择更换或退货。按新令核定定制特殊件，另扣动力蓄电池运输及救援路途。 | `new_choice_iff`、`new_choice_negated_iff`、`new_net_days` |
 | 两令对照 | 同一问题第5次，旧令计时不超过35日。另验冲突记录和扣除超过总时长。 | `fifth_visit`、`unresolved_records`、`inconsistent_time` |
 | 旧第21条第2款与新第24条第3款的计时记录 | 按各令扣除合计核对总时长。总时长、定制特殊件运输或救援路途任一未知，两令日数均待核。只有新令需要单列的动力蓄电池运输时间。 | `old_excess_time`、`new_excess_time`、`missing_common_time`、`missing_battery_time` |
+| 旧第21条与新第24、40条 | 逐次换日后求和。时长不明影响累计日数，问题分组不明影响同一问题的次数。 | `cumulative_some_iff`、`cumulative_none_iff`、`peak_none_iff` |
+
+### 第二次修理用了14日、15日或时长待核，结果有什么不同？
+
+假定资格和凭据均已核实，两次修理针对不同问题。扣除法定时间并按次换算后，第一次为16日。第二次为14日时，合计正好30日，未超过新令的门槛。第二次为15日时，合计31日，新令的换退选择权成立，旧令第21条的更换条件仍未达到。若第二次日数未查清，不能只用第一次的16日作出否定判断。
+
+两令都分别核对时间和次数。资格、凭据条件全都成立时，任一路径超界就足够，两项都查明且均未超界才能排除该项请求。若已查明不在三包有效期内，即使累计日数待核，也可排除该路径。旧令第23条另查车源，有任一类合格车辆可供更换即排除该条退货路径，车源待核本身不足以排除。
 
 一次修理共60分钟，定制特殊件运输占10分钟，救援路途占20分钟。另报不重叠的动力蓄电池运输29、30或31分钟，新令分别计一日、零日或因记录矛盾待核。电池运输时间未知时，新令也待核。旧令在这四种情形下均计一日。待核是对记录矛盾或缺失的处理，不据此判断责任。
 
@@ -39409,6 +39465,45 @@ python scripts/semantic_coverage.py --law-id cn_04_040
 
 ---
 
+## 土地使用权出让与划拨：进入条件、各方救济与续期边界
+
+模块 CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation，命名空间 CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation。
+
+《中华人民共和国城市房地产管理法》（`cn_04_021`）1994-07-05 通过，经 2007、2009、2019 三次修正，现行 2019-08-26 第三次修正文本自 2020-01-01 施行，全法 73 条。本专题覆盖第二章「房地产开发用地」第 8—24 条（第一节出让第 8—22 条、第二节划拨第 23—24 条），逐字核对中国人大网现行全文与仓库固定镜像 `CnLawNational.N.Administrative.S021`（`i_11`—`i_33`）双向一致。
+
+输出采用 `CnLaw.Organization.FactStatus` 强克莱尼三值语义：negated 主导 and、established 主导 or；「应当」羁束义务与「可以」裁量授权分列；许可审批作必要条件 fail-closed；范围外与开放列举项外返回未定而不编码禁止；金额以整数分比较；第 22 条「届满前一年」复用 `CnLaw.Kernel.TimePeriod.Ymd.subMonthsClamped?` 按公历月回溯十二个月。第 14、19 条国务院授权转致与第 12 条第 2 款直辖市权限转致恒为未定，不臆造内容。
+
+| 条款 | 改变判断的事实 | 定理 |
+| --- | --- | --- |
+| 第8条 | 出让以国有土地、一定年限、土地使用者支付出让金为定义要素；任一否决即不成立。 | `grantDefinition_iff`, `grantDefinition_negated`, `grantDefinition_provision_article` |
+| 第9条 | 城市规划区内集体土地在法律无另有规定时，须经依法征收转为国有土地方可有偿出让；法律另有规定或是否另有规定尚未查明时保持未定，不编码禁止。 | `collectiveGrantPermission_iff`, `collectiveGrantPermission_except`, `collectiveGrantPermission_unknown_expropriation`, `collectiveGrantPermission_unknown_other_law`, `collectiveGrantPermission_negated`, `collectiveGrantPermission_provision_article` |
+| 第10条 | 土地利用总体规划、城市规划和年度建设用地计划三项合取，任一否决即否决，缺证保持未定。 | `planningCompliance_iff`, `planningCompliance_negated`, `planningCompliance_provision_article`, `planningCompliance_undetermined_witness` |
+| 第11条 | 用于房地产开发时，须按控制指标拟订年度总面积方案并报国务院或省级人民政府批准；非该用途保持未定。 | `annualPlanApproval_iff`, `annualPlanApproval_outside_scope`, `annualPlanApproval_provision_article` |
+| 第12条 | 会同拟定、有权政府批准与土地管理部门实施合取；直辖县权限配置转致直辖市人民政府规定，恒未定。 | `grantSchemeImplementation_iff`, `municipalAuthorityRule_undetermined`, `grantSchemeImplementation_provision_article`, `municipalAuthorityRule_provision_article`, `grantSchemeImplementation_undetermined_witness` |
+| 第13条 | 一般方式三择一为裁量许可；四类用地有条件时强制拍卖或招标，无条件且不能拍卖招标方可协议；协议出让金低于国家最低价即触发禁止，金额以整数分比较。 | `grantMethodPermission_iff`, `grantMethodPermission_negated`, `restrictedUseMandatoryMethod_iff`, `restrictedUseAgreementPermission_iff`, `agreementMinimumPriceBar_iff`, `agreementMinimumPriceBar_negated`, `agreementMinimumPriceBar_unknown`, `grantMethodPermission_provision_article`, `restrictedUseMandatoryMethod_provision_article`, `restrictedUseAgreementPermission_provision_article`, `agreementMinimumPriceBar_provision_article`, `restrictedUseMandatoryMethod_undetermined_witness`, `restrictedUseAgreementPermission_undetermined_witness` |
+| 第14条 | 出让最高年限由国务院规定，本条不提供数值，恒未定。 | `maximumGrantTerm_undetermined`, `maximumGrantTerm_provision_article` |
+| 第15条 | 出让须签订书面合同且签约主体为市、县人民政府土地管理部门与土地使用者。 | `writtenGrantContract_iff`, `writtenGrantContract_provision_article`, `writtenGrantContract_undetermined_witness` |
+| 第16条 | 按约支付出让金为羁束义务；未按约支付时土地管理部门解除权成立，违约赔偿请求权另以违约事实成立为条件。 | `premiumPaymentDuty_iff`, `premiumPaymentDuty_outside_scope`, `grantorRemedies_components`, `grantorRemedies_damages_iff`, `premiumPaymentDuty_provision_article`, `grantorRemedies_provision_article` |
+| 第17条 | 按约支付后依约交付土地；已付而未交付时解除与返还成立，违约赔偿另须核定违约事实。 | `landDeliveryCompliance_iff`, `userRemedies_components`, `userRemedies_rescission_iff`, `landDeliveryCompliance_provision_article`, `userRemedies_provision_article` |
+| 第18条 | 改变用途须双同意、变更协议或重签合同择一并相应调整出让金。 | `useChangeCondition_iff`, `useChangeCondition_missing_consent`, `useChangeCondition_provision_article` |
+| 第19条 | 出让金须全额上缴财政、列入预算，且投向限于城市基础设施建设或土地开发两类法定专项用途（可单投其一或兼投两者，不得挪作范围外用途）；具体办法转致国务院规定。 | `premiumFiscalCompliance_iff`, `premiumFiscalCompliance_single_authorized_use`, `premiumFiscalCompliance_diverted_negated`, `premiumFiscalCompliance_undetermined_witness`, `premiumUseRegulation_undetermined`, `premiumFiscalCompliance_provision_article`, `premiumUseRegulation_provision_article` |
+| 第20条 | 届满前不收回原则与特殊情况公共利益需要的提前收回权限并列；提前收回须依照法律程序并给予相应补偿，补偿基数外部核定。 | `noEarlyRecoveryScope_iff`, `earlyRecoveryAuthority_iff`, `earlyRecoveryCompensation_iff`, `noEarlyRecoveryScope_provision_article`, `earlyRecoveryAuthority_provision_article`, `earlyRecoveryCompensation_provision_article` |
+| 第21条 | 土地使用权存续时，土地灭失触发终止、土地未灭失不因本条终止；土地使用权未存续或存续未明时保持未定，其他终止原因不在本条范围。 | `terminationOnLandLoss_iff`, `terminationOnLandLoss_outside_scope`, `terminationOnLandLoss_not_lost`, `terminationOnLandLoss_provision_article` |
+| 第22条第1款 | 续期须至迟于届满前一年（按公历月回溯十二个月）申请；及时申请且无公共利益收回情形时应当批准；准予后续签并依规付费。住宅建设用地自动续期另依后法《民法典》第359条第1款。 | `renewalApplicationDeadline_iff`, `renewalApplicationDeadline_boundary`, `renewalApplicationDeadline_missing_date`, `renewalApprovalDuty_iff`, `renewalApprovalDuty_public_interest_except`, `renewalContractDuty_iff`, `renewalApplicationDeadline_provision_article`, `renewalApprovalDuty_provision_article`, `renewalContractDuty_provision_article` |
+| 第22条第2款 | 仅在出让合同约定年限已届满且属于非住宅建设用地时，未申请续期或申请未获批准触发国家无偿收回；住宅建设用地届满依后法《民法典》第359条第1款自动续期，未届满或用途未明均保持未定。 | `stateFreeRecovery_iff`, `stateFreeRecovery_negated`, `stateFreeRecovery_residential_undetermined`, `stateFreeRecovery_nonresidential_unapplied`, `stateFreeRecovery_unknown_use`, `stateFreeRecovery_not_expired`, `stateFreeRecovery_undetermined_witness`, `stateFreeRecovery_provision_article` |
+| 第23条 | 划拨以县级以上政府依法批准为前提，缴纳补偿安置费后交付或无偿交付择一；无期限限制以法律、行政法规无另行规定为条件。 | `allocationDefinition_iff`, `allocationNoTermLimit_iff`, `allocationNoTermLimit_other_law_except`, `allocationDefinition_provision_article`, `allocationNoTermLimit_provision_article` |
+| 第24条 | 法定用地范围、确属必需与县级以上政府批准三项合取；四项列举及法律、行政法规规定的其他用地为开放列举，情形未定时保持未定。 | `allocationPermission_iff`, `allocationPermission_unknown_category`, `allocationPermission_negated_necessity`, `allocationPermission_provision_article` |
+
+### 如何读结果
+
+- 三值未定只表示证据不足或本条不适用，不表示免责或许可；范围外与例外未明情形（如第 9 条法律另有规定或是否另有规定未明、第 11 条非开发用途、第 21 条使用权未存续、第 22 条公共利益收回例外及住宅建设用地届满、第 23 条法律行政法规另有规定）均保持未定。
+- 第 13 条协议出让金下限以整数分比较：等于最低价不触发禁止，低于最低价触发禁止；金额或最低价缺证保持未定。第 16、17 条解除与返还、违约赔偿请求权分别锁定，不互相推导。
+- 第 22 条续期申请按公历月回溯一年：以 2040-06-30 届满为例，2039-06-30 为最迟申请日，2039-07-01 即逾期；节假日顺延与受理时点由外部规范核定。第 22 条第 2 款无偿收回显式限定为已届满的非住宅建设用地，住宅建设用地使用权期限届满依后法《民法典》第 359 条第 1 款自动续期，本模块在住宅或用途未明情形下返回未定而不直接导出无偿收回。
+- 第 24 条四项列举与第（四）项「法律、行政法规规定的其他用地」属开放列举，不建封闭枚举；确属必需与政府批准均为必要条件。国资划拨、征收补偿、闲置土地处置等配套规范留待外部核定。
+- 本专题纯粹建模上述条款，不裁断合同效力、登记完成、具体补偿数额、出让金底价或违法批准责任。法大大睿契 MCP 本轮未检出可用法律检索工具，已改用中国人大网现行全文与固定镜像逐字双向核对。
+
+---
+
 ## 修改控规，县政府所在地镇能按一般镇程序报批吗？
 
 [《中华人民共和国城乡规划法》](https://www.mee.gov.cn/ywgz/fgbz/fl/201906/t20190605_705768.shtml)第70条规定自2008年1月1日施行。2015年首次修正，本专题采用[2019年4月23日第二次修正、当日施行的版本](https://www.samr.gov.cn/fgs/fzxc/art/2023/art_eaa1a373f7c94d239a4d4d0d49dacfbb.html)，对应固定语料 `cn_04_050@2019-04-23`。
@@ -44123,6 +44218,18 @@ python3 -B scripts/normverify_scaffold.py diagnose --law-id cn_05_005 --articles
 
 ---
 
+模块 `CnLaw.Semantics.Economic.NetworkData.SecurityProtectionDuties`，命名空间 `CnLaw.Semantics.NetworkData.SecurityProtectionDuties`。
+
+本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第九条，核验等级保护基础上加强防护、管理制度、技术及其他必要措施、数据保护、事件处置、违法犯罪防范与数据安全主体责任七项义务。
+
+| 核验项 | 合规判断 | 主要定理 |
+| --- | --- | --- |
+| 七项列明网络数据安全保护义务 | 七项均成立才合规；任一明确否定即不合规；无否定但有待核事项时保持未定 | `art9_exact`、`art9_established_iff`、`art9_negated_iff` |
+
+模型以 `FactStatus` 记录各项义务；等级保护等级、国家强制标准、技术措施充分性与事件处置效果由外部依据核定。
+
+---
+
 模块 `CnLaw.Semantics.Economic.NetworkData.StateOrganAccountability`，命名空间 `CnLaw.Semantics.NetworkData.StateOrganAccountability`。
 
 本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第六十条，核验国家机关不履行本条例规定网络数据安全保护义务时责令改正与处分责任人员两项责任。
@@ -44278,6 +44385,24 @@ python3 -B scripts/normverify_scaffold.py diagnose --law-id cn_05_005 --articles
 限定本法适用的同一处理者与同一次处理。证据缺失或冲突的事实记未定。第 13 条第 1 款第 2 至 7 项是否适用由外部核实。按第 13 条第 2 款及[合规审计指引](https://www.cac.gov.cn/2025-02/14/c_1741233507681519.htm)对基于同意处理的区分，独立依据仅就本次处理排除本法单独同意及监护人同意缺项。相应敏感性或年龄条件已满足、独立依据待核且未取得所需同意时，该缺项未决。其他法律、行政法规是否仍要求书面形式另行核定。
 
 父母能否代表、必要性、其他敏感事由与免告知依据均需外部核实。第 16 条例外只排除本条禁令。未发现足以认定立法缺陷的反例，以上证明不作整体合法性判断。
+
+---
+
+## 哪些处理须事前评估，报告和记录能否合计保存三年？
+
+模块 `CnLaw.Semantics.Economic.PersonalInformation.ImpactAssessment`，命名空间 `CnLaw.Semantics.PersonalInformation.ImpactAssessment`。
+
+[《中华人民共和国个人信息保护法》第55、56条](https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm)，[2021年8月20日通过，11月1日起施行](https://wb.flk.npc.gov.cn/flfg/PDF/f67af9f12e1b4c83a998cf5a876ce0e4.pdf)。先核实本法适用及处理者身份。以一次已实施的处理为单位，判断本组义务。
+
+| 条款 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 55 引句、第一至五项 | 处理敏感个人信息、利用个人信息进行自动化决策、委托或向其他处理者提供或公开、向境外提供、其他对个人权益有重大影响的个人信息处理活动，任一成立即触发。重大影响由外部核实，只限定第五项。全部排除时联合核查返回 none，未有肯定且仍有待核时保留待核。 | `required_iff`, `excluded_iff`, `audit_cases` |
+| 55 第三项、56 第一款第一至三项 | 例如公开时即使其余事由未明，也须事前评估并记录处理情况。审查目的、方式等是否合法正当必要，权益影响及安全风险，措施是否合法有效且与风险相适应。看是否审查，结论可以不利。确认缺项优先于其他材料待核。 | `disclosure_gap`, `complete_iff`, `missing_iff` |
+| 56 第二款 | 报告和记录各按实际连续保存的完整周年计算。向其他处理者提供时，报告保存九年也不能补足记录两年即销毁的缺口。两年仍在保存或时长不明待核，满三年达下限。两份材料都已停止保存时，年数合计恰好三年必有至少一份未达下限。 | `retention_term`, `anniversary`, `early_loss`, `pooled_three` |
+
+起算点、连续性和各项事实由外部核实。未定表示证据待核或尚待期满，不认定违法。未推断三年后即可销毁、跨境许可或处罚。复查固定版引句和逐项记录可在仓库根目录运行 `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_05_064 --articles 55 56`。在模块末尾查看 `audit` 的对照算例。
+
+与原处理链的一致性证明见 `CnLaw/Examples/PersonalInformationAssessmentAgreement.lean`。两边使用相同的已定事实和最终保存时长，未将结论扩展到待核证据。
 
 ---
 
@@ -52916,15 +53041,20 @@ lake env lean CnLaw/Semantics/Ecology/ForestLaw/Renewal.lean
 
 | 条款 | 如何复核 | 证明 |
 | --- | --- | --- |
+| 第 13 条第一款 | 本组织内的家庭或联户承包，须分别核查草原类别、组织成员身份和承包形式。 | `internal_contract_iff` |
 | 第 13 条第二、三款 | 按本集体经济组织成员的村（牧）民会议成员总数、村（牧）民代表总数分别计票。10 人中 6 人不足，7 人才够。总数为零、同意人数超过总数或资料不全时，这一路待核。任一路达标即可，不合并两组票数。 | `vote_boundary`、`vote_unresolved` |
 | 第 13 条第二、三款 | 期内原则上不得调整，例外须核必要性、表决和两处批准。对外发包只核第三款明列的表决及乡镇批准。 | `adjustment_test`、`outside_test`、`approvals_differ` |
+| 第 14 条第一、二款 | 签约时核对书面形式和明列内容。实际履行时另核保护、建设、合理利用和约定用途。 | `written_contract_iff`、`contractor_care_iff` |
 | 第 14 条第一款末句 | 届满与同等条件缺一不可。即使对外发包程序通过，原承包经营者仍可能享有优先承包权。 | `priority_test`、`priority_survives_outside_approval` |
+| 第 15 条第一、二款 | 分别核实自愿有偿、生产能力与实际履行。后续履行情况不参与转让时的要件计算。 | `transfer_principles_iff`、`transferee_care_exact`、`transfer_components` |
 | 第 15 条第一至三款 | 核自愿、有偿、受让方畜牧业生产能力、发包方同意和剩余期限。缺日期时，任一其他要件确定不符仍可排除全部满足。 | `transfer_test`、`missing_dates` |
 | 第 15 条第三款 | 同日起算，转让末日可与原合同末日同为 2024-02-29，延至 3 月 1 日即超期。2025-02-29 无效，不能用于判断。 | `term_test`、`term_unresolved`、`leap_day_limit` |
 
 对外发包限集体所有或依法确定给集体经济组织使用的国有草原。草原归属、组织内外身份、个别调整必要性、批准、同等条件、转让各项事实均需外核。资料缺失或冲突记待核，已确认的独立事实仍可决定组合结果。
 
-期限限按整日约定且拟转让起日不早于原合同起日的情形，两项末日均计入。原合同在起算日前已经届满，剩余期为零。无效日期、转让起止倒置或缺少日期时，期限结论待核。不判断合同整体效力、书面条款齐备、是否自动续包或后续保护利用义务的履行。
+期限限按整日约定且拟转让起日不早于原合同起日的情形，两项末日均计入。原合同在起算日前已经届满，剩余期为零。无效日期、转让起止倒置或缺少日期时，期限结论待核。不判断合同整体效力或是否自动续包。
+
+书面合同核对权利、义务、四至、面积、等级、承包期、起止日期、用途和违约责任。法条用“等”保留其他事项。等级待核而其余项目齐备，结论待核。若又查明没有写起始日期，已经可以确定明列内容不全。受让方即使有生产能力，仍可能违反约定用途。第二章其余条文见[权属、登记与争议处理](mapping/ecology/grassland-tenure.md)。
 
 ---
 
@@ -52946,6 +53076,36 @@ lake env lean CnLaw/Semantics/Ecology/ForestLaw/Renewal.lean
 | 第70条第一款并罚部分 | 被破坏前三年产值合计 S 分，平均值三至九倍即闭区间 [S, 3S]。S 为100时可不并罚，100、300分在界内，99、301分越界。 | `exact_range`、`discretion` |
 
 复现时运行 `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_07_003 --articles 55 70`，对照 i_94 两项和 i_112 一项，再检查模块末尾算例。车辆用途、活动范围、必要性、报告到达及内容、轨迹、损害、损失因果和产值均外核。资料不足或冲突填待核，未报告时无从比对的轨迹也填待核。产值未知用 `none`，拟处罚选项的 `none` 则表示不并罚。零基数只检验算术，不判断零元罚款效力、赔偿额、其他责任或救济程序。
+
+---
+
+## 草原权属 · 使用权没确定，还是暂时查不清？
+
+同一块国有草原，县级人民政府面对三个可能的调查结果。已经依法确定使用单位，办理使用权登记、发证和确认。确认尚未确定使用权，登记造册并负责保护管理。只知道卷内没有使用权证，前两项都待核。如果另查明是集体所有，县级人民政府办理的是所有权登记，县级以上其他层级不能单凭第 11 条第三款取得这项职责。
+
+模块 `CnLaw.Semantics.Ecology.Grassland.Tenure`，命名空间 `CnLaw.Semantics.Ecology.Grassland.Tenure`。
+
+[《草原法》第二章](https://www.forestry.gov.cn/c/www/gkbmgz/300097.jhtml)使用 2021 年 4 月 29 日修正文本。[2026 年 11 月 6 日的修改决定](https://yjj.huangshi.gov.cn/ajdt/aqyw/202611/t20261110_1372875.html)仅对该法第 17 条第二款作了修改。[权属模型](../CnLaw/Semantics/Ecology/Grassland/Tenure.lean)处理第 9 至 12 条及第 16 条。第 13 至 15 条见[承包、调整与转让](mapping/ecology/grassland-contract-adjustment.md)。
+
+| 条文 | 核查问题 | 定理 |
+| --- | --- | --- |
+| 第 9 条 | 是否已排除法律规定集体所有的例外？国有草原由国务院代表国家行使所有权。侵占、买卖、其他非法转让分别核实，依法转让承包经营权另查。 | `state_title_iff`、`disposition_iff` |
+| 第 10 条 | 能否依法确定使用单位？明列的两类主体以外仍须查法定资格。另核使用单位保护、建设、合理利用三项义务是否全部履行。 | `designation_iff`、`care_iff` |
+| 第 11 条第一至三款 | 由原始权属、使用权确定情况及政府层级算出使用权证、造册管理、所有权证三项职责。任一项成立就排除另两项。 | `registration_exact`、`registration_exclusive` |
+| 第 11 条第四款 | 权属已经依法改变，是否漏办变更登记？ | `missing_change_iff` |
+| 第 12 条 | 所涉权利是否依法登记并受本条保护？是否存在针对这项权利的侵犯？ | `registered_protection_iff`、`registered_rights_iff` |
+| 第 16 条第一、二款 | 是否确已协商不成？当事人是两个单位、两个个人，还是个人与单位？ | `forum_exact` |
+| 第 16 条第三、四款 | 是否存在不服政府处理决定的诉讼救济途径？争议解决前有无改变利用现状、破坏草原或设施？ | `suit_route_iff`、`standstill_iff` |
+
+### 协商不成以后找哪一级政府？
+
+双方都是单位时，由县级以上人民政府处理。个人之间或者个人与单位之间发生争议，乡镇政府也可以处理。当事人身份待核但已确认协商不成时，身份疑点影响乡镇权限，县级以上这一路仍可确定。没有经过协商，不能直接套用协商不成的分支。
+
+权源、实际机关及其辖区、争议解决情况和侵害事实均须外核。第 16 条第三款说明可以依法起诉。涉及对行政机关侵犯已依法取得的自然资源所有权或使用权的决定不服，还须核对[《行政复议法》第 23 条第一款第二项](https://hunca.miit.gov.cn/zwgk/zcwj/flfg/art/2024/art_719196b6d7e540dc8adbe8b009933b04.html)的复议前置条件。此处不判断能否直接起诉。
+
+### 第 12 条的证据边界
+
+[逐条原文](../corpus/national/cn_07_003/articles/第012条.md)的前半句保护已登记的两类权利，后半句约束任何单位或个人。[现有抽取记录](../CnLawNational/N/Ecology/S003.lean)在引文中保留两句，但结构化事项只写了权利保护。模型另行核对禁止侵犯的原文及其适用条件，不把后半句计为已经独立抽取的禁止规范。
 
 ---
 
@@ -54544,6 +54704,31 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 - 依[法释〔2000〕45 号第 7 条（2000 年 12 月 19 日起施行，国家法律法规数据库镜像）](https://github.com/LawRefBook/Laws/blob/8cb05f0dfd02c442b28e3fa1299014246aa7d3da/司法解释/最高人民法院关于适用财产刑若干问题的规定%282000-12-13%29.md)，对他人所负合法债务须发生在判决生效前。宣判后至生效前仍可满足时间条件，生效时或之后不满足。法释〔2010〕4 号已由[法释〔2015〕2 号目录第 10 项](https://www.court.gov.cn/fabu/xiangqing/13243.html)自 2015 年 1 月 19 日起废止。
 - 依[法释〔2014〕13 号第 9、13 条（2014 年 11 月 6 日起施行）](https://www.court.gov.cn/zixun/xiangqing/6880.html)，生活费参照被扶养人住所地政府公布的上年度当地居民最低生活费标准，由外部核定。仅算单笔债务，无其他民事债务、优先受偿权、退赔或罚金等竞合，不处理部分没收及第 64 条追缴。
 - `family_isolated` 和 `reclassification` 证明单独增加家属现金不改变没收额，固定总额下改归家属也不会增加没收额。`conserved` 和 `living_exhausts_cash` 证明本人资金守恒，生活费达到或超过本人现金时全额留用。`paid_positive_iff`、`before_effective` 和 `at_or_after_effective` 核验时间、合法性、从该财产偿还的必要性及债权人请求。实付以扣除生活费后的余额和符合条件的债额中较小者为限。本次未付不推断债务消灭。
+
+---
+
+## 刑法 · 判决执行前的羁押怎样折抵刑期？
+
+3 月 6 日起执行判决。清单有 8 笔记录，覆盖 3 月 1 日至 7 日，其中 2 日登记了两次。1 日已折抵，5 日记为监视居住。6 日开始计算刑期，不能再把它算到执行前。此次只计 2、3、4 日。按管制换算为 6 日，按拘役、有期徒刑各换算为 3 日。
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)第 41、44、47 条均从判决执行之日起计算刑期。[条文模型](../CnLaw/Semantics/Criminal/Sentencing/CustodyCredit.lean)以 2023 年 12 月 29 日修正的文本为准，分别核对起算点和折抵比例。第 47 条的抽取记录另列“判处有期徒刑”这一条件，主体与事项也作了改述。条文引文保留原文，核验抽取记录时单独比对这些字段。
+
+模块 `CnLaw.Semantics.Criminal.Sentencing.CustodyCredit`，命名空间 `CnLaw.Semantics.CriminalCustodyCredit`。
+
+| 条文 | 从清单到结果 | 定理 |
+| --- | --- | --- |
+| 第 41 条 | 管制。羁押一日折抵刑期二日。 | `art41_source`、`art41_assessment` |
+| 第 44 条 | 拘役。羁押一日折抵刑期一日。 | `art44_source`、`art44_assessment` |
+| 第 47 条 | 有期徒刑。羁押一日折抵刑期一日。 | `art47_source`、`art47_assessment` |
+| 三条共用 | 只计执行前、未标为监视居住且未折抵的羁押日。按日去重后逐日计数与集合计数相同。 | `eligible_iff`、`eligible_nodup`、`eligible_count` |
+| 三条共用 | 补录日期不会增加剩余日数。重复、重排或补入排除项不改变任何一项结果。 | `additional_dates`、`same_dates`、`excluded_date` |
+| 三条共用 | 核对两个合计、剩余日数的单调性、刚好抵完与出现超额的界线、零值和三刑种对照。 | `conservation`、`remaining_antitone`、`thresholds`、`zero_custody`、`zero_term`、`worked_examples` |
+
+### 换算日数超过待抵日数怎么办？
+
+输入本次核算前尚待折抵的日数。实际折抵取待抵与换算日数中较小者。待抵日数扣除实际折抵后得到剩余，换算日数扣除实际折抵后得到超额。沿用上例，管制尚余 5 日时，三项依次为 5、0、1。拘役尚余 5 日时为 3、2、0。有期徒刑尚余 4 日时为 3、1、0。日数用于测试本次核算，不表示法定宣告刑的期限。
+
+日期有效性、执行日、刑期换算、记录完整性、各日性质和归属、既往折抵均须外部核实。标记冲突留待查证。指定居所监视居住另依[《刑事诉讼法》第 76 条](https://wb.flk.npc.gov.cn/flfg/PDF/da00605597e54c3099cf628755a26e67.pdf#page=9)计算。超额只提示复查，本模型不认定跨案抵充、赔偿或实际释放日期。
 
 ---
 
@@ -56242,6 +56427,54 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 
 ---
 
+## 《行政诉讼法》第 81、83、88 条：三种审限的起算点、公历期限与延长门禁
+
+模块 `CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines`，命名空间 `CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines`。
+
+[《中华人民共和国行政诉讼法》官方文本，2017 年 6 月 27 日修正、2017 年 7 月 1 日施行](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ba3b20d736d14aeeb1ace665f0f51a21.html) · 仓内锁定原文：[第 81 条](../corpus/national/cn_09_002/articles/第081条.md) · [第 83 条](../corpus/national/cn_09_002/articles/第083条.md) · [第 88 条](../corpus/national/cn_09_002/articles/第088条.md) · [Lean 模块](../CnLaw/Semantics/Procedural/AdministrativeLitigation/TrialDeadlines.lean)
+
+- 第 81 条：第一审判决应当在**立案之日**起**六个月**内作出；有特殊情况需要延长的，由**高级人民法院批准**；高级人民法院一审需延长的，由**最高人民法院批准**。
+- 第 83 条：简易程序由审判员一人独任审理，应当在**立案之日**起**四十五日**内审结。
+- 第 88 条：上诉案件应当在**收到上诉状之日**起**三个月**内作出终审判决；延长批准机关与第 81 条相同。
+
+本模块采用互斥枚举 `TrialTrack` 区分普通一审、简易一审与二审上诉，并基于 `CnLaw.Kernel.TimePeriod` 执行精确公历计算（不以每月 30 日折算）。只做条文前提与公历计算核对，不判断个案是否构成「有特殊情况」、上级法院是否实际批准，也不涵盖第 101 条转致民事诉讼法的节假日顺延与审限扣除事项。
+
+| 法定条款项 / 核验目的 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|
+| 第 81、83、88 条：互斥程序、起算点与精确公历届满日（6 个月、45 日、3 个月） | `TrialTrack`、`startDate`、`statutoryDuration`、`statutoryDeadline?`、`deadlineModel` | `statutory_deadline_equations` |
+| 同一起算日下精确公历顺序恒满足 45 日 < 3 个月 < 6 个月 | `statutoryDeadline?` | `lengths_ordered_calendar` |
+| 公历跨度下，一审与二审同日届满可相隔 89 日或 92 日，而非固定 90 日 | `statutoryDeadline?` | `calendar_coincidence_not_fixed_90_days` |
+| 二审收到上诉状之日变化不影响一审与简易届满日，仅推进二审届满日 | `statutoryDeadline?` | `appeal_start_does_not_move_first` |
+| 第 81、88 条设有延长条款，第 83 条未设延长条款 | `extendable`、`extensionModel` | `summary_not_extendable`、`others_extendable` |
+| 简易程序在计算入口拒绝任意正延长期（返 `none`），零延长保持原 45 日 | `approvedExtendedDeadline?`、`extensionDaysModel` | `summary_has_no_extension` |
+| 缺乏上级法院批准（否定或待核）时，任意程序正延长期均在入口被拒绝 | `approvedExtendedDeadline?` | `unapproved_extension_rejected` |
+| 获批准后，一审与二审在各自公历届满日上顺延且保持各自起算点不变 | `approvedExtendedDeadline?` | `approved_extension_eq_and_keeps_start` |
+| 在上级法院批准成立前提下，第 81、88 条条文本身未规定延长次数或总时长上限 | `approvedExtendedDeadline?` | `approved_extensions_have_no_statutory_cap` |
+
+**三处结构**：其一，三种程序的起算点分离——普通一审与简易一审自立案之日，二审上诉自收到上诉状之日，`appeal_start_does_not_move_first` 证明二审收状日变化不影响一审届满日；`calendar_coincidence_not_fixed_90_days` 以 2026 年 3 月 10 日与 6 月 10 日（相隔 92 日、同于 9 月 10 日届满）及 2 月 10 日与 5 月 10 日（相隔 89 日、同于 8 月 10 日届满）证成公历月下同日届满并非固定相隔 90 日。
+其二，延长入口 `approvedExtendedDeadline?` 显式区分法定可延长性、上级法院批准事实与延期天数算术：`unapproved_extension_rejected` 证明未获批准的正延长期一律拒绝，`approved_extensions_have_no_statutory_cap` 仅在假定获批成立的前提下说明条文缺少次数或总时长数值上限，不推断法院必然批准。
+其三，第 83 条简易程序未设延长条款，`summary_has_no_extension` 证明 `extendable` 为假且对任意正延长次数与正延长日数均在计算入口返回 `none`（简易转普通程序另由 `SummaryTrack.lean` 覆盖第 84 条）。
+
+**建模边界**：起算日使用精确公历 `Ymd`（非法日期返回 `none`，月按对日计算并在月末截齐）；不判断「特殊情况」是否成立、上级法院是否实际批准，也不涵盖第 101 条转致民事诉讼法的节假日顺延与扣除事项。
+
+## 查重与覆盖说明
+
+- 本模块显式导入 `CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack`，在其第 83 条「独任审理与 45 日」基础上补充三档公历审限比较与延长门禁，不重复建模第 82、84 条准入与程序转换；
+- `FilingReview.lean` 覆盖第 44、45、49–52 条起诉与立案，不涉及审限；
+- 覆盖分片 `data/semantic_coverage/administrative-litigation-trial-deadlines.json` 登记第 81、88 条及第 83 条的延长对比定理，并附第 81、88 条逐条原文—规则机器核验投影（第 83 条投影由 `SummaryTrack.lean` 维护）。
+
+## 复验
+
+```sh
+lake build CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines
+python scripts/semantic_coverage.py --law-id cn_09_002
+python scripts/verify_all.py --stage topic --base origin/main
+python scripts/check_semantics_conformance.py --base origin/main
+python scripts/theorem_map_build.py --check-topic --base origin/main
+```
+
+---
+
 ## 行政案件由谁审理，怎样区分辩论、监督和干涉？
 
 模块 `CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialSafeguards`，命名空间 `CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards`。
@@ -56515,6 +56748,25 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 4. **第 306 条历史留存施行条款边界**：第 306 条保留 1991 年 4 月 9 日原法公布施行与废止 1982 年试行法之正文，2023 年修正案的新增与修改条款依修正决定自 2024 年 1 月 1 日施行。
 
 所有外部事实均采用三值 `FactStatus` 建模，未查明事实保持 `.undetermined` 不向否定塌缩；全部公历月/年/日计算复用 `CnLaw.Kernel.TimePeriod`，涉案金额统一采用整数“分”。其中第 227 条支付令发出及债务人十五日响应/执行期限已通过 `withinCalendarDaysWithHolidayRollover` 连读第 85 条第 2、3 款接入法定休假日末日顺延；其余条款中的纯公历日辅助函数（`withinCalendarDays` 等）仅作未顺延公历日界判定，不替代个案适用第 85 条法定休假日顺延时的末日调整。本分片尚未完成独立 Norm–Semantics 逐条对照与法学专家最终定性。
+
+---
+
+## 民事诉讼法第 215、216 条再审期限的精确公历与节假日顺延入口
+
+模块 `CnLaw.Semantics.Procedural.CivilProcedure.RetrialExactPeriod`，命名空间 `CnLaw.Semantics.CivilRetrialExactPeriod`。
+
+《中华人民共和国民事诉讼法》（`cn_09_003`，2023-09-01 修正，2024-01-01 施行）第 215 条规定人民法院收到再审申请书之日起三个月内审查（院长批准可延长），第 216 条规定判决、裁定生效后六个月内申请再审（第 211 条第 1、3、12、13 项特殊事由自知道或者应当知道之日起六个月内提出）。本模块不改动旧日序模块的兼容接口，新增不带固定日数默认值的精确入口，按 `TimePeriod.computePeriodEnd` 计算公历月跨度，并按第 85 条第 3 款接入法定休假日末日顺延；日历未覆盖或日期无效时保持未知。
+
+| 依据 | 输入与计算 | 可核验的定理 |
+| --- | --- | --- |
+| 第 212、213、216 条 | `retrialApplicationExactModel` 接收裁判类型、特殊事由、公历日期与休假日历，由 `retrialApplicationExactInput` 计算六个月跨度与顺延天数后交 `evalRetrialApplication` 判定；日期合法性检查后，解除婚姻关系裁判与调解书未具法定缺陷先短路判定，不查询节假日历；任一已提供日期无效时返回 `.unknown .invalidDate`。 | `retrialApplicationExactModel_adapter`、`retrialApplicationExactModel_invalid_date`、`retrialApplicationExactModel_divorce_short_circuit`、`retrialApplicationExactModel_mediation_short_circuit`、`retrialApplicationExactModel_six_month_sound` |
+| 第 215 条、第 85 条第 3 款 | `retrialReviewExactModel` 直接调用 `retrialReviewExactDeadline`：先取三个月基础末日加院长批准延长天数，再按休假日历对延长后的实际末日查历顺延，并与裁定日比较给出审查结论。任一已提供日期无效时返回 `.unknown .invalidDate`。 | `retrialReviewExactModel_adapter`、`retrialReviewExactModel_invalid_date`、`retrialReviewExactModel_three_month_sound` |
+| 第 215 条 | 收案日 `2023-01-31` 对应 89 日（`2023-04-30` 届满，`2023-05-01` 已逾期），收案日 `2023-07-01` 对应 92 日（`2023-10-01` 届满），给出短于与长于固定日数近似的双向见证。两例仅在显式 `.noRollover` 的周末分类夹具下成立；按 2023 年官方放假安排两末日应分别顺延至 `2023-05-04` 与 `2023-10-07`。 | `retrialReviewExactModel_three_month_divergence`、`retrialReviewExactDeadline_three_month_spans` |
+| 第 215 条、第 85 条第 3 款 | 收案日 `2024-01-30`，院长批准延长 1 日：三个月基础末日 `2024-04-30`，延长后末日 `2024-05-01` 逢五一假期顺延至 `2024-05-06`，当日裁定在期内、次日逾期；日历缺少 `2024-05-01` 时保持未知。 | `retrialReviewExactModel_extension_rollover` |
+| 第 215 条、第 85 条第 3 款 | 收案日 `2024-02-01`，院长批准延长 5 日：三个月基础末日 `2024-05-01` 逢五一假期，应先加批准延长天数至 `2024-05-06`（工作日）再查历顺延；`2024-05-06` 在期内、`2024-05-11` 逾期，排除先顺延基础末日再加天数的错误顺序。 | `retrialReviewExactModel_extension_order` |
+| 第 216 条、第 85 条第 3 款 | 生效日 `2023-11-01` 加六个月落于 `2024-05-01`，按国办发明电〔2023〕7号五一假期安排顺延至 `2024-05-06`：当日申请及时、次日逾期。 | `retrialApplicationExactModel_may2024_rollover` |
+
+旧模块 `CnLaw.Semantics.CivilRetrialWindow` 保留原有日序近似字段与默认值以兼容既有调用；需要精确公历与节假日顺延时，应使用本模块的精确入口。关于第 212 条调解书是否落入第 216 条六个月期间的文本留白与体系类推分歧，另见 `CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision`，本模块不新增对该读法的判断。本分片未新增或修改法条原文，也未登记 `data/semantic_coverage` 覆盖分片。
 
 ---
 

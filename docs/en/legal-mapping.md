@@ -7040,6 +7040,53 @@ Whether "the above answer" in Article 5(2) covers a counterclaim trigger and whe
 
 ---
 
+## Does signing an arbitration agreement remove a foreign state's jurisdictional immunity when a Chinese court reviews its validity?
+
+Module `CnLaw.Semantics.Constitutional.Immunity.SubjectMatter`, namespace `CnLaw.Semantics.Constitutional.Immunity.SubjectMatter`.
+
+The [Foreign State Immunity Law of the People's Republic of China](https://www.mfa.gov.cn/web/wjb_673085/zfxxgk_674865/zcfg/fl/202309/t20230901_11137076.shtml) was adopted on 1 September 2023 and took effect on 1 January 2024. [This module](../../CnLaw/Semantics/Constitutional/Immunity/SubjectMatter.lean) tests the exceptions to jurisdictional immunity in Articles 7, 8 and 10–12 separately. See the [consent and territorial tort model](mapping/constitutional/foreign-state-immunity-jurisdiction-consent.md) for Articles 3–6 and 9.
+
+### What does the written instrument establish?
+
+Assume that a Chinese court must review the validity of the arbitration agreement. The counterparty in each row is an organization or individual of another state, including China.
+
+| Facts for the same claim | Commercial route under Article 12 | Investment route | Does this article remove jurisdictional immunity? |
+| --- | --- | --- | --- |
+| The parties signed a commercial arbitration agreement. The dispute has yet to be submitted under it. There is no investment dispute. | No | No | No |
+| The same facts, except that submission remains unverified. | Open | No | Open |
+| Commercial submission did not occur. The dispute is also an investment dispute covered by the foreign state's written consent to arbitration. | No | Yes | Yes |
+
+The commercial route applies the definition in Article 7(2). An arbitration agreement cannot turn an exercise of sovereign authority into commercial activity. On the investment route, an international investment treaty is one possible form of written consent.
+
+| Article 12 question | What to check | Proof |
+| --- | --- | --- |
+| Which arbitration route applies? | The commercial dispute must arise from the activity and have been submitted to arbitration under a written agreement. The investment route requires the foreign state's written consent to arbitrate this particular investment dispute. Check the counterparty on each route. | `arbitration_routes_exact` |
+| Does the matter fall within items 1–4? | The court must review the validity of the arbitration agreement, recognition and enforcement of an award, setting an award aside, or another matter that legislation assigns to Chinese courts for arbitral review. The parties' agreement alone cannot satisfy item 4. | `review_iff` |
+| When does Article 12 remove jurisdictional immunity? | At least one arbitration route must hold and a statutory matter must require judicial review. Article 12 does not apply if both routes fail or the review requirement fails. | `arbitration_iff` |
+| Can the two routes yield different results? | In examples involving recognition and enforcement of an award, each route can hold alone. The investment route can succeed even if the commercial dispute has yet to be submitted under the agreement. | `separate_arbitration_routes` |
+
+Article 12 deals with jurisdictional immunity. Recognition and enforcement of the award require a separate decision. For measures of constraint against specific assets, check Articles 13–15 and the [state property model](../../CnLaw/Semantics/Constitutional/Immunity/StateProperty.lean).
+
+### Which facts change the outcome?
+
+| Provision | Question and limits | Proofs |
+| --- | --- | --- |
+| Article 7(2) | Exclude exercises of sovereign power. Check transactions in goods or services, investment, lending and other acts of a commercial nature. The court must weigh both nature and purpose. The model supplies no weights. Considering both factors does not by itself establish commercial character. | `commercial_iff`, `considerations_iff` |
+| Article 7(1) | The suit must arise from the same commercial activity with an organization or individual of another state. Occurrence in China satisfies the territorial link. Activity confined to another country must have a direct effect in China. This territorial test does not carry over to Article 12. | `transaction_iff` |
+| Article 8 | The claim must arise from an individual labour or services contract performed wholly or partly in China. Check specific sovereign functions, protected status, the nationality and residence combination, and any contrary agreement between the states. One confirmed exclusion defeats this route even if another remains open. | `worker_iff`, `nationality_iff`, `exclusions_iff`, `work_iff`, `separate_agreement_blocks` |
+| Article 10 | The proceedings must concern the state's corresponding interest or obligation. Item 1 concerns immovable property in China. Item 2 covers gifts, legacies, succession and absence of an heir for movable or immovable property. Item 3 concerns administration of trusts or bankruptcy estates and liquidation of legal persons or unincorporated organizations. | `property_iff`, `legacy_suffices` |
+| Article 11 | Both routes require protection under Chinese law. The first concerns ownership of the state's intellectual property and related interests. The second requires infringement by that state in China. Either route can hold alone. | `intellectual_routes_exact`, `intellectual_iff`, `different_intellectual_routes` |
+
+Article 8(2) lists diplomatic agents, consular officers, staff of representative offices in China of international organizations enjoying immunity, and others with the relevant immunity. Item 3 requires nationality of the foreign state at filing and no habitual residence in China. Habitual residence in China excludes item 3. The other three items still need checking. The parties to an agreement under item 4 are the foreign state and China.
+
+### Limits of the evidence
+
+Each assessment concerns a single foreign state and claim before a Chinese court. The state's identity, evidence, legal classifications and other applicable provisions require separate examination. A negative result defeats only the route tested. One defeated condition rules out a conjunction. One established alternative suffices for a disjunction. The result stays open when the known facts do not decide it.
+
+[Article 8](../../corpus/national/cn_02_052/articles/第008条.md) lists four exclusions. [Extraction record](../../CnLawNational/N/Constitutional/S052.lean) `i_9` cuts off its quotation during item 3. The module uses the full statute and claims no projection for that record. The duty to consider both factors in Article 7(2) and the four matters in Article 12 have separate statutory mappings. The extracted fields do not list them separately. Text mapping and structured extraction are reported separately.
+
+---
+
 ## Constitutional Statutes: Full-Statute Completion for PLA Election Measures, Hong Kong and Macao Garrison Laws, and the Anti-Secession Law
 
 This topic completes all remaining 86 unmodeled articles across four constitutional-related statutes, integrating with the existing jurisdiction, protection, and differential-election modules to reach **110/110 article-number registration** across all four laws. Programmatic audit of all 156 `SourceText.mk` quotation instances across the six modules (146 unique article-paragraph anchors, correcting the earlier manual count of 155) against in-repo `CnLawNational/N/Constitutional/S029.lean`, `S030.lean`, `S034.lean`, and `S037.lean` plus `corpus/catalog/mirror_8cfb75c.json` (commit `8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f`) confirms 149/156 direct in-repo matches (124 verbatim exact + 25 punctuation/split/newline normalized, 0 discrepancies) and 7/156 in-repo lead/core matches supplemented by the pinned mirror (full per-article concordance below; external online Gazette/database byte-level verification is outside offline repository scope). The table below states the exact proved substantive scope and partial boundaries for each provision; article-number registration does not substitute for case-specific fact-finding or uncodified implementing rules. See the article-level coverage register in [constitutional-garrison-pla-election.json](../../data/semantic_coverage/constitutional-garrison-pla-election.json).
@@ -11393,15 +11440,24 @@ or authoritative legal interpretation.
 
 Suppose five one-hour repairs address the same quality problem. Assume the coverage period and documents are established under each order considered separately. Neither threshold in former Article 21 is exceeded. Under current Article 24(1)(4), the consumer can choose replacement or return. Split those five visits between two problems, three and two, and neither cumulative route applies at five days.
 
-[Former AQSIQ Order 150](https://www.samr.gov.cn/fgs/zcfg/art/2023/art_9fba188e30944b618bfe670a00e9a1c5.html) was issued on 29 December 2012 and took effect on 1 October 2013. [SAMR Order 43](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6be7658b4a754005b6c6c25f137076ee.html) was issued on 22 July 2021 and took effect on 1 January 2022, repealing the former order under Article 42. The [model](../../CnLaw/Semantics/CivilCommercial/CarWarranty/Repairs.lean) uses separate sources in `CnLaw.Semantics.CarWarranty`. Applicability requires an independent assessment beyond the repair date.
+[Former AQSIQ Order 150](https://www.samr.gov.cn/fgs/zcfg/art/2023/art_9fba188e30944b618bfe670a00e9a1c5.html) was issued on 29 December 2012 and took effect on 1 October 2013. [SAMR Order 43](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6be7658b4a754005b6c6c25f137076ee.html) was issued on 22 July 2021 and took effect on 1 January 2022, repealing the former order under Article 42. The [model](../../CnLaw/Semantics/CivilCommercial/CarWarranty/Repairs.lean) uses separate sources. Applicability requires an independent assessment beyond the repair date.
+
+Module `CnLaw.Semantics.CivilCommercial.CarWarranty.Repairs`, namespace `CnLaw.Semantics.CarWarranty`.
 
 | Provisions | Scope | Theorems |
 | --- | --- | --- |
-| Former Arts. 19(2), 21 | More than 35 days across quality repairs or more than five repairs for one problem permits replacement by the seller. Exclude transport of specified custom parts and travel for off-site rescue. | `old_exchange_iff`, `old_whole_days`, `old_short_days`, `old_partial_days` |
-| Former Art. 23 | Within coverage, replacement eligibility plus lack of both a same-brand same-model vehicle and a vehicle at least as well equipped permits return. Other grounds may establish eligibility. | `old_return_iff` |
-| Current Arts. 24(1)(4), 24(3), 40 | More than 30 days or more than four repairs for one problem permits the consumer to choose replacement or return. Exclude qualifying custom-part transport, traction battery transport and rescue travel. | `new_choice_iff`, `new_net_days` |
+| Former Arts. 19(2), 21 | More than 35 days across quality repairs or more than five repairs for one problem permits replacement by the seller. Exclude transport of specified custom parts and travel for off-site rescue. | `old_exchange_iff`, `old_exchange_negated_iff`, `old_whole_days`, `old_short_days`, `old_partial_days` |
+| Former Art. 23 | Within coverage, replacement eligibility plus lack of both a same-brand same-model vehicle and a vehicle at least as well equipped permits return. Other grounds may establish eligibility. | `old_return_iff`, `old_return_negated_iff` |
+| Current Arts. 24(1)(4), 24(3), 40 | More than 30 days or more than four repairs for one problem permits the consumer to choose replacement or return. Exclude qualifying custom-part transport, traction battery transport and rescue travel. | `new_choice_iff`, `new_choice_negated_iff`, `new_net_days` |
 | Both orders | Fifth repair with at most 35 days under the former rule, conflicting records and excessive deductions. | `fifth_visit`, `unresolved_records`, `inconsistent_time` |
 | Time records under former Art. 21(2) and current Art. 24(3) | Check the sum of exclusions against elapsed time. Missing elapsed time, custom-part transport or rescue travel leaves both calculations open. Only the current rule requires the separate battery transport field. | `old_excess_time`, `new_excess_time`, `missing_common_time`, `missing_battery_time` |
+| Former Art. 21 and current Arts. 24 and 40 | Sum the days counted for each repair. Missing time affects the sum. Missing issue groups affect the count for the same problem. | `cumulative_some_iff`, `cumulative_none_iff`, `peak_none_iff` |
+
+### What changes when the second duration is longer or unknown?
+
+Assume all eligibility and document conditions hold. Two repairs concern different problems. After exclusions and conversion to days, the first repair accounts for 16 days. A second repair of 14 days brings the total to exactly 30. The current rule requires more than 30. A second repair of 15 days brings it to 31, enough for the current choice of replacement or return but insufficient for replacement under former Article 21. If the second duration is unknown, the first 16 days alone cannot rule out the claim.
+
+With all prerequisites established, either threshold suffices. Exclusion on the numbers requires both totals to be known and within their limits. A repair claim outside the coverage period fails this route even if the total duration is unknown. Under former Article 23, availability of either kind of replacement vehicle rules out that return route. Uncertainty about availability alone cannot do so.
 
 Suppose a 60-minute repair includes 10 minutes of custom-part transport and 20 minutes of rescue travel. With another 29, 30 or 31 minutes of non-overlapping traction battery transport reported, the current calculation gives one day, zero days or a record requiring review, respectively. An unknown battery duration also requires review. The former calculation gives one day in all four cases. These checks flag inconsistent or incomplete evidence. They do not determine liability.
 
@@ -41543,6 +41599,45 @@ The fine-only scenario limits the procedural test. [Article 43 of the traffic vi
 
 ---
 
+## Land-Use Grant and Allocation: Entry Conditions, Remedies and Renewal Boundaries
+
+Module CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation, namespace CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation.
+
+The Urban Real Estate Administration Law of the People's Republic of China (`cn_04_021`) was adopted on 1994-07-05 and amended three times, in 2007, 2009 and 2019; the current 2019-08-26 amendment took effect on 2020-01-01 and has 73 articles. This topic covers Chapter II (Land for Real Estate Development), articles 8–24 (Section 1 Grant, articles 8–22; Section 2 Allocation, articles 23–24), verified verbatim against the National People's Congress text and the fixed mirror `CnLawNational.N.Administrative.S021` (`i_11`–`i_33`).
+
+Outputs use `CnLaw.Organization.FactStatus` strong Kleene three-valued logic: negated dominates `and`, established dominates `or`; mandatory duties and discretionary permissions are separated; approvals are fail-closed preconditions; out-of-scope and open-list items remain undetermined rather than prohibited; amounts are compared in integer cents; article 22's one-year advance renewal deadline uses `CnLaw.Kernel.TimePeriod.Ymd.subMonthsClamped?` for twelve Gregorian months. Delegations to the State Council (articles 14, 19) and to municipal governments (article 12 paragraph 2) remain undetermined.
+
+| Article | Facts changing the outcome | Theorems |
+| --- | --- | --- |
+| 8 | Grant requires state-owned land, a fixed term and premium payment; denial of any element denies the definition. | `grantDefinition_iff`, `grantDefinition_negated`, `grantDefinition_provision_article` |
+| 9 | Collective urban land requires lawful expropriation to state ownership when no other law provides otherwise; an established or undetermined statutory exception leaves this provision undetermined rather than prohibited. | `collectiveGrantPermission_iff`, `collectiveGrantPermission_except`, `collectiveGrantPermission_unknown_expropriation`, `collectiveGrantPermission_unknown_other_law`, `collectiveGrantPermission_negated`, `collectiveGrantPermission_provision_article` |
+| 10 | All three plans must concur; any denial defeats compliance, and missing evidence remains undetermined. | `planningCompliance_iff`, `planningCompliance_negated`, `planningCompliance_provision_article`, `planningCompliance_undetermined_witness` |
+| 11 | Development use requires an annual area plan under higher-level indicators and approval by either the State Council or a provincial government; other uses remain undetermined. | `annualPlanApproval_iff`, `annualPlanApproval_outside_scope`, `annualPlanApproval_provision_article` |
+| 12 | Joint drafting, competent approval and implementation concur; authority allocation for municipalities under direct central control is delegated and remains undetermined. | `grantSchemeImplementation_iff`, `municipalAuthorityRule_undetermined`, `grantSchemeImplementation_provision_article`, `municipalAuthorityRule_provision_article`, `grantSchemeImplementation_undetermined_witness` |
+| 13 | General methods are discretionary alternatives; restricted categories require auction or tender when conditions permit, with agreement only as a conditional exception; an agreement premium below the state floor triggers the prohibition, compared in integer cents. | `grantMethodPermission_iff`, `grantMethodPermission_negated`, `restrictedUseMandatoryMethod_iff`, `restrictedUseAgreementPermission_iff`, `agreementMinimumPriceBar_iff`, `agreementMinimumPriceBar_negated`, `agreementMinimumPriceBar_unknown`, `grantMethodPermission_provision_article`, `restrictedUseMandatoryMethod_provision_article`, `restrictedUseAgreementPermission_provision_article`, `agreementMinimumPriceBar_provision_article`, `restrictedUseMandatoryMethod_undetermined_witness`, `restrictedUseAgreementPermission_undetermined_witness` |
+| 14 | Maximum grant term is set by the State Council; this article supplies no number and remains undetermined. | `maximumGrantTerm_undetermined`, `maximumGrantTerm_provision_article` |
+| 15 | A written grant contract is required between the municipal or county land authority and the land user. | `writtenGrantContract_iff`, `writtenGrantContract_provision_article`, `writtenGrantContract_undetermined_witness` |
+| 16 | Premium payment is mandatory; nonpayment establishes the land authority's rescission right, while damages require an additional established breach. | `premiumPaymentDuty_iff`, `premiumPaymentDuty_outside_scope`, `grantorRemedies_components`, `grantorRemedies_damages_iff`, `premiumPaymentDuty_provision_article`, `grantorRemedies_provision_article` |
+| 17 | Land delivery follows payment; paid-but-undelivered establishes rescission and refund, while damages require a separate breach finding. | `landDeliveryCompliance_iff`, `userRemedies_components`, `userRemedies_rescission_iff`, `landDeliveryCompliance_provision_article`, `userRemedies_provision_article` |
+| 18 | A use change requires both consents, an amendment or replacement contract, and a corresponding premium adjustment. | `useChangeCondition_iff`, `useChangeCondition_missing_consent`, `useChangeCondition_provision_article` |
+| 19 | The premium must be fully remitted to the treasury, budgeted, and applied within the authorized purposes of urban infrastructure construction or land development (either or both, with no unauthorized diversion); detailed rules are delegated to the State Council. | `premiumFiscalCompliance_iff`, `premiumFiscalCompliance_single_authorized_use`, `premiumFiscalCompliance_diverted_negated`, `premiumFiscalCompliance_undetermined_witness`, `premiumUseRegulation_undetermined`, `premiumFiscalCompliance_provision_article`, `premiumUseRegulation_provision_article` |
+| 20 | The no-early-recovery rule coexists with the discretionary early-recovery authority for special public-interest needs under legal procedure, with compensation based on externally verified facts. | `noEarlyRecoveryScope_iff`, `earlyRecoveryAuthority_iff`, `earlyRecoveryCompensation_iff`, `noEarlyRecoveryScope_provision_article`, `earlyRecoveryAuthority_provision_article`, `earlyRecoveryCompensation_provision_article` |
+| 21 | When a land-use right is active, land destruction establishes termination and non-destruction negates termination under this article; inactive or undetermined rights remain undetermined, and other termination grounds are outside scope. | `terminationOnLandLoss_iff`, `terminationOnLandLoss_outside_scope`, `terminationOnLandLoss_not_lost`, `terminationOnLandLoss_provision_article` |
+| 22 (para. 1) | Renewal must be applied for no later than one calendar year before expiry (twelve Gregorian months back); timely application without public-interest recovery triggers approval duty, followed by a new contract and regulated payment. Residential auto-renewal is governed by Civil Code Art. 359(1). | `renewalApplicationDeadline_iff`, `renewalApplicationDeadline_boundary`, `renewalApplicationDeadline_missing_date`, `renewalApprovalDuty_iff`, `renewalApprovalDuty_public_interest_except`, `renewalContractDuty_iff`, `renewalApplicationDeadline_provision_article`, `renewalApprovalDuty_provision_article`, `renewalContractDuty_provision_article` |
+| 22 (para. 2) | Only for expired non-residential construction land does non-application or denial trigger free state recovery; residential construction land auto-renews upon expiry under later Civil Code Art. 359(1), so residential, unexpired, or undetermined-use cases remain undetermined. | `stateFreeRecovery_iff`, `stateFreeRecovery_negated`, `stateFreeRecovery_residential_undetermined`, `stateFreeRecovery_nonresidential_unapplied`, `stateFreeRecovery_unknown_use`, `stateFreeRecovery_not_expired`, `stateFreeRecovery_undetermined_witness`, `stateFreeRecovery_provision_article` |
+| 23 | Allocation requires county-level or higher approval and either compensated or free delivery; no term limit applies unless laws or administrative regulations provide otherwise. | `allocationDefinition_iff`, `allocationNoTermLimit_iff`, `allocationNoTermLimit_other_law_except`, `allocationDefinition_provision_article`, `allocationNoTermLimit_provision_article` |
+| 24 | Statutory category, genuine necessity and county-level or higher approval concur; the listed categories and other uses prescribed by law or regulation form an open list, with undetermined classification left undetermined. | `allocationPermission_iff`, `allocationPermission_unknown_category`, `allocationPermission_negated_necessity`, `allocationPermission_provision_article` |
+
+### Reading the results
+
+- Undetermined denotes missing evidence or inapplicability of the provision, never exemption or permission; out-of-scope and undetermined-exception cases (article 9 established or undetermined statutory exception, article 11 non-development use, article 21 inactive right, article 22 public-interest recovery exception and residential expiry, article 23 contrary laws or regulations) remain undetermined.
+- Article 13's agreement premium floor is compared in integer cents: equality does not trigger the prohibition, a lower amount does; missing amounts remain undetermined. Articles 16 and 17 lock rescission/refund separately from discretionary damages claims.
+- Article 22 computes the one-year advance renewal deadline by Gregorian months: for expiry on 2040-06-30 the latest application date is 2039-06-30 and 2039-07-01 is late; holiday adjustment and filing timing are verified externally. Article 22 paragraph 2 free state recovery is explicitly scoped to expired non-residential construction land: residential construction land auto-renews upon expiry under later Civil Code Article 359 paragraph 1, so residential or undetermined-use cases return undetermined rather than free recovery.
+- Article 24's four categories plus other uses prescribed by law or regulation form an open list, not a closed enumeration; genuine necessity and government approval are preconditions. Collateral rules on state-asset allocation, expropriation compensation and idle-land disposal remain external.
+- This topic models only the stated articles and does not adjudicate contract validity, registration, compensation amounts, premium floors or liability for unlawful approvals. The Fadada Richee legal-search MCP was unavailable in this run; verification relied on the National People's Congress text and the fixed mirror.
+
+---
+
 ## Can a county-seat town use the ordinary town procedure to revise a regulatory detailed plan?
 
 The [Urban and Rural Planning Law of the People’s Republic of China](https://www.mee.gov.cn/ywgz/fgbz/fl/201906/t20190605_705768.shtml) took effect on 1 January 2008 under Article 70. It was amended in 2015 and [amended again with effect from 23 April 2019](https://www.samr.gov.cn/fgs/fzxc/art/2023/art_eaa1a373f7c94d239a4d4d0d49dacfbb.html). The model uses the pinned Chinese text `cn_04_050@2019-04-23`.
@@ -46218,6 +46313,18 @@ Each obligation is a `FactStatus`: compliance is established only when every req
 
 ---
 
+Module `CnLaw.Semantics.Economic.NetworkData.SecurityProtectionDuties`; namespace `CnLaw.Semantics.NetworkData.SecurityProtectionDuties`.
+
+This topic verifies Article 9 of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): seven duties covering MLPS-based protection, management systems, technical/other measures, data protection, incident handling, crime prevention and primary responsibility for data security.
+
+| Check | Compliance rule | Main theorems |
+| --- | --- | --- |
+| Seven listed network data security protection duties | Compliance requires all seven duties established; any explicit negation is non-compliance; with no explicit negation, any undetermined duty leaves compliance undetermined | `art9_exact`, `art9_established_iff`, `art9_negated_iff` |
+
+The duties are tracked with `FactStatus`; MLPS levels, mandatory national standards, technical adequacy and incident-handling effects are external.
+
+---
+
 Module `CnLaw.Semantics.Economic.NetworkData.StateOrganAccountability`; namespace `CnLaw.Semantics.NetworkData.StateOrganAccountability`.
 
 This topic verifies Article 60 of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): where a state organ fails to perform network data security protection obligations under the Regulation, its superior organ or competent department orders correction and imposes sanctions on responsible persons according to law.
@@ -46373,6 +46480,24 @@ Module `CnLaw.Semantics.Economic.PersonalInformation.ConsentSafeguards`, namespa
 Assume one handler and one processing activity within the law. Missing or conflicting evidence leaves a fact unresolved. Applicability of Article 13(1), items 2–7, is externally verified. Following paragraph 2 and the [compliance audit guidelines](https://www.cac.gov.cn/2025-02/14/c_1741233507681519.htm) on consent-based processing, an independent basis removes the separate and guardian consent gaps under this law for that activity. If the relevant sensitivity or age condition holds, the basis is uncertain and the relevant consent is absent, the gap remains unresolved. Any remaining written requirement under other laws or administrative regulations is assessed separately.
 
 Parental authority, necessity, other sensitivity grounds and notice exemptions require external findings. The Article 16 exception removes only that prohibition. No counterexample establishes a legislative defect. These proofs do not determine overall lawfulness.
+
+---
+
+## When is advance assessment required, and can two retention periods be added together?
+
+Module `CnLaw.Semantics.Economic.PersonalInformation.ImpactAssessment`, namespace `CnLaw.Semantics.PersonalInformation.ImpactAssessment`.
+
+[Personal Information Protection Law of the People's Republic of China, Articles 55 and 56](https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm), [adopted on 20 August 2021 and effective from 1 November 2021](https://wb.flk.npc.gov.cn/flfg/PDF/f67af9f12e1b4c83a998cf5a876ce0e4.pdf). Establish applicability and handler status first. Check one processing activity that has taken place.
+
+| Provision | Test and limits | Theorems |
+| --- | --- | --- |
+| 55 lead and items 1–5 | Any ground suffices. They cover sensitive information, automated decisions using personal information, entrusting processing or providing data to another handler or public disclosure, overseas provision, and other activities with a major impact on individual rights and interests. Only the last ground requires that external impact finding. The joint check returns none when all grounds are ruled out. An unresolved ground keeps the trigger open unless another is established. | `required_iff`, `excluded_iff`, `audit_cases` |
+| 55 item 3 and 56(1) items 1–3 | Public disclosure alone requires prior assessment and a processing record. Check whether the assessment addressed lawfulness, propriety and necessity of purposes, methods and related matters, impact on rights and security risks, and lawfulness, effectiveness and proportionality of safeguards to risk. Findings may be adverse. A confirmed omission prevails over other unknowns once triggered. | `disclosure_gap`, `complete_iff`, `missing_iff` |
+| 56(2) | Count completed continuous years separately. When providing information to another handler, keeping the report for nine years cannot cure destroying the record after two. Two years still running or an unknown duration remains pending. Three years meets the minimum. If both periods have ended and total exactly three completed years, at least one falls short. | `retention_term`, `anniversary`, `early_loss`, `pooled_three` |
+
+Starting points, continuity and underlying facts require external evidence. A pending result leaves the question open. No permission to destroy after three years, authority to transfer abroad or penalty follows. Run `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_05_064 --articles 55 56` from the repository root to inspect pinned text and records. See the contrasting `audit` examples at the end of the module.
+
+The compatibility proof in `CnLaw/Examples/PersonalInformationAssessmentAgreement.lean` compares the same settled facts and final durations with the existing handling chain. It does not extend that comparison to pending evidence.
 
 ---
 
@@ -54940,15 +55065,20 @@ Suppose six out of nine representatives agree and the township approves. An awar
 
 | Provision | Test | Proofs |
 | --- | --- | --- |
+| Article 13(1) | Eligibility for a household or joint households requires the right land category and membership in the collective. | `internal_contract_iff` |
 | Article 13(2)–(3) | Count all eligible members of the villagers’ or herders’ meeting and all representatives separately. For ten eligible voters, six fall short and seven suffice. A zero denominator, excess votes or missing evidence leaves that route unresolved. Either route can pass without pooling votes. | `vote_boundary`, `vote_unresolved` |
 | Article 13(2)–(3) | Adjustment during the term is generally prohibited. The exception requires individual necessity, sufficient votes and both approvals. For an outside award, paragraph 3 specifies sufficient votes and township approval. | `adjustment_test`, `outside_test`, `approvals_differ` |
+| Article 14(1)–(2) | Check writing and the listed terms. Separately assess protection, development, rational use and compliance with the agreed purpose. | `written_contract_iff`, `contractor_care_iff` |
 | Article 14(1), final sentence | The original contractor has priority on expiry under equal conditions. This right can coexist with satisfaction of the outside award procedure. | `priority_test`, `priority_survives_outside_approval` |
+| Article 15(1)–(2) | Separate voluntary transfer and consideration from capacity and subsequent performance. A later breach is not an input to the transfer test. | `transfer_principles_iff`, `transferee_care_exact`, `transfer_components` |
 | Article 15(1)–(3) | Check voluntary transfer, consideration, the transferee’s animal husbandry capacity, consent of the party awarding the contract and the remaining term. Even with dates missing, another confirmed failure can defeat the combined test. | `transfer_test`, `missing_dates` |
 | Article 15(3) | With the same start date, both terms may end on 2024-02-29. Extending the transfer to March 1 exceeds that limit. The invalid date 2025-02-29 leaves the comparison open. | `term_test`, `term_unresolved`, `leap_day_limit` |
 
 Outside awards concern collectively owned grassland or state grassland lawfully assigned to the collective economic organization for use. Ownership, outsider status, necessity, approvals, equal conditions and transfer facts require evidence. Missing or conflicting facts remain open unless independent evidence determines the result.
 
-Both terms are measured in whole days with inclusive end dates. The transfer starts no earlier than the original contract. If the contract has already expired by the preceding day, no term remains. Invalid dates, reversed transfer dates or missing dates leave the duration unresolved. Contract validity, completeness of written terms, automatic renewal and performance of ongoing conservation and use duties are outside scope.
+Both terms are measured in whole days with inclusive end dates. The transfer starts no earlier than the original contract. If the contract has already expired by the preceding day, no term remains. Invalid dates, reversed transfer dates or missing dates leave the duration unresolved. The model does not decide overall contract validity or automatic renewal.
+
+The written terms include rights and duties, boundaries, area, grade, the term and both dates, use and liability for breach. The list is open. If the grade is unknown, an otherwise complete contract remains unverified. A confirmed omission of the start date is enough to conclude that a listed term is missing. A transferee may have the required capacity and still breach the agreed use. See [title, registration and disputes](mapping/ecology/grassland-tenure.md) for the rest of Chapter II.
 
 ---
 
@@ -54970,6 +55100,36 @@ Following the route alone leaves the area and advance report to be checked. For 
 | Art. 70(1), fine | For total output value S in fen over the three years before damage, three to nine times the average gives [S, 3S]. For S = 100, omitting the fine is possible, 100 and 300 qualify, and 99 and 301 fail. | `exact_range`, `discretion` |
 
 Run `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_07_003 --articles 55 70`, compare both i_94 records and i_112, then check the examples near the end of the module. Verify vehicle use, activity, necessity, report delivery and content, travel, damage, causation of loss and valuation externally. Leave missing or conflicting facts unresolved, including comparisons with absent reports. A missing total uses `none`, while `none` for the proposed choice means no additional fine. The zero base tests arithmetic only. Validity of a zero fine, damages quantum, other liabilities and review proceedings remain outside scope.
+
+---
+
+## Grassland tenure · Is the right of use unassigned or simply unverified?
+
+Consider a county government reviewing state-owned grassland. If the user has been lawfully designated, the authority registers the right of use, issues a certificate and confirms that right. If no use right has been assigned, the authority enters the land in the register and protects and manages it. A missing certificate in the file leaves both questions open. For collectively owned land, Article 11(3) assigns the ownership certificate to the county government. A higher government cannot rely on this paragraph alone for that role.
+
+Module `CnLaw.Semantics.Ecology.Grassland.Tenure`, namespace `CnLaw.Semantics.Ecology.Grassland.Tenure`.
+
+[Chapter II of the Grassland Law](https://www.forestry.gov.cn/c/www/gkbmgz/300097.jhtml) is read in the text amended on 29 April 2021. The [decision of 6 November 2026](https://yjj.huangshi.gov.cn/ajdt/aqyw/202611/t20261110_1372875.html) amended only Article 17(2) of this law. The [tenure model](../../CnLaw/Semantics/Ecology/Grassland/Tenure.lean) covers Articles 9–12 and 16. See [contracts, adjustment and transfer](mapping/ecology/grassland-contract-adjustment.md) for Articles 13–15.
+
+| Provision | Question | Theorems |
+| --- | --- | --- |
+| Article 9 | Has collective ownership under a statute been ruled out? The State Council exercises ownership on behalf of the state. Check encroachment, sale and other unlawful transfers separately from a lawful transfer of contractual management rights. | `state_title_iff`, `disposition_iff` |
+| Article 10 | Is designation of a user permissible? The two listed kinds of user leave room for others with a legal basis. Check protection, development and rational use separately. | `designation_iff`, `care_iff` |
+| Article 11(1)–(3) | Which duties apply given title, assignment of use rights and government level? A positive result for the use certificate, registration and management, or the ownership certificate excludes the other two. | `registration_exact`, `registration_exclusive` |
+| Article 11(4) | Did a lawful change of title or use rights go unregistered? | `missing_change_iff` |
+| Article 12 | Does a lawfully registered right fall under this protection? Has that particular right been infringed? | `registered_protection_iff`, `registered_rights_iff` |
+| Article 16(1)–(2) | Have negotiations actually failed? Are the parties two organizations, two individuals, or one of each? | `forum_exact` |
+| Article 16(3)–(4) | Can a party contest the government decision in court? Before resolution, has either party changed the use of the land or damaged the grassland or its facilities? | `suit_route_iff`, `standstill_iff` |
+
+### Which government may handle a dispute once negotiations fail?
+
+Two organizations go to a government at or above county level. Where at least one individual is involved, a township government can also handle the dispute. If negotiations have failed but the party types are unknown, the township route remains open to verification. The route at or above county level still applies. Failure to negotiate and unsuccessful negotiations are distinct facts.
+
+Evidence must establish title, territorial competence, resolution and infringement. Article 16(3) provides for judicial relief in accordance with law. A challenge to an administrative decision affecting previously acquired ownership or use rights in natural resources may require prior administrative reconsideration under [Article 23(1)(2) of the Administrative Reconsideration Law](https://hunca.miit.gov.cn/zwgk/zcwj/flfg/art/2024/art_719196b6d7e540dc8adbe8b009933b04.html). The model does not determine whether a direct suit is admissible.
+
+### What does the record establish for Article 12?
+
+The [statutory text](../../corpus/national/cn_07_003/articles/第012条.md) protects two kinds of registered rights and separately prohibits infringement by any organization or individual. The [extracted record](../../CnLawNational/N/Ecology/S003.lean) quotes both parts. Its structured statement identifies only the protection of rights. The model separately checks the prohibition against the statute and does not count it as an independently extracted prohibition.
 
 ---
 
@@ -56565,6 +56725,31 @@ Module `CnLaw.Semantics.Criminal.GeneralProvisions.CommunicationFreedomCrime` ·
 - Under [SPC Interpretation No. 45 of 2000, Art. 7, effective 19 December 2000 (national database mirror)](https://github.com/LawRefBook/Laws/blob/8cb05f0dfd02c442b28e3fa1299014246aa7d3da/司法解释/最高人民法院关于适用财产刑若干问题的规定%282000-12-13%29.md), a lawful debt to another must predate the judgment taking effect. Debts incurred after pronouncement but before finality meet the timing test. Those incurred at or after finality fail it. [Item 10 of SPC Decision No. 2 of 2015](https://www.court.gov.cn/fabu/xiangqing/13243.html) repealed Interpretation No. 4 of 2010 effective 19 January 2015.
 - Under [SPC Interpretation No. 13 of 2014, Arts. 9 and 13, effective 6 November 2014](https://www.court.gov.cn/zixun/xiangqing/6880.html), living expenses are assessed externally with reference to the previous year's local minimum living expenses published by the government at the dependent's domicile. The model covers one debt and excludes competing civil debts, priority claims, restitution, fines, partial confiscation and recovery under Article 64.
 - `family_isolated` and `reclassification` show that extra family cash leaves confiscation unchanged and reallocating a fixed total toward the family cannot increase it. `conserved` and `living_exhausts_cash` account for all personal cash and reserve it all when needs meet or exceed it. `paid_positive_iff`, `before_effective` and `at_or_after_effective` check timing, lawfulness, necessity of repayment from this property and creditor request. Payment equals the lesser of the available balance and qualifying amount. Nonpayment here implies no conclusion about discharge.
+
+---
+
+## Criminal Law · How does custody before execution count toward a sentence?
+
+Execution starts on March 6. Eight entries cover March 1–7, with a duplicate on March 2. March 1 was already credited and March 5 is marked as residential surveillance. March 6 is the first day of the sentence. Only March 2, 3 and 4 count as prior custody here. They convert to six days of public surveillance, or three days of criminal detention or fixed-term imprisonment.
+
+Articles 41, 44 and 47 of the [Criminal Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) all count the sentence from the day execution of the judgment begins. The [model](../../CnLaw/Semantics/Criminal/Sentencing/CustodyCredit.lean) uses the text as amended on 29 December 2023 and checks the start date and conversion rate for each sanction. The extracted record for Article 47 lists the imposition of fixed-term imprisonment as a condition and rephrases the subject and action. The source quotation preserves the statute’s wording. The projection checks the extracted fields separately.
+
+Module `CnLaw.Semantics.Criminal.Sentencing.CustodyCredit`, namespace `CnLaw.Semantics.CriminalCustodyCredit`.
+
+| Provision | From the ledger to the result | Theorems |
+| --- | --- | --- |
+| Article 41 | Public surveillance. Each day in custody counts as two days. | `art41_source`, `art41_assessment` |
+| Article 44 | Criminal detention. Each day in custody counts as one day. | `art44_source`, `art44_assessment` |
+| Article 47 | Fixed-term imprisonment. Each day in custody counts as one day. | `art47_source`, `art47_assessment` |
+| All three | Count distinct days before execution, excluding residential surveillance and days already credited. Counting qualifying dates after deduplication agrees with the set count. | `eligible_iff`, `eligible_nodup`, `eligible_count` |
+| All three | Adding dates cannot increase the time remaining. Duplicates, reordering and excluded dates leave all three outputs unchanged. | `additional_dates`, `same_dates`, `excluded_date` |
+| All three | Check both accounting identities, monotonicity, the thresholds for full credit and excess, zero inputs and a comparison across sanctions. | `conservation`, `remaining_antitone`, `thresholds`, `zero_custody`, `zero_term`, `worked_examples` |
+
+### What happens if the credit exceeds the outstanding term?
+
+Apply the smaller of the outstanding term and the converted days. Subtract the amount applied from the outstanding term to get the remainder, and from the converted days to get the excess. With the same ledger, five outstanding days of public surveillance yield five applied, zero remaining and one excess. Five outstanding days of criminal detention yield 3, 2, 0. Four outstanding days of fixed-term imprisonment yield 3, 1, 0. These examples test outstanding balances, not the statutory length of an original sentence.
+
+The dates, start of execution, term in days, completeness of the ledger, legal classification and attribution of each date and prior credits require external verification. Conflicting records need separate review. Residential surveillance at a designated place is calculated separately under [Article 76 of the Criminal Procedure Law](https://wb.flk.npc.gov.cn/flfg/PDF/da00605597e54c3099cf628755a26e67.pdf#page=9). Excess triggers a check. The model does not decide credit in another case, compensation or a release date.
 
 ---
 
@@ -58263,6 +58448,54 @@ Under [SPC Interpretation Arts. 102 and 105](https://www.court.gov.cn/zixun/xian
 
 ---
 
+## Administrative Litigation Law Articles 81, 83 and 88: start points, calendar deadlines and extension guards
+
+Module `CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines`, namespace `CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines`.
+
+[Administrative Litigation Law official text, revised 27 June 2017, in force 1 July 2017](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ba3b20d736d14aeeb1ace665f0f51a21.html) · Repository corpus: [Article 81](../../corpus/national/cn_09_002/articles/第081条.md) · [Article 83](../../corpus/national/cn_09_002/articles/第083条.md) · [Article 88](../../corpus/national/cn_09_002/articles/第088条.md) · [Lean module](../../CnLaw/Semantics/Procedural/AdministrativeLitigation/TrialDeadlines.lean)
+
+- Article 81: a first-instance judgment within **six months** of **case registration**; where special circumstances require more time, the **higher people's court** approves, and for a higher people's court's own first-instance case, the **Supreme People's Court** approves.
+- Article 83: summary procedure, a single judge, concluded within **forty-five days** of **case registration**.
+- Article 88: an appeal decided within **three months** of **receipt of the appeal petition**, with the same approving authorities as Article 81.
+
+The module uses a mutually exclusive `TrialTrack` enum for ordinary first instance, summary first instance, and appeal, and computes exact Gregorian calendar expiries via `CnLaw.Kernel.TimePeriod` (with no 30-day month approximation). It checks statutory prerequisites and calendar deadlines only; it does not decide whether special circumstances exist, whether approval was actually granted, or holiday/exclusion adjustments routed to the Civil Procedure Law by Article 101.
+
+| Statutory element / purpose | Lean 4 symbols | Theorems |
+|---|---|---|
+| Articles 81, 83, 88: mutually exclusive tracks, start dates and exact Gregorian deadlines (6 months, 45 days, 3 months) | `TrialTrack`, `startDate`, `statutoryDuration`, `statutoryDeadline?`, `deadlineModel` | `statutory_deadline_equations` |
+| Strict calendar ordering from any valid shared start date: 45 days < 3 months < 6 months | `statutoryDeadline?` | `lengths_ordered_calendar` |
+| Calendar coincidence between first instance and appeal occurs at 89 or 92 days apart, not a fixed 90 days | `statutoryDeadline?` | `calendar_coincidence_not_fixed_90_days` |
+| Moving appeal receipt leaves ordinary and summary first-instance deadlines untouched while advancing appeal expiry | `statutoryDeadline?` | `appeal_start_does_not_move_first` |
+| Articles 81 and 88 provide an extension clause; Article 83 does not | `extendable`, `extensionModel` | `summary_not_extendable`, `others_extendable` |
+| Summary procedure rejects any positive extension at the calculation entry (`none`), keeping 45 days when zero | `approvedExtendedDeadline?`, `extensionDaysModel` | `summary_has_no_extension` |
+| Any positive extension without established superior-court approval is rejected (`none`) | `approvedExtendedDeadline?` | `unapproved_extension_rejected` |
+| With approval, ordinary first instance and appeal shift from their own calendar expiries while keeping their own start dates | `approvedExtendedDeadline?` | `approved_extension_eq_and_keeps_start` |
+| Assuming superior-court approval is obtained, Articles 81 and 88 state no numeric cap on extension count or total length | `approvedExtendedDeadline?` | `approved_extensions_have_no_statutory_cap` |
+
+**Three structural points**: first, start points are separated — ordinary and summary first instance run from case registration while appeal runs from receipt of the appeal petition (`appeal_start_does_not_move_first`), and `calendar_coincidence_not_fixed_90_days` shows with real calendar dates (10 March vs 10 June 2026 expiring together on 10 September at 92 days apart, and 10 February vs 10 May expiring on 10 August at 89 days apart) that coincidence is governed by calendar months rather than a fixed 90-day offset.
+Second, `approvedExtendedDeadline?` cleanly separates statutory extendability, the external court-approval fact (`FactStatus`), and extension-day arithmetic: `unapproved_extension_rejected` proves unapproved positive extensions return `none`, and `approved_extensions_have_no_statutory_cap` establishes only that the statutory text omits a numeric cap when approval is assumed, without claiming courts must grant extensions.
+Third, Article 83 carries no extension clause: `summary_has_no_extension` proves `extendable` is false and every positive extension on the summary track returns `none` at the calculation entry (conversion from summary to ordinary procedure under Article 84 is modeled separately in `SummaryTrack.lean`).
+
+**Model boundary**: dates use exact proleptic Gregorian `Ymd` (`none` for invalid dates; month additions clamp to month-end). The module does not decide whether special circumstances exist or whether approval was granted, and does not cover holiday rollovers or period exclusions routed to the Civil Procedure Law by Article 101.
+
+## Overlap and coverage
+
+- The module explicitly imports `CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack`, building on its Article 83 single-judge and 45-day model to add cross-track calendar comparison and extension guards without duplicating Articles 82 or 84.
+- `FilingReview.lean` covers Articles 44, 45 and 49–52 on filing and registration, not trial deadlines.
+- Coverage shard `data/semantic_coverage/administrative-litigation-trial-deadlines.json` registers Articles 81 and 88 plus the Article 83 extension-guard comparison theorems, alongside NormVerify projections for Articles 81 and 88 (Article 83's projection remains in `SummaryTrack.lean`).
+
+## Re-verification
+
+```sh
+lake build CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines
+python scripts/semantic_coverage.py --law-id cn_09_002
+python scripts/verify_all.py --stage topic --base origin/main
+python scripts/check_semantics_conformance.py --base origin/main
+python scripts/theorem_map_build.py --check-topic --base origin/main
+```
+
+---
+
 ## Who hears an administrative case, and how do debate, supervision and interference differ?
 
 Module `CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialSafeguards`, namespace `CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards`.
@@ -58536,6 +58769,25 @@ In the standalone directory `CnLaw/Semantics/Procedural/CivilProcedurePart1/`, t
 4. **Art. 306 historical commencement boundary**: Art. 306 retains the original 9 April 1991 promulgation commencement and simultaneous repeal of the 1982 Trial Civil Procedure Law; the 2023 amendment's additions and revisions took effect on 1 January 2024 under the amending Decision.
 
 All external factual predicates use three-valued `FactStatus` so unverified facts remain `.undetermined` rather than collapsing to `.negated`; all calendar-day, month, and year rules delegate to `CnLaw.Kernel.TimePeriod`, and monetary thresholds use exact integer fen (`Nat`). Art. 227 payment-order issuance and 15-day debtor response/enforcement windows delegate through `withinCalendarDaysWithHolidayRollover` to Art. 85(2)–(3) statutory holiday end-day rollover; the remaining unadjusted calendar-day helpers (`withinCalendarDays`, etc.) evaluate raw Gregorian day cutoffs only and do not substitute for case-specific Art. 85 statutory holiday rollover. Independent Norm–Semantics projection comparison and final legal-expert classification remain pending.
+
+---
+
+## Exact Gregorian and holiday-rollover entry for Civil Procedure Law retrial periods (Arts. 215–216)
+
+Module `CnLaw.Semantics.Procedural.CivilProcedure.RetrialExactPeriod`, namespace `CnLaw.Semantics.CivilRetrialExactPeriod`.
+
+The Civil Procedure Law of the PRC (`cn_09_003`, amended 2023-09-01, effective 2024-01-01) Art. 215 requires the court to review a retrial application within three months of receipt (extendable with court-president approval), and Art. 216 requires a retrial application within six months after a judgment or ruling takes effect (or within six months of knowing the special grounds in Art. 211 items 1, 3, 12 and 13). This module leaves the legacy day-ordinal compatibility interface untouched and adds a default-free exact entry that computes calendar-month spans with `TimePeriod.computePeriodEnd` and applies Art. 85(3) statutory-holiday rollover; missing calendar coverage or invalid dates remain unknown.
+
+| Authority | Input and calculation | Theorems |
+| --- | --- | --- |
+| Arts. 212, 213, 216 | `retrialApplicationExactModel` accepts the instrument kind, special ground, Gregorian dates and holiday calendar; `retrialApplicationExactInput` computes the six-month span plus rollover days and feeds `evalRetrialApplication`. After date-validity checks, marriage-dissolution instruments and mediation statements without statutory defects short-circuit without consulting the holiday calendar. Any provided invalid date returns `.unknown .invalidDate`. | `retrialApplicationExactModel_adapter`, `retrialApplicationExactModel_invalid_date`, `retrialApplicationExactModel_divorce_short_circuit`, `retrialApplicationExactModel_mediation_short_circuit`, `retrialApplicationExactModel_six_month_sound` |
+| Art. 215, Art. 85(3) | `retrialReviewExactModel` directly calls `retrialReviewExactDeadline`: it takes the three-month base end plus court-president approved extension days, applies holiday rollover to the extended deadline, and compares the result with the decision date. Any provided invalid date returns `.unknown .invalidDate`. | `retrialReviewExactModel_adapter`, `retrialReviewExactModel_invalid_date`, `retrialReviewExactModel_three_month_sound` |
+| Art. 215 | Receipt on `2023-01-31` spans 89 days (`2023-04-30` deadline; `2023-05-01` already overdue), while receipt on `2023-07-01` spans 92 days (`2023-10-01` deadline), giving two-way divergence from the fixed-day approximation. Both examples hold only under the explicit `.noRollover` weekday fixture; under the official 2023 holiday schedule those deadlines roll over to `2023-05-04` and `2023-10-07`. | `retrialReviewExactModel_three_month_divergence`, `retrialReviewExactDeadline_three_month_spans` |
+| Art. 215, Art. 85(3) | Receipt on `2024-01-30` with a one-day court-president extension: the three-month base deadline is `2024-04-30`, the extended deadline `2024-05-01` falls on the Labor Day holiday and rolls over to `2024-05-06`; a decision that day is within the period and the next day is overdue, while missing calendar coverage for `2024-05-01` stays unknown. | `retrialReviewExactModel_extension_rollover` |
+| Art. 215, Art. 85(3) | Receipt on `2024-02-01` with a five-day court-president extension: the three-month base deadline `2024-05-01` falls on the Labor Day holiday; the extension days are added first to reach `2024-05-06` (a workday), so a decision that day is within the period and `2024-05-11` is overdue, rejecting the wrong order of rolling the base deadline before adding extension days. | `retrialReviewExactModel_extension_order` |
+| Art. 216, Art. 85(3) | Effective date `2023-11-01` plus six months falls on `2024-05-01`, which rolls over to `2024-05-06` under the 2024 Labor Day schedule (国办发明电〔2023〕7号): filing on that day is timely and the next day is expired. | `retrialApplicationExactModel_may2024_rollover` |
+
+The legacy module `CnLaw.Semantics.CivilRetrialWindow` retains its original day-ordinal approximation fields and defaults for compatibility; callers needing exact calendar months and holiday rollover should use this module's exact entry. For the textual-silence vs. systematic-inclusion divergence on whether Art. 212 mediation statements fall within the Art. 216 six-month window, see `CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision`; this module does not add a reading on that question. This shard adds or modifies no statutory source text and registers no `data/semantic_coverage` shard.
 
 ---
 
