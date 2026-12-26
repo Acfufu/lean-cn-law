@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_02_004",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.demand_limits"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.reporting_scope"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.fulfillment_iff"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.deficiency_iff"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.severity_scope"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.unresolved_paths"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.pending_report"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.protection_independent"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.obstruction_scope"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.overlap_reduction"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards",
+    "theorem": "CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.discipline_only"
+  }
+]
