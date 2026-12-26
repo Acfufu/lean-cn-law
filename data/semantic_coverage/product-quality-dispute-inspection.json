@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_05_013",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection.ordinary_tests"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection.special_priority"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection.voluntary_options"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection.arbitration_tests"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection.suit_tests"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection.exclusive_forums"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection.no_agreement_no_wait"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection.commission_tests"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection.path_tests"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.DisputeInspection.delegate_and_agreement"
+  }
+]
