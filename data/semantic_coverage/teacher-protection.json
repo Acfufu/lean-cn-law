@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_04_020",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Teachers.Protection",
+    "theorem": "CnLaw.Semantics.Teachers.Protection.injury_yes"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Teachers.Protection",
+    "theorem": "CnLaw.Semantics.Teachers.Protection.injury_no"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Teachers.Protection",
+    "theorem": "CnLaw.Semantics.Teachers.Protection.compensation_without_severity"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Teachers.Protection",
+    "theorem": "CnLaw.Semantics.Teachers.Protection.concurrent_orders"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Teachers.Protection",
+    "theorem": "CnLaw.Semantics.Teachers.Protection.retaliation_yes"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Teachers.Protection",
+    "theorem": "CnLaw.Semantics.Teachers.Protection.retaliation_no"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Teachers.Protection",
+    "theorem": "CnLaw.Semantics.Teachers.Protection.report_alone"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Teachers.Protection",
+    "theorem": "CnLaw.Semantics.Teachers.Protection.standalone_exact"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Teachers.Protection",
+    "theorem": "CnLaw.Semantics.Teachers.Protection.contextual_exact"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Teachers.Protection",
+    "theorem": "CnLaw.Semantics.Teachers.Protection.readings_diverge"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Teachers.Protection",
+    "theorem": "CnLaw.Semantics.Teachers.Protection.unresolved_report"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Teachers.Protection",
+    "theorem": "CnLaw.Semantics.Teachers.Protection.distinct_referrals"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Teachers.Protection",
+    "theorem": "CnLaw.Semantics.Teachers.Protection.affirmative_gap"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Teachers.Protection",
+    "theorem": "CnLaw.Semantics.Teachers.Protection.referral_disagreement"
+  }
+]
