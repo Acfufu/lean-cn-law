@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_03_011",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.MandateReview",
+    "theorem": "CnLaw.Semantics.Auction.MandateReview.complete_file_iff"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.MandateReview",
+    "theorem": "CnLaw.Semantics.Auction.MandateReview.incomplete_file_iff"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.MandateReview",
+    "theorem": "CnLaw.Semantics.Auction.MandateReview.submission_boundaries"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.MandateReview",
+    "theorem": "CnLaw.Semantics.Auction.MandateReview.verification_gap_iff"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.MandateReview",
+    "theorem": "CnLaw.Semantics.Auction.MandateReview.verification_clear_iff"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.MandateReview",
+    "theorem": "CnLaw.Semantics.Auction.MandateReview.verification_by_field"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.MandateReview",
+    "theorem": "CnLaw.Semantics.Auction.MandateReview.writing_gap_cases"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.MandateReview",
+    "theorem": "CnLaw.Semantics.Auction.MandateReview.extra_proof_unchecked"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.MandateReview",
+    "theorem": "CnLaw.Semantics.Auction.MandateReview.additional_item_cases"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.MandateReview",
+    "theorem": "CnLaw.Semantics.Auction.MandateReview.appraisal_options"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.MandateReview",
+    "theorem": "CnLaw.Semantics.Auction.MandateReview.remedies_known"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.MandateReview",
+    "theorem": "CnLaw.Semantics.Auction.MandateReview.remedies_missing"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.MandateReview",
+    "theorem": "CnLaw.Semantics.Auction.MandateReview.remedies_pending"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.Auction.MandateReview",
+    "theorem": "CnLaw.Semantics.Auction.MandateReview.appraisal_boundaries"
+  }
+]
