@@ -289,11 +289,14 @@ _SUB_PAIR_RE = re.compile(r'\("([^"]+)",\s*\.([A-Za-z]+)\)')
 _OT_TAG_RE = re.compile(r"\.([A-Za-z]+)")
 _CHILD_PATH_ITEM_RE = re.compile(r"\[(\d+(?:,\s*\d+)*)\]")
 
-# Legacy pre-#1213 CnLawNational/N extractor truncation caps (Issue #2638)
+# Historical slices in national_norm_extract.validate_norm at 1c6b5c83 (#2638).
+# Keep these in sync with the read-only national_norm_limits report.
 LEGACY_NORM_FIELD_CAPS: dict[str, int] = {
     "who": 160,
     "what": 300,
+    "when": 120,
     "amt": 180,
+    "scope": 120,
     "quote": 220,
 }
 LEGACY_LIST_ITEM_CHAR_CAP = 180
@@ -3590,7 +3593,7 @@ DETECTOR_FUNCS = {
 
 def detect_article_truncation_warnings(art: ArticleRecord) -> list[dict[str, Any]]:
     """Detect legacy pre-#1213 `CnLawNational/N` extractor truncation caps (Issue #2638):
-    - String length hitting exact legacy caps (`who=160`, `what=300`, `amt=180`, `quote=220`, `cond/exc item=180`)
+    - Exact legacy lengths are review signals only. Longer strings cannot be outputs of those slices.
     - `len(cond) == 6` or `len(exc) == 6` when `S.childPaths` has `> 6` sub-items."""
     warnings: list[dict[str, Any]] = []
     seen: set[tuple[str, str, str]] = set()
@@ -3603,7 +3606,7 @@ def detect_article_truncation_warnings(art: ArticleRecord) -> list[dict[str, Any
     for pno, norm in art.all_norms():
         for fname, cap in LEGACY_NORM_FIELD_CAPS.items():
             val = getattr(norm, fname)
-            if len(val) >= cap:
+            if len(val) == cap:
                 sig = (pno, fname, f"char_cap_{cap}")
                 if sig not in seen:
                     seen.add(sig)
@@ -3620,7 +3623,7 @@ def detect_article_truncation_warnings(art: ArticleRecord) -> list[dict[str, Any
         for list_field in ("cond", "exc"):
             items: tuple[str, ...] = getattr(norm, list_field)
             for item_s in items:
-                if len(item_s) >= LEGACY_LIST_ITEM_CHAR_CAP:
+                if len(item_s) == LEGACY_LIST_ITEM_CHAR_CAP:
                     sig = (pno, list_field, f"item_char_cap_{LEGACY_LIST_ITEM_CHAR_CAP}")
                     if sig not in seen:
                         seen.add(sig)

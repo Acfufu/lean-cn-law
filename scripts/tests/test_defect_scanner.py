@@ -1059,6 +1059,57 @@ class DefectScannerDetectorsTests(unittest.TestCase):
         self.assertIn("legacy_char_cap_220", kinds)
         self.assertIn("legacy_list_len_cap_6", kinds)
 
+    def test_legacy_character_caps_are_exact(self) -> None:
+        # Old slices cannot produce over-limit values. Equality only flags a review.
+        caps = {"who": 160, "what": 300, "when": 120, "amt": 180, "scope": 120, "quote": 220}
+        for delta in (-1, 0, 1):
+            with self.subTest(delta=delta):
+                fields = {name: "甲" * (cap + delta) for name, cap in caps.items()}
+                item = ("乙" * (180 + delta),)
+                norm = _make_norm(**fields, cond=item, exc=item)
+                art = _make_article("99", {"1": [norm]})
+                warnings = ds.detect_article_truncation_warnings(art)
+                expected = {**caps, "cond": 180, "exc": 180} if delta == 0 else {}
+                self.assertCountEqual(
+                    [(w["field"], w["length"]) for w in warnings], expected.items()
+                )
+
+    def test_longer_value_does_not_mask_an_exact_hit_in_the_same_paragraph(self) -> None:
+        longer = _make_norm("超出旧长度", amt="甲" * 181, cond=("乙" * 181,))
+        match = _make_norm("恰好等长", amt="丙" * 180, cond=("丁" * 180,))
+        for group in ([longer, match], [match, longer]):
+            with self.subTest(longer_first=group[0] is longer):
+                art = _make_article("99", {"1": group})
+                warnings = ds.detect_article_truncation_warnings(art)
+                self.assertCountEqual(
+                    [(w["field"], w["length"], w["tail_preview"]) for w in warnings],
+                    [("amt", 180, "丙" * 24), ("cond", 180, "丁" * 24)],
+                )
+
+    def test_legacy_caps_match_the_mirror_audit(self) -> None:
+        import national_norm_limits as limits
+
+        item_cap = ds.LEGACY_LIST_ITEM_CHAR_CAP
+        self.assertEqual({**ds.LEGACY_NORM_FIELD_CAPS, "cond": item_cap, "exc": item_cap}, limits.LIMITS)
+        self.assertEqual(ds.LEGACY_LIST_LEN_CAP, limits.LIST_LIMIT)
+
+    def test_legacy_caps_keep_distinct_amount_and_quote_signals(self) -> None:
+        # Criminal Law art. 140 (1), #2638. Preserve the two observed cut points
+        # without requiring the generated catalog to remain truncated.
+        def ending(length: int, tail: str) -> str:
+            return "甲" * (length - len(tail)) + tail
+
+        norm = _make_norm(
+            ending(220, "或者无期"), kind="penalty", amt=ending(180, "二倍以下罚"),
+            what="罚金或者没收财产",
+        )
+        art = _make_article("140", {"1": [norm]}, law_id="cn_08_001")
+        warnings = ds.detect_article_truncation_warnings(art)
+        self.assertCountEqual(
+            [(w["field"], w["kind"]) for w in warnings],
+            [("amt", "legacy_char_cap_180"), ("quote", "legacy_char_cap_220")],
+        )
+
     def test_sharded_national_corpus_source_json_verified_and_tamper_rejected(self) -> None:
         import hashlib
         from corpus_checksums import article_directory_digest
