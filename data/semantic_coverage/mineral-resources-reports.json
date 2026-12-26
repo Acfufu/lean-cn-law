@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_07_005",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Reports",
+    "theorem": "CnLaw.Semantics.MineralResources.Reports.channel_boundary"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Reports",
+    "theorem": "CnLaw.Semantics.MineralResources.Reports.oversight_routes"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Reports",
+    "theorem": "CnLaw.Semantics.MineralResources.Reports.enforcement_partition"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Reports",
+    "theorem": "CnLaw.Semantics.MineralResources.Reports.inspection_before_finding"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Reports",
+    "theorem": "CnLaw.Semantics.MineralResources.Reports.report_routes"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Reports",
+    "theorem": "CnLaw.Semantics.MineralResources.Reports.failure_status"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Reports",
+    "theorem": "CnLaw.Semantics.MineralResources.Reports.pending_breach"
+  }
+]
