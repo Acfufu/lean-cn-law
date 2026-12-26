@@ -1,0 +1,242 @@
+[
+  {
+    "law_id": "cn_05_041",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art22_abuse_bar_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art22_abuse_bar_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art22_algorithm_bar_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art22_algorithm_bar_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art22_item1_vs_item2_justification_contrast"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art22_dominance_or_dominant"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art23_bases_fail_closed"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art24_single_half_boundary"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art24_pair_two_thirds_boundary"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art24_triple_three_quarters_boundary"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art24_small_share_no_reverse_inference"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art24_rebuttal_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art25_concentration_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art27_half_inclusive_and_exemption"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art27_undetermined_no_exemption_inference"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art28_materials_fail_closed"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art28_content_fail_closed"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art29_deemed_unfiled_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art30_thirty_day_window"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art30_pre_decision_bar_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art30_clearance_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art31_review_window"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art31_review_window_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art31_review_window_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art31_review_period_bar_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art31_extension_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art31_clearance_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art32_suspension_third_ground_conjunction"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art32_suspension_second_ground_requires_impossibility"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art32_clock_resumption_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art33_factors_fail_closed"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art34_duty_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art34_permission_discretion"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art35_conditions_fail_closed"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art36_publication_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.source_provisions_verified"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art22_dominance_undetermined"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art24_small_share_undetermined_when_not_below"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art27_single_controller_unverified_undetermined"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview.art38_security_review_parallel"
+  }
+]
