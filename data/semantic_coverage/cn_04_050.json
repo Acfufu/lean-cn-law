@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_04_050",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.one_filing_pending"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.local_status"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.dual_filing_iff"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.one_filing_missing"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.town_status"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.seat_priority"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.uncertain_seat"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.review_status"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.control_status"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.control_iff"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.no_cure"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.master_order"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.rural_status"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.rural_split"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.village_alignment"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.audit_routes"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.candidate_tracks"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.missing_consultation"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.UrbanPlanning.ControlPlanRevision",
+    "theorem": "CnLaw.Semantics.UrbanPlanning.ControlPlanRevision.seat_filing_required"
+  }
+]
