@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_02_025",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.remedy_cases"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.instrument_cases"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.documents_suffice"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.documents_excluded"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.both_compliant"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.route_results"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.finance_results"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.pending_results"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.no_transfer"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.different_origins"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.review_outcomes"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.review_passes"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.unresolved_review"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.fee_cases"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.tax_cases"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.independent_protections"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.Payment",
+    "theorem": "CnLaw.Semantics.StateCompensation.Payment.charge_priority"
+  }
+]
