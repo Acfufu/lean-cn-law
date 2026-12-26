@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_049",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.RescueBenefits.period_status"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.RescueBenefits.amount_status"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.RescueBenefits.continuity_iff"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.RescueBenefits.choice_status"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.RescueBenefits.employer_status"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.RescueBenefits.exact_offset"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.RescueBenefits.government_iff"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.RescueBenefits.illness_and_offset"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.RescueBenefits.illness_only"
+  }
+]
