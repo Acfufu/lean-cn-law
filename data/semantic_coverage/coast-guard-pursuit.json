@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_04_073",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit.investigation_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit.referral_review"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit.referral_pending_scope"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit.capture_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit.role_boundary"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit.decision_path"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit.pending_warrant"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit.referral_distinct"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit.warrant_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit.assistance_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit.plan_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Pursuit.issuance_controls"
+  }
+]

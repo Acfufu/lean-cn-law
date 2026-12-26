@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Administrative.CoastGuard.Expedited
 import CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers
+import CnLaw.Semantics.Administrative.CoastGuard.Pursuit
 import CnLawNational.N.Administrative.S073
 import CnLawNational.S.Administrative.S073
 
@@ -96,6 +97,14 @@ def NormSemanticsPilot.snapshot_cn_04_073 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_04_073","2021-01-22",36,0,"2","当事人或者其他有关人员有权要求执法人员出示执法证件。"],"owners":["CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers"],"spans":[[0,26]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_073","2021-01-22",36,0,"2","海警机构在进行行政执法调查或者检查时，执法人员不得少于两人，并应当主动出示执法证件表明身份。"],"owners":["CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers"],"spans":[[0,46]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_073","2021-01-22",39,0,"1","海警机构在立案后，对于危害国家安全犯罪、恐怖活动犯罪、黑社会性质的组织犯罪、重大毒品犯罪或者其他严重危害社会的犯罪案件，依照《中华人民共和国刑事诉讼法》和有关规定，经过严格的批准手续，可以采取技术侦查措施，按照规定交由有关机关执行。"],"owners":["CnLaw.Semantics.Administrative.CoastGuard.Pursuit"],"spans":[[0,116]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_073","2021-01-22",39,0,"2","追捕被通缉或者批准、决定逮捕的在逃的犯罪嫌疑人、被告人，经过批准，可以采取追捕所必需的技术侦查措施。"],"owners":["CnLaw.Semantics.Administrative.CoastGuard.Pursuit"],"spans":[[0,50]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_073","2021-01-22",40,0,"1","应当逮捕的犯罪嫌疑人在逃，海警机构可以按照规定发布通缉令，采取有效措施，追捕归案。"],"owners":["CnLaw.Semantics.Administrative.CoastGuard.Pursuit"],"spans":[[0,41]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_073","2021-01-22",40,0,"2","海警机构对犯罪嫌疑人发布通缉令的，可以商请公安机关协助追捕。"],"owners":["CnLaw.Semantics.Administrative.CoastGuard.Pursuit"],"spans":[[0,30]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_073","2021-01-22",41,0,"1","海警机构因办理海上刑事案件需要登临、检查、拦截、紧追相关船舶的，依照本法第十八条规定执行。"],"owners":["CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers"],"spans":[[0,45]],"unmappedClauses":[]}
 
@@ -297,4 +306,36 @@ def NormSemanticsPilot.snapshot_cn_04_073 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.nvArt18p4Scope
     CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.nvArt18p4Projection
+    NormSemanticsPilot.snapshot_cn_04_073)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CoastGuard.Pursuit","key":["cn_04_073","2021-01-22",39,0,"1","海警机构在立案后，对于危害国家安全犯罪、恐怖活动犯罪、黑社会性质的组织犯罪、重大毒品犯罪或者其他严重危害社会的犯罪案件，依照《中华人民共和国刑事诉讼法》和有关规定，经过严格的批准手续，可以采取技术侦查措施，按照规定交由有关机关执行。","List CnLaw.Semantics.Administrative.CoastGuard.Pursuit.Paragraph","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.CoastGuard.Pursuit.investigationText
+    CnLaw.Semantics.Administrative.CoastGuard.Pursuit.investigationProjection
+    NormSemanticsPilot.snapshot_cn_04_073)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CoastGuard.Pursuit","key":["cn_04_073","2021-01-22",39,0,"2","追捕被通缉或者批准、决定逮捕的在逃的犯罪嫌疑人、被告人，经过批准，可以采取追捕所必需的技术侦查措施。","List CnLaw.Semantics.Administrative.CoastGuard.Pursuit.Paragraph","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.CoastGuard.Pursuit.captureText
+    CnLaw.Semantics.Administrative.CoastGuard.Pursuit.captureProjection
+    NormSemanticsPilot.snapshot_cn_04_073)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CoastGuard.Pursuit","key":["cn_04_073","2021-01-22",40,0,"1","应当逮捕的犯罪嫌疑人在逃，海警机构可以按照规定发布通缉令，采取有效措施，追捕归案。","List CnLaw.Semantics.Administrative.CoastGuard.Pursuit.Paragraph","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.CoastGuard.Pursuit.warrantText
+    CnLaw.Semantics.Administrative.CoastGuard.Pursuit.warrantProjection
+    NormSemanticsPilot.snapshot_cn_04_073)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.CoastGuard.Pursuit","key":["cn_04_073","2021-01-22",40,0,"2","海警机构对犯罪嫌疑人发布通缉令的，可以商请公安机关协助追捕。","List CnLaw.Semantics.Administrative.CoastGuard.Pursuit.Paragraph","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Administrative.CoastGuard.Pursuit.assistanceText
+    CnLaw.Semantics.Administrative.CoastGuard.Pursuit.assistanceProjection
     NormSemanticsPilot.snapshot_cn_04_073)
