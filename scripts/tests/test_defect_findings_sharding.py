@@ -429,10 +429,11 @@ class DefectFindingsShardingUnitTests(unittest.TestCase):
         return path
 
     def test_findings_ingestion_national_inserted_unnumbered_and_subnational(self) -> None:
-        # Baseline before adding shards: 1 auto-scanned conflict + 3 upstream unproved = 4 items
+        # Baseline before adding shards: 2 auto-scanned conflicts (art14 inversion + art14 DisagreeOn)
+        # + 3 upstream unproved = 5 items
         base_ledger = bdl.build_ledger(self.root)
         self.assertEqual(base_ledger["summary"]["confirmed_total"], 0)
-        self.assertEqual(base_ledger["summary"]["candidate_with_lean_proof"], 1)
+        self.assertEqual(base_ledger["summary"]["candidate_with_lean_proof"], 2)
         self.assertEqual(base_ledger["summary"]["candidate_doctrinal_only"], 3)
 
         # Shard 1 (schema v1 object): national law multi-clause semicolon-bridged quote + inserted 17_1
@@ -524,11 +525,12 @@ class DefectFindingsShardingUnitTests(unittest.TestCase):
         self.assertEqual(check_res["findings_count"], 4)
 
         ledger = bdl.build_ledger(self.root, include_source_proofs=True)
-        # All 4 shard findings strictly enter candidate_to_review (never confirmed!), and the explicit
-        # cn_05_001_art14_zero_base_cliff finding cleanly replaces the heuristic AST auto-scan on that theorem
+        # All 4 shard findings strictly enter candidate_to_review (never confirmed!), the explicit
+        # cn_05_001_art14_zero_base_cliff finding cleanly replaces the heuristic AST auto-scan on that
+        # theorem, and the auto-scanned art14_readings_disagree DisagreeOn divergence stays surfaced.
         self.assertEqual(ledger["summary"]["confirmed_total"], 0)
-        self.assertEqual(ledger["summary"]["candidate_to_review_total"], 7)
-        self.assertEqual(ledger["summary"]["candidate_with_lean_proof"], 4)
+        self.assertEqual(ledger["summary"]["candidate_to_review_total"], 8)
+        self.assertEqual(ledger["summary"]["candidate_with_lean_proof"], 5)
         self.assertEqual(ledger["summary"]["candidate_doctrinal_only"], 3)
 
         by_pid = {it["primary_id"]: it for it in ledger["items"]}

@@ -400,6 +400,7 @@ class PreflightOrchestrationTests(unittest.TestCase):
             self.assertTrue(any("--author-priority" in cmd and "--check-downstream" in cmd for cmd in seen_cmds))
             joined_cmds = [" ".join(c) for c in seen_cmds]
             self.assertTrue(any("verify_all.py --stage topic --base" in c for c in joined_cmds))
+            self.assertTrue(any("check_anti_false_negative.py --check-topic --base" in c for c in joined_cmds))
             self.assertTrue(any("theorem_map_build.py --check-topic --base" in c for c in joined_cmds))
             self.assertTrue(any("check_semantics_conformance.py --base" in c for c in joined_cmds))
             self.assertTrue(any(f"build_norm_verify.py --check --base {'a' * 40}" in c for c in joined_cmds))
@@ -675,6 +676,30 @@ class PreflightOrchestrationTests(unittest.TestCase):
             self.assertEqual(len(cues), 1)
             self.assertIn("old_transition.json", cues[0])
             self.assertIn("4d overdue", cues[0])
+
+    def test_check_anti_false_negative_guard_reports_fail_and_pass(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bad = root / "CnLaw/Semantics/Economic/Demo/Bad.lean"
+            bad.parent.mkdir(parents=True)
+            bad.write_text(
+                'open CnLaw CnLaw.Organization\n'
+                '@[legal_model] def opaque15 : LegalModel (FactStatus → FactStatus) :=\n'
+                '  ⟨{ source := .inEdition ⟨"cn_05_017", "2014-08-31"⟩ (.ordinary 41) "1"\n'
+                '       "可以在接到处罚通知之日起十五日内申请复议。"\n'
+                '     methods := [.literal]\n'
+                '     conclusion := "复议。"\n'
+                '     scopeNote := "本模块不硬编码天数。" },\n'
+                '   fun x => x⟩\n',
+                encoding="utf-8",
+                newline="\n",
+            )
+            with patch.object(preflight_pr.afn, "read_base_file", side_effect=preflight_pr.afn.TopicBaseError("new")):
+                res = preflight_pr.check_anti_false_negative_guard(
+                    root, "a" * 40, ["CnLaw/Semantics/Economic/Demo/Bad.lean"]
+                )
+            self.assertEqual(res.status, "FAIL")
+            self.assertTrue(any("AFN-2" in item for item in res.items))
 
 
 if __name__ == "__main__":

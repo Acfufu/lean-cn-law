@@ -435,12 +435,14 @@ _DOC_CONSUMER_RE = re.compile(
 _BLOCK_COMMENT_DELIMITER = re.compile(r"/-|-/")
 
 # Positive / conservation / patch / safety theorem name filters (strictly excluded)
+# Note: guard `agree` against matching `disagree` / `disagreement` / `disagreeOn`.
 _SEM_SAFE_NAME_RE = re.compile(
     r"(?:"
     r"no_conflict|no_clash|no_gap|no_inversion|no_cliff|no_deadlock|no_divergence|"
+    r"no_disagree|no_disagreement|not_disagree|"
     r"no_overlap|no_mismatch|no_contradiction|no_trap|no_paradox|no_drop|no_double|"
     r"no_false_conflict|no_half_gap|no_k_cycle|no_3cycle|no_cycle|acyclic|not_robust|"
-    r"agrees?|agree_|patched|repaired|fixed|(?<!non_)monotone|non_decreasing|"
+    r"(?<![a-z])agrees?(?![a-z])|(?<![a-z])agree_|patched|repaired|fixed|(?<!non_)monotone|non_decreasing|"
     r"conserve|conservation|consistent|consistency|sound|complete|partition_ok|valid_ok|"
     r"within_bounds|bounded|well_formed|disjoint_ok|eliminates|eliminated|resolves|resolved|"
     r"prevents|prevented|free_of|avoids|safe|preserve|invariant|"
@@ -455,7 +457,7 @@ _SEM_SAFE_NAME_RE = re.compile(
 _SEM_DEFECT_NAME_RE = re.compile(
     r"(?:"
     r"non_monotone|penalty_inversion|ceiling_inversion|double_inversion|"
-    r"strictly_below_art\d+_inversion|concrete_\w*_inversion|"
+    r"strictly_below_art\d+_inversion|concrete_\w*_inversion|(?:^|_)inversion_iff$|"
     r"deadlock|pathology\d|3cycle|mutual_priority|pmsi_pledge_conflict|"
     r"simultaneous_timestamp_gap|unregistered_mortgage_gap|"
     r"art403_art414_contradiction|no_asymmetric_union|"
@@ -467,10 +469,23 @@ _SEM_DEFECT_NAME_RE = re.compile(
     r"dilutes_below|zero_quorum|exceeds_actual_debt|same_day_wills_no_unique|"
     r"avoidance_lost|silence_asymmetry|subrogation_depth_asymmetry|"
     r"outdated|stale_ref|shifted_ref|paradox|loophole|bonus_all_six_cliffs|"
-    r"probation_cliff_at_36_months|severance_cliff_concrete"
+    r"probation_cliff_at_36_months|severance_cliff_concrete|tenfold_cliff|"
+    r"literal_conflict|age_intersection|preliminary_cannot_reduce|^no_window$"
     r")",
     re.I,
 )
+
+# Positive `Interpretation.DisagreeOn` type-signature detection (excluding negated forms)
+_DISAGREE_ON_TOKEN_RE = re.compile(r"\b(?:Interpretation\.)?DisagreeOn\b")
+_NEGATED_DISAGREE_ON_RE = re.compile(
+    r"(?:¬|Not)\s*\(?\s*(?:CnLaw\.)?(?:Interpretation\.)?DisagreeOn\b"
+    r"|\b(?:CnLaw\.)?(?:Interpretation\.)?DisagreeOn\b[^\n]*?→\s*False\b"
+)
+_SEM_IN_EDITION_ANCHOR_RE = re.compile(
+    r'\.inEdition\s+⟨"(cn_\d{2}_\d{3})",\s*"[^"]+"⟩\s+(?:\(?(?:(?:ArticleId)?\.)?(?:ordinary|inserted)\s+)?(\d+)'
+)
+_SEM_REGISTERED_LAW_RE = re.compile(r'(?:LawIdentity\.registered|\.registered)\s+"(cn_\d{2}_\d{3})"')
+_SEM_ARTICLE_ORD_RE = re.compile(r"(?:(?:ArticleId)?\.)?ordinary\s+(\d+)")
 
 # Explicit statutory defect/conflict prose inside a theorem's `/-- ... -/` docstring
 _SEM_DEFECT_DOC_RE = re.compile(
@@ -767,6 +782,10 @@ def _clean_doc_text(raw: str) -> str:
     text = re.sub(r"\[反空洞锚定理\s*#?\d+[^\]]*\]\s*", "", text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"\1", text)
     text = re.sub(r"`([^`]+)`", r"\1", text)
+    # Sanitize legacy internal shorthand inside Lean docstrings before exposing in human ledger fields
+    text = text.replace("语义扫雷", "语义排查").replace("扫雷", "排查")
+    text = text.replace("顺位病理", "顺位冲突情形")
+    text = re.sub(r"双桶|桶一|桶二", "复核队列", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
@@ -905,6 +924,51 @@ def _deep_semantics_topic_group(
     return f"topic_{tcls}", arts, tcls, False
 
 
+def _extract_positive_disagree_on_theorems(source: str) -> dict[str, int]:
+    """Return `{canonical_theorem_name: 1-based line}` for public theorems whose statement head
+    asserts a positive `Interpretation.DisagreeOn` divergence (excluding negated forms)."""
+    if "DisagreeOn" not in source:
+        return {}
+    cleaned = sync_registry.strip_lean_comments_and_strings(source)
+    if not _DISAGREE_ON_TOKEN_RE.search(cleaned):
+        return {}
+    decl_lines: dict[str, int] = {}
+    sync_registry.scan_public_theorems_in_source(source, lines=decl_lines)
+    if not decl_lines:
+        return {}
+    cleaned_lines = cleaned.split("\n")
+    sorted_decls = sorted(decl_lines.items(), key=lambda kv: kv[1])
+    hits: dict[str, int] = {}
+    for idx, (full_name, start_line) in enumerate(sorted_decls):
+        next_line = sorted_decls[idx + 1][1] if idx + 1 < len(sorted_decls) else len(cleaned_lines) + 1
+        stmt_window = "\n".join(cleaned_lines[start_line - 1 : min(next_line - 1, start_line + 30)])
+        stmt_head = stmt_window.split(":=", 1)[0]
+        if not _DISAGREE_ON_TOKEN_RE.search(stmt_head):
+            continue
+        if _NEGATED_DISAGREE_ON_RE.search(stmt_head):
+            continue
+        hits[full_name] = start_line
+    return hits
+
+
+def _index_source_anchors(source: str) -> tuple[list[tuple[int, str, int]], list[tuple[int, str]], list[tuple[int, int]]]:
+    in_ed: list[tuple[int, str, int]] = []
+    reg_law: list[tuple[int, str]] = []
+    art_ord: list[tuple[int, int]] = []
+    for lineno, rline in enumerate(source.split("\n"), 1):
+        for m in _SEM_IN_EDITION_ANCHOR_RE.finditer(rline):
+            art_i = int(m.group(2))
+            if art_i > 0:
+                in_ed.append((lineno, m.group(1), art_i))
+        for m in _SEM_REGISTERED_LAW_RE.finditer(rline):
+            reg_law.append((lineno, m.group(1)))
+        for m in _SEM_ARTICLE_ORD_RE.finditer(rline):
+            art_i = int(m.group(1))
+            if art_i > 0:
+                art_ord.append((lineno, art_i))
+    return in_ed, reg_law, art_ord
+
+
 _DEEP_SEM_ENUM_CODE_RE = re.compile(
     r"\s*(?:[，,、]\s*)?(?<![A-Za-z0-9_])(?:legislativeDefect|interpretiveGap|constructiveLeave|falsePositive)(?![A-Za-z0-9_])(?:\s*(?:线索|候选))?"
 )
@@ -992,13 +1056,15 @@ def scan_deep_semantics_conflicts(root: Path = ROOT) -> list[dict[str, Any]]:
     """Deterministically scan CnLaw/Semantics/**/*.lean for exposed statutory conflict theorems.
 
     Enforces the No-Hiding Rule: statutory conflicts, inversions, deadlocks, priority cycles,
-    and interpretive divergences proved during positive deep semantic formalization are
-    surfaced automatically, while positive conservation/monotonicity/patch theorems and
-    author-annotated non-defect observations are filtered out.
+    and positive `Interpretation.DisagreeOn` interpretive divergences proved during positive
+    deep semantic formalization are surfaced automatically, while positive conservation/
+    monotonicity/patch/agreement theorems, negated `DisagreeOn`, and author-annotated
+    non-defect observations are filtered out.
     """
     sem_root = root / "CnLaw" / "Semantics"
     if not sem_root.is_dir():
         return []
+
 
     findings: list[dict[str, Any]] = []
     try:
@@ -1014,6 +1080,8 @@ def scan_deep_semantics_conflicts(root: Path = ROOT) -> list[dict[str, Any]]:
     parsed_corpus_cache: dict[str, dict[str, str]] = {}
     official_cache: dict[tuple[str, tuple[int, ...]], tuple[str, ...]] = {}
     for path in sorted(sem_root.rglob("*.lean")):
+        if sync_registry.is_advisory_norm_module(path):
+            continue
         rel = path.relative_to(root).as_posix()
         source = path.read_text(encoding="utf-8").replace("\r\n", "\n")
 
@@ -1029,6 +1097,13 @@ def scan_deep_semantics_conflicts(root: Path = ROOT) -> list[dict[str, Any]]:
         if qm:
             hdr_quote = qm.group(1).strip()
 
+        disagree_lines = _extract_positive_disagree_on_theorems(source)
+        in_ed_anchors: list[tuple[int, str, int]] = []
+        reg_law_anchors: list[tuple[int, str]] = []
+        art_ord_anchors: list[tuple[int, int]] = []
+        if disagree_lines:
+            in_ed_anchors, reg_law_anchors, art_ord_anchors = _index_source_anchors(source)
+
         grouped: dict[tuple[str, str], dict[str, Any]] = {}
         for full_name, short_name, doc, section_doc in _extract_theorem_blocks(source):
             if _SEM_SAFE_NAME_RE.search(short_name):
@@ -1038,7 +1113,9 @@ def scan_deep_semantics_conflicts(root: Path = ROOT) -> list[dict[str, Any]]:
 
             name_hit = bool(_SEM_DEFECT_NAME_RE.search(short_name))
             doc_hit = bool(doc and _SEM_DEFECT_DOC_RE.search(doc))
-            if not (name_hit or doc_hit):
+            disagree_line = disagree_lines.get(full_name)
+            disagree_hit = disagree_line is not None
+            if not (name_hit or doc_hit or disagree_hit):
                 continue
 
             # Exclude generic multi-statute/impossibility lemmas from creating standalone items
@@ -1046,10 +1123,37 @@ def scan_deep_semantics_conflicts(root: Path = ROOT) -> list[dict[str, Any]]:
                 continue
 
             gkey, arts, tcls, explicit = _deep_semantics_topic_group(short_name, doc, section_doc)
+            law_for_thm = hdr_law
+            dept_for_thm = dept
+
+            if disagree_hit and disagree_line is not None:
+                anchor_law_id: str | None = None
+                anchor_art: int | None = None
+                prev_in_ed = [a for a in in_ed_anchors if a[0] <= disagree_line]
+                if prev_in_ed:
+                    _, anchor_law_id, anchor_art = prev_in_ed[-1]
+                else:
+                    prev_laws = [a for a in reg_law_anchors if a[0] <= disagree_line]
+                    if prev_laws:
+                        anchor_law_id = prev_laws[-1][1]
+                    elif reg_law_anchors:
+                        anchor_law_id = reg_law_anchors[0][1]
+                    prev_arts = [a for a in art_ord_anchors if a[0] <= disagree_line]
+                    if prev_arts:
+                        anchor_art = prev_arts[-1][1]
+                if not arts and anchor_art is not None:
+                    arts = [anchor_art]
+                    explicit = True
+                    gkey = f"art{anchor_art}_{tcls}"
+                if anchor_law_id and anchor_law_id in statutes_cache:
+                    st = statutes_cache[anchor_law_id]
+                    if not law_for_thm:
+                        law_for_thm = normalize_law_name(str(st.get("short_title") or ""))
+                    dept_for_thm = str(st.get("department") or dept_for_thm)
+
             if not arts:
                 arts = hdr_arts
                 explicit = 0 < len(hdr_arts) <= 3
-            law_for_thm = hdr_law
             if not law_for_thm:
                 law_for_thm, _ = parse_primary_law_and_articles(doc)
             if not law_for_thm:
@@ -1064,7 +1168,7 @@ def scan_deep_semantics_conflicts(root: Path = ROOT) -> list[dict[str, Any]]:
                 (gkey, discriminator),
                 {
                     "law": law_for_thm,
-                    "department": dept,
+                    "department": dept_for_thm,
                     "articles": set(),
                     "articles_explicit": explicit,
                     "topic_class": tcls,
@@ -1072,10 +1176,12 @@ def scan_deep_semantics_conflicts(root: Path = ROOT) -> list[dict[str, Any]]:
                     "theorems": [],
                     "docs": [],
                     "doc_quotes": [],
+                    "has_disagree_on": False,
                 },
             )
             grp["articles"].update(arts)
             grp["articles_explicit"] = grp["articles_explicit"] or explicit
+            grp["has_disagree_on"] = grp["has_disagree_on"] or disagree_hit
             if full_name not in grp["theorems"]:
                 grp["theorems"].append(full_name)
             if doc:
@@ -1097,9 +1203,14 @@ def scan_deep_semantics_conflicts(root: Path = ROOT) -> list[dict[str, Any]]:
             law = grp["law"]
             art_label = _format_articles_zh(arts_sorted)
             citation_zh = f"《{law}》{art_label}" if art_label else f"《{law}》"
+            default_summary = (
+                f"{citation_zh}存在经多解释内核（DisagreeOn）证成的不同法定读法分歧。"
+                if grp["has_disagree_on"]
+                else f"{citation_zh}存在形式化证成的规则冲突或数值边界问题。"
+            )
             clean_docs = [_clean_unreviewed_enum_codes(d) for d in grp["docs"]]
             clean_docs = [d for d in clean_docs if d]
-            summary_zh = clean_docs[0] if clean_docs else f"{citation_zh}存在形式化证成的规则冲突或数值边界问题。"
+            summary_zh = clean_docs[0] if clean_docs else default_summary
             quote_text = _verified_deep_semantics_quote(
                 root,
                 law,

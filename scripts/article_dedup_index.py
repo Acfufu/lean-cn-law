@@ -985,6 +985,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         article = args.lookup[1] if len(args.lookup) == 2 else None
         index = build_article_index(ROOT)
         result = lookup_article(index, law_id, article)
+        known_leads: list[dict[str, Any]] = []
+        try:
+            import check_anti_false_negative as afn  # noqa: PLC0415
+
+            known_leads = afn.lookup_known_defect_leads(ROOT, result["law_id"], result.get("article"))
+            if known_leads:
+                result["known_defect_leads"] = known_leads
+        except Exception:
+            known_leads = []
         pending_fups: list[dict] = []
         if args.followups_file is not None or args.with_followups:
             import rsi_self_evolution as rse  # noqa: PLC0415
@@ -1011,6 +1020,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                     f"  Canonical directory: {frag['canonical_directory']} "
                     f"({frag['directory_count']} dir(s), {frag['module_count']} module(s), {frag['article_count']} article(s))"
                 )
+            if known_leads:
+                print(f"  Known defect-ledger leads ({len(known_leads)}) — verify model does not erase these boundaries:")
+                for lead in known_leads[:8]:
+                    print(f"    - [{lead['id']}] {lead['citation_zh']}: {lead['title_zh']}")
             if pending_fups:
                 print(f"  Pending durable follow-ups ({len(pending_fups)}):")
                 for fup in pending_fups[:8]:

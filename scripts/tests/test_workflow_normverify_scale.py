@@ -334,15 +334,15 @@ class WorkflowNormVerifyScaleTests(unittest.TestCase):
             "--print-affected-generated",
         ):
             self.assertIn(skill_token, combined_skill, f"Missing {skill_token!r} in lean-cn-law-formalize skill")
-        for unmerged_script in (
-            "article_coverage_matrix.py",
-            "defect_scanner.py",
-            "defect_findings.py",
-        ):
-            self.assertNotIn(
-                unmerged_script,
-                combined_skill,
-                f"Skill must not instruct running unmerged companion-PR script {unmerged_script!r}",
+        for script_name in sorted(set(re.findall(r"\b([a-z0-9_]+\.py)\b", combined_skill))):
+            candidates = (
+                ROOT / "scripts" / script_name,
+                ROOT / "scripts" / "verification" / script_name,
+                ROOT / "scripts" / "tests" / script_name,
+            )
+            self.assertTrue(
+                any(p.is_file() for p in candidates),
+                f"Skill must not instruct running nonexistent/unmerged script {script_name!r}",
             )
 
     def test_carry_forward_conclusions_strict_monotonic_and_fail_closed(self) -> None:

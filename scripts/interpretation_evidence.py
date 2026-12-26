@@ -105,8 +105,10 @@ def trace(output, revision, groups):
     source = locate(left)
     question = one((q for group in groups for q in group
                     if PROOFS[0] in q.get("evidence", {}).get("theorems", [])), "question")
+    # Both PROOFS[0] (concrete witness) and PROOFS[2] (DisagreeOn) prove this exact question.
     require(question["evidence"]["files"] == [MODULE.replace(".", "/") + ".lean"] and
-            question["evidence"]["theorems"] == [PROOFS[0]], "ambiguous question evidence")
+            question["evidence"]["theorems"] == sorted([PROOFS[0], PROOFS[2]]),
+            "ambiguous question evidence")
     return dict(revision=revision, source=source, sides=sides, observations=observed,
                 fact=NS + "zeroDayEndpoint", domain=NS + "agreedNoticeDomain",
                 functions=[NS + "refusalNotice", NS + "refusalNoticeAlternative"],

@@ -1655,6 +1655,72 @@ class SkepticReasonPassthroughTests(unittest.TestCase):
         )
         self.assertEqual(target["skeptic_reason_zh"], "反方纠偏说明。")
 
+    def test_disagree_on_type_signature_and_safe_name_boundary_fix(self) -> None:
+        # `_SEM_SAFE_NAME_RE` must filter `agree` theorems without swallowing `disagree` / `disagreement`.
+        self.assertIsNotNone(bdl._SEM_SAFE_NAME_RE.search("readings_agree"))
+        self.assertIsNotNone(bdl._SEM_SAFE_NAME_RE.search("agree_on_normal"))
+        self.assertIsNone(bdl._SEM_SAFE_NAME_RE.search("readings_disagree"))
+        self.assertIsNone(bdl._SEM_SAFE_NAME_RE.search("warning_disagreement"))
+        self.assertIsNone(bdl._SEM_SAFE_NAME_RE.search("art138_ban_disagreeOn"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = pathlib.Path(tmp)
+            mod = sandbox / "CnLaw" / "Semantics" / "CivilCommercial" / "DisagreeDemo.lean"
+            mod.parent.mkdir(parents=True)
+            mod.write_text(
+                """/-!
+# 《示范证券基金法》第58条口径核验
+-/
+namespace CnLaw.Semantics.DisagreeDemo
+
+/-- 第58条在恰达最低门槛处，严格大于与含本数两种读法相反（旧注含语义扫雷应自动清洗）。 -/
+theorem open_end_witness :
+    Interpretation.DisagreeOn (fun n : Nat => n > 0) (fun n => n ≥ 10) (fun n => n > 10) := by
+  exact ⟨10, by omega, Or.inl ⟨by omega, by omega⟩⟩
+
+/-- 防误报；不作为缺陷入库。合成对照分歧不入总清单。 -/
+theorem synthetic_disclaimed_disagree :
+    Interpretation.DisagreeOn (fun _ : Nat => True) (fun _ => True) (fun _ => False) := by
+  exact ⟨0, trivial, Or.inl ⟨trivial, id⟩⟩
+
+/-- 不同省份无冲突，否定 DisagreeOn 不应被误抓。 -/
+theorem different_provinces_no_conflict :
+    ¬ Interpretation.DisagreeOn (fun _ : Nat => True) (fun _ => True) (fun _ => True) := by
+  intro h; rcases h with ⟨_, _, h1 | h2⟩ <;> exact h1.2 h1.1
+
+/-- 公路法式朴素命名倒挂定理。 -/
+theorem inversion_iff : True := True.intro
+
+end CnLaw.Semantics.DisagreeDemo
+""",
+                encoding="utf-8",
+                newline="\n",
+            )
+            found = bdl.scan_deep_semantics_conflicts(sandbox)
+            thms = {t for row in found for t in row["lean_theorems"]}
+            self.assertIn("CnLaw.Semantics.DisagreeDemo.open_end_witness", thms)
+            self.assertIn("CnLaw.Semantics.DisagreeDemo.inversion_iff", thms)
+            self.assertNotIn("CnLaw.Semantics.DisagreeDemo.synthetic_disclaimed_disagree", thms)
+            self.assertNotIn("CnLaw.Semantics.DisagreeDemo.different_provinces_no_conflict", thms)
+            for row in found:
+                self.assertNotIn("扫雷", row["title_zh"])
+                self.assertNotIn("扫雷", row["summary_zh"])
+
+    def test_live_ledger_surfaces_previously_missed_disagree_on_and_conflict_theorems(self) -> None:
+        all_thms = {
+            t
+            for item in bdl.build_ledger(ROOT)["items"]
+            for t in item.get("lean_theorems", [])
+        }
+        for expected_thm in (
+            "CnLaw.Semantics.Constitutional.Election.Procedure.preliminary_cannot_reduce",
+            "CnLaw.Semantics.Notarization.Practice.age_intersection",
+            "CnLaw.Semantics.SecuritiesFunds.PublicOffering.open_end_witness",
+            "CnLaw.Semantics.HighwayFine.inversion_iff",
+            "CnLaw.Semantics.Legislation.CompetenceReview.no_window",
+        ):
+            self.assertIn(expected_thm, all_thms, f"Expected proved theorem missing from ledger: {expected_thm}")
+
 
 if __name__ == "__main__":
     unittest.main()

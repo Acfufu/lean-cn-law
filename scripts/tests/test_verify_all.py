@@ -43,6 +43,7 @@ class VerifyAllTests(unittest.TestCase):
             ("scripts/article_dedup_index.py", "--check-topic"),
             ("scripts/build_site.py", "--check-topic", "--check-links"),
             ("scripts/check_time_period_hygiene.py", "--check-topic"),
+            ("scripts/check_anti_false_negative.py", "--check-topic"),
             ("scripts/search_boundaries.py", "--check"),
             ("scripts/sync_contributors.py", "--check"),
             ("scripts/check_department_builds.py",),
@@ -74,12 +75,12 @@ class VerifyAllTests(unittest.TestCase):
             if light:
                 self.assertCountEqual(observed[:7], push_topic)
                 self.assertEqual(observed[7:9], generated)
-                self.assertCountEqual(observed[9:], local[7:11])
+                self.assertCountEqual(observed[9:], local[7:12])
             else:
                 self.assertEqual(observed[:2], generated)
                 self.assertCountEqual(observed[2:9], push_topic)
-                self.assertCountEqual(observed[9:13], local[7:11])
-                self.assertEqual(observed[13:], local[11:-3] + [
+                self.assertCountEqual(observed[9:14], local[7:12])
+                self.assertEqual(observed[14:], local[12:-3] + [
                     ("scripts/verify.py", "--external-regressions"),
                     ("scripts/verify_national.py",),
                     ("scripts/verify_norm_verify_audit.py",),
@@ -98,7 +99,8 @@ class VerifyAllTests(unittest.TestCase):
                           "scripts/build_defect_ledger.py",
                           "scripts/verification/repo_layout.py",
                           "scripts/generated_hotspots.py", "scripts/article_dedup_index.py",
-                          "scripts/build_site.py", "scripts/check_time_period_hygiene.py"])
+                          "scripts/build_site.py", "scripts/check_time_period_hygiene.py",
+                          "scripts/check_anti_false_negative.py"])
         for cmd in self.commands():
             if "--check-topic" in cmd:
                 self.assertEqual(cmd[-2:], ("--base", "a" * 40))
@@ -134,6 +136,7 @@ class VerifyAllTests(unittest.TestCase):
         self.assertCountEqual(self.commands()[7:], [
             ("scripts/build_site.py", "--check-topic", "--check-links", "--base", "a" * 40),
             ("scripts/check_time_period_hygiene.py", "--check-topic", "--base", "a" * 40),
+            ("scripts/check_anti_false_negative.py", "--check-topic", "--base", "a" * 40),
             ("scripts/search_boundaries.py", "--check"),
             ("scripts/sync_contributors.py", "--check"),
         ])

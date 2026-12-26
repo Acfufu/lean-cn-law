@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import article_dedup_index  # noqa: E402
+import check_anti_false_negative as afn  # noqa: E402
 from generated_hotspots import (  # noqa: E402
     CLASS_A_GENERATED_HOTSPOTS,
     CLASS_A_GENERATOR_SCRIPTS,
@@ -442,6 +443,42 @@ def check_article_dedup_and_quality(
     )
 
 
+def check_anti_false_negative_guard(
+    root: Path,
+    base_sha: str,
+    all_paths: list[str],
+) -> CheckResult:
+    """Run one-way ratchet anti-false-negative checks (AFN-1/2 blocking, AFN-3/4 advisory)."""
+    report = afn.run_topic_check(root, base_sha, changed_paths=all_paths)
+    errors = [
+        f"{item['rule']} {item['path']}:{item['line']} (`{item['declaration']}`): {item['detail']}"
+        for item in report["blocking"]
+    ]
+    warnings = [
+        f"{item['rule']} {item['path']}:{item['line']} (`{item['declaration']}`): {item['detail']}"
+        for item in report["advisory"]
+    ]
+    if errors:
+        return CheckResult(
+            "anti_false_negative",
+            "FAIL",
+            f"{len(errors)} blocking threshold-erasure/evasion issue(s), {len(warnings)} advisory notice(s)",
+            errors + warnings,
+        )
+    if warnings:
+        return CheckResult(
+            "anti_false_negative",
+            "WARN",
+            f"{len(warnings)} anti-false-negative advisory notice(s) (domain narrowing / known defect leads)",
+            warnings,
+        )
+    return CheckResult(
+        "anti_false_negative",
+        "PASS",
+        f"No opaque statutory threshold erasure or evasion detected ({report['scanned_files']} file(s) scanned)",
+    )
+
+
 def _run_subprocess(cmd: list[str], cwd: Path) -> tuple[int, str]:
     print("+", " ".join(cmd), flush=True)
     proc = subprocess.run(
@@ -708,6 +745,7 @@ def run_preflight(
     results.append(check_hygiene(root, changes, allow_hotspots=allow_hotspots, base_sha=base_sha))
     results.append(scan_static_pitfalls(root, all_paths))
     results.append(check_article_dedup_and_quality(root, base_sha, all_paths))
+    results.append(check_anti_false_negative_guard(root, base_sha, all_paths))
     results.append(check_author_reviewer_parity(root, all_paths))
     results.append(CheckResult(**scan_mapping_semantics(root, changes["mapping"])))
     if semantic_evidence is not None:
@@ -722,12 +760,13 @@ def run_preflight(
             [py, "scripts/verify_all.py", "--stage", "topic", "--base", base_sha, *hotspot_args], root
         )
         rc2, _ = _run_subprocess([py, "scripts/check_time_period_hygiene.py", "--check-topic", "--base", base_sha], root)
-        rc = rc1 or rc2
+        rc3, _ = _run_subprocess([py, "scripts/check_anti_false_negative.py", "--check-topic", "--base", base_sha], root)
+        rc = rc1 or rc2 or rc3
         results.append(
             CheckResult(
                 "verify_all_fast",
                 "PASS" if rc == 0 else "FAIL",
-                "Fast topic & time-period hygiene passed" if rc == 0 else f"Failed (exit {rc})",
+                "Fast topic, time-period & anti-false-negative hygiene passed" if rc == 0 else f"Failed (exit {rc})",
             )
         )
     else:

@@ -546,11 +546,25 @@ def discover_unregistered_disagreements(
         raise ValueError(f"Unknown national law_id {law_id!r}")
 
     ledger = _load_active_ledger(root)
-    registered_theorems: set[str] = {
-        thm
-        for item in ledger.get("items", [])
-        for thm in (item.get("lean_theorems") or [])
-    }
+    # Count theorems backed by curated/upstream channels or explicit `data/defect_findings/*.json`
+    # shards (not solely heuristic deep_semantics_exposed auto-scan) so `--discover` surfaces
+    # `DisagreeOn` theorems that still benefit from curated shards with verbatim quotes/counterexamples.
+    curated_theorems: set[str] = set()
+    for item in ledger.get("items", []):
+        channels = set(item.get("source_channels") or [])
+        if channels - {"deep_semantics_exposed"}:
+            curated_theorems.update(item.get("lean_theorems") or [])
+    try:
+        shard_bundle = load_and_validate_defect_shards(root)
+        for rec in shard_bundle.get("findings") or []:
+            curated_theorems.update(rec.get("lean_theorems") or [])
+            curated_theorems.update(rec.get("patch_theorems") or [])
+        for link in shard_bundle.get("proof_links") or []:
+            curated_theorems.update(link.get("lean_theorems") or [])
+            curated_theorems.update(link.get("patch_theorems") or [])
+    except Exception:
+        pass
+    registered_theorems = curated_theorems
 
     sem_root = root / "CnLaw" / "Semantics"
     discovered: list[dict[str, Any]] = []
@@ -599,6 +613,8 @@ def discover_unregistered_disagreements(
                 stmt_window = "\n".join(cleaned_lines[start_line - 1 : min(next_line - 1, start_line + 30)])
                 stmt_head = stmt_window.split(":=", 1)[0]
                 if not _DISAGREE_ON_TOKEN_RE.search(stmt_head):
+                    continue
+                if bdl._NEGATED_DISAGREE_ON_RE.search(stmt_head):
                     continue
 
                 # Nearest preceding statutory source anchor
