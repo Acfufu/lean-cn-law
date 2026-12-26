@@ -140,6 +140,7 @@ def corpusDigest? : String → Option String
   | "public_fund_operation_measures" => some "2f3d6f300a80f24ece269ebc1052777eb321359a95333f97813fb90d901a4bed"
   | "cac_cross_border_flows_2024" => some "abc89b1b431b0763a362c263bebe9204f7cb54ba8a54bbc50552389b07d55770"
   | "auction_law" => some "806254fd312d9288fa4b82bccbf4a12d59a676a2a3a74e74a8c3dee3adfc3675"
+  | "foreign_related_civil_law" => some "854748b8a6d93e48c6bf88e4207cb7adeda061be8d1cffb351dc4e204979fda9"
   | "investor_suitability_measures" => some "b42796b1360ae69d4370339082ce57a89bede07e2a1f3789092b23513632dfd5"
   | "medical_insurance_law" => some "0149c715029b5c02fb43cd891384a17a7031856356857e20537960f6dc71e165"
   | "patent_law" => some "9b7b40d79652bc562b26efc89e2ab91398bf0e6b3167747af20571fdecdec48d"

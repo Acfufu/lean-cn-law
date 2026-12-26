@@ -2120,6 +2120,23 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "foreign_related_civil_law",
+      "title_zh": "中华人民共和国涉外民事关系法律适用法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/涉外民事关系法律适用法",
+      "articles": 52,
+      "paragraphs": 57,
+      "items": 0,
+      "open_texture_articles": 15,
+      "open_texture_breakdown": {
+        "reasonableScope": 1,
+        "discretionaryMay": 13,
+        "publicOrderGoodMorals": 1,
+        "indeterminateStandard": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "investor_suitability_measures",
       "title_zh": "证券期货投资者适当性管理办法",
       "norm_level": "departmentalRule",
@@ -2242,12 +2259,12 @@
     }
   ],
   "totals": {
-    "corpora_count": 144,
-    "articles": 5646,
+    "corpora_count": 145,
+    "articles": 5698,
     "unnumbered_sections": 10,
-    "paragraphs": 8539,
+    "paragraphs": 8596,
     "items": 3049,
-    "open_texture_articles": 1956,
+    "open_texture_articles": 1971,
     "open_texture_unnumbered_sections": 4,
     "resolved_refs": 1428,
     "in_scope_resolved_refs": 1428,

@@ -17823,6 +17823,114 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+## 涉外民事关系法律适用法第三章：婚姻家庭的阶梯连结点（`CnLaw/Semantics/Procedural/ForeignRelated/FamilyRelations.lean`）
+
+模块 `CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations`，命名空间 `CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations`。
+
+依据 `corpus/foreign_related_civil_law.md` 第 21 至 30 条（2010-10-28 通过，2011-04-01 施行）。共同经常居所地、共同国籍国、婚姻缔结地、主要财产所在地、办理离婚手续机构所在地、法院地等均为外部核定的法域。第 25、29、30 条「有利于保护弱者/被扶养人/被监护人权益」的比较由外部择一，本模块只承接候选集合或择一结果。第 31 至 35 条继承规则已由 `CnLaw/Semantics/Procedural/ForeignRelated/Succession.lean` 覆盖，此处不重复。
+
+| 条款与边界 | 可执行定义 | 全称定理 |
+|---|---|---|
+| 第 21 条：结婚条件按共同经常居所地法 → 共同国籍国法 →（在一方经常居所地或国籍国缔结婚姻时）婚姻缔结地法 | `marriageConditionsLaw` | `marriageConditionsLaw_commonResidence`, `marriageConditionsLaw_commonNationality`, `marriageConditionsLaw_celebration`, `marriageConditionsLaw_noLink`, `marriageConditionsLaw_none_iff` |
+| 第 22 条：结婚手续符合婚姻缔结地法、一方经常居所地法或国籍国法之一的，均为有效 | `marriageFormValid` | `marriageFormValid_iff`, `marriageFormValid_celebration`, `marriageFormValid_residence`, `marriageFormValid_nationality`, `marriageFormValid_none` |
+| 第 23 条：夫妻人身关系适用共同经常居所地法 → 共同国籍国法 | `maritalStatusLaw` | `maritalStatusLaw_commonResidence`, `maritalStatusLaw_commonNationality`, `maritalStatusLaw_none_iff`, `maritalStatusLaw_some_iff` |
+| 第 24 条：夫妻财产关系先依协议选择（限一方经常居所地、国籍国或主要财产所在地法）→ 共同经常居所地法 → 共同国籍国法 | `maritalPropertyLaw` | `maritalPropertyLaw_chosen`, `maritalPropertyLaw_noChoiceResidence`, `maritalPropertyLaw_noChoiceNationality`, `maritalPropertyLaw_none_iff`, `maritalPropertyLaw_some_iff` |
+| 第 25 条：父母子女关系适用共同经常居所地法；没有共同经常居所地的，在一方经常居所地法或国籍国法中取有利于保护弱者权益者 | `parentChildCandidates` | `parentChildCandidates_commonResidence`, `parentChildCandidates_none`, `parentChildCandidates_mem_commonResidence`, `parentChildCandidates_mem_none` |
+| 第 26 条：协议离婚先依协议选择（限一方经常居所地或国籍国法）→ 共同经常居所地法 → 共同国籍国法 → 办理离婚手续机构所在地法 | `consensualDivorceLaw` | `consensualDivorceLaw_chosen`, `consensualDivorceLaw_noChoiceResidence`, `consensualDivorceLaw_noChoiceNationality`, `consensualDivorceLaw_noChoiceOffice`, `consensualDivorceLaw_none_iff`, `consensualDivorceLaw_some_iff` |
+| 第 27 条：诉讼离婚适用法院地法 | `litigationDivorceLaw` | `litigationDivorceLaw_eq`, `litigationDivorceLaw_some_iff`, `litigationDivorceLaw_none_iff` |
+| 第 28 条：收养条件和手续适用收养人、被收养人经常居所地法；效力适用收养时收养人经常居所地法；解除适用收养时被收养人经常居所地法或法院地法 | `adoptionConditionsLaw`, `adoptionEffectLaw`, `adoptionDissolutionCandidates` | `adoptionConditionsLaw_mem_iff`, `adoptionConditionsLaw_length`, `adoptionEffectLaw_eq`, `adoptionEffectLaw_some_iff`, `adoptionEffectLaw_none_iff`, `adoptionDissolutionCandidates_mem_iff`, `adoptionDissolutionCandidates_length` |
+| 第 29 条：扶养适用一方经常居所地法、国籍国法或主要财产所在地法中有利于保护被扶养人权益者 | `maintenanceCandidates`, `maintenanceLaw` | `maintenanceCandidates_mem_iff`, `maintenanceCandidates_length`, `maintenanceLaw_eq`, `maintenanceLaw_some_iff`, `maintenanceLaw_none_iff` |
+| 第 30 条：监护适用一方经常居所地法或国籍国法中有利于保护被监护人权益者 | `guardianshipCandidates`, `guardianshipLaw` | `guardianshipCandidates_mem_iff`, `guardianshipCandidates_length`, `guardianshipLaw_eq`, `guardianshipLaw_some_iff`, `guardianshipLaw_none_iff` |
+
+阶梯末级的「没有共同国籍」与「在一方连结点国缔结婚姻」等前提均为外部事实；第 21 条缺少前提时返回 `none`，不以缺省法域填补。
+
+---
+
+## 涉外民事关系法律适用法第一章：一般规定（`CnLaw/Semantics/Procedural/ForeignRelated/GeneralProvisions.lean`）
+
+模块 `CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions`，命名空间 `CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions`。
+
+依据 `corpus/foreign_related_civil_law.md` 第 2 至 10 条与第 51 条（2010-10-28 通过，2011-04-01 施行；统一法源标识 `cn_03_022`，版别键 `2010-10-28`）。第 1 条为立法目的，不构造判断。最密切联系、法律是否允许选择、是否存在强制性规定、外国法适用是否损害社会公共利益、外国不同区域及其最密切联系区域、外国法能否查明及该国有无规定、新法与旧法是否不一致，以及第 51 条之外已经核定的原适用结果均由外部核定；本模块只固定选择结构、覆盖关系与新旧法适用接口。
+
+**逐项法源关联。** 第 3 至 10 条与第 51 条均按同法同版登记独立精确引文，每一项实质判断本身即是携带其对应法源与解释说明的 `LegalModel`，全称定理直接约束该模型的 `.expected`：
+
+- 第 2 条：`article2Text`（全文，两款）→ `applicableLaw`。
+- 第 3 条：`article3Text` → `expressChoice`；第 4 条：`article4Text` → `mandatoryOverride`；第 5 条：`article5Text` → `publicOrderOverride`。
+- 第 6 条：`article6Text` → `multiRegionLaw`；第 7 条：`article7Text` → `limitationLaw`；第 8 条：`article8Text` → `characterizationLaw`；第 9 条：`article9Text` → `excludeRenvoi`。
+- 第 10 条：`article10Paragraph1Text`（第一款全文）→ `partyProvisionDuty`，只对应第一款第二句「当事人选择适用外国法律的，应当提供该国法律」，不把第一款第一句的机关查明职权写成当事人义务；`lawAfterAscertainment` 以 `article10Text`（同条全文，两款）为主法源，并以 `article10Paragraph2Text`（第二款）为关联法源。第二款「不能查明外国法律或者该国法律没有规定的，适用中华人民共和国法律」含两个并列情形：查明失败（`ascertained = false`）与已查明但无规定（`ascertained = true ∧ hasProvision = false`）均返回中国法；只有已查明且该国有规定（`ascertained = true ∧ hasProvision = true`）才返回外国法。该二分支不借用第 2 条或第 51 条作依据。
+- 第 51 条：`article51Text` → `laterLawOverride`、`laterLawPriority`。第 51 条只规定不一致时适用本法，不判断旧法条文的具体冲突；一致时本条不触发（`laterLawOverride.expected` 返回 `none`），不新选旧法，也不补选本法，只原样保留外部既定结果 `established`。该结果由第 51 条以外的规则核定，不是本条对旧法的授权；旧法的时际适用须另核（例如《民法典》第 1260 条自 2021-01-01 起废止《民法通则》《继承法》），旧法已不可用时 `established` 为 `none`。`laterLawPriority` 仍以同一 `article51Text` 为主法源。
+
+`statuteModel` 只是模块总览索引：主法源列第 2 条，`supporting` 完整列第 3 至 10 条（含第 10 条分款法源）与第 51 条，**不替代任何逐项判断的独立法源绑定**。`lawAfterAscertainment_source_not_article2` 直接核验第 10 条判断的 `reading.source` 等于 `article10Text` 且不等于 `article2Text`；若误将关联换为第 2 条，该定理与 `scripts/tests/test_foreign_related_general_provisions.py`（内嵌 `LEAN_CONTRACT` 回归测试）的来源绑定回归均不可通过。
+
+| 条款与边界 | 可执行模型（均为 `LegalModel`，定理约束 `.expected`） | 全称定理 |
+|---|---|---|
+| 第 2 条（主法源 `article2Text`）：其他法律特别规定优先，其次本法规定，皆无规定时适用最密切联系法 | `applicableLaw` | `applicableLaw_special`, `applicableLaw_this`, `applicableLaw_closest`, `applicableLaw_gap_iff`, `applicableLaw_some_iff`, `applicableLaw_special_priority` |
+| 第 3 条（主法源 `article3Text`）：法律允许且以明示方式作出的选择产生所选择的准据法 | `expressChoice` | `expressChoice_iff`, `expressChoice_no_permission`, `expressChoice_not_express` |
+| 第 4 条（主法源 `article4Text`）：强制性规定存在时直接适用中国法，越过当事人选择 | `mandatoryOverride` | `mandatoryOverride_iff`, `mandatory_beats_choice` |
+| 第 5 条（主法源 `article5Text`）：适用外国法损害社会公共利益时改适用中国法 | `publicOrderOverride` | `publicOrderOverride_iff`, `publicOrder_beats_foreign` |
+| 第 6 条（主法源 `article6Text`）：外国法律区域不同的，适用最密切联系区域法，否则适用该国法 | `multiRegionLaw` | `multiRegionLaw_closest`, `multiRegionLaw_same`, `multiRegionLaw_singleRegion`, `multiRegionLaw_iff` |
+| 第 7 条（主法源 `article7Text`）：诉讼时效适用相关涉外民事关系应当适用的法律 | `limitationLaw` | `limitationLaw_eq` |
+| 第 8 条（主法源 `article8Text`）：定性适用法院地法律 | `characterizationLaw` | `characterizationLaw_eq` |
+| 第 9 条（主法源 `article9Text`）：适用的外国法律不包括该国的法律适用法（不承认反致） | `excludeRenvoi` | `excludeRenvoi_eq`, `excludeRenvoi_body` |
+| 第 10 条第一款（主法源 `article10Paragraph1Text`）：当事人选择外国法时负提供义务 | `partyProvisionDuty` | `partyProvisionDuty_iff` |
+| 第 10 条（主法源 `article10Text`，第二款为关联法源 `article10Paragraph2Text`）：已查明且该国有规定时适用外国法，查明失败或者该国无规定时适用中国法 | `lawAfterAscertainment` | `lawAfterAscertainment_useForeign`, `lawAfterAscertainment_unascertained`, `lawAfterAscertainment_noProvision`, `lawAfterAscertainment_iff`, `lawAfterAscertainment_source_not_article2` |
+| 第 51 条（主法源 `article51Text`）：所列旧法规定与本法不一致时，适用本法；一致时本条不触发，仅保留第 51 条之外已核定的原适用结果 `established`（旧法不可用时为 `none`） | `laterLawOverride`, `laterLawPriority` | `laterLawOverride_inconsistent`, `laterLawOverride_consistent`, `laterLawPriority_inconsistent`, `laterLawPriority_consistent`, `laterLawPriority_iff`, `laterLawPriority_consistent_external_this`, `laterLawPriority_consistent_external_controls`, `laterLawPriority_consistent_old_unavailable`, `laterLawPriority_inconsistent_old_unavailable` |
+
+上表共登记本模块 36 条公开定理（含 1 条法源绑定自检定理）。强制性规定的识别标准、社会公共利益损害、最密切联系、外国不同区域的划分、外国法的查明程序及第 51 条之外原适用结果的核定均留作外部事实与裁量，不由本模块判定。一致时本条不强制返回旧法标签：`laterLawPriority_consistent_external_this` 与 `laterLawPriority_consistent_external_controls` 显示结果随外部既定结果而定，`laterLawPriority_consistent_old_unavailable` 给出旧法不可用时保持 `none` 的对照。
+
+旧法不可用时的对照另见 `reports/outdated_references.json`：《民法通则》《继承法》已列入依《民法典》第 1260 条生成的废止法律清单，本法第 51 条的条文级待复核线索将在合入后由自动扫描（`scripts/scan_outdated_references.py`）同步写入，不据此正面认定旧法可用；模型在 `established = none` 时不补选旧法或本法，并仅把旧法是否仍可用留作外部核定。
+
+---
+
+## 涉外民事关系法律适用法第二章：民事主体的连结点（`CnLaw/Semantics/Procedural/ForeignRelated/PersonalStatus.lean`）
+
+模块 `CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus`，命名空间 `CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus`。
+
+依据 `corpus/foreign_related_civil_law.md` 第 11 至 18 条（2010-10-28 通过，2011-04-01 施行）。经常居所地、登记地、主营业地、行为地、信托财产所在地、仲裁机构所在地与仲裁地均为外部核定的法域输入。第 17、18 条未选择时的两个连结点是法律并列给出的候选，以集合表达，不设优先顺位。第 19、20 条已由 `CnLaw/Semantics/Procedural/ForeignRelated/Succession.lean` 覆盖，此处不重复。
+
+| 条款与边界 | 可执行定义 | 全称定理 |
+|---|---|---|
+| 第 11 条：自然人的民事权利能力适用经常居所地法 | `rightCapacityLaw` | `rightCapacityLaw_eq`, `rightCapacityLaw_some_iff`, `rightCapacityLaw_none_iff` |
+| 第 12 条：原则适用经常居所地法；依经常居所地法无能力、依行为地法有能力且不涉及婚姻家庭、继承的，适用行为地法 | `capacityLaw` | `capacityLaw_switch`, `capacityLaw_homeCapable`, `capacityLaw_actIncapable`, `capacityLaw_familyExcluded`, `capacityLaw_iff` |
+| 第 13 条：宣告失踪或者宣告死亡适用自然人经常居所地法 | `declarationLaw` | `declarationLaw_eq`, `declarationLaw_some_iff`, `declarationLaw_none_iff` |
+| 第 14 条：法人及其分支机构的事项适用登记地法；主营业地与登记地不一致时可以适用主营业地法；法人的经常居所地为主营业地 | `legalPersonLaw`, `legalPersonHabitual` | `legalPersonLaw_choice`, `legalPersonLaw_sameRegistered`, `legalPersonLaw_noChoice`, `legalPersonLaw_iff`, `legalPersonHabitual_eq`, `legalPersonHabitual_some_iff`, `legalPersonHabitual_none_iff` |
+| 第 15 条：人格权的内容适用权利人经常居所地法 | `personalityContentLaw` | `personalityContentLaw_eq`, `personalityContentLaw_some_iff`, `personalityContentLaw_none_iff` |
+| 第 16 条：代理适用代理行为地法；被代理人与代理人的民事关系适用代理关系发生地法；委托代理可以协议选择 | `agencyLaw`, `entrustedAgencyLaw` | `agencyLaw_internal`, `agencyLaw_external`, `agencyLaw_iff`, `entrustedAgencyLaw_choice`, `entrustedAgencyLaw_noChoice`, `entrustedAgencyLaw_some_iff` |
+| 第 17 条：信托先依当事人协议选择；未选择时信托财产所在地法与信托关系发生地法并列候选 | `trustCandidates` | `trustCandidates_chosen_eq`, `trustCandidates_none_eq`, `trustCandidates_chosen_mem_iff`, `trustCandidates_none_mem_iff`, `trustCandidates_chosen_length`, `trustCandidates_none_length` |
+| 第 18 条：仲裁协议先依当事人协议选择；未选择时仲裁机构所在地法与仲裁地法并列候选 | `arbitrationCandidates` | `arbitrationCandidates_chosen_eq`, `arbitrationCandidates_none_eq`, `arbitrationCandidates_chosen_mem_iff`, `arbitrationCandidates_none_mem_iff`, `arbitrationCandidates_chosen_length`, `arbitrationCandidates_none_length` |
+
+连结点是否成立由外部认定，条文本身未给识别标准的情形（最密切联系、弱者权益比较）属于冲突规范的结构，不列为缺陷。
+
+---
+
+## 涉外民事关系法律适用法第五至七章：物权、债权与知识产权（`CnLaw/Semantics/Procedural/ForeignRelated/PropertyAndObligations.lean`）
+
+模块 `CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations`，命名空间 `CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations`。
+
+依据 `corpus/foreign_related_civil_law.md` 第 36 至 50 条（2010-10-28 通过，2011-04-01 施行）。所有连结点（不动产所在地、动产所在地、运输目的地、权利实现地、质权设立地、当事人经常居所地、最密切联系地、工作地、用人单位主营业地、侵权行为地、被侵权人经常居所地、被请求保护地、法院地等）均为外部核定的法域。第 4、5、8、9 条的一般限制不在本模块重复；第 47 条涵盖不当得利与无因管理两类。第 45 条模型只输出候选法域清单：在通常分支给出被侵权人经常居所地法这一候选，在选择或未经营分支并列给出侵权人主营业地法与损害发生地法两个候选；模型与定理均未把并列候选中的任一法域实证为实际适用法，个案取舍（如有权机关的选法或进一步查明）仍留外部核定。
+
+| 条款与边界 | 可执行定义 | 全称定理 |
+|---|---|---|
+| 第 36 条：不动产物权适用不动产所在地法 | `immovablePropertyLaw` | `immovablePropertyLaw_eq`, `immovablePropertyLaw_some_iff`, `immovablePropertyLaw_none_iff` |
+| 第 37 条：动产物权先依协议选择，未选择时适用法律事实发生时动产所在地法 | `movablePropertyLaw` | `movablePropertyLaw_chosen`, `movablePropertyLaw_noChoice`, `movablePropertyLaw_none_iff`, `movablePropertyLaw_some_iff` |
+| 第 38 条：运输中动产物权变更先依协议选择，未选择时适用运输目的地法 | `transportedPropertyLaw` | `transportedPropertyLaw_chosen`, `transportedPropertyLaw_noChoice`, `transportedPropertyLaw_none_iff`, `transportedPropertyLaw_some_iff` |
+| 第 39 条：有价证券适用权利实现地法或其他最密切联系法，二者并列候选 | `securitiesCandidates` | `securitiesCandidates_mem_iff`, `securitiesCandidates_realization_mem`, `securitiesCandidates_closest_mem`, `securitiesCandidates_length` |
+| 第 40 条：权利质权适用质权设立地法 | `pledgeLaw` | `pledgeLaw_eq`, `pledgeLaw_some_iff`, `pledgeLaw_none_iff` |
+| 第 41 条：合同先依协议选择，未选择时特征履行方经常居所地法与其他最密切联系法并列候选 | `contractCandidates` | `contractCandidates_chosen_eq`, `contractCandidates_none_eq`, `contractCandidates_chosen_mem_iff`, `contractCandidates_none_mem_iff`, `contractCandidates_chosen_length`, `contractCandidates_none_length` |
+| 第 42 条：消费者合同适用消费者经常居所地法；消费者选择提供地法或经营者在消费者经常居所地未从事相关经营活动的，适用商品、服务提供地法 | `consumerContractLaw` | `consumerContractLaw_default`, `consumerContractLaw_consumerChose`, `consumerContractLaw_noBusiness`, `consumerContractLaw_iff`, `consumerContractLaw_noBusiness_beatsHabitual` |
+| 第 43 条：劳动合同适用劳动者工作地法；工作地难以确定的适用用人单位主营业地法；劳务派遣可以适用劳务派出地法。已确认派遣且决定适用派出地法时优先适用派出地法，该路径不以工作地可确定为前提；未作此决定的，工作地可确定时适用工作地法，难以确定时适用用人单位主营业地法。是否已确认派遣、是否决定适用派出地法以及工作地能否确定均为外部核定的输入 | `laborContractLaw` | `laborContractLaw_workplace`, `laborContractLaw_hardToDetermine`, `laborContractLaw_dispatch`, `laborContractLaw_dispatchHardToDetermine`, `laborContractLaw_dispatchNoChoice`, `laborContractLaw_iff` |
+| 第 44 条：侵权责任适用侵权行为地法，有共同经常居所地的适用共同经常居所地法；侵权行为发生后的协议选择优先 | `tortLaw` | `tortLaw_agreement`, `tortLaw_commonResidence`, `tortLaw_tortPlace`, `tortLaw_none_iff`, `tortLaw_some_iff` |
+| 第 45 条（**只产候选，不认定实际适用法**）：产品责任通常分支以被侵权人经常居所地法为唯一候选；被侵权人选择侵权人主营业地法、损害发生地法，或者侵权人在被侵权人经常居所地未从事相关经营活动的，输出侵权人主营业地法、损害发生地法两个并列候选，未在二者中择一作为实际适用法 | `productLiabilityCandidates` | `productLiabilityCandidates_default`, `productLiabilityCandidates_switch`, `productLiabilityCandidates_default_mem_iff`, `productLiabilityCandidates_switch_mem_iff`, `productLiabilityCandidates_default_length`, `productLiabilityCandidates_switch_length` |
+| 第 46 条：通过网络或者采用其他方式侵害人格权的，适用被侵权人经常居所地法 | `personalityTortLaw` | `personalityTortLaw_eq`, `personalityTortLaw_some_iff`, `personalityTortLaw_none_iff` |
+| 第 47 条：不当得利、无因管理先依协议选择，未选择时适用共同经常居所地法，无共同经常居所地的适用发生地法 | `unjustEnrichmentNegotiorumLaw` | `unjustEnrichmentNegotiorumLaw_chosen`, `unjustEnrichmentNegotiorumLaw_commonResidence`, `unjustEnrichmentNegotiorumLaw_occurrence`, `unjustEnrichmentNegotiorumLaw_none_iff`, `unjustEnrichmentNegotiorumLaw_some_iff` |
+| 第 48 条：知识产权的归属和内容适用被请求保护地法 | `ipOwnershipLaw` | `ipOwnershipLaw_eq`, `ipOwnershipLaw_some_iff`, `ipOwnershipLaw_none_iff` |
+| 第 49 条：知识产权转让和许可使用先依协议选择，未选择时转致本法合同规定（以第 41 条候选结果为接口） | `ipTransferCandidates` | `ipTransferCandidates_chosen_eq`, `ipTransferCandidates_none_eq`, `ipTransferCandidates_chosen_mem_iff`, `ipTransferCandidates_none_mem_iff`, `ipTransferCandidates_none_length` |
+| 第 50 条：知识产权侵权责任适用被请求保护地法；侵权行为发生后可以协议选择适用法院地法 | `ipInfringementLaw` | `ipInfringementLaw_protectedPlace`, `ipInfringementLaw_agreedForum`, `ipInfringementLaw_iff` |
+
+「履行义务最能体现该合同特征的一方」「最密切联系」「有利于保护被侵权人、消费者、劳动者的条件」均由外部认定；并列候选不勉强排序。第 49 条未选择时直接以第 41 条的候选列表为输入，避免复制合同规则。
+
+---
+
 ## 货运申报与随附文件义务（民法典第825、826条）
 
 ### 法源与版本

@@ -63,6 +63,7 @@ import CnLaw.Generated.CivilCommercial.ConsumerProtectionImpl
 import CnLaw.Generated.CivilCommercial.ConsumerProtectionLaw
 import CnLaw.Generated.CivilCommercial.EnterpriseBankruptcyLaw
 import CnLaw.Generated.CivilCommercial.FacialRecognitionRules
+import CnLaw.Generated.CivilCommercial.ForeignRelatedCivilLaw
 import CnLaw.Generated.CivilCommercial.InsuranceLawArticle56
 import CnLaw.Generated.CivilCommercial.InvestorSuitabilityMeasures
 import CnLaw.Generated.CivilCommercial.IpPunitiveInterp
@@ -2386,7 +2387,11 @@ import CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssis
 import CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses
 import CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ReviewTimeline
 import CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.TransferNotice
+import CnLaw.Semantics.Procedural.ForeignRelated.FamilyRelations
 import CnLaw.Semantics.Procedural.ForeignRelated.ForeignLawAscertainment
+import CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions
+import CnLaw.Semantics.Procedural.ForeignRelated.PersonalStatus
+import CnLaw.Semantics.Procedural.ForeignRelated.PropertyAndObligations
 import CnLaw.Semantics.Procedural.ForeignRelated.Succession
 import CnLaw.Semantics.Procedural.HainanFtp.CommercialMediation
 import CnLaw.Semantics.Procedural.HainanFtp.IntlCommercialArbitration
