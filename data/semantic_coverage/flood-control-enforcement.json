@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_05_028",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.protected_scope"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.unresolved_scope"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.dam_distinction"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.open_scope"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.trigger_exact"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.consequences_exact"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.fine_cutoff"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.obstruction_iff"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.obstruction_status"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.duty_branches"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.different_security_tests"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.ordinary_forum"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.excluded_forum"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.proposed_fine_status"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.basin_fine_iff"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.security_priority"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Enforcement",
+    "theorem": "CnLaw.Semantics.FloodControl.Enforcement.security_referrals"
+  }
+]
