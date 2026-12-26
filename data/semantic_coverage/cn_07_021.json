@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_07_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Inspection",
+    "theorem": "CnLaw.Semantics.BlackSoil.Inspection.joint_iff"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Inspection",
+    "theorem": "CnLaw.Semantics.BlackSoil.Inspection.joint_excluded"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Inspection",
+    "theorem": "CnLaw.Semantics.BlackSoil.Inspection.order_iff"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Inspection",
+    "theorem": "CnLaw.Semantics.BlackSoil.Inspection.order_excluded"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Inspection",
+    "theorem": "CnLaw.Semantics.BlackSoil.Inspection.joint_to_order"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Inspection",
+    "theorem": "CnLaw.Semantics.BlackSoil.Inspection.follow_up_cases"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Inspection",
+    "theorem": "CnLaw.Semantics.BlackSoil.Inspection.fine_status"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Inspection",
+    "theorem": "CnLaw.Semantics.BlackSoil.Inspection.fine_iff"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Inspection",
+    "theorem": "CnLaw.Semantics.BlackSoil.Inspection.disputed_order"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Inspection",
+    "theorem": "CnLaw.Semantics.BlackSoil.Inspection.amount_cases"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Inspection",
+    "theorem": "CnLaw.Semantics.BlackSoil.Inspection.endpoints"
+  }
+]
