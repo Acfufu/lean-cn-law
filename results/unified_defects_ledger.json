@@ -11,35 +11,35 @@
     }
   },
   "summary": {
-    "total_deduplicated": 953,
+    "total_deduplicated": 956,
     "confirmed_total": 16,
     "confirmed_by_taxonomy": {
       "legislativeDefect": 4,
       "interpretiveGap": 7,
       "constructiveLeave": 5
     },
-    "candidate_to_review_total": 937,
-    "candidate_with_lean_proof": 727,
+    "candidate_to_review_total": 940,
+    "candidate_with_lean_proof": 730,
     "candidate_doctrinal_only": 210,
-    "total_with_lean_proof": 743,
-    "review_progress_pct": 1.68,
+    "total_with_lean_proof": 746,
+    "review_progress_pct": 1.67,
     "raw_channel_counts": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 36,
       "national_static_300": 137,
-      "deep_semantics_exposed": 274,
+      "deep_semantics_exposed": 278,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
-    "raw_total_before_dedup": 1037,
-    "deduplicated_merged_count": 84,
+    "raw_total_before_dedup": 1041,
+    "deduplicated_merged_count": 85,
     "channel_dedup_presence": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 32,
       "national_static_300": 134,
-      "deep_semantics_exposed": 268,
+      "deep_semantics_exposed": 272,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
@@ -49,8 +49,8 @@
     "admin_regs_z3_proved_raw": 95,
     "ji_static_proved_raw": 71,
     "ji_static_mechanical_raw": 9,
-    "deep_semantics_exposed_scanned": 274,
-    "deep_semantics_exposed_new_unique": 237
+    "deep_semantics_exposed_scanned": 278,
+    "deep_semantics_exposed_new_unique": 240
   },
   "by_department": [
     {
@@ -95,10 +95,10 @@
       "slug": "administrative",
       "issue_number": 444,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
-      "total": 205,
+      "total": 206,
       "confirmed": 0,
-      "candidate_to_review": 205,
-      "candidate_with_lean_proof": 159,
+      "candidate_to_review": 206,
+      "candidate_with_lean_proof": 160,
       "candidate_doctrinal_only": 46
     },
     {
@@ -131,10 +131,10 @@
       "slug": "ecological-environment",
       "issue_number": 447,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
-      "total": 92,
+      "total": 94,
       "confirmed": 0,
-      "candidate_to_review": 92,
-      "candidate_with_lean_proof": 67,
+      "candidate_to_review": 94,
+      "candidate_with_lean_proof": 69,
       "candidate_doctrinal_only": 25
     },
     {
@@ -16672,6 +16672,51 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/Reservists/Service.lean"
     },
     {
+      "id": "deep_semantics_exposed:9794be96ca7b",
+      "primary_id": "9794be96ca7b",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "预备役人员法",
+      "articles": [
+        36
+      ],
+      "citation_zh": "《预备役人员法》第36条",
+      "department": "行政法",
+      "department_en": "Administrative Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "《预备役人员法》第36条存在经多解释内核（DisagreeOn）证成的不同法定读法分歧",
+      "summary_zh": "《预备役人员法》第36条存在经多解释内核（DisagreeOn）证成的不同法定读法分歧。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Administrative/Reservists/CallUp.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Administrative/Reservists/CallUp.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Reservists.CallUp.report_readings"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "9794be96ca7b"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E9%A2%84%E5%A4%87%E5%BD%B9%E4%BA%BA%E5%91%98%E6%B3%95%E3%80%8B%E7%AC%AC36%E6%9D%A1%20%289794be96ca7b%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/Reservists/CallUp.lean"
+    },
+    {
       "id": "national_semantic_300:07df4dd3fec5",
       "primary_id": "07df4dd3fec5",
       "review_bucket": "candidate_to_review",
@@ -26325,6 +26370,52 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Generated/JudicialInterpAudit.lean"
     },
     {
+      "id": "deep_semantics_exposed:9bbf7e383145",
+      "primary_id": "9bbf7e383145",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "森林法",
+      "articles": [
+        61,
+        79
+      ],
+      "citation_zh": "《森林法》第61条、第79条",
+      "department": "生态环境法",
+      "department_en": "Ecological & Environmental Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "《森林法》第61条、第79条存在形式化证成的规则冲突或数值边界问题",
+      "summary_zh": "《森林法》第61条、第79条存在形式化证成的规则冲突或数值边界问题。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Ecology/ForestLaw/Renewal.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Ecology/ForestLaw/Renewal.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Ecology.ForestLaw.Renewal.readings_diverge"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "9bbf7e383145"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%A3%AE%E6%9E%97%E6%B3%95%E3%80%8B%E7%AC%AC61%E6%9D%A1%E3%80%81%E7%AC%AC79%E6%9D%A1%20%289bbf7e383145%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Ecology/ForestLaw/Renewal.lean"
+    },
+    {
       "id": "national_static_300:a2fe59789074",
       "primary_id": "a2fe59789074",
       "review_bucket": "candidate_to_review",
@@ -26907,26 +26998,33 @@
       "quote": "违反本法第九条第三款、第十一条、第十二条规定，造成海洋环境污染损害或者作业区域内文物、铺设物等损害的，由国务院海洋主管部门责令停止违法行为，处五十万元以上一百万元以下的罚款；构成犯罪的，依法追究刑事责任。",
       "official_url": "",
       "has_lean_proof": true,
-      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "lean_file": "CnLaw/Semantics/Ecology/DeepSeabed/PermitAndLiability.lean",
       "lean_files": [
+        "CnLaw/Semantics/Ecology/DeepSeabed/PermitAndLiability.lean",
         "CnLaw/Findings/NationalAudit/Ecological.lean"
       ],
       "lean_theorems": [
-        "CnLaw.Findings.NationalAudit.Ecological.deepSea_art11_art26_no_damage_breach_unpenalized"
+        "CnLaw.Findings.NationalAudit.Ecological.deepSea_art11_art26_no_damage_breach_unpenalized",
+        "CnLaw.Semantics.DeepSeabed.termination_disagreement"
       ],
       "source_channels": [
-        "national_semantic_300"
+        "national_semantic_300",
+        "deep_semantics_exposed"
       ],
       "source_ids": [
         {
           "channel": "national_semantic_300",
           "id": "bbc3eb2d43ea"
+        },
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "71765a2cb1ef"
         }
       ],
       "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B7%B1%E6%B5%B7%E6%B5%B7%E5%BA%95%E5%8C%BA%E5%9F%9F%E8%B5%84%E6%BA%90%E5%8B%98%E6%8E%A2%E5%BC%80%E5%8F%91%E6%B3%95%E3%80%8B%E7%AC%AC11%E6%9D%A1%E3%80%81%E7%AC%AC26%E6%9D%A1%20%28bbc3eb2d43ea%29",
-      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Ecological.lean"
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Ecology/DeepSeabed/PermitAndLiability.lean"
     },
     {
       "id": "deep_semantics_exposed:2eb85d50c618",
@@ -27824,6 +27922,51 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E8%8D%89%E5%8E%9F%E6%B3%95%E3%80%8B%E7%AC%AC69%E6%9D%A1%20%28a9c42e810ddf%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Ecological.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:7bac22a5b071",
+      "primary_id": "7bac22a5b071",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "草原法",
+      "articles": [
+        70
+      ],
+      "citation_zh": "《草原法》第70条",
+      "department": "生态环境法",
+      "department_en": "Ecological & Environmental Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "《草原法》第70条存在经多解释内核（DisagreeOn）证成的不同法定读法分歧",
+      "summary_zh": "《草原法》第70条存在经多解释内核（DisagreeOn）证成的不同法定读法分歧。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Ecology/Grassland/OffRoad.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Ecology/Grassland/OffRoad.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Ecology.Grassland.OffRoad.modifier_scope"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "7bac22a5b071"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E8%8D%89%E5%8E%9F%E6%B3%95%E3%80%8B%E7%AC%AC70%E6%9D%A1%20%287bac22a5b071%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Ecology/Grassland/OffRoad.lean"
     },
     {
       "id": "deep_semantics_exposed:cbb228f5a949",
