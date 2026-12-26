@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Social.OccupationalDisease.Diagnosis
 import CnLaw.Semantics.Social.OccupationalDisease.PreventionDiagnosis
+import CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods
 import CnLawNational.N.Social.S015
 import CnLawNational.S.Social.S015
 
@@ -126,6 +127,28 @@ def NormSemanticsPilot.snapshot_cn_06_015 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_06_015","2018-12-29",48,0,"2","卫生行政部门应当自接到申请之日起三十日内对存在异议的资料或者工作场所职业病危害因素情况作出判定；"],"owners":["CnLaw.Semantics.Social.OccupationalDisease.Diagnosis"],"spans":[[0,48]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_06_015","2018-12-29",48,0,"2","有关部门应当配合。"],"owners":["CnLaw.Semantics.Social.OccupationalDisease.Diagnosis"],"spans":[[0,9]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_015","2018-12-29",49,0,"1","可以向当地的劳动人事争议仲裁委员会申请仲裁"],"owners":["CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods"],"spans":[[0,21]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_015","2018-12-29",49,0,"1","接到申请的劳动人事争议仲裁委员会应当受理，并在三十日内作出裁决。"],"owners":["CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods"],"spans":[[0,32]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_015","2018-12-29",49,0,"1","职业病诊断、鉴定过程中，在确认劳动者职业史、职业病危害接触史时，当事人对劳动关系、工种、工作岗位或者在岗时间有争议的，可以向当地的劳动人事争议仲裁委员会申请仲裁；接到申请的劳动人事争议仲裁委员会应当受理，并在三十日内作出裁决。"],"owners":["CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods"],"spans":[[0,113]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_015","2018-12-29",49,0,"2","仲裁庭应当要求用人单位在指定期限内提供"],"owners":["CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods"],"spans":[[0,19]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_015","2018-12-29",49,0,"2","当事人在仲裁过程中对自己提出的主张，有责任提供证据。"],"owners":["CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods"],"spans":[[0,26]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_015","2018-12-29",49,0,"2","当事人在仲裁过程中对自己提出的主张，有责任提供证据。劳动者无法提供由用人单位掌握管理的与仲裁主张有关的证据的，仲裁庭应当要求用人单位在指定期限内提供；用人单位在指定期限内不提供的，应当承担不利后果。"],"owners":["CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods"],"spans":[[0,99]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_015","2018-12-29",49,0,"2","用人单位在指定期限内不提供的，应当承担不利后果。"],"owners":["CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods"],"spans":[[0,24]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_015","2018-12-29",49,0,"3","劳动者对仲裁裁决不服的，可以依法向人民法院提起诉讼。"],"owners":["CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods"],"spans":[[0,26]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_015","2018-12-29",49,0,"4","用人单位对仲裁裁决不服的，可以在职业病诊断、鉴定程序结束之日起十五日内依法向人民法院提起诉讼"],"owners":["CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods"],"spans":[[0,46]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_015","2018-12-29",49,0,"4","用人单位对仲裁裁决不服的，可以在职业病诊断、鉴定程序结束之日起十五日内依法向人民法院提起诉讼；诉讼期间，劳动者的治疗费用按照职业病待遇规定的途径支付。"],"owners":["CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods"],"spans":[[0,75]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_06_015","2018-12-29",49,0,"4","诉讼期间，劳动者的治疗费用按照职业病待遇规定的途径支付。"],"owners":["CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods"],"spans":[[0,28]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_06_015","2018-12-29",52,0,"1","当事人对职业病诊断有异议的，可以向作出诊断的医疗卫生机构所在地地方人民政府卫生行政部门申请鉴定。"],"owners":["CnLaw.Semantics.Social.OccupationalDisease.Diagnosis","CnLaw.Semantics.Social.OccupationalDisease.PreventionDiagnosis"],"spans":[[0,48]],"unmappedClauses":[]}
 
@@ -701,4 +724,68 @@ def NormSemanticsPilot.snapshot_cn_06_015 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.OccupationalDisease.art43p2IntroNorm
     CnLaw.Semantics.OccupationalDisease.art43p2IntroNormProjection
+    NormSemanticsPilot.snapshot_cn_06_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods","key":["cn_06_015","2018-12-29",49,0,"4","用人单位对仲裁裁决不服的，可以在职业病诊断、鉴定程序结束之日起十五日内依法向人民法院提起诉讼","List CnLaw.Semantics.OccupationalDiseaseProcedure.Art49NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p4SueNorm
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p4SueNormProjection
+    NormSemanticsPilot.snapshot_cn_06_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods","key":["cn_06_015","2018-12-29",49,0,"4","诉讼期间，劳动者的治疗费用按照职业病待遇规定的途径支付。","List CnLaw.Semantics.OccupationalDiseaseProcedure.Art49NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p4CostNorm
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p4CostNormProjection
+    NormSemanticsPilot.snapshot_cn_06_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods","key":["cn_06_015","2018-12-29",49,0,"3","劳动者对仲裁裁决不服的，可以依法向人民法院提起诉讼。","List CnLaw.Semantics.OccupationalDiseaseProcedure.Art49NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p3Norm
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p3NormProjection
+    NormSemanticsPilot.snapshot_cn_06_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods","key":["cn_06_015","2018-12-29",49,0,"2","用人单位在指定期限内不提供的，应当承担不利后果。","List CnLaw.Semantics.OccupationalDiseaseProcedure.Art49NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p2AdverseNorm
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p2AdverseNormProjection
+    NormSemanticsPilot.snapshot_cn_06_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods","key":["cn_06_015","2018-12-29",49,0,"1","可以向当地的劳动人事争议仲裁委员会申请仲裁","List CnLaw.Semantics.OccupationalDiseaseProcedure.Art49NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p1ApplyNorm
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p1ApplyNormProjection
+    NormSemanticsPilot.snapshot_cn_06_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods","key":["cn_06_015","2018-12-29",49,0,"2","仲裁庭应当要求用人单位在指定期限内提供","List CnLaw.Semantics.OccupationalDiseaseProcedure.Art49NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p2OrderEvidenceNorm
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p2OrderEvidenceNormProjection
+    NormSemanticsPilot.snapshot_cn_06_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods","key":["cn_06_015","2018-12-29",49,0,"1","接到申请的劳动人事争议仲裁委员会应当受理，并在三十日内作出裁决。","List CnLaw.Semantics.OccupationalDiseaseProcedure.Art49NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p1AwardNorm
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p1AwardNormProjection
+    NormSemanticsPilot.snapshot_cn_06_015)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods","key":["cn_06_015","2018-12-29",49,0,"2","当事人在仲裁过程中对自己提出的主张，有责任提供证据。","List CnLaw.Semantics.OccupationalDiseaseProcedure.Art49NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p2BurdenNorm
+    CnLaw.Semantics.OccupationalDiseaseProcedure.art49p2BurdenNormProjection
     NormSemanticsPilot.snapshot_cn_06_015)
