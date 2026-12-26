@@ -45284,10 +45284,12 @@ python3 -B scripts/normverify_scaffold.py diagnose --law-id cn_05_005 --articles
 
 | 条款 | 核验问题 | 公开定理 |
 | --- | --- | --- |
-| 第12条第1款 | 实名未满14周岁或非实名不足1.5米须随同成年人。需坐火车通勤上学的学生、企业同意途中监护的儿童各自例外。例外待查时保留未定。 | `escort_iff`、`either_exception`、`commuter_discount`、`pending_exception` |
-| 第12条第2、3款 | 实名6周岁起优惠，14周岁起全价。非实名恰好1.2米优惠，达到1.5米全价。两种身高读法只在两端之间有差异。 | `age_bands`、`height_bands`、`readings_differ_iff`、`open_interval`、`paid_bands` |
-| 第12条第2至4款 | 实名未满6周岁或非实名未达1.2米，由持票成人携带且不单独占席，每名成人可免一人。超额或另占席须购优惠票。已知一名成人带两名不占席和一名独占席儿童，用足名额后免一人、优惠两人。 | `free_iff`、`free_escort`、`low_discount_iff`、`no_carrier`、`per_adult`、`extra_seat`、`party_count`、`party_free_sum` |
-| 第12条第4款 | 优惠票须与同行成人票车次、席别相同，到站可早可同。无可比成人票时未定。 | `comparison_iff`、`no_comparator` |
+| 第12条第1款 | 实名未满14周岁或非实名不足1.5米须随同成年人。需坐火车通勤上学的学生、企业同意途中监护的儿童各自例外。低于相应年龄或身高门槛，两个例外均未证实且至少一个待查时，随行义务未定。 | `escort_iff`、`either_exception`、`commuter_discount`、`pending_exception`、`escort_result` |
+| 第12条第2、3款 | 实名6周岁起优惠，14周岁起全价。非实名恰好1.2米优惠，达到1.5米全价。两种身高读法只在两端之间有差异。 | `age_bands`、`height_bands`、`readings_differ_iff`、`open_interval`、`candidate_difference_iff`、`paid_bands` |
+| 第12条第1至3款 | 固定儿童和携带事实，只有全价档在通勤上学和企业途中监护的全部九种事实组合下都排除随行义务。 | `full_iff_no_escort_for_all` |
+| 第12条第2至4款 | 实名未满6周岁或非实名未达1.2米，由持票成人携带且不单独占席，每名成人可免一人。超额或另占席须购优惠票。无持票成人携带时，这一档的票种待核。 | `free_iff`、`free_escort`、`low_discount_iff`、`no_carrier`、`low_ticket_status`、`ticket_result` |
+| 第12条第2至4款 | 按已知的携带关系逐组计数。一名成人带两名不单独占席和一名单独占席的低龄或低身高儿童，用足名额后免一人、优惠两人。 | `per_adult`、`extra_seat`、`party_count`、`party_free_sum`、`allocation_totals`、`party_totals` |
+| 第12条第4款 | 优惠票须与同行成人票车次、席别相同，到站可早可同。无可比成人票时未定。 | `comparison_iff`、`no_comparator`、`comparison_on_route`、`comparison_beyond`、`comparison_result` |
 | 第13条 | 实际免费携带时旅客提前告知，企业出具乘车凭证。实名另须在检票和乘车时提供有效身份证件。分列四项义务，未判断履行及违反后果。 | `procedure_split` |
 
 ### 免费人数怎样计算
@@ -45296,9 +45298,19 @@ python3 -B scripts/normverify_scaffold.py diagnose --law-id cn_05_005 --articles
 
 空表只计零组。携带关系或占席情况未知时不能填零，不能据此合计推定事实待查儿童的票种或实际免费人数。
 
+### 无须随行能推出全价票吗？
+
+`full_iff_no_escort_for_all` 比较同一名儿童在同一实名制条件下的票种和随行义务。固定年龄、身高和携带事实，只有全价档能在通勤上学、企业途中监护两项事实的九种组合中都排除随行义务。如果仅在本案成立一项例外，票种还要单独判断。例如，实行实名制时，通勤上学的十岁学生可免于随行，仍须买儿童优惠票。
+
+### 分组后为什么要买五张优惠票
+
+三名持票成人分别携带两名不单独占席、两名单独占席、三名不单独占席的低档儿童。用足各自名额，三组分别有 1、0、1 人可免，另有 1、2、2 人应买优惠票。第二人所带的两个孩子都单独占席。携带关系不变时，该组未用的名额不增加其他组的可免人数。
+
+`party_totals` 从每组人数分别求和，可免人数是有不单独占席儿童的组数。优惠人数等于各组不单独占席的超额人数加上全部单独占席者。两个总数都在规则的实际输出中核对。
+
 ### 待法学复核
 
-- 第12条第3款写作“身高1.2米且不足1.5米”。本专题暂按相邻分档连续计算（`heightCandidate true`），1.3米适用优惠票。严格相等读法（`heightCandidate false`）仅作文义对照，按此读法1.3米的票种未定，随行门槛仍可判断。两者均标为 `unverified`。定理 `candidate_difference_iff` 刻画只有区间读法能直接确定优惠档的全部身高范围。请复核有无明确区间下限的配套依据。这是解释疑点候选（`interpretiveGap`），未认定立法缺陷。
+- 第12条第3款写作“身高1.2米且不足1.5米”。本专题暂按相邻分档连续计算（`heightCandidate true`），1.3米适用优惠票。严格相等读法（`heightCandidate false`）仅作文义对照，按此读法1.3米的票种未定，随行门槛仍可判断。两种解释均待法学复核。定理 `candidate_difference_iff` 刻画只有区间读法能直接确定优惠档的全部身高范围。还需核对有无明确区间下限的配套依据。此处只提出解释疑问，尚未认定立法缺陷。
 - 随行例外本身不改变票种。未达到免费携带年龄或身高上限但没有持票成人携带时，具体票种留待核实。按已确定的携带关系逐名计数，不指定谁使用名额，也不决定能否重新分配。
 - 未纳入企业自行规定的年龄核定日、服务条件、补票或加收。实名制适用范围另见[铁路旅客车票实名制管理办法](https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221125_3714804.html)。
 

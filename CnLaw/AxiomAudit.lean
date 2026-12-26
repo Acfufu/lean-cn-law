@@ -38231,16 +38231,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.ProductQuality.Remedies.years_boundary
 -- CnLaw.Semantics.Economic.Railway.ChildTickets
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.age_bands
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.allocation_totals
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.candidate_difference_iff
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.commuter_discount
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.comparison_beyond
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.comparison_iff
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.comparison_on_route
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.comparison_result
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.either_exception
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.escort_iff
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.escort_result
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.extra_seat
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.free_escort
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.free_iff
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.full_iff_no_escort_for_all
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.height_bands
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.low_discount_iff
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.low_ticket_status
@@ -38250,10 +38254,12 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.paid_bands
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.party_count
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.party_free_sum
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.party_totals
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.pending_exception
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.per_adult
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.procedure_split
 #print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.readings_differ_iff
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.ticket_result
 -- CnLaw.Semantics.Economic.Railway.Delivery
 #print axioms CnLaw.Semantics.Economic.Railway.Delivery.announcement_iff
 #print axioms CnLaw.Semantics.Economic.Railway.Delivery.arrival_boundary
