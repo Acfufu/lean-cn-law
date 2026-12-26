@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_025",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.protection_status"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.rebuild_iff"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.thresholds"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.calendar_status"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.invalid_period"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.missing_period"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "114",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.fine_cap_iff"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "114",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.damage_status"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "114",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.omission"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.referral_status"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.higher_controls"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.consent_only"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.manager_fine_iff"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.overdue_without_approval"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.enforcement_status"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.Sports.Facilities",
+    "theorem": "CnLaw.Semantics.Sports.Facilities.confiscation_split_iff"
+  }
+]
