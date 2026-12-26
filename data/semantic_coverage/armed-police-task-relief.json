@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_053",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.service_criteria"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.service_property_irrelevant"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.duty_criteria"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.protection_criteria"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.helper_criteria"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.helper_exclusion"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.property_boundary"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.pending_duty_with_protected_assistance"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.duty_before_assistance"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.unrelated_disability_and_pending_property"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.disability_suffices_despite_pending_property"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.property_only_with_pending_identity"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.loss_exclusion"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.service_exclusion"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.duty_exclusion"
+  },
+  {
+    "law_id": "cn_04_053",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.ArmedPolice.TaskRelief",
+    "theorem": "CnLaw.Semantics.ArmedPolice.TaskRelief.protection_exclusion"
+  }
+]
