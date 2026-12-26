@@ -4880,29 +4880,60 @@ def _independent_converged_head(
     return _independent_audit_state(node, author, high_impact_needed=high_impact_needed)[0]
 
 
+_REQUIRED_CHECKS: frozenset[str] = frozenset({"verify", "verify-national"})
+
+
+def _extract_unambiguous_required_checks(
+    context_nodes: list[dict[str, Any]],
+) -> dict[str, dict[str, Any]] | None:
+    """Return the single completed record per required check, or None if missing or ambiguous."""
+    by_name: dict[str, dict[str, Any]] = {}
+    for node in context_nodes:
+        if not isinstance(node, dict):
+            continue
+        name = node.get("name")
+        if name not in _REQUIRED_CHECKS:
+            continue
+        if name in by_name:
+            # Duplicate same-name required checks (e.g. SUCCESS + SKIPPED/NEUTRAL or duplicate
+            # SUCCESS without unambiguous workflow/attempt resolution) must stay ambiguous.
+            return None
+        by_name[name] = node
+    if set(by_name) != _REQUIRED_CHECKS:
+        return None
+    if not all(
+        run.get("status") == "COMPLETED"
+        and isinstance(run.get("conclusion"), str)
+        and bool(run["conclusion"])
+        for run in by_name.values()
+    ):
+        return None
+    return by_name
+
+
+def _required_checks_passed(context_nodes: list[dict[str, Any]]) -> bool:
+    """Only classify one settled, unambiguous SUCCESS per required check."""
+    runs = _extract_unambiguous_required_checks(context_nodes)
+    return runs is not None and all(run.get("conclusion") == "SUCCESS" for run in runs.values())
+
+
 def _required_checks_failed(context_nodes: list[dict[str, Any]]) -> bool:
-    """Only classify one settled, unambiguous result per required check."""
-    required = {"verify", "verify-national"}
-    runs = [c for c in context_nodes if c.get("name") in required]
-    if len(runs) != len(required) or {c["name"] for c in runs} != required:
+    """Only classify one settled, unambiguous failure across required checks."""
+    runs = _extract_unambiguous_required_checks(context_nodes)
+    if runs is None:
         return False
     failures = {"FAILURE", "TIMED_OUT"}
-    outcomes = {c.get("conclusion") for c in runs}
-    return (
-        all(c.get("status") == "COMPLETED" for c in runs)
-        and outcomes <= failures | {"SUCCESS"}
-        and bool(outcomes & failures)
-    )
+    outcomes = {run.get("conclusion") for run in runs.values()}
+    return outcomes <= failures | {"SUCCESS"} and bool(outcomes & failures)
 
 
 def _extract_ci_failed_at(context_nodes: list[dict[str, Any]]) -> str | None:
     """Return the settled completion timestamp of a confirmed required-check failure, or None."""
-    required = {"verify", "verify-national"}
-    runs = [c for c in context_nodes if c.get("name") in required]
-    if len(runs) != len(required) or {c["name"] for c in runs} != required:
+    runs = _extract_unambiguous_required_checks(context_nodes)
+    if runs is None:
         return None
     completed_times: list[datetime] = []
-    for run in runs:
+    for run in runs.values():
         dt = _parse_iso_dt(run.get("completedAt"))
         if dt is None or dt.tzinfo is None:
             return None
@@ -4944,14 +4975,21 @@ def _review_metadata(
     # Only a current commit can supply CI evidence, including an explicit null rollup.
     rollup_present = commit_matches_head and "statusCheckRollup" in commit_obj
     rollup = commit_obj.get("statusCheckRollup") if rollup_present else None
-    contexts = (rollup or {}).get("contexts", {}) if isinstance(rollup, dict) else {}
-    context_nodes = [c for c in contexts.get("nodes", []) if isinstance(c, dict)]
-    checks = {
-        c["name"] for c in context_nodes
-        if c.get("status") == "COMPLETED" and c.get("conclusion") == "SUCCESS" and "name" in c
-    }
-    complete = isinstance(rollup, dict) and (contexts.get("pageInfo") or {}).get("hasNextPage") is False
-    passed = complete and {"verify", "verify-national"} <= checks and rollup.get("state") == "SUCCESS"
+    contexts = rollup.get("contexts") if isinstance(rollup, dict) else None
+    raw_nodes = contexts.get("nodes") if isinstance(contexts, dict) else None
+    nodes_valid = isinstance(raw_nodes, list) and all(isinstance(c, dict) for c in raw_nodes)
+    context_nodes = (
+        raw_nodes
+        if nodes_valid
+        else ([c for c in raw_nodes if isinstance(c, dict)] if isinstance(raw_nodes, list) else [])
+    )
+    page_info = contexts.get("pageInfo") if isinstance(contexts, dict) else None
+    complete = (
+        isinstance(rollup, dict)
+        and nodes_valid
+        and isinstance(page_info, dict)
+        and page_info.get("hasNextPage") is False
+    )
 
     has_action_required = isinstance(rollup, dict) and (
         rollup.get("state") == "ACTION_REQUIRED"
@@ -4962,23 +5000,20 @@ def _review_metadata(
     )
     if has_action_required:
         checks_detail = "ACTION_REQUIRED"
-    elif passed:
+    elif complete and rollup.get("state") == "SUCCESS" and _required_checks_passed(context_nodes):
         checks_detail = "SUCCESS"
     elif complete and rollup.get("state") == "FAILURE" and _required_checks_failed(context_nodes):
         checks_detail = "FAILURE"
     elif rollup_present and (
         rollup is None
-        or (
-            isinstance(rollup, dict)
-            and not context_nodes
-            and contexts.get("pageInfo", {}).get("hasNextPage") is False
-        )
+        or (complete and not context_nodes)
     ):
         checks_detail = "MISSING"
     elif rollup_present and isinstance(rollup, dict):
         checks_detail = "OTHER"
     else:
         checks_detail = "UNKNOWN"
+    passed = checks_detail == "SUCCESS"
 
     changes_requested = node["reviewDecision"] == "CHANGES_REQUESTED" or any(
         r["state"] == "CHANGES_REQUESTED" for r in opinions

@@ -60,6 +60,18 @@ class ReviewEvidenceTests(unittest.TestCase):
         self.assertEqual(meta["checks"], "SUCCESS")
         self.assertEqual(rsi.review_stage(meta), "Independent audit converged")
 
+    def test_duplicate_same_name_required_checks_block_converged_review_stage(self):
+        for name in ("verify", "verify-national"):
+            for extra_conclusion in ("SKIPPED", "NEUTRAL", "SUCCESS"):
+                with self.subTest(name=name, extra_conclusion=extra_conclusion):
+                    node = self.node(self.review())
+                    nodes = node["commits"]["nodes"][0]["commit"]["statusCheckRollup"]["contexts"]["nodes"]
+                    nodes.append({"name": name, "status": "COMPLETED", "conclusion": extra_conclusion})
+                    meta = rsi._review_metadata(node)
+                    self.assertEqual(meta["checks"], "RECHECK")
+                    self.assertEqual(meta["checks_detail"], "OTHER")
+                    self.assertEqual(rsi.review_stage(meta), "Check CI")
+
     def test_stale_action_required_or_missing_checks_not_current_fork_evidence(self):
         for mode in ("ACTION_REQUIRED", "MISSING"):
             node = self.node(self.review())

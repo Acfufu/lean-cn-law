@@ -2666,6 +2666,68 @@ class RSIGitHubRetryAndBotFilterTests(unittest.TestCase):
                     expected = "UNKNOWN"
                 self.assertEqual(meta["checks_detail"], "ACTION_REQUIRED" if case == "approval" else expected)
 
+    def test_required_success_needs_unambiguous_current_head_checks(self) -> None:
+        # Clean single completed SUCCESS per required check passes, even with duplicate optional checks.
+        _, clean = self._review_node()
+        clean["commits"]["nodes"][0]["commit"]["statusCheckRollup"]["contexts"]["nodes"].extend(
+            [
+                {"name": "optional", "status": "COMPLETED", "conclusion": "SUCCESS"},
+                {"name": "optional", "status": "COMPLETED", "conclusion": "SKIPPED"},
+            ]
+        )
+        clean_meta = rsi._review_metadata(clean)
+        self.assertEqual(clean_meta["checks"], "SUCCESS")
+        self.assertEqual(clean_meta["checks_detail"], "SUCCESS")
+        self.assertEqual(rsi.review_stage(clean_meta), "Independent review")
+
+        # Duplicate or ambiguous required checks must NEVER classify as SUCCESS or advance review_stage.
+        duplicate_cases = (
+            ("verify", {"name": "verify", "status": "COMPLETED", "conclusion": "SKIPPED"}),
+            ("verify", {"name": "verify", "status": "COMPLETED", "conclusion": "NEUTRAL"}),
+            ("verify", {"name": "verify", "status": "COMPLETED", "conclusion": "SUCCESS"}),
+            ("verify", {"name": "verify", "status": "IN_PROGRESS", "conclusion": None}),
+            ("verify", {"name": "verify", "status": "QUEUED", "conclusion": None}),
+            ("verify", {"name": "verify", "status": "COMPLETED", "conclusion": "FAILURE"}),
+            ("verify-national", {"name": "verify-national", "status": "COMPLETED", "conclusion": "SKIPPED"}),
+            ("verify-national", {"name": "verify-national", "status": "COMPLETED", "conclusion": "NEUTRAL"}),
+            ("verify-national", {"name": "verify-national", "status": "COMPLETED", "conclusion": "SUCCESS"}),
+        )
+        for target_name, extra in duplicate_cases:
+            with self.subTest(target=target_name, extra=extra):
+                _, node = self._review_node()
+                contexts = node["commits"]["nodes"][0]["commit"]["statusCheckRollup"]["contexts"]
+                contexts["nodes"].append(extra)
+                self.assertIsNone(rsi._extract_unambiguous_required_checks(contexts["nodes"]))
+                self.assertFalse(rsi._required_checks_passed(contexts["nodes"]))
+                self.assertFalse(rsi._required_checks_failed(contexts["nodes"]))
+                meta = rsi._review_metadata(node)
+                self.assertEqual(meta["checks"], "RECHECK")
+                self.assertEqual(meta["checks_detail"], "OTHER")
+                self.assertEqual(rsi.review_stage(meta), "Check CI")
+
+        # Non-duplicate malformed/incomplete/non-success/action-required cases also fail closed.
+        for case in ("missing", "skipped", "neutral", "truncated", "null_node", "optional_action_required"):
+            with self.subTest(case=case):
+                _, node = self._review_node()
+                contexts = node["commits"]["nodes"][0]["commit"]["statusCheckRollup"]["contexts"]
+                if case == "missing":
+                    contexts["nodes"].pop()
+                elif case == "skipped":
+                    contexts["nodes"][0]["conclusion"] = "SKIPPED"
+                elif case == "neutral":
+                    contexts["nodes"][1]["conclusion"] = "NEUTRAL"
+                elif case == "truncated":
+                    contexts["pageInfo"]["hasNextPage"] = True
+                elif case == "null_node":
+                    contexts["nodes"].append(None)
+                elif case == "optional_action_required":
+                    contexts["nodes"].append({"name": "optional", "status": "COMPLETED", "conclusion": "ACTION_REQUIRED"})
+                meta = rsi._review_metadata(node)
+                self.assertEqual(meta["checks"], "RECHECK")
+                expected = "ACTION_REQUIRED" if case == "optional_action_required" else "OTHER"
+                self.assertEqual(meta["checks_detail"], expected)
+                self.assertEqual(rsi.review_stage(meta), "Check CI")
+
     def test_ignored_bot_reviews_are_excluded_from_human_review_statistics(self) -> None:
         head, _ = self._review_node()
         audit_body = (

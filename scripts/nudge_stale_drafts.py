@@ -74,12 +74,7 @@ BOT_LOGINS: frozenset[str] = frozenset(
     }
 )
 
-OPEN_PRS_QUERY = """
-query($owner: String!, $name: String!, $cursor: String) {
-  repository(owner: $owner, name: $name) {
-    pullRequests(states: OPEN, first: 50, after: $cursor) {
-      pageInfo { hasNextPage endCursor }
-      nodes {
+_PR_NODE_FIELDS = """
         number
         title
         body
@@ -90,7 +85,8 @@ query($owner: String!, $name: String!, $cursor: String) {
         headRefOid
         mergeable
         author { login __typename }
-        labels(first: 50) {
+        labels(first: 100) {
+          pageInfo { hasNextPage }
           nodes { name }
         }
         commits(last: 1) {
@@ -116,11 +112,28 @@ query($owner: String!, $name: String!, $cursor: String) {
             createdAt
             author { login __typename }
           }
-        }
-      }
-    }
-  }
-}
+        }"""
+
+OPEN_PRS_QUERY = f"""
+query($owner: String!, $name: String!, $cursor: String) {{
+  repository(owner: $owner, name: $name) {{
+    pullRequests(states: OPEN, first: 50, after: $cursor) {{
+      pageInfo {{ hasNextPage endCursor }}
+      nodes {{{_PR_NODE_FIELDS}
+      }}
+    }}
+  }}
+}}
+"""
+
+LIVE_PR_QUERY = f"""
+query($owner: String!, $name: String!, $number: Int!) {{
+  repository(owner: $owner, name: $name) {{
+    pullRequest(number: $number) {{
+      state{_PR_NODE_FIELDS}
+    }}
+  }}
+}}
 """
 
 
@@ -156,21 +169,42 @@ def _parse_iso_dt(value: Any) -> datetime | None:
     return parsed.astimezone(timezone.utc)
 
 
-def _extract_labels(pr: dict[str, Any]) -> list[str]:
+def _extract_labels_checked(pr: dict[str, Any], *, require_page_info: bool = False) -> tuple[list[str], bool]:
+    """Return ``(label_names, complete)``; fails closed on malformed or paginated label lists."""
     raw = pr.get("labels")
     if isinstance(raw, dict):
-        nodes = raw.get("nodes") or []
+        nodes = raw.get("nodes")
+        if not isinstance(nodes, list):
+            return [], False
+        page_info = raw.get("pageInfo")
+        if page_info is None:
+            complete = not require_page_info
+        elif isinstance(page_info, dict):
+            complete = (
+                page_info.get("hasNextPage") is False
+                and page_info.get("hasPreviousPage", False) is False
+            )
+        else:
+            complete = False
     elif isinstance(raw, list):
         nodes = raw
+        complete = not require_page_info
     else:
-        nodes = []
+        return [], False
+
     labels: list[str] = []
     for item in nodes:
         if isinstance(item, dict) and isinstance(item.get("name"), str):
             labels.append(item["name"])
         elif isinstance(item, str):
             labels.append(item)
-    return labels
+        else:
+            complete = False
+    return labels, complete
+
+
+def _extract_labels(pr: dict[str, Any]) -> list[str]:
+    return _extract_labels_checked(pr)[0]
 
 
 def _is_bot_author(author: Any) -> bool:
@@ -410,7 +444,7 @@ def evaluate_draft_pr(
 
     title = str(pr.get("title") or "")
     body = str(pr.get("body") or "")
-    labels = _extract_labels(pr)
+    labels, labels_complete = _extract_labels_checked(pr)
     comments, comments_complete = _iter_pr_comments(pr.get("comments"))
     reviews, reviews_complete = _iter_pr_comments(pr.get("reviews"))
     opt_out = detect_opt_out(title, body, labels, comments=comments)
@@ -429,11 +463,11 @@ def evaluate_draft_pr(
             mergeable=mergeable,
         )
 
-    if comments_complete is not True or reviews_complete is not True:
+    if comments_complete is not True or reviews_complete is not True or not labels_complete:
         return DraftNudgeDecision(
             number=number, url=url, author=author, head_sha8="", action="skip",
             reason="incomplete_history",
-            detail="Cannot rule out a reservation in missing comments or reviews",
+            detail="Cannot rule out a reservation in missing labels, comments, or reviews",
             mergeable=mergeable,
         )
 
@@ -709,11 +743,11 @@ def fetch_all_pr_comments(repo: str, number: int, token: str) -> list[dict[str, 
             raise RuntimeError(f"Unexpected comment list response for #{number}")
         for row in rows:
             if not isinstance(row, dict):
-                continue
+                raise RuntimeError(f"Unexpected comment entry for #{number}")
             user = row.get("user") if isinstance(row.get("user"), dict) else {}
             comments.append(
                 {
-                    "body": row.get("body") or "",
+                    "body": row.get("body"),
                     "createdAt": row.get("created_at"),
                     "author": {"login": user.get("login") or "", "__typename": user.get("type") or ""},
                 }
@@ -761,18 +795,165 @@ def fetch_open_draft_prs(repo: str, token: str) -> list[dict[str, Any]]:
         seen_cursors.add(cursor)
 
 
-def confirm_still_matching_draft(repo: str, number: int, expected_oid: str | None, token: str) -> bool:
-    """Check live draft state and full head OID immediately before posting."""
+def fetch_live_draft_pr(repo: str, number: int, token: str) -> dict[str, Any] | None:
+    """Fetch one PR's live GraphQL metadata immediately before posting a reminder."""
+    if not VALID_REPO_RE.fullmatch(repo):
+        raise ValueError(f"Invalid repository format (expected owner/name): {repo!r}")
+    owner, name = repo.split("/", 1)
+    data = _gh_graphql(
+        LIVE_PR_QUERY,
+        {"owner": owner, "name": name, "number": int(number)},
+        token,
+    )
+    repo_data = data.get("repository")
+    if not isinstance(repo_data, dict):
+        raise RuntimeError(f"Repository {repo!r} missing from live GraphQL response for #{number}")
+    pr = repo_data.get("pullRequest")
+    return pr if isinstance(pr, dict) else None
+
+
+def recheck_live_draft_pr(
+    live_pr: dict[str, Any] | None,
+    *,
+    number: int,
+    expected_oid: str | None,
+    now: datetime,
+    repo: str = DEFAULT_REPO,
+    green_hours: float = DEFAULT_GREEN_HOURS,
+    stale_hours: float = DEFAULT_STALE_HOURS,
+    renudge_hours: float = DEFAULT_RENUDGE_HOURS,
+) -> DraftNudgeDecision:
+    """Re-evaluate a freshly fetched PR before posting; fails closed on state change, opt-out, or truncation."""
+    if now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    url = f"https://github.com/{repo}/pull/{number}"
+
+    def _skip(reason: str, detail: str, *, author: str = "", head_sha8: str = "") -> DraftNudgeDecision:
+        return DraftNudgeDecision(
+            number=number,
+            url=url,
+            author=author,
+            head_sha8=head_sha8,
+            action="skip",
+            reason=reason,
+            detail=detail,
+        )
+
     if not expected_oid or not HEX_SHA_RE.fullmatch(expected_oid):
-        return False
-    pr, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
-    if not isinstance(pr, dict):
-        return False
-    if pr.get("state") != "open" or pr.get("draft") is not True:
-        return False
-    head = pr.get("head")
-    live_sha = head.get("sha") if isinstance(head, dict) else None
-    return isinstance(live_sha, str) and live_sha.lower() == expected_oid.lower()
+        return _skip("state_changed_before_post", "Missing or invalid expected head commit OID")
+    if not isinstance(live_pr, dict) or type(live_pr.get("number")) is not int or live_pr["number"] != number:
+        return _skip("state_changed_before_post", "Live PR record missing or mismatched before posting")
+    author_obj = live_pr.get("author")
+    author = str(author_obj.get("login") or "") if isinstance(author_obj, dict) else ""
+    if live_pr.get("state") != "OPEN" or live_pr.get("isDraft") is not True:
+        return _skip(
+            "state_changed_before_post",
+            "PR left Draft or closed before posting",
+            author=author,
+        )
+    live_oid = live_pr.get("headRefOid")
+    if (
+        not isinstance(live_oid, str)
+        or not HEX_SHA_RE.fullmatch(live_oid)
+        or live_oid.lower() != expected_oid.lower()
+    ):
+        return _skip(
+            "state_changed_before_post",
+            "PR head commit changed before posting",
+            author=author,
+        )
+
+    live_decision = evaluate_draft_pr(
+        live_pr,
+        now=now,
+        repo=repo,
+        green_hours=green_hours,
+        stale_hours=stale_hours,
+        renudge_hours=renudge_hours,
+    )
+    if live_decision.action != "nudge":
+        return live_decision
+
+    _, labels_complete = _extract_labels_checked(live_pr, require_page_info=True)
+    if (
+        not isinstance(live_pr.get("title"), str)
+        or not isinstance(live_pr.get("body"), str)
+        or not labels_complete
+        or not isinstance(live_pr.get("comments"), dict)
+        or not isinstance(live_pr.get("reviews"), dict)
+    ):
+        return _skip(
+            "incomplete_history",
+            "Cannot verify complete live PR metadata, labels, comments, or reviews before posting",
+            author=live_decision.author,
+            head_sha8=live_decision.head_sha8,
+        )
+    return live_decision
+
+
+def confirm_live_draft_nudge(
+    repo: str,
+    number: int,
+    expected_oid: str | None,
+    token: str,
+    *,
+    now: datetime | None = None,
+    green_hours: float = DEFAULT_GREEN_HOURS,
+    stale_hours: float = DEFAULT_STALE_HOURS,
+    renudge_hours: float = DEFAULT_RENUDGE_HOURS,
+) -> DraftNudgeDecision:
+    """Re-fetch live PR metadata and re-evaluate eligibility immediately before posting."""
+    if now is not None and now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    ref_now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    if not expected_oid or not HEX_SHA_RE.fullmatch(expected_oid):
+        return DraftNudgeDecision(
+            number=number,
+            url=f"https://github.com/{repo}/pull/{number}",
+            author="",
+            head_sha8="",
+            action="skip",
+            reason="state_changed_before_post",
+            detail="Missing or invalid expected head commit OID",
+        )
+    live_pr = fetch_live_draft_pr(repo, number, token)
+    return recheck_live_draft_pr(
+        live_pr,
+        number=number,
+        expected_oid=expected_oid,
+        now=ref_now,
+        repo=repo,
+        green_hours=green_hours,
+        stale_hours=stale_hours,
+        renudge_hours=renudge_hours,
+    )
+
+
+def confirm_still_matching_draft(
+    repo: str,
+    number: int,
+    expected_oid: str | None,
+    token: str,
+    *,
+    now: datetime | None = None,
+    green_hours: float = DEFAULT_GREEN_HOURS,
+    stale_hours: float = DEFAULT_STALE_HOURS,
+    renudge_hours: float = DEFAULT_RENUDGE_HOURS,
+) -> bool:
+    """Check live draft state, full head OID, opt-outs, cooldown, and history completeness before posting."""
+    return (
+        confirm_live_draft_nudge(
+            repo,
+            number,
+            expected_oid,
+            token,
+            now=now,
+            green_hours=green_hours,
+            stale_hours=stale_hours,
+            renudge_hours=renudge_hours,
+        ).action
+        == "nudge"
+    )
 
 
 def post_pr_comment(repo: str, number: int, body: str, token: str) -> str:
@@ -821,22 +1002,33 @@ def execute_nudge_run(
     if apply:
         for decision in planned_nudges:
             try:
-                if not confirm_still_matching_draft(repo, decision.number, decision.head_oid, token):
+                live_now = ref_now if now is not None else datetime.now(timezone.utc)
+                live_decision = confirm_live_draft_nudge(
+                    repo,
+                    decision.number,
+                    decision.head_oid,
+                    token,
+                    now=live_now,
+                    green_hours=green_hours,
+                    stale_hours=stale_hours,
+                    renudge_hours=renudge_hours,
+                )
+                if live_decision.action != "nudge":
                     skipped_at_apply.append(
                         {
                             "number": decision.number,
-                            "reason": "state_changed_before_post",
-                            "detail": "PR left Draft, closed, or received a newer commit before posting",
+                            "reason": live_decision.reason,
+                            "detail": live_decision.detail,
                         }
                     )
                     continue
-                comment_url = post_pr_comment(repo, decision.number, decision.comment_body or "", token)
+                comment_url = post_pr_comment(repo, live_decision.number, live_decision.comment_body or "", token)
                 posted.append(
                     {
-                        "number": decision.number,
-                        "author": decision.author,
-                        "trigger": decision.trigger,
-                        "head_sha8": decision.head_sha8,
+                        "number": live_decision.number,
+                        "author": live_decision.author,
+                        "trigger": live_decision.trigger,
+                        "head_sha8": live_decision.head_sha8,
                         "comment_url": comment_url,
                     }
                 )
