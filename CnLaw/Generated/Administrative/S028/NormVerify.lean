@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights
 import CnLaw.Semantics.Administrative.TechnologyTransfer.Rewards
+import CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity
 import CnLawNational.N.Administrative.S028
 import CnLawNational.S.Administrative.S028
 
@@ -40,6 +41,10 @@ def NormSemanticsPilot.snapshot_cn_04_028 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_04_028","2015-08-29",21,0,"1","本单位依法取得的科技成果数量、实施转化情况以及相关收入分配情况"],"owners":["CnLaw.Semantics.Administrative.TechnologyTransfer.Rewards"],"spans":[[0,14],[15,21],[23,31]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_028","2015-08-29",21,0,"1","该主管部门应当按照规定将科技成果转化情况年度报告报送财政、科学技术等相关行政部门。"],"owners":["CnLaw.Semantics.Administrative.TechnologyTransfer.Rewards"],"spans":[[0,40]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_028","2015-08-29",30,0,"1","国家培育和发展技术市场，鼓励创办科技中介服务机构，为技术交易提供交易场所、信息平台以及信息检索、加工与分析、评估、经纪等服务。"],"owners":["CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity"],"spans":[[0,62]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_028","2015-08-29",30,0,"2","科技中介服务机构提供服务，应当遵循公正、客观的原则，不得提供虚假的信息和证明，对其在服务过程中知悉的国家秘密和当事人的商业秘密负有保密义务。"],"owners":["CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity"],"spans":[[0,69]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_028","2015-08-29",40,0,"1","合同未作约定的，按照下列原则办理：\n（一）在合作转化中无新的发明创造的，该科技成果的权益，归该科技成果完成单位；\n（二）在合作转化中产生新的发明创造的，该新发明创造的权益归合作各方共有；\n（三）对合作转化中产生的科技成果，各方都有实施该项科技成果的权利，转让该科技成果应经合作各方同意。"],"owners":["CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights"],"spans":[[0,16],[21,55],[60,92],[97,142]],"unmappedClauses":[]}
 
@@ -94,6 +99,10 @@ def NormSemanticsPilot.snapshot_cn_04_028 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_04_028","2015-08-29",46,0,"1","利用财政资金设立的科技项目的承担者未依照本法规定提交科技报告、汇交科技成果和相关知识产权信息的，由组织实施项目的政府有关部门、管理机构责令改正；情节严重的，予以通报批评，禁止其在一定期限内承担利用财政资金设立的科技项目。"],"owners":["CnLaw.Semantics.Administrative.TechnologyTransfer.Rewards"],"spans":[[0,109]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_028","2015-08-29",46,0,"2","国家设立的研究开发机构、高等院校未依照本法规定提交科技成果转化情况年度报告的，由其主管部门责令改正；情节严重的，予以通报批评。"],"owners":["CnLaw.Semantics.Administrative.TechnologyTransfer.Rewards"],"spans":[[0,62]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_028","2015-08-29",48,0,"1","科技服务机构及其从业人员违反本法规定，故意提供虚假的信息、实验结果或者评估意见等欺骗当事人，或者与当事人一方串通欺骗另一方当事人的，由政府有关部门依照管理职责责令改正，没收违法所得，并处以罚款；情节严重的，由工商行政管理部门依法吊销营业执照。给他人造成经济损失的，依法承担民事赔偿责任；构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity"],"spans":[[0,157]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_028","2015-08-29",48,0,"2","科技中介服务机构及其从业人员违反本法规定泄露国家秘密或者当事人的商业秘密的，依照有关法律、行政法规的规定承担相应的法律责任。"],"owners":["CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity"],"spans":[[0,61]],"unmappedClauses":[]}
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights","key":["cn_04_028","2015-08-29",2,0,"2","本法所称科技成果转化，是指为提高生产力水平而对科技成果所进行的后续试验、开发、应用、推广直至形成新技术、新工艺、新材料、新产品，发展新产业等活动。","List CnLaw.Semantics.ResearchCollaboration.ResultRights.ResultRightsNormClause","enumeration"]}
 
@@ -341,4 +350,36 @@ def NormSemanticsPilot.snapshot_cn_04_028 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.TechnologyTransfer.Rewards.art21p1SubmitModel
     CnLaw.Semantics.TechnologyTransfer.Rewards.art21p1SubmitProjection
+    NormSemanticsPilot.snapshot_cn_04_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity","key":["cn_04_028","2015-08-29",30,0,"1","国家培育和发展技术市场，鼓励创办科技中介服务机构，为技术交易提供交易场所、信息平台以及信息检索、加工与分析、评估、经纪等服务。","List CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.Service","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.encouragement
+    CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.encouragementProjection
+    NormSemanticsPilot.snapshot_cn_04_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity","key":["cn_04_028","2015-08-29",48,0,"2","科技中介服务机构及其从业人员违反本法规定泄露国家秘密或者当事人的商业秘密的，依照有关法律、行政法规的规定承担相应的法律责任。","List CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.Reference","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.referral
+    CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.referralProjection
+    NormSemanticsPilot.snapshot_cn_04_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity","key":["cn_04_028","2015-08-29",30,0,"2","科技中介服务机构提供服务，应当遵循公正、客观的原则，不得提供虚假的信息和证明，对其在服务过程中知悉的国家秘密和当事人的商业秘密负有保密义务。","List CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.Inquiry","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.standards
+    CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.standardsProjection
+    NormSemanticsPilot.snapshot_cn_04_028)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity","key":["cn_04_028","2015-08-29",48,0,"1","科技服务机构及其从业人员违反本法规定，故意提供虚假的信息、实验结果或者评估意见等欺骗当事人，或者与当事人一方串通欺骗另一方当事人的，由政府有关部门依照管理职责责令改正，没收违法所得，并处以罚款；情节严重的，由工商行政管理部门依法吊销营业执照。给他人造成经济损失的，依法承担民事赔偿责任；构成犯罪的，依法追究刑事责任。","List CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.Consequence","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.consequences
+    CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.consequencesProjection
     NormSemanticsPilot.snapshot_cn_04_028)

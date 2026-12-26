@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_028",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.paragraph_decoding"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.principles_iff"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.false_supply_iff"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.confidentiality_iff"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.secrecy_pending_disclosure"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.review_negated_iff"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.fine_iff"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.sanctions"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.referral_iff"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.false_without_intent"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.collusion_pending_severity"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.worker_disclosure"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.pending_intent"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.basis_negated_iff"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity",
+    "theorem": "CnLaw.Semantics.TechnologyTransfer.ServiceIntegrity.disclosure_negated_iff"
+  }
+]
