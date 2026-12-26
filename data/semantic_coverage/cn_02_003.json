@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_02_003",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility.sole_chain"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility.panel_chain"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility.signed_rosters_chain"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility.panel_complete_iff"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility.panel_pending_iff"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility.missing_assessor"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility.assessor_signature_decisive"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility.named_judges_iff"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility.supervision_scope"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility",
+    "theorem": "CnLaw.Semantics.Constitutional.CourtOrganization.JudgmentResponsibility.participation_scope"
+  }
+]
