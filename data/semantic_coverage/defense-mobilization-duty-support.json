@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_04_055",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.DutySupport",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.DutySupport.organizer"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.DutySupport",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.DutySupport.regional_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.DutySupport",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.DutySupport.civil_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.DutySupport",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.DutySupport.command_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.DutySupport",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.DutySupport.support_split"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.DutySupport",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.DutySupport.pending_provider"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.DutySupport",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.DutySupport.benefits_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.DutySupport",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.DutySupport.no_double_payment"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.DutySupport",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.DutySupport.preferential_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.DutySupport",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.DutySupport.employer_pending"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.DutySupport",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.DutySupport.parallel_rights"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.DutySupport",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.DutySupport.provision_status"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.DutySupport",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.DutySupport.benefit_status"
+  }
+]
