@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_05_059",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.filing_status"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.filing_iff"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.filing_unknown"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.procedure_status"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.procedure_iff"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.dated_status"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.decision_window"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.deadline_missing"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.missing_dates"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.last_day"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.overdue_pending"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.grant_effect"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.issue_iff"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.review_status"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.review_iff"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.finality_iff"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.unresolved_decision"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision",
+    "theorem": "CnLaw.Semantics.Economic.ExportControl.DualUseDecision.refusal_alone"
+  }
+]
