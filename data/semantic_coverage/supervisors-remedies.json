@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_02_049",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.complaint_iff"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.handling_gap_iff"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.notice_decides"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "64",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.route_iff"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "64",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.objection_vs_error"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "64",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.unclassified"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.correction_iff"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.redress_gap_iff"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.apology_pending"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.compensation_iff"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.cumulative_remedies"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.liability_iff"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.uncertain_attribution"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.complaint_exclusions"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "64",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.decision_exclusions"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.damage_exclusions"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Remedies",
+    "theorem": "CnLaw.Semantics.Supervisors.Remedies.liability_excluded"
+  }
+]
