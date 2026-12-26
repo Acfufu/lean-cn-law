@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_05_034",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Ports.PlanRevision",
+    "theorem": "CnLaw.Semantics.Ports.PlanRevision.national_release"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Ports.PlanRevision",
+    "theorem": "CnLaw.Semantics.Ports.PlanRevision.master_consultation"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Ports.PlanRevision",
+    "theorem": "CnLaw.Semantics.Ports.PlanRevision.provincial_release"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Ports.PlanRevision",
+    "theorem": "CnLaw.Semantics.Ports.PlanRevision.silence_window"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Ports.PlanRevision",
+    "theorem": "CnLaw.Semantics.Ports.PlanRevision.opinion_window"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Ports.PlanRevision",
+    "theorem": "CnLaw.Semantics.Ports.PlanRevision.deadline_breach"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Ports.PlanRevision",
+    "theorem": "CnLaw.Semantics.Ports.PlanRevision.dispute_route"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Ports.PlanRevision",
+    "theorem": "CnLaw.Semantics.Ports.PlanRevision.revision_scope"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Ports.PlanRevision",
+    "theorem": "CnLaw.Semantics.Ports.PlanRevision.provincial_revision"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Ports.PlanRevision",
+    "theorem": "CnLaw.Semantics.Ports.PlanRevision.other_revisions"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Ports.PlanRevision",
+    "theorem": "CnLaw.Semantics.Ports.PlanRevision.missing_dates"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Ports.PlanRevision",
+    "theorem": "CnLaw.Semantics.Ports.PlanRevision.concurrent_results"
+  }
+]
