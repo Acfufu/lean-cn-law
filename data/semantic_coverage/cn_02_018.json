@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_02_018",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.Display",
+    "theorem": "CnLaw.Semantics.NationalFlag.Display.secondCountry_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.Display",
+    "theorem": "CnLaw.Semantics.NationalFlag.Display.secondCountry_pending"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.Display",
+    "theorem": "CnLaw.Semantics.NationalFlag.Display.secondCountry_negated"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.Display",
+    "theorem": "CnLaw.Semantics.NationalFlag.Display.loggedSequence_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.Display",
+    "theorem": "CnLaw.Semantics.NationalFlag.Display.prematureReturn"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.Display",
+    "theorem": "CnLaw.Semantics.NationalFlag.Display.diplomaticHalfStaff_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.Display",
+    "theorem": "CnLaw.Semantics.NationalFlag.Display.loggedSequence_complete"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.Display",
+    "theorem": "CnLaw.Semantics.NationalFlag.Display.loggedSequence_negated"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.Display",
+    "theorem": "CnLaw.Semantics.NationalFlag.Display.diplomaticHalfStaff_negated"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.Display",
+    "theorem": "CnLaw.Semantics.NationalFlag.Display.diplomaticHalfStaff_records"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.Display",
+    "theorem": "CnLaw.Semantics.NationalFlag.Display.diplomaticHalfStaff_twoTops"
+  }
+]

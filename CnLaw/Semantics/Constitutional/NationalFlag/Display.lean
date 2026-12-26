@@ -1318,4 +1318,222 @@ theorem flagDisposalAndRecovery_iff (f : FlagDisposalFacts) :
     (prerequisites := ["在公共场合故意以焚烧、毁损、涂划、玷污、践踏等方式侮辱中华人民共和国国旗", "情节较轻"])
     (quantityConstraint := some "十五日以下拘留")
 
+/-! ## 同一外事活动下半旗的记录核对。已确认中国国旗在场升挂，另查其他同时升挂的国旗。 -/
+
+/-- 国别代码由外部统一。缺识别的旗记 none，清单未核全时不能据此排除第二国。 -/
+@[legal_model] structure FlagRegister where
+  chinaCode : Nat
+  others : List (Option Nat)
+  complete : Bool
+  deriving DecidableEq, Repr
+
+@[legal_model] def secondCountry : LegalModel (FlagRegister → FactStatus) :=
+  ⟨{ source := foreignAffairsMultiFlag.reading.source
+     methods := [.literal]
+     conclusion := "已有中国国旗时，再有任一不同国家的国旗即达到两个以上国家。"
+     scopeNote := "只计同一时刻的国旗。非国旗不计，尚不清楚是否为国旗的保留未知。"
+     externalFacts := ["同场同时升挂范围、清单是否完整及经核实的国别代码。"] },
+   fun f =>
+     if f.others.any (fun x => x.any (· != f.chinaCode)) then .established
+     else if f.complete && !(f.others.contains none) then .negated else .undetermined⟩
+
+theorem secondCountry_iff (f : FlagRegister) :
+    secondCountry.expected f = .established ↔
+      ∃ id, some id ∈ f.others ∧ id ≠ f.chinaCode := by
+  have h : f.others.any (fun x => x.any (· != f.chinaCode)) = true ↔
+      ∃ id, some id ∈ f.others ∧ id ≠ f.chinaCode := by
+    rw [List.any_eq_true]
+    constructor
+    · rintro ⟨_ | id, hm, ht⟩
+      · contradiction
+      · exact ⟨id, hm, by simpa using ht⟩
+    · rintro ⟨id, hm, hn⟩
+      exact ⟨some id, hm, by simpa using hn⟩
+  simp only [secondCountry, h]
+  split <;> simp_all <;> split <;> simp_all <;> assumption
+
+theorem secondCountry_pending (f : FlagRegister)
+    (same : ∀ id, some id ∈ f.others → id = f.chinaCode) :
+    secondCountry.expected f = .undetermined ↔ f.complete = false ∨ none ∈ f.others := by
+  have hn : secondCountry.expected f ≠ .established := by
+    rw [Ne, secondCountry_iff]
+    exact fun ⟨id, hm, ne⟩ => ne (same id hm)
+  simp only [secondCountry] at hn ⊢
+  split <;> simp_all
+  cases h : f.complete <;> simp
+
+/-- 只有完整清单中的其他旗均已确认为中国国旗，才可排除第二国。 -/
+theorem secondCountry_negated (f : FlagRegister) :
+    secondCountry.expected f = .negated ↔
+      f.complete = true ∧ ∀ x ∈ f.others, x = some f.chinaCode := by
+  simp only [secondCountry]
+  split
+  · rename_i h
+    obtain ⟨x,hx,ne⟩ := List.any_eq_true.mp h
+    exact iff_of_false (by decide) (fun h => by simp [h.2 x hx] at ne)
+  · rename_i h
+    simp only [List.any_eq_true, not_exists, not_and] at h
+    simp
+    intro _
+    constructor
+    · intro hn
+      rintro (_ | id) hm
+      · exact (hn hm).elim
+      · simpa using h (some id) hm
+    · intro hall hm
+      have he := hall none hm
+      contradiction
+
+/-- 各时点来自同一可比时标。首次到顶、降至停留点、再次到顶、最终降下分别记录。 -/
+@[legal_model] structure HalfStaffLog where
+  firstTop : Option Nat
+  atRest : Option Nat
+  returnTop : Option Nat
+  finalLower : Option Nat
+  reading : Option (Nat × Nat)
+  deriving DecidableEq, Repr
+
+@[legal_auxiliary "同刻读数不能分辨先后，缺测也不推定漏做"]
+private def beforeStep : Option Nat → Option Nat → FactStatus
+  | some a, some b => if a < b then .established else if b < a then .negated else .undetermined
+  | _, _ => .undetermined
+
+@[legal_model] def loggedSequence : LegalModel (HalfStaffLog → FactStatus) :=
+  ⟨{ source := sequenceCheck.reading.source
+     methods := [.literal]
+     conclusion := "按先到顶、降至规定位置、再到顶、最后降下的顺序核对。同一次到顶不能兼作回顶。"
+     scopeNote := "仅查已结束的同一轮操作。时间读数同刻或缺失不能单独证明逆序。"
+     externalFacts := ["四个动作对应的时间记录及停留时同单位的杆长、旗顶距杆顶读数。"] },
+   fun t => sequenceCheck.expected (beforeStep t.firstTop t.atRest) t.reading
+     ((beforeStep t.atRest t.returnTop).and (beforeStep t.returnTop t.finalLower))⟩
+
+@[legal_auxiliary "可分辨的正序恰为时标严格递增"]
+private theorem beforeStep_iff (a b : Nat) :
+    beforeStep (some a) (some b) = .established ↔ a < b := by
+  unfold beforeStep
+  split <;> simp_all <;> split <;> simp_all
+
+theorem loggedSequence_iff (a b c d l g : Nat) :
+    loggedSequence.expected ⟨some a, some b, some c, some d, some (l,g)⟩ = .established ↔
+      a < b ∧ b < c ∧ c < d ∧ 0 < l ∧ 3 * g = l := by
+  simp only [loggedSequence, sequence_iff, FactStatus.and_eq_established_iff, beforeStep_iff]
+  exact ⟨fun ⟨x,y,z,u,v⟩ => ⟨x,u,v,y,z⟩, fun ⟨x,u,v,y,z⟩ => ⟨x,y,z,u,v⟩⟩
+
+/-- 外事活动性质与下半旗安排已核。只问两款均有肯定证据，不据此评价其他各款。 -/
+@[legal_model] def diplomaticHalfStaff :
+    LegalModel (FlagRegister → FactStatus → FactStatus → HalfStaffLog → FactStatus) :=
+  ⟨{ source := foreignAffairsMultiFlag.reading.source
+     methods := [.literal, .systematic]
+     supporting := [⟨loggedSequence.reading.source, .relatedProvision, "下半旗操作另核。"⟩]
+     conclusion := "外事活动多国升挂依据与下半旗操作分别核查，两者同时确认才返回肯定。"
+     scopeNote := "未达两国时第四款不评价，仍可独立查第十八条。否定仅指有一项明确不符。"
+     externalFacts := ["外交部规定与国际惯例分别是否符合。"] },
+   fun f r i t => (foreignAffairsMultiFlag.expected (secondCountry.expected f) r i).and
+     (loggedSequence.expected t)⟩
+
+theorem diplomaticHalfStaff_iff (f : FlagRegister) (r i : FactStatus) (a b c d l g : Nat) :
+    diplomaticHalfStaff.expected f r i ⟨some a, some b, some c, some d, some (l,g)⟩ = .established ↔
+      (∃ id, some id ∈ f.others ∧ id ≠ f.chinaCode) ∧
+      (r = .established ∨ i = .established) ∧
+      a < b ∧ b < c ∧ c < d ∧ 0 < l ∧ 3 * g = l := by
+  simp only [diplomaticHalfStaff, FactStatus.and_eq_established_iff, foreignAffairsMultiFlag_iff,
+    secondCountry_iff, loggedSequence_iff, and_assoc]
+
+@[legal_auxiliary "相邻读数能证明逆序的充要条件"]
+private theorem beforeStep_negated (x y : Option Nat) :
+    beforeStep x y = .negated ↔ ∃ a b, x = some a ∧ y = some b ∧ b < a := by
+  cases x <;> cases y <;> simp [beforeStep] <;> grind
+
+/-- 缺少任一动作或距离记录就不能确认完整程序。 -/
+theorem loggedSequence_complete (t : HalfStaffLog) :
+    loggedSequence.expected t = .established →
+      t.firstTop.isSome ∧ t.atRest.isSome ∧ t.returnTop.isSome ∧
+      t.finalLower.isSome ∧ t.reading.isSome := by
+  rcases t with ⟨a,b,c,d,m⟩
+  cases a <;> cases b <;> cases c <;> cases d <;> cases m <;>
+    simp [loggedSequence, sequenceCheck, FactStatus.and_eq_established_iff, beforeStep, third]
+
+/-- 明确逆序或有效读数偏离三分之一，恰好穷尽程序核对中的否定。 -/
+theorem loggedSequence_negated (t : HalfStaffLog) :
+    loggedSequence.expected t = .negated ↔
+      (∃ a b, t.firstTop = some a ∧ t.atRest = some b ∧ b < a) ∨
+      (∃ l g, t.reading = some (l,g) ∧ 0 < l ∧ g ≤ l ∧ 3 * g ≠ l) ∨
+      (∃ b c, t.atRest = some b ∧ t.returnTop = some c ∧ c < b) ∨
+      (∃ c d, t.returnTop = some c ∧ t.finalLower = some d ∧ d < c) := by
+  simp only [loggedSequence, sequenceCheck, FactStatus.and_eq_negated_iff, beforeStep_negated]
+  cases t.reading with
+  | none => simp [third]
+  | some m =>
+    obtain ⟨l,g⟩ := m
+    simp [third, FactStatus.ofBool]
+    grind
+
+/-- 第十七条第四款的两条路径均被排除且已达到两国门槛，或操作明确不符。 -/
+theorem diplomaticHalfStaff_negated (f : FlagRegister) (r i : FactStatus) (t : HalfStaffLog) :
+    diplomaticHalfStaff.expected f r i t = .negated ↔
+      ((∃ id, some id ∈ f.others ∧ id ≠ f.chinaCode) ∧ r = .negated ∧ i = .negated) ∨
+      loggedSequence.expected t = .negated := by
+  rw [← secondCountry_iff]
+  simp only [diplomaticHalfStaff, FactStatus.and_eq_negated_iff]
+  cases secondCountry.expected f <;>
+    simp [foreignAffairsMultiFlag, LawSource.SourceText.literalModel, LegalModel.literal,
+      FactStatus.or_eq_negated_iff]
+
+/-- 停留前的到顶不能算作停留后的回顶。即使测量缺失，明确逆序也不因其他证据待定而消失。 -/
+theorem prematureReturn (a d : Option Nat) (b c : Nat) (h : c < b) (m : Option (Nat × Nat)) :
+    loggedSequence.expected ⟨a, some b, some c, d, m⟩ = .negated := by
+  exact (loggedSequence_negated _).2 (.inr (.inr (.inl ⟨b,c,rfl,rfl,h⟩)))
+
+/-- 对任意记录，联合确认必须能从原始输入还原出完整的四个时标和测量值。 -/
+theorem diplomaticHalfStaff_records (f : FlagRegister) (r i : FactStatus) (t : HalfStaffLog) :
+    diplomaticHalfStaff.expected f r i t = .established ↔
+      ∃ a b c d l g, t = ⟨some a, some b, some c, some d, some (l,g)⟩ ∧
+        (∃ id, some id ∈ f.others ∧ id ≠ f.chinaCode) ∧
+        (r = .established ∨ i = .established) ∧
+        a < b ∧ b < c ∧ c < d ∧ 0 < l ∧ 3 * g = l := by
+  constructor
+  · intro h
+    have hs := h
+    simp only [diplomaticHalfStaff, FactStatus.and_eq_established_iff] at hs
+    have hc := loggedSequence_complete t hs.2
+    cases t
+    simp only [Option.isSome_iff_exists] at hc
+    rcases hc with ⟨⟨a,rfl⟩,⟨b,rfl⟩,⟨c,rfl⟩,⟨d,rfl⟩,⟨⟨l,g⟩,rfl⟩⟩
+    exact ⟨a,b,c,d,l,g,rfl,(diplomaticHalfStaff_iff ..).mp h⟩
+  · rintro ⟨a,b,c,d,l,g,rfl,h⟩
+    exact (diplomaticHalfStaff_iff ..).mpr h
+
+/-- 两次到顶时标相同，或其中一次缺测，都无法以一条记录确认两次到顶。 -/
+theorem diplomaticHalfStaff_twoTops (f : FlagRegister) (r i : FactStatus) (t : HalfStaffLog)
+    (h : diplomaticHalfStaff.expected f r i t = .established) :
+    ∃ a c, t.firstTop = some a ∧ t.returnTop = some c ∧ a < c := by
+  obtain ⟨a,b,c,d,l,g,rfl,_,_,hab,hbc,_⟩ := (diplomaticHalfStaff_records ..).mp h
+  exact ⟨a,c,rfl,rfl,Nat.lt_trans hab hbc⟩
+
+-- 同一国的两面旗不能满足门槛。清单开放或国别未核也不能直接排除。
+example : secondCountry.expected ⟨7, [some 7], true⟩ = .negated ∧
+    secondCountry.expected ⟨7, [some 7], false⟩ = .undetermined ∧
+    secondCountry.expected ⟨7, [none], true⟩ = .undetermined ∧
+    secondCountry.expected ⟨7, [none, some 8], false⟩ = .established := by decide
+
+-- 恰好两国，国际惯例独立支持。回顶与停留同刻时先后未明，比例偏一单位则明确不符。
+example :
+    let check := diplomaticHalfStaff.expected ⟨7, [some 8], true⟩ .negated .established
+    let t : HalfStaffLog := ⟨some 1, some 2, some 3, some 4, some (12,4)⟩
+    check t = .established ∧
+    check { t with returnTop := some 2 } = .undetermined ∧
+    check { t with returnTop := t.firstTop, atRest := none } = .undetermined ∧
+    check { t with returnTop := t.firstTop, atRest := t.firstTop } = .undetermined ∧
+    check { t with returnTop := t.firstTop } = .negated ∧
+    check { t with returnTop := none } = .undetermined ∧
+    check { t with returnTop := some 1, reading := none } = .negated ∧
+    check { t with reading := some (0,0) } = .undetermined ∧
+    check { t with reading := some (12,13) } = .undetermined ∧
+    check { t with reading := some (12,5) } = .negated ∧
+    diplomaticHalfStaff.expected ⟨7, [none], true⟩ .negated .negated t = .undetermined ∧
+    diplomaticHalfStaff.expected ⟨7, [some 8], true⟩ .established .negated t = .established ∧
+    diplomaticHalfStaff.expected ⟨7, [some 8], true⟩ .negated .undetermined t = .undetermined ∧
+    diplomaticHalfStaff.expected ⟨7, [some 7], true⟩ .negated .negated t = .undetermined ∧
+    diplomaticHalfStaff.expected ⟨7, [some 8], true⟩ .negated .negated t = .negated := by decide
+
 end CnLaw.Semantics.NationalFlag.Display
