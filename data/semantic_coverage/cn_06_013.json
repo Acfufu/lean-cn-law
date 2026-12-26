@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_06_013",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor",
+    "theorem": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor.search_exact"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor",
+    "theorem": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor.scope_difference"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor",
+    "theorem": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor.contact_exact"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor",
+    "theorem": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor.host_exact"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor",
+    "theorem": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor.partial_contact"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor",
+    "theorem": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor.response_exact"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor",
+    "theorem": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor.street_report"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor",
+    "theorem": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor.fresh_contacts"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor",
+    "theorem": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor.destination_split"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor",
+    "theorem": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor.relief_excludes_priority_return"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor",
+    "theorem": "CnLaw.Semantics.Social.JuvenileEducation.MissingMinor.pending_destination"
+  }
+]
