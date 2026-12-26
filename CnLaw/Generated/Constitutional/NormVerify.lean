@@ -10,6 +10,7 @@ import CnLaw.Kernel.InterpretiveAuthority
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.LocalLegislation
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Constitutional.EthnicUnity.Editions
+import CnLaw.Semantics.Constitutional.Election.BallotCount
 import CnLaw.Semantics.Constitutional.Election.OfficeExit
 import CnLaw.Semantics.Constitutional.GrassrootsAutonomy.Organizations
 import CnLaw.Semantics.Constitutional.Legislation.Promulgation
@@ -92,6 +93,16 @@ def CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12 : CnLawNormVe
 -- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",86,0,"1","街道办事处在本辖区内办理派出它的人民政府交办的公共服务、公共管理、公共安全等工作，"],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination"],"spans":[[23,27],[28,32],[33,40]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",88,0,"1","乡、民族乡、镇的人民政府和街道办事处可以根据实际情况建立居民列席有关会议的制度。"],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination"],"spans":[[0,1],[2,5],[6,12],[13,18]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_002","2020-10-17",30,0,"2","各政党、各人民团体，可以联合或者单独推荐代表候选人。选民或者代表，十人以上联名，也可以推荐代表候选人。"],"owners":["CnLaw.Semantics.Constitutional.Election.Procedure"],"spans":[[0,3],[4,9],[26,32]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_002","2020-10-17",44,0,"1","每次选举所投的票数，多于投票人数的无效，等于或者少于投票人数的有效。"],"owners":["CnLaw.Semantics.Constitutional.Election.BallotCount"],"spans":[[0,9],[10,19],[20,33]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_002","2020-10-17",44,0,"2","每一选票所选的人数，多于规定应选代表人数的作废，等于或者少于规定应选代表人数的有效。"],"owners":["CnLaw.Semantics.Constitutional.Election.BallotCount","CnLaw.Semantics.Constitutional.Election.Procedure"],"spans":[[0,9],[10,23],[24,41]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_002","2020-10-17",50,0,"1","对于县级的人民代表大会代表，原选区选民五十人以上联名，对于乡级的人民代表大会代表，原选区选民三十人以上联名"],"owners":["CnLaw.Semantics.Constitutional.Election.Procedure"],"spans":[[0,26],[27,53]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_002","2020-10-17",50,0,"1","对于县级的人民代表大会代表，原选区选民五十人以上联名，对于乡级的人民代表大会代表，原选区选民三十人以上联名，可以向县级的人民代表大会常务委员会书面提出罢免要求。"],"owners":["CnLaw.Semantics.Constitutional.Election.Procedure"],"spans":[[0,26],[27,53]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_002","2020-10-17",54,0,"1","县级以上的各级人民代表大会常务委员会组成人员，县级以上的各级人民代表大会专门委员会成员的代表职务被罢免的，其常务委员会组成人员或者专门委员会成员的职务相应撤销，由主席团或者常务委员会予以公告。"],"owners":["CnLaw.Semantics.Constitutional.Election.OfficeExit"],"spans":[[44,51],[54,72],[81,84]],"unmappedClauses":[]}
 
@@ -1106,6 +1117,22 @@ end
   (CnLawNormVerify.TemporalValidity.commencementRegressions
     CnLaw.Semantics.Constitutional.EthnicUnity.Editions.commencement
     CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.Election.BallotCount","key":["cn_02_002","2020-10-17",44,0,"2","每一选票所选的人数，多于规定应选代表人数的作废，等于或者少于规定应选代表人数的有效。","List CnLaw.Semantics.Constitutional.Election.BallotCount.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.Election.BallotCount.paperText
+    CnLaw.Semantics.Constitutional.Election.BallotCount.paperProjection
+    NormSemanticsPilot.electoral)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.Election.BallotCount","key":["cn_02_002","2020-10-17",44,0,"1","每次选举所投的票数，多于投票人数的无效，等于或者少于投票人数的有效。","List CnLaw.Semantics.Constitutional.Election.BallotCount.Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.Election.BallotCount.totalText
+    CnLaw.Semantics.Constitutional.Election.BallotCount.totalProjection
+    NormSemanticsPilot.electoral)
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.Election.OfficeExit","key":["cn_02_002","2020-10-17",55,0,"1","接受辞职的决议，须报送上一级人民代表大会常务委员会备案、公告。","List CnLaw.Semantics.Constitutional.Election.OfficeExit.AcceptanceClause","enumeration"]}
 

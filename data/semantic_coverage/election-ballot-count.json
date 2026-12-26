@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.total_boundary"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.paper_boundary"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.pending"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.independent_checks"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.partition_count"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.reorder"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.missed_iff"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.lost_margin"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.still_excess"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.batch_miss"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.first_miss"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.same_record"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.no_reconstruction"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.classification"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.kept_capacity"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.turnout_capacity"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.ranking_capacity"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.four_counts"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.four_missed"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.lost_paper_pair"
+  },
+  {
+    "law_id": "cn_02_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Election.BallotCount",
+    "theorem": "CnLaw.Semantics.Constitutional.Election.BallotCount.separate_limits"
+  }
+]
