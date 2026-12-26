@@ -914,4 +914,222 @@ theorem commencementAndRepeal_boundaries :
   art17p2Mapping.statement .other "附"
     (decode := art17p2Mapping.decodeExact "附" "附")
 
+/-! ## 第10至12条：分别记录同一笔税款的申报与缴款日期、受理机关。
+限本法施行期间适用本法的应税事项，按已确定的事件和申报方式核对原始征期，不判断节假日顺延、延期或追责。 -/
+
+@[legal_model] def periodAnchor (tr : DisposalTrigger) (event : Ymd)
+    (mode : FilingPeriodMode) : Option Ymd :=
+  (taxObligationDateModel.expected tr event).map fun d =>
+    match mode with
+    | .perTransaction => d
+    | .monthly => ⟨d.year, d.month, daysInMonth d.year d.month⟩
+    | .quarterly =>
+      let last := ((d.month + 2) / 3) * 3
+      ⟨d.year, last, daysInMonth d.year last⟩
+
+@[legal_model] def periodAnchorModel :
+    LegalModel (DisposalTrigger → Ymd → FilingPeriodMode → Option Ymd) :=
+  art12p2.literalModel
+    "第10条确定的当日用于按次起算，按月或按季则取该日所在自然月或季度的末日。"
+    "仅处理已核实应税的事件。收款与凭据日期的适用选择另核，无效日期不生成起算日。"
+    periodAnchor
+    (externalFacts := ["适用的应税事件及日期、申报周期。"])
+
+theorem transaction_anchor_iff (tr : DisposalTrigger) (d a : Ymd) :
+    periodAnchorModel.expected tr d .perTransaction = some a ↔ d.valid = true ∧ a = d := by
+  simpa [periodAnchorModel, LawSource.SourceText.literalModel, LegalModel.literal,
+    periodAnchor] using taxObligationDate_some_iff tr d a
+
+theorem quarter_anchor_bounds (tr : DisposalTrigger) (d a : Ymd)
+    (h : periodAnchorModel.expected tr d .quarterly = some a) :
+    d.valid = true ∧ a.year = d.year ∧ a.month % 3 = 0 ∧
+      d.month ≤ a.month ∧ a.month < d.month + 3 ∧ a.month ≤ 12 ∧
+      a.day = daysInMonth d.year a.month := by
+  change periodAnchor tr d .quarterly = some a at h
+  unfold periodAnchor at h
+  rw [Option.map_eq_some_iff] at h
+  obtain ⟨e, he, rfl⟩ := h
+  obtain ⟨hv, rfl⟩ := (taxObligationDate_some_iff tr d e).mp he
+  refine ⟨hv, rfl, ?_, ?_, ?_, ?_, rfl⟩
+  all_goals
+    simp [Ymd.valid] at hv
+    dsimp
+    omega
+
+/-- 一次办理的证据。缺日期不等于查明逾期。 -/
+@[legal_model] structure Handling where
+  date : Option Ymd
+  taxAuthority : FactStatus
+  extractionPlace : FactStatus
+  productionPlace : FactStatus
+
+@[legal_model] def handlingCheck (mode : FilingPeriodMode) (anchor : Option Ymd)
+    (act : Handling) : FactStatus :=
+  let venue := filingVenueModel.expected act.taxAuthority act.extractionPlace act.productionPlace
+  venue.and (match anchor, act.date with
+    | some a, some d => filingDeadlineModel.expected mode a d
+    | _, _ => .undetermined)
+
+@[legal_model] def handlingModel :
+    LegalModel (FilingPeriodMode → Option Ymd → Handling → FactStatus) :=
+  art11p1.literalModel
+    "申报和缴款各核对开采地或生产地税务机关，并分别核对第12条第2款期间。"
+    "地点与期间各自可排除符合性，缺日或倒置本身不能证明迟延。"
+    handlingCheck
+    (externalFacts := ["办理日期及受理机关的税务机关身份、开采地与生产地联系。"])
+
+theorem handling_missing_date_iff (m : FilingPeriodMode) (a : Option Ymd) (t e p : FactStatus) :
+    handlingModel.expected m a ⟨none, t, e, p⟩ = .negated ↔
+      t = .negated ∨ (e = .negated ∧ p = .negated) := by
+  cases a <;> change (filingVenueModel.expected t e p).and .undetermined = .negated ↔ _
+  all_goals simp [FactStatus.and_eq_negated_iff, filingVenue_negated_iff]
+
+@[legal_model] def jointFiling (tr : DisposalTrigger) (event : Ymd) (mode : FilingPeriodMode)
+    (fixed : FactStatus) (declaration payment : Handling) : FactStatus :=
+  let a := periodAnchorModel.expected tr event mode
+  (filingPeriodModeModel.expected mode fixed).and
+    ((handlingModel.expected mode a declaration).and (handlingModel.expected mode a payment))
+
+@[legal_model] def jointFilingModel :
+    LegalModel (DisposalTrigger → Ymd → FilingPeriodMode → FactStatus → Handling → Handling →
+      FactStatus) :=
+  art12p2.literalModel
+    "按第12条第1款核方式，第10条定事件，第11条核各自属地，第12条第2款要求申报和缴款均在期限内。"
+    "只核所选方式下的未调整期间，不据此确定实际滞纳责任。"
+    jointFiling
+    (externalFacts := ["事件和周期、能否按固定期限计算缴纳、申报和缴款两次办理的证据。"])
+
+theorem joint_filing_iff (tr : DisposalTrigger) (d : Ymd) (m : FilingPeriodMode)
+    (f : FactStatus) (x y : Handling) :
+    let a := periodAnchorModel.expected tr d m
+    jointFilingModel.expected tr d m f x y = .established ↔
+      filingPeriodModeModel.expected m f = .established ∧
+      handlingModel.expected m a x = .established ∧ handlingModel.expected m a y = .established := by
+  simp only [jointFilingModel, LawSource.SourceText.literalModel, LegalModel.literal,
+    jointFiling, FactStatus.and_eq_established_iff]
+
+theorem joint_filing_failed_iff (tr : DisposalTrigger) (d : Ymd) (m : FilingPeriodMode)
+    (f : FactStatus) (x y : Handling) :
+    let a := periodAnchorModel.expected tr d m
+    jointFilingModel.expected tr d m f x y = .negated ↔
+      filingPeriodModeModel.expected m f = .negated ∨
+      handlingModel.expected m a x = .negated ∨ handlingModel.expected m a y = .negated := by
+  simp only [jointFilingModel, LawSource.SourceText.literalModel, LegalModel.literal,
+    jointFiling, FactStatus.and_eq_negated_iff]
+
+theorem joint_filing_pending_iff (tr : DisposalTrigger) (d : Ymd) (m : FilingPeriodMode)
+    (f : FactStatus) (x y : Handling) :
+    let a := periodAnchorModel.expected tr d m
+    let permit := filingPeriodModeModel.expected m f
+    let filed := handlingModel.expected m a x
+    let paid := handlingModel.expected m a y
+    jointFilingModel.expected tr d m f x y = .undetermined ↔
+      permit ≠ .negated ∧ filed ≠ .negated ∧ paid ≠ .negated ∧
+      (permit = .undetermined ∨ filed = .undetermined ∨ paid = .undetermined) := by
+  have aux (p x y : FactStatus) :
+      p.and (x.and y) = .undetermined ↔
+        p ≠ .negated ∧ x ≠ .negated ∧ y ≠ .negated ∧
+        (p = .undetermined ∨ x = .undetermined ∨ y = .undetermined) := by
+    cases p <;> cases x <;> cases y <;> decide
+  exact aux _ _ _
+
+theorem handling_on_time_iff (m : FilingPeriodMode) (a d last : Ymd) (t e p : FactStatus)
+    (ha : a.valid = true) (hd : d.valid = true) (ho : d.lt a = false)
+    (hl : a.addDays? 15 = some last) :
+    handlingModel.expected m (some a) ⟨some d, t, e, p⟩ = .established ↔
+      (t = .established ∧ (e = .established ∨ p = .established)) ∧ d.le last = true := by
+  change (filingVenueModel.expected t e p).and (filingWithinFifteenDays m a d) = .established ↔ _
+  rw [FactStatus.and_eq_established_iff, filingVenue_established_iff]
+  simp [filingWithinFifteenDays, ha, hd, ho, hl, FactStatus.ofBool_eq_established_iff]
+
+theorem leap_month_and_quarter :
+    periodAnchorModel.expected .saleProceedsReceived ⟨2024, 2, 5⟩ .monthly =
+      some ⟨2024, 2, 29⟩ ∧
+    periodAnchorModel.expected .saleProceedsReceived ⟨2024, 2, 5⟩ .quarterly =
+      some ⟨2024, 3, 31⟩ ∧
+    periodAnchorModel.expected .saleProceedsReceived ⟨2024, 2, 5⟩ .perTransaction =
+      some ⟨2024, 2, 5⟩ ∧
+    periodAnchorModel.expected .saleProceedsReceived ⟨2023, 2, 29⟩ .quarterly = none := by
+  decide
+
+theorem separate_payment_cutoff :
+    let check := jointFilingModel.expected .saleVoucherObtained ⟨2024, 10, 2⟩ .quarterly .established
+    let filed : Handling := ⟨some ⟨2025, 1, 14⟩, .established, .established, .negated⟩
+    let paid : Handling := ⟨some ⟨2025, 1, 15⟩, .established, .established, .negated⟩
+    let late : Handling := { paid with date := some ⟨2025, 1, 16⟩ }
+    check filed paid = .established ∧ check filed late = .negated ∧
+      check late paid = .negated ∧ check filed { paid with date := none } = .undetermined ∧
+      check filed { paid with extractionPlace := .negated } = .negated ∧
+      check filed { paid with extractionPlace := .undetermined } = .undetermined ∧
+      check filed { late with taxAuthority := .undetermined } = .negated ∧
+      check filed { paid with date := some ⟨2025, 1, 32⟩ } = .undetermined ∧
+      check filed { paid with date := none, taxAuthority := .negated } = .negated := by
+  decide
+
+theorem transaction_permission_pending :
+    let check := jointFilingModel.expected .selfUseTransferred ⟨2024, 6, 3⟩ .perTransaction
+    let act : Handling := ⟨some ⟨2024, 6, 18⟩, .established, .negated, .established⟩
+    check .negated act act = .established ∧ check .established act act = .negated ∧
+      check .undetermined act act = .undetermined ∧
+      check .undetermined act { act with date := some ⟨2024, 6, 19⟩ } = .negated ∧
+      check .negated act { act with date := some ⟨2024, 6, 2⟩ } = .undetermined := by
+  decide
+
+theorem monthly_anchor_iff (tr : DisposalTrigger) (d a : Ymd) :
+    periodAnchorModel.expected tr d .monthly = some a ↔
+      d.valid = true ∧ a = ⟨d.year, d.month, daysInMonth d.year d.month⟩ := by
+  change periodAnchor tr d .monthly = some a ↔ _
+  simp [periodAnchor, Option.map_eq_some_iff, taxObligationDate_some_iff]
+  constructor
+  · rintro ⟨_, ⟨hv, rfl⟩, rfl⟩
+    exact ⟨hv, rfl⟩
+  · rintro ⟨hv, rfl⟩
+    exact ⟨d, ⟨hv, rfl⟩, rfl⟩
+
+theorem invalid_event_no_anchor (tr : DisposalTrigger) (d : Ymd) (m : FilingPeriodMode)
+    (h : d.valid = false) : periodAnchorModel.expected tr d m = none := by
+  change periodAnchor tr d m = none
+  simp [periodAnchor, taxObligationDate_invalid_none tr d h]
+
+/-- 有效事件日一定有季末，不能用缺失起算日避开季末边界检查。 -/
+theorem quarter_anchor_exists_iff (tr : DisposalTrigger) (d : Ymd) :
+    (∃ a, periodAnchorModel.expected tr d .quarterly = some a) ↔ d.valid = true := by
+  constructor
+  · rintro ⟨a, ha⟩
+    exact (quarter_anchor_bounds tr d a ha).1
+  · intro hv
+    change ∃ a, periodAnchor tr d .quarterly = some a
+    unfold periodAnchor
+    rw [(taxObligationDate_some_iff tr d d).mpr ⟨hv, rfl⟩]
+    exact ⟨_, rfl⟩
+
+/-- 按季申报已经合格时，直接从缴款证据判定联合结果。
+日期缺失、无效或倒置时，仍须保留独立的机关和属地证据。 -/
+theorem quarterly_payment_after_filing (tr : DisposalTrigger) (event a last : Ymd)
+    (fixed : FactStatus) (filed paid : Handling)
+    (anchor : periodAnchorModel.expected tr event .quarterly = some a)
+    (valid : a.valid = true) (deadline : a.addDays? 15 = some last)
+    (ok : handlingModel.expected .quarterly (some a) filed = .established) :
+    jointFilingModel.expected tr event .quarterly fixed filed paid =
+      (paid.taxAuthority.and (paid.extractionPlace.or paid.productionPlace)).and
+        (match paid.date with
+         | none => .undetermined
+         | some d => if d.valid && !d.lt a then FactStatus.ofBool (d.le last)
+                     else .undetermined) := by
+  change jointFiling tr event .quarterly fixed filed paid = _
+  unfold jointFiling
+  rw [anchor]
+  dsimp only
+  rw [ok, (filingPeriodMode_fixed_established fixed).2]
+  have unit (x : FactStatus) : FactStatus.established.and x = x := by cases x <;> rfl
+  rw [unit, unit]
+  rcases paid with ⟨date, t, e, p⟩
+  cases date with
+  | none => rfl
+  | some d =>
+    change
+      (filingVenueCompliant t e p).and (filingWithinFifteenDays .quarterly a d) = _
+    simp [filingWithinFifteenDays, valid, deadline, filingVenueCompliant]
+    cases d.valid <;> cases d.lt a <;> simp
+
 end CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot

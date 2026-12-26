@@ -190,5 +190,89 @@
     "article": "17",
     "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
     "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.commencementAndRepeal_boundaries"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
+    "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.transaction_anchor_iff"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
+    "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.invalid_event_no_anchor"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
+    "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.handling_missing_date_iff"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
+    "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.handling_on_time_iff"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
+    "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.monthly_anchor_iff"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
+    "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.quarter_anchor_bounds"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
+    "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.leap_month_and_quarter"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
+    "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.joint_filing_iff"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
+    "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.joint_filing_failed_iff"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
+    "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.joint_filing_pending_iff"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
+    "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.separate_payment_cutoff"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
+    "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.transaction_permission_pending"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
+    "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.quarter_anchor_exists_iff"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot",
+    "theorem": "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.quarterly_payment_after_filing"
   }
 ]

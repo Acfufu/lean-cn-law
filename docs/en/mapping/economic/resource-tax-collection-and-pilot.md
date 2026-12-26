@@ -14,3 +14,33 @@
 | [Art. 17](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L520) | This Law takes effect on 2020-09-01 and simultaneously repeals the 1993-12-25 Provisional Regulations on Resource Tax; dates through 2020-08-31 are negated and invalid dates remain undetermined. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.commencementAndRepeal_iff`, `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.commencementAndRepeal_boundaries` |
 
 All calendar dates and the five-year reporting period use exact Gregorian arithmetic via `CnLaw.TimePeriod.Ymd`. In Article 9(1), the upstream extracted norm record omits the governing statutory basis ("in accordance with this Law and the Tax Collection Administration Law"); the executable rule retains both requirements while the article-level projection narrows to extracted spans and preserves the omitted statutory basis as an unprojected text mapping.
+
+### Filing and paying on different dates
+
+Under [Articles 10–12](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/zys/202005/t453526.html), take a taxable sale with the right-to-payment voucher obtained on 2 October 2024 as the verified trigger. Quarterly filing uses 31 December. With the proper local tax office, filing on 14 January and paying on 15 January 2025 passes the unadjusted window. Payment on 16 January fails that window. A missing payment date leaves the result pending if all other checks pass. The [2025 filing calendar](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/swzsgl/202412/t474693.html) independently confirms 15 January for this example.
+
+Article 10 (i_18) supplies receipt, voucher or taxable self-use transfer. Article 11 (i_19) applies the extraction or production venue separately. Article 12(1) (i_20) permits transaction filing only where fixed periods are infeasible. Article 12(2) (i_21) supplies both fifteen-day windows. In the extracted records, Article 10 has a separate condition field. Article 12(1) embeds the condition in the act, and Article 12(2) also has a timing field. The trigger and actual period assignment require external review. Verify applicability during the effective period before use. The comparison includes the anchor and day 15. Earlier dates leave timing unresolved. Holiday extensions, deferrals and liability are outside this check.
+
+| Article | Test | Theorem |
+| --- | --- | --- |
+| [Article 10](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L938) | The transaction anchor is exactly the valid event day. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.transaction_anchor_iff` |
+| [Article 10](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L1089) | Invalid events yield no anchor in any mode. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.invalid_event_no_anchor` |
+| [Article 11](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L981) | Without a date, rejection requires a non-tax authority or exclusion of both places. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.handling_missing_date_iff` |
+| [Article 11](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L1036) | For valid ordered dates, the tax office must serve either place and the act must be no later than the cutoff. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.handling_on_time_iff` |
+| [Article 12](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L1078) | Monthly filing uses the last day of the same month. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.monthly_anchor_iff` |
+| [Article 12](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L943) | The quarter ends on the last day of the first month divisible by three at or after the event month. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.quarter_anchor_bounds` |
+| [Article 12](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L1045) | For a payment received on 5 February 2024, the monthly, quarterly and per-transaction dates are 29 February, 31 March and 5 February respectively. 29 February 2023 is invalid. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.leap_month_and_quarter` |
+| [Article 12](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L1002) | The mode must be permitted and both acts must pass. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.joint_filing_iff` |
+| [Article 12](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L1011) | A refuted mode or either failed act defeats the selected route. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.joint_filing_failed_iff` |
+| [Article 12](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L1020) | Pending requires no refuted check and at least one unknown. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.joint_filing_pending_iff` |
+| [Article 12](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L1055) | Across New Year, test each late act, a missing payment date and the wrong payment venue. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.separate_payment_cutoff` |
+| [Article 12](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L1069) | A missed base deadline excludes the transaction route even with permission pending. Reversed dates alone do not prove lateness. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.transaction_permission_pending` |
+| [Article 12](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L1095) | A quarter end exists exactly when the event date is valid. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.quarter_anchor_exists_iff` |
+| [Article 12](../../../../CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean#L1108) | Given a valid quarter end, a computed deadline and compliant filing, the payment authority, venue and date determine the result. A missing, invalid or reversed date leaves only the timing check unresolved by itself. | `CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot.quarterly_payment_after_filing` |
+
+Reproduce from the repository root
+
+```sh
+python3 -B scripts/normverify_scaffold.py inspect --law-id cn_05_056 --articles 10 11 12
+lake env lean CnLaw/Semantics/Economic/ResourceTax/CollectionAndPilot.lean
+```
