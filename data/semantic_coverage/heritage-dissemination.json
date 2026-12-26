@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_056",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.county_display"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.organization_boundary"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.encouragement_only"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.research_roles"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.point_partition"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.review_by_item"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.media_boundary"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.dual_role"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.evidence_controls"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.education_boundary"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.covered_iff"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.research_gap"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.funding_boundary"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.separate_business"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Dissemination",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Dissemination.missing_iff"
+  }
+]
