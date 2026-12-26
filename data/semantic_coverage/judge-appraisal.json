@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_02_026",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal.checklist_iff"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal.president_and_size"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal.absent_count"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal.combined_required"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal.focus_separate"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal.review_independent"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal.salary_distinction"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal.candidate_consensus"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal.conflicting_record"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal",
+    "theorem": "CnLaw.Semantics.Constitutional.JudgeSelection.Appraisal.periodic_and_basic"
+  }
+]
