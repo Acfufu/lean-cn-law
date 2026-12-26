@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_09_002",
+    "article": "81",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.statutory_deadline_equations"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "81",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.lengths_ordered_calendar"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "81",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.others_extendable"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "81",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.unapproved_extension_rejected"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "81",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.approved_extensions_have_no_statutory_cap"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "83",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.summary_not_extendable"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "83",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.summary_has_no_extension"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "88",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.calendar_coincidence_not_fixed_90_days"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "88",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.appeal_start_does_not_move_first"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "88",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.approved_extension_eq_and_keeps_start"
+  }
+]

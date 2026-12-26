@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Procedural.AdministrativeLitigation.FilingReview
 import CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack
+import CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines
 import CnLawNational.N.Procedural.S002
 import CnLawNational.S.Procedural.S002
 
@@ -81,6 +82,8 @@ def NormSemanticsPilot.snapshot_cn_09_002 : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_09_002","2017-06-27",52,0,"1","人民法院既不立案，又不作出不予立案裁定的，当事人可以向上一级人民法院起诉。上一级人民法院认为符合起诉条件的，应当立案、审理，也可以指定其他下级人民法院立案、审理。"],"owners":["CnLaw.Semantics.Procedural.AdministrativeLitigation.FilingReview"],"spans":[[0,81]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_09_002","2017-06-27",81,0,"1","人民法院应当在立案之日起六个月内作出第一审判决。有特殊情况需要延长的，由高级人民法院批准，高级人民法院审理第一审案件需要延长的，由最高人民法院批准。"],"owners":["CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines"],"spans":[[0,74]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_09_002","2017-06-27",82,0,"1","人民法院审理下列第一审行政案件，认为事实清楚、权利义务关系明确、争议不大的，可以适用简易程序："],"owners":["CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack"],"spans":[[0,47]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_09_002","2017-06-27",82,0,"1.1","（一）被诉行政行为是依法当场作出的；"],"owners":["CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack"],"spans":[[0,18]],"unmappedClauses":[]}
@@ -93,9 +96,15 @@ def NormSemanticsPilot.snapshot_cn_09_002 : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_09_002","2017-06-27",82,0,"3","发回重审、按照审判监督程序再审的案件不适用简易程序。"],"owners":["CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack"],"spans":[[0,26]],"unmappedClauses":[]}
 
--- @norm-verify-text-mapping {"key":["cn_09_002","2017-06-27",83,0,"1","适用简易程序审理的行政案件，由审判员一人独任审理，并应当在立案之日起四十五日内审结。"],"owners":["CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack"],"spans":[[0,42]],"unmappedClauses":[]}
+-- @norm-verify-text-mapping {"key":["cn_09_002","2017-06-27",83,0,"1","适用简易程序审理的行政案件，由审判员一人独任审理，并应当在立案之日起四十五日内审结。"],"owners":["CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack","CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines"],"spans":[[0,42]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_09_002","2017-06-27",84,0,"1","人民法院在审理过程中，发现案件不宜适用简易程序的，裁定转为普通程序。"],"owners":["CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack"],"spans":[[0,34]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_09_002","2017-06-27",88,0,"1","人民法院审理上诉案件，应当在收到上诉状之日起三个月内作出终审判决。"],"owners":["CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines"],"spans":[[0,33]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_09_002","2017-06-27",88,0,"1","人民法院审理上诉案件，应当在收到上诉状之日起三个月内作出终审判决。有特殊情况需要延长的，由高级人民法院批准，高级人民法院审理上诉案件需要延长的，由最高人民法院批准。"],"owners":["CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines"],"spans":[[0,82]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_09_002","2017-06-27",88,0,"1","有特殊情况需要延长的，由高级人民法院批准，高级人民法院审理上诉案件需要延长的，由最高人民法院批准。"],"owners":["CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines"],"spans":[[0,49]],"unmappedClauses":[]}
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Procedural.AdministrativeLitigation.FilingReview","key":["cn_09_002","2017-06-27",50,0,"2","书写起诉状确有困难的，可以口头起诉","List CnLaw.Semantics.AdministrativeLitigation.FilingReview.NvArt50p2aClause","enumeration"]}
 
@@ -303,4 +312,28 @@ def NormSemanticsPilot.snapshot_cn_09_002 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.nvArt82p2Scope
     CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.nvArt82p2Projection
+    NormSemanticsPilot.snapshot_cn_09_002)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines","key":["cn_09_002","2017-06-27",88,0,"1","有特殊情况需要延长的，由高级人民法院批准，高级人民法院审理上诉案件需要延长的，由最高人民法院批准。","List CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.NvArt88p1bClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.nvArt88p1bScope
+    CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.nvArt88p1bProjection
+    NormSemanticsPilot.snapshot_cn_09_002)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines","key":["cn_09_002","2017-06-27",81,0,"1","人民法院应当在立案之日起六个月内作出第一审判决。有特殊情况需要延长的，由高级人民法院批准，高级人民法院审理第一审案件需要延长的，由最高人民法院批准。","List CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.NvArt81p1Clause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.nvArt81p1Scope
+    CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.nvArt81p1Projection
+    NormSemanticsPilot.snapshot_cn_09_002)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialDeadlines","key":["cn_09_002","2017-06-27",88,0,"1","人民法院审理上诉案件，应当在收到上诉状之日起三个月内作出终审判决。","List CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.NvArt88p1aClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.nvArt88p1aScope
+    CnLaw.Semantics.AdministrativeLitigation.TrialDeadlines.nvArt88p1aProjection
     NormSemanticsPilot.snapshot_cn_09_002)
