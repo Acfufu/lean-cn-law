@@ -9464,6 +9464,35 @@ Article 38(3) tests the express branch procedure without equating branches with 
 
 ---
 
+## Must case handlers report an internal inquiry before a disciplinary finding?
+
+Yes. Once an inquiry by procuratorate staff about the case is established, case handlers must make a full and truthful record and report it. Suppose the record is complete and accurate. Missing evidence of a report leaves performance unresolved. Proof that nobody reported establishes a deficiency. Neither finding establishes misconduct by the person who made the inquiry.
+
+[Organic Law of the People's Procuratorates of the People's Republic of China, Articles 47 and 48](https://www.luzhounx.jcy.gov.cn/fzxc/202011/t20201115_3027390.shtml) (`cn_02_004`, revised 26 October 2018, effective 1 January 2019 under Article 53). The [Lean module](../../CnLaw/Semantics/Constitutional/Procuratorate/Safeguards.lean) and namespace are `CnLaw.Semantics.Constitutional.Procuratorate.Safeguards`.
+
+| Provision and record | Test | Theorems |
+| --- | --- | --- |
+| 47(1) i_66[0] | The prohibition covers any entity or individual asking a procurator to go beyond statutory duties, even if the procurator declines. | `demand_limits` |
+| 47(2) i_67[0] | Intervention in judicial activity or interference in a specific case by leading officials or others within scope, or an internal inquiry, suffices. Completeness, truthfulness and reporting are cumulative. One confirmed omission suffices for deficiency. | `reporting_scope`, `fulfillment_iff`, `deficiency_iff` |
+| Same clause | Separate exclusion, unresolved scope and unresolved performance after the duty arises. | `unresolved_paths`, `pending_report` |
+| 47(2) i_67[1] | Read within the same incident, a legal or disciplinary violation triggers accountability by the relevant authorities according to gravity. | `severity_scope` |
+| 48(1) i_68[0] | Check necessary safety measures even without obstruction. | `protection_independent` |
+| 48(1) i_68[1] | Require obstruction, lawful exercise of powers and unlawful conduct, including crime. A disciplinary finding leaves unresolved illegality open. Confirmed absence of illegality excludes this route. | `obstruction_scope`, `discipline_only` |
+| 48 and 47(2) | Once Article 48 liability conditions hold, only the intervention, interference or inquiry test remains for Article 47 accountability for that same act. | `overlap_reduction` |
+
+Call `review.expected f e` once per act. The function `f` assigns established, negated or undetermined to each `Criterion`. The file evidence `e` covers the record and report. Actor qualifications, the open class of officials and others, statutory duties, lawful exercise, misconduct and necessary measures require external assessment. Concurrent triggers determine neither the sanction nor its severity, multiplicity or review procedure.
+
+Suppose an internal inquiry constitutes a disciplinary violation and obstructs the lawful exercise of the procuratorate’s powers. Article 47(2) accountability conditions are met. Article 48 liability remains unresolved until unlawfulness is assessed. Ruling out unlawfulness excludes only the Article 48 route. In the same example, a confirmed inaccurate record establishes deficient performance even while reporting remains unverified.
+
+The five projections use exact excerpts. Article 47(2) keeps both extracted conditions in source order and evaluates alternatives disjunctively. Article 48 checks the extracted actor separately while preserving the original quotation. Run these preliminary checks from the repository root. Formal completeness requires NormVerify.
+
+```sh
+python3 -B scripts/normverify_scaffold.py diagnose --law-id cn_02_004 --articles 47,48 --file CnLaw/Semantics/Constitutional/Procuratorate/Safeguards.lean
+lake env lean CnLaw/Semantics/Constitutional/Procuratorate/Safeguards.lean
+```
+
+---
+
 ## Does conviction always mean expulsion? Does expiry restore the former post?
 
 The [PRC Law on Government Sanctions for Public Employees](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ab57f6e13fa04bb0be9401980ae52af5.html) (`cn_02_046`) was adopted on 2020-06-20 and took effect on 2020-07-01 under Article 68. The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=6) lists the 2020 text. On 2026-12-17 we compared all ten articles against the text published by the State Administration for Market Regulation and found no textual differences.
@@ -9761,6 +9790,24 @@ Both checks concern the same honor held by a living recipient. Each input uses `
 **Boundary checks**. A criminal sentence with serious reputational harm ruled out fails the test. Without a sentence, other qualifying conduct and serious harm suffice. With a sentence and serious harm established, unresolved other conduct does not affect the result. If revocation has yet to occur, the recipient still enjoys the honor.
 
 The conduct, prospective harm and legal status of revocation require external assessment. The model leaves the effective timing of the decision or announcement and custody after death outside its scope.
+
+## Can the President directly confer the Friendship Medal without an NPC Standing Committee decision?
+
+[Articles 6–8 of the PRC Law on State Medals and State Honorary Titles](https://www.nosta.gov.cn/pc/zh/gjkjjl/zcfg/39.shtml) (promulgated 27 December 2015, effective 1 January 2016) allow direct conferral during affairs of state. Reading Article 8 together with Article 3(2), the model also checks foreign nationality and outstanding contribution. Conferral remains discretionary.
+
+Module `CnLaw.Semantics.Constitutional.StateHonors.ConferralRoutes`, namespace `CnLaw.Semantics.Constitutional.StateHonors.ConferralEvidence`.
+
+[ConferralRoutes.lean](../../CnLaw/Semantics/Constitutional/StateHonors/ConferralRoutes.lean) reuses the offices, acts and procedural tests in `EstablishmentAndConferral`. Each projection covers paragraph 1 of the promulgated text.
+
+| Provision and projection | Test | Theorems |
+| --- | --- | --- |
+| Art. 6 `officeProjection` | Check whether the NPC Standing Committee adopted the cited decision for this recipient and this specific honor. | `decision_match_iff` |
+| Art. 7 `performanceProjection` | The President acted on the matching decision, presented the medal or badge and signed and issued the certificate. Signing and issuing form a single certificate requirement. The shortened recipient phrase in the extraction refers to the full statutory description. | `regular_completion_iff` |
+| Art. 8 `directProjection` | Affairs of state supply both condition and timing. Only the Friendship Medal qualifies. A foreign dignitary, international friend or independently verified other eligible person satisfies the recipient category. | `direct_permission_iff`, `contribution_pending`, `separate_routes` |
+
+**Reproduction** Run `lake env lean CnLaw/Semantics/Constitutional/StateHonors/ConferralRoutes.lean` from the repository root to check the examples. Consider a foreign dignitary with verified foreign nationality and outstanding contribution. During affairs of state the President may directly confer the Friendship Medal even when no committee decision was made. Regular completion fails. Leave contribution unresolved and permission becomes unresolved. Switch to the Republic Medal and direct permission fails even then. On the regular route a missing certificate known never to have been issued defeats completion even if the issuer of the decision is unknown.
+
+Absent documentation leaves adoption unresolved. The model examines the cited evidence only. It leaves proposals, voting validity, evaluation of contributions, classification of other recipients and certificate requirements on the direct route to separate assessment. Article 3(2) supplies interpretive support only.
 
 ---
 

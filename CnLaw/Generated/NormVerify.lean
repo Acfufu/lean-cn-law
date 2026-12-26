@@ -4,6 +4,7 @@ import CnLaw.Generated.Constitution.NormVerify
 import CnLaw.Generated.CivilCommercial.NormVerify
 import CnLaw.Generated.Constitutional.NormVerify
 import CnLaw.Generated.Procedural.NormVerify
+import CnLaw.Generated.Constitutional.S004.NormVerify
 import CnLaw.Generated.Constitutional.S005.NormVerify
 import CnLaw.Generated.Constitutional.S011.NormVerify
 import CnLaw.Generated.Constitutional.S012.NormVerify

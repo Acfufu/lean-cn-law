@@ -23069,6 +23069,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.report_and_approval_gap
 #print axioms CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.selection_negated_iff
 #print axioms CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.unresolved_first_appointment
+-- CnLaw.Semantics.Constitutional.Procuratorate.Safeguards
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.deficiency_iff
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.demand_limits
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.discipline_only
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.fulfillment_iff
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.obstruction_scope
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.overlap_reduction
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.pending_report
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.protection_independent
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.reporting_scope
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.severity_scope
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.Safeguards.unresolved_paths
 -- CnLaw.Semantics.Constitutional.PublicOffice.Assembly
 #print axioms CnLaw.Semantics.PublicOffice.DeputyStatus.restore_iff
 #print axioms CnLaw.Semantics.PublicOffice.DeputyStatus.rights_boundary
@@ -23653,6 +23665,12 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Constitutional.StateCouncilOrg.art7_membership_and_chair_iff
 #print axioms CnLaw.Semantics.Constitutional.StateCouncilOrg.art8_task_and_publication_iff
 #print axioms CnLaw.Semantics.Constitutional.StateCouncilOrg.art9_premier_signing_iff
+-- CnLaw.Semantics.Constitutional.StateHonors.ConferralRoutes
+#print axioms CnLaw.Semantics.Constitutional.StateHonors.ConferralEvidence.contribution_pending
+#print axioms CnLaw.Semantics.Constitutional.StateHonors.ConferralEvidence.decision_match_iff
+#print axioms CnLaw.Semantics.Constitutional.StateHonors.ConferralEvidence.direct_permission_iff
+#print axioms CnLaw.Semantics.Constitutional.StateHonors.ConferralEvidence.regular_completion_iff
+#print axioms CnLaw.Semantics.Constitutional.StateHonors.ConferralEvidence.separate_routes
 -- CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral
 #print axioms CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art10_merit_register_iff
 #print axioms CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art1_purpose_iff
