@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_040",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.standing_iff"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.standing_negated_iff"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.standing_without_match"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.staff_boundary"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.staff_negated_iff"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.staff_distinction"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.independent_service"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.service_result"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.service_boundary"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.missing_service"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.opposite_credits"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.student_iff"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.student_negated_iff"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.public_only_iff"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.access_result"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Parity",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Parity.student_cases"
+  }
+]

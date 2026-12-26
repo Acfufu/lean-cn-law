@@ -3,6 +3,7 @@
 import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Administrative.PrivateEducation.Liability
 import CnLaw.Semantics.Administrative.PrivateEducation.Operation
+import CnLaw.Semantics.Administrative.PrivateEducation.Parity
 import CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure
 import CnLawNational.N.Administrative.S040
 import CnLawNational.S.Administrative.S040
@@ -37,6 +38,12 @@ def NormSemanticsPilot.snapshot_cn_04_040 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_04_040","2018-12-29",22,0,"1","学校理事会或者董事会行使下列职权：\n（一）聘任和解聘校长；\n（二）修改学校章程和制定学校的规章制度；\n（三）制定发展规划，批准年度工作计划；\n（四）筹集办学经费，审核预算、决算；\n（五）决定教职工的编制定额和工资标准；\n（六）决定学校的分立、合并、终止；\n（七）决定其他重大事项。"],"owners":["CnLaw.Semantics.Administrative.PrivateEducation.Operation"],"spans":[[0,16],[21,28],[33,49],[54,69],[74,88],[93,108],[113,126],[131,139]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_040","2018-12-29",22,0,"2","其他形式决策机构的职权参照本条规定执行。"],"owners":["CnLaw.Semantics.Administrative.PrivateEducation.Operation"],"spans":[[0,19]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_040","2018-12-29",28,0,"1","民办学校的教师、受教育者与公办学校的教师、受教育者具有同等的法律地位。"],"owners":["CnLaw.Semantics.Administrative.PrivateEducation.Parity"],"spans":[[0,34]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_040","2018-12-29",32,0,"1","民办学校教职工在业务培训、职务聘任、教龄和工龄计算、表彰奖励、社会活动等方面依法享有与公办学校教职工同等权利。"],"owners":["CnLaw.Semantics.Administrative.PrivateEducation.Parity"],"spans":[[0,12],[13,17],[18,25],[26,30],[31,54]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_040","2018-12-29",34,0,"1","民办学校的受教育者在升学、就业、社会优待以及参加先进评选等方面享有与同级同类公办学校的受教育者同等权利。"],"owners":["CnLaw.Semantics.Administrative.PrivateEducation.Parity"],"spans":[[0,12],[13,15],[16,51]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_040","2018-12-29",36,0,"1","举办者投入民办学校的资产、国有资产、受赠的财产以及办学积累"],"owners":["CnLaw.Semantics.Administrative.PrivateEducation.Operation"],"spans":[[0,12],[13,17],[18,23],[25,29]],"unmappedClauses":[]}
 
@@ -424,6 +431,30 @@ def NormSemanticsPilot.snapshot_cn_04_040 : CnLawNormVerify.Snapshot :=
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.PrivateEducation.Operation.art19p4Scope
     CnLaw.Semantics.PrivateEducation.Operation.art19p4Projection
+    NormSemanticsPilot.snapshot_cn_04_040)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.PrivateEducation.Parity","key":["cn_04_040","2018-12-29",32,0,"1","民办学校教职工在业务培训、职务聘任、教龄和工龄计算、表彰奖励、社会活动等方面依法享有与公办学校教职工同等权利。","List CnLaw.Semantics.PrivateEducation.Parity.StaffMatter","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PrivateEducation.Parity.staff
+    CnLaw.Semantics.PrivateEducation.Parity.staffProjection
+    NormSemanticsPilot.snapshot_cn_04_040)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.PrivateEducation.Parity","key":["cn_04_040","2018-12-29",28,0,"1","民办学校的教师、受教育者与公办学校的教师、受教育者具有同等的法律地位。","List (CnLaw.Semantics.PrivateEducation.Parity.Role × CnLaw.Semantics.PrivateEducation.Parity.Role)","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PrivateEducation.Parity.peers
+    CnLaw.Semantics.PrivateEducation.Parity.peersProjection
+    NormSemanticsPilot.snapshot_cn_04_040)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.PrivateEducation.Parity","key":["cn_04_040","2018-12-29",34,0,"1","民办学校的受教育者在升学、就业、社会优待以及参加先进评选等方面享有与同级同类公办学校的受教育者同等权利。","List CnLaw.Semantics.PrivateEducation.Parity.StudyMatter","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PrivateEducation.Parity.study
+    CnLaw.Semantics.PrivateEducation.Parity.studyProjection
     NormSemanticsPilot.snapshot_cn_04_040)
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure","key":["cn_04_040","2018-12-29",58,0,"2","民办学校自己要求终止的，由民办学校组织清算；","List CnLaw.Semantics.PrivateEducation.SchoolClosure.Art58p2SchoolLiq","enumeration"]}

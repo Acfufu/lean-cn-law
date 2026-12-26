@@ -1,0 +1,16 @@
+## Who can serve as a public-school comparator?
+
+Chapter IV of the [Private Education Promotion Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_7d481035209f42e39f2b0c0557f8b9b5.html) (cn_04_040). Article 67 gives the original effective date of 2003-09-01. The third amendment took effect on 2018-12-29 under [Presidential Order No. 24](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201912/t20191211_1055760.html). Checked on 2026-12-26. Each article below has one paragraph matching the pinned edition.
+
+Module `CnLaw.Semantics.Administrative.PrivateEducation.Parity`, namespace `CnLaw.Semantics.PrivateEducation.Parity`.
+
+| Provision and projection | Comparison | Theorems |
+| --- | --- | --- |
+| 28(1) `peersProjection` | Compare teachers with teachers and learners with learners for legal status. Unknown roles stay open unless one side is already known to be other staff. Specific rights can require further checks. | `standing_iff`, `standing_negated_iff`, `standing_without_match` |
+| 32(1) `staffProjection` | Teachers and other employees can compare their rights with public school staff in training, appointment, teaching service, total service, commendations and awards, and social activities. Applicable legal rules must be checked for every matter. For an unlisted matter, also check whether the open-ended list covers it. | `staff_boundary`, `staff_negated_iff`, `staff_distinction` |
+| 32(1) Service credit | For the same history and units, subtract private credit from public credit. Zero means equal credit. A positive difference indicates less private credit, a negative one more. Report teaching and total service independently even if opposite differences sum to zero. Other matters and learner-only roles fall outside this calculation. An unknown role or missing credit for the selected service leaves the difference pending. | `independent_service`, `service_result`, `service_boundary`, `missing_service`, `opposite_credits` |
+| 34(1) `studyProjection` | Further education, employment, social preferences and participation in selection for honours require the same level and type of public school. One mismatch excludes the sample even if the other attribute is unknown. Check additional matters separately. Once the schools match, the matter is covered and both rules are known, report public-only, private-only or equal access. | `student_iff`, `student_negated_iff`, `public_only_iff`, `access_result`, `student_cases`, `standing_without_match` |
+
+Suppose the schools are at the same level and public school learners may enter a selection process for honours. If the schools also match in type and private school learners cannot enter, record public-only access. Missing evidence about private eligibility leaves the comparison pending even with matching schools. An unknown type leaves it pending. A different type calls for another comparator. Entry does not guarantee selection.
+
+Hold the role, matter and other circumstances fixed. Verify school ownership, affiliation, classifications, applicable rules and any extension externally. Use `none` or `undetermined` for missing or conflicting evidence. Supply exact credits in common units without assuming conversion or rounding rules. Differences warrant review and do not establish infringement. Equal exclusion does not establish legality.
