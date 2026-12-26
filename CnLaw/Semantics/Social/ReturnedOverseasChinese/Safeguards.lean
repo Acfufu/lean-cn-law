@@ -355,10 +355,25 @@ theorem delay_iff (p : Person) (income delayed : FactStatus) :
       (remittance.expected p income delayed).1 = .established ∧ delayed = .established := by
   simp only [remittance, scope_iff, FactStatus.and_eq_established_iff, and_assoc]
 
+@[legal_source] def exitArt18p1 : LawSource.SourceText :=
+  LawSource.SourceText.inEdition ⟨"cn_06_003", "2009-08-27"⟩ (.ordinary 18) "1"
+    "归侨、侨眷申请出境，有关主管部门应当在规定期限内办理手续。"
+
+@[legal_source] def exitArt18p2 : LawSource.SourceText :=
+  LawSource.SourceText.inEdition ⟨"cn_06_003", "2009-08-27"⟩ (.ordinary 18) "2"
+    "归侨、侨眷确因境外直系亲属病危、死亡或者限期处理境外财产等特殊情况急需出境的，有关主管部门应当根据申请人提供的有效证明优先办理手续。"
+
+@[legal_source] def exitArt19p1 : LawSource.SourceText :=
+  LawSource.SourceText.inEdition ⟨"cn_06_003", "2009-08-27"⟩ (.ordinary 19) "1"
+    "国家保障归侨、侨眷出境探亲的权利。"
+
+@[legal_source] def exitArt19p2 : LawSource.SourceText :=
+  LawSource.SourceText.inEdition ⟨"cn_06_003", "2009-08-27"⟩ (.ordinary 19) "2"
+    "归侨、侨眷职工按照国家有关规定享受出境探亲的待遇。"
+
 /-- 第18条第1款只触发限期办理义务，不推定许可或统一天数。 -/
 @[legal_model] def processing : LegalModel (Person → FactStatus → FactStatus) :=
-  ⟨{ source := returned.reading.source.atPosition (.ordinary 18) "1"
-        "归侨、侨眷申请出境，有关主管部门应当在规定期限内办理手续。"
+  ⟨{ source := exitArt18p1
      methods := [.literal]
      conclusion := "申请即触发有关主管部门在规定期限内办理的义务。"
      scopeNote := "不判断期限届满或许可结果。"
@@ -369,8 +384,7 @@ theorem delay_iff (p : Person) (income delayed : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def reasons : LegalModel (List Reason) :=
-  ⟨{ source := returned.reading.source.atPosition (.ordinary 18) "2"
-        "归侨、侨眷确因境外直系亲属病危、死亡或者限期处理境外财产等特殊情况急需出境的，有关主管部门应当根据申请人提供的有效证明优先办理手续。"
+  ⟨{ source := exitArt18p2
      methods := [.literal]
      conclusion := "病危和死亡均指境外直系亲属，财产项有期限限定。"
      scopeNote := "仅列明示事由，等特殊情况另由外部核定。" },
@@ -419,6 +433,21 @@ theorem priority_iff (p : Person) (x : ExitRequest) :
   simp [priority, processing, scope_iff, listed, reasons, FactStatus.and_eq_established_iff,
     either, and_assoc, or_assoc]
 
+/-- 身份已确认后，任一必要条件被排除即可否定本组。仅从事由入手时，
+须同时排除病危、死亡、限期财产处理及其他特殊情况。 -/
+theorem priority_negated_iff (p : Person) (x : ExitRequest) :
+    priority.expected p x = .negated ↔
+      (p.returnedStatus = .established ∨ p.familyStatus = .established) ∧
+      (x.applied = .negated ∨
+       ((x.overseasDirectKin = .negated ∨ x.critical = .negated) ∧
+        (x.overseasDirectKin = .negated ∨ x.death = .negated) ∧
+        (x.overseasPropertyHandling = .negated ∨ x.timeLimit = .negated) ∧
+        x.otherSpecial = .negated) ∨
+       x.urgentBecause = .negated ∨ x.validProof = .negated) := by
+  simp only [priority, withinScope, protectedPerson, either]
+  split <;> simp_all [listed, reasons, FactStatus.and_eq_negated_iff,
+    FactStatus.or_eq_negated_iff, and_assoc, or_assoc]
+
 /-- 仅比较财产事由的文字覆盖，不从实施办法推导无条件优先。 -/
 @[legal_model] def propertyComparison :
     LegalModel (FactStatus → FactStatus → FactStatus × FactStatus) :=
@@ -453,16 +482,28 @@ theorem property_boundary (other proof : FactStatus) :
 /-- 出境探亲权与本条第2款职工待遇分别输出。 -/
 @[legal_model] def visit : LegalModel (Person → FactStatus → FactStatus → FactStatus →
     FactStatus × FactStatus) :=
-  ⟨{ source := returned.reading.source.atPosition (.ordinary 19) "2"
-        "归侨、侨眷职工按照国家有关规定享受出境探亲的待遇。"
-     supporting := [⟨returned.reading.source.atPosition (.ordinary 19) "1"
-        "国家保障归侨、侨眷出境探亲的权利。", .relatedProvision, "第1款不以职工身份为限。"⟩]
+  ⟨{ source := exitArt19p2
+     supporting := [⟨exitArt19p1, .relatedProvision, "第1款不以职工身份为限。"⟩]
      methods := [.literal, .systematic]
      conclusion := "出境探亲权与职工依规定享受待遇的条件不同。"
      scopeNote := "不判断签证、假期天数和其他规范下的待遇。"
      externalFacts := ["出境探亲事项、职工身份及国家有关规定的待遇条件。"] },
    fun p purpose worker eligible =>
      (withinScope p purpose, withinScope p ((purpose.and worker).and eligible))⟩
+
+/-- 探亲目的待核时，已确认非职工仍可排除本款职工待遇。
+身份尚未确认则沿用本专题的适用范围限制，两项均待定。 -/
+theorem visit_status (p : Person) (v w e : FactStatus) :
+    visit.expected p v w e =
+      if p.returnedStatus = .established ∨ p.familyStatus = .established then
+        (v, if v = .negated ∨ w = .negated ∨ e = .negated then .negated
+            else if v = .established ∧ w = .established ∧ e = .established then
+              .established else .undetermined)
+      else (.undetermined, .undetermined) := by
+  simp only [visit, withinScope, protectedPerson, either]
+  split
+  · cases v <;> cases w <;> cases e <;> decide
+  · rfl
 
 theorem visit_benefits_iff (p : Person) (v w e : FactStatus) :
     (visit.expected p v w e).2 = .established ↔
@@ -767,7 +808,7 @@ example :
     (decode := art15p1RemitMapping.decodeWrapped "国家")
 
 @[legal_model] def art18p1ProcModel : LegalModel (List SafeguardsNormClause) :=
-  processing.reading.source.literalModel
+  exitArt18p1.literalModel
     "归侨、侨眷申请出境，有关主管部门应当在规定期限内办理手续。"
     "仅核对第18条第1款限期办理手续义务。"
     [.art18p1ExitProcessingDeadline]
@@ -782,10 +823,12 @@ example :
     (decode := art18p1ProcMapping.decodeWrapped "归侨、侨眷申请出境，有关主管部门应当")
     (prerequisites := ["归侨、侨眷申请出境"])
     (proceduralTiming := some "规定期限内")
+    (wrongActors := ["申请人"])
+    (variants := [(fun _ => "在规定期限后办理手续", none)])
 
 @[legal_model] def art18p2PrioModel : LegalModel (List SafeguardsNormClause) :=
-  reasons.reading.source.literalModel
-    "归侨、侨眷确因境外直系亲属病危、死亡或者限期处理境外财产等特殊情况急需出境的，有关主管部门应当根据有效证明优先办理手续。"
+  exitArt18p2.literalModel
+    "归侨、侨眷确因境外直系亲属病危、死亡或者限期处理境外财产等特殊情况急需出境的，有关主管部门应当根据申请人提供的有效证明优先办理手续。"
     "仅核对第18条第2款优先办理手续义务。"
     [.art18p2ExitPriorityProcessing]
 
@@ -799,10 +842,11 @@ example :
     (decode := art18p2PrioMapping.decodeWrapped
       "归侨、侨眷确因境外直系亲属病危、死亡或者限期处理境外财产等特殊情况急需出境的，有关主管部门应当")
     (prerequisites := ["归侨、侨眷确因境外直系亲属病危、死亡或者限期处理境外财产等特殊情况急需出境"])
+    (wrongActors := ["申请人"])
+    (variants := [(fun _ => "无需有效证明优先办理手续", none)])
 
 @[legal_model] def art19p1VisitModel : LegalModel (List SafeguardsNormClause) :=
-  (returned.reading.source.atPosition (.ordinary 19) "1"
-    "国家保障归侨、侨眷出境探亲的权利。").literalModel
+  exitArt19p1.literalModel
     "国家保障归侨、侨眷出境探亲的权利。"
     "仅核对第19条第1款出境探亲权保障。"
     [.art19p1FamilyVisitRight]
@@ -817,9 +861,11 @@ example :
     (decode := art19p1VisitMapping.decodeExact
       "出境探亲的权利受国家保障"
       "国家保障归侨、侨眷出境探亲的权利")
+    (wrongActors := ["归侨、侨眷职工"])
+    (variants := [(fun _ => "出境探亲的权利仅限职工", none)])
 
 @[legal_model] def art19p2WorkerModel : LegalModel (List SafeguardsNormClause) :=
-  visit.reading.source.literalModel
+  exitArt19p2.literalModel
     "归侨、侨眷职工按照国家有关规定享受出境探亲的待遇。"
     "仅核对第19条第2款归侨侨眷职工出境探亲待遇。"
     [.art19p2WorkerVisitBenefits]
@@ -832,6 +878,8 @@ example :
 @[norm_projection] def art19p2WorkerProjection : LegalModel.EnumerationProjection art19p2WorkerModel :=
   art19p2WorkerMapping.statement .right "归侨、侨眷职工"
     (decode := art19p2WorkerMapping.decodeWrapped "归侨、侨眷职工")
+    (wrongActors := ["归侨、侨眷"])
+    (variants := [(fun _ => "无条件享受出境探亲的待遇", none)])
 
 /-- 第27条第1款上游 N 记录（`S003.i_40[0]`）将分号后应由非法侵占人承担的“造成损失的，依法承担赔偿责任”
 一并归于主体“有关主管部门”，存在跨分号民事赔偿义务主体倒置缺陷；仅保留逐字原文映射，不建立 `@[norm_projection]`。 -/
@@ -845,5 +893,132 @@ example :
   art27p1RestitModel.mapSingleExplicit
     "违反本法第十三条规定，非法侵占归侨、侨眷在国内私有房屋的，有关主管部门应当责令退还；造成损失的，依法承担赔偿责任"
     [.art27p1HousingIllegalOccupationLiability]
+
+/-- 第18条第1款。限已办理的案件，外部按同一尺度给出办理时点及最后允许时点。
+缺少比较依据时保留未定，不把尚未办理等同于已经逾期。 -/
+@[legal_model] def processedLate :
+    LegalModel (Person → FactStatus → Option (Nat × Nat) → FactStatus) :=
+  ⟨{ processing.reading with
+     conclusion := "限期办理义务成立且实际办理晚于最后允许时点，才认定本次办理超期。"
+     scopeNote := "不换算期间，不推断许可结果、归责或救济。"
+     externalFacts := ["申请事实、办理时点及依法核定的含当点截止界限。"] },
+   fun p applied times => withinScope p (applied.and (match times with
+     | none => .undetermined
+     | some (done, last) => FactStatus.ofBool (decide (last < done))))⟩
+
+theorem processedLate_iff (p : Person) (a : FactStatus) (t : Option (Nat × Nat)) :
+    processedLate.expected p a t = .established ↔
+      processing.expected p a = .established ∧
+      ∃ done last, t = some (done, last) ∧ last < done := by
+  cases t with
+  | none => simp [processedLate, processing, scope_iff, FactStatus.and_eq_established_iff]
+  | some pair =>
+    obtain ⟨done, last⟩ := pair
+    simp [processedLate, processing, scope_iff, FactStatus.and_eq_established_iff, FactStatus.ofBool_eq_established_iff, and_assoc]
+
+/-- 身份确认后，未申请或已知按期办理可排除本项超期。缺少时点本身不能排除超期。 -/
+theorem processedLate_negated_iff (p : Person) (a : FactStatus) (t : Option (Nat × Nat)) :
+    processedLate.expected p a t = .negated ↔
+      protectedPerson.expected p = .established ∧
+      (a = .negated ∨ ∃ done last, t = some (done, last) ∧ done ≤ last) := by
+  by_cases hp : protectedPerson.expected p = .established
+  · rcases t with _ | ⟨done, last⟩ <;>
+      simp [processedLate, withinScope, hp, FactStatus.and_eq_negated_iff,
+        FactStatus.ofBool_eq_negated_iff, and_assoc]
+  · simp [processedLate, withinScope, hp]
+
+theorem deadline_boundary (p : Person) (a : FactStatus) (last : Nat)
+    (h : processing.expected p a = .established) :
+    processedLate.expected p a (some (last, last)) = .negated ∧
+    processedLate.expected p a (some (last + 1, last)) = .established ∧
+    processedLate.expected p a none = .undetermined := by
+  unfold processing at h
+  simp only [withinScope] at h
+  split at h
+  · rename_i hp
+    simp [processedLate, withinScope, hp, h, FactStatus.ofBool, FactStatus.and]
+  · contradiction
+
+/-- 同一申请的每一组材料对应一个事实基础，可包括共同起作用的情况。
+首组必填。其余组沿用同一申请事实。未核清的可能事由也要作为待定组输入。 -/
+@[legal_model] structure ExitFile where
+  first : ExitRequest
+  rest : List { x : ExitRequest // x.applied = first.applied }
+
+@[legal_model] def filePriority : LegalModel (Person → ExitFile → FactStatus) :=
+  ⟨{ priority.reading with
+     conclusion := "逐组核实特殊情况、因果急需与有效证明，任一组齐备即应优先办理。"
+     scopeNote := "证据可合并支持同一事由，不把无关事由的证明移用过来。"
+     externalFacts := ["同一次申请的完整事由及每组证据的关联和效力。"] },
+   fun p f => f.rest.foldr (fun x acc => (priority.expected p x.val).or acc)
+     (priority.expected p f.first)⟩
+
+theorem filePriority_iff (p : Person) (f : ExitFile) :
+    filePriority.expected p f = .established ↔
+      ∃ x ∈ f.first :: f.rest.map Subtype.val, priority.expected p x = .established := by
+  obtain ⟨first, rest⟩ := f
+  change List.foldr _ _ rest = _ ↔ ∃ x ∈ first :: rest.map Subtype.val, _
+  induction rest with
+  | nil => simp
+  | cons x xs ih =>
+    rw [List.foldr_cons, either, ih]
+    simp [or_left_comm]
+
+/-- 排除优先办理须逐组排除。没有成立组时，一组待核即可阻止否定。 -/
+theorem filePriority_negated_iff (p : Person) (f : ExitFile) :
+    filePriority.expected p f = .negated ↔
+      ∀ x ∈ f.first :: f.rest.map Subtype.val, priority.expected p x = .negated := by
+  obtain ⟨first, rest⟩ := f
+  change List.foldr _ _ rest = _ ↔ ∀ x ∈ first :: rest.map Subtype.val, _
+  induction rest with
+  | nil => simp
+  | cons x xs ih =>
+    rw [List.foldr_cons, FactStatus.or_eq_negated_iff, ih]
+    simp [and_left_comm]
+
+/-- 第18条的优先办理仍受一般办理义务约束。第19条探亲待遇另查本次目的和职工资格。 -/
+theorem priority_and_visit_benefits (p : Person) (f : ExitFile) (v w e : FactStatus)
+    (h : filePriority.expected p f = .established) :
+    processing.expected p f.first.applied = .established ∧
+    (visit.expected p v w e).1 = v ∧
+    ((visit.expected p v w e).2 = .established ↔
+      v = .established ∧ w = .established ∧ e = .established) := by
+  obtain ⟨x, hx, hit⟩ := (filePriority_iff p f).mp h
+  have same : x.applied = f.first.applied := by
+    rcases List.mem_cons.mp hx with rfl | hx
+    · rfl
+    · obtain ⟨y, _, rfl⟩ := List.mem_map.mp hx
+      exact y.property
+  have duty := ((priority_iff p x).mp hit).1
+  rw [same] at duty
+  have hp : protectedPerson.expected p = .established := by
+    exact (either _ _).mpr ((scope_iff _ _).mp duty).1
+  refine ⟨duty, ?_, ?_⟩
+  · simp [visit, withinScope, hp]
+  · rw [visit_benefits_iff]
+    simp [visit, withinScope, hp]
+
+/-- 境外直系亲属病危确致急需，但其证明状态为 k。另一限期财产事项有证明，
+是否因此急需为 u。两组不得交叉拼接。探亲权和职工待遇不随证明的变化而变。 -/
+theorem separate_evidence (k u w : FactStatus) :
+    let p : Person := ⟨.established, .negated⟩
+    let kinCase : ExitRequest := ⟨.established, .established, .established, .negated,
+      .negated, .negated, .negated, .established, k⟩
+    let propertyCase : ExitRequest := ⟨.established, .negated, .negated, .negated,
+      .established, .established, .negated, u, .established⟩
+    let f : ExitFile := ⟨kinCase, [⟨propertyCase, rfl⟩]⟩
+    filePriority.expected p f = u.or k ∧
+      visit.expected p .established w .established = (.established, w) := by
+  cases k <;> cases u <;> cases w <;> decide
+
+/-- 非职工侨眷因境外直系亲属死亡急需出境，探亲权与优先办理均成立。
+仅将直系亲属关系改为待核，优先办理随之待核，探亲权不受影响。 -/
+example (kinship : FactStatus) :
+    let p : Person := ⟨.negated, .established⟩
+    let x : ExitRequest := ⟨.established, kinship, .negated, .established,
+      .negated, .negated, .negated, .established, .established⟩
+    filePriority.expected p ⟨x, []⟩ = kinship ∧
+      visit.expected p .established .negated .undetermined = (.established, .negated) := by
+  cases kinship <;> decide
 
 end CnLaw.Semantics.ReturnedOverseasChinese.Safeguards

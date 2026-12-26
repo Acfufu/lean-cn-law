@@ -87,6 +87,12 @@
     "law_id": "cn_06_003",
     "article": "18",
     "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Safeguards",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.priority_negated_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Safeguards",
     "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.property_boundary"
   },
   {
@@ -100,5 +106,53 @@
     "article": "19",
     "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Safeguards",
     "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.visit_benefits_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "19",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Safeguards",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.visit_status"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Safeguards",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.processedLate_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Safeguards",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.processedLate_negated_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Safeguards",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.deadline_boundary"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Safeguards",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.filePriority_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Safeguards",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.filePriority_negated_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Safeguards",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.separate_evidence"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "19",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Safeguards",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.Safeguards.priority_and_visit_benefits"
   }
 ]
