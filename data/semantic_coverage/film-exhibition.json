@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_062",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.FilmIndustry.Exhibition",
+    "theorem": "CnLaw.Semantics.FilmIndustry.Exhibition.guaranteed_iff"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.FilmIndustry.Exhibition",
+    "theorem": "CnLaw.Semantics.FilmIndustry.Exhibition.shortfall_iff"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.FilmIndustry.Exhibition",
+    "theorem": "CnLaw.Semantics.FilmIndustry.Exhibition.unresolved_iff"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.FilmIndustry.Exhibition",
+    "theorem": "CnLaw.Semantics.FilmIndustry.Exhibition.completion_flip"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.FilmIndustry.Exhibition",
+    "theorem": "CnLaw.Semantics.FilmIndustry.Exhibition.extra_time_iff"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.FilmIndustry.Exhibition",
+    "theorem": "CnLaw.Semantics.FilmIndustry.Exhibition.cinema_iff"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.FilmIndustry.Exhibition",
+    "theorem": "CnLaw.Semantics.FilmIndustry.Exhibition.mobile_checks"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.FilmIndustry.Exhibition",
+    "theorem": "CnLaw.Semantics.FilmIndustry.Exhibition.failure_iff"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.FilmIndustry.Exhibition",
+    "theorem": "CnLaw.Semantics.FilmIndustry.Exhibition.pending_iff"
+  }
+]
