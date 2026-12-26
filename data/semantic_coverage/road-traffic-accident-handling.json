@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_044",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.driver_rescue_report"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.immediate_exit_conditions"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.report_if_staying"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.clear_first_conditions"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.flight_report_trigger"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.reward_requires_verification"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.response_breach"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.custody_after_retention"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.finding_and_service"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.post_mediation_route"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.rescue_without_payment"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.fund_advance_ground"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.insurance_partition"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.shares_defined"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.shares_exact"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "77",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling.off_road_reference"
+  }
+]
