@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_02_012",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.GroupMeetings",
+    "theorem": "CnLaw.Semantics.NpcscRules.GroupMeetings.meeting_basis"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.GroupMeetings",
+    "theorem": "CnLaw.Semantics.NpcscRules.GroupMeetings.rotation_iff"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.GroupMeetings",
+    "theorem": "CnLaw.Semantics.NpcscRules.GroupMeetings.wrong_turn"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.GroupMeetings",
+    "theorem": "CnLaw.Semantics.NpcscRules.GroupMeetings.report_gap_iff"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.GroupMeetings",
+    "theorem": "CnLaw.Semantics.NpcscRules.GroupMeetings.report_pending"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.GroupMeetings",
+    "theorem": "CnLaw.Semantics.NpcscRules.GroupMeetings.roster_iff"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.GroupMeetings",
+    "theorem": "CnLaw.Semantics.NpcscRules.GroupMeetings.separate_vice_iff"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.GroupMeetings",
+    "theorem": "CnLaw.Semantics.NpcscRules.GroupMeetings.all_chair_iff"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.GroupMeetings",
+    "theorem": "CnLaw.Semantics.NpcscRules.GroupMeetings.single_group_fails"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.GroupMeetings",
+    "theorem": "CnLaw.Semantics.NpcscRules.GroupMeetings.missing_groups"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.GroupMeetings",
+    "theorem": "CnLaw.Semantics.NpcscRules.GroupMeetings.vice_pending"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.GroupMeetings",
+    "theorem": "CnLaw.Semantics.NpcscRules.GroupMeetings.joint_plan_status"
+  }
+]
