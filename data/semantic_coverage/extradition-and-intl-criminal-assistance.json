@@ -616,5 +616,17 @@
     "article": "70",
     "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
     "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art70_effective_date_boundary"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "58",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.TransferNotice",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.TransferNotice.delegation_only"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "59",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.TransferNotice",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.TransferNotice.approved_procedure_iff"
   }
 ]
