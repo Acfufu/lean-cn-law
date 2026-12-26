@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_05_030",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.Price.FineChoice",
+    "theorem": "CnLaw.Semantics.Economic.Price.FineChoice.marking_known"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.Price.FineChoice",
+    "theorem": "CnLaw.Semantics.Economic.Price.FineChoice.marking_missing"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Price.FineChoice",
+    "theorem": "CnLaw.Semantics.Economic.Price.FineChoice.assessment_spec"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Price.FineChoice",
+    "theorem": "CnLaw.Semantics.Economic.Price.FineChoice.separate_bases"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Price.FineChoice",
+    "theorem": "CnLaw.Semantics.Economic.Price.FineChoice.zero_vs_missing"
+  }
+]
