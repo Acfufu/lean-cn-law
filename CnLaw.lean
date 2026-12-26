@@ -1983,6 +1983,7 @@ import CnLaw.Semantics.Economic.ImportExportInspection.Confidentiality
 import CnLaw.Semantics.Economic.ImportExportInspection.Export
 import CnLaw.Semantics.Economic.ImportExportInspection.Imports
 import CnLaw.Semantics.Economic.ImportExportInspection.Supervision
+import CnLaw.Semantics.Economic.MarketDuties.AccountingRecords
 import CnLaw.Semantics.Economic.MarketDuties.BiddingNegotiation
 import CnLaw.Semantics.Economic.MarketDuties.BiddingPeriods
 import CnLaw.Semantics.Economic.MarketDuties.BiddingSanctions
