@@ -1,4 +1,4 @@
-## 《军事设施保护法》区域划定、审批层级、征求意见期限与罚则对照核验（第 11、15、18–19、23–24、28、34、36、38、40、55–57、69–70、72 条）
+## 《军事设施保护法》区域划定、审批层级、征求意见期限、罚则对照与损失赔偿（第 11、15、18–19、23–24、28、34、36、38、40、55–57、66–67、69–70、72 条）
 
 `CnLaw/Semantics/Administrative/MilitaryFacilities/ProtectionAndApprovals.lean` 基于全国人大官方公布文本《中华人民共和国军事设施保护法》（`cn_04_016`，2021 年 6 月 10 日第十三届全国人民代表大会常务委员会第二十九次会议修订，中华人民共和国主席令第八十七号公布，2021 年 8 月 1 日起施行；[中国人大网官方全文](http://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311891.html)，与仓库固定镜像 `lexifina/china-law@8cfb75cf` 逐字一致，38 条公开定理，零 `sorry`、零自定义公理），对其施行日期与附则适用范围、禁区/管理区及外围安全控制范围划定权限、陆地/水域禁止活动与军事机关审批及管理单位事前同意、规划建设项目 30 日/90 日征求意见期限与审批门控、设施拆除/迁建/改建/改作民用及军民合用分级审批、作战工程保护与第七章罚则对照进行纯 Lean 4 建模与验证；同时在 `data/semantic_coverage/military-facilities.json` 补登记既有模块 `CnLaw/Findings/NationalAudit/Administrative.lean`（来源 PR #1716）关于第 34 条与第 57 条边防海防管控设施搭建民用设施缺口的公开定理 `militaryFacilities_art34_art57_build_facility_gap`。
 
@@ -22,3 +22,23 @@
   2. 第 28 条第 1 款与第 55 条：危害作战工程安全的“采伐林木”未在第 55 条明列。本项不判断主管部门的其他执法依据，是否可由《森林法》或本法第 60 条第（五）项、第 66 条第 2 款兜底待复核；
   3. 第 28 条第 3 款与第 56 条：未经作战工程管理单位师级以上的上级主管军事机关批准对未划入两区的作战工程进行摄录勘测未列入第 56 条（且第 60 条第（四）项明文仅列军事禁区、军事管理区），是否通过第 60 条第（五）项或第 63 条第（四）项衔接待复核。
 - **外部事实与裁量边界**：涉海事职权、项目是否可能影响保护、是否影响军用舰船行动及审批文件真实性采用 `FactStatus` 三值逻辑，缺证保持 `.undetermined`；“特别重要”“通常不得超过九十日”的例外事由及“情节严重”属外部裁量输入。
+
+### 处理机关尚未确定，能否判断赔偿责任（第 66、67 条）
+
+依据[国防部公布的《中华人民共和国军事设施保护法》](https://www.mod.gov.cn/gfbw/fgwx/flfg/4887217.html)，2021 年 6 月 10 日修订，第 72 条规定自 2021 年 8 月 1 日起施行。
+
+模块 `CnLaw.Semantics.Administrative.MilitaryFacilities.HandlingAndCompensation`，命名空间 `CnLaw.Semantics.Administrative.MilitaryFacilities.HandlingAndCompensation`。
+
+某行为违反本法并已造成危害，现有证据足以认定该行为造成设施损失，海警职权尚待查明。按剩余分工理解，`resolve.expected` 依次输出海警处理待核、有关主管部门处理待核、赔偿责任基础成立（`art66_art67_pending_power`）。如果只有危害而确定无损失，第 66 条仍可适用，第 67 条的赔偿要件不成立。
+
+| 条款与抽取记录 | 原文投影及求值 | 核验边界 | 证明定理 |
+| --- | --- | --- | --- |
+| 第 66 条第 1 款 i_108 | `coastProjection` → `.coast` | 违反本法，破坏或危害至少一项成立，且属海警机构职权范围。 | `art66_coast_iff` |
+| 第 66 条第 2 款 i_109 | `departmentProjection` → `.department` | 同一违法破坏或危害门槛，另核“其他”。 | `art66_department_iff`, `art66_allocation`, `art66_exclusion_iff` |
+| 第 66 条两款 | `resolve.expected` | 比较“其他”的两种读法，核对独立认定下两项处理依据重叠的条件。 | `art66_other_divergence_iff`, `art66_independent_overlap` |
+| 第 67 条第 1 款 i_110 | `compensationProjection` → `.compensation` | 违法、损失及归因均成立才肯定。任一被否定即排除本条依据，其余待核。 | `art67_liability_iff` |
+| 第 66、67 条 | `resolve.expected` | 按剩余分工理解，两款处理依据待核时，已查明的违法致损仍可满足赔偿要件。 | `art66_art67_pending_power` |
+
+`.residual` 按上下款分工将“其他”理解为海警职权以外。`.assessed` 接受对“其他”的独立判断，证据不足传入 `.undetermined`。共同门槛成立时，独立判断与职权取反不一致，两个输出才会有别（`art66_other_divergence_iff`）。双重肯定提示复核（`art66_independent_overlap`），无法据此认定并行管辖。模型不确定具体主管部门、处理措施、赔偿金额或救济程序。
+
+复现时运行 `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_04_016 --articles 66 67`，对照 `corpus/national/cn_04_016/source.json` 下的分条文本。在完成依赖构建的仓库运行 `lake env lean CnLaw/Semantics/Administrative/MilitaryFacilities/HandlingAndCompensation.lean` 可复验定理与正反例。逐款投影均精确比对抽取的主体、条件与行为，按整款还原词序。第 67 条抽取主体是对条件的概括。抽取标签 `.penalty` 仅用于核对记录，不能据此将赔偿认定为行政处罚。

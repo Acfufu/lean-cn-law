@@ -1,4 +1,4 @@
-## Military Facilities Protection Law: Zone Delineation, Approval and Prior Consent, Consultation Deadlines, and Sanction Gaps (Arts. 11, 15, 18–19, 23–24, 28, 34, 36, 38, 40, 55–57, 69–70, 72)
+## Military Facilities Protection Law: Zone Delineation, Approval and Prior Consent, Consultation Deadlines, Sanction Gaps, and Compensation (Arts. 11, 15, 18–19, 23–24, 28, 34, 36, 38, 40, 55–57, 66–67, 69–70, 72)
 
 `CnLaw/Semantics/Administrative/MilitaryFacilities/ProtectionAndApprovals.lean` provides a pure Lean 4 verification (38 public theorems, zero `sorry`, zero custom axioms) of the Law of the People's Republic of China on the Protection of Military Facilities (`cn_04_016`, revised 10 June 2021 at the 29th Session of the 13th NPC Standing Committee, Presidential Order No. 87, effective 1 August 2021; [official NPC text](http://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311891.html), verified verbatim identical to the pinned mirror `lexifina/china-law@8cfb75cf`). It formalizes the effective date and supplementary scope split, zone delineation authorities and the Art. 11/19 perimeter security-control divergence, land/water activity prohibitions and military approval and prior management-unit consent, 30/90-day planning consultation deadlines and approval gates, tiered approvals for facility disposition and dual-use conversion, and combat-works protection versus Chapter VII sanctions. In addition, `data/semantic_coverage/military-facilities.json` backfills the existing public theorem CnLaw.Findings.NationalAudit.Administrative.militaryFacilities_art34_art57_build_facility_gap (from PR #1716, Arts. 34 & 57) without duplicating or altering that file.
 
@@ -22,3 +22,23 @@ Module `CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals
   2. Arts. 28(1) & 55: harmful tree felling (`采伐林木`) is prohibited under Art. 28(1) but omitted from Art. 55 (other enforcement powers are outside this comparison); whether the Forestry Law or Arts. 60(5)/66(2) close the gap requires doctrinal review;
   3. Arts. 28(3) & 56: unauthorized photography/surveying/recording of combat works outside restricted/administrative zones is prohibited under Art. 28(3) without approval from the military authority at division level or above that supervises the works management unit, but omitted from Art. 56 (while Art. 60(4) expressly names only restricted and administrative zones); whether Arts. 60(5) or 63(4) cover it requires doctrinal review.
 - **External facts & open texture**: Maritime jurisdiction, potential impact on military protection, interference with naval operations, and approval authenticity use three-valued `FactStatus` so missing facts remain `.undetermined`; open-textured determinations ("specially important", exceptional grounds beyond "normally 90 days", "serious circumstances") remain external inputs.
+
+### Can liability for loss be assessed while jurisdiction is unresolved? (Arts. 66–67)
+
+The [Ministry of National Defense text of the Law of the PRC on the Protection of Military Facilities](https://www.mod.gov.cn/gfbw/fgwx/flfg/4887217.html) was revised on 10 June 2021 and took effect on 1 August 2021 under Art. 72.
+
+Module `CnLaw.Semantics.Administrative.MilitaryFacilities.HandlingAndCompensation`, namespace `CnLaw.Semantics.Administrative.MilitaryFacilities.HandlingAndCompensation`.
+
+Suppose a violation endangered a facility and caused a proven loss. Coast guard jurisdiction remains uncertain. On the residual reading, `resolve.expected` leaves both handling authorities unresolved while establishing the basis for compensation (`art66_art67_pending_power`). If endangerment is established and loss ruled out, Art. 66 can still apply while Art. 67 fails.
+
+| Paragraph and record | Projection and ground | Test | Theorems |
+| --- | --- | --- | --- |
+| Art. 66(1) i_108 | `coastProjection` → `.coast` | Violation, damage or endangerment, and affirmative coast guard competence. | `art66_coast_iff` |
+| Art. 66(2) i_109 | `departmentProjection` → `.department` | The same conduct threshold plus classification as “other”. | `art66_department_iff`, `art66_allocation`, `art66_exclusion_iff` |
+| Art. 66(1)–(2) | `resolve.expected` | Compare readings of “other” and test for overlapping grounds. | `art66_other_divergence_iff`, `art66_independent_overlap` |
+| Art. 67 i_110 | `compensationProjection` → `.compensation` | Violation, loss and causation must all be established. Any negative defeats this ground. All remaining cases stay open. | `art67_liability_iff` |
+| Arts. 66–67 | `resolve.expected` | Under the residual reading, both handling grounds can remain open while liability is established. | `art66_art67_pending_power` |
+
+The `.residual` reading treats “other” as outside coast guard competence. The `.assessed` reading takes an independent classification, including `.undetermined` for insufficient evidence. Once the conduct threshold is met, the outputs differ exactly when that classification differs from the negation of coast guard competence (`art66_other_divergence_iff`). Two positive results call for review (`art66_independent_overlap`). They do not establish concurrent jurisdiction. The model leaves the specific department, measures, amount and remedies open.
+
+Run `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_04_016 --articles 66 67` against the articles pinned by `corpus/national/cn_04_016/source.json`. With dependencies built, run `lake env lean CnLaw/Semantics/Administrative/MilitaryFacilities/HandlingAndCompensation.lean` for proofs and examples. Each projection checks the extracted actor, prerequisites and statement and maps back to the paragraph in its original word order. The extracted actor in Art. 67 paraphrases the condition. The extraction label `.penalty` does not classify compensation as an administrative sanction.
