@@ -37,9 +37,7 @@ theorem disposition_iff (p i r o t h : FactStatus) :
     let included := p = .established ∨ i = .established ∨ r = .established ∨ o = .established
     ((disposition p i r o t h).1 = .established ↔ included ∧ t = .established) ∧
     ((disposition p i r o t h).2 = .established ↔ included ∧ h = .established) := by
-  have any (x y : FactStatus) : x.or y = .established ↔ x = .established ∨ y = .established := by
-    cases x <;> cases y <;> decide
-  simp [disposition, Residual.assess, id, FactStatus.and_eq_established_iff, any, or_assoc]
+  simp [disposition, Residual.assess, id, FactStatus.and_eq_established_iff, FactStatus.or_eq_established_iff, or_assoc]
 
 theorem unlisted_right (o : FactStatus) :
     disposition .negated .negated .negated o .established .established = (o, o) := by
@@ -84,9 +82,7 @@ theorem investment_iff (c t i k a r : FactStatus) :
       c = .established ∨ t = .established ∨ i = .established ∨ k = .established ∨
         a = .established) ∧
     ((investment c t i k a r).2 = .established ↔ r = .established) := by
-  have any (x y : FactStatus) : x.or y = .established ↔ x = .established ∨ y = .established := by
-    cases x <;> cases y <;> decide
-  simp [investment, Residual.assess, id, any, or_assoc]
+  simp [investment, Residual.assess, id, FactStatus.or_eq_established_iff, or_assoc]
 
 theorem residual_and_returns (a r : FactStatus) :
     investment .negated .negated .negated .negated a r = (a, r) := by
@@ -129,9 +125,7 @@ theorem remittance_iff (r l o f t b : FactStatus) :
     let funds := (r = .established ∧ l = .established) ∨ o = .established ∨ f = .established
     ((remittance r l o f t b).1 = .established ↔ funds ∧ t = .established) ∧
     ((remittance r l o f t b).2 = .established ↔ funds ∧ b = .established) := by
-  have any (x y : FactStatus) : x.or y = .established ↔ x = .established ∨ y = .established := by
-    cases x <;> cases y <;> decide
-  simp [remittance, FactStatus.and_eq_established_iff, any]
+  simp [remittance, FactStatus.and_eq_established_iff, FactStatus.or_eq_established_iff]
 
 theorem pending_return (t b : FactStatus) :
     remittance .established .undetermined .negated .negated t b =
@@ -161,6 +155,152 @@ example : remittance .negated .undetermined .negated .undetermined .established 
     remittance .undetermined .undetermined .established .negated .undetermined .established =
     (.undetermined, .established) := by decide
 
+/-! ## 第5、6条 · 同一转让出资方案的备选事实
+
+只问明确拟以转让完成的出资能否同时找到两条依据。一个版本内的工业产权和
+投资收益在两条间共用，不能将甲版本的转让条件与乙版本的出资形式合并。
+-/
+
+/-- 同一标的的一种事实版本。property 指投资的财产，returns 指投资获得的收益。两处兜底分别认定，机器设备和其他实物分列。
+各字段都须显式提供，分类不互斥，资料不足传入未定。 -/
+@[legal_model] structure TransferCase where
+  property : FactStatus
+  industrial : FactStatus
+  returns : FactStatus
+  otherRight : FactStatus
+  transferLaw : FactStatus
+  successionLaw : FactStatus
+  convertible : FactStatus
+  equipment : FactStatus
+  otherGoods : FactStatus
+  knowHow : FactStatus
+  additionalForm : FactStatus
+  deriving DecidableEq, Repr
+
+/-- 只取转让分支。第6条的形式或收益依据之一足够支持该条，不要求两款同时满足。 -/
+@[legal_model] def transferContribution (x : TransferCase) : FactStatus :=
+  let rights := disposition x.property x.industrial x.returns x.otherRight
+    x.transferLaw x.successionLaw
+  let basis := investment x.convertible (x.equipment.or x.otherGoods) x.industrial
+    x.knowHow x.additionalForm x.returns
+  rights.1.and (basis.1.or basis.2)
+
+/-- 首个版本必给。备选是对同一交易的不同事实描述，并非可以任选的交易。 -/
+@[legal_model] def reviewTransfer (first : TransferCase) (rest : List TransferCase) : FactStatus :=
+  let cases := first :: rest
+  if cases.all (fun x => decide (transferContribution x = .established)) then .established
+  else if cases.all (fun x => decide (transferContribution x = .negated)) then .negated
+  else .undetermined
+
+@[legal_model] def reviewTransferBinding :
+    LegalModel (TransferCase → List TransferCase → FactStatus) :=
+  ⟨{ source := rightsText
+     methods := [.literal, .systematic]
+     supporting := [⟨formsText, .relatedProvision, "核对标的是否落入出资形式，包括等项。"⟩,
+       ⟨reinvestText, .relatedProvision, "同一投资收益可另循第二款再投资。"⟩]
+     conclusion := "按版本分别核对依法转让与至少一款出资依据，仅在全部版本一致支持或排除时给出确定结果。"
+     scopeNote := "一致性是证据处理规则。仅限拟转让出资的两项依据，不为其他出资增设转让前提，不判定交易效力。"
+     externalFacts := ["投资者身份、同一标的的备选分类与完整性、转让和继承的合法条件及两处兜底范围。"] },
+   reviewTransfer⟩
+
+theorem transferContribution_iff (x : TransferCase) :
+    transferContribution x = .established ↔
+      (x.property = .established ∨ x.industrial = .established ∨
+        x.returns = .established ∨ x.otherRight = .established) ∧
+      x.transferLaw = .established ∧
+      (x.convertible = .established ∨ x.equipment = .established ∨
+        x.otherGoods = .established ∨ x.industrial = .established ∨
+        x.knowHow = .established ∨ x.additionalForm = .established ∨
+        x.returns = .established) := by
+  simp only [transferContribution, disposition, investment, Residual.assess, id,
+    FactStatus.and_eq_established_iff, FactStatus.or_eq_established_iff, and_assoc, or_assoc]
+
+theorem transferContribution_excluded_iff (x : TransferCase) :
+    transferContribution x = .negated ↔
+      (x.property = .negated ∧ x.industrial = .negated ∧ x.returns = .negated ∧
+        x.otherRight = .negated) ∨ x.transferLaw = .negated ∨
+      (x.convertible = .negated ∧ x.equipment = .negated ∧ x.otherGoods = .negated ∧
+        x.industrial = .negated ∧ x.knowHow = .negated ∧ x.additionalForm = .negated ∧
+        x.returns = .negated) := by
+  simp only [transferContribution, disposition, investment, Residual.assess, id,
+    FactStatus.and_eq_negated_iff, FactStatus.or_eq_negated_iff, and_assoc, or_assoc]
+
+theorem reviewTransfer_iff (x : TransferCase) (xs : List TransferCase) :
+    (reviewTransfer x xs = .established ↔
+      ∀ y ∈ x :: xs, transferContribution y = .established) ∧
+    (reviewTransfer x xs = .negated ↔
+      ∀ y ∈ x :: xs, transferContribution y = .negated) := by
+  simp only [reviewTransfer, List.all_eq_true, decide_eq_true_eq]
+  split
+  · next h =>
+      have hx := h x (by simp)
+      exact ⟨iff_of_true rfl h, iff_of_false (by decide) (fun hn => by
+        have bad := hn x (by simp)
+        rw [hx] at bad
+        contradiction)⟩
+  · next h =>
+      split
+      · next hn => exact ⟨iff_of_false (by decide) h, iff_of_true rfl hn⟩
+      · next hn => exact ⟨iff_of_false (by decide) h, iff_of_false (by decide) hn⟩
+
+theorem reviewTransfer_pending_iff (x : TransferCase) (xs : List TransferCase) :
+    reviewTransfer x xs = .undetermined ↔
+      (∃ y ∈ x :: xs, transferContribution y ≠ .established) ∧
+      (∃ z ∈ x :: xs, transferContribution z ≠ .negated) := by
+  rw [FactStatus.eq_undetermined_iff_of_established_negated
+    (reviewTransfer_iff x xs).1 (reviewTransfer_iff x xs).2]
+  simp only [Classical.not_forall, exists_prop, ne_eq]
+
+/-- 即使两个事实版本各自有一项依据成立，只要一个无法转让，另一个缺少
+两款出资依据，整体仍排除。其他事实任意，包括继承条件和其他权益认定。 -/
+theorem no_cross_case_support (x y : TransferCase)
+    (ht : x.transferLaw = .negated)
+    (hc : y.convertible = .negated) (he : y.equipment = .negated)
+    (hg : y.otherGoods = .negated) (hi : y.industrial = .negated)
+    (hk : y.knowHow = .negated) (ha : y.additionalForm = .negated)
+    (hr : y.returns = .negated) :
+    reviewTransfer x [y] = .negated := by
+  rw [(reviewTransfer_iff x [y]).2]
+  intro z hz
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
+  rcases hz with rfl | rfl
+  · exact (transferContribution_excluded_iff _).2 (.inr (.inl ht))
+  · exact (transferContribution_excluded_iff _).2
+      (.inr (.inr ⟨hc, he, hg, hi, hk, ha, hr⟩))
+
+@[legal_auxiliary "合成对照，财产可依法转让和继承，已排除全部出资依据"]
+private def transferableOnly : TransferCase where
+  property := .established
+  industrial := .negated
+  returns := .negated
+  otherRight := .negated
+  transferLaw := .established
+  successionLaw := .established
+  convertible := .negated
+  equipment := .negated
+  otherGoods := .negated
+  knowHow := .negated
+  additionalForm := .negated
+
+/-- 甲版本为不可转让的设备，乙版本只有可转让财产。
+只改甲的转让事实使版本分歧，再确认乙为投资收益使两版本均有依据。 -/
+example :
+    let a := { transferableOnly with equipment := .established, transferLaw := .negated }
+    let b := { a with transferLaw := .established }
+    let c := { transferableOnly with returns := .established }
+    reviewTransfer a [transferableOnly] = .negated ∧
+    reviewTransfer b [transferableOnly] = .undetermined ∧
+    reviewTransfer b [c] = .established := by decide
+
+/-- 一份证据仍有未定项。可以继承不能克服转让障碍，其他实物也不必是机器设备。 -/
+example :
+    let openForm := { transferableOnly with additionalForm := .undetermined }
+    let goods := { openForm with otherGoods := .established }
+    reviewTransfer openForm [] = .undetermined ∧
+    reviewTransfer goods [] = .established ∧
+    reviewTransfer { goods with transferLaw := .undetermined } [] = .undetermined ∧
+    reviewTransfer { goods with transferLaw := .negated } [] = .negated := by decide
+
 /-! ## NormVerify 类型化规范投影（第5、6、10条） -/
 
 /-- 第5、6、10条规范句及第10条上游遗漏限定枚举。 -/
@@ -186,13 +326,14 @@ example : remittance .negated .undetermined .negated .undetermined .established 
 
 @[norm_projection] def art5NormProj : LegalModel.EnumerationProjection art5NormScope :=
   art5NormMap.statement .permission "台湾同胞投资者"
-    (decode := art5NormMap.decodeExact
-      "可以依法转让和继承投资的财产、工业产权、投资收益和其他合法权益"
-      "台湾同胞投资者投资的财产、工业产权、投资收益和其他合法权益，可以依法转让和继承")
+    (decode := art5NormMap.decodeStripped "可以依法转让和继承" ""
+      "台湾同胞投资者" "，可以依法转让和继承")
+    (variants := ["依法", "转让", "和继承", "投资的财产、", "工业产权、", "投资收益和",
+      "其他合法权益"].map fun term => (fun t => t.replace term "", none))
 
 @[legal_model] def art6p1NormScope : LegalModel (List ProceedsNormClause) :=
   LegalModel.literal formsText
-    "第6条第1款确立台湾同胞投资者可用货币、实物、工业产权、非专利技术等作为投资。"
+    "第6条第1款确立台湾同胞投资者可用可自由兑换货币、机器设备或者其他实物、工业产权、非专利技术等作为投资。"
     "对应 `CnLawNational.N.Economic.S018.i_7[0]`。"
     [.art6p1InvestmentForms]
 
@@ -204,6 +345,8 @@ example : remittance .negated .undetermined .negated .undetermined .established 
 @[norm_projection] def art6p1NormProj : LegalModel.EnumerationProjection art6p1NormScope :=
   art6p1NormMap.statement .permission "台湾同胞投资者"
     (decode := art6p1NormMap.decodeWrapped "台湾同胞投资者")
+    (variants := ["可自由兑换", "机器设备或者", "或者其他实物", "工业产权、",
+      "非专利技术", "等", "作为投资"].map fun term => (fun t => t.replace term "", none))
 
 @[legal_model] def art6p2NormScope : LegalModel (List ProceedsNormClause) :=
   LegalModel.literal reinvestText
@@ -219,6 +362,7 @@ example : remittance .negated .undetermined .negated .undetermined .established 
 @[norm_projection] def art6p2NormProj : LegalModel.EnumerationProjection art6p2NormScope :=
   art6p2NormMap.statement .permission "台湾同胞投资者"
     (decode := art6p2NormMap.decodeWrapped "台湾同胞投资者")
+    (variants := ["投资获得的", "收益", "进行再投资"].map fun term => (fun t => t.replace term "", none))
 
 @[legal_model] def art10LawfulAcquisitionScope : LegalModel (List ProceedsNormClause) :=
   LegalModel.literal remittanceText

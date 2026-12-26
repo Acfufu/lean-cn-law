@@ -64,5 +64,35 @@
     "article": "10",
     "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
     "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.reinvestment_without_remittance"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.transferContribution_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.transferContribution_excluded_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.reviewTransfer_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.reviewTransfer_pending_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.no_cross_case_support"
   }
 ]
