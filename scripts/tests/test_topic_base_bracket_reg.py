@@ -5,7 +5,6 @@ glob，也不接受 :(glob) 魔法，因此“星号方括号被当作模式”�
 上不可达；--literal-pathspecs 属纵深防御。本用例把“含 * ? [] 的专题文件
 名在基点里按字面命中、且模式永不串到兄弟文件”钉成行为契约，防止未来
 读写基点的实现换成支持 glob 的 diff/grep 类命令后静默回归。
-Resolves-Followup: F-8d50674b
 """
 
 import subprocess
@@ -22,7 +21,10 @@ GLOB_HIT = "法律/测试法Z条1.lean"
 
 
 def git(root: Path, *args: str) -> None:
-    subprocess.run(["git", "--literal-pathspecs", *args], cwd=root, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "--literal-pathspecs", "-c", "commit.gpgsign=false", *args],
+        cwd=root, check=True, capture_output=True,
+    )
 
 
 def rev(root: Path, spec: str) -> str:
