@@ -60,6 +60,11 @@ theorem online_display_defect (l h v : FactStatus) :
       else none
     auditModelOmissions := true }
 
+example :
+    onlineClauseProjection.decode
+      "依法取得旅行社业务经营许可，并在其网站主页的显著位置标明其业务经营许可证信息" =
+      some [.licensed, .displayLicenseInfo] := rfl
+
 /-- 网站发布信息的义务不要求网站自己经营旅行社业务。 -/
 @[legal_model] def publication :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
@@ -99,6 +104,10 @@ theorem website_accuracy_check (p g a : FactStatus) :
     decode := fun text =>
       if text == "保证其信息真实、准确" then some [.truthfulAndAccurate] else none
     auditModelOmissions := true }
+
+example :
+    publicationClauseProjection.decode "保证其信息真实、准确" =
+      some [.truthfulAndAccurate] := rfl
 
 theorem publishing_without_online_sales (l h v g : FactStatus) :
     online.expected .established .negated l h v = (.negated, .negated) ∧
