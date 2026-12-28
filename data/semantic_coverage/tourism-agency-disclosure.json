@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_05_045",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyDisclosure",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyDisclosure.online_display_defect"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyDisclosure",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyDisclosure.online_business_pending"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyDisclosure",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyDisclosure.website_accuracy_check"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyDisclosure",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyDisclosure.publishing_without_online_sales"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyDisclosure",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyDisclosure.disclosure_scope_pending"
+  }
+]
