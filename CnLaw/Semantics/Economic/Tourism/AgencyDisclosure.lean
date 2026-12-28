@@ -34,6 +34,32 @@ theorem online_display_defect (l h v : FactStatus) :
         else if h = .established ∧ v = .established then .negated else .undetermined) := by
   cases l <;> cases h <;> cases v <;> decide
 
+@[legal_model, legal_non_action] inductive OnlineNormClause where
+  | licensed
+  | displayLicenseInfo
+  deriving DecidableEq, Repr
+
+@[legal_model] def onlineClause : LegalModel (List OnlineNormClause) :=
+  online.withExpected [.licensed, .displayLicenseInfo]
+    "第48条第1款：网络经营旅行社业务须依法取得许可，并在网站主页显著位置标明许可证信息。"
+    "对照第48条第1款原文投影；实体判断见 online。"
+
+@[legal_model] def onlineClauseMapping : LegalModel.EnumerationMapping onlineClause :=
+  onlineClause.mapSingleExplicit
+    "通过网络经营旅行社业务的，应当依法取得旅行社业务经营许可，并在其网站主页的显著位置标明其业务经营许可证信息。"
+    [.licensed, .displayLicenseInfo]
+
+@[norm_projection] def onlineClauseProjection :
+    LegalModel.EnumerationProjection onlineClause :=
+  { relation := .duty
+    actor := "通过网络经营旅行社业务的经营者"
+    prerequisites := ["通过网络经营旅行社业务"]
+    decode := fun text =>
+      if text == "依法取得旅行社业务经营许可，并在其网站主页的显著位置标明其业务经营许可证信息" then
+        some [.licensed, .displayLicenseInfo]
+      else none
+    auditModelOmissions := true }
+
 /-- 网站发布信息的义务不要求网站自己经营旅行社业务。 -/
 @[legal_model] def publication :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
@@ -51,6 +77,28 @@ theorem website_accuracy_check (p g a : FactStatus) :
         else if p = .established ∧ (g = .negated ∨ a = .negated) then .established
         else .undetermined) := by
   cases p <;> cases g <;> cases a <;> decide
+
+@[legal_model, legal_non_action] inductive PublicationNormClause where
+  | truthfulAndAccurate
+  deriving DecidableEq, Repr
+
+@[legal_model] def publicationClause : LegalModel (List PublicationNormClause) :=
+  publication.withExpected [.truthfulAndAccurate]
+    "第48条第2款：发布旅游经营信息的网站须保证信息真实、准确。"
+    "对照第48条第2款原文投影；实体判断见 publication。"
+
+@[legal_model] def publicationClauseMapping :
+    LegalModel.EnumerationMapping publicationClause :=
+  publicationClause.mapSingleExplicit
+    "发布旅游经营信息的网站，应当保证其信息真实、准确。" [.truthfulAndAccurate]
+
+@[norm_projection] def publicationClauseProjection :
+    LegalModel.EnumerationProjection publicationClause :=
+  { relation := .duty
+    actor := "发布旅游经营信息的网站"
+    decode := fun text =>
+      if text == "保证其信息真实、准确" then some [.truthfulAndAccurate] else none
+    auditModelOmissions := true }
 
 theorem publishing_without_online_sales (l h v g : FactStatus) :
     online.expected .established .negated l h v = (.negated, .negated) ∧
