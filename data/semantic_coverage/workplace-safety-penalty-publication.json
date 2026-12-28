@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_06_016",
+    "article": "78",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.PenaltyPublication",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.PenaltyPublication.safety_publication_window"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "78",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.PenaltyPublication",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.PenaltyPublication.safety_publication_missing"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "78",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.PenaltyPublication",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.PenaltyPublication.safety_publication_edges"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "78",
+    "module": "CnLaw.Semantics.Social.WorkplaceSafety.PenaltyPublication",
+    "theorem": "CnLaw.Semantics.WorkplaceSafety.PenaltyPublication.safety_publication_pending"
+  }
+]
