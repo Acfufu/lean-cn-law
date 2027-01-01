@@ -1624,7 +1624,9 @@ class PreflightParityAndWorkflowSafetyTests(unittest.TestCase):
 
         an = rse.analyze_collaboration_friction([], now_utc=NOW)
         q = rse.build_agent_evolution_queue(an, [], micro_pr_bursts=bursts)
-        self.assertIn("P2-MICRO-PR-BATCH", [t["id"] for t in q])
+        self.assertIn("P1-MICRO-PR-BATCH", [t["id"] for t in q])
+        micro_item = next(t for t in q if t["id"] == "P1-MICRO-PR-BATCH")
+        self.assertEqual(micro_item["priority"], "P1")
         tel = rse.build_macro_telemetry(micro_pr_bursts=bursts)
         md = rse.render_agent_queue_markdown(q, generated_at=NOW.isoformat(), telemetry=tel)
         self.assertIn("单条微 PR 聚集", md)

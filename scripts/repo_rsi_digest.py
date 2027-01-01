@@ -175,6 +175,8 @@ REPO_LABEL_SPECS: tuple[dict[str, str], ...] = (
 )
 MERGE_GATE_CONTEXT = "merge-gate"
 DUPLICATE_COMMENT_MARKER = "<!-- pr-governance:duplicates -->"
+BATCH_NUDGE_COMMENT_MARKER = "<!-- pr-governance:batch-nudge -->"
+BATCH_NUDGE_MIN_BURST = 5
 MAX_DUPLICATE_SWEEP_PAGES = 20
 MAX_EXTRA_PR_FILE_PAGES = 30
 MAX_EXTRA_PAGES_PER_PR = 15
@@ -2532,6 +2534,216 @@ def _statute_short_titles() -> dict[str, str]:
     }
 
 
+_ARTICLE_CLAUSE_RE = re.compile(
+    r"第\s*([0-9一二两三四五六七八九十百千零〇、,，/与和及—–\-~～至到\s]+?)\s*条"
+    r"(?:\s*(之\s*[0-9一二两三四五六七八九十]+(?:\s*[、,，/与和及]\s*之\s*[0-9一二两三四五六七八九十]+)*))?"
+)
+_CROSS_ARTICLE_RANGE_RE = re.compile(
+    r"第\s*([0-9一二两三四五六七八九十百千零〇]+)\s*条\s*(?:—{1,2}|–{1,2}|-{1,2}|~{1,2}|～{1,2}|至|到)\s*第?\s*([0-9一二两三四五六七八九十百千零〇]+)\s*条"
+)
+_CHAPTER_OR_WHOLE_LAW_TITLE_RE = re.compile(r"(?:全法|整法|第\s*[0-9一二两三四五六七八九十百千]+\s*[编章节批])")
+_MICRO_PR_EXEMPT_TITLE_RE = re.compile(r"^(?:fix|refactor|docs|test|chore|perf)\b|^feat\(\s*findings\s*\)", re.I)
+_MICRO_PR_EXEMPT_LABELS: frozenset[str] = frozenset({"kind:defect", "kind:bug", "kind:infra", "kind:legal-review"})
+_RSE_CN_DIGIT: dict[str, int] = {
+    "零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4,
+    "五": 5, "六": 6, "七": 7, "八": 8, "九": 9,
+}
+_RSE_CN_UNIT: dict[str, int] = {"十": 10, "百": 100, "千": 1000}
+_MICRO_PR_IGNORED_AUTHORS: frozenset[str] = frozenset(
+    login.casefold()
+    for login in (SHARED_CONTRIBUTOR_BOT_LOGINS | IGNORED_BOT_LOGINS)
+)
+
+
+def _load_statute_title_matcher(repo_root: Path) -> tuple[re.Pattern[str], dict[str, tuple[str, str]]] | None:
+    idx_path = repo_root / "reports" / "national_300_skeleton_index.json"
+    if not idx_path.is_file():
+        return None
+    try:
+        data = json.loads(idx_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    aliases: dict[str, tuple[str, str]] = {}
+    for law in data.get("statutes") or []:
+        if not isinstance(law, dict):
+            continue
+        law_id = str(law.get("law_id") or "")
+        short_title = str(law.get("short_title") or "")
+        title_zh = str(law.get("title_zh") or "")
+        if not law_id or not short_title:
+            continue
+        for name in (title_zh, short_title):
+            if name:
+                aliases.setdefault(name, (law_id, short_title))
+    if not aliases:
+        return None
+    pattern = re.compile(
+        r"(?<![A-Za-z0-9_])(?:" + "|".join(map(re.escape, sorted(aliases, key=len, reverse=True))) + ")"
+    )
+    return pattern, aliases
+
+
+def _parse_rse_article_int(token: str) -> int | None:
+    cleaned = token.strip()
+    if not cleaned:
+        return None
+    if cleaned.isdigit():
+        val = int(cleaned)
+        return val if val > 0 else None
+    total = 0
+    current = 0
+    saw = False
+    for ch in cleaned:
+        if ch in _RSE_CN_DIGIT:
+            current = _RSE_CN_DIGIT[ch]
+            saw = True
+        elif ch in _RSE_CN_UNIT:
+            total += (current or 1) * _RSE_CN_UNIT[ch]
+            current = 0
+            saw = True
+        else:
+            return None
+    if not saw:
+        return None
+    total += current
+    return total if total > 0 else None
+
+
+def _count_explicit_title_articles(title: str) -> int:
+    """Count distinct articles explicitly named via `第...条` clauses in a title."""
+    articles: set[str] = set()
+    # First check cross-clause ranges like "第100条至第120条" / "第一百条至第一百二十条" / "第1条至第250条".
+    for m in _CROSS_ARTICLE_RANGE_RE.finditer(title):
+        start = _parse_rse_article_int(m.group(1))
+        end = _parse_rse_article_int(m.group(2))
+        if start is not None and end is not None and start <= end:
+            # Cap expansion at 201 entries rather than dropping >200-article ranges.
+            articles.update(str(n) for n in range(start, min(end + 1, start + 201)))
+    for match in _ARTICLE_CLAUSE_RE.finditer(title):
+        bases: list[str] = []
+        normalized = re.sub(
+            r"\s*(?:—{1,2}|–{1,2}|-{1,2}|~{1,2}|～{1,2}|至|到)\s*",
+            "—",
+            match.group(1).strip(),
+        )
+        for part in re.split(r"[、,，/与和及\s]+", normalized):
+            if not part:
+                continue
+            rm = re.fullmatch(
+                r"([0-9一二两三四五六七八九十百千零〇]+)—([0-9一二两三四五六七八九十百千零〇]+)",
+                part,
+            )
+            if rm:
+                start = _parse_rse_article_int(rm.group(1))
+                end = _parse_rse_article_int(rm.group(2))
+                if start is not None and end is not None and start <= end:
+                    bases.extend(str(n) for n in range(start, min(end + 1, start + 201)))
+                continue
+            single = _parse_rse_article_int(part)
+            if single is not None:
+                bases.append(str(single))
+        if not bases:
+            continue
+        sub_clause = match.group(2)
+        if sub_clause and len(bases) == 1:
+            subs = [
+                _parse_rse_article_int(raw)
+                for raw in re.findall(r"之\s*([0-9一二两三四五六七八九十]+)", sub_clause)
+            ]
+            valid_subs = [s for s in subs if s is not None]
+            if valid_subs:
+                for s in valid_subs:
+                    articles.add(f"{bases[0]}_{s}")
+                continue
+        articles.update(bases)
+    return len(articles)
+
+
+def _is_narrow_single_statute_micro_pr(title: str, labels: set[str]) -> bool:
+    if labels & _MICRO_PR_EXEMPT_LABELS:
+        return False
+    stripped = title.strip()
+    if _MICRO_PR_EXEMPT_TITLE_RE.search(stripped):
+        return False
+    if _CHAPTER_OR_WHOLE_LAW_TITLE_RE.search(stripped):
+        return False
+    count = _count_explicit_title_articles(stripped)
+    return 1 <= count <= 2
+
+
+def analyze_micro_pr_bursts(
+    open_prs: Sequence[dict[str, Any]],
+    *,
+    repo_root: Path | None = None,
+    min_burst: int = 5,
+    statute_matcher: tuple[re.Pattern[str], dict[str, tuple[str, str]]] | None = None,
+) -> list[dict[str, Any]]:
+    """Detect concentrated same-author single-article micro-PR bursts on one statute.
+
+    Shared by the Agent Self-Evolution queue and the PR Governance batch nudge.
+    Exempts Draft PRs, shared app accounts, independent defect proofs, and bug/infra
+    fixes per AGENTS.md Art. 4.2.
+    """
+    matcher = statute_matcher
+    if matcher is None:
+        matcher = (
+            _load_statute_title_matcher(repo_root)
+            if repo_root is not None
+            else _statute_index()
+        )
+    if matcher is None:
+        return []
+    pattern, aliases = matcher
+    buckets: dict[tuple[str, str], dict[str, Any]] = {}
+    for pr in open_prs:
+        if pr.get("isDraft"):
+            continue
+        head_ref = str(pr.get("headRefName") or "")
+        if head_ref.startswith("bot/"):
+            continue
+        author = str(pr.get("author") or "").strip()
+        author_key = author.casefold()
+        if not author_key or author_key in _MICRO_PR_IGNORED_AUTHORS:
+            continue
+        title = str(pr.get("title") or "")
+        labels = set(pr.get("labels") or [])
+        if not _is_narrow_single_statute_micro_pr(title, labels):
+            continue
+        masked = title.replace("宪法相关法", " ")
+        found_laws: dict[str, str] = {}
+        for m in pattern.finditer(masked):
+            law_id, short_title = aliases[m.group()]
+            found_laws.setdefault(law_id, short_title)
+        if len(found_laws) != 1:
+            continue
+        law_id, short_title = next(iter(found_laws.items()))
+        key = (author_key, law_id)
+        entry = buckets.setdefault(
+            key,
+            {"author": author, "law_id": law_id, "law_name": short_title, "pr_numbers": []},
+        )
+        num = pr.get("number")
+        if isinstance(num, int):
+            entry["pr_numbers"].append(num)
+    bursts: list[dict[str, Any]] = []
+    for entry in buckets.values():
+        nums = sorted(set(entry["pr_numbers"]))
+        if len(nums) >= min_burst:
+            bursts.append(
+                {
+                    "author": entry["author"],
+                    "law_id": entry["law_id"],
+                    "law_name": entry["law_name"],
+                    "count": len(nums),
+                    "pr_numbers": nums,
+                }
+            )
+    bursts.sort(key=lambda b: (-b["count"], b["law_id"], b["author"]))
+    return bursts
+
+
 _CN_DIGIT_MAP: dict[str, int] = {
     "零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4,
     "五": 5, "六": 6, "七": 7, "八": 8, "九": 9,
@@ -3091,6 +3303,7 @@ query($owner:String!, $name:String!, $cursor:String) {
         baseRefOid
         author { login }
         changedFiles
+        labels(first:20) { nodes { name } }
         files(first:100) {
           totalCount
           pageInfo { hasNextPage endCursor }
@@ -3364,6 +3577,11 @@ def _sweep_open_pr_files(
                     files_complete = False
             if not files_complete and number not in truncated_prs:
                 truncated_prs.append(number)
+            labels = [
+                str(label["name"])
+                for label in ((node.get("labels") or {}).get("nodes") or [])
+                if isinstance(label, dict) and label.get("name")
+            ]
             pr_meta[number] = {
                 "number": number,
                 "title": str(node.get("title") or ""),
@@ -3372,6 +3590,7 @@ def _sweep_open_pr_files(
                 "head_sha": str(node.get("headRefOid") or ""),
                 "base_sha": str(node.get("baseRefOid") or ""),
                 "author": author_login,
+                "labels": labels,
                 "changed_files": node.get("changedFiles"),
                 "files_complete": files_complete,
             }
@@ -3743,13 +3962,15 @@ def _is_cleared_duplicate_comment(body: str) -> bool:
     return "当前没有检测到" in body or "暂未能确认" in body
 
 
-def _bot_duplicate_markers(comments: Sequence[Any]) -> list[dict[str, Any]]:
+def _bot_duplicate_markers(
+    comments: Sequence[Any], *, marker: str = DUPLICATE_COMMENT_MARKER
+) -> list[dict[str, Any]]:
     markers: list[dict[str, Any]] = []
     for comment in comments:
         if not isinstance(comment, dict):
             continue
         login = str((comment.get("user") or {}).get("login") or "")
-        if login.endswith("[bot]") and str(comment.get("body") or "").startswith(DUPLICATE_COMMENT_MARKER):
+        if login.endswith("[bot]") and str(comment.get("body") or "").startswith(marker):
             markers.append(comment)
     return markers
 
@@ -3759,13 +3980,15 @@ def _delete_extra_duplicate_comments(
     number: int,
     extras: Sequence[dict[str, Any]],
     token: str,
+    *,
+    kind: str = "duplicate-work",
 ) -> None:
     for comment in extras:
         cid = comment.get("id")
         if not isinstance(cid, int):
             continue
         _gh_request("DELETE", f"{API_BASE}/repos/{repo}/issues/comments/{cid}", token)
-        print(f"Deleted duplicate duplicate-work comment {cid} on #{number}")
+        print(f"Deleted duplicate {kind} comment {cid} on #{number}")
 
 
 def sync_duplicate_comment(
@@ -3862,6 +4085,159 @@ def sync_duplicate_comment(
     return "updated"
 
 
+def _nudge_entry(
+    number: Any,
+    title: str,
+    author: str,
+    labels: Any,
+    draft: bool,
+    head_ref: str,
+) -> dict[str, Any]:
+    return {
+        "number": number,
+        "title": title,
+        "author": author,
+        "labels": _extract_label_names({"labels": list(labels)}),
+        "isDraft": draft,
+        "headRefName": head_ref,
+    }
+
+
+def find_micro_pr_burst_for(
+    number: int,
+    title: str,
+    source_pr: dict[str, Any] | None,
+    open_pr_meta: dict[int, dict[str, Any]],
+) -> dict[str, Any] | None:
+    """Return the same-author same-law micro-PR burst containing this PR, if any."""
+    author = str(((source_pr or {}).get("user") or {}).get("login") or "").strip()
+    if not author:
+        return None
+    entries = [
+        _nudge_entry(
+            other,
+            str(meta.get("title") or ""),
+            str(meta.get("author") or ""),
+            meta.get("labels") or (),
+            bool(meta.get("draft")),
+            str(meta.get("head_ref") or ""),
+        )
+        for other, meta in open_pr_meta.items()
+    ]
+    entries.append(
+        _nudge_entry(
+            number,
+            title,
+            author,
+            (source_pr or {}).get("labels") or (),
+            bool((source_pr or {}).get("draft")),
+            str(((source_pr or {}).get("head") or {}).get("ref") or ""),
+        )
+    )
+    bursts = analyze_micro_pr_bursts(
+        entries, min_burst=BATCH_NUDGE_MIN_BURST, statute_matcher=_statute_index()
+    )
+    author_key = author.casefold()
+    for burst in bursts:
+        if number in burst["pr_numbers"] and str(burst.get("author") or "").casefold() == author_key:
+            return burst
+    return None
+
+def render_batch_nudge_comment(burst: dict[str, Any], number: int) -> str:
+    others = [n for n in burst.get("pr_numbers") or [] if n != number]
+    listed = "、".join(f"#{n}" for n in others[:8])
+    if len(others) > 8:
+        others_text = f"另有 {listed} 等共 {len(others)} 个同批 PR"
+    elif others:
+        others_text = f"另有 {listed} 共 {len(others)} 个同批 PR"
+    else:
+        others_text = "含本 PR"
+    lines = [
+        BATCH_NUDGE_COMMENT_MARKER,
+        "### 单条微 PR 聚集提示（可合批或改用 Stacked PR）",
+        "",
+        f"此 PR 打开或更新时，检测到同一作者在《{burst.get('law_name')}》下同时开放了 "
+        f"{burst.get('count')} 个单条法条 PR（{others_text}）。",
+        "",
+        "依据 AGENTS.md 第四条第 2 款与 GOVERNANCE.md「Thematic Batching & Stacked PRs」，"
+        "同一部法律的多个条文建议按章、节或专题合批提交，或拆分为主题连贯的 Stacked PR 链"
+        "（子 PR 以父 PR 的分支为 base）；独立缺陷精证与定向修补不受此限。",
+        "",
+        "提示：当前 `pull_request` 触发只匹配 `base = main`，堆叠子 PR 只运行 PR Governance，"
+        "不运行完整 `verify` / `verify-national`；父 PR 合入后请将子 PR 的 base 改回 `main` "
+        "再等待完整核验。",
+        "",
+        "此提示仅作协作建议，不阻塞合并；随本 PR 更新自动刷新。",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def sync_batch_nudge_comment(
+    repo: str,
+    number: int,
+    burst: dict[str, Any] | None,
+    token: str,
+    *,
+    dry_run: bool = False,
+) -> str:
+    if burst is None:
+        return "unchanged"
+    body = render_batch_nudge_comment(burst, number)
+    url = f"{API_BASE}/repos/{repo}/issues/{number}/comments?per_page=100"
+    markers = _bot_duplicate_markers(
+        _gh_paginate(url, token), marker=BATCH_NUDGE_COMMENT_MARKER
+    )
+    existing = markers[0] if markers else None
+    if existing is not None:
+        comment_id = existing.get("id")
+        if not isinstance(comment_id, int):
+            return "unchanged"
+        if str(existing.get("body") or "") == body:
+            if not dry_run and len(markers) > 1:
+                _delete_extra_duplicate_comments(
+                    repo, number, markers[1:], token, kind="batch-nudge"
+                )
+            return "unchanged"
+        if dry_run:
+            print(f"[dry-run] Would update batch-nudge comment {comment_id} on #{number}")
+            return "dry-run"
+        _gh_request(
+            "PATCH",
+            f"{API_BASE}/repos/{repo}/issues/comments/{comment_id}",
+            token,
+            {"body": body},
+        )
+        _delete_extra_duplicate_comments(
+            repo, number, markers[1:], token, kind="batch-nudge"
+        )
+        print(f"Updated batch-nudge comment on #{number}")
+        return "updated"
+    if dry_run:
+        print(f"[dry-run] Would post batch-nudge comment on #{number}")
+        return "dry-run"
+    _gh_request(
+        "POST", f"{API_BASE}/repos/{repo}/issues/{number}/comments", token, {"body": body}
+    )
+    print(f"Posted batch-nudge comment on #{number}")
+    return "created"
+
+
+def report_batch_nudge(
+    repo: str,
+    number: int,
+    title: str,
+    token: str,
+    *,
+    source_pr: dict[str, Any] | None,
+    open_pr_meta: dict[int, dict[str, Any]],
+    dry_run: bool = False,
+) -> str:
+    burst = find_micro_pr_burst_for(number, title, source_pr, open_pr_meta)
+    if burst is None:
+        return "unchanged"
+    return sync_batch_nudge_comment(repo, number, burst, token, dry_run=dry_run)
+
+
 def report_duplicate_work(
     repo: str,
     number: int,
@@ -3873,6 +4249,7 @@ def report_duplicate_work(
     source_pr: dict[str, Any] | None = None,
     precomputed_sweep: OpenPrFileSweep | None = None,
     blob_cache: dict[str, str | None] | None = None,
+    batch_nudge: bool = True,
 ) -> str:
     own_statutes = find_statute_ids(title)
     own_title_articles = extract_title_articles(title, own_statutes)
@@ -4106,7 +4483,7 @@ def report_duplicate_work(
     overall_sweep_complete = sweep_complete and own_files_complete
     overall_complete = overall_sweep_complete and not truncated_prs
 
-    return sync_duplicate_comment(
+    outcome = sync_duplicate_comment(
         repo,
         number,
         matches,
@@ -4117,6 +4494,17 @@ def report_duplicate_work(
         dry_run=dry_run,
         source_pr=source_pr,
     )
+    if batch_nudge:
+        report_batch_nudge(
+            repo,
+            number,
+            title,
+            token,
+            source_pr=source_pr,
+            open_pr_meta=open_pr_meta,
+            dry_run=dry_run,
+        )
+    return outcome
 
 
 def govern_pr(
@@ -4318,6 +4706,7 @@ def run_duplicates_backfill(
             source_pr=pr,
             precomputed_sweep=sweep,
             blob_cache=blob_cache,
+            batch_nudge=False,
         )
         counts["scanned"] += 1
         counts[outcome] = counts.get(outcome, 0) + 1

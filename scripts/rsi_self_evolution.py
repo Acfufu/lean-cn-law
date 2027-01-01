@@ -61,21 +61,6 @@ DUPLICATE_BOT_LOGINS: frozenset[str] = frozenset({"github-actions", "github-acti
 SHARED_AGENT_APP_LOGINS: frozenset[str] = frozenset({"lean-cn-law-agent", "lean-cn-law-agent[bot]"})
 _DUP_INCOMPLETE_MARKER = "本次重叠检索未完整完成"
 _DUP_MATCH_BULLET_RE = re.compile(r"(?m)^\s*-\s+#(\d+)\b")
-_ARTICLE_CLAUSE_RE = re.compile(
-    r"第\s*([0-9一二两三四五六七八九十百千零〇、,，/与和及—–\-~～至到\s]+?)\s*条"
-    r"(?:\s*(之\s*[0-9一二两三四五六七八九十]+(?:\s*[、,，/与和及]\s*之\s*[0-9一二两三四五六七八九十]+)*))?"
-)
-_CROSS_ARTICLE_RANGE_RE = re.compile(
-    r"第\s*([0-9一二两三四五六七八九十百千零〇]+)\s*条\s*(?:—{1,2}|–{1,2}|-{1,2}|~{1,2}|～{1,2}|至|到)\s*第?\s*([0-9一二两三四五六七八九十百千零〇]+)\s*条"
-)
-_CHAPTER_OR_WHOLE_LAW_TITLE_RE = re.compile(r"(?:全法|整法|第\s*[0-9一二两三四五六七八九十百千]+\s*[编章节批])")
-_MICRO_PR_EXEMPT_TITLE_RE = re.compile(r"^(?:fix|refactor|docs|test|chore|perf)\b|^feat\(\s*findings\s*\)", re.I)
-_MICRO_PR_EXEMPT_LABELS: frozenset[str] = frozenset({"kind:defect", "kind:bug", "kind:infra", "kind:legal-review"})
-_RSE_CN_DIGIT: dict[str, int] = {
-    "零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4,
-    "五": 5, "六": 6, "七": 7, "八": 8, "九": 9,
-}
-_RSE_CN_UNIT: dict[str, int] = {"十": 10, "百": 100, "千": 1000}
 
 EMERGING_CLUSTER = "新涌现演进信号（待提炼新方向）"
 
@@ -1389,124 +1374,6 @@ def analyze_governance_bot_health(
     }
 
 
-def _load_statute_title_matcher(repo_root: Path) -> tuple[re.Pattern[str], dict[str, tuple[str, str]]] | None:
-    idx_path = repo_root / "reports" / "national_300_skeleton_index.json"
-    if not idx_path.is_file():
-        return None
-    try:
-        data = json.loads(idx_path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
-    if not isinstance(data, dict):
-        return None
-    aliases: dict[str, tuple[str, str]] = {}
-    for law in data.get("statutes") or []:
-        if not isinstance(law, dict):
-            continue
-        law_id = str(law.get("law_id") or "")
-        short_title = str(law.get("short_title") or "")
-        title_zh = str(law.get("title_zh") or "")
-        if not law_id or not short_title:
-            continue
-        for name in (title_zh, short_title):
-            if name:
-                aliases.setdefault(name, (law_id, short_title))
-    if not aliases:
-        return None
-    pattern = re.compile(
-        r"(?<![A-Za-z0-9_])(?:" + "|".join(map(re.escape, sorted(aliases, key=len, reverse=True))) + ")"
-    )
-    return pattern, aliases
-
-
-def _parse_rse_article_int(token: str) -> int | None:
-    cleaned = token.strip()
-    if not cleaned:
-        return None
-    if cleaned.isdigit():
-        val = int(cleaned)
-        return val if val > 0 else None
-    total = 0
-    current = 0
-    saw = False
-    for ch in cleaned:
-        if ch in _RSE_CN_DIGIT:
-            current = _RSE_CN_DIGIT[ch]
-            saw = True
-        elif ch in _RSE_CN_UNIT:
-            total += (current or 1) * _RSE_CN_UNIT[ch]
-            current = 0
-            saw = True
-        else:
-            return None
-    if not saw:
-        return None
-    total += current
-    return total if total > 0 else None
-
-
-def _count_explicit_title_articles(title: str) -> int:
-    """Count distinct articles explicitly named via `第...条` clauses in a title."""
-    articles: set[str] = set()
-    # First check cross-clause ranges like "第100条至第120条" / "第一百条至第一百二十条" / "第1条至第250条".
-    for m in _CROSS_ARTICLE_RANGE_RE.finditer(title):
-        start = _parse_rse_article_int(m.group(1))
-        end = _parse_rse_article_int(m.group(2))
-        if start is not None and end is not None and start <= end:
-            # Cap expansion at 201 entries rather than dropping >200-article ranges.
-            articles.update(str(n) for n in range(start, min(end + 1, start + 201)))
-    for match in _ARTICLE_CLAUSE_RE.finditer(title):
-        bases: list[str] = []
-        normalized = re.sub(
-            r"\s*(?:—{1,2}|–{1,2}|-{1,2}|~{1,2}|～{1,2}|至|到)\s*",
-            "—",
-            match.group(1).strip(),
-        )
-        for part in re.split(r"[、,，/与和及\s]+", normalized):
-            if not part:
-                continue
-            rm = re.fullmatch(
-                r"([0-9一二两三四五六七八九十百千零〇]+)—([0-9一二两三四五六七八九十百千零〇]+)",
-                part,
-            )
-            if rm:
-                start = _parse_rse_article_int(rm.group(1))
-                end = _parse_rse_article_int(rm.group(2))
-                if start is not None and end is not None and start <= end:
-                    bases.extend(str(n) for n in range(start, min(end + 1, start + 201)))
-                continue
-            single = _parse_rse_article_int(part)
-            if single is not None:
-                bases.append(str(single))
-        if not bases:
-            continue
-        sub_clause = match.group(2)
-        if sub_clause and len(bases) == 1:
-            subs = [
-                _parse_rse_article_int(raw)
-                for raw in re.findall(r"之\s*([0-9一二两三四五六七八九十]+)", sub_clause)
-            ]
-            valid_subs = [s for s in subs if s is not None]
-            if valid_subs:
-                for s in valid_subs:
-                    articles.add(f"{bases[0]}_{s}")
-                continue
-        articles.update(bases)
-    return len(articles)
-
-
-def _is_narrow_single_statute_micro_pr(title: str, labels: set[str]) -> bool:
-    if labels & _MICRO_PR_EXEMPT_LABELS:
-        return False
-    stripped = title.strip()
-    if _MICRO_PR_EXEMPT_TITLE_RE.search(stripped):
-        return False
-    if _CHAPTER_OR_WHOLE_LAW_TITLE_RE.search(stripped):
-        return False
-    count = _count_explicit_title_articles(stripped)
-    return 1 <= count <= 2
-
-
 def analyze_micro_pr_bursts(
     open_prs: Sequence[dict[str, Any]],
     *,
@@ -1514,61 +1381,15 @@ def analyze_micro_pr_bursts(
     min_burst: int = 5,
     statute_matcher: tuple[re.Pattern[str], dict[str, tuple[str, str]]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Detect concentrated same-author single-article micro-PR bursts on one statute.
-
-    Exempts Draft PRs, shared app accounts, independent defect proofs, and bug/infra
-    fixes per AGENTS.md Art. 4.2.
-    """
-    matcher = statute_matcher if statute_matcher is not None else _load_statute_title_matcher(repo_root)
-    if matcher is None:
-        return []
-    pattern, aliases = matcher
-    buckets: dict[tuple[str, str], dict[str, Any]] = {}
-    for pr in open_prs:
-        if pr.get("isDraft"):
-            continue
-        head_ref = str(pr.get("headRefName") or "")
-        if head_ref.startswith("bot/"):
-            continue
-        author = str(pr.get("author") or "").strip()
-        author_key = author.casefold()
-        if not author_key or author_key in SHARED_AGENT_APP_LOGINS or author_key in DUPLICATE_BOT_LOGINS:
-            continue
-        title = str(pr.get("title") or "")
-        labels = set(pr.get("labels") or [])
-        if not _is_narrow_single_statute_micro_pr(title, labels):
-            continue
-        masked = title.replace("宪法相关法", " ")
-        found_laws: dict[str, str] = {}
-        for m in pattern.finditer(masked):
-            law_id, short_title = aliases[m.group()]
-            found_laws.setdefault(law_id, short_title)
-        if len(found_laws) != 1:
-            continue
-        law_id, short_title = next(iter(found_laws.items()))
-        key = (author_key, law_id)
-        entry = buckets.setdefault(
-            key,
-            {"author": author, "law_id": law_id, "law_name": short_title, "pr_numbers": []},
-        )
-        num = pr.get("number")
-        if isinstance(num, int):
-            entry["pr_numbers"].append(num)
-    bursts: list[dict[str, Any]] = []
-    for entry in buckets.values():
-        nums = sorted(set(entry["pr_numbers"]))
-        if len(nums) >= min_burst:
-            bursts.append(
-                {
-                    "author": entry["author"],
-                    "law_id": entry["law_id"],
-                    "law_name": entry["law_name"],
-                    "count": len(nums),
-                    "pr_numbers": nums,
-                }
-            )
-    bursts.sort(key=lambda b: (-b["count"], b["law_id"], b["author"]))
-    return bursts
+    """Delegate to repo_rsi_digest so the Agent Queue and PR Governance share one detector."""
+    try:
+        import repo_rsi_digest as rsi  # noqa: PLC0415
+    except ImportError:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import repo_rsi_digest as rsi  # noqa: PLC0415
+    return rsi.analyze_micro_pr_bursts(
+        open_prs, repo_root=repo_root, min_burst=min_burst, statute_matcher=statute_matcher
+    )
 
 
 def _workflow_outcomes(wf: dict[str, Any]) -> list[dict[str, Any]]:
@@ -2228,8 +2049,8 @@ def build_agent_evolution_queue(
         )
         sample_prs = ", ".join(f"#{n}" for n in bursts[0]["pr_numbers"][:5])
         add(
-            "P2-MICRO-PR-BATCH",
-            "P2",
+            "P1-MICRO-PR-BATCH",
+            "P1",
             "micro_pr_burst",
             top_bursts,
             f"检测到 {len(bursts)} 组同作者同法单条微 PR 集中开放（例：{sample_prs} 等），易放大审查与撞题通知开销",
