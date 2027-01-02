@@ -2645,6 +2645,170 @@ class BatchNudgeCommentTests(unittest.TestCase):
         # Without a source author snapshot no burst can be attributed.
         self.assertIsNone(pg.find_micro_pr_burst_for(500, current["title"], None, others))
 
+    def test_english_article_counting_and_scope_alias_integrity(self):
+        index_path = ROOT / "reports" / "national_300_skeleton_index.json"
+        indexed_ids = {
+            law["law_id"]
+            for law in json.loads(index_path.read_text(encoding="utf-8"))["statutes"]
+        }
+        for scope, lid in pg._ENGLISH_STATUTE_SCOPE_ALIASES.items():
+            with self.subTest(scope=scope):
+                self.assertIn(lid, indexed_ids)
+
+        expected_counts = [
+            # Live single-article English titles
+            ("feat(black-soil): formalize Art. 35 aggravated penalties", 1),
+            ("feat(black-soil): formalize Article 35 aggravated penalties", 1),
+            ("feat(black-soil): formalize Art.35", 1),
+            ("feat(black-soil): formalize Art 35", 1),
+            ("feat(black-soil): formalize Art. 35(1)", 1),
+            ("feat(black-soil): formalize Art. 133-1", 1),
+            ("feat(black-soil): formalize Art. 35, 2022 edition", 1),
+            ("feat(black-soil): formalize Art. 35, 2022-08-01", 1),
+            ("feat(black-soil): 核验黑土地保护法第35条 (Art. 35)", 1),
+            # Ranges and multi-article lists (never miscounted as 1)
+            ("feat(black-soil): formalize Art. 35-36", 2),
+            ("feat(black-soil): formalize Arts. 35-36", 2),
+            ("feat(black-soil): formalize Arts. 35, 36", 2),
+            ("feat(black-soil): formalize Art. 35 to Art. 36", 2),
+            ("feat(black-soil): formalize Art. 35 and Art. 36", 2),
+            ("feat(black-soil): formalize Articles 12–14", 3),
+            ("feat(black-soil): batch-formalize remaining Arts. 6, 10, 11 (Chapters 1-2)", 3),
+            ("feat(firearms): batch-formalize civilian manufacture/distribution Arts. 16-18, 21, 22, 24", 6),
+            ("feat(black-soil): formalize Arts. 1, 2, and 3", 3),
+            ("feat(black-soil): formalize Art. 1-250", 201),
+            # Non-article false-positive guards
+            ("feat(black-soil): update docs for 2026-01-01", 0),
+            ("feat(black-soil): bump parser v2.1.0", 0),
+            ("feat(black-soil): follow up PR #5333", 0),
+            ("feat(criminal): formalize Fa Shi [2017] No. 13 prostitution crimes interpretation", 0),
+            ("feat(black-soil): formalize state of the art 2026 guidelines", 0),
+            ("feat(black-soil): formalize artifact 35", 0),
+        ]
+        for title, expected in expected_counts:
+            with self.subTest(title=title):
+                self.assertEqual(pg._count_explicit_title_articles(title), expected)
+
+    def test_english_micro_pr_burst_live_titles_and_negatives(self):
+        black_soil_titles = [
+            (5323, "feat(black-soil): formalize Art. 1 legislative purpose"),
+            (5324, "feat(black-soil): formalize Art. 38 commencement"),
+            (5325, "feat(black-soil): formalize Art. 7 education and commendation"),
+            (5326, "feat(black-soil): formalize Art. 8 protection standards"),
+            (5327, "feat(black-soil): formalize Art. 3 policy and objectives"),
+            (5328, "feat(black-soil): formalize Art. 15 ecological protection"),
+            (5329, "feat(black-soil): formalize Art. 23 incentive policy"),
+            (5330, "feat(black-soil): formalize Art. 24 cross-regional protection"),
+            (5331, "feat(black-soil): formalize Art. 28 reporting and supervision"),
+            (5332, "feat(black-soil): formalize Art. 26 accountability assessment"),
+            (5334, "feat(black-soil): formalize Art. 36 criminal liability"),
+            (5335, "feat(black-soil): formalize Art. 35 aggravated penalties"),
+        ]
+        open_prs = [
+            {
+                "number": num,
+                "title": title,
+                "author": "HammudLee",
+                "labels": ["dept:ecological", "kind:formalization"],
+                "isDraft": False,
+                "headRefName": f"feat/bs-{num}",
+            }
+            for num, title in black_soil_titles
+        ]
+        bursts = pg.analyze_micro_pr_bursts(open_prs)
+        self.assertEqual(len(bursts), 1)
+        self.assertEqual(bursts[0]["law_id"], "cn_07_021")
+        self.assertEqual(bursts[0]["law_name"], "黑土地保护法")
+        self.assertEqual(bursts[0]["count"], 12)
+        self.assertEqual(bursts[0]["pr_numbers"], [num for num, _ in black_soil_titles])
+
+        # Custom injected matcher also detects the burst (reproduces Albert's offline check).
+        injected_matcher = (
+            re.compile(r"(?<![A-Za-z0-9_])black-soil(?![A-Za-z0-9_])"),
+            {"black-soil": ("cn_07_021", "黑土地保护法")},
+        )
+        self.assertEqual(
+            pg.analyze_micro_pr_bursts(open_prs, statute_matcher=injected_matcher), bursts
+        )
+
+        # find_micro_pr_burst_for matches live #5335 against the other 11 open PRs.
+        current = dict(
+            self.source_pr(5335),
+            title="feat(black-soil): formalize Art. 35 aggravated penalties",
+            labels=[{"name": "dept:ecological"}, {"name": "kind:formalization"}],
+        )
+        others = {
+            num: {
+                "number": num,
+                "title": title,
+                "author": "HammudLee",
+                "labels": ["dept:ecological", "kind:formalization"],
+                "draft": False,
+                "head_ref": f"feat/bs-{num}",
+            }
+            for num, title in black_soil_titles
+            if num != 5335
+        }
+        found = pg.find_micro_pr_burst_for(5335, current["title"], current, others)
+        self.assertEqual(found, bursts[0])
+
+        # Patent English scope burst (live #5318-#5322 titles).
+        patent_prs = [
+            {
+                "number": num,
+                "title": title,
+                "author": "HammudLee",
+                "labels": ["dept:civil-commercial", "kind:formalization"],
+                "isDraft": False,
+                "headRefName": f"feat/pat-{num}",
+            }
+            for num, title in (
+                (5318, "feat(patent): formalize Art. 56 dependent compulsory license"),
+                (5319, "feat(patent): formalize Art. 28 filing date"),
+                (5320, "feat(patent): formalize Art. 39 grant invention"),
+                (5321, "feat(patent): formalize Art. 40 grant utility model design"),
+                (5322, "feat(patent): formalize Art. 42 patent term and compensation"),
+            )
+        ]
+        patent_bursts = pg.analyze_micro_pr_bursts(patent_prs)
+        self.assertEqual(len(patent_bursts), 1)
+        self.assertEqual(patent_bursts[0]["law_id"], "cn_03_003")
+        self.assertEqual(patent_bursts[0]["count"], 5)
+
+        # Negative cases: cross-law, multi-article batch, draft, kind:defect, kind:infra, unmapped scope.
+        negatives = {
+            "cross_law_split": open_prs[:3] + patent_prs[:3],
+            "cross_law_multi_scope": [
+                {**p, "title": f"feat(black-soil, patent): formalize Art. {i}"}
+                for i, p in enumerate(open_prs[:5], 1)
+            ],
+            "cross_law_zh_body": [
+                {**p, "title": f"feat(black-soil): align Art. {i} with 《刑法》第342条"}
+                for i, p in enumerate(open_prs[:5], 1)
+            ],
+            "batch_range_3_plus": [
+                {**p, "title": f"feat(black-soil): batch-formalize Arts. {i}-{i + 2}"}
+                for i, p in enumerate(open_prs[:5], 1)
+            ],
+            "live_batch_style": [
+                {
+                    **p,
+                    "title": "feat(black-soil): batch-formalize remaining Arts. 6, 10, 11 (Chapters 1-2)",
+                }
+                for p in open_prs[:5]
+            ],
+            "drafts": [{**p, "isDraft": True} for p in open_prs[:5]],
+            "kind_defect": [{**p, "labels": ["kind:defect"]} for p in open_prs[:5]],
+            "kind_infra": [{**p, "labels": ["kind:infra"]} for p in open_prs[:5]],
+            "unmapped_dept_scope": [
+                {**p, "title": f"feat(social): formalize Art. {i} general provision"}
+                for i, p in enumerate(open_prs[:5], 1)
+            ],
+        }
+        for name, prs in negatives.items():
+            with self.subTest(case=name):
+                self.assertEqual(pg.analyze_micro_pr_bursts(prs), [])
+
     def test_sync_batch_nudge_comment_lifecycle(self):
         burst = {
             "author": "HammudLee",
@@ -2806,6 +2970,22 @@ class BatchNudgeCommentTests(unittest.TestCase):
         # national index; the burst detector must not depend on any other repo file.
         current = self.source_pr(500)
         others = {600 + i: self.meta(600 + i, article=210 + i) for i in range(4)}
+        en_current = dict(
+            self.source_pr(5335),
+            title="feat(black-soil): formalize Art. 35 aggravated penalties",
+            labels=[{"name": "dept:ecological"}, {"name": "kind:formalization"}],
+        )
+        en_others = {
+            num: {
+                "number": num,
+                "title": f"feat(black-soil): formalize Art. {art} rule",
+                "author": "HammudLee",
+                "labels": ["dept:ecological", "kind:formalization"],
+                "draft": False,
+                "head_ref": f"feat/bs-{num}",
+            }
+            for num, art in ((5323, 1), (5324, 38), (5325, 7), (5326, 8))
+        }
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             (root / "scripts").mkdir()
@@ -2822,20 +3002,33 @@ class BatchNudgeCommentTests(unittest.TestCase):
                 "import repo_rsi_digest as pg\n"
                 "payload = json.loads(sys.argv[2])\n"
                 "others = {int(k): v for k, v in payload['others'].items()}\n"
+                "en_others = {int(k): v for k, v in payload['en_others'].items()}\n"
                 "burst = pg.find_micro_pr_burst_for(500, payload['title'], payload['pr'], others)\n"
-                "print(json.dumps(burst, ensure_ascii=False))\n"
+                "en_burst = pg.find_micro_pr_burst_for(5335, payload['en_title'], payload['en_pr'], en_others)\n"
+                "print(json.dumps({'zh': burst, 'en': en_burst}, ensure_ascii=False))\n"
             )
             payload = json.dumps(
-                {"title": current["title"], "pr": current, "others": {str(k): v for k, v in others.items()}}
+                {
+                    "title": current["title"],
+                    "pr": current,
+                    "others": {str(k): v for k, v in others.items()},
+                    "en_title": en_current["title"],
+                    "en_pr": en_current,
+                    "en_others": {str(k): v for k, v in en_others.items()},
+                }
             )
             proc = subprocess.run(
                 [sys.executable, "-I", "-c", script, str(root / "scripts"), payload],
                 capture_output=True, text=True, check=True, cwd=td,
             )
-        burst = json.loads(proc.stdout)
-        self.assertEqual(burst["count"], 5)
-        self.assertEqual(burst["law_name"], "刑法")
-        self.assertEqual(burst["pr_numbers"], [500, 600, 601, 602, 603])
+        result = json.loads(proc.stdout)
+        self.assertEqual(result["zh"]["count"], 5)
+        self.assertEqual(result["zh"]["law_name"], "刑法")
+        self.assertEqual(result["zh"]["pr_numbers"], [500, 600, 601, 602, 603])
+        self.assertEqual(result["en"]["count"], 5)
+        self.assertEqual(result["en"]["law_id"], "cn_07_021")
+        self.assertEqual(result["en"]["law_name"], "黑土地保护法")
+        self.assertEqual(result["en"]["pr_numbers"], [5323, 5324, 5325, 5326, 5335])
 
     def test_backfill_passes_batch_nudge_false(self):
         meta = {

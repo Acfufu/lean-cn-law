@@ -2541,6 +2541,49 @@ _ARTICLE_CLAUSE_RE = re.compile(
 _CROSS_ARTICLE_RANGE_RE = re.compile(
     r"第\s*([0-9一二两三四五六七八九十百千零〇]+)\s*条\s*(?:—{1,2}|–{1,2}|-{1,2}|~{1,2}|～{1,2}|至|到)\s*第?\s*([0-9一二两三四五六七八九十百千零〇]+)\s*条"
 )
+_EN_NON_ARTICLE_MASK_RE = re.compile(
+    r"\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b"
+    r"|\bv\d+(?:\.\d+)*\b"
+    r"|#\d+\b",
+    re.IGNORECASE,
+)
+_EN_ARTICLE_HEAD_PAT = (
+    r"(?<![A-Za-z0-9_])(?:[Aa][Rr][Tt][Ii][Cc][Ll][Ee][Ss]?\.?\s+|[Aa][Rr][Tt][Ss]?\.\s*|Arts?\s+)"
+)
+_EN_TRAILING_NON_ARTICLE_GUARD = (
+    r"(?!\s*(?:edition|version|rev(?:ision)?|amendment|year|年|版)\b)(?![A-Za-z0-9])"
+)
+_EN_CROSS_ARTICLE_RANGE_RE = re.compile(
+    _EN_ARTICLE_HEAD_PAT
+    + r"([0-9]+)(?![A-Za-z0-9])"
+    + r"\s*(?:—{1,2}|–{1,2}|-{1,2}|~{1,2}|～{1,2}|\b[Tt][Oo]\b)\s*"
+    + r"(?:[Aa][Rr][Tt][Ii][Cc][Ll][Ee][Ss]?\.?\s+|[Aa][Rr][Tt][Ss]?\.\s*|Arts?\s+)?"
+    + r"([0-9]+)"
+    + _EN_TRAILING_NON_ARTICLE_GUARD
+)
+_EN_ARTICLE_CLAUSE_RE = re.compile(
+    _EN_ARTICLE_HEAD_PAT
+    + r"([0-9]+(?![A-Za-z0-9])"
+    + r"(?:\s*(?:—{1,2}|–{1,2}|-{1,2}|~{1,2}|～{1,2}|\b[Tt][Oo]\b|,\s*(?:[Aa][Nn][Dd]\b|&)|\b[Aa][Nn][Dd]\b|&|,|/)\s*"
+    + r"[0-9]+"
+    + _EN_TRAILING_NON_ARTICLE_GUARD
+    + r")*)"
+)
+_CONVENTIONAL_SCOPE_RE = re.compile(r"^[A-Za-z]+\(\s*([^)]+?)\s*\)!?\s*:")
+# Verified single-statute conventional-commit scopes -> national law_id.
+# Cross-checked against data/semantic_coverage/*.json slugs and
+# reports/national_300_skeleton_index.json so pr-governance.yml stays
+# self-contained in its 2-file sparse checkout without guessing free text.
+_ENGLISH_STATUTE_SCOPE_ALIASES: dict[str, str] = {
+    "black-soil": "cn_07_021",            # 黑土地保护法
+    "patent": "cn_03_003",                # 专利法
+    "electronic-signature": "cn_03_019",  # 电子签名法
+    "firearms": "cn_04_030",              # 枪支管理法
+    "food-waste": "cn_04_074",            # 反食品浪费法
+    "degree": "cn_04_079",                # 学位法
+    "environmental-tax": "cn_05_049",     # 环境保护税法
+    "rural-revitalization": "cn_05_060",  # 乡村振兴促进法
+}
 _CHAPTER_OR_WHOLE_LAW_TITLE_RE = re.compile(r"(?:全法|整法|第\s*[0-9一二两三四五六七八九十百千]+\s*[编章节批])")
 _MICRO_PR_EXEMPT_TITLE_RE = re.compile(r"^(?:fix|refactor|docs|test|chore|perf)\b|^feat\(\s*findings\s*\)", re.I)
 _MICRO_PR_EXEMPT_LABELS: frozenset[str] = frozenset({"kind:defect", "kind:bug", "kind:infra", "kind:legal-review"})
@@ -2611,8 +2654,25 @@ def _parse_rse_article_int(token: str) -> int | None:
     return total if total > 0 else None
 
 
+def _resolve_scope_statutes(title: str, law_short_titles: dict[str, str]) -> dict[str, str]:
+    """Resolve verified single-statute conventional-commit scopes against loaded index law_ids."""
+    match = _CONVENTIONAL_SCOPE_RE.match(title.strip())
+    if not match:
+        return {}
+    parts = [p.strip().lower().replace("_", "-") for p in re.split(r"[,/]", match.group(1)) if p.strip()]
+    if len(parts) != 1:
+        return {}
+    law_id = _ENGLISH_STATUTE_SCOPE_ALIASES.get(parts[0])
+    if not law_id:
+        return {}
+    short_title = law_short_titles.get(law_id)
+    if not short_title:
+        return {}
+    return {law_id: short_title}
+
+
 def _count_explicit_title_articles(title: str) -> int:
-    """Count distinct articles explicitly named via `第...条` clauses in a title."""
+    """Count distinct articles explicitly named via `第...条` or English `Art./Article` clauses."""
     articles: set[str] = set()
     # First check cross-clause ranges like "第100条至第120条" / "第一百条至第一百二十条" / "第1条至第250条".
     for m in _CROSS_ARTICLE_RANGE_RE.finditer(title):
@@ -2658,6 +2718,35 @@ def _count_explicit_title_articles(title: str) -> int:
                     articles.add(f"{bases[0]}_{s}")
                 continue
         articles.update(bases)
+    en_title = _EN_NON_ARTICLE_MASK_RE.sub(" ", title)
+    for m in _EN_CROSS_ARTICLE_RANGE_RE.finditer(en_title):
+        start = _parse_rse_article_int(m.group(1))
+        end = _parse_rse_article_int(m.group(2))
+        if start is not None and end is not None and start <= end:
+            articles.update(str(n) for n in range(start, min(end + 1, start + 201)))
+    for match in _EN_ARTICLE_CLAUSE_RE.finditer(en_title):
+        en_norm = re.sub(
+            r"\s*(?:—{1,2}|–{1,2}|-{1,2}|~{1,2}|～{1,2}|\b[Tt][Oo]\b)\s*",
+            "—",
+            match.group(1).strip(),
+        )
+        for part in re.split(r"(?:,\s*(?:[Aa][Nn][Dd]\b|&)|\b[Aa][Nn][Dd]\b|&|,|/|\s)+", en_norm):
+            if not part:
+                continue
+            rm = re.fullmatch(r"([0-9]+)—([0-9]+)", part)
+            if rm:
+                start = _parse_rse_article_int(rm.group(1))
+                end = _parse_rse_article_int(rm.group(2))
+                if start is not None and end is not None:
+                    if start <= end:
+                        articles.update(str(n) for n in range(start, min(end + 1, start + 201)))
+                    else:
+                        # Sub-article form such as "Art. 133-1" (第一百三十三条之一).
+                        articles.add(f"{start}_{end}")
+                continue
+            single = _parse_rse_article_int(part)
+            if single is not None:
+                articles.add(str(single))
     return len(articles)
 
 
@@ -2696,6 +2785,7 @@ def analyze_micro_pr_bursts(
     if matcher is None:
         return []
     pattern, aliases = matcher
+    law_short_titles = {law_id: short_title for law_id, short_title in aliases.values()}
     buckets: dict[tuple[str, str], dict[str, Any]] = {}
     for pr in open_prs:
         if pr.get("isDraft"):
@@ -2715,6 +2805,8 @@ def analyze_micro_pr_bursts(
         found_laws: dict[str, str] = {}
         for m in pattern.finditer(masked):
             law_id, short_title = aliases[m.group()]
+            found_laws.setdefault(law_id, short_title)
+        for law_id, short_title in _resolve_scope_statutes(title, law_short_titles).items():
             found_laws.setdefault(law_id, short_title)
         if len(found_laws) != 1:
             continue
